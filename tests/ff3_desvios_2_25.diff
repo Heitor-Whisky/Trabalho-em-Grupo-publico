@@ -2337,12 +2337,15 @@
 +                                row[f"tesouraria_data_prova_{esp}"], row[f"tesouraria_prova_posterior_{esp}"] = dp_, a < dp_
 +                                ta = dict(ta, q=q_tc_)
                      if anc["tipo"] == "SUCESSAO":
-@@ -920,3 +1522,3 @@
+@@ -920,4 +1522,6 @@
                          if ta["doc_id"] == anc["doc_id"] or True:
 -                            sts, infot = MQ.projetar(em, esp, ta["q"], ta["ref"], d, a, "tes", transf_t, prova=a)
 +                            sts, infot = MQ.projetar(em, esp, ta["q"], ta["ref"], d, a, "tes", transf_t, prova=prova_t_)
                              TES[esp] = sts
-@@ -961,2 +1563,11 @@
++                            if _cm0.EVENTO_DE_CLASSE_UMA_VEZ:
++                                row[f"n_eventos_repetidos_tes_{esp}"] = infot.get("n_eventos_repetidos", 0)
+                             row[f"n_mov_nao_comprovados_{esp}"] = row.get(f"n_mov_nao_comprovados_{esp}", 0) + len(infot["nao_comprovados"])
+@@ -961,2 +1565,11 @@
                          row[f"tesouraria_superada_desconsiderada_{esp}"] = True
 +            # fase E, E5m: espécie sem ação emitida com tesouraria positiva, convertida em outra depois da data da posição por conversão sem razão (a reclassificação acima
 +            # não levou o saldo): o saldo foi para a outra espécie em quantidade desconhecida; a outra espécie fica indeterminada, com a causa (002429, 014826)
@@ -2354,30 +2357,30 @@
 +                                                    for (v_, co_, cd_, k_, _q, _p) in em.cv):
 +                        CONV_SEM_RAZAO.add("ON" if esp == "PN" else "PN")
              # quantidades por espécie
-@@ -973,2 +1584,5 @@
+@@ -973,2 +1586,5 @@
                      est = "indeterminado"
 +                elif esp in CONV_SEM_RAZAO:
 +                    est = "indeterminado"
 +                    row[f"tesouraria_para_leitura_{esp}"] = "tesouraria_de_especie_convertida_sem_razao"
                  else:
-@@ -980,2 +1594,4 @@
+@@ -980,2 +1596,4 @@
                      e_tot = sum(Q[esp].values())
 +                    if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE and e_tot == 0 and TES.get(esp):
 +                        TES[esp] = {c: 0.0 for c in TES[esp]}      # fase E, E5l: espécie sem ação emitida: a tesouraria dela não entra (nem torna a espécie inconsistente)
                      t_tot = sum(TES[esp].values()) if TES.get(esp) else 0.0
-@@ -1004,2 +1620,4 @@
+@@ -1004,2 +1622,4 @@
                                  f"n_eventos_{esp}": INFO[esp].get("n_eventos", 0), f"n_fluxos_{esp}": INFO[esp].get("n_fluxos", 0), f"n_conversoes_{esp}": INFO[esp].get("n_conversoes", 0)})
 +                    if _cm0.EVENTO_DE_CLASSE_UMA_VEZ:
 +                        row[f"n_eventos_repetidos_{esp}"] = INFO[esp].get("n_eventos_repetidos", 0)
                      # v2.22 (D60): fonte comprobatória das emitidas (só quando o valor é usado antes da publicação da versão)
-@@ -1087,2 +1705,6 @@
+@@ -1087,2 +1707,6 @@
              row["quantidade_comprovada_completa"] = bool(conhecido and (row.get("n_mov_nao_comprovados_ON") or 0) + (row.get("n_mov_nao_comprovados_PN") or 0) == 0)
 +            if _cm0.FLUXOS_CURADOS is not None:
 +                row["aumento_curado_em_duvida_na_ancora"] = duv_h
 +                if duv_h:
 +                    row["quantidade_comprovada_completa"] = False
              # v2.16 (D18): fluxo de incorporação aplicado pela vigência e publicado depois da data de informação -> não comprovado na data
-@@ -1092,2 +1714,15 @@
+@@ -1092,2 +1716,15 @@
                  row["quantidade_comprovada_completa"] = False
 +            if CONTEMP and _cm0.MOVIMENTO_SEM_DOCUMENTO_NA:
 +                # aumento ou redução com data até d que só um FRE entregue depois de a registra, sem documento da época: acima do limite a linha fica sem valor, com a causa
@@ -2393,7 +2396,7 @@
 +                if fora_:
 +                    row["me_documental"], conhecido = None, False
              row["classe_sem_preco_valida"] = sem_preco
-@@ -1133,2 +1768,27 @@
+@@ -1133,2 +1770,27 @@
              row.pop("circ_classes_PN", None)
 +            if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
 +                # revisão do PR 117 (N4): a marca vale só na linha em que o FRE seria o documento usado, e não em toda a janela da companhia entre a entrega e a
@@ -2502,19 +2505,41 @@
 +++ marketdata/ff3/camada/v2_06_acoes.py
 @@ -35,2 +35,3 @@
  from comum import DADOS, EVENTOS_B, EVENTOS_NOVOS, ITR_CONTRA_FRE_ZERO, PORTAO_FRE_CONFIRMADO, REINICIO_COM_TESTES, ZERO_REGRA, registrar
-+from comum import ANCORA_NA_DATA_EX, CAPITAL_EM_REAIS_IGNORADO, EMPATE_ITR_ANTES_DO_FRE, FRE_TODA_HISTORIA, ZERO_E_PASSO  # marketdata: chaves das regras sem chave no FF3
++from comum import ANCORA_NA_DATA_EX, CAPITAL_EM_REAIS_IGNORADO, EMPATE_ITR_ANTES_DO_FRE, EVENTO_DE_CLASSE_UMA_VEZ, FRE_TODA_HISTORIA, ZERO_E_PASSO  # marketdata: chaves das regras sem chave no FF3
  
-@@ -171,3 +172,3 @@
+@@ -133,2 +134,16 @@
+ 
++def um_por_ato_na_especie(ev):
++    """marketdata (chave EVENTO_DE_CLASSE_UMA_VEZ; E5ai, 011592 em 21/12/2018 e 04/2022): registro que repete em outra classe de PN um ato de até 10 dias antes, com razão
++    igual a 1%, sai. Os limites são os do motor do e04 (DIAS_MESMO_ATO e FOLGA_MESMO_ATO); a razão idêntica no mesmo dia já era um evento só."""
++    ev = ev.sort(pl.all()).sort("company_id", "especie", "data_ex", "classe", maintain_order=True).with_row_index("_i")
++    saem, ficam = [], {}
++    for i, c, t, k, r in ev.filter(pl.col("especie") == "PN", pl.col("data_ex").is_not_null(), pl.col("razao") > 0).select("_i", "company_id", "data_ex", "classe", "razao").iter_rows():
++        lst = ficam.setdefault(c, [])
++        if any(k != k2 and (t - t2).days <= 10 and abs(r / r2 - 1) <= 0.01 for t2, k2, r2 in lst):
++            saem.append(i)
++        else:
++            lst.append((t, k, r))
++    return ev.filter(~pl.col("_i").is_in(saem)).drop("_i")
++
++
+ def eventos_especie():
+@@ -138,2 +153,4 @@
+     # PNA e PNB com a mesma razão na mesma data são um evento da espécie PN
++    if EVENTO_DE_CLASSE_UMA_VEZ:
++        ev = um_por_ato_na_especie(ev)
+     return ev.select("company_id", "especie", "data_ex", "razao", "label", "fonte").sort(pl.all()).unique(["company_id", "especie", "data_ex", "razao"], keep="first", maintain_order=True)
+@@ -171,3 +188,3 @@
               + [(d, 2, "anc", q, f, e) for d, q, f, e in ancs])          # v2.25 (c): a âncora leva a data de entrega (e)
 -    itens.sort(key=lambda x: (x[0], x[1], _ordem_fonte(x[4]) if x[2] == "anc" else 0))
 +    itens.sort(key=lambda x: (x[0], x[1], _ordem_fonte(x[4]) if EMPATE_ITR_ANTES_DO_FRE and x[2] == "anc" else 0))     # marketdata: desligada, a ordem da 2.24
      pos = [i for i, x in enumerate(itens) if x[2] == "anc"]
-@@ -283,3 +284,3 @@
+@@ -283,3 +300,3 @@
          elif k == "inc":
 -            if q <= 0:          # v2.25 (a): espécie extinta (zero documentado); a âncora positiva seguinte reinicia a série
 +            if ZERO_E_PASSO and q <= 0:          # v2.25 (a): espécie extinta (zero documentado); a âncora positiva seguinte reinicia a série
                  passos.append((d, q))
-@@ -293,5 +294,5 @@
+@@ -293,5 +310,5 @@
          else:
 -            if v is None or v < 0:
 +            if v is None or v < 0 or (v == 0 and not ZERO_E_PASSO):     # marketdata: desligada, âncora zero não muda a série (como na 2.24)
@@ -2522,22 +2547,22 @@
 -            if v == 0 or q <= 0:
 +            if ZERO_E_PASSO and (v == 0 or q <= 0):
                  # v2.25 (a): zero documentado é passo para zero, salvo zero isolado (a âncora positiva seguinte volta ao nível
-@@ -312,3 +313,3 @@
+@@ -312,3 +329,3 @@
                  # anterior ao zero sem confirmação adiante, FRE não confirmado pela âncora seguinte)
 -                elif REINICIO_COM_TESTES and f.startswith("ITR") and capital_em_reais(e or d, v, f):
 +                elif REINICIO_COM_TESTES and CAPITAL_EM_REAIS_IGNORADO and f.startswith("ITR") and capital_em_reais(e or d, v, f):
                      trat = "capital_em_reais_ignorado"
-@@ -329,3 +330,3 @@
+@@ -329,3 +346,3 @@
              movida = None
 -            if abs(resid) > TOL and f.startswith("ITR") and e is not None and abs(abs(resid) - math.log(1000)) >= 0.05 \
 +            if ANCORA_NA_DATA_EX and abs(resid) > TOL and f.startswith("ITR") and e is not None and abs(abs(resid) - math.log(1000)) >= 0.05 \
                      and not explicado_por_evento(d, resid):
-@@ -375,3 +376,3 @@
+@@ -375,3 +392,3 @@
                      trat = "fre_nao_confirmado_ignorado"
 -                elif f.startswith("ITR") and abs(resid) >= math.log(2) and capital_em_reais(e or d, v, f):
 +                elif CAPITAL_EM_REAIS_IGNORADO and f.startswith("ITR") and abs(resid) >= math.log(2) and capital_em_reais(e or d, v, f):
                      trat = "capital_em_reais_ignorado"          # v2.25 (d): capital em reais no campo de quantidade
-@@ -444,3 +445,6 @@
+@@ -444,3 +461,6 @@
      print("âncoras ITR/DFP em milhares (x1000):", itr.filter(pl.col("fonte") == "ITR/DFP_milhares").height, "de", itr.height)
 -    # v2.25 (b): o FRE vale como âncora em toda a história (antes: só antes do primeiro ITR/DFP da companhia)
 +    # v2.25 (b): o FRE vale como âncora em toda a história (antes: só antes do primeiro ITR/DFP da companhia). marketdata: desligada, a regra da 2.24
@@ -2545,19 +2570,19 @@
 +        ini_itr = itr.group_by("company_id").agg(pl.col("data").min().alias("ini_itr"))
 +        fre = fre.join(ini_itr, on="company_id", how="left").filter(pl.col("ini_itr").is_null() | (pl.col("data") < pl.col("ini_itr"))).drop("ini_itr")
      # Âncora final: quantidade atual da B3, um dia depois do último pregão, para companhias negociadas no último mês.
-@@ -458,3 +462,3 @@
+@@ -458,3 +478,3 @@
      evs = eventos_especie()
 -    caps = capitais_fre()                                                    # v2.25 (d)
 +    caps = capitais_fre() if CAPITAL_EM_REAIS_IGNORADO else {}               # v2.25 (d); marketdata: só com a regra ligada
      tes_fre = tesouraria_fre()
-@@ -492,3 +496,5 @@
+@@ -492,3 +512,5 @@
                  g = g.filter(pl.col("fonte") != "FRE")
 -        # v2.25 (a): as âncoras zero ficam (antes eram descartadas e a última quantidade positiva seguia na série)
 +        # v2.25 (a): as âncoras zero ficam (antes eram descartadas e a última quantidade positiva seguia na série). marketdata: desligada, a regra da 2.24
 +        if not ZERO_E_PASSO:
 +            g = g.filter(pl.col("emitidas") > 0)
          e = evs.filter(pl.col("company_id") == cid, pl.col("especie") == esp)
-@@ -504,6 +510,8 @@
+@@ -504,6 +526,8 @@
              passos, conf, _ = serie(ancs, ev_l + inferidos, inc_l, t0, t1, b, cap, op)
 +            # marketdata (13/12/2026): no FF3 2.25 esta linha ficou dentro do "if pre_conf" (recuo), e eventos_inferidos só guardava as espécies do
 +            # itr_contra_fre_zero; a tesouraria deixava de andar com os demais eventos inferidos. Volta para o "if inferidos", como na 2.24.
@@ -2568,10 +2593,10 @@
 -            infs.append(pl.DataFrame(inferidos, schema={"data_ex": pl.Date, "razao": pl.Float64}, orient="row")
 -                        .with_columns(pl.lit(cid).alias("company_id"), pl.lit(esp).alias("especie")))
          df = pl.DataFrame(passos, schema={"data": pl.Date, "emitidas": pl.Float64}, orient="row").with_columns(
-@@ -580,3 +588,5 @@
+@@ -580,3 +604,5 @@
                {"chaves_v2_25": {"PORTAO_FRE_CONFIRMADO": PORTAO_FRE_CONFIRMADO, "ZERO_REGRA": ZERO_REGRA, "REINICIO_COM_TESTES": REINICIO_COM_TESTES,
 -                                "ITR_CONTRA_FRE_ZERO": ITR_CONTRA_FRE_ZERO}, "itr_contra_fre_zero": itr_contra_zero})
 +                                "ITR_CONTRA_FRE_ZERO": ITR_CONTRA_FRE_ZERO, "ZERO_E_PASSO": ZERO_E_PASSO, "FRE_TODA_HISTORIA": FRE_TODA_HISTORIA,
 +                                "ANCORA_NA_DATA_EX": ANCORA_NA_DATA_EX, "CAPITAL_EM_REAIS_IGNORADO": CAPITAL_EM_REAIS_IGNORADO,
-+                                "EMPATE_ITR_ANTES_DO_FRE": EMPATE_ITR_ANTES_DO_FRE}, "itr_contra_fre_zero": itr_contra_zero})
++                                "EMPATE_ITR_ANTES_DO_FRE": EMPATE_ITR_ANTES_DO_FRE, "EVENTO_DE_CLASSE_UMA_VEZ": EVENTO_DE_CLASSE_UMA_VEZ}, "itr_contra_fre_zero": itr_contra_zero})
  

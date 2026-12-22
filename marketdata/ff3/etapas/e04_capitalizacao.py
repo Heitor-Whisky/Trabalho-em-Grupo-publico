@@ -1522,6 +1522,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         if ta["doc_id"] == anc["doc_id"] or True:
                             sts, infot = MQ.projetar(em, esp, ta["q"], ta["ref"], d, a, "tes", transf_t, prova=prova_t_)
                             TES[esp] = sts
+                            if _cm0.EVENTO_DE_CLASSE_UMA_VEZ:
+                                row[f"n_eventos_repetidos_tes_{esp}"] = infot.get("n_eventos_repetidos", 0)
                             row[f"n_mov_nao_comprovados_{esp}"] = row.get(f"n_mov_nao_comprovados_{esp}", 0) + len(infot["nao_comprovados"])
                             for (t, tipo, cdest, qty) in infot["saidas"]:
                                 if qty is not None:

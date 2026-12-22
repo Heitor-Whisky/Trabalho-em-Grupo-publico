@@ -33,7 +33,7 @@ from datetime import date, timedelta
 import polars as pl
 
 from comum import DADOS, EVENTOS_B, EVENTOS_NOVOS, ITR_CONTRA_FRE_ZERO, PORTAO_FRE_CONFIRMADO, REINICIO_COM_TESTES, ZERO_REGRA, registrar
-from comum import ANCORA_NA_DATA_EX, CAPITAL_EM_REAIS_IGNORADO, EMPATE_ITR_ANTES_DO_FRE, FRE_TODA_HISTORIA, ZERO_E_PASSO  # marketdata: chaves das regras sem chave no FF3
+from comum import ANCORA_NA_DATA_EX, CAPITAL_EM_REAIS_IGNORADO, EMPATE_ITR_ANTES_DO_FRE, EVENTO_DE_CLASSE_UMA_VEZ, FRE_TODA_HISTORIA, ZERO_E_PASSO  # marketdata: chaves das regras sem chave no FF3
 
 EVENTOS = EVENTOS_B + [EVENTOS_NOVOS]
 
@@ -132,11 +132,27 @@ def tesouraria_fre():
     return t.group_by("company_id", "especie", "data").agg(pl.col("q").sum().alias("tesouraria")).filter(pl.col("data").is_not_null())
 
 
+def um_por_ato_na_especie(ev):
+    """marketdata (chave EVENTO_DE_CLASSE_UMA_VEZ; E5ai, 011592 em 21/12/2018 e 04/2022): registro que repete em outra classe de PN um ato de até 10 dias antes, com razão
+    igual a 1%, sai. Os limites são os do motor do e04 (DIAS_MESMO_ATO e FOLGA_MESMO_ATO); a razão idêntica no mesmo dia já era um evento só."""
+    ev = ev.sort(pl.all()).sort("company_id", "especie", "data_ex", "classe", maintain_order=True).with_row_index("_i")
+    saem, ficam = [], {}
+    for i, c, t, k, r in ev.filter(pl.col("especie") == "PN", pl.col("data_ex").is_not_null(), pl.col("razao") > 0).select("_i", "company_id", "data_ex", "classe", "razao").iter_rows():
+        lst = ficam.setdefault(c, [])
+        if any(k != k2 and (t - t2).days <= 10 and abs(r / r2 - 1) <= 0.01 for t2, k2, r2 in lst):
+            saem.append(i)
+        else:
+            lst.append((t, k, r))
+    return ev.filter(~pl.col("_i").is_in(saem)).drop("_i")
+
+
 def eventos_especie():
     ev = pl.read_parquet(DADOS / "eventos.parquet").filter(pl.col("status").is_in(["ok", "ex_por_salto_de_preco"]),
                                                             pl.col("classe") != "UNT", pl.col("classe").is_not_null())
     ev = ev.with_columns(pl.when(pl.col("classe") == "ON").then(pl.lit("ON")).otherwise(pl.lit("PN")).alias("especie"))
     # PNA e PNB com a mesma razão na mesma data são um evento da espécie PN
+    if EVENTO_DE_CLASSE_UMA_VEZ:
+        ev = um_por_ato_na_especie(ev)
     return ev.select("company_id", "especie", "data_ex", "razao", "label", "fonte").sort(pl.all()).unique(["company_id", "especie", "data_ex", "razao"], keep="first", maintain_order=True)
 
 
@@ -588,7 +604,7 @@ def main():
               {"chaves_v2_25": {"PORTAO_FRE_CONFIRMADO": PORTAO_FRE_CONFIRMADO, "ZERO_REGRA": ZERO_REGRA, "REINICIO_COM_TESTES": REINICIO_COM_TESTES,
                                 "ITR_CONTRA_FRE_ZERO": ITR_CONTRA_FRE_ZERO, "ZERO_E_PASSO": ZERO_E_PASSO, "FRE_TODA_HISTORIA": FRE_TODA_HISTORIA,
                                 "ANCORA_NA_DATA_EX": ANCORA_NA_DATA_EX, "CAPITAL_EM_REAIS_IGNORADO": CAPITAL_EM_REAIS_IGNORADO,
-                                "EMPATE_ITR_ANTES_DO_FRE": EMPATE_ITR_ANTES_DO_FRE}, "itr_contra_fre_zero": itr_contra_zero})
+                                "EMPATE_ITR_ANTES_DO_FRE": EMPATE_ITR_ANTES_DO_FRE, "EVENTO_DE_CLASSE_UMA_VEZ": EVENTO_DE_CLASSE_UMA_VEZ}, "itr_contra_fre_zero": itr_contra_zero})
 
 
 if __name__ == "__main__":
