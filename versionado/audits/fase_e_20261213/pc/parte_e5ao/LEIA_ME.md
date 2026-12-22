@@ -184,21 +184,21 @@ Aplicada à _e5am, a regra reproduz as categorias da E5aj, com uma exceção: um
 | 31/12/2022 | 26/10/2023 | 322.186 | 322.186.000 |
 | 31/12/2024 | 31/03/2025 | 1.743.505 | 1.743.505.000 |
 
-- **`eventos_desmentidos`:** 44 eventos; 13 deles não estão na camada. Há 11 suspeitos, porque a segunda âncora também desfaz o evento:
+- **`eventos_desmentidos`:** 44 eventos; 13 deles não estão na camada. Há 11 marcados `suspeito` pela v2_08 (coluna `suspeito`; o tratamento é o que a v2_08 deu ao evento):
 
-| Companhia | Espécie | Data ex | Razão | Âncora 1 | Âncora 2 |
-|---|---|---|---|---|---|
-| 003980 | PN | 22/03/2023 | 1,05 | ITR 31/03/2023 | FRE 17/05/2023 |
-| 008575 | ON | 15/05/2012 | 3 | FRE 29/04/2013 (reinicia) | FRE 29/04/2014 |
-| 011258 | ON | 04/04/2016 | 0,1 | FRE 27/04/2016 | FRE 11/05/2017 |
-| 011258 | PN | 04/04/2016 | 0,1 | FRE 27/04/2016 | FRE 11/05/2017 |
-| 011592 | PN | 21/12/2018 | 1,0909 | FRE 21/05/2019 (reinicia) | ITR 31/03/2020 |
-| 012572 | ON | 10/07/2023 | 0,5 | ITR 30/09/2023 | ITR 31/12/2023 |
-| 012572 | PN | 10/07/2023 | 0,5 | ITR 30/09/2023 | ITR 31/12/2023 |
-| 018597 | ON | 28/06/2016 | 0,1 | FRE 18/05/2017 | FRE 08/02/2018 |
-| 018597 | PN | 28/06/2016 | 0,1 | FRE 18/05/2017 | FRE 08/02/2018 |
-| 018961 | ON | 02/05/2013 | 3 | FRE 09/05/2013 | FRE 21/05/2014 |
-| 020966 | ON | 22/10/2015 | 0,25 | FRE 10/05/2016 (reinicia) | FRE 15/05/2017 |
+| Companhia | Espécie | Data ex | Razão | Âncora 1 | Âncora 2 | Tratamento | Na camada |
+|---|---|---|---|---|---|---|---|
+| 003980 | PN | 22/03/2023 | 1,05 | ITR/DFP 31/03/2023 | FRE 17/05/2023 | defasagem_de_base_ignorada | sim |
+| 008575 | ON | 15/05/2012 | 3 | FRE 29/04/2013 | FRE 29/04/2014 | mudanca_de_capital_nao_datada | sim |
+| 011258 | ON | 04/04/2016 | 0,1 | FRE 27/04/2016 | FRE 11/05/2017 | defasagem_de_base_ignorada | sim |
+| 011258 | PN | 04/04/2016 | 0,1 | FRE 27/04/2016 | FRE 11/05/2017 | defasagem_de_base_ignorada | sim |
+| 011592 | PN | 21/12/2018 | 1,0909 | FRE 21/05/2019 | ITR/DFP_milhares 31/03/2020 | mudanca_de_capital_nao_datada | sim |
+| 012572 | ON | 10/07/2023 | 0,5 | ITR/DFP_milhares 30/09/2023 | ITR/DFP_milhares 31/12/2023 | defasagem_de_base_ignorada | não |
+| 012572 | PN | 10/07/2023 | 0,5 | ITR/DFP_milhares 30/09/2023 | ITR/DFP_milhares 31/12/2023 | defasagem_de_base_ignorada | não |
+| 018597 | ON | 28/06/2016 | 0,1 | FRE 18/05/2017 | FRE 08/02/2018 | escala_suspeita_ignorada | sim |
+| 018597 | PN | 28/06/2016 | 0,1 | FRE 18/05/2017 | FRE 08/02/2018 | escala_suspeita_ignorada | sim |
+| 018961 | ON | 02/05/2013 | 3 | FRE 09/05/2013 | FRE 21/05/2014 | defasagem_de_base_ignorada | sim |
+| 020966 | ON | 22/10/2015 | 0,25 | FRE 10/05/2016 | FRE 15/05/2017 | mudanca_de_capital_nao_datada | sim |
 
   A tabela inteira está em `saidas/e5ao_eventos_desmentidos.csv`, e as colunas em `logs/log_e5ao_comparar_1.txt`.
 - **`eventos_so_da_unit`:** 1 evento, 080152 UNT 18/03/2020 × 1/30. É o mesmo que a E5an achou.
