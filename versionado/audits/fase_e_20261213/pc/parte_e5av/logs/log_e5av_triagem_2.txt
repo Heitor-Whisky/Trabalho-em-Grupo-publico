@@ -1,0 +1,5 @@
+[conferir 17:13:59] trabalho pesado em curso: FF3 2.25 r50 (df5bf197): copia da e5au, cadeia --desde e02_documentos_acoes (pid 44744, desde 2026-12-22T17:13:54); uma conferência ou rodada por vez: esperando a vez
+C:\motor_execucoes\fase_e_20261214\e5av\scripts\e5av_triagem.py:32: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  df = df.sort('company_id', 'especie', 'data_ref_efetiva').join_asof(cum.rename({'data': 'data_ref_efetiva'}), on='data_ref_efetiva', by=['company_id', 'especie'], strategy='backward').join(tot, on=['company_id', 'especie'], how='left')
+[conferir 17:57:26] memória do script 4.00 GB acima do teto de 4.0 GB: encerrando
+[conferir] fim: código 4, pico 4.0 GB (teto 4.0 GB), 235.6 s

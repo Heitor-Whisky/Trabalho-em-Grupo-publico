@@ -1,0 +1,11 @@
+trava obtida 18:06:11
+livre antes: 34.53 GB
+Win32_Battery BatteryStatus: 2
+== cópia da _e5au (0s)
+== e04_capitalizacao --so-registrar controle: saida 0 (93s)
+== linhas controle: saida 0 (21s)
+== guardados 48 arquivos de controle
+== e04_capitalizacao --so-registrar regra_nova: saida 0 (87s)
+== linhas regra_nova: saida 0 (20s)
+== guardados 48 arquivos de regra_nova
+livre depois: 34.09 GB

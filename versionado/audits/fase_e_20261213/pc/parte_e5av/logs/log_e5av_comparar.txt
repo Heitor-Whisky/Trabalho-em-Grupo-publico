@@ -1,0 +1,124 @@
+comparação controle_x_regra_nova | C:/motor_execucoes/fase_e_20261214/e5av/saidas/pacote_controle -> C:/motor_execucoes/fase_e_20261214/e5av/saidas/pacote_regra_nova
+
+### 1. tabelas
+  dados/capitalizacao_documental.parquet: DIFERE (64715 linhas)
+  dados/reconciliacao_quantidades.parquet: DIFERE (linhas 81125 -> 81124, colunas iguais True)
+tabelas iguais: 7 | diferentes: 2
+
+### 2. capitalizacao_documental: linhas 64715 64715 | colunas iguais: True
+colunas com célula diferente: {'recon_anterior_PN': 3, 'recon_categoria_PN': 3, 'recon_seguinte_PN': 2, 'anchor_afetada_por_exclusao_PN': 5, 'evidencia_exclusao_PN': 5, 'recon_anterior_ON': 1, 'recon_categoria_ON': 1, 'circ_ON': 1, 'q_ON': 1, 'me_ON': 1, 'me_documental': 1, 'me_reconstruida': 1, 'idade_doc_max_dias': 6, 'recon_status_ON': 1, 'recon_status_PN': 3, 'emitidas_ON': 1, 'circ_reconstruida_ON': 1, 'doc_ON': 1, 'versao_ON': 1, 'ref_ON': 1, 'ref_efetiva_ON': 1, 'pub_ON': 1, 'utilizavel_desde_ON': 1, 'idade_ON': 1, 'versao_maior_que_1_ON': 1, 'doc_PN': 5, 'versao_PN': 5, 'tipo_doc_PN': 2, 'ref_PN': 5, 'ref_efetiva_PN': 5, 'pub_PN': 5, 'utilizavel_desde_PN': 5, 'idade_PN': 5, 'escala_evidencia_PN': 2, 'versao_maior_que_1_PN': 5}
+linhas que mudam: 6 | mensais: 6 | formação: 0 | mudam me_documental: 1
+
+-- BR_CVM_016705 2023-10 mensal: me_documental 9477466200.0 -> 9477466200.0 | razão 1.0 | série 9477466200.0 | causa None -> None
+   ON: emitidas 116574000.0 (ITR 130588 v1, entrega 2023-08-21) -> 116574000.0 (ITR 130588 v1, entrega 2023-08-21) | tes 0.0 -> 0.0 | q 116574000.0 -> 116574000.0
+   PN: emitidas 116574000.0 (FRE 128640 v3, entrega 2023-06-27) -> 116574000.0 (ITR 130588 v1, entrega 2023-08-21) | tes 0.0 -> 0.0 | q 116574000.0 -> 116574000.0
+    recon_seguinte_PN: True -> None
+    anchor_afetada_por_exclusao_PN: True -> False
+    evidencia_exclusao_PN: contemporanea -> None
+    idade_doc_max_dias: 126 -> 123
+    ref_PN: 2023-06-27 -> 2023-06-30
+    ref_efetiva_PN: 2023-06-27 -> 2023-06-30
+    utilizavel_desde_PN: 2023-06-27 -> 2023-08-21
+    idade_PN: 126 -> 123
+    escala_evidencia_PN: n.a. -> contemporanea
+
+-- BR_CVM_016705 2023-11 mensal: me_documental 9503112480.0 -> 9503112480.0 | razão 1.0 | série 9503112480.0 | causa None -> None
+   ON: emitidas 116574000.0 (ITR 130588 v1, entrega 2023-08-21) -> 116574000.0 (ITR 130588 v1, entrega 2023-08-21) | tes 0.0 -> 0.0 | q 116574000.0 -> 116574000.0
+   PN: emitidas 116574000.0 (FRE 128640 v3, entrega 2023-06-27) -> 116574000.0 (ITR 130588 v1, entrega 2023-08-21) | tes 0.0 -> 0.0 | q 116574000.0 -> 116574000.0
+    recon_seguinte_PN: True -> None
+    anchor_afetada_por_exclusao_PN: True -> False
+    evidencia_exclusao_PN: contemporanea -> None
+    idade_doc_max_dias: 156 -> 153
+    ref_PN: 2023-06-27 -> 2023-06-30
+    ref_efetiva_PN: 2023-06-27 -> 2023-06-30
+    utilizavel_desde_PN: 2023-06-27 -> 2023-08-21
+    idade_PN: 156 -> 153
+    escala_evidencia_PN: n.a. -> contemporanea
+
+-- BR_CVM_027626 2025-02 mensal: me_documental 1390000.0 -> 1390.0 | razão 0.001 | série 274642414.69 | causa None -> None
+   ON: emitidas 1000000.0 (ITR 141002 v1, entrega 2024-08-14) -> 1000.0 (ITR 143809 v3, entrega 2024-12-16) | tes 0.0 -> 0.0 | q 1000000.0 -> 1000.0
+   PN: emitidas 0.0 (FRE 145130 v6, entrega 2025-02-28) -> 0.0 (FRE 145130 v6, entrega 2025-02-28) | tes 0.0 -> 0.0 | q 0.0 -> 0.0
+    recon_anterior_ON: True -> False
+    recon_categoria_ON: concordancia_positiva -> divergencia
+    circ_ON: 1000000.0 -> 1000.0
+    me_ON: 1390000.0 -> 1390.0
+    me_reconstruida: 1390000.0 -> 1390.0
+    idade_doc_max_dias: 243 -> 151
+    recon_status_ON: reconciliada -> nao_reconciliada
+    circ_reconstruida_ON: 1000000.0 -> 1000.0
+    ref_ON: 2024-06-30 -> 2024-09-30
+    ref_efetiva_ON: 2024-06-30 -> 2024-09-30
+    utilizavel_desde_ON: 2024-08-14 -> 2024-12-16
+    idade_ON: 243 -> 151
+
+-- BR_CVM_080152 2022-08 mensal: me_documental None -> None | razão None | série None | causa None -> None
+   ON: emitidas 2814666.0 (ITR 119936 v1, entrega 2022-08-15) -> 2814666.0 (ITR 119936 v1, entrega 2022-08-15) | tes 0.0 -> 0.0 | q 2814666.0 -> 2814666.0
+   PN: emitidas 1000.0 (ITR 119936 v1, entrega 2022-08-15) -> 1000.0 (ITR 115867 v2, entrega 2022-05-27) | tes 0.0 -> 0.0 | q 0.0 -> 0.0
+    recon_anterior_PN: True -> False
+    recon_categoria_PN: concordancia_positiva -> divergencia
+    anchor_afetada_por_exclusao_PN: False -> True
+    evidencia_exclusao_PN: None -> contemporanea
+    idade_doc_max_dias: 62 -> 153
+    recon_status_PN: reconciliada -> nao_reconciliada
+    ref_PN: 2022-06-30 -> 2022-03-31
+    ref_efetiva_PN: 2022-06-30 -> 2022-03-31
+    utilizavel_desde_PN: 2022-08-15 -> 2022-05-27
+    idade_PN: 62 -> 153
+
+-- BR_CVM_080152 2022-09 mensal: me_documental None -> None | razão None | série None | causa None -> None
+   ON: emitidas 2814666.0 (ITR 119936 v1, entrega 2022-08-15) -> 2814666.0 (ITR 119936 v1, entrega 2022-08-15) | tes 0.0 -> 0.0 | q 2814666.0 -> 2814666.0
+   PN: emitidas 1000.0 (ITR 119936 v1, entrega 2022-08-15) -> 1000.0 (ITR 115867 v2, entrega 2022-05-27) | tes 0.0 -> 0.0 | q 0.0 -> 0.0
+    recon_anterior_PN: True -> False
+    recon_categoria_PN: concordancia_positiva -> divergencia
+    anchor_afetada_por_exclusao_PN: False -> True
+    evidencia_exclusao_PN: None -> contemporanea
+    idade_doc_max_dias: 92 -> 183
+    recon_status_PN: reconciliada -> nao_reconciliada
+    ref_PN: 2022-06-30 -> 2022-03-31
+    ref_efetiva_PN: 2022-06-30 -> 2022-03-31
+    utilizavel_desde_PN: 2022-08-15 -> 2022-05-27
+    idade_PN: 92 -> 183
+
+-- BR_CVM_080152 2022-10 mensal: me_documental None -> None | razão None | série None | causa None -> None
+   ON: emitidas 2814666.0 (ITR 119936 v1, entrega 2022-08-15) -> 2814666.0 (ITR 119936 v1, entrega 2022-08-15) | tes 0.0 -> 0.0 | q 2814666.0 -> 2814666.0
+   PN: emitidas 1000.0 (ITR 119936 v1, entrega 2022-08-15) -> 1000.0 (ITR 115867 v2, entrega 2022-05-27) | tes 0.0 -> 0.0 | q 0.0 -> 0.0
+    recon_anterior_PN: True -> False
+    recon_categoria_PN: concordancia_positiva -> divergencia
+    anchor_afetada_por_exclusao_PN: False -> True
+    evidencia_exclusao_PN: None -> contemporanea
+    idade_doc_max_dias: 123 -> 214
+    recon_status_PN: reconciliada -> nao_reconciliada
+    ref_PN: 2022-06-30 -> 2022-03-31
+    ref_efetiva_PN: 2022-06-30 -> 2022-03-31
+    utilizavel_desde_PN: 2022-08-15 -> 2022-05-27
+    idade_PN: 123 -> 214
+
+### 3. NA
+NA novas: 0
+shape: (0, 6)
+┌────────────┬─────────┬────────────┬───────────────┬─────────────────┬───────────────────┐
+│ company_id ┆ ano_mes ┆ finalidade ┆ me_documental ┆ causa_sem_valor ┆ causa_sem_valor_t │
+│ ---        ┆ ---     ┆ ---        ┆ ---           ┆ ---             ┆ ---               │
+│ str        ┆ str     ┆ str        ┆ f64           ┆ str             ┆ str               │
+╞════════════╪═════════╪════════════╪═══════════════╪═════════════════╪═══════════════════╡
+└────────────┴─────────┴────────────┴───────────────┴─────────────────┴───────────────────┘
+NA que somem: 0
+shape: (0, 5)
+┌────────────┬─────────┬────────────┬─────────────────┬─────────────────┐
+│ company_id ┆ ano_mes ┆ finalidade ┆ causa_sem_valor ┆ me_documental_t │
+│ ---        ┆ ---     ┆ ---        ┆ ---             ┆ ---             │
+│ str        ┆ str     ┆ str        ┆ str             ┆ f64             │
+╞════════════╪═════════╪════════════╪═════════════════╪═════════════════╡
+└────────────┴─────────┴────────────┴─────────────────┴─────────────────┘
+
+### 4. alertas, limite 2.0
+mensal: antes 919 | depois 919 | somem [] | novos []
+formação: antes 83 | depois 83 | somem [] | novos []
+
+alerta por linha que muda (razão me_documental / série, antes -> depois):
+  BR_CVM_016705 2023-10 mensal: 1.0 -> 1.0
+  BR_CVM_016705 2023-11 mensal: 1.0 -> 1.0
+  BR_CVM_027626 2025-02 mensal: 0.0051 -> 0.0
+  BR_CVM_080152 2022-08 mensal: None -> None
+  BR_CVM_080152 2022-09 mensal: None -> None
+  BR_CVM_080152 2022-10 mensal: None -> None

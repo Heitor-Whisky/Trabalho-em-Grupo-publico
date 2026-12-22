@@ -1,0 +1,2 @@
+[conferir 18:00:33] memória do script 4.15 GB acima do teto de 4.0 GB: encerrando
+[conferir] fim: código 4, pico 4.15 GB (teto 4.0 GB), 62.8 s
