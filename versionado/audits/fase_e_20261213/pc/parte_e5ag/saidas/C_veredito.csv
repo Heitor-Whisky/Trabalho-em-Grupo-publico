@@ -1,0 +1,2 @@
+item,company_id,especie,linhas,n_linhas,doc_usado,quantidade_usada,doc_vizinho,quantidade_vizinho,razao,veredito,prova_entregue_ate_a_data,observacao
+C,BR_CVM_012572,ON,dezembro_formacao 2019-12,1,ITR 93340 v2 (2020-03-31),25409000,FRE 83278 e 92923,3171489,8.0117,não decidida,,"não é erro de um dígito: os ITRs 95637 e 98062 e a DFP 100718 repetem 25409000 e os FRE repetem 3171489; o PN bate (50,41 mi); nenhum evento"

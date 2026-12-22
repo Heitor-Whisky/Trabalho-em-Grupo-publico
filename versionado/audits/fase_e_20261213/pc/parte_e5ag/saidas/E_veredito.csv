@@ -1,0 +1,2 @@
+item,company_id,especie,linhas,n_linhas,doc_usado,quantidade_usada,doc_vizinho,quantidade_vizinho,razao,veredito,prova_entregue_ate_a_data,observacao
+E,BR_CVM_021180,ON,mensal 2023-09,1,DFP 131109 v2 (data_ref_efetiva 2023-09-22),2656000,FRE 130908 (2023-09-06),2655569,1.00016,"muda o valor em 0,016%",,com a data efetiva em 2022-12-31 a linha usaria o FRE 130908; diferença de 431 ações. A linha 2023-03 tem o mesmo mecanismo com a v1 124791 (data efetiva 2023-03-29) e a mesma diferença

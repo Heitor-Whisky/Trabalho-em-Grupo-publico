@@ -1,0 +1,2 @@
+item,company_id,especie,linhas,n_linhas,doc_usado,quantidade_usada,doc_vizinho,quantidade_vizinho,razao,veredito,prova_entregue_ate_a_data,observacao
+D,BR_CVM_020931,ON e PN,mensal 2013-11 e 2013-12 (tesouraria),4,ITR 32740 v1,tesouraria 0,,,,certa,,"entregue em 2013-11-13, depois de 2013-10-31; a linha 2013-10 ainda usa o ITR 30701 (tesouraria 3815700); a primeira linha que usa 32740 é a de 2013-11"

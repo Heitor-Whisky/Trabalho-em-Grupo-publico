@@ -1,0 +1,7 @@
+item,company_id,especie,linhas,n_linhas,doc_usado,quantidade_usada,doc_vizinho,quantidade_vizinho,razao,veredito,prova_entregue_ate_a_data,observacao
+B,BR_CVM_020028,ON,mensal 2010-11..2011-04 e dezembro_formacao 2010-12,7,FRE 1812 / 3836 / 4519,1500000,FRE 8410,51500000,0.0291,errada,ver item A,mesmo caso do item A
+B,BR_CVM_021180,ON,mensal 2010-08..2010-12,5,FRE 2259 / 3264 / 3623,671784,FRE 3899 (2010-12-20),168877126,0.004,"NA (estado indeterminado, me nulo)",,nenhuma linha tem valor errado: as cinco ficam NA; 671784 é o aumento de 2009-06-16 no 17.2 do FRE 5863
+B,BR_CVM_022365,ON,nenhuma,0,FRE 5396 a 23105,10401002,,,,não usados,,esses FRE não estão na tabela de emitidas do pacote; nenhuma linha os usa
+B,BR_CVM_022365,ON,mensal 2011-03..2013-04 e dezembro_formacao 2011-12,27,FRE 4734 + aumento de 2011-03-02,196466888,FRE 28444 (2013-05-28),265806905,0.7391,não decidida,,"a diferença é exatamente 69340017, o aumento de 2011-02-07 que só apareceu no 17.2 em 2014-12-23; questão de data de divulgação, não do erro de 10,4 mi"
+B,BR_CVM_004537,ON,mensal 2020-06,1,ITR 94518 v1 (tesouraria),582361,ITR 94671 v2 (entregue 2020-07-09),23100,25.21,errada,nenhuma até 2020-06-30,"circulação 7592052 contra 8151313 nos meses vizinhos (-6,9%)"
+B,BR_CVM_004537,PN,mensal 2020-06,1,ITR 94518 v1 (tesouraria),7350361,ITR 94671 v2,297600,,NA (estado indeterminado),,a linha PN já sai NA

@@ -1,0 +1,5 @@
+item,company_id,especie,linhas,n_linhas,doc_usado,quantidade_usada,doc_vizinho,quantidade_vizinho,razao,veredito,prova_entregue_ate_a_data,observacao
+F,BR_CVM_016101,ON,mensal 2025-05,1,FRE 148981 (2025-05-30),115936297,"ITR 147900 (2025-03-31, entregue 2025-05-15)",134576000,0.8615,errada,ITR 147900,"quantidade anterior ao grupamento 20:1 (ex 2025-06-16), usada antes dele: base coerente; o número está desatualizado"
+F,BR_CVM_016101,ON,mensal 2025-03..2025-04,2,FRE 144144 / 146498,115936297,ITR 147900,134576000,0.8615,errada,nenhuma até a data (ITR entregue 2025-05-15),mesmo número antigo
+F,BR_CVM_016101,ON,mensal 2025-06..2025-07,2,FRE 149426 / 149978,6728781,ITR 151419,6729000,1.0,certa,,o grupamento é aplicado uma vez; o defeito do E5y (aplicado duas vezes) não aparece na e5af
+F,BR_CVM_016101,ON,mensal 2024-09,1,FRE 141366,89443291,ITR 143194 (entregue 2024-11-13),115936000,0.7715,não decidida,nenhuma até a data,o aumento entrou entre 2024-08-22 e 2024-09-30

@@ -1,0 +1,2 @@
+company_id,especie,doc_id,tipo_doc,versao,base,data_ref,data_pub,emitidas,doc_ant,base_ant,em_ant,doc_seg,base_seg,em_seg,ra,rs,lo,hi,f_ant_seg_eventos,f_ant_seg,sem_evento,concordam,linhas,ini,fim
+BR_CVM_012572,ON,93340,ITR,2,2020-03-31,2020-03-31,2020-05-21,25409000.0,83278,2019-05-13,3171489.0,92923,2020-05-11,3171489.0,8.011694191592655,8.011694191592655,2019-05-13,2020-05-11,,1.0,true,true,1,2019-12,2019-12
