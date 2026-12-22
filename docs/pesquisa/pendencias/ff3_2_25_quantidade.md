@@ -42,6 +42,13 @@ Leitura em `pc/parte_ff3_documentos_baixados` (privado). Entraram 71 movimentos 
 - **Eventos que ficaram fora:** 019569 (a razão de 35 só está no FRE, e a ON da GOL não vale o preço da PN: ver a fração do estatuto, 1/35), 008192 (a ata de 28/04/2017 não dá a data ex), 002437 e 014460 (bonificação em outro papel).
 - **004723 06 e 07/2022, corrigida pela conversão curada:** 124.040 ON + 248.079 PN = 372.119, vezes 5 = 1.860.595 ON; o aumento de 25/07/2022 leva a 3.720.971, o do ITR de 30/06/2022.
 
+## Prova `_r36` do PR 135 (22/12/2026)
+
+- **Corrigido depois dela, à espera da `_r37`:** 020346 (o FRE registra o mesmo aumento em 24/03 e 20/06/2016; mesma regra na 021636), 015458 de 2017-07 a 2019-02 (total do ato levado pela conversão), 006505 2013-12 e 011258 de 2016-08 a 2017-02 (descartes), 019100 2016-04 (conversão antes do grupamento).
+- **Conversão e evento na mesma data:** das 24 conversões, só 006505 e 019100. Na 006505 a quantidade convertida é a de depois do desdobramento, e o evento vem antes; na 019100 as PN também são grupadas, e a conversão vem na véspera.
+- **016861, 22/09/2022:** aumento de tamanho parecido com o de 22/12/2021, mas outro: o FRE parte do capital que já traz o primeiro. Fica.
+- **080152, conversão no 1º trimestre de 2022, ABERTA:** a DFP de 2021 traz 938.223 ON e 1.876.444 PN, e o ITR de 03/2022, 2.814.666 ON e 1 PN, com o mesmo total. A data da conversão não está nos documentos lidos (fato relevante 929905, de 30/12/2021, não baixado). A PN sai como 1.000 porque o "1" é lido em milhares; o efeito no valor é desprezível.
+
 ## PR 134: emitidas e tesouraria de documentos diferentes (21/12/2026)
 
 - **011312 (item M2 da revisão do PR 129) e o mesmo erro nas outras companhias.** A medição E5ab (branch `claude/fase-e-medicoes-20261213`, `versionado/audits/fase_e_20261213/pc/parte_e5ab`) achou 150 linhas de 42 companhias em que só um dos dois documentos já mostra as ações novas em tesouraria (011312 ON, +11,1%; 006211 ON, +1,1%) ou o cancelamento de ações em tesouraria (40 companhias, de −1% a −11,3%). Decidido (cartão do Heitor de 21/12/2026 23:48 UTC, "Corrigir, com a data da prova"): vale a posição seguinte de tesouraria quando ela muda o mesmo que as emitidas (`TESOURARIA_DA_SERIE_DAS_EMITIDAS`).
