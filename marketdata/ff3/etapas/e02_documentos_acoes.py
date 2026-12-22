@@ -1289,15 +1289,16 @@ import comum as _cm_b2  # noqa: E402
 
 
 LIVRADO = {"livrado_do_documento": pl.String, "livrado_ln_razao": pl.Float64, "livrado_para_leitura": pl.String}
-_LIVRADOS = []                       # registro dos documentos que a regra livra, por passada e corte (acoes_docs_livrados_triagem)
-ESQUEMA_LIVRADOS = {"passada": pl.String, "corte": pl.Date, "company_id": pl.String, "especie": pl.String, "tipo_doc": pl.String, "doc_id": pl.String, "versao": pl.Int64,
+_LIVRADOS = []                       # registro dos documentos que a regra livra, por corte (acoes_docs_livrados_triagem)
+ESQUEMA_LIVRADOS = {"corte": pl.Date, "company_id": pl.String, "especie": pl.String, "tipo_doc": pl.String, "doc_id": pl.String, "versao": pl.Int64,
                     "data_ref_efetiva": pl.Date, "data_pub": pl.Date, "emitidas": pl.Float64, "vizinho_restante": pl.String, "ln_razao_restante": pl.Float64, **LIVRADO}
 
 
-def _sem_balanco_antigo(g, i, rp, rn, ev_tipo, primeira):
+def _sem_balanco_antigo(g, i, rp, rn, ev_tipo):
     """marketdata (fase E, E5av; chave REAPRESENTACAO_ANTIGA_NAO_CONDENA; cartão do pesquisador de 22/12/2026, "Não pode, em nenhuma companhia"): o ITR/DFP reapresentado
     (versao > 1) com referência anterior à do documento julgado é o balanço de uma data antiga e não o condena. Refaz o julgamento do documento já condenado sem ele, contra
-    o outro vizinho (desvio > x50); só livra documento, nunca descarta outro. O livrado guarda quem deixou de condená-lo e a razão (ln) e vai para leitura quando não sobra
+    o outro vizinho (desvio > x50); só livra documento, nunca descarta outro, e por isso vale só na
+    triagem final: o FRE que caiu na primeira passada não serve de comparação para a quantidade impossível (011215, FRE 105171). O livrado guarda quem deixou de condená-lo e a razão (ln) e vai para leitura quando não sobra
     vizinho que o julgue ou quando a razão é de mil vezes (0,5%), que é a do erro de unidade. Devolve (descartado, evidencia, (documento, ln da razão, causa da leitura))."""
     refs = g["data_ref_efetiva"]
     velho = lambda j: g["tipo_doc"][j] in ("ITR", "DFP") and g["versao"][j] > 1 and None not in (refs[i], refs[j]) and refs[j] < refs[i]
@@ -1311,7 +1312,7 @@ def _sem_balanco_antigo(g, i, rp, rn, ev_tipo, primeira):
     razao = max((r_ for _, r_, _v in fora), key=abs)
     causas = (["sem_outro_vizinho"] if not resto else []) + (["razao_de_mil"] if any(abs(abs(r_) - math.log(1000)) <= 0.005 for _, r_, _v in fora) else [])
     livre = (" | ".join(nome(j) for j, _r, _v in fora), razao, "+".join(causas) or None)
-    _LIVRADOS.append(("primeira" if primeira else "final", _CORTE_ATUAL, *(g[k][i] for k in ("company_id", "especie", "tipo_doc")), str(g["doc_id"][i]), g["versao"][i], refs[i],
+    _LIVRADOS.append((_CORTE_ATUAL, *(g[k][i] for k in ("company_id", "especie", "tipo_doc")), str(g["doc_id"][i]), g["versao"][i], refs[i],
                       g["data_pub"][i], g["emitidas"][i], nome(resto[0][0]) if resto else None, resto[0][1] if resto else None, *livre))
     return False, "nenhuma", livre
 
@@ -1363,8 +1364,8 @@ def triagem(emit, ev, primeira=False):
             livre = ()
             if _cm_b2.REAPRESENTACAO_ANTIGA_NAO_CONDENA:
                 livre = (None, None, None)
-                if flag:
-                    flag, ev_tipo, livre = _sem_balanco_antigo(g, i, rp, rn, ev_tipo, primeira)
+                if flag and not primeira:             # E5aw (011215): na primeira passada o livrado viraria a régua da quantidade impossível e condenaria outros
+                    flag, ev_tipo, livre = _sem_balanco_antigo(g, i, rp, rn, ev_tipo)
             res.append((cid, esp, g["doc_id"][i], g["versao"][i], g["tipo_doc"][i], flag, ev_tipo, rp, rn, *livre))
     r = pl.DataFrame(res, schema=["company_id", "especie", "doc_id", "versao", "tipo_doc", "descartado_por_inconsistencia", "evidencia_exclusao", "ln_razao_anterior", "ln_razao_proximo"]
                      + (list(LIVRADO) if _cm_b2.REAPRESENTACAO_ANTIGA_NAO_CONDENA else []), orient="row", schema_overrides=LIVRADO if _cm_b2.REAPRESENTACAO_ANTIGA_NAO_CONDENA else None,
@@ -3060,8 +3061,8 @@ def main():
                 E.gravar(pl.DataFrame(_SO_CORTE, schema={"company_id": pl.String, "corte": pl.Date, "doc_id": pl.String, "versao": pl.Int64,
                                                          "data_informacao_posterior": pl.Date}).sort("company_id", "corte", "doc_id", nulls_last=True),
                          "acoes_docs_fre_mantido_so_pela_principal")
-            if _cm.REAPRESENTACAO_ANTIGA_NAO_CONDENA:                     # fase E (E5av): documentos que a triagem deixou de descartar, por passada e corte
-                liv_ = pl.DataFrame(_LIVRADOS, schema=ESQUEMA_LIVRADOS, orient="row").unique().sort(*list(ESQUEMA_LIVRADOS)[:7], nulls_last=True)
+            if _cm.REAPRESENTACAO_ANTIGA_NAO_CONDENA:                     # fase E (E5av): documentos que a triagem deixou de descartar, por corte
+                liv_ = pl.DataFrame(_LIVRADOS, schema=ESQUEMA_LIVRADOS, orient="row").unique().sort(*list(ESQUEMA_LIVRADOS)[:6], nulls_last=True)
                 E.gravar(liv_, "acoes_docs_livrados_triagem")
                 print("triagem: documentos livrados do balanço antigo reapresentado:", liv_.select("company_id", "especie", "doc_id", "versao").n_unique(), "| para leitura:",
                       liv_.filter(pl.col("livrado_para_leitura").is_not_null()).select("company_id", "especie", "doc_id", "versao").n_unique())

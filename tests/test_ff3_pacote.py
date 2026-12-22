@@ -1045,7 +1045,9 @@ def test_e02_balanco_antigo_reapresentado_nao_condena_documento_novo(tmp_path, m
         assert ("livrado_do_documento" in r.columns) == chave
         if chave:
             livres[:] = r.select("doc_id", "livrado_do_documento", "livrado_ln_razao", "livrado_para_leitura", "ln_razao_anterior").filter(pl.col("livrado_do_documento").is_not_null()).rows()
-            assert [x[5] for x in pac._LIVRADOS] == [x[0] for x in livres]
+            assert [x[4] for x in pac._LIVRADOS] == [x[0] for x in livres]
+            # E5aw (011215): na primeira passada, que escolhe os FRE de comparação da quantidade impossível, a regra não vale
+            assert all(pac.triagem(emit, ev, primeira=True).filter(pl.col("doc_id") == x[0])["descartado_por_inconsistencia"].item() for x in livres)
         return list(zip(r["descartado_por_inconsistencia"], r["evidencia_exclusao"]))
 
     livres = []
