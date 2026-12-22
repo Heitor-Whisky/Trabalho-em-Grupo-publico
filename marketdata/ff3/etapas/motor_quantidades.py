@@ -18,6 +18,7 @@ from bisect import bisect_right
 from datetime import date, timedelta
 
 EPS = 1e-9
+DIAS_MESMO_ATO, FOLGA_MESMO_ATO = 10, 0.01       # marketdata: chave EVENTO_DE_CLASSE_UMA_VEZ
 
 
 def especie_da_classe(c):
@@ -26,6 +27,7 @@ def especie_da_classe(c):
 
 class Empresa:
     """Dados de ações de uma empresa já organizados por data (listas ordenadas)."""
+    evento_uma_vez = False                       # marketdata: chave EVENTO_DE_CLASSE_UMA_VEZ (o e04 liga)
 
     def __init__(self, eventos, fluxos, conversoes, acrescimos, classes_docs):
         # eventos: lista (data, classe, razao, comprovado_em) ordenada; fluxos: lista (data, especie, delta, comprovado_em) ; conversoes: lista (vigencia, cls_origem, cls_destino, k|None, q_convertida|None, comprovado_em|None); q_convertida = conversão PARCIAL (voluntária: só essa quantidade migra)
@@ -83,16 +85,36 @@ class Empresa:
         return sorted(out, key=lambda x: (x[0], x[1]))
 
 
+def um_por_ato(acoes, st, info):
+    """marketdata (fase E, E5ah; chave EVENTO_DE_CLASSE_UMA_VEZ; 021636, grupamento de 10 para 1 de 22/11/2018 registrado na PN e na unit): sem a divisão da PN em classes, o
+    evento de uma classe multiplica a espécie inteira; o mesmo ato registrado noutra classe (data ex a até 10 dias, razão igual a 1%) a multiplicaria de novo. Fica o primeiro."""
+    out, inteiros = [], []
+    for x in acoes:
+        t, _, tipo, dados = x
+        if tipo == "evento" and (dados[0] == "PN" or dados[0] not in st):
+            c, rz = dados
+            if any(c != c2 and (c not in st or c2 not in st) and (t - t2).days <= DIAS_MESMO_ATO and abs(rz / rz2 - 1) <= FOLGA_MESMO_ATO
+                   for (t2, c2, rz2) in inteiros):
+                info["n_eventos_repetidos"] += 1
+                continue
+            inteiros.append((t, c, rz))
+        out.append(x)
+    return out
+
+
 def projetar(emp, especie, q0, r, d, a, kind="emit", transf_in=None, prova=None):
     """Projeta q0 (quantidade da ESPÉCIE na data de referência r) até d. Retorna (estado_por_classe, info).
     kind: 'emit' (emitidas) ou 'tes' (tesouraria: só eventos e conversões). transf_in: dict (data, classe_destino) -> quantidade recebida de outra espécie (já multiplicada por k)."""
-    info = {"evento_classe_sem_divisao": False, "pn_aumento_rateado": False, "indeterminado": False, "n_eventos": 0, "n_fluxos": 0, "n_conversoes": 0, "saidas": [], "nao_comprovados": []}
+    info = {"evento_classe_sem_divisao": False, "pn_aumento_rateado": False, "indeterminado": False, "n_eventos": 0, "n_fluxos": 0, "n_conversoes": 0, "saidas": [], "nao_comprovados": [], "n_eventos_repetidos": 0}
     pesos, sem_div = emp.pesos_classe(especie, r, a)
     st = {c: q0 * w for c, w in pesos.items()}
     if r == d:
         return st, info
+    acoes = emp.acoes_no_intervalo(especie, min(r, d), max(r, d), kind, prova, info["nao_comprovados"])
+    if emp.evento_uma_vez and especie == "PN":
+        acoes = um_por_ato(acoes, st, info)
     if r < d:
-        for (t, _, tipo, dados) in emp.acoes_no_intervalo(especie, r, d, kind, prova, info["nao_comprovados"]):
+        for (t, _, tipo, dados) in acoes:
             if tipo == "evento":
                 c, rz = dados
                 if c == especie or (c == "PN" and especie == "PN"):
@@ -154,7 +176,7 @@ def projetar(emp, especie, q0, r, d, a, kind="emit", transf_in=None, prova=None)
                         st[cd_] = st.get(cd_, 0.0) + rec
     else:
         # projeção para trás: âncora depois de d
-        for (t, _, tipo, dados) in reversed(emp.acoes_no_intervalo(especie, d, r, kind, prova, info["nao_comprovados"])):
+        for (t, _, tipo, dados) in reversed(acoes):
             if tipo == "evento":
                 c, rz = dados
                 if c == especie or (c == "PN" and especie == "PN") or c in st:
