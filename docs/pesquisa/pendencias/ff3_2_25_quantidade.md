@@ -87,7 +87,11 @@ Leitura em `pc/parte_ff3_documentos_baixados` (privado). Entraram 71 movimentos 
 - **Diferenças legítimas:** 011975, 016632 e 014133. A PN da 006173 fica NA de 11/2011 a 02/2012, por tesouraria sem posição confirmada.
 - **009989, 12/2014 a 03/2020 (`quantidades_curadas`):** a cadeia usava o FRE de 10/2013 até o ITR de 03/2020. Três atos dão o total: 991.541.636 ON e 150.588.206 PN (02/12/2014), 1.142.129.842 ON depois da conversão (16/12/2014) e 1.353.832.578 ON (15/12/2015). O grupamento de 20 para 1 leva ao ITR de 2020. Faltam a data do aumento de 2013-2014 (210.678.322 ON) e a da homologação do aumento de 2015 (ato 492818): até lá, 2013-2014 (total 22,6% abaixo do que a ata de 02/12/2014 mostra) segue com o total anterior, como antes do PR, e 09 a 11/2015 passa de NA a valor com marca (`mudanca_sem_data_data_prova`, `quantidade_comprovada_completa` falsa), porque o aumento de 18,5% fica abaixo do limite de 20%. Antes de a 2.25 valer: ler os atos 403188, 407167, 411920, 414209, 414886 e 492818; sem data provada, NA com causa (revisão do PR 137, A1).
 - **019100:** aumentos de 19/12/2019 e 06/01/2020 com os avisos aos acionistas (728658 e 728760).
-- **Aberto antes de a 2.25 valer:** 027740, formação de 12/2017 NA por falta do ato.
+- **Prova:** `_r44` (`pc/parte_ff3_v2_25_r44` do branch `claude/project-thread-nw6ypo`), a partir da `_e5ak` da fase E: 297 linhas em 20 companhias mudam, e as NA caem de 42 para 23.
+- **ABERTAS, a corrigir no PR seguinte, antes de a 2.25 valer** (atos lidos em `pc/parte_ff3_leituras_t` e `parte_ff3_leituras_u`):
+  - **021636, 08 a 12/2011:** a leitura corrigida do FRE 11417 (24/08/2011) traz 146.813.876 ON, com 53.108.330 ainda em subscrição. O certo é 93.705.546 ON e 49.075.491 PN em 08 e 09/2011 (IPE 305315). A RCA de 25/10/2011 homologou só parte: o integralizado passa a 146.520.757 ON (FRE 14026, que dá 52.815.211 novas; o aviso IPE 307500 dá 52.817.511).
+  - **027740:** 10/2017 e 11/2017 contam 932.905.407 ON antes da homologação de 21/12/2017. Nessa data a conversão das debêntures leva a 2.665.444.020 ON (IPE 591344); hoje a linha de 12/2017 fica NA e a série só mostra esse total em 01/2018.
+  - **009989:** as ações do aumento de 2014 negociam desde 28/03/2014 (IPE 414209), e a linha segue com o total anterior até 11/2014. A quantidade de cada espécie nesses meses não está escrita em documento. O IPE 492818 (26/11/2015) já mostra 1.353.832.578 ON, sem a data da homologação.
 
 ## PR 138: leituras de emitidas que faltavam (22/12/2026)
 
