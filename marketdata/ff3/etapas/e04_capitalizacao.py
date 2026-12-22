@@ -562,7 +562,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     fc_hom.setdefault(ch_[:2], []).append((ch_[2], ent_, float(r["quantidade_documento_especie"])))
                 if r["efeito"] == "confere":
                     doc_ok.setdefault(ch_, []).append((ent_, float(r["delta_fre"])))
-                    # "data_das_acoes" (cartão de 13/12/2026, "Contar desde a entrega"): liquidação da oferta ou entrega das ações escrita no documento; sem ela, a do documento
+                    # "data_das_acoes" (cartão de 13/12/2026, "Contar desde a entrega"): primeiro pregão das ações novas escrito no documento, ou a liquidação; sem ela, a do documento
                     homol.setdefault(ch_[0], {})[ch_[1:]] = date.fromisoformat(r["data_das_acoes"]) if r.get("data_das_acoes") else ent_
                     if r.get("data_das_acoes"):
                         homol_base.setdefault(ch_[0], set()).add(ch_[1:])
