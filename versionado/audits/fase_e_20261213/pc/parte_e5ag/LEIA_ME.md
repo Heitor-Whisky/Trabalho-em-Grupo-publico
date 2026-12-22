@@ -4,43 +4,60 @@ Esta parte só lê a saída `C:/motor_execucoes/ff3_pacote_v2_25_e5af`. Não hou
 
 Os scripts estão em `scripts/` e rodaram por `python -m marketdata conferir --teto 4` (`rodar.sh`). A primeira versão de `e5ag_ler.py` passou de 4 GB e foi refeita com junção por data; a versão final ficou em 0,54 GB.
 
-Os veredictos estão em `saidas/<item>_veredito*.csv`, com as mesmas colunas em todos: documento usado, quantidade, vizinho, quantidade do vizinho, razão, veredito e prova entregue até a data. As tabelas brutas de cada leitura estão ao lado e os logs em `logs/`.
+A quarta leitura (`e5ag_ler4.py`) veio da revisão. Ela refaz a varredura do item B, lista os saltos do item A e lê os fluxos de 025399 e 013765.
+
+Os veredictos estão em `saidas/<item>_veredito*.csv`, com as mesmas colunas em todos: documento usado, quantidade, vizinho, quantidade do vizinho, razão, veredito e prova entregue até a data. As tabelas brutas de cada leitura estão ao lado e os logs em `logs/`. As contagens são de linhas×espécie.
 
 ## Critério
 
-Uma linha está **errada** quando a quantidade dela difere da dos documentos vizinhos (ITR/DFP ou FRE, antes e depois, na mesma base) e esses vizinhos concordam entre si.
+Uma linha está **errada** em dois casos:
 
-A **prova** é um documento entregue até a data da linha que traga o número dos vizinhos. Sem essa prova, a regra do projeto deixa a linha NA.
+- a quantidade difere da dos documentos vizinhos (ITR/DFP ou FRE, antes e depois, na mesma base), e esses vizinhos concordam entre si;
+- ou ela faz um salto de mais de 20%, sem evento no ledger, que depois volta.
+
+A **prova** é um documento entregue até a data da linha que traga o número certo. Sem essa prova, a regra do projeto deixa a linha NA.
+
+Os saltos sem evento das 7 companhias estão em `A_saltos_sem_evento.csv` (28 linhas×espécie). Só os que voltam foram julgados.
 
 ## A. Versões do RAD sem balanço que decida
 
-São 7 companhias. Foram examinadas as 43 linhas que a _r27f não marcou como melhora, e mais as que saíram fora dos vizinhos na e5af.
-
-**Erradas: 21 linhas×espécie.**
+**Erradas: 25 linhas×espécie.** 11 têm prova entregue até a data; 14 ficam NA.
 
 | Companhia | Linhas | O que está errado | Prova até a data |
 |---|---|---|---|
-| 013765 ON | 2010-08 a 10 (3) | FRE 2243 traz 483.000 ações; o FRE 3485 traz 115,92 mi (240 vezes mais). O FRE 2243 está marcado `descartado_por_inconsistencia` e mesmo assim é usado. | Nenhuma; ficam NA. |
-| 021636 ON/PN | formação 2020-12 e 2021-03 (4) | FRE 100847 traz 207,0 / 68,4 mi; os ITRs antes e depois trazem 31,35 / 10,37 mi (razão 6,6). | ITR 98348 |
-| 021636 PN | 2020-03 a 05 (3) | 873.950 em vez de 8.739.200. O ledger tem o grupamento PN de 22/11/2018 duas vezes (0,100003 e 0,1), e ele é aplicado duas vezes. | Nenhuma até a data, mas o defeito é mecânico: o próprio FRE com um único evento dá o valor certo. |
-| 020028 ON | 2010-11 a 2011-04 e formação 2010-12 (7) | 1,5 mi em vez de 51,5 mi. | Só a formação tem prova: FRE 8410, entregue antes de 30/06/2011. As mensais ficam NA. |
-| 025399 ON | 2021-01 a 04 (4) | 163,66 mi; a DFP 2020 traz 238,66 mi. O FRE não foi atualizado, e o motor o prefere porque a base dele é mais nova. | 2021-03 e 2021-04: DFP 102369 (entregue 29/03/2021). 2021-01 e 2021-02 ficam NA. |
+| 021636 ON/PN | 2011-03 e 04 (4) | Os FRE 5763 e 6620 trazem 362.098 / 724.196; antes e depois são 93,0 / 47,7 mi. É um salto que volta. | FRE 4505 |
+| 021636 ON/PN | formação 2020-12 e 2021-03 (4) | O FRE 100847 traz 207,0 / 68,4 mi; os ITRs trazem 31,35 / 10,37 mi (razão 6,6). O salto volta em 2021-05. | ITR 98348 |
+| 021636 ON/PN | 2021-04 (2) | O FRE 102792 traz o mesmo número. Ele está marcado como descartado e mesmo assim é usado. | Nenhuma: o aumento para 50,85 mi pode ter ocorrido em abril. Ficam NA. |
+| 021636 PN | 2020-03 a 05 (3) | 873.950 contra 10,37 mi do ITR. São dois defeitos, descritos abaixo da tabela. | Nenhuma. Ficam NA. |
+| 020028 ON | 2010-11 a 2011-04 e formação 2010-12 (7) | 1,5 mi em vez de 51,5 mi: falta um dígito. | Só a formação tem prova: FRE 8410. As 6 mensais ficam NA. |
+| 025399 ON | 2020-12 a 2021-04 (5) | 163,66 mi em vez de 238,66 mi. O aumento de 75 mi é de 15/12/2020; o FRE não foi atualizado, e o motor o prefere porque a base dele é mais nova que a da DFP. | 2021-03 e 04: DFP 102369 (entregue 29/03/2021). 2020-12, 2021-01 e 02 ficam NA. |
 
-**Quantidade certa, diferença vem de outro lugar.**
+Os dois defeitos de 021636 PN em 2020-03 a 05:
 
-- 013854 (4 linhas, razão 10 contra a camada): o grupamento 10:1 tem ex 28/12/2015, antes das datas das linhas, e os FRE vizinhos concordam.
-- 011320 (12 linhas, razão 0,68 contra a camada): todos os FRE e o ITR 11194 concordam.
-- 025399 de 2024-11 a 2025-02 (4 linhas): concordam com os vizinhos.
-- 020060 de 2014-07 e 08 (2 linhas):
+- O ledger tem o grupamento PN de 22/11/2018 duas vezes (0,100003 e 0,1). Os 87.392.001 do FRE são divididos por 100, e não por 10.
+- Mesmo com um só evento, o FRE daria 8,74 mi contra 10,37 mi do ITR, porque houve uma conversão de 1,63 mi de ON em PN. ON mais PN dá 41,72 mi nos dois documentos. Isso também explica o ON 5,2% acima do ITR.
+
+**Não decididas**
+
+- **013765 ON, 2010-08 a 10 (3):** o FRE 2243 traz 483.000, e o FRE 3485 traz 115.920.000.
+  - O segundo número é exatamente 483.000 × 240.
+  - O 17.2 registra esses 115,92 mi como aumento em 05/11/2010.
+  - Pode ser um desdobramento que falta no ledger; nesse caso o FRE 2243 estaria certo na data.
+  - Só há um vizinho, e nenhum segundo documento decide.
+- **020060, 2014-07 e 08 (2):**
   - os 5,44 bi são de capitalização real, o que o grupamento 500:1 de 2015 confirma;
   - a camada ficou com 157,6 mi;
   - nenhum documento decide entre os 5,44 bi e os 4,70 bi do FRE seguinte.
+- **Abaixo de 20%:**
+  - 021636 ON 2020-03 a 05: +5,2%, efeito da conversão;
+  - 020028 2023-01 e 02: exatamente +2 mi de ações;
+  - 020060 2022-09: −3,8%.
 
-**Fora dos vizinhos por menos de 20%, não decididas:** 6 linhas.
+**Quantidade certa, diferença contra a camada vem de outro lugar**
 
-- 021636 ON 2020-03 a 05 (3 linhas): +5,2%.
-- 020028 2023-01 e 02 (2 linhas): exatamente +2 mi de ações.
-- 020060 2022-09 (1 linha): −3,8%.
+- 013854 (8; razão 10): o grupamento 10:1 tem ex 28/12/2015, antes das linhas.
+- 011320 (24; razão 0,68): todos os FRE e o ITR 11194 concordam.
+- 025399 de 2024-11 a 2025-02 (4).
 
 ## B. Emitidas do FRE erradas
 
@@ -50,19 +67,20 @@ São 7 companhias. Foram examinadas as 43 linhas que a _r27f não marcou como me
 - **021180:** os FRE 2259, 3264 e 3623 (671.784) entram em 5 linhas mensais, de 2010-08 a 2010-12. Todas já saem NA (estado indeterminado), então nenhuma tem valor errado.
 - **022365:**
   - Os FRE com 10.401.002 não estão na tabela de emitidas do pacote, e nenhuma linha os usa.
-  - Há outro ponto: 27 linhas, de 2011-03 a 2013-04, trazem 196,47 mi. O FRE de 2013-05 traz 265,81 mi.
-  - A diferença é exatamente o aumento de 07/02/2011 (69.340.017), que só entrou no 17.2 em 23/12/2014. É uma questão de data de divulgação; não foi decidida.
+  - À parte: 27 linhas, de 2011-03 a 2013-04, trazem 196,47 mi. O FRE de 2013-05 traz 265,81 mi.
+  - A diferença é exatamente o aumento de 07/02/2011 (69.340.017), que só entrou no 17.2 em 23/12/2014. Não foi decidido.
 - **004537:**
   - A linha 2020-06 ON usa a tesouraria do ITR 94518 v1 (582.361), e a circulação fica 6,9% abaixo dos meses vizinhos.
   - A v2 (23.100) foi entregue em 09/07/2020, depois da data da linha.
   - A linha PN já sai NA.
 
-**Varredura**
+**Varredura** (`B_varredura_v2.csv`, por companhia×espécie, com aumento de qualquer documento)
 
-- 31 FRE têm o total igual ao último aumento do próprio 17.2.
-- Em só 2 deles o documento anterior e o seguinte concordam em outro número: 015369 PN 85671 e 007510 ON 125252. São 2 companhias, e nenhuma linha usa esses documentos: **0 linhas**.
-- Outros 10 desses FRE são usados por 46 linhas em 9 companhias, mas não têm documento anterior para comparar, então o critério não os decide.
-- O caso conhecido de 021180 escapa da varredura porque o aumento só aparece no 17.2 de um FRE posterior (5863).
+- 550 FRE têm o total igual ao último aumento do 17.2 até a data de referência.
+- Em 2 deles os vizinhos concordam em outro número: o anterior e o seguinte, ou, sem anterior, os dois seguintes.
+- São 2 companhias, 007870 PN (FRE 1424) e 008672 PN (FRE 110516). Os dois documentos entram em 3 linhas, nenhuma NA.
+- **A varredura não recupera o caso conhecido de 021180.** O erro se repete em três FRE seguidos, então o vizinho imediato concorda com o erro.
+- Por isso, 2 documentos e 3 linhas é um piso, não o total. Os 550 candidatos ficam no CSV para leitura.
 
 ## C. Um dígito a mais ou a menos
 
@@ -78,9 +96,11 @@ São 7 companhias. Foram examinadas as 43 linhas que a _r27f não marcou como me
 
 ## E. 021180, DFP 131109 v2
 
-- A data efetiva é 22/09/2023, a data de entrega. A quantidade é igual à da v1: 2.656.000.
-- Isso muda o documento da linha 2023-09: sem essa data, a linha usaria o FRE 130908 (2.655.569).
-- A diferença é de **431 ações (0,016%)**. Não é zero, mas é desprezível.
+**Não é zero: são 431 ações.**
+
+- A data efetiva da v2 é 22/09/2023, a data de entrega. A quantidade é igual à da v1: 2.656.000.
+- Por causa dessa data, a linha 2023-09 ON usa a DFP. Com a data efetiva em 31/12/2022, usaria o FRE 130908 (2.655.569).
+- A diferença é de 0,016%.
 - A linha 2023-03 tem o mesmo mecanismo com a v1, e a mesma diferença.
 
 ## F. 016101, FRE 148981
