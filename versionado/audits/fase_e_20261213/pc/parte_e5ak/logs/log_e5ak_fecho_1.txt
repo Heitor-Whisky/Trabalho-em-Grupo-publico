@@ -1,0 +1,38 @@
+016101, colunas que mudam por mês:
+shape: (3, 3)
+┌─────────┬────────────┬───────────────────────────────────────────────────────────────┐
+│ ano_mes ┆ finalidade ┆ coluna                                                        │
+│ ---     ┆ ---        ┆ ---                                                           │
+│ str     ┆ str        ┆ str                                                           │
+╞═════════╪════════════╪═══════════════════════════════════════════════════════════════╡
+│ 2025-04 ┆ mensal     ┆ anchor_afetada_por_exclusao_ON, doc_ON, evidencia_exclusao_O… │
+│ 2025-05 ┆ mensal     ┆ circ_ON, circ_reconstruida_ON, doc_ON, emitidas_ON, escala_e… │
+│ 2025-06 ┆ mensal     ┆ recon_anterior_ON, recon_categoria_ON, recon_status_ON        │
+└─────────┴────────────┴───────────────────────────────────────────────────────────────┘
+shape: (4, 6)
+┌───────────────┬─────────┬────────────┬────────────────────────────────────┬───────┬──────────────────────┐
+│ company_id    ┆ ano_mes ┆ finalidade ┆ coluna                             ┆ antes ┆ depois               │
+│ ---           ┆ ---     ┆ ---        ┆ ---                                ┆ ---   ┆ ---                  │
+│ str           ┆ str     ┆ str        ┆ str                                ┆ str   ┆ str                  │
+╞═══════════════╪═════════╪════════════╪════════════════════════════════════╪═══════╪══════════════════════╡
+│ BR_CVM_016101 ┆ 2025-04 ┆ mensal     ┆ anchor_afetada_por_exclusao_ON     ┆ false ┆ true                 │
+│ BR_CVM_016101 ┆ 2025-04 ┆ mensal     ┆ evidencia_exclusao_ON              ┆ null  ┆ documental_posterior │
+│ BR_CVM_016101 ┆ 2025-04 ┆ mensal     ┆ leitura_descartada_data_prova      ┆ null  ┆ 2025-05-15           │
+│ BR_CVM_016101 ┆ 2025-04 ┆ mensal     ┆ leitura_descartada_prova_posterior ┆ false ┆ true                 │
+└───────────────┴─────────┴────────────┴────────────────────────────────────┴───────┴──────────────────────┘
+conferencia/linhas/camada__base_diaria.parquet: entradas das 6 companhias E5ai 45478 | E5ak 8392 || total E5ai 98392 | E5ak 58260
+conferencia/linhas/dados__base_mestre_diaria.parquet: entradas das 6 companhias E5ai 45478 | E5ak 8392 || total E5ai 98392 | E5ak 58260
+E5ai contra a 2.24, 6 companhias: linhas 32483, fator_ajuste diferente (exato) 22637
+E5ak contra a 2.24, 6 companhias: linhas 32483, fator_ajuste diferente (exato) 4094
+shape: (3, 8)
+┌───────────────┬─────────┬────────────┬────────┬──────────────────────────┬────────────────────────────┬──────────────┬────────────────────────┐
+│ company_id    ┆ ano_mes ┆ finalidade ┆ tes_PN ┆ tesouraria_data_prova_PN ┆ n_eventos_repetidos_tes_PN ┆ n_eventos_PN ┆ n_eventos_repetidos_PN │
+│ ---           ┆ ---     ┆ ---        ┆ ---    ┆ ---                      ┆ ---                        ┆ ---          ┆ ---                    │
+│ str           ┆ str     ┆ str        ┆ f64    ┆ date                     ┆ i64                        ┆ i64          ┆ i64                    │
+╞═══════════════╪═════════╪════════════╪════════╪══════════════════════════╪════════════════════════════╪══════════════╪════════════════════════╡
+│ BR_CVM_012696 ┆ 2020-08 ┆ mensal     ┆ 0      ┆ null                     ┆ 1                          ┆ 0            ┆ 0                      │
+│ BR_CVM_021490 ┆ 2023-04 ┆ mensal     ┆ 0      ┆ null                     ┆ 1                          ┆ 0            ┆ 0                      │
+│ BR_CVM_021490 ┆ 2024-04 ┆ mensal     ┆ 0      ┆ null                     ┆ 1                          ┆ 0            ┆ 0                      │
+└───────────────┴─────────┴────────────┴────────┴──────────────────────────┴────────────────────────────┴──────────────┴────────────────────────┘
+colunas de tesouraria com data: ['tesouraria_do_itr_da_mesma_data_PN', 'tesouraria_data_prova_PN', 'tes_ref_PN', 'tes_ref_original_PN']
+[conferir] fim: código 0, pico 0.21 GB (teto 4.0 GB), 0.7 s

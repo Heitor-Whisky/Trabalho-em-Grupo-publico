@@ -25,7 +25,10 @@
 - **016101 ON (`saidas/e5ak_016101.csv`):**
   - **05/2025:** o FRE 147220 (115.936.297 ON) dá lugar ao ITR 147900, com referência de 31/03/2025: 134.576.000 ON. A tesouraria é 33.000, e `me_ON` passa de 141.402.022 para 164.142.460. A marca é `evidencia_exclusao_ON = documental_contemporanea`.
   - **04/2025:** o FRE 146498 dá lugar ao FRE 144144, com a mesma quantidade (115.936.297). A marca é `documental_posterior`, com `anchor_afetada_por_exclusao_ON` verdadeiro. `me_ON` não muda.
-  - **04, 05 e 06/2025:** mudam só as colunas de reconciliação (`recon_*`). É o efeito de o 146498 e o 147220 saírem da cadeia.
+  - **Colunas por mês** (`saidas/e5ak_celulas_que_mudam.csv`; `logs/log_e5ak_fecho_1.txt`):
+    - 04/2025: documento e marcas: `doc_ON`, `evidencia_exclusao_ON`, `anchor_afetada_por_exclusao_ON` (de falso para verdadeiro), e a marca da prova, `leitura_descartada_prova_posterior` (de falso para verdadeiro) e `leitura_descartada_data_prova` (de nulo para 15/05/2025).
+    - 05/2025: documento, quantidade e valor, de `doc_ON` e `emitidas_ON` a `me_ON`.
+    - 06/2025: só `recon_anterior_ON`, `recon_categoria_ON` e `recon_status_ON`. É o efeito de o 146498 e o 147220 saírem da cadeia.
 - **011592:** só `mktcap_serie_v2`, em 66 linhas (61 mensais e 5 de dezembro_formacao, de 2018-12 a 2026-11). Saída: `logs/log_e5ak_011592_3.txt`.
 
 | Período | Razão E5ak/E5ai |
@@ -44,7 +47,7 @@ São 51 linhas. Em ON, a marca não passa de zero.
   - 012653: 05 e 06/2024, PN 89.240.914, ON 22.310.229;
   - 013986: 08/2010 a 04/2011, PN 1.909.699;
   - 014320: 2010-09 a 2011-04, PN 24.060.356.
-- **As outras 32 têm tesouraria de PN zero.** A marca conta o ato repetido na projeção da tesouraria, mas não há quantidade a multiplicar, então nenhum valor muda. São das companhias que já tinham ato repetido nas emitidas na E5ai:
+- **As outras 32 têm tesouraria de PN zero.** Com tesouraria zero, a marca não muda nenhum valor. Nas linhas que conferi (021490 2023-04 e 2024-04, 012696 2020-08), `tesouraria_data_prova_PN` é nula e `n_eventos_PN` é 0. Não verifiquei por que a projeção da tesouraria conta o ato nesses meses. São das companhias que já tinham ato repetido nas emitidas na E5ai:
   - 012696: 07 a 10/2020, 4 linhas;
   - 021636: 11/2018 a 05/2020, 19 linhas mensais e a de 12/2018 dezembro_formacao;
   - 021490: 04 a 07/2023 e 04 a 07/2024, 8 linhas. Aqui `n_eventos_repetidos_PN` é 0: as bonificações de 1,04 de 2023 e 2024 só se repetem na projeção da tesouraria (zero).
@@ -63,9 +66,9 @@ A camada é a da primeira rodada; os números se repetem na comparação final (
 | 19/04/2024 a 30/11/2026 | 74.324.130,10 | 74.324.233,56 | +103 |
 
   - **Tesouraria:** muda só de 21 a 28/12/2018 (3.360.627 para 3.080.575) e de 25/04 a 29/06/2022 (36.421 para 33.110). São as projeções da tesouraria pelo mesmo evento, contado uma vez.
-  - **As duas janelas esperadas batem:**
-    - 2018/2019: 60.763.791 é 55.700.137 × 1,0909.
-    - 2022: 67.567.485 é a projeção, que fica a 94 ações da âncora de 67.567.391.
+  - **As janelas esperadas, com os valores exatos:**
+    - 2018/2019: 60.763.791,49, e não 60.764.000 (208 a menos). É a projeção do FRE de 22/05/2018 (55.700.138,2) × 1,0909.
+    - 2022: 67.567.485,06, e não a âncora 67.567.391. A base da projeção é o ITR em milhares (61.425.000), e não o FRE (61.424.902). 61.424.902 × 1,1 ≈ 67.567.392, a âncora. Os 94 a mais vêm daí.
   - **Fora das janelas, a série muda até 11/2026:**
     - Na E5ai, a projeção de 2022 (74,3 milhões) não conferia com o ITR de 30/09/2022 (`mudanca_de_capital_nao_datada`). A série voltava à âncora exata, 67.567.391.
     - Na E5ak, a projeção confere com a âncora (`dif_log` −1,4e-6, `confere`), e a série não volta à âncora. Os 94 a mais seguem até a bonificação de 19/04/2024 e viram 103 depois dela.
@@ -74,8 +77,8 @@ A camada é a da primeira rodada; os números se repetem na comparação final (
 - **`conferencia_ancoras`:** só a 011592 PN, em 26 linhas.
   - A âncora do FRE de 21/05/2019 tem `dif_log` de −0,174, que passa a −0,087 (continua `mudanca_de_capital_nao_datada`).
   - As de 2022 passam de `defasagem_de_base_ignorada` ou `mudanca_de_capital_nao_datada` para `confere`.
-  - As demais têm diferenças de até 1e-6 em `dif_log`, porque a projeção é arredondada.
-- **`conferencia_b3_atual`:** 011592, 1 linha (`pn_serie` de 74.324.000, `dif_log_pn` de 0,00284 para 0,002841).
+  - As demais têm `dif_log` próximo de −1,4e-6, porque a projeção fica 94 ou 103 ações acima da âncora.
+- **`conferencia_b3_atual`:** 011592, 1 linha. `pn_serie` passa de 74.324.130,10 para 74.324.233,56, e `dif_log_pn` de 0,0028396 para 0,0028409.
 - **`mktcap_mensal`:** 011592, 61 meses (acoes_PNA/PNB e mktcap).
 - **`eventos_inferidos` e `classes_pn`:** iguais, byte a byte.
 
@@ -91,10 +94,13 @@ A camada é a da primeira rodada; os números se repetem na comparação final (
   - Na 011592, as quantidades mudam como na `base_diaria`.
   - Em 7 companhias (010456, 011592, 011975, 012572, 016101, 017973 e 022470), `fator_ajuste` e `fechamento_ajustado` diferem no último dígito, com diferença relativa de até 1,1e-15, em 22.124 linhas.
   - **Onde nasce:** o ruído já está na `base_diaria` da camada (v2_07). São as mesmas 18.545 linhas das 6 companhias, com `fator_ajuste` e `fechamento_ajustado` diferentes no último dígito. O eA4 só copia esses valores.
-  - **Por quê:** a camada da E5ai era a da _r39, byte a byte; aqui a camada foi refeita. Não provei por que o fator muda no último dígito; o provável é a ordem dos produtos.
+  - **Por quê:** a camada da E5ai era a da _r39, byte a byte; aqui a camada foi refeita. Comparando com a 2.24 (`logs/log_e5ak_fecho_1.txt`), nas 6 companhias:
+    - o `fator_ajuste` da camada difere em 22.637 linhas na E5ai e em 4.094 na E5ak;
+    - em `conferencia/linhas`, as entradas caem de 45.478 para 8.392.
+  - A camada refeita volta, nessas linhas, ao valor da 2.24: quem diferia no último dígito era a camada da _r39. Não provei por que a _r39 diferia.
   - **Efeito:** nenhum valor de quantidade dessas 6 companhias muda.
 - **Só os bytes mudam, o conteúdo é igual:** `acoes_docs_arquivados`, `_classes`, `_fluxos`, `_tesouraria_fre_classe` e `_tesouraria_fre_para_leitura`, `cadeia_entradas_curados`, `_empresas_com_pn` e `_tesouraria_fre`, `fre_indice_versoes`, `inventario_empresa_mes` e `ipe_divulgacoes_capital`.
-- **Iguais byte a byte:** e01, e03, e05, eA2, eA5 e eB2 (`saidas/e5ak_arquivos.csv`).
+- **Iguais byte a byte:** e01, e03, e05, eA5 e eB2. O eA2 também, exceto `inventario_empresa_mes`, em que só os bytes mudam (`saidas/e5ak_arquivos.csv`).
 
 ## 5. NA e tesouraria negativa
 
@@ -104,8 +110,8 @@ A camada é a da primeira rodada; os números se repetem na comparação final (
 ## Por que `linhas` cai de 987.055 para 909.467
 
 `conferencia/linhas` compara contra a 2.24.
-- `base_diaria` e `base_mestre_diaria` caem de 98.392 para 58.260 linhas diferentes cada. São 80.264 linhas a menos.
-- Ou seja, a camada refeita tem, no último dígito de `fator_ajuste`, valores iguais aos da 2.24 em 40.132 linhas onde a da _r39 (e da E5ai) diferia.
+- `base_diaria` e `base_mestre_diaria` caem de 98.392 para 58.260 entradas cada, 80.264 a menos no total. `conferencia/linhas` conta duas entradas por linha que difere (uma de cada lado).
+- Das 40.132 entradas a menos em cada tabela, 37.086 são das 6 companhias com ruído no `fator_ajuste` (de 45.478 para 8.392): a camada refeita voltou ao valor da 2.24 nessas linhas (item 4).
 - Somam-se 2.676 linhas novas:
   - `acoes_diarias` +2.496;
   - `mktcap_mensal` +122;
