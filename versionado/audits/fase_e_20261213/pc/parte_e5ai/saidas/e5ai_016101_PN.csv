@@ -1,0 +1,7 @@
+company_id,ano_mes,finalidade,doc_A,tipo_doc_A,ref_efetiva_A,emitidas_A,doc_B,tipo_doc_B,ref_efetiva_B,emitidas_B,tes_B,circ_B,estado_B,evidencia_exclusao_B,anchor_afetada_por_exclusao_B,especie
+BR_CVM_016101,2025-03,mensal,144144,FRE,2025-01-07,0.0,144144,FRE,2025-01-07,0.0,0.0,0.0,zero_documentado,,false,PN
+BR_CVM_016101,2025-04,mensal,146498,FRE,2025-04-24,0.0,146498,FRE,2025-04-24,0.0,0.0,0.0,zero_documentado,,false,PN
+BR_CVM_016101,2025-05,mensal,148981,FRE,2025-05-30,0.0,148981,FRE,2025-05-30,0.0,0.0,0.0,zero_documentado,,false,PN
+BR_CVM_016101,2025-06,mensal,149426,FRE,2025-06-11,0.0,149426,FRE,2025-06-11,0.0,0.0,0.0,zero_documentado,,false,PN
+BR_CVM_016101,2025-07,mensal,149978,FRE,2025-07-17,0.0,149978,FRE,2025-07-17,0.0,0.0,0.0,zero_documentado,,false,PN
+BR_CVM_016101,2025-08,mensal,151677,FRE,2025-08-28,0.0,151677,FRE,2025-08-28,0.0,0.0,0.0,zero_documentado,,false,PN

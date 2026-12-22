@@ -1,0 +1,434 @@
+### A. registros que saem do acumulado da espécie: 3
+shape: (3, 10)
+┌───────────────┬────────────┬─────────────┬───────────┬─────────────┬──────────────┬────────────┬─────────────┬──────────────────┬────────────┐
+│ company_id    ┆ classe_sai ┆ data_ex_sai ┆ razao_sai ┆ classe_fica ┆ data_ex_fica ┆ razao_fica ┆ rotulo_sai  ┆ ids_sai          ┆ fontes_sai │
+│ ---           ┆ ---        ┆ ---         ┆ ---       ┆ ---         ┆ ---          ┆ ---        ┆ ---         ┆ ---              ┆ ---        │
+│ str           ┆ str        ┆ date        ┆ f64       ┆ str         ┆ date         ┆ f64        ┆ str         ┆ str              ┆ str        │
+╞═══════════════╪════════════╪═════════════╪═══════════╪═════════════╪══════════════╪════════════╪═════════════╪══════════════════╪════════════╡
+│ BR_CVM_011398 ┆ PNB        ┆ 2015-01-20  ┆ 0.01      ┆ PNA         ┆ 2015-01-19   ┆ 0.01       ┆ GRUPAMENTO  ┆ 22311a3eca50672a ┆ CURADO     │
+│ BR_CVM_011592 ┆ PNA        ┆ 2022-04-25  ┆ 1.1       ┆ PNB         ┆ 2022-04-22   ┆ 1.1        ┆ BONIFICACAO ┆ b5604dc74bbd69b0 ┆ FRE        │
+│ BR_CVM_021490 ┆ PN         ┆ 2016-04-29  ┆ 1.065     ┆ UNT         ┆ 2016-04-22   ┆ 1.065      ┆ BONIFICACAO ┆ 28b03adff4f247e7 ┆ FRE        │
+└───────────────┴────────────┴─────────────┴───────────┴─────────────┴──────────────┴────────────┴─────────────┴──────────────────┴────────────┘
+acoes_docs_emitidas r39 85068 e5ai 85068 | chaves únicas 85068 85068
+
+documentos (e02) que mudam, todas as companhias: 243
+shape: (5, 3)
+┌───────────────┬──────┬─────────────────────────────────────────────────────┐
+│ company_id    ┆ docs ┆ colunas_que_mudam                                   │
+│ ---           ┆ ---  ┆ ---                                                 │
+│ str           ┆ u32  ┆ str                                                 │
+╞═══════════════╪══════╪═════════════════════════════════════════════════════╡
+│ BR_CVM_011398 ┆ 81   ┆ q_normalizada | q_normalizada,ln_razao_proximo | q… │
+│ BR_CVM_011592 ┆ 125  ┆ q_normalizada | q_normalizada,ln_razao_proximo | l… │
+│ BR_CVM_016101 ┆ 3    ┆ q_normalizada,descartado_por_inconsistencia,eviden… │
+│ BR_CVM_021490 ┆ 24   ┆ q_normalizada | ln_razao_anterior | q_normalizada,… │
+│ BR_CVM_021636 ┆ 10   ┆ ln_razao_proximo | ln_razao_anterior | q_normaliza… │
+└───────────────┴──────┴─────────────────────────────────────────────────────┘
+shape: (80, 14)
+┌───────────────┬─────────┬──────────┬────────┬────────────┬─────────────────────────────────┬─────────────┬───────────────┬───────────────┬────────────────────┬─────────────┬──────────────────┬───────────────────────────────┬─────────────────────────────────┐
+│ company_id    ┆ especie ┆ tipo_doc ┆ doc_id ┆ data_ref   ┆ colunas_que_mudam               ┆ emitidas    ┆ emitidas_e5ai ┆ q_normalizada ┆ q_normalizada_e5ai ┆ ln_base_pos ┆ ln_base_pos_e5ai ┆ descartado_por_inconsistencia ┆ descartado_por_inconsistencia_e │
+│ ---           ┆ ---     ┆ ---      ┆ ---    ┆ ---        ┆ ---                             ┆ ---         ┆ ---           ┆ ---           ┆ ---                ┆ ---         ┆ ---              ┆ ---                           ┆ 5ai                             │
+│ str           ┆ str     ┆ str      ┆ str    ┆ date       ┆ str                             ┆ f64         ┆ f64           ┆ f64           ┆ f64                ┆ f64         ┆ f64              ┆ bool                          ┆ ---                             │
+│               ┆         ┆          ┆        ┆            ┆                                 ┆             ┆               ┆               ┆                    ┆             ┆                  ┆                               ┆ bool                            │
+╞═══════════════╪═════════╪══════════╪════════╪════════════╪═════════════════════════════════╪═════════════╪═══════════════╪═══════════════╪════════════════════╪═════════════╪══════════════════╪═══════════════════════════════╪═════════════════════════════════╡
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 1675   ┆ 2010-07-23 ┆ q_normalizada                   ┆ 1.5088e9    ┆ 1.5088e9      ┆ 1.5088e7      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 7922   ┆ 2011-03-31 ┆ q_normalizada                   ┆ 1.5088e9    ┆ 1.5088e9      ┆ 1.5088e7      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 7261   ┆ 2011-05-06 ┆ q_normalizada                   ┆ 1.5088e9    ┆ 1.5088e9      ┆ 1.5088e7      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 9710   ┆ 2011-06-14 ┆ q_normalizada                   ┆ 1.5088e9    ┆ 1.5088e9      ┆ 1.5088e7      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 10983  ┆ 2011-06-30 ┆ q_normalizada                   ┆ 1.5088e9    ┆ 1.5088e9      ┆ 1.5088e7      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 11540  ┆ 2011-09-01 ┆ q_normalizada                   ┆ 1.5088e9    ┆ 1.5088e9      ┆ 1.5088e7      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 11989  ┆ 2011-10-10 ┆ q_normalizada                   ┆ 1.5088e9    ┆ 1.5088e9      ┆ 1.5088e7      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 13236  ┆ 2011-12-08 ┆ q_normalizada                   ┆ 1.5088e9    ┆ 1.5088e9      ┆ 1.5088e7      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 16171  ┆ 2012-04-13 ┆ q_normalizada                   ┆ 1.5088e9    ┆ 1.5088e9      ┆ 1.5088e7      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 18146  ┆ 2012-05-23 ┆ q_normalizada                   ┆ 1.5088e9    ┆ 1.5088e9      ┆ 1.5088e7      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 21415  ┆ 2012-09-24 ┆ q_normalizada                   ┆ 1.5088e9    ┆ 1.5088e9      ┆ 1.5088e7      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 26725  ┆ 2013-05-07 ┆ q_normalizada                   ┆ 1.5088e9    ┆ 1.5088e9      ┆ 1.5088e7      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 37227  ┆ 2014-05-12 ┆ q_normalizada,ln_razao_proximo  ┆ 1.5088e9    ┆ 1.5088e9      ┆ 1.5088e7      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 46394  ┆ 2015-05-05 ┆ q_normalizada,ln_razao_anterior ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 49422  ┆ 2015-08-04 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 54989  ┆ 2016-04-06 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 55593  ┆ 2016-05-05 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 60022  ┆ 2016-10-13 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 63117  ┆ 2017-03-14 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 65980  ┆ 2017-05-25 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 67764  ┆ 2017-06-30 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 69859  ┆ 2017-09-30 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ DFP      ┆ 72669  ┆ 2017-12-31 ┆ q_normalizada                   ┆ 1.508828e7  ┆ 1.508828e7    ┆ 1.5088e9      ┆ 1.886035e7         ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 71027  ┆ 2018-01-15 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 74133  ┆ 2018-05-10 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 75721  ┆ 2018-06-01 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 76236  ┆ 2018-07-05 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 78793  ┆ 2018-09-30 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ DFP      ┆ 80938  ┆ 2018-12-31 ┆ q_normalizada                   ┆ 1.508828e7  ┆ 1.508828e7    ┆ 1.5088e9      ┆ 1.886035e7         ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 83447  ┆ 2019-03-31 ┆ q_normalizada                   ┆ 1.5088279e7 ┆ 1.5088279e7   ┆ 1.5088e9      ┆ 1.8860e7           ┆ -0.223144   ┆ -0.223144        ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 84404  ┆ 2019-05-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 86441  ┆ 2019-06-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 89487  ┆ 2019-09-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 94344  ┆ 2020-03-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 93181  ┆ 2020-05-15 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 96097  ┆ 2020-06-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 95518  ┆ 2020-07-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 98363  ┆ 2020-09-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 99311  ┆ 2020-12-22 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ DFP      ┆ 100859 ┆ 2020-12-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 100130 ┆ 2021-02-11 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 104232 ┆ 2021-03-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 105219 ┆ 2021-05-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 107563 ┆ 2021-06-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 110019 ┆ 2021-09-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ DFP      ┆ 112587 ┆ 2021-12-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 115124 ┆ 2022-03-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 117017 ┆ 2022-03-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 116106 ┆ 2022-05-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 119654 ┆ 2022-06-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 121795 ┆ 2022-09-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ DFP      ┆ 124064 ┆ 2022-12-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 126169 ┆ 2023-03-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 127882 ┆ 2023-05-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 130084 ┆ 2023-06-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 129246 ┆ 2023-07-27 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 132122 ┆ 2023-09-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ DFP      ┆ 134772 ┆ 2023-12-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 134029 ┆ 2024-02-16 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 137302 ┆ 2024-03-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 136974 ┆ 2024-05-10 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 138505 ┆ 2024-05-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 140715 ┆ 2024-06-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 143089 ┆ 2024-09-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ DFP      ┆ 145410 ┆ 2024-12-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 147669 ┆ 2025-03-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 147108 ┆ 2025-05-08 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 148424 ┆ 2025-05-29 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 151194 ┆ 2025-06-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 153110 ┆ 2025-09-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 152096 ┆ 2025-10-01 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 153289 ┆ 2025-11-14 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 153997 ┆ 2025-12-23 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ DFP      ┆ 155343 ┆ 2025-12-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 157314 ┆ 2026-03-31 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 156436 ┆ 2026-04-28 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 158308 ┆ 2026-05-29 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 160457 ┆ 2026-06-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ ITR      ┆ 162343 ┆ 2026-09-30 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+│ BR_CVM_011398 ┆ PN      ┆ FRE      ┆ 161871 ┆ 2026-10-28 ┆ q_normalizada                   ┆ 1.8860349e7 ┆ 1.8860349e7   ┆ 1.5088e9      ┆ 1.8860349e7        ┆ null        ┆ null             ┆ false                         ┆ false                           │
+└───────────────┴─────────┴──────────┴────────┴────────────┴─────────────────────────────────┴─────────────┴───────────────┴───────────────┴────────────────────┴─────────────┴──────────────────┴───────────────────────────────┴─────────────────────────────────┘
+
+### B. documentos com data de referência entre as duas datas ex (inclusive): 0
+shape: (0, 11)
+┌────────────┬─────────┬──────────┬────────┬──────────┬──────────┬──────────┬───────────────────────────────┬──────────────┬─────────────┬────────────┐
+│ company_id ┆ especie ┆ tipo_doc ┆ doc_id ┆ data_ref ┆ data_pub ┆ emitidas ┆ descartado_por_inconsistencia ┆ data_ex_fica ┆ data_ex_sai ┆ classe_sai │
+│ ---        ┆ ---     ┆ ---      ┆ ---    ┆ ---      ┆ ---      ┆ ---      ┆ ---                           ┆ ---          ┆ ---         ┆ ---        │
+│ str        ┆ str     ┆ str      ┆ str    ┆ date     ┆ date     ┆ f64      ┆ bool                          ┆ date         ┆ date        ┆ str        │
+╞════════════╪═════════╪══════════╪════════╪══════════╪══════════╪══════════╪═══════════════════════════════╪══════════════╪═════════════╪════════════╡
+└────────────┴─────────┴──────────┴────────┴──────────┴──────────┴──────────┴───────────────────────────────┴──────────────┴─────────────┴────────────┘
+
+### C. eventos de UNT: 6 | sem par em ON ou PN: 1
+shape: (6, 8)
+┌───────────────┬────────────┬────────────────┬─────────────┬──────────────────┬────────┬─────────┬────────────────────────────────────┐
+│ company_id    ┆ data_ex    ┆ razao_composta ┆ rotulos     ┆ evento_ids       ┆ fontes ┆ tem_par ┆ pares                              │
+│ ---           ┆ ---        ┆ ---            ┆ ---         ┆ ---              ┆ ---    ┆ ---     ┆ ---                                │
+│ str           ┆ date       ┆ f64            ┆ str         ┆ str              ┆ str    ┆ bool    ┆ list[str]                          │
+╞═══════════════╪════════════╪════════════════╪═════════════╪══════════════════╪════════╪═════════╪════════════════════════════════════╡
+│ BR_CVM_012653 ┆ 2024-05-07 ┆ 1.1            ┆ BONIFICACAO ┆ 8d9d1069db105e33 ┆ CURADO ┆ true    ┆ ["ON 2024-05-07", "PN 2024-05-07"] │
+│ BR_CVM_021490 ┆ 2016-04-22 ┆ 1.065          ┆ BONIFICACAO ┆ b1c68a0a5b622093 ┆ CURADO ┆ true    ┆ ["ON 2016-04-29", "PN 2016-04-29"] │
+│ BR_CVM_021490 ┆ 2023-04-18 ┆ 1.04           ┆ BONIFICACAO ┆ 42452d8430fc3a4e ┆ CURADO ┆ true    ┆ ["ON 2023-04-18", "PN 2023-04-18"] │
+│ BR_CVM_021490 ┆ 2024-04-22 ┆ 1.04           ┆ BONIFICACAO ┆ 2f3edc59b5e2bf2f ┆ CURADO ┆ true    ┆ ["ON 2024-04-22", "PN 2024-04-22"] │
+│ BR_CVM_021636 ┆ 2018-11-22 ┆ 0.1            ┆ GRUPAMENTO  ┆ a4f389d92ae5a2ce ┆ CURADO ┆ true    ┆ ["ON 2018-11-22", "PN 2018-11-22"] │
+│ BR_CVM_080152 ┆ 2020-03-18 ┆ 0.033333       ┆ GRUPAMENTO  ┆ dbf78675f33440a6 ┆ CURADO ┆ false   ┆ []                                 │
+└───────────────┴────────────┴────────────────┴─────────────┴──────────────────┴────────┴─────────┴────────────────────────────────────┘
+linhas (e5ai) com evento só de UNT no intervalo de projeção da PN: 0
+shape: (0, 11)
+┌────────────┬─────────┬────────────┬──────┬────────────────┬────────┬─────────────┬──────────────┬───────────┬────────┬───────────┐
+│ company_id ┆ ano_mes ┆ finalidade ┆ d    ┆ ref_efetiva_PN ┆ doc_PN ┆ emitidas_PN ┆ n_eventos_PN ┆ estado_PN ┆ dx_unt ┆ razao_unt │
+│ ---        ┆ ---     ┆ ---        ┆ ---  ┆ ---            ┆ ---    ┆ ---         ┆ ---          ┆ ---       ┆ ---    ┆ ---       │
+│ str        ┆ str     ┆ str        ┆ date ┆ date           ┆ str    ┆ f64         ┆ i64          ┆ str       ┆ date   ┆ f64       │
+╞════════════╪═════════╪════════════╪══════╪════════════════╪════════╪═════════════╪══════════════╪═══════════╪════════╪═══════════╡
+└────────────┴─────────┴────────────┴──────┴────────────────┴────────┴─────────────┴──────────────┴───────────┴────────┴───────────┘
+
+### D. camada: pares de classes de PN que entram duas vezes no acumulado da espécie (razão a 1%, até 10 dias; o mesmo dia com razão idêntica já é juntado): 2 | companhias 1
+shape: (2, 13)
+┌───────────────┬────────┬────────────┬──────────┬─────────────┬───────┬──────────┬────────────┬──────────┬─────────────┬─────────┬──────┬────────────────┐
+│ company_id    ┆ classe ┆ data_ex    ┆ razao    ┆ label       ┆ fonte ┆ classe_2 ┆ data_ex_2  ┆ razao_2  ┆ label_2     ┆ fonte_2 ┆ dias ┆ razao_identica │
+│ ---           ┆ ---    ┆ ---        ┆ ---      ┆ ---         ┆ ---   ┆ ---      ┆ ---        ┆ ---      ┆ ---         ┆ ---     ┆ ---  ┆ ---            │
+│ str           ┆ str    ┆ date       ┆ f64      ┆ str         ┆ str   ┆ str      ┆ date       ┆ f64      ┆ str         ┆ str     ┆ i64  ┆ bool           │
+╞═══════════════╪════════╪════════════╪══════════╪═════════════╪═══════╪══════════╪════════════╪══════════╪═════════════╪═════════╪══════╪════════════════╡
+│ BR_CVM_011592 ┆ PNA    ┆ 2018-12-21 ┆ 1.090909 ┆ BONIFICACAO ┆ FRE   ┆ PNB      ┆ 2018-12-21 ┆ 1.090909 ┆ BONIFICACAO ┆ FRE     ┆ 0    ┆ false          │
+│ BR_CVM_011592 ┆ PNA    ┆ 2022-04-25 ┆ 1.1      ┆ BONIFICACAO ┆ FRE   ┆ PNB      ┆ 2022-04-25 ┆ 1.1      ┆ BONIFICACAO ┆ FRE     ┆ 0    ┆ false          │
+└───────────────┴────────┴────────────┴──────────┴─────────────┴───────┴──────────┴────────────┴──────────┴─────────────┴─────────┴──────┴────────────────┘
+
+--- BR_CVM_011592 2018-12-21..2018-12-21
+eventos da camada (todas as classes):
+shape: (3, 8)
+┌────────┬──────┬─────────────┬──────────┬────────────────┬────────────┬───────┬───────────────────────┐
+│ classe ┆ isin ┆ label       ┆ razao    ┆ data_aprovacao ┆ data_ex    ┆ fonte ┆ status                │
+│ ---    ┆ ---  ┆ ---         ┆ ---      ┆ ---            ┆ ---        ┆ ---   ┆ ---                   │
+│ str    ┆ str  ┆ str         ┆ f64      ┆ date           ┆ date       ┆ str   ┆ str                   │
+╞════════╪══════╪═════════════╪══════════╪════════════════╪════════════╪═══════╪═══════════════════════╡
+│ ON     ┆ null ┆ BONIFICACAO ┆ 1.090909 ┆ 2018-12-20     ┆ 2018-12-21 ┆ FRE   ┆ ex_por_salto_de_preco │
+│ PNA    ┆ null ┆ BONIFICACAO ┆ 1.090909 ┆ 2018-12-20     ┆ 2018-12-21 ┆ FRE   ┆ ex_por_salto_de_preco │
+│ PNB    ┆ null ┆ BONIFICACAO ┆ 1.090909 ┆ 2018-12-20     ┆ 2018-12-21 ┆ FRE   ┆ ex_por_salto_de_preco │
+└────────┴──────┴─────────────┴──────────┴────────────────┴────────────┴───────┴───────────────────────┘
+quantidade diária da PN (camada), só os dias de mudança:
+shape: (8, 5)
+┌────────────┬─────────────┬────────────┬─────────────┬──────────────────┐
+│ data       ┆ emitidas    ┆ tesouraria ┆ circulacao  ┆ marca_tesouraria │
+│ ---        ┆ ---         ┆ ---        ┆ ---         ┆ ---              │
+│ date       ┆ f64         ┆ f64        ┆ f64         ┆ str              │
+╞════════════╪═════════════╪════════════╪═════════════╪══════════════════╡
+│ 2018-08-23 ┆ 5.5700e7    ┆ 2.82386e6  ┆ 5.2876e7    ┆                  │
+│ 2018-12-20 ┆ 5.5700e7    ┆ 2.82386e6  ┆ 5.2876e7    ┆                  │
+│ 2018-12-21 ┆ 6.6288e7    ┆ 3.3606e6   ┆ 6.2927e7    ┆                  │
+│ 2019-05-20 ┆ 6.6288e7    ┆ 3.549e6    ┆ 6.2739e7    ┆                  │
+│ 2019-05-21 ┆ 5.5700137e7 ┆ 3.549e6    ┆ 5.2151137e7 ┆                  │
+│ 2019-06-17 ┆ 5.5700137e7 ┆ 3.549e6    ┆ 5.2151137e7 ┆                  │
+│ 2019-06-18 ┆ 6.5189918e7 ┆ 3.549e6    ┆ 6.1640918e7 ┆                  │
+│ 2019-07-08 ┆ 6.5189918e7 ┆ 3.549e6    ┆ 6.1640918e7 ┆                  │
+└────────────┴─────────────┴────────────┴─────────────┴──────────────────┘
+âncoras da camada (PN):
+shape: (1, 6)
+┌────────────┬───────┬─────────────┬───────────┬───────────┬───────────────────────────────┐
+│ data       ┆ fonte ┆ ancora      ┆ projetada ┆ dif_log   ┆ tratamento                    │
+│ ---        ┆ ---   ┆ ---         ┆ ---       ┆ ---       ┆ ---                           │
+│ date       ┆ str   ┆ f64         ┆ f64       ┆ f64       ┆ str                           │
+╞════════════╪═══════╪═════════════╪═══════════╪═══════════╪═══════════════════════════════╡
+│ 2019-05-21 ┆ FRE   ┆ 5.5700137e7 ┆ 6.6288e7  ┆ -0.174023 ┆ mudanca_de_capital_nao_datada │
+└────────────┴───────┴─────────────┴───────────┴───────────┴───────────────────────────────┘
+mktcap_mensal (camada):
+shape: (11, 5)
+┌─────────┬──────────┬───────────┬───────────┬──────────────┐
+│ ano_mes ┆ acoes_PN ┆ acoes_PNA ┆ acoes_PNB ┆ mktcap_total │
+│ ---     ┆ ---      ┆ ---       ┆ ---       ┆ ---          │
+│ str     ┆ f64      ┆ f64       ┆ f64       ┆ f64          │
+╞═════════╪══════════╪═══════════╪═══════════╪══════════════╡
+│ 2018-08 ┆ null     ┆ 2.4594e6  ┆ 5.0417e7  ┆ 3.6562e9     │
+│ 2018-09 ┆ null     ┆ 2.4594e6  ┆ 5.0417e7  ┆ 3.0933e9     │
+│ 2018-10 ┆ null     ┆ 2.4594e6  ┆ 5.0417e7  ┆ 3.2889e9     │
+│ 2018-11 ┆ null     ┆ 2.4594e6  ┆ 5.0417e7  ┆ 3.1514e9     │
+│ 2018-12 ┆ null     ┆ 2.9269e6  ┆ 6.0000e7  ┆ 3.4565e9     │
+│ 2019-01 ┆ null     ┆ 2.9181e6  ┆ 5.9821e7  ┆ 3.4820e9     │
+│ 2019-02 ┆ null     ┆ 2.9181e6  ┆ 5.9821e7  ┆ 3.6922e9     │
+│ 2019-03 ┆ null     ┆ 2.9181e6  ┆ 5.9821e7  ┆ 3.5703e9     │
+│ 2019-04 ┆ null     ┆ 2.9181e6  ┆ 5.9821e7  ┆ 3.5997e9     │
+│ 2019-05 ┆ null     ┆ 2.4256e6  ┆ 4.9725e7  ┆ 2.9274e9     │
+│ 2019-06 ┆ null     ┆ 2.8670e6  ┆ 5.8774e7  ┆ 3.3744e9     │
+└─────────┴──────────┴───────────┴───────────┴──────────────┘
+documentos (e5ai, PN):
+shape: (14, 7)
+┌────────────┬────────┬────────┬────────────┬─────────────┬───────────────┬───────────────────────────────┐
+│ tipo_doc   ┆ doc_id ┆ versao ┆ data_ref   ┆ emitidas    ┆ q_normalizada ┆ descartado_por_inconsistencia │
+│ ---        ┆ ---    ┆ ---    ┆ ---        ┆ ---         ┆ ---           ┆ ---                           │
+│ str        ┆ str    ┆ i64    ┆ date       ┆ f64         ┆ f64           ┆ bool                          │
+╞════════════╪════════╪════════╪════════════╪═════════════╪═══════════════╪═══════════════════════════════╡
+│ FRE        ┆ 77961  ┆ 4      ┆ 2018-09-28 ┆ 5.5700137e7 ┆ 8.5778e7      ┆ false                         │
+│ ITR        ┆ 78943  ┆ 1      ┆ 2018-09-30 ┆ 5.57e7      ┆ 8.5778e7      ┆ false                         │
+│ FRE        ┆ 78410  ┆ 5      ┆ 2018-10-30 ┆ 5.5700137e7 ┆ 8.5778e7      ┆ false                         │
+│ FRE        ┆ 79899  ┆ 7      ┆ 2018-12-27 ┆ 5.5700137e7 ┆ 8.5778e7      ┆ false                         │
+│ DFP        ┆ 81222  ┆ 1      ┆ 2018-12-31 ┆ 6.0764e7    ┆ 8.5779e7      ┆ false                         │
+│ FRE        ┆ 80349  ┆ 9      ┆ 2019-01-29 ┆ 6.0763786e7 ┆ 8.5778e7      ┆ false                         │
+│ FRE        ┆ 80982  ┆ 12     ┆ 2019-02-28 ┆ 5.6938686e7 ┆ 8.0378e7      ┆ false                         │
+│ FRE        ┆ 81448  ┆ 14     ┆ 2019-03-22 ┆ 5.6938686e7 ┆ 8.0378e7      ┆ false                         │
+│ CURADO_ITR ┆ 83311  ┆ 1      ┆ 2019-03-31 ┆ 5.6938e7    ┆ 8.0377e7      ┆ false                         │
+│ FRE        ┆ 82416  ┆ 15     ┆ 2019-04-26 ┆ 5.6938686e7 ┆ 8.0378e7      ┆ false                         │
+│ FRE        ┆ 83931  ┆ 16     ┆ 2019-05-21 ┆ 5.5700137e7 ┆ 8.5778e7      ┆ false                         │
+│ FRE        ┆ 84588  ┆ 1      ┆ 2019-05-31 ┆ 5.6938686e7 ┆ 8.0378e7      ┆ false                         │
+│ FRE        ┆ 85166  ┆ 2      ┆ 2019-06-27 ┆ 6.6428467e7 ┆ 8.0378e7      ┆ false                         │
+│ CURADO_ITR ┆ 86482  ┆ 1      ┆ 2019-06-30 ┆ 6.6428e7    ┆ 8.0378e7      ┆ false                         │
+└────────────┴────────┴────────┴────────────┴─────────────┴───────────────┴───────────────────────────────┘
+e04 (r39 -> e5ai), PN:
+shape: (12, 8)
+┌─────────┬───────────────────┬────────┬────────────────┬─────────────┬─────────────┬──────────────────┬────────────────────────┐
+│ ano_mes ┆ finalidade        ┆ doc_PN ┆ ref_efetiva_PN ┆ emitidas_PN ┆ doc_PN_e5ai ┆ emitidas_PN_e5ai ┆ n_eventos_repetidos_PN │
+│ ---     ┆ ---               ┆ ---    ┆ ---            ┆ ---         ┆ ---         ┆ ---              ┆ ---                    │
+│ str     ┆ str               ┆ str    ┆ date           ┆ f64         ┆ str         ┆ f64              ┆ i64                    │
+╞═════════╪═══════════════════╪════════╪════════════════╪═════════════╪═════════════╪══════════════════╪════════════════════════╡
+│ 2018-12 ┆ dezembro_formacao ┆ 81222  ┆ 2018-12-31     ┆ 6.0764e7    ┆ 81222       ┆ 6.0764e7         ┆ 0                      │
+│ 2018-08 ┆ mensal            ┆ 77222  ┆ 2018-06-30     ┆ 5.5700e7    ┆ 77222       ┆ 5.5700e7         ┆ 0                      │
+│ 2018-09 ┆ mensal            ┆ 77961  ┆ 2018-09-28     ┆ 5.5700137e7 ┆ 77961       ┆ 5.5700137e7      ┆ 0                      │
+│ 2018-10 ┆ mensal            ┆ 78410  ┆ 2018-10-30     ┆ 5.5700137e7 ┆ 78410       ┆ 5.5700137e7      ┆ 0                      │
+│ 2018-11 ┆ mensal            ┆ 78410  ┆ 2018-10-30     ┆ 5.5700137e7 ┆ 78410       ┆ 5.5700137e7      ┆ 0                      │
+│ 2018-12 ┆ mensal            ┆ 78410  ┆ 2018-10-30     ┆ 6.0764e7    ┆ 78410       ┆ 6.0764e7         ┆ 0                      │
+│ 2019-01 ┆ mensal            ┆ 80349  ┆ 2019-01-29     ┆ 6.0763786e7 ┆ 80349       ┆ 6.0763786e7      ┆ 0                      │
+│ 2019-02 ┆ mensal            ┆ 80982  ┆ 2019-02-28     ┆ 5.6939e7    ┆ 80982       ┆ 5.6939e7         ┆ 0                      │
+│ 2019-03 ┆ mensal            ┆ 81448  ┆ 2019-03-22     ┆ 5.6939e7    ┆ 81448       ┆ 5.6939e7         ┆ 0                      │
+│ 2019-04 ┆ mensal            ┆ 82416  ┆ 2019-04-26     ┆ 5.6939e7    ┆ 82416       ┆ 5.6939e7         ┆ 0                      │
+│ 2019-05 ┆ mensal            ┆ 84588  ┆ 2019-05-31     ┆ 5.6938686e7 ┆ 84588       ┆ 5.6938686e7      ┆ 0                      │
+│ 2019-06 ┆ mensal            ┆ 85166  ┆ 2019-06-27     ┆ 6.6428467e7 ┆ 85166       ┆ 6.6428467e7      ┆ 0                      │
+└─────────┴───────────────────┴────────┴────────────────┴─────────────┴─────────────┴──────────────────┴────────────────────────┘
+
+--- BR_CVM_011592 2022-04-22..2022-04-25
+eventos da camada (todas as classes):
+shape: (3, 8)
+┌────────┬──────┬─────────────┬───────┬────────────────┬────────────┬───────┬───────────────────────┐
+│ classe ┆ isin ┆ label       ┆ razao ┆ data_aprovacao ┆ data_ex    ┆ fonte ┆ status                │
+│ ---    ┆ ---  ┆ ---         ┆ ---   ┆ ---            ┆ ---        ┆ ---   ┆ ---                   │
+│ str    ┆ str  ┆ str         ┆ f64   ┆ date           ┆ date       ┆ str   ┆ str                   │
+╞════════╪══════╪═════════════╪═══════╪════════════════╪════════════╪═══════╪═══════════════════════╡
+│ ON     ┆ null ┆ BONIFICACAO ┆ 1.1   ┆ 2022-04-20     ┆ 2022-04-25 ┆ FRE   ┆ ex_por_salto_de_preco │
+│ PNA    ┆ null ┆ BONIFICACAO ┆ 1.1   ┆ 2022-04-20     ┆ 2022-04-25 ┆ FRE   ┆ ex_por_salto_de_preco │
+│ PNB    ┆ null ┆ BONIFICACAO ┆ 1.1   ┆ 2022-04-20     ┆ 2022-04-25 ┆ FRE   ┆ ex_por_salto_de_preco │
+└────────┴──────┴─────────────┴───────┴────────────────┴────────────┴───────┴───────────────────────┘
+quantidade diária da PN (camada), só os dias de mudança:
+shape: (6, 5)
+┌────────────┬─────────────┬──────────────┬─────────────┬──────────────────┐
+│ data       ┆ emitidas    ┆ tesouraria   ┆ circulacao  ┆ marca_tesouraria │
+│ ---        ┆ ---         ┆ ---          ┆ ---         ┆ ---              │
+│ date       ┆ f64         ┆ f64          ┆ f64         ┆ str              │
+╞════════════╪═════════════╪══════════════╪═════════════╪══════════════════╡
+│ 2021-12-23 ┆ 6.1425e7    ┆ 30100.0      ┆ 6.13949e7   ┆                  │
+│ 2022-04-22 ┆ 6.1425e7    ┆ 30100.0      ┆ 6.13949e7   ┆                  │
+│ 2022-04-25 ┆ 7.4324e7    ┆ 36420.991555 ┆ 7.4288e7    ┆                  │
+│ 2022-09-29 ┆ 7.4324e7    ┆ 164510.0     ┆ 7.4160e7    ┆                  │
+│ 2022-09-30 ┆ 6.7567391e7 ┆ 58192.0      ┆ 6.7509199e7 ┆                  │
+│ 2022-11-11 ┆ 6.7567391e7 ┆ 58192.0      ┆ 6.7509199e7 ┆                  │
+└────────────┴─────────────┴──────────────┴─────────────┴──────────────────┘
+âncoras da camada (PN):
+shape: (5, 6)
+┌────────────┬─────────┬─────────────┬───────────┬───────────┬───────────────────────────────┐
+│ data       ┆ fonte   ┆ ancora      ┆ projetada ┆ dif_log   ┆ tratamento                    │
+│ ---        ┆ ---     ┆ ---         ┆ ---       ┆ ---       ┆ ---                           │
+│ date       ┆ str     ┆ f64         ┆ f64       ┆ f64       ┆ str                           │
+╞════════════╪═════════╪═════════════╪═══════════╪═══════════╪═══════════════════════════════╡
+│ 2021-12-31 ┆ ITR/DFP ┆ 6.1424902e7 ┆ 6.1425e7  ┆ -0.000002 ┆ confere                       │
+│ 2022-03-31 ┆ ITR/DFP ┆ 6.1424902e7 ┆ 6.1425e7  ┆ -0.000002 ┆ confere                       │
+│ 2022-05-18 ┆ FRE     ┆ 6.7567391e7 ┆ 7.4324e7  ┆ -0.095312 ┆ defasagem_de_base_ignorada    │
+│ 2022-06-30 ┆ ITR/DFP ┆ 6.7567391e7 ┆ 7.4324e7  ┆ -0.095312 ┆ defasagem_de_base_ignorada    │
+│ 2022-09-30 ┆ ITR/DFP ┆ 6.7567391e7 ┆ 7.4324e7  ┆ -0.095312 ┆ mudanca_de_capital_nao_datada │
+└────────────┴─────────┴─────────────┴───────────┴───────────┴───────────────────────────────┘
+mktcap_mensal (camada):
+shape: (11, 5)
+┌─────────┬──────────┬───────────┬───────────┬──────────────┐
+│ ano_mes ┆ acoes_PN ┆ acoes_PNA ┆ acoes_PNB ┆ mktcap_total │
+│ ---     ┆ ---      ┆ ---       ┆ ---       ┆ ---          │
+│ str     ┆ f64      ┆ f64       ┆ f64       ┆ f64          │
+╞═════════╪══════════╪═══════════╪═══════════╪══════════════╡
+│ 2021-12 ┆ null     ┆ 2.1617e6  ┆ 5.9233e7  ┆ 9.7440e9     │
+│ 2022-01 ┆ null     ┆ 2.1617e6  ┆ 5.9233e7  ┆ 8.8371e9     │
+│ 2022-02 ┆ null     ┆ 2.1617e6  ┆ 5.9233e7  ┆ 8.9933e9     │
+│ 2022-03 ┆ null     ┆ 2.1617e6  ┆ 5.9233e7  ┆ 9.6690e9     │
+│ 2022-04 ┆ null     ┆ 2.6157e6  ┆ 7.1672e7  ┆ 1.0454e10    │
+│ 2022-05 ┆ null     ┆ 2.4770e6  ┆ 7.1811e7  ┆ 1.0931e10    │
+│ 2022-06 ┆ null     ┆ 2.4727e6  ┆ 7.1687e7  ┆ 9.8076e9     │
+│ 2022-07 ┆ null     ┆ 2.4727e6  ┆ 7.1687e7  ┆ 9.1179e9     │
+│ 2022-08 ┆ null     ┆ 2.4727e6  ┆ 7.1687e7  ┆ 1.0913e10    │
+│ 2022-09 ┆ null     ┆ 2.2510e6  ┆ 6.5258e7  ┆ 9.5680e9     │
+│ 2022-10 ┆ null     ┆ 2.2510e6  ┆ 6.5258e7  ┆ 1.0547e10    │
+└─────────┴──────────┴───────────┴───────────┴──────────────┘
+documentos (e5ai, PN):
+shape: (13, 7)
+┌──────────┬────────┬────────┬────────────┬─────────────┬───────────────┬───────────────────────────────┐
+│ tipo_doc ┆ doc_id ┆ versao ┆ data_ref   ┆ emitidas    ┆ q_normalizada ┆ descartado_por_inconsistencia │
+│ ---      ┆ ---    ┆ ---    ┆ ---        ┆ ---         ┆ ---           ┆ ---                           │
+│ str      ┆ str    ┆ i64    ┆ date       ┆ f64         ┆ f64           ┆ bool                          │
+╞══════════╪════════╪════════╪════════════╪═════════════╪═══════════════╪═══════════════════════════════╡
+│ DFP      ┆ 112585 ┆ 1      ┆ 2021-12-31 ┆ 6.1424902e7 ┆ 7.4324e7      ┆ false                         │
+│ FRE      ┆ 111333 ┆ 12     ┆ 2022-01-21 ┆ 6.1424902e7 ┆ 7.4324e7      ┆ false                         │
+│ FRE      ┆ 112115 ┆ 13     ┆ 2022-02-25 ┆ 6.1424902e7 ┆ 7.4324e7      ┆ false                         │
+│ FRE      ┆ 112446 ┆ 14     ┆ 2022-03-11 ┆ 6.1424902e7 ┆ 7.4324e7      ┆ false                         │
+│ ITR      ┆ 115297 ┆ 1      ┆ 2022-03-31 ┆ 6.1424902e7 ┆ 7.4324e7      ┆ false                         │
+│ FRE      ┆ 114070 ┆ 16     ┆ 2022-04-29 ┆ 6.7567391e7 ┆ 7.4324e7      ┆ false                         │
+│ FRE      ┆ 115522 ┆ 17     ┆ 2022-05-18 ┆ 6.7567391e7 ┆ 7.4324e7      ┆ false                         │
+│ FRE      ┆ 116267 ┆ 1      ┆ 2022-05-31 ┆ 6.7567391e7 ┆ 7.4324e7      ┆ false                         │
+│ ITR      ┆ 119531 ┆ 1      ┆ 2022-06-30 ┆ 6.7567391e7 ┆ 7.4324e7      ┆ false                         │
+│ FRE      ┆ 118594 ┆ 3      ┆ 2022-07-21 ┆ 6.7567391e7 ┆ 7.4324e7      ┆ false                         │
+│ FRE      ┆ 120805 ┆ 6      ┆ 2022-09-30 ┆ 6.7567391e7 ┆ 7.4324e7      ┆ false                         │
+│ ITR      ┆ 121725 ┆ 1      ┆ 2022-09-30 ┆ 6.7567391e7 ┆ 7.4324e7      ┆ false                         │
+│ FRE      ┆ 121190 ┆ 8      ┆ 2022-10-27 ┆ 6.7567391e7 ┆ 7.4324e7      ┆ false                         │
+└──────────┴────────┴────────┴────────────┴─────────────┴───────────────┴───────────────────────────────┘
+e04 (r39 -> e5ai), PN:
+shape: (12, 8)
+┌─────────┬───────────────────┬────────┬────────────────┬─────────────┬─────────────┬──────────────────┬────────────────────────┐
+│ ano_mes ┆ finalidade        ┆ doc_PN ┆ ref_efetiva_PN ┆ emitidas_PN ┆ doc_PN_e5ai ┆ emitidas_PN_e5ai ┆ n_eventos_repetidos_PN │
+│ ---     ┆ ---               ┆ ---    ┆ ---            ┆ ---         ┆ ---         ┆ ---              ┆ ---                    │
+│ str     ┆ str               ┆ str    ┆ date           ┆ f64         ┆ str         ┆ f64              ┆ i64                    │
+╞═════════╪═══════════════════╪════════╪════════════════╪═════════════╪═════════════╪══════════════════╪════════════════════════╡
+│ 2021-12 ┆ dezembro_formacao ┆ 112585 ┆ 2021-12-31     ┆ 6.1424902e7 ┆ 112585      ┆ 6.1424902e7      ┆ 0                      │
+│ 2021-12 ┆ mensal            ┆ 110267 ┆ 2021-11-17     ┆ 6.1424902e7 ┆ 110267      ┆ 6.1424902e7      ┆ 0                      │
+│ 2022-01 ┆ mensal            ┆ 111333 ┆ 2022-01-21     ┆ 6.1424902e7 ┆ 111333      ┆ 6.1424902e7      ┆ 0                      │
+│ 2022-02 ┆ mensal            ┆ 112115 ┆ 2022-02-25     ┆ 6.1424902e7 ┆ 112115      ┆ 6.1424902e7      ┆ 0                      │
+│ 2022-03 ┆ mensal            ┆ 112446 ┆ 2022-03-11     ┆ 6.1424902e7 ┆ 112446      ┆ 6.1424902e7      ┆ 0                      │
+│ 2022-04 ┆ mensal            ┆ 114070 ┆ 2022-04-22     ┆ 6.7805e7    ┆ 114070      ┆ 6.7567391e7      ┆ 0                      │
+│ 2022-05 ┆ mensal            ┆ 116267 ┆ 2022-05-31     ┆ 6.7567391e7 ┆ 116267      ┆ 6.7567391e7      ┆ 0                      │
+│ 2022-06 ┆ mensal            ┆ 116267 ┆ 2022-05-31     ┆ 6.7567391e7 ┆ 116267      ┆ 6.7567391e7      ┆ 0                      │
+│ 2022-07 ┆ mensal            ┆ 118594 ┆ 2022-07-21     ┆ 6.7567391e7 ┆ 118594      ┆ 6.7567391e7      ┆ 0                      │
+│ 2022-08 ┆ mensal            ┆ 118594 ┆ 2022-07-21     ┆ 6.7567391e7 ┆ 118594      ┆ 6.7567391e7      ┆ 0                      │
+│ 2022-09 ┆ mensal            ┆ 120805 ┆ 2022-09-30     ┆ 6.7567391e7 ┆ 120805      ┆ 6.7567391e7      ┆ 0                      │
+│ 2022-10 ┆ mensal            ┆ 121190 ┆ 2022-10-27     ┆ 6.7567391e7 ┆ 121190      ┆ 6.7567391e7      ┆ 0                      │
+└─────────┴───────────────────┴────────┴────────────────┴─────────────┴─────────────┴──────────────────┴────────────────────────┘
+
+--- BR_CVM_011398 2015-01-19..2015-01-20
+eventos da camada (todas as classes):
+shape: (0, 8)
+┌────────┬──────┬───────┬───────┬────────────────┬─────────┬───────┬────────┐
+│ classe ┆ isin ┆ label ┆ razao ┆ data_aprovacao ┆ data_ex ┆ fonte ┆ status │
+│ ---    ┆ ---  ┆ ---   ┆ ---   ┆ ---            ┆ ---     ┆ ---   ┆ ---    │
+│ str    ┆ str  ┆ str   ┆ f64   ┆ date           ┆ date    ┆ str   ┆ str    │
+╞════════╪══════╪═══════╪═══════╪════════════════╪═════════╪═══════╪════════╡
+└────────┴──────┴───────┴───────┴────────────────┴─────────┴───────┴────────┘
+quantidade diária da PN (camada), só os dias de mudança:
+shape: (2, 5)
+┌────────────┬──────────┬────────────┬────────────┬──────────────────────────┐
+│ data       ┆ emitidas ┆ tesouraria ┆ circulacao ┆ marca_tesouraria         │
+│ ---        ┆ ---      ┆ ---        ┆ ---        ┆ ---                      │
+│ date       ┆ f64      ┆ f64        ┆ f64        ┆ str                      │
+╞════════════╪══════════╪════════════╪════════════╪══════════════════════════╡
+│ 2014-09-22 ┆ 1.5088e9 ┆ null       ┆ 1.5088e9   ┆ tesouraria_nao_informada │
+│ 2015-08-07 ┆ 1.5088e9 ┆ null       ┆ 1.5088e9   ┆ tesouraria_nao_informada │
+└────────────┴──────────┴────────────┴────────────┴──────────────────────────┘
+âncoras da camada (PN):
+shape: (0, 6)
+┌──────┬───────┬────────┬───────────┬─────────┬────────────┐
+│ data ┆ fonte ┆ ancora ┆ projetada ┆ dif_log ┆ tratamento │
+│ ---  ┆ ---   ┆ ---    ┆ ---       ┆ ---     ┆ ---        │
+│ date ┆ str   ┆ f64    ┆ f64       ┆ f64     ┆ str        │
+╞══════╪═══════╪════════╪═══════════╪═════════╪════════════╡
+└──────┴───────┴────────┴───────────┴─────────┴────────────┘
+mktcap_mensal (camada):
+shape: (11, 5)
+┌─────────┬──────────┬───────────┬─────────────┬──────────────┐
+│ ano_mes ┆ acoes_PN ┆ acoes_PNA ┆ acoes_PNB   ┆ mktcap_total │
+│ ---     ┆ ---      ┆ ---       ┆ ---         ┆ ---          │
+│ str     ┆ f64      ┆ f64       ┆ f64         ┆ f64          │
+╞═════════╪══════════╪═══════════╪═════════════╪══════════════╡
+│ 2014-09 ┆ null     ┆ 9.8738e8  ┆ 5.2144888e8 ┆ 3.2601e8     │
+│ 2014-10 ┆ null     ┆ 9.8738e8  ┆ 5.2144888e8 ┆ 2.1415e8     │
+│ 2014-11 ┆ null     ┆ 9.8738e8  ┆ 5.2144888e8 ┆ 2.1415e8     │
+│ 2014-12 ┆ null     ┆ 9.8738e8  ┆ 5.2144888e8 ┆ 1.7293e8     │
+│ 2015-01 ┆ null     ┆ 9.8738e8  ┆ 5.2144888e8 ┆ 1.5559e10    │
+│ 2015-02 ┆ null     ┆ 9.8738e8  ┆ 5.2144888e8 ┆ 1.4729e10    │
+│ 2015-03 ┆ null     ┆ 9.8738e8  ┆ 5.2144888e8 ┆ 1.5584e10    │
+│ 2015-04 ┆ null     ┆ 9.8738e8  ┆ 5.2144888e8 ┆ 1.4954e10    │
+│ 2015-05 ┆ null     ┆ 9.8738e8  ┆ 5.2144888e8 ┆ 1.5872e10    │
+│ 2015-06 ┆ null     ┆ 9.8738e8  ┆ 5.2144888e8 ┆ 1.1662e10    │
+│ 2015-07 ┆ null     ┆ 9.8738e8  ┆ 5.2144888e8 ┆ 8.5843e9     │
+└─────────┴──────────┴───────────┴─────────────┴──────────────┘
+documentos (e5ai, PN):
+shape: (2, 7)
+┌──────────┬────────┬────────┬────────────┬─────────────┬───────────────┬───────────────────────────────┐
+│ tipo_doc ┆ doc_id ┆ versao ┆ data_ref   ┆ emitidas    ┆ q_normalizada ┆ descartado_por_inconsistencia │
+│ ---      ┆ ---    ┆ ---    ┆ ---        ┆ ---         ┆ ---           ┆ ---                           │
+│ str      ┆ str    ┆ i64    ┆ date       ┆ f64         ┆ f64           ┆ bool                          │
+╞══════════╪════════╪════════╪════════════╪═════════════╪═══════════════╪═══════════════════════════════╡
+│ FRE      ┆ 46394  ┆ 1      ┆ 2015-05-05 ┆ 1.5088279e7 ┆ 1.8860e7      ┆ false                         │
+│ FRE      ┆ 49422  ┆ 2      ┆ 2015-08-04 ┆ 1.5088279e7 ┆ 1.8860e7      ┆ false                         │
+└──────────┴────────┴────────┴────────────┴─────────────┴───────────────┴───────────────────────────────┘
+e04 (r39 -> e5ai), PN:
+shape: (12, 8)
+┌─────────┬───────────────────┬────────┬────────────────┬─────────────┬─────────────┬──────────────────┬────────────────────────┐
+│ ano_mes ┆ finalidade        ┆ doc_PN ┆ ref_efetiva_PN ┆ emitidas_PN ┆ doc_PN_e5ai ┆ emitidas_PN_e5ai ┆ n_eventos_repetidos_PN │
+│ ---     ┆ ---               ┆ ---    ┆ ---            ┆ ---         ┆ ---         ┆ ---              ┆ ---                    │
+│ str     ┆ str               ┆ str    ┆ date           ┆ f64         ┆ str         ┆ f64              ┆ i64                    │
+╞═════════╪═══════════════════╪════════╪════════════════╪═════════════╪═════════════╪══════════════════╪════════════════════════╡
+│ 2014-12 ┆ dezembro_formacao ┆ 37227  ┆ 2014-05-12     ┆ 1.5088e9    ┆ 46394       ┆ 1.5088e9         ┆ 0                      │
+│ 2014-09 ┆ mensal            ┆ 37227  ┆ 2014-05-12     ┆ 1.5088e9    ┆ 37227       ┆ 1.5088e9         ┆ 0                      │
+│ 2014-10 ┆ mensal            ┆ 37227  ┆ 2014-05-12     ┆ 1.5088e9    ┆ 37227       ┆ 1.5088e9         ┆ 0                      │
+│ 2014-11 ┆ mensal            ┆ 37227  ┆ 2014-05-12     ┆ 1.5088e9    ┆ 37227       ┆ 1.5088e9         ┆ 0                      │
+│ 2014-12 ┆ mensal            ┆ 37227  ┆ 2014-05-12     ┆ 1.5088e9    ┆ 37227       ┆ 1.5088e9         ┆ 0                      │
+│ 2015-01 ┆ mensal            ┆ 37227  ┆ 2014-05-12     ┆ 1.5088e7    ┆ 37227       ┆ 1.5088e7         ┆ 0                      │
+│ 2015-02 ┆ mensal            ┆ 37227  ┆ 2014-05-12     ┆ 1.5088e7    ┆ 37227       ┆ 1.5088e7         ┆ 0                      │
+│ 2015-03 ┆ mensal            ┆ 37227  ┆ 2014-05-12     ┆ 1.5088e7    ┆ 37227       ┆ 1.5088e7         ┆ 0                      │
+│ 2015-04 ┆ mensal            ┆ 37227  ┆ 2014-05-12     ┆ 1.5088e7    ┆ 37227       ┆ 1.5088e7         ┆ 0                      │
+│ 2015-05 ┆ mensal            ┆ 37227  ┆ 2014-05-12     ┆ 1.5088e7    ┆ 46394       ┆ 1.5088279e7      ┆ 0                      │
+│ 2015-06 ┆ mensal            ┆ 37227  ┆ 2014-05-12     ┆ 1.5088e7    ┆ 46394       ┆ 1.5088279e7      ┆ 0                      │
+│ 2015-07 ┆ mensal            ┆ 37227  ┆ 2014-05-12     ┆ 1.5088e7    ┆ 46394       ┆ 1.5088279e7      ┆ 0                      │
+└─────────┴───────────────────┴────────┴────────────────┴─────────────┴─────────────┴──────────────────┴────────────────────────┘
+[conferir] fim: código 0, pico 0.24 GB (teto 4.0 GB), 1.1 s

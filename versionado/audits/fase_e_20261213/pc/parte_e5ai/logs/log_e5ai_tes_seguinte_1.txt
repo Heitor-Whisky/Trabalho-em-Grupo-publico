@@ -1,0 +1,148 @@
+shape: (5, 9)
+┌───────────────┬──────────┬────────┬────────┬───┬────────────┬─────────────┬───────────────────┬─────────────────────────┐
+│ company_id    ┆ tipo_doc ┆ doc_id ┆ versao ┆ … ┆ data_pub   ┆ tesouraria  ┆ estado_tesouraria ┆ base_tesouraria         │
+│ ---           ┆ ---      ┆ ---    ┆ ---    ┆   ┆ ---        ┆ ---         ┆ ---               ┆ ---                     │
+│ str           ┆ str      ┆ str    ┆ i64    ┆   ┆ date       ┆ f64         ┆ str               ┆ str                     │
+╞═══════════════╪══════════╪════════╪════════╪═══╪════════════╪═════════════╪═══════════════════╪═════════════════════════╡
+│ BR_CVM_012653 ┆ DFP      ┆ 133886 ┆ 1      ┆ … ┆ 2024-02-07 ┆ 81049908.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_012653 ┆ ITR      ┆ 135923 ┆ 1      ┆ … ┆ 2024-04-25 ┆ 81128104.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_012653 ┆ ITR      ┆ 140000 ┆ 1      ┆ … ┆ 2024-07-30 ┆ 80097982.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_012653 ┆ ITR      ┆ 142772 ┆ 2      ┆ … ┆ 2024-11-07 ┆ 80268130.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_012653 ┆ DFP      ┆ 145024 ┆ 1      ┆ … ┆ 2025-02-26 ┆ 80320413.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+└───────────────┴──────────┴────────┴────────┴───┴────────────┴─────────────┴───────────────────┴─────────────────────────┘
+shape: (69, 9)
+┌───────────────┬────────────────┬────────┬────────┬───┬────────────┬────────────┬───────────────────┬─────────────────────────┐
+│ company_id    ┆ tipo_doc       ┆ doc_id ┆ versao ┆ … ┆ data_pub   ┆ tesouraria ┆ estado_tesouraria ┆ base_tesouraria         │
+│ ---           ┆ ---            ┆ ---    ┆ ---    ┆   ┆ ---        ┆ ---        ┆ ---               ┆ ---                     │
+│ str           ┆ str            ┆ str    ┆ i64    ┆   ┆ date       ┆ f64        ┆ str               ┆ str                     │
+╞═══════════════╪════════════════╪════════╪════════╪═══╪════════════╪════════════╪═══════════════════╪═════════════════════════╡
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 2344   ┆ 1      ┆ … ┆ 2010-08-31 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 3208   ┆ 2      ┆ … ┆ 2010-10-13 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 4035   ┆ 4      ┆ … ┆ 2010-12-30 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 4652   ┆ 5      ┆ … ┆ 2011-02-08 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 8428   ┆ 7      ┆ … ┆ 2011-05-23 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 9084   ┆ 1      ┆ … ┆ 2011-05-31 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 9909   ┆ 3      ┆ … ┆ 2011-06-29 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 10283  ┆ 4      ┆ … ┆ 2011-07-25 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 11506  ┆ 5      ┆ … ┆ 2011-08-30 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 11733  ┆ 6      ┆ … ┆ 2011-09-16 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 11930  ┆ 7      ┆ … ┆ 2011-10-04 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 13142  ┆ 9      ┆ … ┆ 2011-11-28 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 13650  ┆ 10     ┆ … ┆ 2012-01-06 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 15968  ┆ 11     ┆ … ┆ 2012-04-03 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 16990  ┆ 12     ┆ … ┆ 2012-05-08 ┆ 1527759.00 ┆ positivo          ┆ pre_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 18310  ┆ 5      ┆ … ┆ 2012-05-28 ┆ 2537342.00 ┆ positivo          ┆ pos_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 19299  ┆ 7      ┆ … ┆ 2012-06-15 ┆ 2537342.00 ┆ positivo          ┆ pos_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 19838  ┆ 10     ┆ … ┆ 2012-07-24 ┆ 2537342.00 ┆ positivo          ┆ pos_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 23666  ┆ 14     ┆ … ┆ 2013-01-10 ┆ 2537342.00 ┆ positivo          ┆ pos_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 25089  ┆ 15     ┆ … ┆ 2013-03-20 ┆ 2537342.00 ┆ positivo          ┆ pos_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 28050  ┆ 17     ┆ … ┆ 2013-05-20 ┆ 2537342.00 ┆ positivo          ┆ pos_evento              │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 9084   ┆ 1      ┆ … ┆ 2011-05-31 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 9909   ┆ 3      ┆ … ┆ 2011-06-29 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 10283  ┆ 4      ┆ … ┆ 2011-07-25 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 11506  ┆ 5      ┆ … ┆ 2011-08-30 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 11733  ┆ 6      ┆ … ┆ 2011-09-16 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 11930  ┆ 7      ┆ … ┆ 2011-10-04 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 13142  ┆ 9      ┆ … ┆ 2011-11-28 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 13650  ┆ 10     ┆ … ┆ 2012-01-06 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 15968  ┆ 11     ┆ … ┆ 2012-04-03 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 16990  ┆ 12     ┆ … ┆ 2012-05-08 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 18310  ┆ 5      ┆ … ┆ 2012-05-28 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 19299  ┆ 7      ┆ … ┆ 2012-06-15 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 19838  ┆ 10     ┆ … ┆ 2012-07-24 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 23666  ┆ 14     ┆ … ┆ 2013-01-10 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 25089  ┆ 15     ┆ … ┆ 2013-03-20 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 28050  ┆ 17     ┆ … ┆ 2013-05-20 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 28445  ┆ 1      ┆ … ┆ 2013-05-28 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 29623  ┆ 2      ┆ … ┆ 2013-06-28 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 31058  ┆ 3      ┆ … ┆ 2013-08-21 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 31963  ┆ 4      ┆ … ┆ 2013-10-22 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 32227  ┆ 5      ┆ … ┆ 2013-11-01 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 33853  ┆ 6      ┆ … ┆ 2014-01-07 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 34526  ┆ 7      ┆ … ┆ 2014-02-13 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 35364  ┆ 8      ┆ … ┆ 2014-03-20 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 36087  ┆ 9      ┆ … ┆ 2014-04-03 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 38132  ┆ 11     ┆ … ┆ 2014-05-22 ┆ 4154685.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ ITR            ┆ 12212  ┆ 1      ┆ … ┆ 2011-10-28 ┆ 4155000.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 18310  ┆ 5      ┆ … ┆ 2012-05-28 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 19299  ┆ 7      ┆ … ┆ 2012-06-15 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 19838  ┆ 10     ┆ … ┆ 2012-07-24 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 23666  ┆ 14     ┆ … ┆ 2013-01-10 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 25089  ┆ 15     ┆ … ┆ 2013-03-20 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 28050  ┆ 17     ┆ … ┆ 2013-05-20 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 28445  ┆ 1      ┆ … ┆ 2013-05-28 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 29623  ┆ 2      ┆ … ┆ 2013-06-28 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 31058  ┆ 3      ┆ … ┆ 2013-08-21 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 31963  ┆ 4      ┆ … ┆ 2013-10-22 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 32227  ┆ 5      ┆ … ┆ 2013-11-01 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 33853  ┆ 6      ┆ … ┆ 2014-01-07 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 34526  ┆ 7      ┆ … ┆ 2014-02-13 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 35364  ┆ 8      ┆ … ┆ 2014-03-20 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 36087  ┆ 9      ┆ … ┆ 2014-04-03 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 38132  ┆ 11     ┆ … ┆ 2014-05-22 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 38557  ┆ 1      ┆ … ┆ 2014-05-30 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 40947  ┆ 3      ┆ … ┆ 2014-08-20 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 41583  ┆ 4      ┆ … ┆ 2014-10-08 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 43242  ┆ 7      ┆ … ┆ 2014-12-29 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_013986 ┆ FRE_tesouraria ┆ 46189  ┆ 8      ┆ … ┆ 2015-04-28 ┆ 4154687.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+└───────────────┴────────────────┴────────┴────────┴───┴────────────┴────────────┴───────────────────┴─────────────────────────┘
+shape: (52, 9)
+┌───────────────┬────────────────┬────────┬────────┬───┬────────────┬─────────────┬───────────────────┬─────────────────────────┐
+│ company_id    ┆ tipo_doc       ┆ doc_id ┆ versao ┆ … ┆ data_pub   ┆ tesouraria  ┆ estado_tesouraria ┆ base_tesouraria         │
+│ ---           ┆ ---            ┆ ---    ┆ ---    ┆   ┆ ---        ┆ ---         ┆ ---               ┆ ---                     │
+│ str           ┆ str            ┆ str    ┆ i64    ┆   ┆ date       ┆ f64         ┆ str               ┆ str                     │
+╞═══════════════╪════════════════╪════════╪════════╪═══╪════════════╪═════════════╪═══════════════════╪═════════════════════════╡
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 8657   ┆ 1      ┆ … ┆ 2011-05-27 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 11483  ┆ 3      ┆ … ┆ 2011-08-29 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 11927  ┆ 4      ┆ … ┆ 2011-10-04 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 13396  ┆ 5      ┆ … ┆ 2011-12-20 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 13968  ┆ 8      ┆ … ┆ 2012-01-26 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 14509  ┆ 10     ┆ … ┆ 2012-02-24 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 15811  ┆ 12     ┆ … ┆ 2012-03-30 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 17552  ┆ 14     ┆ … ┆ 2012-05-14 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 18449  ┆ 1      ┆ … ┆ 2012-05-30 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 19317  ┆ 2      ┆ … ┆ 2012-06-18 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 19912  ┆ 3      ┆ … ┆ 2012-07-27 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 21300  ┆ 4      ┆ … ┆ 2012-09-14 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 23107  ┆ 5      ┆ … ┆ 2012-12-07 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 24280  ┆ 6      ┆ … ┆ 2013-02-15 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 26329  ┆ 8      ┆ … ┆ 2013-04-25 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 28711  ┆ 1      ┆ … ┆ 2013-05-29 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 29318  ┆ 2      ┆ … ┆ 2013-06-12 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 29998  ┆ 3      ┆ … ┆ 2013-07-24 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 30400  ┆ 4      ┆ … ┆ 2013-08-09 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 31289  ┆ 5      ┆ … ┆ 2013-09-05 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 31671  ┆ 6      ┆ … ┆ 2013-10-02 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 33158  ┆ 7      ┆ … ┆ 2013-11-20 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 34611  ┆ 8      ┆ … ┆ 2014-02-17 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 36230  ┆ 9      ┆ … ┆ 2014-04-11 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 37144  ┆ 10     ┆ … ┆ 2014-05-09 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ ITR            ┆ 10459  ┆ 1      ┆ … ┆ 2011-08-02 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ ITR            ┆ 12400  ┆ 1      ┆ … ┆ 2011-11-08 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ DFP            ┆ 14749  ┆ 1      ┆ … ┆ 2012-03-07 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 18449  ┆ 1      ┆ … ┆ 2012-05-30 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 19317  ┆ 2      ┆ … ┆ 2012-06-18 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 19912  ┆ 3      ┆ … ┆ 2012-07-27 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 21300  ┆ 4      ┆ … ┆ 2012-09-14 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 23107  ┆ 5      ┆ … ┆ 2012-12-07 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 24280  ┆ 6      ┆ … ┆ 2013-02-15 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 26329  ┆ 8      ┆ … ┆ 2013-04-25 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 28711  ┆ 1      ┆ … ┆ 2013-05-29 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 29318  ┆ 2      ┆ … ┆ 2013-06-12 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 29998  ┆ 3      ┆ … ┆ 2013-07-24 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 30400  ┆ 4      ┆ … ┆ 2013-08-09 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 31289  ┆ 5      ┆ … ┆ 2013-09-05 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 31671  ┆ 6      ┆ … ┆ 2013-10-02 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 33158  ┆ 7      ┆ … ┆ 2013-11-20 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 34611  ┆ 8      ┆ … ┆ 2014-02-17 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 36230  ┆ 9      ┆ … ┆ 2014-04-11 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 37144  ┆ 10     ┆ … ┆ 2014-05-09 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 38629  ┆ 2      ┆ … ┆ 2014-05-30 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 39475  ┆ 3      ┆ … ┆ 2014-06-25 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 41208  ┆ 4      ┆ … ┆ 2014-09-08 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 41577  ┆ 6      ┆ … ┆ 2014-10-08 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 41994  ┆ 7      ┆ … ┆ 2014-11-04 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 45973  ┆ 9      ┆ … ┆ 2015-04-14 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+│ BR_CVM_014320 ┆ FRE_tesouraria ┆ 46693  ┆ 11     ┆ … ┆ 2015-05-08 ┆ 24060356.00 ┆ positivo          ┆ sem_evento_no_intervalo │
+└───────────────┴────────────────┴────────┴────────┴───┴────────────┴─────────────┴───────────────────┴─────────────────────────┘
+[conferir] fim: código 0, pico 0.08 GB (teto 4.0 GB), 0.6 s

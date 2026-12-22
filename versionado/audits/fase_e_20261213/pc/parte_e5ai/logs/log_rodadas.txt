@@ -1,0 +1,27 @@
+== e5ai_pares 2026-12-22T02:48:48-03:00
+rc=1 2026-12-22T02:48:51-03:00
+[conferir] fim: código 1, pico 0.06 GB (teto 4.0 GB), 0.7 s
+== e5ai_pares 2026-12-22T02:48:55-03:00
+rc=1 2026-12-22T02:48:58-03:00
+[conferir] fim: código 1, pico 0.06 GB (teto 4.0 GB), 0.7 s
+== e5ai_pares 2026-12-22T02:49:05-03:00
+rc=0 2026-12-22T02:49:08-03:00
+[conferir] fim: código 0, pico 0.24 GB (teto 4.0 GB), 1.1 s
+== e5ai_comparar 2026-12-22T02:49:33-03:00
+rc=1 2026-12-22T02:49:36-03:00
+[conferir] fim: código 1, pico 0.31 GB (teto 4.0 GB), 0.8 s
+== e5ai_comparar 2026-12-22T02:49:45-03:00
+rc=0 2026-12-22T02:49:48-03:00
+[conferir] fim: código 0, pico 0.43 GB (teto 4.0 GB), 0.9 s
+== e5ai_tesouraria 2026-12-22T02:50:14-03:00
+rc=0 2026-12-22T02:50:17-03:00
+[conferir] fim: código 0, pico 0.22 GB (teto 4.0 GB), 0.6 s
+== e5ai_tes_seguinte 2026-12-22T02:50:37-03:00
+rc=0 2026-12-22T02:50:39-03:00
+[conferir] fim: código 0, pico 0.08 GB (teto 4.0 GB), 0.6 s
+== e5ai_016101 2026-12-22T02:51:02-03:00
+rc=0 2026-12-22T02:51:05-03:00
+[conferir] fim: código 0, pico 0.11 GB (teto 4.0 GB), 0.6 s
+== e5ai_080152 2026-12-22T02:51:37-03:00
+rc=0 2026-12-22T02:52:39-03:00
+[conferir] fim: código 0, pico 0.14 GB (teto 4.0 GB), 0.6 s
