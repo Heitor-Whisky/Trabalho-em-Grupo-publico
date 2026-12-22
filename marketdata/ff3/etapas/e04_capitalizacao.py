@@ -256,8 +256,10 @@ def tesouraria_da_serie_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, tes_d
 def tesouraria_sem_o_cancelado(em, esp, q_linha, anc, ta, emit_docs, curados, a, d):
     """fase E, E5ad (chave TESOURARIA_SEM_O_CANCELADO; cartão do pesquisador de 22/12/2026 01:08 UTC, "Corrigir com ato ou prova"): a companhia cancela ações em tesouraria
     e recompra outras antes da posição seguinte. As emitidas da linha já não têm as canceladas e a tesouraria de ta ainda tem: a linha as desconta duas vezes, e a
-    posição seguinte não prova nada, porque a recompra repõe parte do saldo. O cancelamento vem do ato ou do FRE lido (curados, por companhia e espécie): vale o que
-    parte da referência de ta e cuja quantidade, na base de d, é a queda das emitidas da linha a 0,5%. A tesouraria passa a ser a de ta menos a queda, nunca negativa.
+    posição seguinte não prova nada, porque a recompra repõe parte do saldo. O cancelamento vem do ato ou do FRE lido (curados, por companhia e espécie, sobre a mesma
+    referência de ta), levado à base de d. Se é igual à queda das emitidas a 0,5%, a tesouraria perde a queda. Se é maior que ela, cabe na tesouraria e o ato já foi
+    entregue em a, a companhia também emitiu ações no meio (020931: cancelou 5.230.532, e as emitidas caem 2.601.154 no mês seguinte): perde a quantidade do ato. Se é
+    menor, não explica a queda. A tesouraria nunca fica negativa.
     curados: [{"ref": referência da tesouraria, "q": quantidade na base dessa referência, "doc", "entrega"}].
     Devolve (tesouraria na base de ta, curado), (None, None) se não há o que corrigir, ou (None, "sem_ato") quando a queda cabe na tesouraria e nenhum curado a explica."""
     def_ = defasagem_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, a, d)
@@ -269,11 +271,16 @@ def tesouraria_sem_o_cancelado(em, esp, q_linha, anc, ta, emit_docs, curados, a,
     r0_, cand_ = ta.get("ref_sel", ta["ref"]), []
     for c_ in curados:
         q_ = levar(c_["q"], ta["ref"]) if c_["ref"] == r0_ else None
-        if q_ is not None and abs(q_ / -dif_ - 1) <= FOLGA_CANCELADO:
-            cand_.append((abs(q_ / -dif_ - 1), c_["entrega"], c_["doc"], c_))
+        if q_ is None:
+            continue
+        if abs(q_ / -dif_ - 1) <= FOLGA_CANCELADO:
+            cand_.append((0, abs(q_ / -dif_ - 1), c_["entrega"], c_["doc"], -dif_, c_))
+        elif -dif_ < q_ <= t_ * (1 + DELTA_MIN_SERIE) and c_["entrega"] <= a:
+            cand_.append((1, q_ / -dif_ - 1, c_["entrega"], c_["doc"], q_, c_))
     if not cand_:
         return None, "sem_ato"
-    return ta["q"] * max(0.0, 1 + dif_ / t_), min(cand_, key=lambda x: x[:3])[3]
+    q_c_, cur_ = min(cand_, key=lambda x: x[:4])[4:]
+    return ta["q"] * max(0.0, 1 - q_c_ / t_), cur_
 
 
 def marcas_fre_posterior(des_p, conf_p, sop, a, anc_all, docs, soc=None):
