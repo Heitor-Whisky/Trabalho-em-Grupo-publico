@@ -5,7 +5,7 @@
 - Só `mktcap_serie_v2` muda, e só nas linhas em que a v2_08 leva o preço à base do mês.
   - Contra a _e5ao, mudam 61 linhas do e04 (59 mensais, 2 de formação), todas ajustadas pela regra.
   - `mktcap_serie_sem_curados` continua igual, exata, à da _e5ao.
-- A v2_08 ajusta 59 linhas mensais de `referencia/mktcap_mensal`, em 30 companhias. Das 54 que têm e04, 53 se aproximam do e04 e 1 se afasta (011070, 09/2015). A 1% do e04: 4 antes e 46 depois.
+- A v2_08 ajusta 59 linhas mensais de `referencia/mktcap_mensal`, em 30 companhias. Elas entram no e04 em 61 linhas (59 mensais e 2 de formação). Das 54 dessas com e04, 53 se aproximam e 1 se afasta (011070, 09/2015). A 1% do e04: 4 antes e 46 depois.
 - **Como esperado**, 011215 (06 e 07/2016) e 021725 (01/2017) voltam a conferir: 0,99993 e 1,0032.
 - **Alertas contra a _e5am:**
   - mensais: 1.445 → 924 (somem 532, entram 11);
@@ -73,6 +73,7 @@ A lista completa está em `saidas/e5ap_linhas_ajustadas.csv`, com a razão séri
   - O e04 usa a PN já desdobrada (19.843.450, FRE 50696) com R$ 50,50, que é preço de antes do desdobramento: `me_PN` = 1.002.094.225.
   - A série divide esse preço por 5 e dá `mktcap_PN` = 200.418.845, que bate com 10/2015, quando o e04 já usa R$ 8,00 (158.747.600).
   - A regra v2.13 do e04 não pegou esta PN. Vale conferir no e04 por quê.
+  - A série antiga tinha o mesmo erro do e04: a razão série/me era 1 na _e5am e na _e5ao. O "alerta novo" é a série passando a acertar.
 
 ## 3. Alertas (limite 2,0, como na E5ao)
 
@@ -101,10 +102,17 @@ As listas estão em `saidas/e5ap_alerta_*_contra_e5am.csv`.
 
 **017450, de 08/2015 a 04/2017**
 
-- **Hipótese (d):**
-  - Em todas as linhas, `company_id` e `entidade_acoes` são BR_CVM_017450, e o ticker é RUMO3 (RAIL3 a partir de 05/2017).
-  - Não há troca de entidade na série: é a mesma companhia e o mesmo ticker.
-  - O que muda é a quantidade.
+- **Quem registra:**
+  - As chaves não mostram troca: `company_id` e `entidade_acoes` são BR_CVM_017450 em todas as linhas.
+  - O CNPJ é 02.387.241/0001-60 (RUMO S.A., a antiga ALL).
+  - O ticker é RUMO3 de 01/04/2015 a 10/03/2017 e RAIL3 depois.
+  - Em `continuidade`, ALLL3 → RUMO3 em 01/04/2015 tem "razão estimada pelo preço" de 2,92 (3,97 → 1,36) e não tem razão documentada.
+- **De onde vem a quantidade da série** (`fre_capital` da camada, `logs/log_e5ap_casos2_2.txt`):
+  - O FRE 2014 (ID 47598, entregue em 19/05/2015) e o FRE 2013 (ID 37848) trazem 687.664.312 ON, com data de aprovação de 28/12/2011.
+  - O FRE 2015 (ID 56770, entregue em 20/05/2016) traz 681.995.165, com a mesma data de 2011.
+  - Ou seja, os FRE de 2014 e 2015 repetem o capital da ALL de antes da incorporação da Rumo Logística (04/2015).
+  - O e04 usa a quantidade curada (FRE 47955, referência 01/04/2015): 2.990.158.984 ON.
+- **Resposta à hipótese (d): os dados confirmam a hipótese.** Em 12/2015, a série usa 68.345.316,5 ações (as 683 milhões da ALL, agrupadas por 10 em 03/08/2015) com o preço de RUMO3 (6,24), contra 299.015.898 no e04. Não há troca de `company_id`. A quantidade é a da ALL de antes da incorporação, e o preço é o do ticker de depois dela. Por isso a série fica em 0,2286 do e04 de 07/2015 a 02/2016 (683.453.165 / 2.990.158.984).
 - **Âncoras da ON:**
 
 | Data | Fonte | Âncora | Projetada | dif_log | Tratamento |
@@ -113,13 +121,12 @@ As listas estão em `saidas/e5ap_alerta_*_contra_e5am.csv`.
 | 17/05/2017 | FRE | 1.339.015.898 | 2.002.955.068,2 | −0,4027 | mudanca_de_capital_nao_datada |
 | 09/05/2018 | FRE | 1.559.015.898 | 1.559.015.898 | 0 | confere |
 
-- **O que o e04 usa:** o FRE curado 47955 (referência 01/04/2015), com 2.990.158.984 ON, depois o grupamento de 03/08/2015 (×0,1).
-- **A série:**
-  - Parte de 683.453.165 em 07/2015, a quantidade do FRE de 19/05/2015, que é anterior à quantidade curada do e04. O FRE da camada não traz a emissão que o e04 tem.
-  - Aplica o mesmo grupamento e fica com 68.345.316,5 de 08/2015 a 02/2016, em 0,2286 do e04 todos os meses (683.453.165 / 2.990.158.984).
-  - Em 03/2016 sobe para 2.002.388.153,5 (o e04 sobe para 1.339.015.898 em 04/2016) e fica 1,4954 vezes o e04 até 04/2017.
-  - O FRE de 17/05/2017 desmente, e a série volta a bater em 05/2017 (0,9996).
-- **Resposta à hipótese:** em 12/2015, a série usa 68.345.316,5 ações, que são as 683 milhões do FRE de 05/2015 agrupadas, com o preço de RUMO3. O e04 usa 299.015.898. A quantidade da série é a do FRE de 05/2015, que não tem a emissão curada no e04; a entidade é a mesma.
+  A âncora de 05/2015 "confere" porque é o mesmo FRE desatualizado que deu a quantidade.
+- **O salto de 03/2016 (não fechei a conta):**
+  - A série vai a 2.002.388.153,5 em 03/2016, e o e04 vai a 1.339.015.898 em 04/2016 (IPE 509647).
+  - O FRE 2016 (ID 65812, entregue em 17/05/2017) traz o histórico do capital: 2.616.038.002 ações em 15/03/2016, 3.694.629.941 em 08/11/2016 e 1.339.015.898 em 19/12/2016.
+  - A série parece somar o aumento de 15/03/2016, contado numa base de antes do grupamento, à base já agrupada.
+  - A série fica 1,4954 vezes o e04 até 04/2017 e volta a bater em 05/2017 (0,9996), depois do FRE de 17/05/2017.
 
 **012572, 11 e 12/2023**
 
@@ -138,6 +145,7 @@ As listas estão em `saidas/e5ap_alerta_*_contra_e5am.csv`.
   - A série toma 42.655.000 na âncora de 06/2023 e aplica de novo o grupamento de 10/07/2023 (×0,5), ficando com 21.327.500.
   - As âncoras de 09 e 12/2023 desmentem com dif_log = ln 2, mas são ignoradas (defasagem de base e mudança não datada).
   - A série fica na metade até 01/2024. Em 11 e 12/2023, série/me = 0,5 exato, com o e04 no ITR 131916 (42.655.000 ON e 84.634.000 PN).
+  - Nos meses 07 a 10/2023, a razão de 0,72 a 0,77 também vem do e04: ele usa a PN do FRE 129072 (37.733.203), enquanto o ITR traz 84.634.000.
   - Em `eventos_desmentidos`, os dois eventos (ON e PN) de 10/07/2023 estão com `suspeito` verdadeiro e `na_camada` falso.
 
 **012319, 02 e 03/2019**
@@ -155,8 +163,8 @@ As listas estão em `saidas/e5ap_alerta_*_contra_e5am.csv`.
   - A série põe o aumento em 02/2019, na data de emissão: 1.674.573,9 ON.
   - O e04 segue no FRE 76261 (05/07/2018) com 45.218,6 ON até 03/2019 e só sobe em 04/2019 (1.673.066,6).
   - Daí série/me = 37,03 em 02 e 03/2019.
-- **Leitura:** a quantidade da série é a economicamente certa, e o ITR de 31/03/2020 confere. Mas ela usa em 02/2019 um FRE com referência 29/04/2019. Se esse FRE só foi entregue depois de 03/2019, a série tem informação que o e04, por ser PIT, ainda não tinha.
-- **Outro ponto:** de 09/2018 a 01/2019 a série fica 1,0333 vezes o e04 (46.725,9 contra 45.218,6 ON depois do grupamento de 1 para 30); isso não foi pedido e não investiguei.
+- **Leitura:** a quantidade da série é a economicamente certa, e o ITR de 31/03/2020 confere. Mas ela usa em 02/2019 um aumento que só aparece no FRE de referência 29/04/2019, e o próprio e04 só o aplica em 04/2019. O erro da série nesses dois meses é de data de informação (look-ahead), não de quantidade.
+- **Outro ponto:** de 09/2018 a 01/2019 a série fica 1,0333 vezes o e04. O `fre_aumento` traz em 21/09/2018 (ID 322120, preço 0) 45.218 ON e 90.435 PN, que são o capital depois do grupamento, registrado como se fosse aumento. A série soma esse valor: (1.356.559 + 45.218) / 30 = 46.725,9, contra 1.356.559 / 30 = 45.218,6 no e04. A mesma sobra explica o −0,0009 das âncoras de 2020: 46.725,9 + 1.627.848 = 1.674.573,9, contra 1.673.066 no ITR (contas em `log_e5ap_casos2_2.txt`).
 
 ## Arquivos
 
@@ -164,6 +172,7 @@ As listas estão em `saidas/e5ap_alerta_*_contra_e5am.csv`.
   - `sob_trava_e5ap.py` e `v2_25_pacote_pc_e5ap.json`: a rodada e a config;
   - `e5ap_comparar.py`: os itens 1 a 4;
   - `e5ap_casos.py`: âncoras da 012319, `fre_aumento` e 011070;
+  - `e5ap_casos2.py`: cadastro, continuidade e `fre_capital` da 017450, e a conta da 012319;
   - `rodar.sh`.
 - `saidas/`:
   - `e5ap_linhas_ajustadas.csv`;
