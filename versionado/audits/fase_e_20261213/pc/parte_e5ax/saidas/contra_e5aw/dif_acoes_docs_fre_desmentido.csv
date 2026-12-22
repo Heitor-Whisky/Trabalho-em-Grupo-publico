@@ -1,0 +1,2 @@
+company_id,tipo_doc,doc_id,versao,data_pub,data_ref,data_autorizacao_17_1,ON,PN,causa,anterior_tipo,anterior_doc_id,anterior_data_pub,anterior_ON,anterior_PN,prova_tipo,prova_doc_id,prova_data_ref,data_prova,prova_ON,prova_PN,_lado
+BR_CVM_011215,FRE,115813,1,2022-05-27,2022-05-27,2006-01-06,18089.0,102590.0,desmentido_pelo_itr_dfp_seguinte,ITR,115058,2022-05-13,180894.0,1025897.0,ITR,119387,2022-06-30,2022-08-10,180894.0,1025897.0,so_e5ax

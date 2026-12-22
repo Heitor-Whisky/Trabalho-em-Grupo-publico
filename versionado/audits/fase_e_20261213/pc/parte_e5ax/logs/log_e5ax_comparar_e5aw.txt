@@ -1,0 +1,40 @@
+comparação e5aw_x_e5ax | C:/motor_execucoes/ff3_pacote_v2_25_e5aw -> C:/motor_execucoes/ff3_pacote_v2_25_e5ax
+
+### 1. tabelas
+  dados/acoes_docs_emitidas.parquet: DIFERE (85098 linhas)
+  dados/acoes_docs_emitidas_temporal.parquet: DIFERE (85621 linhas)
+  dados/acoes_docs_fre_desmentido.parquet: DIFERE (linhas 423 -> 424, colunas iguais True)
+  dados/acoes_docs_fre_desmentido_so_pela_principal.parquet: DIFERE (32579 linhas)
+  dados/acoes_docs_livrados_triagem.parquet: DIFERE (linhas 199 -> 46, colunas iguais False)
+  dados/acoes_docs_quantidade_impossivel.parquet: DIFERE (linhas 52 -> 44, colunas iguais True)
+  dados/reconciliacao_quantidades.parquet: DIFERE (linhas 81126 -> 81132, colunas iguais True)
+tabelas iguais: 86 | diferentes: 7
+
+### 2. capitalizacao_documental: linhas 64715 64715 | colunas iguais: True
+colunas com célula diferente: {}
+linhas que mudam: 0 | mensais: 0 | formação: 0 | mudam me_documental: 0
+
+### 3. NA
+NA novas: 0
+shape: (0, 6)
+┌────────────┬─────────┬────────────┬───────────────┬─────────────────┬───────────────────┐
+│ company_id ┆ ano_mes ┆ finalidade ┆ me_documental ┆ causa_sem_valor ┆ causa_sem_valor_t │
+│ ---        ┆ ---     ┆ ---        ┆ ---           ┆ ---             ┆ ---               │
+│ str        ┆ str     ┆ str        ┆ f64           ┆ str             ┆ str               │
+╞════════════╪═════════╪════════════╪═══════════════╪═════════════════╪═══════════════════╡
+└────────────┴─────────┴────────────┴───────────────┴─────────────────┴───────────────────┘
+NA que somem: 0
+shape: (0, 5)
+┌────────────┬─────────┬────────────┬─────────────────┬─────────────────┐
+│ company_id ┆ ano_mes ┆ finalidade ┆ causa_sem_valor ┆ me_documental_t │
+│ ---        ┆ ---     ┆ ---        ┆ ---             ┆ ---             │
+│ str        ┆ str     ┆ str        ┆ str             ┆ f64             │
+╞════════════╪═════════╪════════════╪═════════════════╪═════════════════╡
+└────────────┴─────────┴────────────┴─────────────────┴─────────────────┘
+
+### 4. alertas, limite 2.0
+mensal: antes 886 | depois 886 | somem [] | novos []
+formação: antes 82 | depois 82 | somem [] | novos []
+
+alerta por linha que muda (razão me_documental / série, antes -> depois):
+[conferir] fim: código 0, pico 0.65 GB (teto 4.0 GB), 2.8 s

@@ -1,0 +1,111 @@
+comparação r52_x_e5ax | C:/motor_execucoes/ff3_pacote_v2_25_r52 -> C:/motor_execucoes/ff3_pacote_v2_25_e5ax
+
+### 1. tabelas
+  dados/acoes_docs_emitidas.parquet: DIFERE (linhas 85098 -> 85098, colunas iguais False)
+  dados/acoes_docs_emitidas_temporal.parquet: DIFERE (linhas 85619 -> 85621, colunas iguais False)
+  dados/capitalizacao_documental.parquet: DIFERE (linhas 64715 -> 64715, colunas iguais False)
+  dados/reconciliacao_quantidades.parquet: DIFERE (linhas 81131 -> 81132, colunas iguais True)
+tabelas iguais: 88 | diferentes: 4
+
+### 2. capitalizacao_documental: linhas 64715 64715 | colunas iguais: False
+colunas com célula diferente: {'emitidas_do_mesmo_documento': 3, 'recon_seguinte_PN': 2, 'anchor_afetada_por_exclusao_PN': 2, 'evidencia_exclusao_PN': 2, 'recon_seguinte_ON': 1, 'anchor_afetada_por_exclusao_ON': 1, 'evidencia_exclusao_ON': 1, 'circ_ON': 1, 'q_ON': 1, 'me_ON': 1, 'me_documental': 1, 'me_reconstruida': 1, 'quantidade_comprovada_completa': 1, 'movimento_sem_documento_valor_retirado': 1, 'causa_sem_valor': 1, 'quantidade_desmentida_razao': 1, 'quantidade_desmentida_confirmada': 1, 'quantidade_desmentida_prova': 1, 'quantidade_desmentida_doc': 1, 'quantidade_desmentida_data_prova': 1, 'tem_documento': 1, 'idade_doc_max_dias': 3, 'emitidas_ON': 1, 'circ_reconstruida_ON': 1, 'doc_ON': 1, 'versao_ON': 1, 'tipo_doc_ON': 1, 'ref_ON': 1, 'ref_efetiva_ON': 1, 'pub_ON': 1, 'utilizavel_desde_ON': 1, 'idade_ON': 1, 'escala_x1000_ON': 1, 'escala_evidencia_ON': 1, 'versao_maior_que_1_ON': 1, 'doc_PN': 2, 'versao_PN': 2, 'tipo_doc_PN': 2, 'ref_PN': 2, 'ref_efetiva_PN': 2, 'pub_PN': 2, 'utilizavel_desde_PN': 2, 'idade_PN': 2, 'escala_evidencia_PN': 2, 'versao_maior_que_1_PN': 2}
+linhas que mudam: 6 | mensais: 6 | formação: 0 | mudam me_documental: 1
+
+-- BR_CVM_016705 2023-10 mensal: me_documental 9477466200.0 -> 9477466200.0 | razão 1.0 | série 9477466200.0 | causa None -> None
+   ON: emitidas 116574000.0 (ITR 130588 v1, entrega 2023-08-21) -> 116574000.0 (ITR 130588 v1, entrega 2023-08-21) | tes 0.0 -> 0.0 | q 116574000.0 -> 116574000.0
+   PN: emitidas 116574000.0 (FRE 128640 v3, entrega 2023-06-27) -> 116574000.0 (ITR 130588 v1, entrega 2023-08-21) | tes 0.0 -> 0.0 | q 116574000.0 -> 116574000.0
+    recon_seguinte_PN: True -> None
+    anchor_afetada_por_exclusao_PN: True -> False
+    evidencia_exclusao_PN: contemporanea -> None
+    idade_doc_max_dias: 126 -> 123
+    ref_PN: 2023-06-27 -> 2023-06-30
+    ref_efetiva_PN: 2023-06-27 -> 2023-06-30
+    utilizavel_desde_PN: 2023-06-27 -> 2023-08-21
+    idade_PN: 126 -> 123
+    escala_evidencia_PN: n.a. -> contemporanea
+
+-- BR_CVM_016705 2023-11 mensal: me_documental 9503112480.0 -> 9503112480.0 | razão 1.0 | série 9503112480.0 | causa None -> None
+   ON: emitidas 116574000.0 (ITR 130588 v1, entrega 2023-08-21) -> 116574000.0 (ITR 130588 v1, entrega 2023-08-21) | tes 0.0 -> 0.0 | q 116574000.0 -> 116574000.0
+   PN: emitidas 116574000.0 (FRE 128640 v3, entrega 2023-06-27) -> 116574000.0 (ITR 130588 v1, entrega 2023-08-21) | tes 0.0 -> 0.0 | q 116574000.0 -> 116574000.0
+    recon_seguinte_PN: True -> None
+    anchor_afetada_por_exclusao_PN: True -> False
+    evidencia_exclusao_PN: contemporanea -> None
+    idade_doc_max_dias: 156 -> 153
+    ref_PN: 2023-06-27 -> 2023-06-30
+    ref_efetiva_PN: 2023-06-27 -> 2023-06-30
+    utilizavel_desde_PN: 2023-06-27 -> 2023-08-21
+    idade_PN: 156 -> 153
+    escala_evidencia_PN: n.a. -> contemporanea
+
+-- BR_CVM_027626 2025-02 mensal: me_documental None -> 274643804.69 | razão None | série 274642414.69 | causa quantidade_desmentida_por_documento_posterior -> None
+   ON: emitidas 1000000.0 (ITR 141002 v1, entrega 2024-08-14) -> 197585471.0 (FRE 145130 v6, entrega 2025-02-28) | tes 0.0 -> 0.0 | q 1000000.0 -> 197585471.0
+   PN: emitidas 0.0 (FRE 145130 v6, entrega 2025-02-28) -> 0.0 (FRE 145130 v6, entrega 2025-02-28) | tes 0.0 -> 0.0 | q 0.0 -> 0.0
+    recon_seguinte_ON: False -> True
+    anchor_afetada_por_exclusao_ON: True -> False
+    evidencia_exclusao_ON: contemporanea -> None
+    circ_ON: 1000000.0 -> 197585471.0
+    me_ON: 1390000.0 -> 274643804.69
+    me_reconstruida: 1390000.0 -> 274643804.69
+    quantidade_comprovada_completa: False -> True
+    movimento_sem_documento_valor_retirado: 1390000.0 -> None
+    quantidade_desmentida_razao: 197.584471 -> None
+    quantidade_desmentida_confirmada: True -> None
+    quantidade_desmentida_prova: posicao -> None
+    quantidade_desmentida_doc: 146049 -> None
+    quantidade_desmentida_data_prova: 2025-03-31 -> None
+    tem_documento: False -> True
+    idade_doc_max_dias: 243 -> 0
+    circ_reconstruida_ON: 1000000.0 -> 197585471.0
+    ref_ON: 2024-06-30 -> 2025-02-28
+    ref_efetiva_ON: 2024-06-30 -> 2025-02-28
+    utilizavel_desde_ON: 2024-08-14 -> 2025-02-28
+    idade_ON: 243 -> 0
+    escala_x1000_ON: True -> False
+    escala_evidencia_ON: posterior -> n.a.
+
+-- BR_CVM_080152 2022-05 mensal: me_documental None -> None | razão None | série None | causa None -> None
+   ON: emitidas 2814666.0 (ITR 115867 v2, entrega 2022-05-27) -> 2814666.0 (ITR 115867 v2, entrega 2022-05-27) | tes 0.0 -> 0.0 | q 2814666.0 -> 2814666.0
+   PN: emitidas 1000.0 (ITR 115867 v2, entrega 2022-05-27) -> 1000.0 (ITR 115867 v2, entrega 2022-05-27) | tes 0.0 -> 0.0 | q 0.0 -> 0.0
+    emitidas_do_mesmo_documento: True -> False
+
+-- BR_CVM_080152 2022-06 mensal: me_documental None -> None | razão None | série None | causa None -> None
+   ON: emitidas 2814666.0 (ITR 115867 v2, entrega 2022-05-27) -> 2814666.0 (ITR 115867 v2, entrega 2022-05-27) | tes 0.0 -> 0.0 | q 2814666.0 -> 2814666.0
+   PN: emitidas 1000.0 (ITR 115867 v2, entrega 2022-05-27) -> 1000.0 (ITR 115867 v2, entrega 2022-05-27) | tes 0.0 -> 0.0 | q 0.0 -> 0.0
+    emitidas_do_mesmo_documento: True -> False
+
+-- BR_CVM_080152 2022-07 mensal: me_documental None -> None | razão None | série None | causa None -> None
+   ON: emitidas 2814666.0 (ITR 115867 v2, entrega 2022-05-27) -> 2814666.0 (ITR 115867 v2, entrega 2022-05-27) | tes 0.0 -> 0.0 | q 2814666.0 -> 2814666.0
+   PN: emitidas 1000.0 (ITR 115867 v2, entrega 2022-05-27) -> 1000.0 (ITR 115867 v2, entrega 2022-05-27) | tes 0.0 -> 0.0 | q 0.0 -> 0.0
+    emitidas_do_mesmo_documento: True -> False
+
+### 3. NA
+NA novas: 0
+shape: (0, 6)
+┌────────────┬─────────┬────────────┬───────────────┬─────────────────┬───────────────────┐
+│ company_id ┆ ano_mes ┆ finalidade ┆ me_documental ┆ causa_sem_valor ┆ causa_sem_valor_t │
+│ ---        ┆ ---     ┆ ---        ┆ ---           ┆ ---             ┆ ---               │
+│ str        ┆ str     ┆ str        ┆ f64           ┆ str             ┆ str               │
+╞════════════╪═════════╪════════════╪═══════════════╪═════════════════╪═══════════════════╡
+└────────────┴─────────┴────────────┴───────────────┴─────────────────┴───────────────────┘
+NA que somem: 1
+shape: (1, 5)
+┌───────────────┬─────────┬────────────┬───────────────────────────────────────────────┬─────────────────┐
+│ company_id    ┆ ano_mes ┆ finalidade ┆ causa_sem_valor                               ┆ me_documental_t │
+│ ---           ┆ ---     ┆ ---        ┆ ---                                           ┆ ---             │
+│ str           ┆ str     ┆ str        ┆ str                                           ┆ f64             │
+╞═══════════════╪═════════╪════════════╪═══════════════════════════════════════════════╪═════════════════╡
+│ BR_CVM_027626 ┆ 2025-02 ┆ mensal     ┆ quantidade_desmentida_por_documento_posterior ┆ 274643804.69    │
+└───────────────┴─────────┴────────────┴───────────────────────────────────────────────┴─────────────────┘
+
+### 4. alertas, limite 2.0
+mensal: antes 886 | depois 886 | somem [] | novos []
+formação: antes 82 | depois 82 | somem [] | novos []
+
+alerta por linha que muda (razão me_documental / série, antes -> depois):
+  BR_CVM_016705 2023-10 mensal: 1.0 -> 1.0
+  BR_CVM_016705 2023-11 mensal: 1.0 -> 1.0
+  BR_CVM_027626 2025-02 mensal: None -> 1.0
+  BR_CVM_080152 2022-05 mensal: None -> None
+  BR_CVM_080152 2022-06 mensal: None -> None
+  BR_CVM_080152 2022-07 mensal: None -> None
+[conferir] fim: código 0, pico 0.74 GB (teto 4.0 GB), 2.8 s

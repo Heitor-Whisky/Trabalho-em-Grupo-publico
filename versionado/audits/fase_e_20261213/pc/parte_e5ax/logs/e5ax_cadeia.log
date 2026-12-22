@@ -1,0 +1,6 @@
+{"config": "C:\\motor_execucoes\\wt_e5ax\\config\\ff3\\v2_25_pacote_pc_e5ax.json", "declarados": 4, "ok": 4, "falta": 0, "sha256_diferente": 0, "aprovado": true, "sem_sha256_esperado": 4}
+e02_documentos_acoes: saída 0 (2581s)
+v2_08_serie_referencia: saída 0 (8s)
+e03_instrumentos: saída 0 (5s)
+e05_sucessoes: saída 0 (2s)
+e04_capitalizacao: saída 0 (110s)

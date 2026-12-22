@@ -1,0 +1,17 @@
+company_id,especie,tipo_doc,doc_id,versao,estado_desde,estado_ate,data_pub,data_ref,emitidas,escala_corrigida_x1000,escala_evidencia,base_do_documento,data_ref_efetiva,descartado_por_inconsistencia,evidencia_exclusao,estado_emitidas,_lado
+BR_CVM_016705,PN,ITR,130588,1,2023-08-31,,2023-08-21,2023-06-30,116574000.0,false,contemporanea,sem_evento_no_intervalo,2023-06-30,true,contemporanea,positivo,so_r52
+BR_CVM_025160,ON,ITR,159285,1,2026-06-30,2026-07-31,2026-06-30,2026-03-31,6249033484.0,false,contemporanea,sem_evento_no_intervalo,2026-03-31,true,contemporanea,positivo,so_r52
+BR_CVM_025720,ON,ITR,143987,1,2024-12-31,2025-11-30,2024-12-26,2024-09-30,46.0,false,sem_fre_para_comparar,sem_evento_no_intervalo,2024-09-30,true,contemporanea,positivo,so_r52
+BR_CVM_025720,ON,ITR,143987,1,2025-11-30,,2024-12-26,2024-09-30,46000.0,true,posterior,sem_evento_no_intervalo,2024-09-30,true,contemporanea,positivo,so_r52
+BR_CVM_027057,ON,ITR,141447,1,2024-08-31,,2024-08-27,2024-06-30,134172428.0,false,contemporanea,sem_evento_no_intervalo,2024-06-30,true,posterior,positivo,so_r52
+BR_CVM_027626,ON,FRE,145130,6,2025-02-28,2025-03-31,2025-02-28,2025-02-28,197585471.0,false,n.a.,sem_evento_no_intervalo,2025-02-28,true,contemporanea,positivo,so_r52
+BR_CVM_080152,PN,ITR,115867,2,2022-05-31,2022-08-31,2022-05-27,2022-03-31,1000.0,true,contemporanea,sem_evento_no_intervalo,2022-03-31,true,contemporanea,positivo,so_r52
+BR_CVM_016705,PN,ITR,130588,1,2023-08-31,2023-12-31,2023-08-21,2023-06-30,116574000.0,false,contemporanea,sem_evento_no_intervalo,2023-06-30,false,nenhuma,positivo,so_e5ax
+BR_CVM_016705,PN,ITR,130588,1,2023-12-31,,2023-08-21,2023-06-30,116574000.0,false,contemporanea,sem_evento_no_intervalo,2023-06-30,false,nenhuma,positivo,so_e5ax
+BR_CVM_025160,ON,ITR,159285,1,2026-06-30,2026-07-31,2026-06-30,2026-03-31,6249033484.0,false,contemporanea,sem_evento_no_intervalo,2026-03-31,false,nenhuma,positivo,so_e5ax
+BR_CVM_025720,ON,ITR,143987,1,2024-12-31,2025-04-30,2024-12-26,2024-09-30,46.0,false,sem_fre_para_comparar,sem_evento_no_intervalo,2024-09-30,false,nenhuma,positivo,so_e5ax
+BR_CVM_025720,ON,ITR,143987,1,2025-04-30,2025-11-30,2024-12-26,2024-09-30,46.0,false,sem_fre_para_comparar,sem_evento_no_intervalo,2024-09-30,true,posterior,positivo,so_e5ax
+BR_CVM_025720,ON,ITR,143987,1,2025-11-30,,2024-12-26,2024-09-30,46000.0,true,posterior,sem_evento_no_intervalo,2024-09-30,true,posterior,positivo,so_e5ax
+BR_CVM_027057,ON,ITR,141447,1,2024-08-31,,2024-08-27,2024-06-30,134172428.0,false,contemporanea,sem_evento_no_intervalo,2024-06-30,false,nenhuma,positivo,so_e5ax
+BR_CVM_027626,ON,FRE,145130,6,2025-02-28,2025-03-31,2025-02-28,2025-02-28,197585471.0,false,n.a.,sem_evento_no_intervalo,2025-02-28,false,nenhuma,positivo,so_e5ax
+BR_CVM_080152,PN,ITR,115867,2,2022-05-31,2022-08-31,2022-05-27,2022-03-31,1000.0,true,contemporanea,sem_evento_no_intervalo,2022-03-31,false,nenhuma,positivo,so_e5ax
