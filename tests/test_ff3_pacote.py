@@ -1746,6 +1746,15 @@ def test_e04_aumento_curado_vale_na_homologacao(tmp_path, monkeypatch):
     assert f([(D("2018-01-10"), "PN", 0.1, D("2018-01-02"))], "2017-09-30") == na
 
 
+def test_e04_ato_lido_encerra_a_divergencia_entre_fre(tmp_path, monkeypatch):
+    """_r51, 011258 (PN de 11/01/2018): depois da ata que confere com um dos números, o FRE com outro número não conta; sem ata, ou ata que não confere com nenhum, nada muda."""
+    f, D = _e04_puro(tmp_path, monkeypatch).sequencia_ate_o_ato, date.fromisoformat
+    ata, errado, certo = (D("2018-01-11"), 8232412.0), (D("2018-04-26"), 18232412.0), (D("2020-04-29"), 8232412.0)
+    assert f([ata, errado, certo], [ata]) == [ata] and f([errado, certo], []) == [errado, certo]
+    antes = (D("2017-12-27"), 18232412.0)
+    assert f([antes, ata, certo], [ata]) == [antes, ata] and f([errado, certo], [(D("2018-01-11"), 5.0)]) == [errado, certo]
+
+
 def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch):
     """Revisão do PR 133, A3 a A6: âncora de antes do aumento que já o inclui não o conta de novo (022500); a de depois da homologação com o quadro de antes recebe o aumento
     (014451), na base da âncora; repetir o documento anterior não basta quando este já trazia o aumento; com menos ações do que só o aumento, a linha leva a marca
@@ -1753,7 +1762,7 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
     fre, h, ev_ = "2014-06-24", "2014-06-24", []
 
-    def confere(ref, q, delta=40.0, docs=(("2014-05-01", 100.0),), meio=(), total=None, eventos=ev_):
+    def confere(ref, q, delta=40.0, docs=(("2014-05-01", 100.0),), meio=(), total=None, eventos=ev_, quadro=None, no_ato=None):
         fl = [(D(fre), "ON", delta, D(h))]
         homol = {("ON", D(fre)): D(h)}
         base = e04.fluxos_na_homologacao(fl, homol, eventos, "ON", D(ref))[0]
@@ -1763,7 +1772,8 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
 
         def anteriores(sem_, com_, antes_de):
             return ((levar(q_, r_, sem_), levar(q_, r_, com_)) for r_, q_ in docs if D(r_) < antes_de)
-        saida, soma, duvida = e04.conferir_aumento_na_ancora(fl, base, homol, eventos, "ON", D(ref), q, anteriores, lambda h_: list(meio), lambda ch_: total)
+        saida, soma, duvida = e04.conferir_aumento_na_ancora(fl, base, homol, eventos, "ON", D(ref), q, anteriores, lambda h_: list(meio), lambda ch_: total, quadro=quadro and D(quadro),
+                                                              total_no_ato=lambda ch_: no_ato)
         return saida[0][0].isoformat(), soma, duvida
     fica = (fre, 0.0, False)
     assert confere("2014-06-23", 140.0) == ("2014-06-23", 0.0, False)                 # já inclui: fora de (âncora, d]
@@ -1791,6 +1801,25 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     assert confere("2014-09-15", 100.0, meio=(140.0,), total=140.0) == (fre, 40.0, False)
     assert confere("2014-09-15", 100.0, delta=100.0, total=200.0) == (fre, 100.0, False) and confere("2014-09-15", 100.0, delta=100.0, total=150.0) == (fre, 0.0, True)
     assert confere("2014-09-15", 100.0, total=180.0) == (fre, 80.0, False)            # o quadro também não trazia o aumento anterior (012319 em 2017)
+    # âncora igual ao total do ato já inclui o aumento, mesmo igual ao documento anterior entregue depois da homologação com o capital novo (_r50: 025500, 011258)
+    antes_novo = (("2014-05-30", 140.0),)
+    assert confere("2014-09-15", 140.0, docs=antes_novo) == (fre, 40.0, False) and confere("2014-09-15", 140.0, docs=antes_novo, total=140.0) == fica
+    # âncora de antes do aumento igual ao total do ato: já o inclui, sem documento anterior que decida (011258, PN de 12/2017); com evento no meio, não
+    assert confere("2014-05-31", 140.0, docs=(), no_ato=140.0) == ("2014-05-31", 0.0, False) and confere("2014-05-31", 100.0, docs=(), no_ato=140.0) == fica
+    assert confere("2014-05-31", 140.0, docs=(), no_ato=140.0, eventos=[(D("2014-06-10"), "ON", 2.0, D("2014-06-01"))]) == fica
+    # sem documento anterior, o próprio ato decide: âncora igual ao total menos o aumento é o quadro de antes (025704); outra quantidade não decide
+    assert confere("2014-06-24", 100.0, docs=(), total=140.0) == (fre, 40.0, False) and confere("2014-06-24", 140.0, docs=(), total=140.0) == fica
+    assert confere("2014-06-24", 110.0, docs=(), total=140.0) == fica and confere("2014-06-24", 100.0, docs=()) == fica
+    assert confere("2014-09-15", 100.0, docs=(), meio=(140.0,), total=140.0) == (fre, 0.0, True)
+    assert confere("2014-09-15", 100.0, docs=(), total=14.0, eventos=split) == fica
+    # sem total e sem quantidade anterior, decide a data do quadro da âncora (025208); com quantidade anterior que não bate, nada muda
+    assert confere("2014-06-25", 100.0, docs=(), quadro="2014-04-01") == (fre, 40.0, False) and confere("2014-06-25", 100.0, docs=(), quadro=fre) == fica
+    assert confere("2014-06-25", 100.0, docs=(("2014-05-01", 70.0),), quadro="2014-04-01") == fica and confere("2014-09-15", 10.0, docs=(), eventos=split, quadro="2014-04-01") == fica
+    assert confere("2014-09-15", 100.0, docs=(), meio=(140.0,), quadro="2014-04-01") == (fre, 0.0, True)
+    # aumento do FRE que repete o de fluxos_documentados conta uma vez (021040)
+    doc_ = [(D("2019-10-28"), 40000000.0), (D("2019-11-29"), 5450000.0)]
+    assert e04.aumento_ja_documentado(D("2019-10-28"), 40000000.0, doc_) and not e04.aumento_ja_documentado(D("2019-11-29"), 45450000.0, doc_)
+    assert not e04.aumento_ja_documentado(D("2019-10-29"), 40000000.0, doc_) and not e04.aumento_ja_documentado(D("2019-10-28"), 0.0, doc_)
     # dois aumentos da mesma homologação entram ou faltam juntos (020060: 9.393.834, 14.659.783 e 15.130.239)
     fl = [(D("2018-02-28"), "ON", q_, D("2018-03-06")) for q_ in (5265949.0, 470456.0)]
     hm, a_ref = {("ON", D("2018-02-28")): D("2018-03-06")}, D("2018-03-19")
@@ -1811,6 +1840,70 @@ def test_e04_razao_do_movimento_sem_documento(tmp_path, monkeypatch):
     assert r([(100.0, 10.0, 0.0), (50.0, 5.0, 5.0)]) == pytest.approx(1.0)                    # redução que zera a espécie: erro de preenchimento
     assert r([(100.0, 10.0, 10.0), (0.0, 0.0, 10.0)]) == pytest.approx(2.0)
     assert r([(0.0, 0.0, 10.0)]) == float("inf") and r([(0.0, None, None)]) is None
+
+
+def test_e04_aumento_entre_o_quadro_e_a_entrega_do_fre(tmp_path, monkeypatch):
+    """Chave ANCORA_COM_QUADRO_ANTERIOR (020362 01/2020): o FRE entregue depois do aumento, com o quadro aprovado antes e a quantidade do documento anterior, não o inclui."""
+    e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    anc = {"tipo": "FRE", "aut_17_1": D("2008-03-25"), "ref": D("2020-01-31"), "q": 87.8e6}
+    fl = [(D("2020-01-31"), "ON", 54e6, D("2020-06-11"))]
+
+    def f(anc=anc, fl=fl, d="2020-01-31", a="2020-01-31", curados=(), atos=(), q_ant=87.8e6, totais=()):
+        return e04.aumentos_fora_do_quadro_da_ancora(anc, fl, "ON", D(d), D(a), set(curados), atos, lambda antes_de: q_ant, totais)
+    assert f() == fl and f(d="2020-05-29", a="2020-05-31") == fl
+    assert f(a="2020-06-11") == []                                                             # já provado: QUADRO_ANTES_DO_FLUXO cuida
+    assert f(curados=[D("2020-01-31")]) == []                                                  # tem documento curado, com regra própria
+    assert f(anc={**anc, "aut_17_1": D("2020-01-31")}) == [] and f(anc={**anc, "aut_17_1": None}) == []
+    assert f(anc={**anc, "tipo": "ITR"}) == []
+    assert f(anc={**anc, "q": 141.8e6}) == [] and f(q_ant=None) == []                          # a quantidade mudou, ou não há com que comparar
+    assert f(atos=[D("2015-01-02")]) == [] and f(atos=[D("2008-03-25"), D("2020-02-01")]) == fl
+    assert f(d="2020-01-30") == []                                                             # o aumento é posterior à data da linha
+    # o total no campo do aumento conta só a diferença, uma vez; o aumento que dobra o capital conta inteiro
+    dia, prova = D("2020-01-31"), D("2020-06-11")
+    dobro, tot = [(dia, "ON", 87.8e6, prova)], [(dia, "ON", 119e6, prova)]
+    assert f(fl=dobro, totais=[(D("2020-06-30"), 87.8e6)]) == [] and f(fl=dobro, totais=[(D("2019-12-31"), 87.8e6)]) == dobro
+    assert f(fl=dobro, totais=[(dia, 87.8e6), (D("2020-06-30"), 175.6e6)]) == dobro            # um documento atrasado repete o capital de antes, e o seguinte mostra a soma
+    assert f(fl=tot, totais=[(D("2020-06-30"), 119e6)]) == [(dia, "ON", 31.2e6, prova)]
+    assert f(fl=[(dia, "ON", 31.2e6, prova)] + tot, totais=[(D("2020-06-30"), 119e6)]) == [(dia, "ON", 31.2e6, prova)]
+    assert f(totais=[(dia, 54e6)]) == fl                                                       # menor que o capital: é o FRE que escreveu só o aumento
+    assert f(fl=[(D("2020-01-31"), "PN", 54e6, D("2020-06-11"))]) == [] and f(fl=[(D("2020-01-31"), "ON", 4e5, D("2020-06-11"))]) == []
+
+
+def test_e04_quantidade_desmentida_por_documento_posterior(tmp_path, monkeypatch):
+    """Chave QUANTIDADE_DESMENTIDA_DEPOIS (007811 07/2024): o ITR de 30/06, entregue em agosto, mostra o capital novo; o documento seguinte confirma."""
+    e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+
+    def doc(tipo, i, data, pub, q, **k):
+        return {"tipo": tipo, "doc_id": i, "ref": D(pub if tipo == "FRE" else data), "ref_doc": D(pub if tipo == "FRE" else data), "aut_17_1": D(data) if tipo == "FRE" else None,
+                "pub": D(pub), "q": q, "descartado": False, "estado_ate": None, **k}
+    anc = doc("FRE", "135887", "2018-03-28", "2024-04-24", 21.0)
+    itr, itr2 = doc("ITR", "140924", "2024-06-30", "2024-08-13", 246.0), doc("ITR", "142804", "2024-09-30", "2024-11-08", 246.0)
+
+    def f(docs, d="2024-07-31", a="2024-07-31"):
+        r = e04.quantidade_desmentida_depois([anc, *docs], anc, 21.0, D(d), D(a), lambda x: x["q"])
+        return r and (r[0], r[1]["doc_id"], r[2], r[3])
+    assert f([itr, itr2]) == (246.0, "140924", True, "posicao")
+    assert f([itr]) == (246.0, "140924", False, "posicao")                                    # sem confirmação: só a marca
+    assert f([itr, {**itr2, "q": 21.0}]) is None                                               # em 30/09 o capital ainda era o da linha
+    assert f([itr, {**itr2, "q": 30.0}]) == (246.0, "140924", False, "posicao")
+    assert f([itr, itr2], d="2024-05-31", a="2024-05-31") is None                              # a prova é de data posterior à da linha
+    assert f([itr, itr2], a="2024-08-13") is None and f([{**itr, "descartado": True}]) is None
+    assert f([{**itr, "q": 21.0}, itr2]) is None                                               # o documento seguinte confirma a linha
+    fre = doc("FRE", "1", "2024-07-10", "2024-10-01", 300.0)
+    assert f([fre, itr2]) == (300.0, "1", True, "so_fre") and f([{**fre, "aut_17_1": D("2024-08-10")}, itr2]) is None
+    assert f([{**fre, "aut_17_1": D("2018-03-28")}]) is None                                   # o mesmo quadro da âncora
+    assert f([{**itr, "pub": D("2025-12-31")}]) is None
+    assert f([fre, itr, itr2]) == (246.0, "140924", True, "posicao")                           # a posição vence o quadro do FRE
+    # quadro aprovado em 20/06 e homologado depois de 30/09: o ITR de 30/09 com o capital da linha anula, em qualquer ordem de entrega, também se já era conhecido
+    fre20, dfp = doc("FRE", "2", "2024-06-20", "2024-11-20", 31.5), doc("DFP", "3", "2024-12-31", "2025-03-20", 31.5)
+    velho = doc("ITR", "4", "2024-09-30", "2024-11-10", 21.0)
+    assert f([fre20, dfp]) == (31.5, "2", True, "so_fre") and f([velho, fre20, dfp]) is None and f([{**velho, "pub": D("2025-01-10")}, fre20, dfp]) is None
+    assert f([velho, fre20, dfp], d="2024-11-15", a="2024-11-15") is None
+    assert f([{**velho, "descartado": True}, fre20, dfp]) == (31.5, "2", True, "so_fre")
+    is_ = []
+    e04.quantidade_desmentida_depois([anc, velho, fre20, dfp], anc, 21.0, D("2024-07-31"), D("2024-07-31"), lambda x: x["q"], is_)
+    assert [(x["doc_id"], y["doc_id"], r_) for x, y, r_ in is_] == [("2", "4", 1.5)]           # a anulação fica marcada
+    assert e04.razao_movimento_sem_documento([(100.0, 50.0, 25.0)]) == 2.0 == e04.razao_movimento_sem_documento([(100.0, 50.0, 100.0)])      # queda conta como alta
 
 
 def test_e04_eventos_do_preco_em_outra_classe_de_pn(tmp_path, monkeypatch):
@@ -1885,7 +1978,8 @@ def test_eventos_data_ex_da_2_25():
     for r in csv.DictReader((ROOT / v25["eventos_data_ex"]).read_text("utf8").splitlines()):
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"] and float(r["razao"]) > 0, r["company_id"]
         assert r["data_aprovacao_fre"] <= r["data_ex"] and r["prova_da_data"] in ("literal", "sem_negociacao", "data_base"), r["company_id"]
-        assert (date.fromisoformat(r["documento_data_entrega"]) - date.fromisoformat(r["data_ex"])).days <= 1, r["company_id"]
+        # 025500: grupamento de antes da listagem (10/02/2021), sem negociação; o documento é o da oferta, de 09/02/2021
+        assert (date.fromisoformat(r["documento_data_entrega"]) - date.fromisoformat(r["data_ex"])).days <= {"BR_CVM_025500": 119}.get(r["company_id"], 1), r["company_id"]
 
 
 def test_e04_aumento_repetido_na_homologacao(tmp_path, monkeypatch):
@@ -1896,6 +1990,21 @@ def test_e04_aumento_repetido_na_homologacao(tmp_path, monkeypatch):
     assert not f(D("2016-03-24"), 23333334.0, c) and not f(D("2016-06-20"), 11472612.0, c) and not f(D("2017-03-31"), 23328707.0, c) and not f(D("2016-06-20"), 1.0, ())
     assert not f(D("2022-09-22"), 36741524.0, [(D("2021-12-22"), D("2021-12-22"), 36887787.0)])     # 016861: outro aumento
     assert not f(D("2016-03-25"), 100.0, [(D("2016-03-24"), D("2016-03-25"), 100.0)])                # aprovação e homologação juntas: não separa
+
+
+def test_e04_total_da_ata_na_sucessao(tmp_path, monkeypatch):
+    """025003 (JSL para Simpar, 09/2020): o total da ata da operação vale desde a entrega; movimento da sucessora entre a ata e o primeiro pregão para a rodada."""
+    f, D = _e04_puro(tmp_path, monkeypatch).total_da_ata_na_sucessao, date.fromisoformat
+    ata, p = (206032081.0, D("2020-08-05"), "781706"), D("2020-09-18")
+    antes, depois = [(D("2020-08-05"), "ON", 57940374.0, D("2020-08-05"))], [(D("2020-10-06"), "ON", 133611.0, None)]
+    assert f(ata, [], antes + depois, "ON", p, D("2020-09-30")) == 206032081.0 and f(None, [], antes, "ON", p, D("2020-09-30")) is None
+    assert f((206032081.0, D("2020-09-10"), "1"), [], [], "ON", p, D("2020-09-09")) is None                 # antes da entrega não se conhece
+    for ev, fl in (([(D("2020-09-01"), "ON", 2.0)], []), ([], [(D("2020-09-01"), "ON", 1.0, None)])):
+        with pytest.raises(SystemExit):
+            f(ata, ev, fl, "ON", p, D("2020-09-30"))
+        assert f(ata, [(x[0], "PN", *x[2:]) for x in ev], [(x[0], "PN", *x[2:]) for x in fl], "ON", p, D("2020-09-30")) == 206032081.0
+    with pytest.raises(SystemExit):
+        f((1.0, D("2020-09-20"), "1"), [], [], "ON", p, D("2020-09-30"))
 
 
 def test_e04_sucessao_sem_a_unit(tmp_path, monkeypatch):
@@ -2018,7 +2127,7 @@ def test_leituras_curadas_da_2_25():
 
 
 def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
-    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 021148, a 022799 e a 026069 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
+    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 020710, a 021148, a 022799 e a 026069 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert "quantidades_curadas" not in v24
     linhas = list(csv.DictReader((ROOT / v25["quantidades_curadas"]).read_text("utf8").splitlines()))
@@ -2026,10 +2135,11 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
     especies = {}
     for r in linhas:
         especies.setdefault((r["company_id"], r["doc_id"]), []).append(r["especie"])
-    assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069") else ["ON", "PN"]) for (c, _), e in especies.items())
+    assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069") else ["ON", "PN"]) for (c, _), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
-        assert r["emitidas"] == "0" or f"{int(r['emitidas']):,}".replace(",", ".") in r["trecho_literal"], r["caso"]
+        no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
+        assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] == "Q_014524_580662_PN"}, r["caso"]
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["caso"]
     m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
 
@@ -2051,10 +2161,18 @@ def test_fluxos_curados_da_2_25():
     linhas = list(csv.DictReader((ROOT / v25["fluxos_curados"]).read_text("utf8").splitlines()))
     assert len(linhas) >= 190 and len({(r["company_id"], r["especie"], r["data_fluxo"], r["delta_fre"], r["numProtocolo"]) for r in linhas}) == len(linhas)
     for r in linhas:
-        q, fre = float(r["quantidade_documento_especie"]), abs(float(r["delta_fre"]))
+        # o FRE do modelo novo (2023 em diante) não traz o quadro 17.2: sem quantidade a comparar, só "substitui"
+        q, fre = float(r["quantidade_documento_especie"]), abs(float(r["delta_fre"] or 0))
+        assert fre > 0 or (r["efeito"] == "substitui" and r["data_fluxo"] >= "2023-06-01") or r["efeito"] == "sucessao", r["company_id"]
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"], r["company_id"]
         if r["efeito"] == "nao_ocorreu":
             assert q == 0 and fre > 0 and r["observacao"], r["company_id"]
+            continue
+        if r["efeito"] == "incorporacao":       # as ações emitidas pela incorporadora no lugar do limite k x circulação: data_fluxo é o primeiro pregão delas
+            assert q == fre > 0 and r["data_das_acoes"] == r["data_fluxo"] and r["trecho_das_acoes"], r["company_id"]
+            continue
+        if r["efeito"] == "sucessao":           # o total da ata da sucessora que aprova a troca; data_fluxo é o primeiro pregão dela; sem movimento do FRE a comparar
+            assert q > 0 and not r["delta_fre"] and r["documento_data_entrega"] <= r["data_fluxo"] and f"{q:,.0f}".replace(",", ".") in r["trecho_literal"], r["company_id"]
             continue
         # o FRE pode datar o aumento depois do ato (017434 e 017493: subscrição encerrada em 14/04/2011, FRE em 29/04), e o aviso da bonificação pode sair antes da assembleia (002453)
         assert (date.fromisoformat(r["data_fluxo"]) - date.fromisoformat(r["documento_data_entrega"])).days <= {"BR_CVM_003174": 28}.get(r["company_id"], 20), r["company_id"]
@@ -2062,8 +2180,8 @@ def test_fluxos_curados_da_2_25():
         assert bool(r["data_das_acoes"]) == bool(r["trecho_das_acoes"]) and (not r["data_das_acoes"] or r["efeito"] in ("confere", "substitui")), r["company_id"]
         if r["data_das_acoes"]:
             # 003174: o FRE junta em 11/03/2011 a emissão de 08/02 e a de 11/03
-            assert {"BR_CVM_003174": -31}.get(r["company_id"], 0) <= (date.fromisoformat(r["data_das_acoes"]) - date.fromisoformat(r["data_fluxo"])).days <= {"BR_CVM_016632": 91, "BR_CVM_022020": 62, "BR_CVM_027740": 80}.get(r["company_id"], 60), r["company_id"]    # crédito em 07/11/2011; entrega em 21/12/2017
-        assert r["efeito"] in ("confere", "substitui") and (abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] == "BR_CVM_004146", r["company_id"]
+            assert {"BR_CVM_003174": -31}.get(r["company_id"], 0) <= (date.fromisoformat(r["data_das_acoes"]) - date.fromisoformat(r["data_fluxo"])).days <= {"BR_CVM_016632": 91, "BR_CVM_020990": 62, "BR_CVM_022020": 62, "BR_CVM_027740": 80}.get(r["company_id"], 60), r["company_id"]    # crédito em 07/11/2011; entrega em 21/12/2017
+        assert r["efeito"] in ("confere", "substitui") and (fre > 0 and abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] == "BR_CVM_004146", r["company_id"]
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["company_id"]
 
 

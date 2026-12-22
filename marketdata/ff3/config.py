@@ -98,6 +98,7 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "SUCESSAO_SEM_A_UNIT": bool,
           # fase E (E5ap, 011070), só no e04: o preço sem negócio desde antes da data ex vai à base de d também pelo evento registrado na PN com outra letra (ou sem letra)
           "PRECO_COM_EVENTO_DA_CLASSE_PN": bool,
+          "ANCORA_COM_QUADRO_ANTERIOR": bool, "QUANTIDADE_DESMENTIDA_DEPOIS": bool,
           # fase E (revisão do PR 144, 021636 12/2019), motor do e04: a projeção para trás desfaz a conversão parcial que tem quantidade e razão em documento
           "CONVERSAO_PARCIAL_DESFEITA": bool,
           # fase E (E5av, 027626 02/2025), triagem do e02: o ITR/DFP reapresentado de uma data antiga não condena documento com referência posterior

@@ -212,6 +212,14 @@ def ancora_ja_inclui(q_ancora, pares):
     return False, p0_
 
 
+def sequencia_ate_o_ato(seq, atos):
+    """chave "fluxos_curados" (_r51, 011258): quando os FRE discordam sobre um aumento, vale em cada data o número mais recente. O ato lido que confere com um deles (1%) encerra a
+    discussão: a partir da entrega dele, o FRE que traz outro número não conta mais (PN de 11/01/2018: 8.232.412 na ata, 18.232.412 no FRE de 04/2018, corrigido só em 2020).
+    seq: [(entrega, quantidade)] em ordem, já com o ato; atos: [(entrega, quantidade)] do aumento. Devolve a sequência até o ato, inclusive."""
+    conf_ = min(((d_, v_) for (d_, v_) in atos if v_ and any(abs(v_ / q_ - 1) <= 0.01 for (_d, q_) in seq if q_)), default=None)
+    return seq if conf_ is None else [x_ for x_ in seq if x_[0] < conf_[0]] + [conf_]
+
+
 def fluxos_na_homologacao(fl, homol, eventos, esp, ref, q_ancora=None, anteriores=None, na_base=()):
     """chave "fluxos_curados": o FRE data o aumento pela aprovação, e o documento curado prova a emissão (homologação) depois. fl: fluxos da companhia
     (data, espécie, delta, comprovado_em); homol: {(espécie, data do FRE): entrega do documento}; ref e q_ancora: referência e quantidade da âncora da linha;
@@ -236,16 +244,23 @@ def fluxos_na_homologacao(fl, homol, eventos, esp, ref, q_ancora=None, anteriore
 LIMITE_DIAS_AUMENTO_NA_ANCORA = 548            # 18 meses: os FRE de dois exercícios já saíram, e a projeção mais longa acumula erro maior do que o aumento que procura
 
 
-def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, anteriores, q_no_meio=None, totais=None, sem_conversao=None, na_base=()):
+def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, anteriores, q_no_meio=None, totais=None, sem_conversao=None, na_base=(), quadro=None, total_no_ato=None):
     """chave "fluxos_curados" (revisão do PR 133, A3 a A6): a âncora fora do intervalo entre a data do FRE e a homologação também pode trazer, ou não, o aumento provado.
     orig: fluxos com a data do FRE; fl: os mesmos, na mesma ordem, depois de fluxos_na_homologacao; anteriores: como em fluxos_na_homologacao. Só aumentos acima de 1%.
-    - âncora até 120 dias antes do aumento que já o inclui (022500, âncora de 23/06/2014): o aumento não entra de novo;
+    - âncora até 120 dias antes do aumento que já o inclui (022500, âncora de 23/06/2014): o aumento não entra de novo. Também quando ela é igual ao total de depois escrito no
+      ato (total_no_ato(chave), sem projeção; 0,5%), sem evento da espécie até a homologação, mesmo que o documento anterior não decida (011258, PN da DFP de 12/2017);
     - âncora depois da homologação que não o inclui (014451: FRE de 2015 com o quadro de antes do aumento): o aumento soma-se à quantidade da âncora, na base dela (os
       eventos entre o aumento e a âncora já aplicados). Fica só a marca se um documento entre a homologação e a âncora já o incluía (q_no_meio(data): as quantidades desses
       documentos levadas até ref) ou se a quantidade de antes é igual ao próprio aumento (o quadro pode trazer só ele). Com o total de depois do aumento escrito no
       documento curado (totais(chave): esse total levado até ref), nem menor que a soma, vale ele (015458 e 012319: o quadro do FRE é o de antes). Só até 18 meses depois
       da homologação: a quantidade de anos antes levada até a âncora erra mais do que o aumento (prova _r45: 021636, nove anos; 011312, dois a três);
     - âncora até 400 dias depois da homologação com menos ações do que só o aumento (012572: FRE de 11/05/2020): fica o valor com a marca.
+    - sem documento anterior que decida, o próprio ato decide: a âncora igual ao total de depois menos o aumento (0,5%) é o quadro de antes, e vale o total do ato (025704,
+      04/2021: FRE entregue em 28/04 com o quadro de fevereiro, e a ata de 27/04 vai de 70.675.680 para 111.079.720);
+    - sem o total no ato e sem nenhuma quantidade anterior da espécie, decide a data do quadro 17.1 da âncora (quadro; só FRE): de antes do aumento, sem evento da espécie
+      entre as duas datas, o quadro não o traz, e ele se soma (025208, PN de 10/2020: FRE de 23/10 com o quadro de 13/08, e a ata de 22/10 emite 19.718.000);
+    - âncora igual ao total de depois escrito no ato (0,5%): já o inclui, mesmo igual ao documento anterior, que pode ter data de antes do aumento e entrega de depois, com
+      o capital novo (025500, DFP de 12/2020 entregue depois da oferta de 02/2021; 011258, DFP de 12/2017 entregue depois da homologação de 11/01/2018);
     - com conversão curada entre a homologação e a âncora (sem_conversao: os pares de anteriores sem ela), o quadro que só bate sem a conversão, com ou sem o aumento, é de
       antes dela; vale o total escrito no ato levado até a âncora, com a conversão (015458, FRE de 2017 e 2018).
     Devolve (fluxos, quantidade a somar à âncora, em_duvida)."""
@@ -262,7 +277,10 @@ def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, ant
     if antes:
         k_ = min(antes, key=lambda j_: orig[j_][0])
         na_ref_ = [f_ if j_ != k_ else (ref, *f_[1:]) for j_, f_ in enumerate(fl)]
-        if comparar({k_}, na_ref_, ref)[0]:
+        t_ = total_no_ato((esp, orig[k_][0])) if total_no_ato is not None else None
+        do_ato = bool(t_ and orig[k_][2] > 0.01 * t_ and abs(q_ancora / t_ - 1) <= 0.005
+                      and not any(ref < e_[0] <= homol[(esp, orig[k_][0])] and MQ.especie_da_classe(e_[1]) == esp for e_ in eventos))
+        if comparar({k_}, na_ref_, ref)[0] or do_ato:
             fl = na_ref_
     depois = [k_ for k_ in cur if max(orig[k_][0], homol[(esp, orig[k_][0])]) <= ref <= homol[(esp, orig[k_][0])] + timedelta(days=LIMITE_DIAS_AUMENTO_NA_ANCORA)]
     if depois:
@@ -276,6 +294,18 @@ def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, ant
         if ja_ is None and sem_conversao is not None:
             if tot_ and abs(tot_ / q_ancora - 1) > 0.005 and ancora_ja_inclui(q_ancora, sem_conversao([f_ for j_, f_ in enumerate(fl) if j_ not in juntos], fl, de_))[0] is not None:
                 return fl, tot_ - q_ancora, False
+        if ja_ is None and tot_ and not any(h_ < e_[0] <= ref and MQ.especie_da_classe(e_[1]) == esp for e_ in eventos):
+            antes_ = tot_ - sum(orig[j_][2] for j_ in juntos)
+            if antes_ > 0 and abs(tot_ / antes_ - 1) > 0.01 and abs(q_ancora / antes_ - 1) <= 0.005:
+                voltou = any(q_ and abs(q_ / tot_ - 1) <= 0.005 for q_ in (q_no_meio(h_) if q_no_meio is not None else []))
+                return (fl, 0.0, True) if voltou else (fl, tot_ - q_ancora, False)
+        if ja_ is None and not tot_ and quadro is not None and quadro < de_ and not any(quadro < e_[0] <= ref and MQ.especie_da_classe(e_[1]) == esp for e_ in eventos):
+            soma_q = sum(orig[j_][2] for j_ in depois if orig[j_][0] > quadro)
+            if soma_q > 0.01 * q_ancora and next(iter(anteriores(fl, fl, de_)), None) is None:
+                voltou = any(q_ and abs(q_ / (q_ancora + soma_q) - 1) <= 0.005 for q_ in (q_no_meio(h_) if q_no_meio is not None else []))
+                return (fl, 0.0, True) if voltou else (fl, soma_q, False)
+        if ja_ is False and tot_ and abs(q_ancora / tot_ - 1) <= 0.005:
+            return fl, 0.0, False
         if ja_ is False:
             if tot_ and tot_ >= 0.995 * (q_ancora + soma_):
                 return fl, tot_ - q_ancora, False
@@ -331,6 +361,12 @@ def aumento_sem_os_da_mesma_homologacao(data, delta, curados):
     return proprio if delta and proprio > 0 and outros > 0 and abs(delta / (proprio + outros) - 1) <= 0.001 else delta
 
 
+def aumento_ja_documentado(data, delta, documentados):
+    """chave "fluxos_curados": aumento do FRE que repete, na mesma data e a 1%, o de fluxos_documentados: conta uma vez, com a prova do documento (021040, 28/10/2019: os
+    40.000.000 da oferta vinham dos dois, e a linha dava 199.663.612, contra 159.663.612 na ata). documentados: [(data, delta)] da companhia e espécie."""
+    return any(data == t_ and delta and abs(q_ / delta - 1) <= 0.01 for (t_, q_) in documentados)
+
+
 def fluxo_nao_ocorreu(delta, curados):
     """chave "fluxos_curados", efeito "nao_ocorreu": curados = (quantidade do FRE, entrega da prova) dos movimentos que o documento da época prova não ter havido. Devolve a
     data da prova do que tem o mesmo sinal e a mesma quantidade (1%), ou None."""
@@ -358,6 +394,95 @@ def razao_movimento_sem_documento(especies):
     if antes <= 0 or depois <= 0:
         return None
     return max(depois / antes, antes / depois)
+
+
+def aumentos_fora_do_quadro_da_ancora(anc, fl, esp, d, a, curados, atos, q_anterior, totais=()):
+    """chave ANCORA_COM_QUADRO_ANTERIOR (alertas da _r47: 020362 01 a 05/2020, 023248 01/2020, 025895 07/2021): o FRE é datado pela entrega, e o motor só vê movimentos
+    depois dessa data. Se o quadro 17.1 foi aprovado antes de um aumento ou redução e repete a quantidade do documento anterior, a âncora não o inclui; e, enquanto só um FRE
+    futuro o registra, QUADRO_ANTES_DO_FLUXO ainda não age (depende da mesma prova). O movimento volta a contar como não comprovado.
+    anc: âncora da linha; fl: fluxos (data, espécie, delta, comprovado_em); curados: datas dos fluxos com documento curado (regra própria); atos: datas dos eventos e
+    conversões da espécie; q_anterior(antes_de): quantidade do último documento conhecido em a com referência antes da data, levada até a âncora, ou None.
+    totais: [(referência, quantidade)] dos documentos não descartados, fora a âncora; a referência do FRE é a data do quadro, para o quadro antigo que repete o capital de antes
+    não servir de prova. O "aumento" não menor que a quantidade é o total de ações no campo do aumento quando um documento da data dele ou posterior mostra essa quantidade
+    (0,5%) e nenhum, em 800 dias, mostra a soma: conta só a diferença, uma vez (007811 12/2014: 240.928.258, com 63.157.895 em outra linha; 012319: diferença zero). Sem essa
+    prova, conta inteiro. Com evento ou conversão entre o quadro e a entrega a base do número é incerta, e nada muda.
+    Devolve os fluxos."""
+    au_, q_ = anc.get("aut_17_1"), anc["q"]
+    if anc.get("tipo") != "FRE" or au_ is None or not q_ or q_ <= 0:
+        return []
+    out = [f_ for f_ in fl if f_[1] == esp and au_ < f_[0] <= min(anc["ref"], d) and (f_[3] is None or f_[3] > a) and f_[0] not in curados]
+
+    def visto(f_, alvo, ate=date.max):
+        return any(x_ and f_[0] <= t_ <= ate and abs(alvo / x_ - 1) <= 0.005 for (t_, x_) in totais)
+    e_total = [f_[2] >= 0.995 * q_ and visto(f_, f_[2]) and not visto(f_, q_ + f_[2], f_[0] + timedelta(days=800)) for f_ in out]
+    outros = [f_ for f_, e_ in zip(out, e_total) if not e_]
+    vistos = set()
+    for f_ in (f_ for f_, e_ in zip(out, e_total) if e_):
+        dif_ = f_[2] - q_
+        if f_[0] not in vistos and not any(o_[0] == f_[0] and abs(o_[2] - dif_) <= 0.01 * abs(dif_) for o_ in outros):
+            outros.append((f_[0], esp, dif_, f_[3]))
+            vistos.add(f_[0])
+    out = [f_ for f_ in outros if abs(f_[2]) > 0.005 * q_]
+    if not out or any(au_ < t_ <= anc["ref"] for t_ in atos):
+        return []
+    q_ant = q_anterior(min(f_[0] for f_ in out))
+    return out if q_ant and abs(q_ / q_ant - 1) <= 0.005 else []
+
+
+def total_da_ata_na_sucessao(ata, eventos, fluxos_, esp, primeiro_pregao, a):
+    """chave "fluxos_curados", efeito "sucessao": total de ações de depois da operação, escrito na ata da própria sucessora que aprova a troca. Vale no lugar da conta (relação de
+    troca x ações da antiga) da âncora sintética, desde a entrega da ata: a antiga pode emitir ações, já sob a sucessora, que não são trocadas (025003, 09/2020). ata:
+    (quantidade, entrega, protocolo). Evento ou outro movimento da sucessora entre a entrega e o primeiro pregão deixa o total em outra base: a rodada para."""
+    if ata is None:
+        return None
+    meio = [x_[0] for x_ in eventos if MQ.especie_da_classe(x_[1]) == esp and ata[1] < x_[0] <= primeiro_pregao] + \
+           [f_[0] for f_ in fluxos_ if f_[1] == esp and ata[1] < f_[0] <= primeiro_pregao]
+    if meio or ata[1] > primeiro_pregao:
+        raise SystemExit(f"fluxos_curados: sucessao com movimento entre a ata {ata[2]} e o primeiro pregão {primeiro_pregao}, ou ata posterior a ele: {sorted(meio)}")
+    return ata[0] if ata[1] <= a else None
+
+
+DIAS_DESMENTIDA = 400                          # chave QUANTIDADE_DESMENTIDA_DEPOIS: entrega do documento posterior a até 400 dias da data da linha
+
+
+def quantidade_desmentida_depois(docs, anc, q_linha, d, a, levar, isentos=None):
+    """chave QUANTIDADE_DESMENTIDA_DEPOIS (alertas da _r47; 007811 07/2024, 003050 12/2024): o formulário de referência novo (2023 em diante) não traz os quadros 17.2 a 17.4, e
+    sem eles nenhum movimento de capital aparece como não comprovado. O que resta é a data do quadro 17.1 (ou a referência do ITR/DFP): um documento entregue depois da data de
+    informação que mostra outra quantidade numa data entre a da âncora e d prova que o capital já tinha mudado.
+    Duas forças de prova. ITR/DFP com referência até d é posição: vale o de referência mais próxima de d. Só o FRE é data de aprovação, que muitas vezes vem antes da
+    homologação: vale o primeiro entregue, e a linha leva outra causa, para o ato ser lido antes. Nos dois casos, um ITR/DFP com referência na data da mudança ou depois que ainda
+    mostra a quantidade da linha (0,5%), entregue antes ou depois, anula o desmentido: naquela data as ações novas não existiam.
+    docs: documentos da espécie; anc: âncora; levar(documento): quantidade dele levada até d, ou None. O documento seguinte confirma se fica mais perto do número novo do que da
+    linha (erro de um documento só não basta). Devolve (quantidade, documento, confirmado, "posicao" ou "so_fre"), ou None. isentos: lista que recebe (documento que desmentia,
+    ITR/DFP que anula), para a linha levar a marca: o balanço também pode repetir o capital velho (025720), e o ato decide."""
+    def data_(x):
+        return x.get("aut_17_1") if x["tipo"] == "FRE" else x["ref_doc"]
+
+    def igual_(x):
+        q_ = levar(x)
+        return bool(q_ and q_ > 0 and abs(q_ / q_linha - 1) <= 0.005)
+    d0 = data_(anc) or anc["ref"]
+    if not q_linha or q_linha <= 0:
+        return None
+    val = sorted((x for x in docs if x.get("estado_ate") is None and not x["descartado"] and x["q"] and x["q"] > 0 and x["pub"] <= d + timedelta(days=DIAS_DESMENTIDA)),
+                 key=lambda x: (x["pub"], x["ref_doc"], str(x["doc_id"])))
+    fin = [x for x in val if x["pub"] > a]
+    na_janela = [x for x in fin if data_(x) is not None and d0 < data_(x) <= d]
+    pos_ = [x for x in na_janela if x["tipo"] != "FRE"]
+    if not na_janela:
+        return None
+    x = max(pos_, key=lambda y: y["ref_doc"]) if pos_ else na_janela[0]      # na mesma referência, o primeiro entregue
+    q_, dt_ = levar(x), data_(x)
+    if q_ is None or q_ <= 0 or igual_(x):
+        return None
+    anula = next((y for y in val if y["tipo"] != "FRE" and y["ref_doc"] >= dt_ and igual_(y)), None)
+    if anula is not None:
+        if isentos is not None:
+            isentos.append((x, anula, q_ / q_linha))
+        return None
+    seg_ = next((y for y in fin if y["doc_id"] != x["doc_id"] and y["pub"] > x["pub"] and (data_(y) or y["ref_doc"]) >= dt_), None)
+    q2_ = levar(seg_) if seg_ is not None else None
+    return q_, x, bool(q2_ and q2_ > 0 and abs(math.log(q2_ / q_)) < abs(math.log(q2_ / q_linha))), "posicao" if pos_ else "so_fre"
 
 
 DELTA_MIN_SERIE, FOLGA_SERIE, DIAS_SEGUINTE_SERIE = 0.01, 0.10, 400      # chave TESOURARIA_DA_SERIE_DAS_EMITIDAS
@@ -629,9 +754,15 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         if CONTEMP and usar_estados:
             # v2.14 (T1): seleção da âncora pelos estados contemporâneos (acoes_docs_*_temporal, e02); a versão armazenada só vale desde a própria entrega
             st_e = E.ler_dado("acoes_docs_emitidas_temporal").with_columns((pl.col("versao") > 1).alias("versao_maior_que_1"))
+            # a data do quadro 17.1 só está em acoes_docs_emitidas (chave ANCORA_COM_QUADRO_ANTERIOR)
+            AUT_17_1 = {}
+            if _cm0.ANCORA_COM_QUADRO_ANTERIOR or _cm0.QUANTIDADE_DESMENTIDA_DEPOIS:
+                AUT_17_1 = {(c_, e_, str(i_), v_): au_ for (c_, e_, i_, v_, au_) in E.ler_dado("acoes_docs_emitidas").filter(pl.col("tipo_doc") == "FRE")
+                            .select("company_id", "especie", "doc_id", "versao", "data_autorizacao_17_1").drop_nulls("data_autorizacao_17_1").iter_rows()}
             emit_d = docs_por(st_e, lambda r: {"doc_id": r["doc_id"], "versao": r["versao"], "tipo": r["tipo_doc"], "ref": r["data_ref_efetiva"], "ref_doc": r["data_ref"], "base": r["base_do_documento"],
                                                "pub": r["data_pub"], "pub_versao": r["data_pub"], "q": r["emitidas"], "estado": r["estado_emitidas"], "descartado": r["descartado_por_inconsistencia"],
                                                "evid_excl": r["evidencia_exclusao"], "escala": r["escala_corrigida_x1000"], "escala_ev": r["escala_evidencia"], "uso_post": False,
+                                               "aut_17_1": AUT_17_1.get((r["company_id"], r["especie"], str(r["doc_id"]), r["versao"])),
                                                "versao_gt1": r["versao_maior_que_1"], "estado_desde": r["estado_desde"], "estado_ate": r["estado_ate"],
                                                "livrado": r.get("livrado_do_documento"), "livrado_leitura": r.get("livrado_para_leitura")})
             st_t = E.ler_dado("acoes_docs_tesouraria_temporal")
@@ -682,14 +813,21 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         pass
         # marketdata ("fluxos_curados" na configuração): documentos da época lidos para os aumentos que só um FRE posterior registra. efeito "confere": prova desde a
         # entrega, e o fluxo vale na homologação (fluxos_na_homologacao); "substitui": o FRE pôs o máximo ou o total depois do aumento, e vale a quantidade do documento
-        homol, homol_total, fc_sub, fc_nao, NAO_HOUVE, fc_hom, homol_base = {}, {}, [], {}, {}, {}, {}
+        homol, homol_total, fc_sub, fc_nao, NAO_HOUVE, fc_hom, homol_base, INC_CURADA, SUC_CURADA, fc_ato = {}, {}, [], {}, {}, {}, {}, {}, {}, {}
         if _cm.FLUXOS_CURADOS is not None:
             for r in E.ler_csv(_cm.FLUXOS_CURADOS, infer_schema_length=0).iter_rows(named=True):
                 ch_, ent_ = (r["company_id"], r["especie"], date.fromisoformat(r["data_fluxo"])), date.fromisoformat(r["documento_data_entrega"])
+                if r["efeito"] == "incorporacao":           # ações que a incorporadora de fato emitiu, no primeiro pregão delas: vale no lugar do limite k x circulação
+                    INC_CURADA[ch_] = (float(r["quantidade_documento_especie"]), ent_)
+                    continue
+                if r["efeito"] == "sucessao":               # total da ata da sucessora que aprova a troca, no primeiro pregão dela
+                    SUC_CURADA[ch_] = (float(r["quantidade_documento_especie"]), ent_, r["numProtocolo"])
+                    continue
                 if r["efeito"] != "nao_ocorreu":
                     fc_hom.setdefault(ch_[:2], []).append((ch_[2], ent_, float(r["quantidade_documento_especie"])))
                 if r["efeito"] == "confere":
                     doc_ok.setdefault(ch_, []).append((ent_, float(r["delta_fre"])))
+                    fc_ato.setdefault(ch_, []).append((ent_, float(r["delta_fre"])))
                     # "data_das_acoes" (cartão de 13/12/2026, "Contar desde a entrega"): primeiro pregão das ações novas escrito no documento, ou a liquidação; sem ela, a do documento
                     homol.setdefault(ch_[0], {})[ch_[1:]] = date.fromisoformat(r["data_das_acoes"]) if r.get("data_das_acoes") else ent_
                     if r.get("data_das_acoes"):
@@ -734,6 +872,18 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     if dsub:
                         substituir.add((r["company_id"], r["especie"], date.fromisoformat(dsub)))
                 documentados.append((r["company_id"], date.fromisoformat(r["data"]), r["especie"], float(r["delta"]), date.fromisoformat(r["comprovado_em"])))
+        PROVA_NO_FRE = {}                          # chave ANCORA_COM_QUADRO_ANTERIOR: entrega do FRE que registra o fluxo já provado por ato da época
+        if _cm0.ANCORA_COM_QUADRO_ANTERIOR:
+            fre_ = {}
+            for r in fl.iter_rows(named=True):
+                if r["tipo_fluxo"] == "aumento" and r["publicado_em"] is not None:
+                    fre_.setdefault((r["company_id"], r["especie"]), []).append((r["data"], r["publicado_em"]))
+            for (cid_, dt_, esp_, dl_, pv_) in documentados:
+                PROVA_NO_FRE[(cid_, esp_, dt_, dl_)] = min((p_ for (t_, p_) in fre_.get((cid_, esp_), []) if abs((t_ - dt_).days) <= 60), default=None)
+        DOC_FLUXO = {}
+        if _cm0.FLUXOS_CURADOS is not None:
+            for (cid_, dt_, esp_, dl_, _pv) in documentados:
+                DOC_FLUXO.setdefault((cid_, esp_), []).append((dt_, dl_))
         for (cid_, esp_, dt_, q_, ent_, das_) in fc_sub:
             substituir.add((cid_, esp_, dt_))
             documentados.append((cid_, das_, esp_, q_, ent_))
@@ -741,6 +891,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             fluxos.setdefault(cid_, []).append((dt_, esp_, dl_, pv_))
         for r in fl.iter_rows(named=True):
             if (r["company_id"], r["especie"], r["data"]) in substituir and r["tipo_fluxo"] == "aumento":
+                continue
+            if r["tipo_fluxo"] == "aumento" and aumento_ja_documentado(r["data"], r["delta"], DOC_FLUXO.get((r["company_id"], r["especie"]), ())):
+                print("aumento do FRE já em fluxos_documentados, contado uma vez:", r["company_id"], r["especie"], r["data"], r["delta"], r["doc_id"])
                 continue
             if r["tipo_fluxo"] == "aumento" and aumento_repetido_na_homologacao(r["data"], r["delta"], fc_hom.get((r["company_id"], r["especie"]), ())):
                 print("aumento repetido na data da homologação, contado uma vez:", r["company_id"], r["especie"], r["data"], r["delta"], r["doc_id"])
@@ -761,7 +914,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     or [(r["entrega_primeiro_fre"], r["delta_primeiro_fre"]), (r["entrega_ultimo_fre"], r["delta_ultimo_fre"])]
                 seq_ = [(d_, so_o_da_data(v_)) for (d_, v_) in seq_]
                 seq_ += [(d_, v_) for (d_, v_) in doc_ok.get((r["company_id"], r["especie"], r["data"]), []) if v_ and any(abs(v_ / q_ - 1) <= 0.01 for (_d, q_) in seq_)]
-                seq_ = sorted((d_, v_) for (d_, v_) in seq_ if d_ is not None)
+                seq_ = sequencia_ate_o_ato(sorted((d_, v_) for (d_, v_) in seq_ if d_ is not None), fc_ato.get((r["company_id"], r["especie"], r["data"]), ()))
                 ant_ = 0.0
                 for (d_, v_) in seq_:
                     if abs(v_ - ant_) > 0.5:
@@ -770,6 +923,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 continue
             dd_ = prova_doc(r, r["delta"])
             if dd_ is not None and not r["delta_parece_total_apos"]:
+                if dd_ < r["publicado_em"]:
+                    PROVA_NO_FRE[(r["company_id"], r["especie"], r["data"], r["delta"])] = r["publicado_em"]
                 fluxos.setdefault(r["company_id"], []).append((r["data"], r["especie"], r["delta"], min(dd_, r["publicado_em"])))
                 continue
             if r["delta_parece_total_apos"] and CONTEMP:
@@ -1123,6 +1278,10 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             else:
                 reorg_ent[en_] = min(reorg_ent.get(en_, r["ultimo_pregao_antigo"]), r["ultimo_pregao_antigo"])
 
+        for (en_, e_, t_) in SUC_CURADA:
+            if en_ not in reorg_ent or t_ != min((m_[5] for m_ in suc_emp.get(en_, [])), default=None):
+                raise SystemExit(f"fluxos_curados: sucessao sem a operação (sucessora, espécie, primeiro pregão): {(en_, e_, t_)}")
+
         def ancora_sintetica(ent_, esp_, a_, d_):
             maps = suc_emp.get(ent_)
             if maps and _cm0.SUCESSAO_SEM_A_UNIT:
@@ -1169,8 +1328,14 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                             "doc_id": f"SUC:{maps[0][0]}>{ent_}:{esp_}", "versao": 1, "tipo": "SUCESSAO", "ref_doc": prim, "base": "sintetica", "ref": prim, "pub": prim, "pub_versao": prim, "q": 0.0, "estado": "zero_documentado", "descartado": False,
                             "evid_excl": "nenhuma", "escala": False, "escala_ev": "n.a.", "uso_post": False, "versao_gt1": False}
                 return None
+            ata_, q_conta = SUC_CURADA.get((ent_, esp_, prim)), None
+            q_ata = total_da_ata_na_sucessao(ata_, empresa(ent_).ev, empresa(ent_).fl, esp_, prim, a_)
+            if q_ata is not None:
+                # o total da ata é bruto: não desconta a tesouraria, como a conta desconta a da antiga (025003: 192.700 ações, 0,1%)
+                q_conta, q = q, q_ata
+                sdocs_, spubs_, scorr_, s_sem_ = [f"ATA:{ata_[2]}:{esp_}"], [ata_[1]], [ata_[1]], False
             return {"suc_docs": ";".join(sorted(str(t__) for t__ in sdocs_)), "suc_pub": max((d__ for d__ in spubs_ if d__ is not None), default=None),
-                    "suc_corrob": None if (s_sem_ or not scorr_) else max(scorr_),
+                    "suc_corrob": None if (s_sem_ or not scorr_) else max(scorr_), "suc_conta": q_conta,
                     "doc_id": f"SUC:{','.join(sorted(set(origens)))}>{ent_}:{esp_}", "versao": 1, "tipo": "SUCESSAO", "ref_doc": prim, "base": "sintetica", "ref": prim, "pub": prim, "pub_versao": prim, "q": q, "estado": "positivo", "descartado": False,
                     "evid_excl": "nenhuma", "escala": False, "escala_ev": "n.a.", "uso_post": False, "versao_gt1": False}
 
@@ -1241,10 +1406,17 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         # incorporação segue a D8 (conciliado com o documento seguinte, líquido dos demais fluxos, ou o limite). A v2.15 descartava o fluxo da incorporação quando havia
         # qualquer aumento a até 60 dias, e esse aumento podia não estar comprovado na data (RENT/LCAM jul–out/2022: FRE entregue em mai/2023).
         from itertools import combinations as _comb
+        if set(INC_CURADA) - set(grp_inc):
+            raise SystemExit(f"fluxos_curados: incorporacao sem a operação (sucessora, espécie, primeiro pregão): {sorted(set(INC_CURADA) - set(grp_inc))}")
         for (en_, en_esp, prim_n), g_ in sorted(grp_inc.items()):
             lim_ = g_["limite"] if g_["origens"] and not g_["sem_doc"] and not g_.get("pend_k") else None
             base_ = {"entidade_nova": en_, "entidade_antiga": ";".join(sorted(set(g_["origens"] + g_["sem_doc"] + g_.get("pend_k", [])))), "data": prim_n, "especie": en_esp,
                      "limite_k_circulacao": lim_, "fonte_da_troca": ";".join(sorted(g_.get("fontes", set())))}
+            if (en_, en_esp, prim_n) in INC_CURADA:
+                # marketdata ("fluxos_curados", efeito "incorporacao"): a incorporadora que já controlava a incorporada só emite para os minoritários (017914 e PortX, 08/2012);
+                # a linha de antes da entrega da prova leva a data dela, como a do movimento que não houve
+                lim_, pv_inc = INC_CURADA[(en_, en_esp, prim_n)]
+                NAO_HOUVE.setdefault(en_, set()).add((prim_n, en_esp, pv_inc))
             cand = [f_ for f_ in fl_antes.get(en_, []) if f_[1] == en_esp and abs((f_[0] - prim_n).days) <= 60 and f_[2] and f_[2] > 0]
             dn_ = [x for x in emit_d.get((en_, en_esp), []) if not x["descartado"] and x["q"]]
             ant_ = [x for x in dn_ if x["ref"] < min([prim_n] + [f_[0] for f_ in cand])]
@@ -1424,7 +1596,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 row["tesouraria_cancelamento_doc_ON"] = row["tesouraria_cancelamento_doc_PN"] = None
                 row["tesouraria_antes_do_cancelamento_ON"] = row["tesouraria_antes_do_cancelamento_PN"] = None
                 row["tesouraria_queda_sem_ato_ON"] = row["tesouraria_queda_sem_ato_PN"] = False
-            Q, TES, INFO, ANC, QR = {}, {}, {}, {}, {}
+            Q, TES, INFO, ANC, QR, DESM, ISENTO = {}, {}, {}, {}, {}, {}, {}
             ANC_ALL = {}                                   # N4 (revisão do PR 121, B1): âncora que a seleção escolheria com os FRE que só a principal tira, por espécie
             SO_ATUAL = set()
             if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE and ent in SOP:
@@ -1535,7 +1707,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                             st_m, inf_m = MQ.projetar(em, esp, q_, homol[ent][ch_], anc["ref"], a, "emit", transf_h, prova=a)
                             return None if inf_m["indeterminado"] else sum(st_m.values())
                         fl_q, soma_h, duv2_ = conferir_aumento_na_ancora(em.fl, fl_q, homol[ent], em.ev, esp, anc["ref"], anc["q"], anteriores_, q_meio_, total_,
-                                                                           (lambda s_, c_, t_: anteriores_(s_, c_, t_, [x_ for x_ in em.cv if x_ not in cv_meio])) if cv_meio else None, homol_base.get(ent, ()))
+                                                                           (lambda s_, c_, t_: anteriores_(s_, c_, t_, [x_ for x_ in em.cv if x_ not in cv_meio])) if cv_meio else None, homol_base.get(ent, ()),
+                                                                           anc.get("aut_17_1") if anc.get("tipo") == "FRE" else None, lambda ch_: homol_total.get((ent, *ch_)))
                         q_anc_ = (anc["q"] or 0) + soma_h if soma_h else anc["q"]
                         row[f"aumento_curado_somado_a_ancora_{esp}"] = soma_h or None
                         em_q = MQ.Empresa(em.ev, fl_q, em.cv, em.ac, em.cd)
@@ -1544,6 +1717,34 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     Q[esp], INFO[esp] = st, info
                     st_r, info_r = MQ.projetar(em_q, esp, q_anc_, anc["ref"], d, a, "emit", transf_e, prova=None)
                     QR[esp] = None if info_r["indeterminado"] else sum(st_r.values())
+                    if CONTEMP and _cm0.QUANTIDADE_DESMENTIDA_DEPOIS:
+                        def levar_ate_d_(x_, em_q=em_q, esp=esp):
+                            st_x, inf_x = MQ.projetar(em_q, esp, x_["q"], x_["ref"], d, a, "emit", transf_e, prova=None)
+                            return None if inf_x["indeterminado"] else sum(st_x.values())
+                        ISENTO[esp] = []
+                        DESM[esp] = quantidade_desmentida_depois(docs, anc, sum(st.values()), d, a, levar_ate_d_, ISENTO[esp])
+                    if CONTEMP and _cm0.ANCORA_COM_QUADRO_ANTERIOR:
+                        # o fluxo provado por ato da época ainda sem a data das ações (fluxos_v24) também não está no quadro antigo: até o FRE que o registra, não comprovado
+                        # (revisão do PR 145, A2: 011312 04/2014, 021040 10/2019). A quantidade anterior também vem sem ele: com ele, a âncora que já o inclui pareceria
+                        # repetir o quadro de antes (024783, 01 a 04/2020: 865 milhões mais a incorporação de 03/01/2020 dão os 1.187 milhões da âncora)
+                        fl_fre = [(t_, e_, q_, PROVA_NO_FRE.get((ent, e_, t_, q_), p_)) for (t_, e_, q_, p_) in em_q.fl]
+                        em_fre = MQ.Empresa(em_q.ev, fl_fre, em_q.cv, em_q.ac, em_q.cd)
+
+                        def q_anterior_(antes_de):
+                            x_ = escolher([x for x in docs if x["ref"] < antes_de], a, d)
+                            if x_ is None or not x_["q"]:
+                                return None
+                            st_q, inf_q = MQ.projetar(em_fre, esp, x_["q"], x_["ref"], anc["ref"], a, "emit", transf_e, prova=a)
+                            return None if inf_q["indeterminado"] else sum(st_q.values())
+                        cur_ = {t_ for (e_, t0_), h_ in homol.get(ent, {}).items() if e_ == esp for t_ in (t0_, h_)} if _cm0.FLUXOS_CURADOS is not None else set()
+                        atos_ = [e_[0] for e_ in em.ev if MQ.especie_da_classe(e_[1]) == esp] + [c_[0] for c_ in em.cv if esp in (MQ.especie_da_classe(c_[1]), MQ.especie_da_classe(c_[2]))]
+                        fora_q = aumentos_fora_do_quadro_da_ancora(anc, fl_fre, esp, d, a, cur_, atos_, q_anterior_,
+                                                                   [(x.get("aut_17_1") or x["ref"], x["q"]) for x in docs if not x["descartado"] and x["doc_id"] != anc["doc_id"]])
+                        row[f"aumento_fora_do_quadro_da_ancora_{esp}"] = sum(f_[2] for f_ in fora_q) if fora_q else None
+                        if fora_q:
+                            info["nao_comprovados"] += [(f_[0], "fluxo", esp, f_[2], f_[3]) for f_ in fora_q]
+                            st_r, info_r = MQ.projetar(em_q, esp, q_anc_ + sum(f_[2] for f_ in fora_q), anc["ref"], d, a, "emit", transf_e, prova=None)
+                            QR[esp] = None if info_r["indeterminado"] else sum(st_r.values())
                     nc = list(info["nao_comprovados"])
                     row[f"n_mov_nao_comprovados_{esp}"] = len(nc)
                     row[f"mov_nao_comprovado_mais_antigo_{esp}"] = min((x[0] for x in nc), default=None)
@@ -1667,6 +1868,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             row["tesouraria_classe_extinta_reclassificada"] = leg["PN"]
             for esp_ in ("ON", "PN"):
                 row[f"ancora_sintetica_de_sucessao_{esp_}"] = bool(ANC.get(esp_) is not None and ANC[esp_]["tipo"] == "SUCESSAO")
+                if _cm.FLUXOS_CURADOS is not None:     # quantidade que a conta da sucessão dava, quando vale o total da ata da sucessora
+                    row[f"ancora_sintetica_conta_trocada_pela_ata_{esp_}"] = (ANC.get(esp_) or {}).get("suc_conta")
             # tesouraria maior que as ações emitidas: se a âncora de emitidas é mais NOVA que a de tesouraria (classe extinta/cancelamento depois da data da tesouraria), a tesouraria
             # está superada e é desconsiderada com marca (não é "corrigida" para zero: fica como tesouraria ausente); se vêm do mesmo documento, é inconsistência
             row["tesouraria_superada_desconsiderada_ON"] = row["tesouraria_superada_desconsiderada_PN"] = False
@@ -1852,6 +2055,26 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     if _cm0.MOVIMENTO_SEM_DOCUMENTO_NA and conhecido and rz_ is not None and rz_ > 1 + LIMITE_MOVIMENTO_SEM_DOCUMENTO:
                         row["movimento_sem_documento_razao"], row["movimento_sem_documento_data_prova"] = rz_, pq_
                         row["movimento_sem_documento_valor_retirado"], row["causa_sem_valor"] = row["me_documental"], "mudanca_de_capital_sem_data_ou_divisao_provada"
+                        row["me_documental"], conhecido = None, False
+            if CONTEMP and _cm0.QUANTIDADE_DESMENTIDA_DEPOIS:
+                dm_ = {e_: v_ for e_, v_ in DESM.items() if v_ is not None}
+                rz_ = razao_movimento_sem_documento([(sum((row.get(f"me_{c}") or 0.0) for c in cls_), row.get(f"circ_{e_}"),
+                                                      (row.get(f"circ_{e_}") or 0.0) + dm_[e_][0] - (row.get(f"emitidas_{e_}") or 0.0) if e_ in dm_ else row.get(f"circ_{e_}"))
+                                                     for e_, cls_ in (("ON", ("ON",)), ("PN", ("PN", "PNA", "PNB", "PNC", "PND")))]) if dm_ and conhecido else None
+                row["quantidade_desmentida_razao"] = rz_
+                row["quantidade_desmentida_confirmada"] = all(v_[2] for v_ in dm_.values()) if dm_ else None
+                row["quantidade_desmentida_prova"] = ("so_fre" if any(v_[3] == "so_fre" for v_ in dm_.values()) else "posicao") if dm_ else None
+                row["quantidade_desmentida_doc"] = ";".join(sorted({str(v_[1]["doc_id"]) for v_ in dm_.values()})) or None
+                row["quantidade_desmentida_data_prova"] = max((v_[1]["pub"] for v_ in dm_.values()), default=None)
+                for e_ in ("ON", "PN"):                    # só marca, para o ato ser lido: documento que desmentia, ITR/DFP que anulou e razão das quantidades
+                    is_ = (ISENTO.get(e_) or [None])[0]
+                    row[f"quantidade_desmentida_anulada_{e_}"] = f"{is_[0]['doc_id']}>{is_[1]['doc_id']}" if is_ else None
+                    row[f"quantidade_desmentida_anulada_razao_{e_}"] = is_[2] if is_ else None
+                if rz_ is not None:
+                    row["quantidade_comprovada_completa"] = False
+                    if rz_ > 1 + LIMITE_MOVIMENTO_SEM_DOCUMENTO and row["quantidade_desmentida_confirmada"]:
+                        row["movimento_sem_documento_valor_retirado"], row["causa_sem_valor"] = row["me_documental"], (
+                            "quantidade_desmentida_so_por_fre_posterior" if row["quantidade_desmentida_prova"] == "so_fre" else "quantidade_desmentida_por_documento_posterior")
                         row["me_documental"], conhecido = None, False
             row["classe_sem_preco_valida"] = sem_preco
             row["tem_documento"] = bool(conhecido and (row.get("q_ON") or 0) + (row.get("q_PN_total") or 0) > 0)
