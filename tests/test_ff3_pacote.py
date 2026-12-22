@@ -1429,6 +1429,25 @@ def test_e04_aumento_repetido_na_homologacao(tmp_path, monkeypatch):
     assert not f(D("2016-03-25"), 100.0, [(D("2016-03-24"), D("2016-03-25"), 100.0)])                # aprovação e homologação juntas: não separa
 
 
+def test_e04_data_das_acoes_escrita_no_documento(tmp_path, monkeypatch):
+    """Coluna "data_das_acoes" de fluxos_curados: o aumento conta na data escrita e na base dela, mesmo com o desdobramento da mesma assembleia no meio (022330: 24.001.000
+    vezes 25, mais 29.000.000 já desdobradas = 629.025.000); o quadro que já o traz não muda."""
+    e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    MQ, t, h, chave = e04.MQ, D("2011-10-14"), D("2011-10-25"), {("ON", D("2011-10-14"))}
+    ev, fl, homol = [(D("2011-10-17"), "ON", 25.0, D("2011-10-14"))], [(t, "ON", 29000000.0, h)], {("ON", t): h}
+    assert e04.fluxos_na_homologacao(fl, homol, ev, "ON", D("2011-06-06"))[0] == fl                                      # sem a data escrita, o evento no meio segura
+    novo = e04.fluxos_na_homologacao(fl, homol, ev, "ON", D("2011-06-06"), na_base=chave)[0]
+    assert novo == [(h, "ON", 29000000.0, h)]
+
+    def leva(q, ref, d, fl_):
+        return sum(MQ.projetar(MQ.Empresa(ev, fl_, [], [], []), "ON", q, ref, d, d, "emit", {}, prova=d)[0].values())
+    assert leva(24001000.0, D("2011-06-06"), D("2011-10-31"), novo) == 629025000.0
+    ref = D("2011-11-22")                                                                                              # FRE 13108, com o total de depois
+    pares = lambda sem_, com_, _a: iter([tuple(leva(24001000.0, D("2011-06-06"), ref, x_) for x_ in (sem_, com_))])
+    for q, soma in ((629025000.0, 0.0), (600025000.0, 29000000.0)):                                                    # o quadro certo não muda; o de antes do aumento recebe-o
+        assert e04.conferir_aumento_na_ancora(fl, novo, homol, ev, "ON", ref, q, pares, na_base=chave) == (novo, soma, False)
+
+
 def test_e04_fluxo_que_nao_ocorreu(tmp_path, monkeypatch):
     """Chave "fluxos_curados", efeito "nao_ocorreu": sai só o movimento do mesmo sinal e quantidade (1%); a marca vale só para a linha com informação de antes da prova."""
     e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
@@ -1499,6 +1518,9 @@ def test_fluxos_curados_da_2_25():
         # o FRE pode datar o aumento depois do ato (017434 e 017493: subscrição encerrada em 14/04/2011, FRE em 29/04), e o aviso da bonificação pode sair antes da assembleia (002453)
         assert (date.fromisoformat(r["data_fluxo"]) - date.fromisoformat(r["documento_data_entrega"])).days <= 20, r["company_id"]
         assert bool(r["total_depois_especie"]) == bool(r["trecho_total"]) and (not r["total_depois_especie"] or float(r["total_depois_especie"]) > q), r["company_id"]
+        assert bool(r["data_das_acoes"]) == bool(r["trecho_das_acoes"]) and (not r["data_das_acoes"] or r["efeito"] == "confere"), r["company_id"]
+        if r["data_das_acoes"]:
+            assert 0 <= (date.fromisoformat(r["data_das_acoes"]) - date.fromisoformat(r["data_fluxo"])).days <= 60, r["company_id"]
         assert r["efeito"] in ("confere", "substitui") and (abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] == "BR_CVM_004146", r["company_id"]
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["company_id"]
 

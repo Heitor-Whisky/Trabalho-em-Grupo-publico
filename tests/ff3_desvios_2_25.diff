@@ -1519,7 +1519,7 @@
  """
 +import bisect
  import math
-@@ -94,2 +95,289 @@
+@@ -94,2 +95,290 @@
  
 +
 +def prova_distribuicao_rad(ext, docs, a, d):
@@ -1568,16 +1568,17 @@
 +    return False, p0_
 +
 +
-+def fluxos_na_homologacao(fl, homol, eventos, esp, ref, q_ancora=None, anteriores=None):
++def fluxos_na_homologacao(fl, homol, eventos, esp, ref, q_ancora=None, anteriores=None, na_base=()):
 +    """chave "fluxos_curados": o FRE data o aumento pela aprovação, e o documento curado prova a emissão (homologação) depois. fl: fluxos da companhia
 +    (data, espécie, delta, comprovado_em); homol: {(espécie, data do FRE): entrega do documento}; ref e q_ancora: referência e quantidade da âncora da linha;
 +    anteriores(fluxos sem, fluxos com, data): os pares de ancora_ja_inclui, dos documentos com referência antes da data. Devolve (fluxos, em_duvida).
 +    O fluxo passa a valer na entrega do documento (014133: aprovado em 20/12/2017, homologado em 23/02/2018; em 12/2017 as ações não existiam), salvo com evento de ações
 +    da espécie no meio (a quantidade é da base de antes). Com a âncora entre as duas datas, decide a quantidade dela (revisão do PR 133, A1), a 0,5%: igual à anterior,
 +    sem as ações, o fluxo vai para a homologação (016101 2018-02, que ficava sem o aumento); igual à soma, já o inclui e ele fica na data do FRE; nenhuma das duas, fica na
-+    data do FRE e a linha leva a marca (em_duvida)."""
++    data do FRE e a linha leva a marca (em_duvida). na_base: chaves de homol com a data das ações escrita no documento ("data_das_acoes"), em que a quantidade já está na
++    base dessa data, e o evento no meio não impede (022330: 29 milhões "já desdobradas" na mesma assembleia do desdobramento de 25 para 1)."""
 +    muda = {k_ for k_, f_ in enumerate(fl) if f_[1] == esp and homol.get((esp, f_[0])) is not None and homol[(esp, f_[0])] > f_[0]
-+            and not any(f_[0] < e_[0] <= homol[(esp, f_[0])] and MQ.especie_da_classe(e_[1]) == esp for e_ in eventos)}
++            and ((esp, f_[0]) in na_base or not any(f_[0] < e_[0] <= homol[(esp, f_[0])] and MQ.especie_da_classe(e_[1]) == esp for e_ in eventos))}
 +
 +    def com(ks_):
 +        return [(homol[(esp, f_[0])], *f_[1:]) if k_ in ks_ else f_ for k_, f_ in enumerate(fl)]
@@ -1588,7 +1589,7 @@
 +    return com(muda if ja_ is False else muda - meio), ja_ is None
 +
 +
-+def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, anteriores, q_no_meio=None, totais=None, sem_conversao=None):
++def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, anteriores, q_no_meio=None, totais=None, sem_conversao=None, na_base=()):
 +    """chave "fluxos_curados" (revisão do PR 133, A3 a A6): a âncora fora do intervalo entre a data do FRE e a homologação também pode trazer, ou não, o aumento provado.
 +    orig: fluxos com a data do FRE; fl: os mesmos, na mesma ordem, depois de fluxos_na_homologacao; anteriores: como em fluxos_na_homologacao. Só aumentos acima de 1%.
 +    - âncora até 120 dias antes do aumento que já o inclui (022500, âncora de 23/06/2014): o aumento não entra de novo;
@@ -1601,7 +1602,7 @@
 +      antes dela; vale o total escrito no ato levado até a âncora, com a conversão (015458, FRE de 2017 e 2018).
 +    Devolve (fluxos, quantidade a somar à âncora, em_duvida)."""
 +    cur = [k_ for k_, f_ in enumerate(orig) if f_[1] == esp and homol.get((esp, f_[0])) is not None
-+           and not any(f_[0] < e_[0] <= homol[(esp, f_[0])] and MQ.especie_da_classe(e_[1]) == esp for e_ in eventos)]
++           and ((esp, f_[0]) in na_base or not any(f_[0] < e_[0] <= homol[(esp, f_[0])] and MQ.especie_da_classe(e_[1]) == esp for e_ in eventos))]
 +    if not q_ancora or not cur:
 +        return fl, 0.0, False
 +
@@ -1809,14 +1810,14 @@
 +            "fre_data_informacao_posterior": max(dm_) if dm_ else None, "fre_mantido_por_informacao_posterior": bool(mt_)}
 +
  def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a=None, gravar=True, tabelas=None):
-@@ -111,4 +399,4 @@
+@@ -111,4 +400,4 @@
          conv = E.ler_dado("conversoes_classe")
 -        conv_c = E.ler_csv(__import__("comum").FONTES / "reorganizacoes" / "conversoes_curadas.csv", infer_schema_length=0).with_columns(pl.col("data_vigencia").str.to_date(), pl.col("k").cast(pl.Float64, strict=False)) \
 -            if (__import__("comum").FONTES / "reorganizacoes" / "conversoes_curadas.csv").exists() else None
 +        conv_c = E.ler_csv(__import__("comum").CONVERSOES_CURADAS, infer_schema_length=0).with_columns(pl.col("data_vigencia").str.to_date(), pl.col("k").cast(pl.Float64, strict=False)) \
 +            if __import__("comum").CONVERSOES_CURADAS.exists() else None
          acr = E.ler_dado("eventos_acrescimos_outro_papel")
-@@ -151,5 +439,63 @@
+@@ -151,5 +440,63 @@
                                             "corrob_doc": r.get("corroboracao_doc_id"), "corrob_pub": r.get("corroboracao_publicacao")})
 -        tes_d = docs_por(tes, lambda r: {"doc_id": r["doc_id"], "versao": r["versao"], "tipo": r["tipo_doc"], "ref": r["data_ref_efetiva"], "ref_sel": r["data_ref"], "ref_doc": r["data_ref"], "pub": r["utilizavel_desde"], "pub_versao": r["data_pub"], "q": r["tesouraria"],
 +        tes_d = docs_por(tes, lambda r: {"doc_id": r["doc_id"], "versao": r["versao"], "tipo": r["tipo_doc"], "ref": r["data_ref_efetiva"], "ref_sel": r["data_ref"], "ref_doc": r["data_ref"], "pub": r["utilizavel_desde"], "pub_versao": r["data_pub"], "q": r["tesouraria"], "estado": r.get("estado_tesouraria"),
@@ -1881,16 +1882,16 @@
 +                            {"doc_id": r_["doc_id"], "versao": r_["versao"], "tipo": "FRE", "ref": r_["data_pub"], "ref_doc": r_["data_pub"], "pub": r_["data_pub"], "q": r_[e_],
 +                             "descartado": False, "_prova": r_["data_prova"]})
          if CONTEMP and usar_estados:
-@@ -164,3 +510,3 @@
+@@ -164,3 +511,3 @@
                                                "pub": r["data_pub"], "pub_versao": r["data_pub"], "q": r["tesouraria"], "base": r["base_tesouraria"], "descartado": False,
 -                                              "estado_desde": r["estado_desde"], "estado_ate": r["estado_ate"]})
 +                                              "estado": r.get("estado_tesouraria"), "estado_desde": r["estado_desde"], "estado_ate": r["estado_ate"]})
          # v2.18 (DECLARACOES_V2_18.md, D38): tesouraria da própria companhia pelo formulário mensal da Instrução CVM 358 (posição individual; saldo final do mês; publicação =
-@@ -207,2 +553,26 @@
+@@ -207,2 +554,29 @@
                          pass
 +        # marketdata ("fluxos_curados" na configuração): documentos da época lidos para os aumentos que só um FRE posterior registra. efeito "confere": prova desde a
 +        # entrega, e o fluxo vale na homologação (fluxos_na_homologacao); "substitui": o FRE pôs o máximo ou o total depois do aumento, e vale a quantidade do documento
-+        homol, homol_total, fc_sub, fc_nao, NAO_HOUVE, fc_hom = {}, {}, [], {}, {}, {}
++        homol, homol_total, fc_sub, fc_nao, NAO_HOUVE, fc_hom, homol_base = {}, {}, [], {}, {}, {}, {}
 +        if _cm.FLUXOS_CURADOS is not None:
 +            for r in E.ler_csv(_cm.FLUXOS_CURADOS, infer_schema_length=0).iter_rows(named=True):
 +                ch_, ent_ = (r["company_id"], r["especie"], date.fromisoformat(r["data_fluxo"])), date.fromisoformat(r["documento_data_entrega"])
@@ -1898,7 +1899,10 @@
 +                    fc_hom.setdefault(ch_[:2], []).append((ch_[2], ent_, float(r["quantidade_documento_especie"])))
 +                if r["efeito"] == "confere":
 +                    doc_ok.setdefault(ch_, []).append((ent_, float(r["delta_fre"])))
-+                    homol.setdefault(ch_[0], {})[ch_[1:]] = ent_
++                    # "data_das_acoes" (cartão de 13/12/2026, "Contar desde a entrega"): liquidação da oferta ou entrega das ações escrita no documento; sem ela, a do documento
++                    homol.setdefault(ch_[0], {})[ch_[1:]] = date.fromisoformat(r["data_das_acoes"]) if r.get("data_das_acoes") else ent_
++                    if r.get("data_das_acoes"):
++                        homol_base.setdefault(ch_[0], set()).add(ch_[1:])
 +                    if r.get("total_depois_especie"):
 +                        homol_total[ch_] = float(r["total_depois_especie"])
 +                elif r["efeito"] == "nao_ocorreu":          # o documento prova que o FRE registrou ação que não foi emitida nem cancelada: o movimento sai em toda data
@@ -1913,13 +1917,13 @@
 +                                                                                   "doc": r["numProtocolo"], "entrega": date.fromisoformat(r["documento_data_entrega"])})
 +        if arq_fc.exists():
              # TLPP4 2011: o documento só traz o total após a incorporação; a quantidade anterior não consta de nenhum documento baixado -> conferência indireta, não usada como prova
-@@ -233,2 +603,5 @@
+@@ -233,2 +607,5 @@
                  documentados.append((r["company_id"], date.fromisoformat(r["data"]), r["especie"], float(r["delta"]), date.fromisoformat(r["comprovado_em"])))
 +        for (cid_, esp_, dt_, q_, ent_) in fc_sub:
 +            substituir.add((cid_, esp_, dt_))
 +            documentados.append((cid_, max(dt_, ent_), esp_, q_, ent_))
          for (cid_, dt_, esp_, dl_, pv_) in documentados:
-@@ -237,2 +610,9 @@
+@@ -237,2 +614,9 @@
              if (r["company_id"], r["especie"], r["data"]) in substituir and r["tipo_fluxo"] == "aumento":
 +                continue
 +            if r["tipo_fluxo"] == "aumento" and aumento_repetido_na_homologacao(r["data"], r["delta"], fc_hom.get((r["company_id"], r["especie"]), ())):
@@ -1929,7 +1933,7 @@
 +            if pn_ is not None:
 +                NAO_HOUVE.setdefault(r["company_id"], set()).add((r["data"], r["especie"], pn_))
                  continue
-@@ -857,3 +1237,31 @@
+@@ -857,3 +1241,31 @@
              row = {"company_id": cid, "E": ent, "ano_mes": am, "d": d, "a": a, "finalidade": fin}
 +            if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
 +                row["fre_desmentido_data_prova"], row["fre_desmentido_prova_posterior"] = None, False
@@ -1961,7 +1965,7 @@
 +                k_ = bisect.bisect_right(SOP[ent][0], a) - 1
 +                SO_ATUAL = SOP[ent][1][k_] if k_ >= 0 else set()
              # espécies: PN primeiro (saídas de conversão/acréscimo alimentam a ON)
-@@ -869,3 +1277,15 @@
+@@ -869,3 +1281,15 @@
              reorg = reorg_ent.get(ent)                     # v2.15 (D8): só nova holding e mudança de emissor
 +            par_doc = {}
 +            row["emitidas_do_mesmo_documento"] = False
@@ -1977,7 +1981,7 @@
              for _passada in (1, 2):   # 2 passadas: as saídas de conversão/acréscimo de uma espécie alimentam a outra (ON→PN e PN→ON)
 +                duv_h = False                              # aumento curado com a âncora no meio e quantidade que não bate com nenhum dos lados (vale a última passada)
                  for esp in ("PN", "ON"):
-@@ -874,6 +1294,23 @@
+@@ -874,6 +1298,23 @@
                          docs = [x for x in docs if x["ref_doc"] >= reorg]
 -                    anc = escolher(docs, a, d)
 +                    anc = par_doc.get(esp) or escolher(docs, a, d)
@@ -1989,7 +1993,7 @@
 +                        if anc is not None and ent in homol and anc["ref"] > d and (anc["q"] or 0) > 0:
 +                            # prova _r30 do PR 133 (012572, dezembro de 2018 na formação): a âncora é posterior à homologação, mas tirar dela o aumento provado não deixa ação
 +                            # nenhuma: ela não o inclui (ou está errada na espécie) e não serve para d; vale o documento com referência até d
-+                            em_h = MQ.Empresa(em.ev, fluxos_na_homologacao(em.fl, homol[ent], em.ev, esp, anc["ref"])[0], em.cv, em.ac, em.cd)
++                            em_h = MQ.Empresa(em.ev, fluxos_na_homologacao(em.fl, homol[ent], em.ev, esp, anc["ref"], na_base=homol_base.get(ent, ()))[0], em.cv, em.ac, em.cd)
 +                            st_h, inf_h = MQ.projetar(em_h, esp, anc["q"], anc["ref"], d, a, "emit", transf_e, prova=a)
 +                            alt_h = escolher([x for x in docs if x["ref"] <= d], a, d) if not inf_h["indeterminado"] and sum(st_h.values()) <= 0 else None
 +                            if alt_h is not None and any(e_ == esp and t_ <= d < h_ <= anc["ref"] for (e_, t_), h_ in homol[ent].items()):
@@ -2002,7 +2006,7 @@
 +                    if (ent, esp) in DESC_P and (pv_ := prova_distribuicao_rad(descartadas_com_prova(docs, DESC_P[(ent, esp)]), docs, a, d)) is not None:
 +                        DESC_HIT.add(pv_)
                      row[f"capa_liquida_de_tesouraria_{esp}"] = bool(anc is not None and anc.get("capa_liquida"))
-@@ -881,2 +1318,7 @@
+@@ -881,2 +1322,7 @@
                      anc_all = escolher(docs, a, d, incluir_descartados=True)
 +                    # prova _r21: devolve à seleção só os FRE que só a principal tira no corte (com todos os descartados, um FRE mais novo que o próprio corte
 +                    # também tira esconderia o FRE: 020362 08-10/2020, 95679 x 95572)
@@ -2010,7 +2014,7 @@
 +                        anc_so = escolher([x for x in docs if not x["descartado"] or str(x["doc_id"]) in SO_ATUAL], a, d, incluir_descartados=True)
 +                        ANC_ALL[esp] = str(anc_so["doc_id"]) if anc_so is not None else None
                      row[f"recon_anterior_{esp}"] = recp.get((ent, esp, anc["doc_id"])) if anc is not None else None
-@@ -890,5 +1332,49 @@
+@@ -890,5 +1336,49 @@
                          continue
 -                    st, info = MQ.projetar(em, esp, anc["q"], anc["ref"], d, a, "emit", transf_e, prova=a)
 +                    em_q, q_anc_ = em, anc["q"]
@@ -2034,7 +2038,7 @@
 +                                    return
 +                                yield tuple(par_)
 +                                antes_de = x_["ref"]
-+                        fl_q, duv_ = fluxos_na_homologacao(em.fl, homol[ent], em.ev, esp, anc["ref"], anc["q"], anteriores_)
++                        fl_q, duv_ = fluxos_na_homologacao(em.fl, homol[ent], em.ev, esp, anc["ref"], anc["q"], anteriores_, homol_base.get(ent, ()))
 +                        duv_ = duv_ and any(e_ == esp and t_ <= anc["ref"] < h_ <= d for (e_, t_), h_ in homol[ent].items())
 +
 +                        def q_meio_(h_):
@@ -2052,7 +2056,7 @@
 +                            st_m, inf_m = MQ.projetar(em, esp, q_, homol[ent][ch_], anc["ref"], a, "emit", transf_h, prova=a)
 +                            return None if inf_m["indeterminado"] else sum(st_m.values())
 +                        fl_q, soma_h, duv2_ = conferir_aumento_na_ancora(em.fl, fl_q, homol[ent], em.ev, esp, anc["ref"], anc["q"], anteriores_, q_meio_, total_,
-+                                                                           (lambda s_, c_, t_: anteriores_(s_, c_, t_, [x_ for x_ in em.cv if x_ not in cv_meio])) if cv_meio else None)
++                                                                           (lambda s_, c_, t_: anteriores_(s_, c_, t_, [x_ for x_ in em.cv if x_ not in cv_meio])) if cv_meio else None, homol_base.get(ent, ()))
 +                        q_anc_ = (anc["q"] or 0) + soma_h if soma_h else anc["q"]
 +                        row[f"aumento_curado_somado_a_ancora_{esp}"] = soma_h or None
 +                        em_q = MQ.Empresa(em.ev, fl_q, em.cv, em.ac, em.cd)
@@ -2062,7 +2066,7 @@
 -                    st_r, info_r = MQ.projetar(em, esp, anc["q"], anc["ref"], d, a, "emit", transf_e, prova=None)
 +                    st_r, info_r = MQ.projetar(em_q, esp, q_anc_, anc["ref"], d, a, "emit", transf_e, prova=None)
                      QR[esp] = None if info_r["indeterminado"] else sum(st_r.values())
-@@ -913,2 +1399,63 @@
+@@ -913,2 +1403,63 @@
                                      row[f"tesouraria_origem_compatibilizada_{esp}"] = True
 +                    if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
 +                        # fase E, E5j/E5l: a posição escolhida está na lista de leitura desde antes da data de informação. Se o ITR/DFP da mesma data traz tesouraria que não está
@@ -2126,12 +2130,12 @@
 +                                row[f"tesouraria_data_prova_{esp}"], row[f"tesouraria_prova_posterior_{esp}"] = dp_, a < dp_
 +                                ta = dict(ta, q=q_tc_)
                      if anc["tipo"] == "SUCESSAO":
-@@ -920,3 +1467,3 @@
+@@ -920,3 +1471,3 @@
                          if ta["doc_id"] == anc["doc_id"] or True:
 -                            sts, infot = MQ.projetar(em, esp, ta["q"], ta["ref"], d, a, "tes", transf_t, prova=a)
 +                            sts, infot = MQ.projetar(em, esp, ta["q"], ta["ref"], d, a, "tes", transf_t, prova=prova_t_)
                              TES[esp] = sts
-@@ -961,2 +1508,11 @@
+@@ -961,2 +1512,11 @@
                          row[f"tesouraria_superada_desconsiderada_{esp}"] = True
 +            # fase E, E5m: espécie sem ação emitida com tesouraria positiva, convertida em outra depois da data da posição por conversão sem razão (a reclassificação acima
 +            # não levou o saldo): o saldo foi para a outra espécie em quantidade desconhecida; a outra espécie fica indeterminada, com a causa (002429, 014826)
@@ -2143,25 +2147,25 @@
 +                                                    for (v_, co_, cd_, k_, _q, _p) in em.cv):
 +                        CONV_SEM_RAZAO.add("ON" if esp == "PN" else "PN")
              # quantidades por espécie
-@@ -973,2 +1529,5 @@
+@@ -973,2 +1533,5 @@
                      est = "indeterminado"
 +                elif esp in CONV_SEM_RAZAO:
 +                    est = "indeterminado"
 +                    row[f"tesouraria_para_leitura_{esp}"] = "tesouraria_de_especie_convertida_sem_razao"
                  else:
-@@ -980,2 +1539,4 @@
+@@ -980,2 +1543,4 @@
                      e_tot = sum(Q[esp].values())
 +                    if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE and e_tot == 0 and TES.get(esp):
 +                        TES[esp] = {c: 0.0 for c in TES[esp]}      # fase E, E5l: espécie sem ação emitida: a tesouraria dela não entra (nem torna a espécie inconsistente)
                      t_tot = sum(TES[esp].values()) if TES.get(esp) else 0.0
-@@ -1087,2 +1648,6 @@
+@@ -1087,2 +1652,6 @@
              row["quantidade_comprovada_completa"] = bool(conhecido and (row.get("n_mov_nao_comprovados_ON") or 0) + (row.get("n_mov_nao_comprovados_PN") or 0) == 0)
 +            if _cm0.FLUXOS_CURADOS is not None:
 +                row["aumento_curado_em_duvida_na_ancora"] = duv_h
 +                if duv_h:
 +                    row["quantidade_comprovada_completa"] = False
              # v2.16 (D18): fluxo de incorporação aplicado pela vigência e publicado depois da data de informação -> não comprovado na data
-@@ -1092,2 +1657,15 @@
+@@ -1092,2 +1661,15 @@
                  row["quantidade_comprovada_completa"] = False
 +            if CONTEMP and _cm0.MOVIMENTO_SEM_DOCUMENTO_NA:
 +                # aumento ou redução com data até d que só um FRE entregue depois de a registra, sem documento da época: acima do limite a linha fica sem valor, com a causa
@@ -2177,7 +2181,7 @@
 +                if fora_:
 +                    row["me_documental"], conhecido = None, False
              row["classe_sem_preco_valida"] = sem_preco
-@@ -1133,2 +1711,16 @@
+@@ -1133,2 +1715,16 @@
              row.pop("circ_classes_PN", None)
 +            if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
 +                # revisão do PR 117 (N4): a marca vale só na linha em que o FRE seria o documento usado, e não em toda a janela da companhia entre a entrega e a
