@@ -1,0 +1,792 @@
+
+########## 004537 2020-06 mensal: colunas não nulas e não falsas
+  company_id = BR_CVM_004537
+  E = BR_CVM_004537
+  ano_mes = 2020-06
+  d = 2020-06-30
+  a = 2020-06-30
+  finalidade = mensal
+  tesouraria_para_leitura_PN = indeterminada_acima_de_10pct_sem_documento_que_confirme
+  tesouraria_data_prova_PN = 2020-06-30
+  recon_anterior_PN = True
+  recon_categoria_PN = concordancia_positiva
+  recon_seguinte_PN = True
+  recon_anterior_ON = True
+  recon_categoria_ON = concordancia_positiva
+  recon_seguinte_ON = True
+  estado_ON = positivo
+  circ_ON = 7592052.0
+  estado_PN = indeterminado
+  q_ON = 7592052.0
+  preco_mais_liquida = 25.53
+  p_ON = 25.53
+  me_ON = 193825087.56
+  p_PN = 26.27
+  mktcap_serie_v2 = 514160582.15
+  mktcap_serie_sem_curados = 514160582.15
+  idade_doc_max_dias = 13
+  tesouraria_publicada_ON = True
+  tesouraria_sem_incerteza_conhecida_ON = True
+  recon_status_ON = reconciliada
+  recon_status_PN = reconciliada
+  tes_doc_PN = 94518
+  tes_ref_PN = 2020-03-31
+  tes_ref_original_PN = 2020-03-31
+  tes_pub_PN = 2020-06-30
+  tes_pub_versao_PN = 2020-06-30
+  tes_doc_ON = 94518
+  tes_ref_ON = 2020-03-31
+  tes_ref_original_ON = 2020-03-31
+  tes_pub_ON = 2020-06-30
+  tes_pub_versao_ON = 2020-06-30
+  emitidas_ON = 8174413.0
+  tes_ON = 582361.0
+  circ_reconstruida_ON = 7592052.0
+  doc_ON = 94077
+  versao_ON = 5
+  tipo_doc_ON = FRE
+  ref_ON = 2020-06-17
+  ref_efetiva_ON = 2020-06-17
+  base_documento_ON = sem_evento_no_intervalo
+  pub_ON = 2020-06-17
+  utilizavel_desde_ON = 2020-06-17
+  idade_ON = 13
+  escala_evidencia_ON = n.a.
+  versao_maior_que_1_ON = True
+  doc_PN = 94077
+  versao_PN = 5
+  tipo_doc_PN = FRE
+  ref_PN = 2020-06-17
+  ref_efetiva_PN = 2020-06-17
+  base_documento_PN = sem_evento_no_intervalo
+  pub_PN = 2020-06-17
+  utilizavel_desde_PN = 2020-06-17
+  idade_PN = 13
+  escala_evidencia_PN = n.a.
+  versao_maior_que_1_PN = True
+
+########## 016101 2024-09 mensal: colunas não nulas e não falsas
+  company_id = BR_CVM_016101
+  E = BR_CVM_016101
+  ano_mes = 2024-09
+  d = 2024-09-30
+  a = 2024-09-30
+  finalidade = mensal
+  recon_anterior_PN = True
+  recon_categoria_PN = concordancia_em_zero
+  recon_seguinte_PN = True
+  recon_anterior_ON = True
+  recon_categoria_ON = concordancia_positiva
+  estado_ON = positivo
+  circ_ON = 89443291.0
+  estado_PN = zero_documentado
+  q_ON = 89443291.0
+  preco_mais_liquida = 2.23
+  p_ON = 2.23
+  me_ON = 199458538.93
+  me_documental = 199458538.93
+  me_reconstruida = 199458538.93
+  quantidade_comprovada_completa = True
+  tem_documento = True
+  mktcap_serie_v2 = 185141290.0
+  mktcap_serie_sem_curados = 185141290.0
+  idade_doc_max_dias = 39
+  tesouraria_publicada_ON = True
+  tesouraria_sem_incerteza_conhecida_ON = True
+  tesouraria_sem_incerteza_conhecida = True
+  recon_status_ON = reconciliada
+  recon_status_PN = reconciliada
+  tes_doc_PN = 140646
+  tes_ref_PN = 2024-06-30
+  tes_ref_original_PN = 2024-06-30
+  tes_pub_PN = 2024-08-08
+  tes_pub_versao_PN = 2024-08-08
+  tes_doc_ON = 140646
+  tes_ref_ON = 2024-06-30
+  tes_ref_original_ON = 2024-06-30
+  tes_pub_ON = 2024-08-08
+  tes_pub_versao_ON = 2024-08-08
+  emitidas_ON = 89443291.0
+  circ_reconstruida_ON = 89443291.0
+  doc_ON = 141366
+  versao_ON = 4
+  tipo_doc_ON = FRE
+  ref_ON = 2024-08-22
+  ref_efetiva_ON = 2024-08-22
+  base_documento_ON = sem_evento_no_intervalo
+  pub_ON = 2024-08-22
+  utilizavel_desde_ON = 2024-08-22
+  idade_ON = 39
+  escala_evidencia_ON = n.a.
+  versao_maior_que_1_ON = True
+  doc_PN = 141366
+  versao_PN = 4
+  tipo_doc_PN = FRE
+  ref_PN = 2024-08-22
+  ref_efetiva_PN = 2024-08-22
+  base_documento_PN = sem_evento_no_intervalo
+  pub_PN = 2024-08-22
+  utilizavel_desde_PN = 2024-08-22
+  idade_PN = 39
+  escala_evidencia_PN = n.a.
+  versao_maior_que_1_PN = True
+
+########## 020710 2018-12 dezembro_formacao: colunas não nulas e não falsas
+  company_id = BR_CVM_020710
+  E = BR_CVM_020710
+  ano_mes = 2018-12
+  d = 2018-12-28
+  a = 2019-06-30
+  finalidade = dezembro_formacao
+  tesouraria_queda_sem_ato_ON = True
+  recon_anterior_PN = True
+  recon_categoria_PN = concordancia_em_zero
+  recon_seguinte_PN = True
+  recon_anterior_ON = True
+  recon_categoria_ON = concordancia_positiva
+  recon_seguinte_ON = True
+  estado_ON = positivo
+  circ_ON = 36856186.0
+  estado_PN = zero_documentado
+  q_ON = 36856186.0
+  preco_mais_liquida = 7.8
+  p_ON = 7.8
+  me_ON = 287478250.8
+  me_documental = 287478250.8
+  me_reconstruida = 287478250.8
+  quantidade_comprovada_completa = True
+  tem_documento = True
+  mktcap_serie_v2 = 172678389.0
+  mktcap_serie_sem_curados = 172678389.0
+  idade_doc_max_dias = 9
+  tesouraria_publicada_ON = True
+  tesouraria_sem_incerteza_conhecida_ON = True
+  tesouraria_sem_incerteza_conhecida = True
+  recon_status_ON = reconciliada
+  recon_status_PN = reconciliada
+  tes_doc_PN = 45067
+  tes_ref_PN = 2014-12-31
+  tes_ref_original_PN = 2014-12-31
+  tes_pub_PN = 2015-03-18
+  tes_pub_versao_PN = 2015-03-18
+  tes_doc_ON = 85152
+  tes_ref_ON = 2018-12-31
+  tes_ref_original_ON = 2018-12-31
+  tes_pub_ON = 2019-06-26
+  tes_pub_versao_ON = 2019-06-26
+  emitidas_ON = 38074958.0
+  tes_ON = 1218772.0
+  circ_reconstruida_ON = 36856186.0
+  doc_ON = 79806
+  versao_ON = 16
+  tipo_doc_ON = FRE
+  ref_ON = 2018-12-19
+  ref_efetiva_ON = 2018-12-19
+  base_documento_ON = sem_evento_no_intervalo
+  pub_ON = 2018-12-19
+  utilizavel_desde_ON = 2018-12-19
+  idade_ON = 9
+  escala_evidencia_ON = n.a.
+  versao_maior_que_1_ON = True
+  doc_PN = 79806
+  versao_PN = 16
+  tipo_doc_PN = FRE
+  ref_PN = 2018-12-19
+  ref_efetiva_PN = 2018-12-19
+  base_documento_PN = sem_evento_no_intervalo
+  pub_PN = 2018-12-19
+  utilizavel_desde_PN = 2018-12-19
+  idade_PN = 9
+  escala_evidencia_PN = n.a.
+  versao_maior_que_1_PN = True
+
+########## 022799 2014-12 dezembro_formacao: colunas não nulas e não falsas
+  company_id = BR_CVM_022799
+  E = BR_CVM_022799
+  ano_mes = 2014-12
+  d = 2014-12-30
+  a = 2015-06-30
+  finalidade = dezembro_formacao
+  tesouraria_queda_sem_ato_ON = True
+  recon_anterior_PN = True
+  recon_categoria_PN = concordancia_em_zero
+  recon_seguinte_PN = True
+  recon_anterior_ON = True
+  recon_categoria_ON = concordancia_positiva
+  estado_ON = positivo
+  circ_ON = 11223383.0
+  estado_PN = zero_documentado
+  q_ON = 11223383.0
+  preco_mais_liquida = 8.55
+  p_ON = 8.55
+  me_ON = 95959924.65
+  me_documental = 95959924.65
+  me_reconstruida = 95959924.65
+  quantidade_comprovada_completa = True
+  tem_documento = True
+  mktcap_serie_v2 = 100780585.65
+  mktcap_serie_sem_curados = 100780585.65
+  idade_doc_max_dias = -97
+  tesouraria_publicada_ON = True
+  tesouraria_sem_incerteza_conhecida_ON = True
+  tesouraria_sem_incerteza_conhecida = True
+  recon_status_ON = reconciliada
+  recon_status_PN = reconciliada
+  tes_doc_ON = 48531
+  tes_ref_ON = 2014-12-31
+  tes_ref_original_ON = 2014-12-31
+  tes_pub_ON = 2015-06-08
+  tes_pub_versao_ON = 2015-06-08
+  emitidas_ON = 11655683.0
+  tes_ON = 432300.0
+  circ_reconstruida_ON = 11223383.0
+  doc_ON = 45818
+  versao_ON = 3
+  tipo_doc_ON = FRE
+  ref_ON = 2015-04-06
+  ref_efetiva_ON = 2015-04-06
+  base_documento_ON = sem_evento_no_intervalo
+  pub_ON = 2015-04-06
+  utilizavel_desde_ON = 2015-04-06
+  idade_ON = -97
+  escala_evidencia_ON = n.a.
+  versao_maior_que_1_ON = True
+  doc_PN = 45818
+  versao_PN = 3
+  tipo_doc_PN = FRE
+  ref_PN = 2015-04-06
+  ref_efetiva_PN = 2015-04-06
+  base_documento_PN = sem_evento_no_intervalo
+  pub_PN = 2015-04-06
+  utilizavel_desde_PN = 2015-04-06
+  idade_PN = -97
+  escala_evidencia_PN = n.a.
+  versao_maior_que_1_PN = True
+
+########## 011312 2024-11 mensal: colunas não nulas e não falsas
+  company_id = BR_CVM_011312
+  E = BR_CVM_011312
+  ano_mes = 2024-11
+  d = 2024-11-29
+  a = 2024-11-30
+  finalidade = mensal
+  recon_anterior_PN = True
+  recon_categoria_PN = concordancia_positiva
+  recon_seguinte_PN = True
+  recon_categoria_ON = divergencia
+  recon_seguinte_ON = True
+  estado_ON = positivo
+  circ_ON = 322104466.0
+  estado_PN = positivo
+  circ_PN = 1559272.0
+  q_ON = 322104466.0
+  q_PN = 1559272.0
+  q_PN_total = 1559272.0
+  pn_sem_divisao_publicada = True
+  preco_mais_liquida = 1.6
+  p_ON = 1.6
+  me_ON = 515367145.6
+  p_PN = 10.53
+  me_PN = 16419134.159999998
+  me_documental = 531786279.76000005
+  me_reconstruida = 531786279.76
+  quantidade_comprovada_completa = True
+  tem_documento = True
+  mktcap_serie_v2 = 109163090.24409561
+  mktcap_serie_sem_curados = 1036591788.7209561
+  idade_doc_max_dias = 3
+  tesouraria_publicada_ON = True
+  tesouraria_sem_incerteza_conhecida_ON = True
+  tesouraria_publicada_PN = True
+  tesouraria_sem_incerteza_conhecida_PN = True
+  tesouraria_sem_incerteza_conhecida = True
+  recon_status_ON = nao_reconciliada
+  recon_status_PN = reconciliada
+  tes_doc_PN = 142657
+  tes_ref_PN = 2024-09-30
+  tes_ref_original_PN = 2024-09-30
+  tes_pub_PN = 2024-11-06
+  tes_pub_versao_PN = 2024-11-06
+  tes_doc_ON = 142657
+  tes_ref_ON = 2024-09-30
+  tes_ref_original_ON = 2024-09-30
+  tes_pub_ON = 2024-11-06
+  tes_pub_versao_ON = 2024-11-06
+  emitidas_ON = 328544466.0
+  tes_ON = 6440000.0
+  circ_reconstruida_ON = 322104466.0
+  doc_ON = 143542
+  versao_ON = 11
+  tipo_doc_ON = FRE
+  ref_ON = 2024-11-26
+  ref_efetiva_ON = 2024-11-26
+  base_documento_ON = sem_evento_no_intervalo
+  pub_ON = 2024-11-26
+  utilizavel_desde_ON = 2024-11-26
+  idade_ON = 3
+  escala_evidencia_ON = n.a.
+  versao_maior_que_1_ON = True
+  emitidas_PN = 1577272.0
+  tes_PN = 18000.0
+  circ_reconstruida_PN = 1559272.0
+  doc_PN = 143542
+  versao_PN = 11
+  tipo_doc_PN = FRE
+  ref_PN = 2024-11-26
+  ref_efetiva_PN = 2024-11-26
+  base_documento_PN = sem_evento_no_intervalo
+  pub_PN = 2024-11-26
+  utilizavel_desde_PN = 2024-11-26
+  idade_PN = 3
+  escala_evidencia_PN = n.a.
+  versao_maior_que_1_PN = True
+
+########## 011312 2024-12 mensal: colunas não nulas e não falsas
+  company_id = BR_CVM_011312
+  E = BR_CVM_011312
+  ano_mes = 2024-12
+  d = 2024-12-30
+  a = 2024-12-31
+  finalidade = mensal
+  recon_anterior_PN = True
+  recon_categoria_PN = concordancia_positiva
+  recon_seguinte_PN = True
+  recon_anterior_ON = True
+  recon_categoria_ON = concordancia_positiva
+  recon_seguinte_ON = True
+  estado_ON = positivo
+  circ_ON = 322104466.0
+  estado_PN = positivo
+  circ_PN = 1559272.0
+  q_ON = 322104466.0
+  q_PN = 1559272.0
+  q_PN_total = 1559272.0
+  pn_sem_divisao_publicada = True
+  preco_mais_liquida = 1.34
+  p_ON = 1.34
+  me_ON = 431619984.44
+  p_PN = 9.01
+  me_PN = 14049040.719999999
+  me_documental = 445669025.15999997
+  me_reconstruida = 445669025.16
+  quantidade_comprovada_completa = True
+  tem_documento = True
+  mktcap_serie_v2 = 91722104.01688008
+  mktcap_serie_sem_curados = 868443586.9288007
+  idade_doc_max_dias = 10
+  tesouraria_publicada_ON = True
+  tesouraria_sem_incerteza_conhecida_ON = True
+  tesouraria_publicada_PN = True
+  tesouraria_sem_incerteza_conhecida_PN = True
+  tesouraria_sem_incerteza_conhecida = True
+  recon_status_ON = reconciliada
+  recon_status_PN = reconciliada
+  tes_doc_PN = 142657
+  tes_ref_PN = 2024-09-30
+  tes_ref_original_PN = 2024-09-30
+  tes_pub_PN = 2024-11-06
+  tes_pub_versao_PN = 2024-11-06
+  tes_doc_ON = 142657
+  tes_ref_ON = 2024-09-30
+  tes_ref_original_ON = 2024-09-30
+  tes_pub_ON = 2024-11-06
+  tes_pub_versao_ON = 2024-11-06
+  emitidas_ON = 328544466.0
+  tes_ON = 6440000.0
+  circ_reconstruida_ON = 322104466.0
+  doc_ON = 143937
+  versao_ON = 12
+  tipo_doc_ON = FRE
+  ref_ON = 2024-12-20
+  ref_efetiva_ON = 2024-12-20
+  base_documento_ON = sem_evento_no_intervalo
+  pub_ON = 2024-12-20
+  utilizavel_desde_ON = 2024-12-20
+  idade_ON = 10
+  escala_evidencia_ON = n.a.
+  versao_maior_que_1_ON = True
+  emitidas_PN = 1577272.0
+  tes_PN = 18000.0
+  circ_reconstruida_PN = 1559272.0
+  doc_PN = 143937
+  versao_PN = 12
+  tipo_doc_PN = FRE
+  ref_PN = 2024-12-20
+  ref_efetiva_PN = 2024-12-20
+  base_documento_PN = sem_evento_no_intervalo
+  pub_PN = 2024-12-20
+  utilizavel_desde_PN = 2024-12-20
+  idade_PN = 10
+  escala_evidencia_PN = n.a.
+  versao_maior_que_1_PN = True
+
+########## 011312 2024-12 dezembro_formacao: colunas não nulas e não falsas
+  company_id = BR_CVM_011312
+  E = BR_CVM_011312
+  ano_mes = 2024-12
+  d = 2024-12-30
+  a = 2025-06-30
+  finalidade = dezembro_formacao
+  recon_anterior_PN = True
+  recon_categoria_PN = concordancia_positiva
+  recon_seguinte_PN = True
+  recon_anterior_ON = True
+  recon_categoria_ON = concordancia_positiva
+  recon_seguinte_ON = True
+  estado_ON = positivo
+  circ_ON = 322104000.0
+  estado_PN = positivo
+  circ_PN = 1559000.0
+  q_ON = 322104000.0
+  q_PN = 1559000.0
+  q_PN_total = 1559000.0
+  pn_sem_divisao_publicada = True
+  preco_mais_liquida = 1.34
+  p_ON = 1.34
+  me_ON = 431619360.0
+  p_PN = 9.01
+  me_PN = 14046590.0
+  me_documental = 445665950.0
+  me_reconstruida = 445665950.0
+  quantidade_comprovada_completa = True
+  tem_documento = True
+  mktcap_serie_v2 = 91722104.01688008
+  mktcap_serie_sem_curados = 868443586.9288007
+  idade_doc_max_dias = -1
+  tesouraria_publicada_ON = True
+  tesouraria_sem_incerteza_conhecida_ON = True
+  tesouraria_publicada_PN = True
+  tesouraria_sem_incerteza_conhecida_PN = True
+  tesouraria_sem_incerteza_conhecida = True
+  recon_status_ON = reconciliada
+  recon_status_PN = reconciliada
+  tes_doc_PN = 145806
+  tes_ref_PN = 2024-12-31
+  tes_ref_original_PN = 2024-12-31
+  tes_pub_PN = 2025-03-26
+  tes_pub_versao_PN = 2025-03-26
+  tes_doc_ON = 145806
+  tes_ref_ON = 2024-12-31
+  tes_ref_original_ON = 2024-12-31
+  tes_pub_ON = 2025-03-26
+  tes_pub_versao_ON = 2025-03-26
+  emitidas_ON = 328544000.0
+  tes_ON = 6440000.0
+  circ_reconstruida_ON = 322104000.0
+  doc_ON = 145806
+  versao_ON = 1
+  tipo_doc_ON = DFP
+  ref_ON = 2024-12-31
+  ref_efetiva_ON = 2024-12-31
+  base_documento_ON = sem_evento_no_intervalo
+  pub_ON = 2025-03-26
+  utilizavel_desde_ON = 2025-03-26
+  idade_ON = -1
+  escala_x1000_ON = True
+  escala_evidencia_ON = contemporanea
+  emitidas_PN = 1577000.0
+  tes_PN = 18000.0
+  circ_reconstruida_PN = 1559000.0
+  doc_PN = 145806
+  versao_PN = 1
+  tipo_doc_PN = DFP
+  ref_PN = 2024-12-31
+  ref_efetiva_PN = 2024-12-31
+  base_documento_PN = sem_evento_no_intervalo
+  pub_PN = 2025-03-26
+  utilizavel_desde_PN = 2025-03-26
+  idade_PN = -1
+  escala_x1000_PN = True
+  escala_evidencia_PN = contemporanea
+
+########## 021636 2019-12 dezembro_formacao: colunas não nulas e não falsas
+  company_id = BR_CVM_021636
+  E = BR_CVM_021636
+  ano_mes = 2019-12
+  d = 2019-12-30
+  a = 2020-06-30
+  finalidade = dezembro_formacao
+  recon_categoria_PN = divergencia
+  recon_seguinte_PN = True
+  recon_categoria_ON = divergencia
+  recon_seguinte_ON = True
+  estado_ON = positivo
+  circ_ON = 31352518.0
+  estado_PN = positivo
+  circ_PN = 10367206.0
+  q_ON = 31352518.0
+  q_PNA = 10367206.0
+  q_PN_total = 10367206.0
+  preco_mais_liquida = 5.14
+  p_ON = 5.14
+  me_ON = 161151942.51999998
+  p_PN = 3.66
+  p_PNA = 3.66
+  me_PNA = 37943973.96
+  me_documental = 199095916.48
+  me_reconstruida = 199095916.48
+  quantidade_comprovada_completa = True
+  tem_documento = True
+  mktcap_serie_v2 = 201505767.19171193
+  mktcap_serie_sem_curados = 201506315.94952974
+  idade_doc_max_dias = -92
+  tesouraria_publicada_ON = True
+  tesouraria_sem_incerteza_conhecida_ON = True
+  tesouraria_publicada_PN = True
+  tesouraria_sem_incerteza_conhecida_PN = True
+  tesouraria_sem_incerteza_conhecida = True
+  recon_status_ON = nao_reconciliada
+  recon_status_PN = nao_reconciliada
+  tes_doc_PN = 94407
+  tes_ref_PN = 2020-03-31
+  tes_ref_original_PN = 2020-03-31
+  tes_pub_PN = 2020-06-29
+  tes_pub_versao_PN = 2020-06-29
+  tes_doc_ON = 94407
+  tes_ref_ON = 2020-03-31
+  tes_ref_original_ON = 2020-03-31
+  tes_pub_ON = 2020-06-29
+  tes_pub_versao_ON = 2020-06-29
+  emitidas_ON = 31352518.0
+  circ_reconstruida_ON = 31352518.0
+  doc_ON = 94407
+  versao_ON = 1
+  tipo_doc_ON = ITR
+  ref_ON = 2020-03-31
+  ref_efetiva_ON = 2020-03-31
+  base_documento_ON = sem_evento_no_intervalo
+  pub_ON = 2020-06-29
+  utilizavel_desde_ON = 2020-06-29
+  idade_ON = -92
+  escala_evidencia_ON = contemporanea
+  emitidas_PN = 10367206.0
+  circ_reconstruida_PN = 10367206.0
+  doc_PN = 94407
+  versao_PN = 1
+  tipo_doc_PN = ITR
+  ref_PN = 2020-03-31
+  ref_efetiva_PN = 2020-03-31
+  base_documento_PN = sem_evento_no_intervalo
+  pub_PN = 2020-06-29
+  utilizavel_desde_PN = 2020-06-29
+  idade_PN = -92
+  escala_evidencia_PN = contemporanea
+  preco_da_unica_preferencial_negociada = True
+
+########## 080152 2020-03 mensal: colunas não nulas e não falsas
+  company_id = BR_CVM_080152
+  E = BR_CVM_080152
+  ano_mes = 2020-03
+  d = 2020-03-31
+  a = 2020-03-31
+  finalidade = mensal
+  recon_categoria_PN = divergencia
+  recon_anterior_ON = True
+  recon_categoria_ON = concordancia_em_zero
+  estado_ON = zero_documentado
+  estado_PN = positivo
+  circ_PN = 2814667.0000000005
+  q_PNA = 938222.323024401
+  q_PNB = 1876444.646048802
+  q_PNC = 0.030926797334201218
+  q_PN_total = 2814667.0000000005
+  classe_sem_preco_valida = True
+  idade_doc_max_dias = 1
+  sem_tesouraria_publicada = True
+  recon_status_ON = reconciliada
+  recon_status_PN = nao_reconciliada
+  doc_ON = 92013
+  versao_ON = 8
+  tipo_doc_ON = FRE
+  ref_ON = 2020-03-30
+  ref_efetiva_ON = 2020-03-30
+  base_documento_ON = sem_evento_no_intervalo
+  pub_ON = 2020-03-30
+  utilizavel_desde_ON = 2020-03-30
+  idade_ON = 1
+  escala_evidencia_ON = n.a.
+  versao_maior_que_1_ON = True
+  sem_tes_PN = True
+  emitidas_PN = 2814667.0000000005
+  circ_reconstruida_PN = 2814667.0000000005
+  doc_PN = 92013
+  versao_PN = 8
+  tipo_doc_PN = FRE
+  ref_PN = 2020-03-30
+  ref_efetiva_PN = 2020-03-30
+  base_documento_PN = sem_evento_no_intervalo
+  pub_PN = 2020-03-30
+  utilizavel_desde_PN = 2020-03-30
+  idade_PN = 1
+  escala_evidencia_PN = n.a.
+  versao_maior_que_1_PN = True
+  estimada_PNA = True
+  estimada_PNC = True
+  estimada_PNB = True
+
+########## 004537: tesouraria mês a mês (2020-03 a 2020-09)
+shape: (7, 14)
+┌─────────┬────────────┬────────┬─────────────┬────────┬────────────┬────────────┬────────────┬─────────────┬────────┬────────────┬────────────────────┬────────────────────┬─────────────────────────────┐
+│ ano_mes ┆ finalidade ┆ doc_ON ┆ emitidas_ON ┆ tes_ON ┆ tes_doc_ON ┆ tes_ref_ON ┆ tes_pub_ON ┆ emitidas_PN ┆ tes_PN ┆ tes_doc_PN ┆ me_documental      ┆ mktcap_serie_v2    ┆ motivo_incerteza_tesouraria │
+│ ---     ┆ ---        ┆ ---    ┆ ---         ┆ ---    ┆ ---        ┆ ---        ┆ ---        ┆ ---         ┆ ---    ┆ ---        ┆ ---                ┆ ---                ┆ ---                         │
+│ str     ┆ str        ┆ str    ┆ f64         ┆ f64    ┆ str        ┆ date       ┆ date       ┆ f64         ┆ f64    ┆ str        ┆ f64                ┆ f64                ┆ str                         │
+╞═════════╪════════════╪════════╪═════════════╪════════╪════════════╪════════════╪════════════╪═════════════╪════════╪════════════╪════════════════════╪════════════════════╪═════════════════════════════╡
+│ 2020-03 ┆ mensal     ┆ 91291  ┆ 8174413     ┆ 23100  ┆ 91592      ┆ 2019-12-31 ┆ 2020-03-16 ┆ 11926570    ┆ 297600 ┆ 91592      ┆ 485065541.3        ┆ 485574117.3        ┆ null                        │
+│ 2020-04 ┆ mensal     ┆ 91291  ┆ 8174413     ┆ 23100  ┆ 91592      ┆ 2019-12-31 ┆ 2020-03-16 ┆ 11926570    ┆ 297600 ┆ 91592      ┆ 478670711.2        ┆ 479181498.4        ┆ null                        │
+│ 2020-05 ┆ mensal     ┆ 91291  ┆ 8174413     ┆ 23100  ┆ 91592      ┆ 2019-12-31 ┆ 2020-03-16 ┆ 11926570    ┆ 297600 ┆ 91592      ┆ 502270151.31999993 ┆ 502812779.79999995 ┆ null                        │
+│ 2020-06 ┆ mensal     ┆ 94077  ┆ 8174413     ┆ 582361 ┆ 94518      ┆ 2020-03-31 ┆ 2020-06-30 ┆ null        ┆ null   ┆ 94518      ┆ null               ┆ 514160582.15       ┆ null                        │
+│ 2020-07 ┆ mensal     ┆ 95224  ┆ 8174413     ┆ 23100  ┆ 94671      ┆ 2020-03-31 ┆ 2020-07-09 ┆ 11926570    ┆ 297600 ┆ 94671      ┆ 505467743.78       ┆ 506032926.5        ┆ null                        │
+│ 2020-08 ┆ mensal     ┆ 95224  ┆ 8174413     ┆ 23100  ┆ 96235      ┆ 2020-06-30 ┆ 2020-08-17 ┆ 11926570    ┆ 297600 ┆ 96235      ┆ 539800612.87       ┆ 540397415.75       ┆ null                        │
+│ 2020-09 ┆ mensal     ┆ 95224  ┆ 8174413     ┆ 23100  ┆ 96235      ┆ 2020-06-30 ┆ 2020-08-17 ┆ 11926570    ┆ 297600 ┆ 96235      ┆ 542218954          ┆ 544096182          ┆ null                        │
+└─────────┴────────────┴────────┴─────────────┴────────┴────────────┴────────────┴────────────┴─────────────┴────────┴────────────┴────────────────────┴────────────────────┴─────────────────────────────┘
+
+########## 020710: tesouraria mês a mês (2018-01 a 2019-03)
+shape: (16, 14)
+┌─────────┬───────────────────┬────────┬─────────────┬─────────┬────────────┬────────────┬────────────┬─────────────┬────────┬────────────┬────────────────────┬────────────────────┬─────────────────────────────┐
+│ ano_mes ┆ finalidade        ┆ doc_ON ┆ emitidas_ON ┆ tes_ON  ┆ tes_doc_ON ┆ tes_ref_ON ┆ tes_pub_ON ┆ emitidas_PN ┆ tes_PN ┆ tes_doc_PN ┆ me_documental      ┆ mktcap_serie_v2    ┆ motivo_incerteza_tesouraria │
+│ ---     ┆ ---               ┆ ---    ┆ ---         ┆ ---     ┆ ---        ┆ ---        ┆ ---        ┆ ---         ┆ ---    ┆ ---        ┆ ---                ┆ ---                ┆ ---                         │
+│ str     ┆ str               ┆ str    ┆ f64         ┆ f64     ┆ str        ┆ date       ┆ date       ┆ f64         ┆ f64    ┆ str        ┆ f64                ┆ f64                ┆ str                         │
+╞═════════╪═══════════════════╪════════╪═════════════╪═════════╪════════════╪════════════╪════════════╪═════════════╪════════╪════════════╪════════════════════╪════════════════════╪═════════════════════════════╡
+│ 2018-01 ┆ mensal            ┆ 71080  ┆ 23357027    ┆ 1218772 ┆ 71080      ┆ 2016-12-31 ┆ 2018-01-18 ┆ 0           ┆ 0      ┆ 45067      ┆ 89659932.75        ┆ 89659932.75        ┆ null                        │
+│ 2018-02 ┆ mensal            ┆ 71080  ┆ 23357027    ┆ 1218772 ┆ 71080      ┆ 2016-12-31 ┆ 2018-01-18 ┆ 0           ┆ 0      ┆ 45067      ┆ 80583248.2         ┆ 80583248.2         ┆ null                        │
+│ 2018-03 ┆ mensal            ┆ 71080  ┆ 23357027    ┆ 1218772 ┆ 71080      ┆ 2016-12-31 ┆ 2018-01-18 ┆ 0           ┆ 0      ┆ 45067      ┆ 76155597.2         ┆ 76155597.2         ┆ null                        │
+│ 2018-04 ┆ mensal            ┆ 73417  ┆ 23357027    ┆ 1218772 ┆ 73417      ┆ 2016-12-31 ┆ 2018-04-21 ┆ 0           ┆ 0      ┆ 45067      ┆ 71285181.10000001  ┆ 71285181.10000001  ┆ null                        │
+│ 2018-05 ┆ mensal            ┆ 75453  ┆ 23357027    ┆ 1218772 ┆ 75453      ┆ 2017-12-31 ┆ 2018-05-30 ┆ 0           ┆ 0      ┆ 45067      ┆ 62651261.65        ┆ 62651261.65        ┆ null                        │
+│ 2018-06 ┆ mensal            ┆ 76118  ┆ 36039953    ┆ 1218772 ┆ 76118      ┆ 2017-12-31 ┆ 2018-06-28 ┆ 0           ┆ 0      ┆ 45067      ┆ 125356251.60000001 ┆ 79697718           ┆ null                        │
+│ 2018-07 ┆ mensal            ┆ 76459  ┆ 36111158    ┆ 1218772 ┆ 76459      ┆ 2017-12-31 ┆ 2018-07-24 ┆ 0           ┆ 0      ┆ 45067      ┆ 110259939.76       ┆ 69956885.8         ┆ null                        │
+│ 2018-08 ┆ mensal            ┆ 77652  ┆ 37088958    ┆ 1218772 ┆ 77652      ┆ 2017-12-31 ┆ 2018-08-30 ┆ 0           ┆ 0      ┆ 45067      ┆ 156394010.96       ┆ 96522791.80000001  ┆ null                        │
+│ 2018-09 ┆ mensal            ┆ 77935  ┆ 37088958    ┆ 1218772 ┆ 77935      ┆ 2017-12-31 ┆ 2018-09-25 ┆ 0           ┆ 0      ┆ 45067      ┆ 143480744          ┆ 88553020           ┆ null                        │
+│ 2018-10 ┆ mensal            ┆ 77935  ┆ 37088958    ┆ 1218772 ┆ 77935      ┆ 2017-12-31 ┆ 2018-09-25 ┆ 0           ┆ 0      ┆ 45067      ┆ 214503712.28       ┆ 132386764.9        ┆ null                        │
+│ 2018-11 ┆ mensal            ┆ 78940  ┆ 38034958    ┆ 1218772 ┆ 78940      ┆ 2017-12-31 ┆ 2018-11-09 ┆ 0           ┆ 0      ┆ 45067      ┆ 236359914.12       ┆ 142127597.1        ┆ null                        │
+│ 2018-12 ┆ dezembro_formacao ┆ 79806  ┆ 38074958    ┆ 1218772 ┆ 85152      ┆ 2018-12-31 ┆ 2019-06-26 ┆ 0           ┆ 0      ┆ 45067      ┆ 287478250.8        ┆ 172678389          ┆ null                        │
+│ 2018-12 ┆ mensal            ┆ 79806  ┆ 38074958    ┆ 1218772 ┆ 79806      ┆ 2017-12-31 ┆ 2018-12-19 ┆ 0           ┆ 0      ┆ 45067      ┆ 287478250.8        ┆ 172678389          ┆ null                        │
+│ 2019-01 ┆ mensal            ┆ 80248  ┆ 38178958    ┆ 1218772 ┆ 80248      ┆ 2017-12-31 ┆ 2019-01-22 ┆ 0           ┆ 0      ┆ 45067      ┆ 303073525.2        ┆ 181533690.99999997 ┆ null                        │
+│ 2019-02 ┆ mensal            ┆ 80658  ┆ 38286758    ┆ 1218772 ┆ 80658      ┆ 2017-12-31 ┆ 2019-02-14 ┆ 0           ┆ 0      ┆ 45067      ┆ 331017114.98       ┆ 197694617.15       ┆ null                        │
+│ 2019-03 ┆ mensal            ┆ 81591  ┆ 38386758    ┆ 1218772 ┆ 81591      ┆ 2017-12-31 ┆ 2019-03-27 ┆ 0           ┆ 0      ┆ 45067      ┆ 310724362.96       ┆ 185075811.79999998 ┆ null                        │
+└─────────┴───────────────────┴────────┴─────────────┴─────────┴────────────┴────────────┴────────────┴─────────────┴────────┴────────────┴────────────────────┴────────────────────┴─────────────────────────────┘
+
+########## 022799: tesouraria mês a mês (2014-01 a 2015-03)
+shape: (16, 14)
+┌─────────┬───────────────────┬────────┬─────────────┬────────┬────────────┬────────────┬────────────┬─────────────┬────────┬────────────┬───────────────┬─────────────────┬─────────────────────────────┐
+│ ano_mes ┆ finalidade        ┆ doc_ON ┆ emitidas_ON ┆ tes_ON ┆ tes_doc_ON ┆ tes_ref_ON ┆ tes_pub_ON ┆ emitidas_PN ┆ tes_PN ┆ tes_doc_PN ┆ me_documental ┆ mktcap_serie_v2 ┆ motivo_incerteza_tesouraria │
+│ ---     ┆ ---               ┆ ---    ┆ ---         ┆ ---    ┆ ---        ┆ ---        ┆ ---        ┆ ---         ┆ ---    ┆ ---        ┆ ---           ┆ ---             ┆ ---                         │
+│ str     ┆ str               ┆ str    ┆ f64         ┆ f64    ┆ str        ┆ date       ┆ date       ┆ f64         ┆ f64    ┆ str        ┆ f64           ┆ f64             ┆ str                         │
+╞═════════╪═══════════════════╪════════╪═════════════╪════════╪════════════╪════════════╪════════════╪═════════════╪════════╪════════════╪═══════════════╪═════════════════╪═════════════════════════════╡
+│ 2014-01 ┆ mensal            ┆ 31541  ┆ 11787203    ┆ 0      ┆ null       ┆ null       ┆ null       ┆ 0           ┆ 0      ┆ null       ┆ 122586911.2   ┆ 122586911.2     ┆ null                        │
+│ 2014-02 ┆ mensal            ┆ 31541  ┆ 11787203    ┆ 0      ┆ null       ┆ null       ┆ null       ┆ 0           ┆ 0      ┆ null       ┆ 111978428.5   ┆ 122586911.2     ┆ null                        │
+│ 2014-03 ┆ mensal            ┆ 31541  ┆ 11787203    ┆ 0      ┆ null       ┆ null       ┆ null       ┆ 0           ┆ 0      ┆ null       ┆ 95240600.24   ┆ 95240600.24     ┆ null                        │
+│ 2014-04 ┆ mensal            ┆ 31541  ┆ 11787203    ┆ 0      ┆ null       ┆ null       ┆ null       ┆ 0           ┆ 0      ┆ null       ┆ 94179751.97   ┆ 94179751.97     ┆ null                        │
+│ 2014-05 ┆ mensal            ┆ 38413  ┆ 11655683    ┆ 0      ┆ null       ┆ null       ┆ null       ┆ 0           ┆ 0      ┆ null       ┆ 84503701.75   ┆ 85457221.75     ┆ null                        │
+│ 2014-06 ┆ mensal            ┆ 39241  ┆ 11655683    ┆ 0      ┆ 39241      ┆ 2013-12-31 ┆ 2014-06-09 ┆ 0           ┆ 0      ┆ null       ┆ 94411032.3    ┆ 95476344.3      ┆ null                        │
+│ 2014-07 ┆ mensal            ┆ 39241  ┆ 11655683    ┆ 0      ┆ 39241      ┆ 2013-12-31 ┆ 2014-06-09 ┆ 0           ┆ 0      ┆ null       ┆ 105950158.47  ┆ 107145675.27    ┆ null                        │
+│ 2014-08 ┆ mensal            ┆ 39241  ┆ 11655683    ┆ 0      ┆ 39241      ┆ 2013-12-31 ┆ 2014-06-09 ┆ 0           ┆ 0      ┆ null       ┆ 107815067.75  ┆ 109031627.75    ┆ null                        │
+│ 2014-09 ┆ mensal            ┆ 39241  ┆ 11655683    ┆ 0      ┆ 39241      ┆ 2013-12-31 ┆ 2014-06-09 ┆ 0           ┆ 0      ┆ null       ┆ 97907737.2    ┆ 99012505.2      ┆ null                        │
+│ 2014-10 ┆ mensal            ┆ 39241  ┆ 11655683    ┆ 0      ┆ 39241      ┆ 2013-12-31 ┆ 2014-06-09 ┆ 0           ┆ 0      ┆ null       ┆ 100238873.8   ┆ 101369945.8     ┆ null                        │
+│ 2014-11 ┆ mensal            ┆ 39241  ┆ 11655683    ┆ 0      ┆ 39241      ┆ 2013-12-31 ┆ 2014-06-09 ┆ 0           ┆ 0      ┆ null       ┆ 101287885.27  ┆ 102430794.07    ┆ null                        │
+│ 2014-12 ┆ dezembro_formacao ┆ 45818  ┆ 11655683    ┆ 432300 ┆ 48531      ┆ 2014-12-31 ┆ 2015-06-08 ┆ 0           ┆ 0      ┆ null       ┆ 95959924.65   ┆ 100780585.65    ┆ null                        │
+│ 2014-12 ┆ mensal            ┆ 39241  ┆ 11655683    ┆ 0      ┆ 39241      ┆ 2013-12-31 ┆ 2014-06-09 ┆ 0           ┆ 0      ┆ null       ┆ 99656089.65   ┆ 100780585.65    ┆ null                        │
+│ 2015-01 ┆ mensal            ┆ 39241  ┆ 11655683    ┆ 0      ┆ 39241      ┆ 2013-12-31 ┆ 2014-06-09 ┆ 0           ┆ 0      ┆ null       ┆ 121452216.86  ┆ 118318089.26    ┆ null                        │
+│ 2015-02 ┆ mensal            ┆ 39241  ┆ 11655683    ┆ 0      ┆ 39241      ┆ 2013-12-31 ┆ 2014-06-09 ┆ 0           ┆ 0      ┆ null       ┆ 125298592.25  ┆ 122065207.25    ┆ null                        │
+│ 2015-03 ┆ mensal            ┆ 39241  ┆ 11655683    ┆ 0      ┆ 39241      ┆ 2013-12-31 ┆ 2014-06-09 ┆ 0           ┆ 0      ┆ null       ┆ 116556830     ┆ 113549030       ┆ null                        │
+└─────────┴───────────────────┴────────┴─────────────┴────────┴────────────┴────────────┴────────────┴─────────────┴────────┴────────────┴───────────────┴─────────────────┴─────────────────────────────┘
+
+########## 004537: FRE 17.1 entregues de 2020-03-01 a 2020-10-31
+shape: (2, 7)
+┌──────────────┬────────┬──────────────┬───────────────────────┬────────────────────────────┬─────────────────────────────┬────────────────────────────────┐
+│ ID_Documento ┆ Versao ┆ data_entrega ┆ Tipo_Capital          ┆ Data_Autorizacao_Aprovacao ┆ Quantidade_Acoes_Ordinarias ┆ Quantidade_Acoes_Preferenciais │
+│ ---          ┆ ---    ┆ ---          ┆ ---                   ┆ ---                        ┆ ---                         ┆ ---                            │
+│ str          ┆ str    ┆ str          ┆ str                   ┆ str                        ┆ str                         ┆ str                            │
+╞══════════════╪════════╪══════════════╪═══════════════════════╪════════════════════════════╪═════════════════════════════╪════════════════════════════════╡
+│ 94077        ┆ 5      ┆ 2020-06-17   ┆ Capital Autorizado    ┆ 2008-09-24                 ┆ 12300000                    ┆ 17700000                       │
+│ 94077        ┆ 5      ┆ 2020-06-17   ┆ Capital Integralizado ┆ 2020-06-08                 ┆ 8174413                     ┆ 11926570                       │
+└──────────────┴────────┴──────────────┴───────────────────────┴────────────────────────────┴─────────────────────────────┴────────────────────────────────┘
+--- 004537: FRE 17.2 (aumentos deliberados desde 2019)
+shape: (2, 8)
+┌──────────────┬──────────────┬──────────────────┬───────────────────────────┬──────────────┬─────────────────────────────┬────────────────────────────────┬───────────────────────┐
+│ ID_Documento ┆ data_entrega ┆ Data_Deliberacao ┆ Orgao_Deliberacao_Aumento ┆ Data_Emissao ┆ Quantidade_Acoes_Ordinarias ┆ Quantidade_Acoes_Preferenciais ┆ Tipo_Subscricao       │
+│ ---          ┆ ---          ┆ ---              ┆ ---                       ┆ ---          ┆ ---                         ┆ ---                            ┆ ---                   │
+│ str          ┆ str          ┆ str              ┆ str                       ┆ str          ┆ str                         ┆ str                            ┆ str                   │
+╞══════════════╪══════════════╪══════════════════╪═══════════════════════════╪══════════════╪═════════════════════════════╪════════════════════════════════╪═══════════════════════╡
+│ 94077        ┆ 2020-06-17   ┆ 2019-05-31       ┆ RCA                       ┆ 2019-05-31   ┆ 0                           ┆ 44089                          ┆ Subscrição particular │
+│ 94077        ┆ 2020-06-17   ┆ 2020-06-08       ┆ AGE                       ┆ 2020-06-08   ┆ 0                           ┆ 0                              ┆ Sem emissão de ações  │
+└──────────────┴──────────────┴──────────────────┴───────────────────────────┴──────────────┴─────────────────────────────┴────────────────────────────────┴───────────────────────┘
+versões no RAD em disco (fre_versoes_rad): {'94077': False}
+
+########## 016101: FRE 17.1 entregues de 2024-08-01 a 2024-12-31
+shape: (0, 7)
+┌──────────────┬────────┬──────────────┬──────────────┬────────────────────────────┬─────────────────────────────┬────────────────────────────────┐
+│ ID_Documento ┆ Versao ┆ data_entrega ┆ Tipo_Capital ┆ Data_Autorizacao_Aprovacao ┆ Quantidade_Acoes_Ordinarias ┆ Quantidade_Acoes_Preferenciais │
+│ ---          ┆ ---    ┆ ---          ┆ ---          ┆ ---                        ┆ ---                         ┆ ---                            │
+│ str          ┆ str    ┆ str          ┆ str          ┆ str                        ┆ str                         ┆ str                            │
+╞══════════════╪════════╪══════════════╪══════════════╪════════════════════════════╪═════════════════════════════╪════════════════════════════════╡
+└──────────────┴────────┴──────────────┴──────────────┴────────────────────────────┴─────────────────────────────┴────────────────────────────────┘
+--- 016101: FRE 17.2 (aumentos deliberados desde 2023)
+shape: (0, 8)
+┌──────────────┬──────────────┬──────────────────┬───────────────────────────┬──────────────┬─────────────────────────────┬────────────────────────────────┬─────────────────┐
+│ ID_Documento ┆ data_entrega ┆ Data_Deliberacao ┆ Orgao_Deliberacao_Aumento ┆ Data_Emissao ┆ Quantidade_Acoes_Ordinarias ┆ Quantidade_Acoes_Preferenciais ┆ Tipo_Subscricao │
+│ ---          ┆ ---          ┆ ---              ┆ ---                       ┆ ---          ┆ ---                         ┆ ---                            ┆ ---             │
+│ str          ┆ str          ┆ str              ┆ str                       ┆ str          ┆ str                         ┆ str                            ┆ str             │
+╞══════════════╪══════════════╪══════════════════╪═══════════════════════════╪══════════════╪═════════════════════════════╪════════════════════════════════╪═════════════════╡
+└──────────────┴──────────────┴──────────────────┴───────────────────────────┴──────────────┴─────────────────────────────┴────────────────────────────────┴─────────────────┘
+versões no RAD em disco (fre_versoes_rad): {}
+
+########## 011312: FRE 17.1 entregues de 2024-08-01 a 2025-01-31
+shape: (0, 7)
+┌──────────────┬────────┬──────────────┬──────────────┬────────────────────────────┬─────────────────────────────┬────────────────────────────────┐
+│ ID_Documento ┆ Versao ┆ data_entrega ┆ Tipo_Capital ┆ Data_Autorizacao_Aprovacao ┆ Quantidade_Acoes_Ordinarias ┆ Quantidade_Acoes_Preferenciais │
+│ ---          ┆ ---    ┆ ---          ┆ ---          ┆ ---                        ┆ ---                         ┆ ---                            │
+│ str          ┆ str    ┆ str          ┆ str          ┆ str                        ┆ str                         ┆ str                            │
+╞══════════════╪════════╪══════════════╪══════════════╪════════════════════════════╪═════════════════════════════╪════════════════════════════════╡
+└──────────────┴────────┴──────────────┴──────────────┴────────────────────────────┴─────────────────────────────┴────────────────────────────────┘
+--- 011312: FRE 17.2 (aumentos deliberados desde 2023)
+shape: (0, 8)
+┌──────────────┬──────────────┬──────────────────┬───────────────────────────┬──────────────┬─────────────────────────────┬────────────────────────────────┬─────────────────┐
+│ ID_Documento ┆ data_entrega ┆ Data_Deliberacao ┆ Orgao_Deliberacao_Aumento ┆ Data_Emissao ┆ Quantidade_Acoes_Ordinarias ┆ Quantidade_Acoes_Preferenciais ┆ Tipo_Subscricao │
+│ ---          ┆ ---          ┆ ---              ┆ ---                       ┆ ---          ┆ ---                         ┆ ---                            ┆ ---             │
+│ str          ┆ str          ┆ str              ┆ str                       ┆ str          ┆ str                         ┆ str                            ┆ str             │
+╞══════════════╪══════════════╪══════════════════╪═══════════════════════════╪══════════════╪═════════════════════════════╪════════════════════════════════╪═════════════════╡
+└──────────────┴──────────────┴──────────────────┴───────────────────────────┴──────────────┴─────────────────────────────┴────────────────────────────────┴─────────────────┘
+versões no RAD em disco (fre_versoes_rad): {}
+
+########## 020710: FRE 17.1 entregues de 2018-01-01 a 2019-03-31
+shape: (0, 7)
+┌──────────────┬────────┬──────────────┬──────────────┬────────────────────────────┬─────────────────────────────┬────────────────────────────────┐
+│ ID_Documento ┆ Versao ┆ data_entrega ┆ Tipo_Capital ┆ Data_Autorizacao_Aprovacao ┆ Quantidade_Acoes_Ordinarias ┆ Quantidade_Acoes_Preferenciais │
+│ ---          ┆ ---    ┆ ---          ┆ ---          ┆ ---                        ┆ ---                         ┆ ---                            │
+│ str          ┆ str    ┆ str          ┆ str          ┆ str                        ┆ str                         ┆ str                            │
+╞══════════════╪════════╪══════════════╪══════════════╪════════════════════════════╪═════════════════════════════╪════════════════════════════════╡
+└──────────────┴────────┴──────────────┴──────────────┴────────────────────────────┴─────────────────────────────┴────────────────────────────────┘
+--- 020710: FRE 17.2 (aumentos deliberados desde 2017)
+shape: (0, 8)
+┌──────────────┬──────────────┬──────────────────┬───────────────────────────┬──────────────┬─────────────────────────────┬────────────────────────────────┬─────────────────┐
+│ ID_Documento ┆ data_entrega ┆ Data_Deliberacao ┆ Orgao_Deliberacao_Aumento ┆ Data_Emissao ┆ Quantidade_Acoes_Ordinarias ┆ Quantidade_Acoes_Preferenciais ┆ Tipo_Subscricao │
+│ ---          ┆ ---          ┆ ---              ┆ ---                       ┆ ---          ┆ ---                         ┆ ---                            ┆ ---             │
+│ str          ┆ str          ┆ str              ┆ str                       ┆ str          ┆ str                         ┆ str                            ┆ str             │
+╞══════════════╪══════════════╪══════════════════╪═══════════════════════════╪══════════════╪═════════════════════════════╪════════════════════════════════╪═════════════════╡
+└──────────────┴──────────────┴──────────────────┴───────────────────────────┴──────────────┴─────────────────────────────┴────────────────────────────────┴─────────────────┘
+versões no RAD em disco (fre_versoes_rad): {}
+
+########## 022799: FRE 17.1 entregues de 2014-06-01 a 2015-06-30
+shape: (4, 7)
+┌──────────────┬────────┬──────────────┬───────────────────────┬────────────────────────────┬─────────────────────────────┬────────────────────────────────┐
+│ ID_Documento ┆ Versao ┆ data_entrega ┆ Tipo_Capital          ┆ Data_Autorizacao_Aprovacao ┆ Quantidade_Acoes_Ordinarias ┆ Quantidade_Acoes_Preferenciais │
+│ ---          ┆ ---    ┆ ---          ┆ ---                   ┆ ---                        ┆ ---                         ┆ ---                            │
+│ str          ┆ str    ┆ str          ┆ str                   ┆ str                        ┆ str                         ┆ str                            │
+╞══════════════╪════════╪══════════════╪═══════════════════════╪════════════════════════════╪═════════════════════════════╪════════════════════════════════╡
+│ 46479        ┆ 4      ┆ 2015-05-06   ┆ Capital Autorizado    ┆ 2012-12-07                 ┆ 0                           ┆ 0                              │
+│ 46479        ┆ 4      ┆ 2015-05-06   ┆ Capital Emitido       ┆ 2013-08-30                 ┆ 11787203                    ┆ 0                              │
+│ 46479        ┆ 4      ┆ 2015-05-06   ┆ Capital Integralizado ┆ 2013-08-30                 ┆ 11655683                    ┆ 0                              │
+│ 46479        ┆ 4      ┆ 2015-05-06   ┆ Capital Subscrito     ┆ 2013-08-30                 ┆ 11787203                    ┆ 0                              │
+└──────────────┴────────┴──────────────┴───────────────────────┴────────────────────────────┴─────────────────────────────┴────────────────────────────────┘
+--- 022799: FRE 17.2 (aumentos deliberados desde 2013)
+shape: (2, 8)
+┌──────────────┬──────────────┬──────────────────┬───────────────────────────┬──────────────┬─────────────────────────────┬────────────────────────────────┬───────────────────────┐
+│ ID_Documento ┆ data_entrega ┆ Data_Deliberacao ┆ Orgao_Deliberacao_Aumento ┆ Data_Emissao ┆ Quantidade_Acoes_Ordinarias ┆ Quantidade_Acoes_Preferenciais ┆ Tipo_Subscricao       │
+│ ---          ┆ ---          ┆ ---              ┆ ---                       ┆ ---          ┆ ---                         ┆ ---                            ┆ ---                   │
+│ str          ┆ str          ┆ str              ┆ str                       ┆ str          ┆ str                         ┆ str                            ┆ str                   │
+╞══════════════╪══════════════╪══════════════════╪═══════════════════════════╪══════════════╪═════════════════════════════╪════════════════════════════════╪═══════════════════════╡
+│ 46479        ┆ 2015-05-06   ┆ 2013-03-06       ┆ Conselho de Administração ┆ 2013-03-06   ┆ 3448275                     ┆ 0                              ┆ Subscrição pública    │
+│ 46479        ┆ 2015-05-06   ┆ 2013-08-30       ┆ Conselho de Administração ┆ 2013-08-30   ┆ 131520                      ┆ 0                              ┆ Subscrição particular │
+└──────────────┴──────────────┴──────────────────┴───────────────────────────┴──────────────┴─────────────────────────────┴────────────────────────────────┴───────────────────────┘
+versões no RAD em disco (fre_versoes_rad): {'46479': False}
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s

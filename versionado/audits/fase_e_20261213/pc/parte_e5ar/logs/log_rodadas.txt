@@ -1,0 +1,24 @@
+== e5ar_casos 2026-12-22T08:45:20-03:00
+rc=0 2026-12-22T09:07:54-03:00
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5ar_ipe 2026-12-22T09:09:06-03:00
+rc=1 2026-12-22T09:09:09-03:00
+[conferir] fim: código 1, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5ar_ipe 2026-12-22T09:09:15-03:00
+rc=0 2026-12-22T09:09:19-03:00
+[conferir] fim: código 0, pico 0.62 GB (teto 4.0 GB), 1.5 s
+== e5ar_linhas 2026-12-22T09:10:04-03:00
+rc=0 2026-12-22T09:10:06-03:00
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5ar_tes 2026-12-22T09:13:05-03:00
+rc=0 2026-12-22T09:13:07-03:00
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.4 s
+== e5ar_efeitos 2026-12-22T09:14:14-03:00
+rc=0 2026-12-22T09:15:17-03:00
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5ar_provas 2026-12-22T09:19:36-03:00
+rc=0 2026-12-22T09:19:39-03:00
+[conferir] fim: código 0, pico 0.11 GB (teto 4.0 GB), 0.9 s
+== e5ar_efeitos 2026-12-22T09:20:13-03:00
+rc=0 2026-12-22T09:20:15-03:00
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s
