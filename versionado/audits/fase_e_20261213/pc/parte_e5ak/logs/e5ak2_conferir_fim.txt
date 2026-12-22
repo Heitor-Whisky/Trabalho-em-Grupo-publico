@@ -1,0 +1,1 @@
+{"tabelas": {"igual": 52, "igual_12_algarismos": 0, "diferente": 31, "so_no_pacote": 9}, "vigia_limpa": false, "tudo_ok": false}

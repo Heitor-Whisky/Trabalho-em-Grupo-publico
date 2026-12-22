@@ -1,0 +1,5 @@
+company_id,especie,doc_origem,doc_destino,ref_origem,ref_destino,tipo_destino,q_origem,q_destino_publicado,q_projetado,ln_publicado_sobre_projetado,n_eventos,n_fluxos,n_conversoes,indeterminado,versao_destino,base_destino,dif_unidades,tolerancia_unidades,categoria,pub_destino,reconciliado,lado
+BR_CVM_016101,ON,147900,146498,2025-03-31,2025-04-24,FRE,134576000.0,115936297.0,134576000.0,-0.14908821875248468,0,0,0,false,14,sem_evento_no_intervalo,-18639703.0,269152.0,divergencia,2025-04-24,false,so_e5ai
+BR_CVM_016101,ON,146498,147220,2025-04-24,2025-05-09,FRE,115936297.0,115936297.0,115936297.0,0.0,0,0,0,false,15,sem_evento_no_intervalo,0.0,231872.594,concordancia_positiva,2025-05-09,true,so_e5ai
+BR_CVM_016101,ON,147220,149426,2025-05-09,2025-06-15,FRE,115936297.0,134575620.0,115936297.0,0.1490853950652261,0,0,0,false,5,pos_evento_antecipado_confirmado,18639323.0,269151.24,divergencia,2025-06-11,false,so_e5ai
+BR_CVM_016101,ON,147900,149426,2025-03-31,2025-06-15,FRE,134576000.0,134575620.0,134576000.0,-2.8236872584697745e-6,0,0,0,false,5,pos_evento_antecipado_confirmado,-380.0,269152.0,concordancia_positiva,2025-06-11,true,so_e5ak

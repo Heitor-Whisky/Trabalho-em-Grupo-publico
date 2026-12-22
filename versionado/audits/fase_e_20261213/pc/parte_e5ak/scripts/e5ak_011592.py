@@ -25,3 +25,9 @@ for rel in ('camada_dados/dados/base_diaria.parquet', 'dados/base_mestre_diaria.
     x = a.join(b, on=['data', 'company_id', 'ticker'], how='inner', suffix='_b')
     print(f'\n{rel}: linhas das 6 companhias', a.height, b.height, '| fator_ajuste diferente (exato):', x.filter(~c('fator_ajuste').eq_missing(c('fator_ajuste_b'))).height,
           '| fechamento_ajustado diferente (exato):', x.filter(~c('fechamento_ajustado').eq_missing(c('fechamento_ajustado_b'))).height)
+# mktcap_serie_v2 da 011592 (capitalizacao_documental), razão E5ak/E5ai por período
+K2 = ['company_id', 'ano_mes', 'finalidade']
+cd_ = [pl.read_parquet(f'{p}/dados/capitalizacao_documental.parquet', columns=K2 + ['mktcap_serie_v2']).filter(c('company_id') == 'BR_CVM_011592') for p in (PA, PB)]
+m = cd_[0].join(cd_[1], on=K2, suffix='_b').filter(~c('mktcap_serie_v2').eq_missing(c('mktcap_serie_v2_b'))).with_columns((c('mktcap_serie_v2_b') / c('mktcap_serie_v2')).alias('razao'))
+m = m.with_columns(pl.when(c('ano_mes') <= '2019-05').then(pl.lit('2018-12 a 2019-05')).when(c('ano_mes') <= '2022-08').then(pl.lit('2022-04 a 2022-08')).otherwise(pl.lit('2022-09 em diante')).alias('periodo'))
+print('\nmktcap_serie_v2 da 011592 que muda:', m.height); print(m.group_by('periodo', 'finalidade').agg(pl.len().alias('linhas'), c('ano_mes').min().alias('de'), c('ano_mes').max().alias('ate'), c('razao').min().alias('razao_min'), c('razao').max().alias('razao_max')).sort('periodo', 'finalidade'))
