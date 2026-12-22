@@ -1,0 +1,105 @@
+universo: linhas×espécie 148, linhas 142, companhias 44
+mais de 400 dias: linhas×espécie 6, linhas 6, companhias 1
+controle (marcadas em queda): linhas×espécie 136, linhas 132, companhias 40
+
+contagens (sem detalhe):
+  delta < 0 que NÃO cabe na tesouraria (|delta| > 1,01 × tesouraria levada), |delta| > 1%: 647 [('seguinte_nao_confirma', 464), ('seguinte_a_mais_de_400_dias', 172), ('sem_posicao_seguinte', 8), ('marcada', 3)]
+  |delta| até 1% (motivo delta_ate_1pct): 38306 | delas com delta < 0: 6528 | delta = 0: 21557
+
+### universo: 148 linhas×espécie, 142 linhas, 44 companhias
+classe: [('contradita', 2, 2), ('provada', 37, 12), ('sem_prova', 109, 32)]
+provada por: [('1_movimentacao', 34), ('2_reducao', 2), ('4_documento_da_ancora', 1)]
+teste 1: [('sem_movimentacao', 95), ('confirma_exercicio', 34), ('inclui_cancelamento_maior', 15), ('cobertura_incompleta', 2), ('contradiz_cancelamento_zero', 2)]
+teste 2: redução do FRE 2 | fluxo do e02 2 | teste 3 (indício IPE): 139 | teste 4: 15.1 1 movimentação da âncora 0 | 15.1 da âncora mostra a antiga: 0 | âncora com 15.1 nos dados abertos: 13 | 15.1 da âncora igual à posição seguinte: 2 | sem bater nem mostrar a antiga: 12
+intervalo da redução depois de 2022 (FRE sem movimentação de tesouraria): 80 | teste 1 sem movimentação com intervalo até 2021: 15
+provadas com prova posterior a a: 35 de 37
+identidade da movimentação no exercício que bate: ok 34 | não 0
+tesouraria (a) negativa (|delta| acima da tesouraria, até 1%): 12
+com evento entre lo e d: 3
+(a) e (b) diferem mais de 1% na circulação: 93 | (a) contra o documento da âncora > 1%: 8 de 13 | (a) contra o seguinte > 1%: 68 de 130 | (b) contra o seguinte > 1%: 12
+shape: (45, 10)
+┌───────────────┬─────────┬─────────┬─────────┬─────┬───────────────────┬──────────────────────────┬────────────┬───────────┬─────────────────────────────┐
+│ company_id    ┆ especie ┆ ini     ┆ fim     ┆ n   ┆ classe            ┆ por                      ┆ data_prova ┆ delta_pct ┆ teste1                      │
+│ ---           ┆ ---     ┆ ---     ┆ ---     ┆ --- ┆ ---               ┆ ---                      ┆ ---        ┆ ---       ┆ ---                         │
+│ str           ┆ str     ┆ str     ┆ str     ┆ u32 ┆ str               ┆ str                      ┆ date       ┆ f64       ┆ str                         │
+╞═══════════════╪═════════╪═════════╪═════════╪═════╪═══════════════════╪══════════════════════════╪════════════╪═══════════╪═════════════════════════════╡
+│ BR_CVM_003980 ┆ PN      ┆ 2022-11 ┆ 2025-09 ┆ 8   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0389   ┆ sem_movimentacao            │
+│ BR_CVM_004170 ┆ ON      ┆ 2021-09 ┆ 2023-03 ┆ 5   ┆ provada/sem_prova ┆ /1_movimentacao          ┆ 2022-06-27 ┆ -0.0288   ┆ confirma_exercicio          │
+│ BR_CVM_004537 ┆ ON      ┆ 2017-04 ┆ 2017-09 ┆ 6   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0342   ┆ sem_movimentacao            │
+│ BR_CVM_004537 ┆ PN      ┆ 2017-04 ┆ 2026-06 ┆ 8   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0678   ┆ sem_movimentacao            │
+│ BR_CVM_008133 ┆ ON      ┆ 2023-01 ┆ 2026-02 ┆ 4   ┆ sem_prova         ┆                          ┆ null       ┆ -0.012    ┆ sem_movimentacao            │
+│ BR_CVM_008672 ┆ PN      ┆ 2025-02 ┆ 2025-03 ┆ 2   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0174   ┆ sem_movimentacao            │
+│ BR_CVM_011592 ┆ PN      ┆ 2020-08 ┆ 2020-09 ┆ 2   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0228   ┆ inclui_cancelamento_maior   │
+│ BR_CVM_013773 ┆ ON      ┆ 2021-03 ┆ 2021-04 ┆ 2   ┆ sem_prova         ┆                          ┆ null       ┆ -0.025    ┆ sem_movimentacao            │
+│ BR_CVM_013986 ┆ ON      ┆ 2024-02 ┆ 2024-04 ┆ 3   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0151   ┆ sem_movimentacao            │
+│ BR_CVM_014460 ┆ ON      ┆ 2024-12 ┆ 2025-02 ┆ 3   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0394   ┆ sem_movimentacao            │
+│ BR_CVM_016101 ┆ ON      ┆ 2014-12 ┆ 2015-04 ┆ 5   ┆ provada           ┆ 1_movimentacao           ┆ 2015-05-29 ┆ -0.0631   ┆ confirma_exercicio          │
+│ BR_CVM_016292 ┆ ON      ┆ 2016-03 ┆ 2016-04 ┆ 2   ┆ provada           ┆ 1_movimentacao           ┆ 2017-05-31 ┆ -0.0688   ┆ confirma_exercicio          │
+│ BR_CVM_017671 ┆ ON      ┆ 2025-08 ┆ 2025-09 ┆ 2   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0107   ┆ sem_movimentacao            │
+│ BR_CVM_019836 ┆ ON      ┆ 2019-11 ┆ 2020-01 ┆ 3   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0118   ┆ inclui_cancelamento_maior   │
+│ BR_CVM_019917 ┆ ON      ┆ 2015-03 ┆ 2015-04 ┆ 2   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0691   ┆ cobertura_incompleta        │
+│ BR_CVM_019992 ┆ ON      ┆ 2024-11 ┆ 2026-10 ┆ 6   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0288   ┆ sem_movimentacao            │
+│ BR_CVM_020036 ┆ ON      ┆ 2016-09 ┆ 2017-04 ┆ 8   ┆ provada           ┆ 1_movimentacao           ┆ 2017-09-28 ┆ -0.023    ┆ confirma_exercicio          │
+│ BR_CVM_020125 ┆ ON      ┆ 2023-04 ┆ 2023-04 ┆ 1   ┆ provada           ┆ 4_documento_da_ancora    ┆ 2023-04-19 ┆ -0.0281   ┆ sem_movimentacao            │
+│ BR_CVM_020524 ┆ ON      ┆ 2018-11 ┆ 2020-06 ┆ 5   ┆ provada           ┆ 1_movimentacao           ┆ 2019-07-25 ┆ -0.0356   ┆ confirma_exercicio          │
+│ BR_CVM_020575 ┆ ON      ┆ 2012-03 ┆ 2017-04 ┆ 5   ┆ provada           ┆ 1_movimentacao/2_reducao ┆ 2012-04-05 ┆ -0.0319   ┆ inclui_cancelamento_maior   │
+│ BR_CVM_020710 ┆ ON      ┆ 2018-12 ┆ 2018-12 ┆ 1   ┆ contradita        ┆                          ┆ null       ┆ -0.0235   ┆ contradiz_cancelamento_zero │
+│ BR_CVM_020745 ┆ ON      ┆ 2023-05 ┆ 2023-07 ┆ 3   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0299   ┆ sem_movimentacao            │
+│ BR_CVM_020788 ┆ ON      ┆ 2024-08 ┆ 2024-10 ┆ 3   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0279   ┆ sem_movimentacao            │
+│ BR_CVM_020842 ┆ ON      ┆ 2017-10 ┆ 2017-10 ┆ 1   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0168   ┆ inclui_cancelamento_maior   │
+│ BR_CVM_020915 ┆ ON      ┆ 2014-02 ┆ 2014-04 ┆ 3   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0122   ┆ inclui_cancelamento_maior   │
+│ BR_CVM_020931 ┆ ON      ┆ 2013-09 ┆ 2013-10 ┆ 2   ┆ provada/sem_prova ┆ /1_movimentacao          ┆ 2014-05-30 ┆ -0.0357   ┆ confirma_exercicio          │
+│ BR_CVM_020974 ┆ ON      ┆ 2011-09 ┆ 2011-09 ┆ 1   ┆ provada           ┆ 1_movimentacao           ┆ 2012-05-31 ┆ -0.0296   ┆ confirma_exercicio          │
+│ BR_CVM_021016 ┆ ON      ┆ 2024-11 ┆ 2025-02 ┆ 4   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0647   ┆ sem_movimentacao            │
+│ BR_CVM_021148 ┆ ON      ┆ 2018-12 ┆ 2019-02 ┆ 3   ┆ provada           ┆ 1_movimentacao           ┆ 2021-05-31 ┆ -0.0369   ┆ confirma_exercicio          │
+│ BR_CVM_021350 ┆ ON      ┆ 2021-05 ┆ 2021-07 ┆ 3   ┆ provada           ┆ 1_movimentacao           ┆ 2022-05-31 ┆ -0.0222   ┆ confirma_exercicio          │
+│ BR_CVM_022020 ┆ ON      ┆ 2016-05 ┆ 2016-07 ┆ 3   ┆ sem_prova         ┆                          ┆ null       ┆ -0.019    ┆ inclui_cancelamento_maior   │
+│ BR_CVM_022187 ┆ ON      ┆ 2026-01 ┆ 2026-02 ┆ 2   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0266   ┆ sem_movimentacao            │
+│ BR_CVM_022519 ┆ ON      ┆ 2022-08 ┆ 2026-10 ┆ 13  ┆ sem_prova         ┆                          ┆ null       ┆ -0.0261   ┆ sem_movimentacao            │
+│ BR_CVM_022799 ┆ ON      ┆ 2014-12 ┆ 2014-12 ┆ 1   ┆ contradita        ┆                          ┆ null       ┆ -0.0112   ┆ contradiz_cancelamento_zero │
+│ BR_CVM_023248 ┆ ON      ┆ 2020-09 ┆ 2020-10 ┆ 2   ┆ provada           ┆ 1_movimentacao           ┆ 2020-11-24 ┆ -0.0315   ┆ confirma_exercicio          │
+│ BR_CVM_023264 ┆ ON      ┆ 2026-08 ┆ 2026-09 ┆ 2   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0177   ┆ sem_movimentacao            │
+│ BR_CVM_024090 ┆ ON      ┆ 2023-04 ┆ 2023-04 ┆ 1   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0316   ┆ sem_movimentacao            │
+│ BR_CVM_024228 ┆ ON      ┆ 2022-05 ┆ 2022-06 ┆ 2   ┆ sem_prova         ┆                          ┆ null       ┆ -0.027    ┆ sem_movimentacao            │
+│ BR_CVM_024295 ┆ ON      ┆ 2024-04 ┆ 2024-04 ┆ 1   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0395   ┆ sem_movimentacao            │
+│ BR_CVM_024821 ┆ ON      ┆ 2026-06 ┆ 2026-07 ┆ 2   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0214   ┆ sem_movimentacao            │
+│ BR_CVM_024910 ┆ ON      ┆ 2026-08 ┆ 2026-10 ┆ 3   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0327   ┆ sem_movimentacao            │
+│ BR_CVM_025062 ┆ ON      ┆ 2025-02 ┆ 2025-02 ┆ 1   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0205   ┆ sem_movimentacao            │
+│ BR_CVM_025208 ┆ PN      ┆ 2024-11 ┆ 2025-04 ┆ 5   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0417   ┆ sem_movimentacao            │
+│ BR_CVM_025500 ┆ ON      ┆ 2023-08 ┆ 2023-10 ┆ 3   ┆ sem_prova         ┆                          ┆ null       ┆ -0.043    ┆ sem_movimentacao            │
+│ BR_CVM_025895 ┆ ON      ┆ 2025-02 ┆ 2025-02 ┆ 1   ┆ sem_prova         ┆                          ┆ null       ┆ -0.0186   ┆ sem_movimentacao            │
+└───────────────┴─────────┴─────────┴─────────┴─────┴───────────────────┴──────────────────────────┴────────────┴───────────┴─────────────────────────────┘
+
+### mais_de_400_dias: 6 linhas×espécie, 6 linhas, 1 companhias
+classe: [('provada', 6, 1)]
+provada por: [('2_reducao', 6)]
+teste 1: [('sem_movimentacao', 6)]
+teste 2: redução do FRE 6 | fluxo do e02 0 | teste 3 (indício IPE): 6 | teste 4: 15.1 0 movimentação da âncora 0 | 15.1 da âncora mostra a antiga: 0 | âncora com 15.1 nos dados abertos: 0 | 15.1 da âncora igual à posição seguinte: 0 | sem bater nem mostrar a antiga: 0
+intervalo da redução depois de 2022 (FRE sem movimentação de tesouraria): 0 | teste 1 sem movimentação com intervalo até 2021: 6
+provadas com prova posterior a a: 0 de 6
+identidade da movimentação no exercício que bate: ok 0 | não 0
+tesouraria (a) negativa (|delta| acima da tesouraria, até 1%): 6
+com evento entre lo e d: 0
+(a) e (b) diferem mais de 1% na circulação: 0 | (a) contra o documento da âncora > 1%: 0 de 0 | (a) contra o seguinte > 1%: 6 de 6 | (b) contra o seguinte > 1%: 0
+shape: (1, 10)
+┌───────────────┬─────────┬─────────┬─────────┬─────┬─────────┬───────────┬────────────┬───────────┬──────────────────┐
+│ company_id    ┆ especie ┆ ini     ┆ fim     ┆ n   ┆ classe  ┆ por       ┆ data_prova ┆ delta_pct ┆ teste1           │
+│ ---           ┆ ---     ┆ ---     ┆ ---     ┆ --- ┆ ---     ┆ ---       ┆ ---        ┆ ---       ┆ ---              │
+│ str           ┆ str     ┆ str     ┆ str     ┆ u32 ┆ str     ┆ str       ┆ date       ┆ f64       ┆ str              │
+╞═══════════════╪═════════╪═════════╪═════════╪═════╪═════════╪═══════════╪════════════╪═══════════╪══════════════════╡
+│ BR_CVM_021130 ┆ ON      ┆ 2015-06 ┆ 2015-11 ┆ 6   ┆ provada ┆ 2_reducao ┆ 2015-06-09 ┆ -0.0372   ┆ sem_movimentacao │
+└───────────────┴─────────┴─────────┴─────────┴─────┴─────────┴───────────┴────────────┴───────────┴──────────────────┘
+
+### controle_e5ac: 136 linhas×espécie, 132 linhas, 40 companhias
+classe: [('contradita', 3, 2), ('provada', 18, 8), ('sem_prova', 115, 34)]
+provada por: [('1_movimentacao', 12), ('1_movimentacao+2_reducao', 3), ('4_documento_da_ancora', 3)]
+teste 1: [('sem_movimentacao', 81), ('inclui_cancelamento_maior', 37), ('confirma_exercicio', 15), ('contradiz_cancelamento_menor', 2), ('contradiz_cancelamento_zero', 1)]
+teste 2: redução do FRE 3 | fluxo do e02 3 | teste 3 (indício IPE): 130 | teste 4: 15.1 3 movimentação da âncora 0 | 15.1 da âncora mostra a antiga: 0 | âncora com 15.1 nos dados abertos: 3 | 15.1 da âncora igual à posição seguinte: 3 | sem bater nem mostrar a antiga: 0
+intervalo da redução depois de 2022 (FRE sem movimentação de tesouraria): 72 | teste 1 sem movimentação com intervalo até 2021: 10
+provadas com prova posterior a a: 15 de 18
+identidade da movimentação no exercício que bate: ok 15 | não 0
+tesouraria (a) negativa (|delta| acima da tesouraria, até 1%): 12
+com evento entre lo e d: 13
+(a) e (b) diferem mais de 1% na circulação: 0 | (a) contra o documento da âncora > 1%: 0 de 3 | (a) contra o seguinte > 1%: 2 de 111 | (b) contra o seguinte > 1%: 2
+FIM
+[conferir] fim: código 0, pico 0.2 GB (teto 4.0 GB), 0.8 s

@@ -1,0 +1,7 @@
+companhias: 166
+dados abertos: movimentação 3210 | reduções 525 | 15.1 tesouraria 2253
+versões do RAD das companhias: 9257
+RAD: movimentação 20130 | reduções 3140
+espécies da movimentação: [('dados_abertos', None, 34), ('dados_abertos', 'ON', 2446), ('dados_abertos', 'PN', 730), ('rad', None, 208), ('rad', 'ON', 15240), ('rad', 'PN', 4682)]
+IPE das companhias: 229310 | com "cancel" no assunto/tipo/espécie: 1496
+[conferir] fim: código 0, pico 1.08 GB (teto 4.0 GB), 81.8 s
