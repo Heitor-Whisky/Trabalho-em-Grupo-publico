@@ -236,6 +236,13 @@ def mesmo_documento_nas_especies(escolhidos, do_documento, levar, d):
     return pares[0] if distancia(on) <= distancia(pn) else pares[1]
 
 
+def aumento_repetido_na_homologacao(data, delta, curados):
+    """chave "fluxos_curados": o FRE de um ano data o aumento pela aprovação e o do ano seguinte, pela homologação, e os dois registros são o mesmo aumento (020346: 24/03 e
+    20/06/2016; 021636: 23/12/2016 e 20/06/2017). curados: (data do FRE, entrega do ato que homologa, quantidade do ato). É repetido o fluxo de outra data, a até 5 dias da
+    entrega do ato e com a quantidade dele (1%); um aumento seguinte de tamanho parecido, em outra data, fica (016861, 22/09/2022)."""
+    return any(t_ < data and abs((data - h_).days) <= 5 and (data - t_).days > 5 and q_ and delta and abs(delta / q_ - 1) <= 0.01 for t_, h_, q_ in curados)
+
+
 def fluxo_nao_ocorreu(delta, curados):
     """chave "fluxos_curados", efeito "nao_ocorreu": curados = (quantidade do FRE, entrega da prova) dos movimentos que o documento da época prova não ter havido. Devolve a
     data da prova do que tem o mesmo sinal e a mesma quantidade (1%), ou None."""
@@ -505,10 +512,12 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         pass
         # marketdata ("fluxos_curados" na configuração): documentos da época lidos para os aumentos que só um FRE posterior registra. efeito "confere": prova desde a
         # entrega, e o fluxo vale na homologação (fluxos_na_homologacao); "substitui": o FRE pôs o máximo ou o total depois do aumento, e vale a quantidade do documento
-        homol, homol_total, fc_sub, fc_nao, NAO_HOUVE = {}, {}, [], {}, {}
+        homol, homol_total, fc_sub, fc_nao, NAO_HOUVE, fc_hom = {}, {}, [], {}, {}, {}
         if _cm.FLUXOS_CURADOS is not None:
             for r in E.ler_csv(_cm.FLUXOS_CURADOS, infer_schema_length=0).iter_rows(named=True):
                 ch_, ent_ = (r["company_id"], r["especie"], date.fromisoformat(r["data_fluxo"])), date.fromisoformat(r["documento_data_entrega"])
+                if r["efeito"] != "nao_ocorreu":
+                    fc_hom.setdefault(ch_[:2], []).append((ch_[2], ent_, float(r["quantidade_documento_especie"])))
                 if r["efeito"] == "confere":
                     doc_ok.setdefault(ch_, []).append((ent_, float(r["delta_fre"])))
                     homol.setdefault(ch_[0], {})[ch_[1:]] = ent_
@@ -552,6 +561,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             fluxos.setdefault(cid_, []).append((dt_, esp_, dl_, pv_))
         for r in fl.iter_rows(named=True):
             if (r["company_id"], r["especie"], r["data"]) in substituir and r["tipo_fluxo"] == "aumento":
+                continue
+            if r["tipo_fluxo"] == "aumento" and aumento_repetido_na_homologacao(r["data"], r["delta"], fc_hom.get((r["company_id"], r["especie"]), ())):
+                print("aumento repetido na data da homologação, contado uma vez:", r["company_id"], r["especie"], r["data"], r["delta"], r["doc_id"])
                 continue
             pn_ = fluxo_nao_ocorreu(r["delta"], fc_nao.get((r["company_id"], r["especie"], r["data"]), ()))
             if pn_ is not None:

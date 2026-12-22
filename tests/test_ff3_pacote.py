@@ -1380,6 +1380,16 @@ def test_eventos_data_ex_da_2_25():
         assert (date.fromisoformat(r["documento_data_entrega"]) - date.fromisoformat(r["data_ex"])).days <= 1, r["company_id"]
 
 
+def test_e04_aumento_repetido_na_homologacao(tmp_path, monkeypatch):
+    """O mesmo aumento, datado pela aprovação num FRE e pela homologação no seguinte, conta uma vez; o próprio fluxo curado e outro aumento parecido ficam."""
+    f, D = _e04_puro(tmp_path, monkeypatch).aumento_repetido_na_homologacao, date.fromisoformat
+    c = [(D("2016-03-24"), D("2016-06-20"), 23328707.0)]
+    assert f(D("2016-06-20"), 23328707.0, c) and f(D("2016-06-22"), 23333334.0, c)
+    assert not f(D("2016-03-24"), 23333334.0, c) and not f(D("2016-06-20"), 11472612.0, c) and not f(D("2017-03-31"), 23328707.0, c) and not f(D("2016-06-20"), 1.0, ())
+    assert not f(D("2022-09-22"), 36741524.0, [(D("2021-12-22"), D("2021-12-22"), 36887787.0)])     # 016861: outro aumento
+    assert not f(D("2016-03-25"), 100.0, [(D("2016-03-24"), D("2016-03-25"), 100.0)])                # aprovação e homologação juntas: não separa
+
+
 def test_e04_fluxo_que_nao_ocorreu(tmp_path, monkeypatch):
     """Chave "fluxos_curados", efeito "nao_ocorreu": sai só o movimento do mesmo sinal e quantidade (1%); a marca vale só para a linha com informação de antes da prova."""
     e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
