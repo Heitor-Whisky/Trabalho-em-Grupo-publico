@@ -673,6 +673,76 @@ def test_e02_d35_quadro_depois_da_aprovacao(tmp_path, monkeypatch):
     assert pac.alinhar_base(emit, ev).filter(pl.col("doc_id") == "v6")["base_do_documento"][0] == "pos_evento_antecipado_confirmado"
 
 
+def test_e02_fre_so_o_aumento_pelo_proprio_17_1(tmp_path, monkeypatch):
+    """Leitura O1 de 22/12/2026 (chave FRE_SO_O_AUMENTO_PELO_17_1): o 17.1 lido é só a emissão nova quando o próprio FRE traz um bloco mais antigo e maior e a
+    quantidade é a do 17.2; sai desde a entrega, salvo se um ITR/DFP a repete."""
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"FRE_DESMENTIDO_PELO_SEGUINTE": True, "FRE_SO_O_AUMENTO": True, "FRE_SO_O_AUMENTO_PELO_17_1": True})
+    D = date.fromisoformat
+    base, oferta, lote = (D("2010-09-24"), 234113715.0, 232125907.0), (D("2011-06-30"), 18500000.0, 111000000.0), (D("2011-08-02"), 1252200.0, 7513200.0)
+
+    def so(lido, *q, tipo="Capital Subscrito"):
+        return pac._quadro_so_da_emissao((*lido, tipo), *q)
+    assert so(oferta, [base, oferta], [oferta], [])                                                         # 017973 FRE 10111
+    assert not so(oferta, [base, oferta], [oferta], [], tipo="Capital Integralizado")                       # 012319, 015369: integralizado é o total
+    soma = (D("2011-08-02"), 19752200.0, 118513200.0)
+    assert so(soma, [base, soma], [oferta, lote], [])                                                       # 017973 FRE 11465: oferta e lote suplementar
+    assert so(oferta, [base, oferta], [oferta], [D("2010-09-24")])                                          # evento na data do bloco antigo já está nele
+    assert not so(oferta, [base, oferta], [oferta], [D("2011-03-01")])                                      # grupamento ou redução depois do bloco antigo
+    assert not so(oferta, [base, oferta], [lote], [])                                                       # a quantidade não é a do 17.2
+    total = (D("2011-06-30"), 252613715.0, 343125907.0)
+    assert not so(total, [base, total], [oferta], []) and not so((None, 1.0, 0.0), [base], [oferta], [])    # total certo; sem data de autorização
+    # 022284: nenhum bloco é maior que a emissão; a regra não alcança
+    assert not so((D("2011-04-27"), 123e6, 0.0), [(D("2011-02-07"), 21580396.0, 0.0)], [(D("2011-04-27"), 123e6, 0.0)], [])
+    bloco = lambda t, d, a, b: (f"<CapitalSocial><CodigoTipoCapital>{t}</CodigoTipoCapital><DataAutorizacaoCapital>{d}T00:00:00</DataAutorizacaoCapital>"
+                                f"<QuantidadeAcoesOrdinarias>{a}</QuantidadeAcoesOrdinarias><QuantidadeAcoesPreferenciais>{b}</QuantidadeAcoesPreferenciais></CapitalSocial>")
+    aum = ("<HistoricoAcrescimoCapitalEmissor><FormularioReferencia><DataDeliberacao>0001-01-01T00:00:00</DataDeliberacao></FormularioReferencia><DataDeliberacao>2011-06-30T00:00:00"
+           "</DataDeliberacao><QuantidadeAcaoOrdinaria>18500000</QuantidadeAcaoOrdinaria><QuantidadeAcaoPreferencial>111000000</QuantidadeAcaoPreferencial></HistoricoAcrescimoCapitalEmissor>")
+    red = "<X><DataDeliberacao>0001-01-01T00:00:00</DataDeliberacao><DataDeliberacao>2009-05-04T00:00:00</DataDeliberacao></X>"
+    blobs = [("CapitalSocial.xml", (bloco(4, "2011-07-01", 900000000, 0) + bloco(2, "2011-06-30", 18500000, 111000000) + bloco(3, "2010-09-24", 234113715, 232125907)).encode()),
+             ("AumentoCapitalEmissor.xml", aum.encode()), ("ReducaoCapitalEmissor.xml", red.encode())]
+    assert pac._quadros_17_trecho(blobs) == ([oferta, base], [oferta], [None, D("2009-05-04")])
+    c = pac._capital_fre_trecho(blobs)
+    assert so((c["aprov"], c["ON"], c["PN"]), *pac._quadros_17_trecho(blobs))
+    # os mesmos quadros nos dados abertos
+    S = pl.String
+    on, pn = "Quantidade_Acoes_Ordinarias", "Quantidade_Acoes_Preferenciais"
+    tab = {"fre_capital": pl.DataFrame({"ID_Documento": ["9", "9"], "Tipo_Capital": ["Capital Subscrito", "Capital Integralizado"], "Data_Autorizacao_Aprovacao": ["2011-06-30", "2010-09-24"],
+                                        on: ["18500000", "234113715"], pn: ["111000000", "232125907"]}),
+           "fre_aumento": pl.DataFrame({"ID_Documento": ["9"], "Tipo_Subscricao": ["Subscrição pública"], "Data_Deliberacao": ["2011-06-30"], "Data_Emissao": ["2011-07-01"],
+                                        on: ["18500000"], pn: ["111000000"]}),
+           "fre_desdobramento": pl.DataFrame(schema={"ID_Documento": S, "Data_Aprovacao": S}), "fre_reducao": pl.DataFrame(schema={"ID_Documento": S, "Data_Reducao": S})}
+
+    class _E:
+        def ler_v2(self, nome):
+            return tab[nome]
+    f = pl.DataFrame({"company_id": ["A"], "ID_Documento": ["9"], "Versao": ["2"], "aprov": [D("2011-06-30")], on: ["18500000"], pn: ["111000000"],
+                      "Tipo_Capital": ["Capital Subscrito"]})
+    assert pac._so_da_emissao_nos_dados_abertos(_E(), f) == {("A", "9", 2)}
+    # na cadeia: sem prova posterior quando nada confirma; confirmado pelo balanço seguinte, fica com a data; confirmado antes, fica sem marca
+    linhas = []
+
+    def doc(cid, tipo, did, pub, q, ref=None):
+        for e_, q_ in (("ON", q), ("PN", 0.0)):
+            linhas.append({"company_id": cid, "tipo_doc": tipo, "doc_id": did, "versao": 1, "especie": e_, "data_pub": D(pub), "data_ref": D(ref or pub), "emitidas": q_,
+                           "data_autorizacao_17_1": D("2011-06-30") if tipo == "FRE" else None})
+    for cid, antes, depois in (("A", 1000.0, 1230.0), ("B", 1000.0, 200.0), ("C", 200.0, 200.0)):
+        doc(cid, "ITR", cid + "1", "2011-05-10", antes, "2011-03-31")
+        doc(cid, "FRE", cid + "2", "2011-07-12", 200.0)
+        doc(cid, "ITR", cid + "3", "2011-11-10", depois, "2011-09-30")
+    doc("D", "FRE", "D2", "2011-07-12", 200.0)                                  # sem outro documento
+    doc("E", "ITR", "E1", "2011-05-10", 1000.0, "2011-03-31")
+    doc("E", "FRE", "E2", "2011-07-12", 200.0)
+    doc("E", "DFP", "E3", "2012-09-10", 200.0, "2011-12-31")                    # confirma depois de 200 dias
+    pac._SO_A_EMISSAO = {(c_, c_ + "2", 1) for c_ in "ABCDE"}
+    kd = ["company_id", "tipo_doc", "doc_id", "versao"]
+    fora = pac.fre_desmentidos(pl.DataFrame(linhas, infer_schema_length=None), kd)
+    assert sorted(set(fora["doc_id"].to_list())) == ["A2", "D2"]
+    assert {(r["causa"], r["data_prova"]) for r in pac._DESMENTIDOS_D225} == {("fre_informa_so_o_aumento_pelo_proprio_17_1", D("2011-07-12"))}
+    assert [(r["doc_id"], r["data_confirmacao"]) for r in pac._CONFIRMADOS_D225] == [("B2", D("2011-11-10")), ("E2", D("2012-09-10"))]
+    pac._SO_A_EMISSAO = set()
+    assert pac.fre_desmentidos(pl.DataFrame(linhas, infer_schema_length=None), kd).height == 0
+
+
 def test_e02_le_17_3_e_distribuicao_das_versoes_do_rad(tmp_path, monkeypatch):
     """Leituras da 011258, 016993 e 013765 (chaves C6_17_3_DO_RAD, DISTRIBUICAO_NO_RAD, VIZINHO_COM_QUADRO_DESATUALIZADO): o 17.3 do formato antigo do RAD
     (011258 FRE 3744 v5, grupamento 10.000:1) e a distribuição de capital nos dois formatos (016993 FRE 2295: |ln| > 2; formato novo em número brasileiro)."""
