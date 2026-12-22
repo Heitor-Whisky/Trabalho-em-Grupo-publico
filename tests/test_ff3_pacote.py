@@ -1735,7 +1735,7 @@ def test_e04_aumento_entre_o_quadro_e_a_entrega_do_fre(tmp_path, monkeypatch):
     assert f(anc={**anc, "q": 141.8e6}) == [] and f(q_ant=None) == []                          # a quantidade mudou, ou não há com que comparar
     assert f(atos=[D("2015-01-02")]) == [] and f(atos=[D("2008-03-25"), D("2020-02-01")]) == fl
     assert f(d="2020-01-30") == []                                                             # o aumento é posterior à data da linha
-    assert f(fl=[(D("2020-01-31"), "ON", 87.8e6, D("2020-06-11"))]) == []                      # o total no campo do aumento
+    assert f(fl=[(D("2020-01-31"), "ON", 87.8e6 * 1.017, D("2020-06-11"))]) == []              # o total no campo do aumento
     assert f(fl=[(D("2020-01-31"), "PN", 54e6, D("2020-06-11"))]) == [] and f(fl=[(D("2020-01-31"), "ON", 4e5, D("2020-06-11"))]) == []
 
 

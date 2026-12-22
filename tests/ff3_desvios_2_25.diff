@@ -1917,13 +1917,13 @@
 +    futuro o registra, QUADRO_ANTES_DO_FLUXO ainda não age (depende da mesma prova). O movimento volta a contar como não comprovado.
 +    anc: âncora da linha; fl: fluxos (data, espécie, delta, comprovado_em); curados: datas dos fluxos com documento curado (regra própria); atos: datas dos eventos e
 +    conversões da espécie; q_anterior(antes_de): quantidade do último documento conhecido em a com referência antes da data, levada até a âncora, ou None.
-+    Não conta o movimento do tamanho da própria quantidade (0,5%): é o total de ações no campo do aumento (012319, 008087). Com evento ou conversão entre o quadro e a
++    Não conta o movimento do tamanho da própria quantidade (2%): é o total de ações no campo do aumento, antes ou depois dele (012319; 008087 11/2016, 1,7%). Com evento ou conversão entre o quadro e a
 +    entrega a base do número é incerta, e nada muda. Devolve os fluxos."""
 +    au_, q_ = anc.get("aut_17_1"), anc["q"]
 +    if anc.get("tipo") != "FRE" or au_ is None or not q_ or q_ <= 0:
 +        return []
 +    out = [f_ for f_ in fl if f_[1] == esp and au_ < f_[0] <= min(anc["ref"], d) and (f_[3] is None or f_[3] > a) and f_[0] not in curados
-+           and abs(f_[2]) > 0.005 * q_ and abs(abs(f_[2]) / q_ - 1) > 0.005]
++           and abs(f_[2]) > 0.005 * q_ and abs(abs(f_[2]) / q_ - 1) > 0.02]
 +    if not out or any(au_ < t_ <= anc["ref"] for t_ in atos):
 +        return []
 +    q_ant = q_anterior(min(f_[0] for f_ in out))
