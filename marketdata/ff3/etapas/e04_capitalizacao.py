@@ -224,6 +224,8 @@ def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, ant
       documento curado (totais(chave): esse total levado até ref), nem menor que a soma, vale ele (015458 e 012319: o quadro do FRE é o de antes). Só até 18 meses depois
       da homologação: a quantidade de anos antes levada até a âncora erra mais do que o aumento (prova _r45: 021636, nove anos; 011312, dois a três);
     - âncora até 400 dias depois da homologação com menos ações do que só o aumento (012572: FRE de 11/05/2020): fica o valor com a marca.
+    - sem documento anterior que decida, o próprio ato decide: a âncora igual ao total de depois menos o aumento (0,5%) é o quadro de antes, e vale o total do ato (025704,
+      04/2021: FRE entregue em 28/04 com o quadro de fevereiro, e a ata de 27/04 vai de 70.675.680 para 111.079.720);
     - com conversão curada entre a homologação e a âncora (sem_conversao: os pares de anteriores sem ela), o quadro que só bate sem a conversão, com ou sem o aumento, é de
       antes dela; vale o total escrito no ato levado até a âncora, com a conversão (015458, FRE de 2017 e 2018).
     Devolve (fluxos, quantidade a somar à âncora, em_duvida)."""
@@ -254,6 +256,11 @@ def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, ant
         if ja_ is None and sem_conversao is not None:
             if tot_ and abs(tot_ / q_ancora - 1) > 0.005 and ancora_ja_inclui(q_ancora, sem_conversao([f_ for j_, f_ in enumerate(fl) if j_ not in juntos], fl, de_))[0] is not None:
                 return fl, tot_ - q_ancora, False
+        if ja_ is None and tot_ and not any(h_ < e_[0] <= ref and MQ.especie_da_classe(e_[1]) == esp for e_ in eventos):
+            antes_ = tot_ - sum(orig[j_][2] for j_ in juntos)
+            if antes_ > 0 and abs(tot_ / antes_ - 1) > 0.01 and abs(q_ancora / antes_ - 1) <= 0.005:
+                voltou = any(q_ and abs(q_ / tot_ - 1) <= 0.005 for q_ in (q_no_meio(h_) if q_no_meio is not None else []))
+                return (fl, 0.0, True) if voltou else (fl, tot_ - q_ancora, False)
         if ja_ is False:
             if tot_ and tot_ >= 0.995 * (q_ancora + soma_):
                 return fl, tot_ - q_ancora, False
@@ -307,6 +314,12 @@ def aumento_sem_os_da_mesma_homologacao(data, delta, curados):
     proprio = sum(q_ for t_, _h, q_ in curados if t_ == data)
     outros = sum(q_ for t_, h_, q_ in curados if t_ < data and abs((data - h_).days) <= 5)
     return proprio if delta and proprio > 0 and outros > 0 and abs(delta / (proprio + outros) - 1) <= 0.001 else delta
+
+
+def aumento_ja_documentado(data, delta, documentados):
+    """chave "fluxos_curados": aumento do FRE que repete, na mesma data e a 1%, o de fluxos_documentados: conta uma vez, com a prova do documento (021040, 28/10/2019: os
+    40.000.000 da oferta vinham dos dois, e a linha dava 199.663.612, contra 159.663.612 na ata). documentados: [(data, delta)] da companhia e espécie."""
+    return any(data == t_ and delta and abs(q_ / delta - 1) <= 0.01 for (t_, q_) in documentados)
 
 
 def fluxo_nao_ocorreu(delta, curados):
@@ -813,6 +826,10 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     fre_.setdefault((r["company_id"], r["especie"]), []).append((r["data"], r["publicado_em"]))
             for (cid_, dt_, esp_, dl_, pv_) in documentados:
                 PROVA_NO_FRE[(cid_, esp_, dt_, dl_)] = min((p_ for (t_, p_) in fre_.get((cid_, esp_), []) if abs((t_ - dt_).days) <= 60), default=None)
+        DOC_FLUXO = {}
+        if _cm0.FLUXOS_CURADOS is not None:
+            for (cid_, dt_, esp_, dl_, _pv) in documentados:
+                DOC_FLUXO.setdefault((cid_, esp_), []).append((dt_, dl_))
         for (cid_, esp_, dt_, q_, ent_, das_) in fc_sub:
             substituir.add((cid_, esp_, dt_))
             documentados.append((cid_, das_, esp_, q_, ent_))
@@ -820,6 +837,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             fluxos.setdefault(cid_, []).append((dt_, esp_, dl_, pv_))
         for r in fl.iter_rows(named=True):
             if (r["company_id"], r["especie"], r["data"]) in substituir and r["tipo_fluxo"] == "aumento":
+                continue
+            if r["tipo_fluxo"] == "aumento" and aumento_ja_documentado(r["data"], r["delta"], DOC_FLUXO.get((r["company_id"], r["especie"]), ())):
+                print("aumento do FRE já em fluxos_documentados, contado uma vez:", r["company_id"], r["especie"], r["data"], r["delta"], r["doc_id"])
                 continue
             if r["tipo_fluxo"] == "aumento" and aumento_repetido_na_homologacao(r["data"], r["delta"], fc_hom.get((r["company_id"], r["especie"]), ())):
                 print("aumento repetido na data da homologação, contado uma vez:", r["company_id"], r["especie"], r["data"], r["delta"], r["doc_id"])

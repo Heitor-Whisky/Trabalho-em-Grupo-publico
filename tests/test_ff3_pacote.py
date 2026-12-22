@@ -1697,6 +1697,15 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     assert confere("2014-09-15", 100.0, meio=(140.0,), total=140.0) == (fre, 40.0, False)
     assert confere("2014-09-15", 100.0, delta=100.0, total=200.0) == (fre, 100.0, False) and confere("2014-09-15", 100.0, delta=100.0, total=150.0) == (fre, 0.0, True)
     assert confere("2014-09-15", 100.0, total=180.0) == (fre, 80.0, False)            # o quadro também não trazia o aumento anterior (012319 em 2017)
+    # sem documento anterior, o próprio ato decide: âncora igual ao total menos o aumento é o quadro de antes (025704); outra quantidade não decide
+    assert confere("2014-06-24", 100.0, docs=(), total=140.0) == (fre, 40.0, False) and confere("2014-06-24", 140.0, docs=(), total=140.0) == fica
+    assert confere("2014-06-24", 110.0, docs=(), total=140.0) == fica and confere("2014-06-24", 100.0, docs=()) == fica
+    assert confere("2014-09-15", 100.0, docs=(), meio=(140.0,), total=140.0) == (fre, 0.0, True)
+    assert confere("2014-09-15", 100.0, docs=(), total=14.0, eventos=split) == fica
+    # aumento do FRE que repete o de fluxos_documentados conta uma vez (021040)
+    doc_ = [(D("2019-10-28"), 40000000.0), (D("2019-11-29"), 5450000.0)]
+    assert e04.aumento_ja_documentado(D("2019-10-28"), 40000000.0, doc_) and not e04.aumento_ja_documentado(D("2019-11-29"), 45450000.0, doc_)
+    assert not e04.aumento_ja_documentado(D("2019-10-29"), 40000000.0, doc_) and not e04.aumento_ja_documentado(D("2019-10-28"), 0.0, doc_)
     # dois aumentos da mesma homologação entram ou faltam juntos (020060: 9.393.834, 14.659.783 e 15.130.239)
     fl = [(D("2018-02-28"), "ON", q_, D("2018-03-06")) for q_ in (5265949.0, 470456.0)]
     hm, a_ref = {("ON", D("2018-02-28")): D("2018-03-06")}, D("2018-03-19")
@@ -2001,7 +2010,7 @@ def test_leituras_curadas_da_2_25():
 
 
 def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
-    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 021148 e a 026069 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
+    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 020710, a 021148 e a 026069 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert "quantidades_curadas" not in v24
     linhas = list(csv.DictReader((ROOT / v25["quantidades_curadas"]).read_text("utf8").splitlines()))
@@ -2009,7 +2018,7 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
     especies = {}
     for r in linhas:
         especies.setdefault((r["company_id"], r["doc_id"]), []).append(r["especie"])
-    assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_021148", "BR_CVM_026069") else ["ON", "PN"]) for (c, _), e in especies.items())
+    assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_026069") else ["ON", "PN"]) for (c, _), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
