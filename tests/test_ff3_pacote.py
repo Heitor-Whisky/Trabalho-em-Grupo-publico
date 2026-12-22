@@ -1852,7 +1852,8 @@ def test_eventos_data_ex_da_2_25():
     for r in csv.DictReader((ROOT / v25["eventos_data_ex"]).read_text("utf8").splitlines()):
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"] and float(r["razao"]) > 0, r["company_id"]
         assert r["data_aprovacao_fre"] <= r["data_ex"] and r["prova_da_data"] in ("literal", "sem_negociacao", "data_base"), r["company_id"]
-        assert (date.fromisoformat(r["documento_data_entrega"]) - date.fromisoformat(r["data_ex"])).days <= 1, r["company_id"]
+        # 025500: grupamento de antes da listagem (10/02/2021), sem negociação; o documento é o da oferta, de 09/02/2021
+        assert (date.fromisoformat(r["documento_data_entrega"]) - date.fromisoformat(r["data_ex"])).days <= {"BR_CVM_025500": 119}.get(r["company_id"], 1), r["company_id"]
 
 
 def test_e04_aumento_repetido_na_homologacao(tmp_path, monkeypatch):

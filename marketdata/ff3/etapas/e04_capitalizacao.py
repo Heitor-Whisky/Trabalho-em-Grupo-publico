@@ -734,10 +734,13 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         pass
         # marketdata ("fluxos_curados" na configuração): documentos da época lidos para os aumentos que só um FRE posterior registra. efeito "confere": prova desde a
         # entrega, e o fluxo vale na homologação (fluxos_na_homologacao); "substitui": o FRE pôs o máximo ou o total depois do aumento, e vale a quantidade do documento
-        homol, homol_total, fc_sub, fc_nao, NAO_HOUVE, fc_hom, homol_base = {}, {}, [], {}, {}, {}, {}
+        homol, homol_total, fc_sub, fc_nao, NAO_HOUVE, fc_hom, homol_base, INC_CURADA = {}, {}, [], {}, {}, {}, {}, {}
         if _cm.FLUXOS_CURADOS is not None:
             for r in E.ler_csv(_cm.FLUXOS_CURADOS, infer_schema_length=0).iter_rows(named=True):
                 ch_, ent_ = (r["company_id"], r["especie"], date.fromisoformat(r["data_fluxo"])), date.fromisoformat(r["documento_data_entrega"])
+                if r["efeito"] == "incorporacao":           # ações que a incorporadora de fato emitiu, no primeiro pregão delas: vale no lugar do limite k x circulação
+                    INC_CURADA[ch_] = (float(r["quantidade_documento_especie"]), ent_)
+                    continue
                 if r["efeito"] != "nao_ocorreu":
                     fc_hom.setdefault(ch_[:2], []).append((ch_[2], ent_, float(r["quantidade_documento_especie"])))
                 if r["efeito"] == "confere":
@@ -1303,6 +1306,11 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             lim_ = g_["limite"] if g_["origens"] and not g_["sem_doc"] and not g_.get("pend_k") else None
             base_ = {"entidade_nova": en_, "entidade_antiga": ";".join(sorted(set(g_["origens"] + g_["sem_doc"] + g_.get("pend_k", [])))), "data": prim_n, "especie": en_esp,
                      "limite_k_circulacao": lim_, "fonte_da_troca": ";".join(sorted(g_.get("fontes", set())))}
+            if (en_, en_esp, prim_n) in INC_CURADA:
+                # marketdata ("fluxos_curados", efeito "incorporacao"): a incorporadora que já controlava a incorporada só emite para os minoritários (017914 e PortX, 08/2012);
+                # a linha de antes da entrega da prova leva a data dela, como a do movimento que não houve
+                lim_, pv_inc = INC_CURADA[(en_, en_esp, prim_n)]
+                NAO_HOUVE.setdefault(en_, set()).add((prim_n, en_esp, pv_inc))
             cand = [f_ for f_ in fl_antes.get(en_, []) if f_[1] == en_esp and abs((f_[0] - prim_n).days) <= 60 and f_[2] and f_[2] > 0]
             dn_ = [x for x in emit_d.get((en_, en_esp), []) if not x["descartado"] and x["q"]]
             ant_ = [x for x in dn_ if x["ref"] < min([prim_n] + [f_[0] for f_ in cand])]
