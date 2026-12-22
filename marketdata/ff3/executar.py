@@ -24,7 +24,9 @@ from marketdata.ff3.config import PASTA, load
 CAMADA = ["v2_01_universo", "v2_03_pregoes", "v2_04_fontes_cvm", "v2_05_eventos", "v2_06_acoes", "v2_07_montar"]
 ETAPAS = ["eB2_cotahist_todos_mercados", "eA2_inventario_b3", "eA4_base_mestre", "eA5_recuperacoes", "e01_eventos", "e02_documentos_acoes",
           "e03_instrumentos", "e05_sucessoes", "e04_capitalizacao"]
+REFERENCIA = "v2_08_serie_referencia"      # do pacote (não vem do FF3): usa os eventos que o e02 grava e alimenta só o mktcap_serie_v2 do e04
 ORDEM = [("camada", e) for e in CAMADA] + [("etapas", e) for e in ETAPAS]
+ORDEM.insert(ORDEM.index(("etapas", "e02_documentos_acoes")) + 1, ("camada", REFERENCIA))
 NOMES = [e for _p, e in ORDEM]
 
 
