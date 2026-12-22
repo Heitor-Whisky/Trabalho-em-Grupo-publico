@@ -75,6 +75,7 @@ CAPITAL_EM_REAIS_IGNORADO = _R["CAPITAL_EM_REAIS_IGNORADO"]   # (d) ITR/DFP com 
 ITR_CONTRA_FRE_ZERO = _R["ITR_CONTRA_FRE_ZERO"]         # decisão (cartão 07/12 20:35 UTC): espécie com todos os FREs zero e ITR/DFP positivo em >= metade: vale o ITR
 EMPATE_ITR_ANTES_DO_FRE = _R["EMPATE_ITR_ANTES_DO_FRE"]   # item 5: âncoras na mesma data em ordem de fonte (ITR/DFP, FRE, B3), como no e04
 EVENTO_DE_CLASSE_UMA_VEZ = _R["EVENTO_DE_CLASSE_UMA_VEZ"]   # marketdata (E5ai, 011592): o mesmo ato em duas classes de PN vale uma vez, como no motor do e04
+SERIE_DE_REFERENCIA_PELO_RAZAO = _R["SERIE_DE_REFERENCIA_PELO_RAZAO"]   # marketdata (E5aj): v2_08, a série de referência com os eventos do razão
 assert ZERO_REGRA in ("atual", "i", "ii", "iii"), ZERO_REGRA
 
 for _nome, _valor in _CAM.get("constantes_camada", {}).items():

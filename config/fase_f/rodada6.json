@@ -41,6 +41,7 @@
    {"pr": 138, "o_que": "FF3 2.25: o mesmo evento registrado em duas classes de PN vale uma vez (EVENTO_DE_CLASSE_UMA_VEZ; 021636) e descartes da 021636 (2021) e da 016101 (05/2025)", "antes_de": "F1"},
    {"pr": 139, "o_que": "FF3 2.25: 016101 (04 e 05/2025) sem os FRE 146498 e 147220, um ato por espécie também na camada diária (011592) e marca na tesouraria", "antes_de": "F1"},
    {"pr": 140, "o_que": "FF3 2.25: aumento da 016101 de 24/03/2025 pelo total da ata (quantidades_curadas) e cancelamentos de 11/2026 da 020362 e da 024848 (cancelamentos_curados)", "antes_de": "F1"},
+   {"pr": 141, "o_que": "FF3 2.25: série de referência dos alertas (mktcap_serie_v2) com os eventos curados (SERIE_DE_REFERENCIA_PELO_RAZAO, etapa v2_08)", "antes_de": "F1"},
    {"pr": 142, "o_que": "FF3 2.25: aumento aprovado e ainda não homologado fora da conta e integralizado incompleto no quadro 17.1 (leituras_curadas), 13 companhias com ato de aumento (fluxos_curados), totais escritos em ata (quantidades_curadas) e NA quando a mudança sem data passa de 20%", "antes_de": "F1"}
   ],
   "bloqueios": [

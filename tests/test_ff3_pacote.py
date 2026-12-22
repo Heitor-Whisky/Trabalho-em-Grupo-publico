@@ -49,6 +49,8 @@ def test_scripts_sao_os_da_2_24():
     vistos = []
     for pasta, origem in ORIGEM.items():
         for p in sorted((PASTA / pasta).glob("*.py")):
+            if p.stem == executar.REFERENCIA:               # etapa do pacote, não do FF3
+                continue
             txt = FONTE / "ff3_v2_24" / origem / f"{p.name}.txt"
             assert hashlib.sha256(txt.read_bytes()).hexdigest() == arvore[("ff3_v2_24", f"{origem}/{p.name}")], p.name
             if p.name not in ADAPTADOS | DA_2_25:
@@ -349,6 +351,104 @@ def test_camada_um_ato_em_duas_classes_de_pn(tmp_path, monkeypatch):
         assert ev.columns == ["company_id", "especie", "data_ex", "razao", "label", "fonte"]
         assert {c: ev.filter(pl.col("company_id") == c, pl.col("especie") == "PN")["razao"].product() for c in "abcde"} == pytest.approx(esperado, rel=1e-6)
         assert ev.filter(pl.col("especie") == "ON").height == 1
+
+
+def test_v2_08_serie_de_referencia_com_os_eventos_do_razao(tmp_path, monkeypatch):
+    """Chave SERIE_DE_REFERENCIA_PELO_RAZAO (E5aj): o v2_08 roda o v2_06 e o v2_07 com os eventos do razão, sem regravar a camada; aponta o ITR que muda de escala e o
+    evento que a âncora seguinte desfaz. Desligada, não faz nada."""
+    import math
+    D = date.fromisoformat
+    monkeypatch.syspath_prepend(str(PASTA / "camada"))
+    pac = None
+    for chave in (False, True):
+        for nome in ("v2_06_acoes", "v2_07_montar", "v2_08"):
+            monkeypatch.delitem(sys.modules, nome, raising=False)
+        (tmp_path / str(chave)).mkdir()
+        _series_2_24_e_pacote(tmp_path / str(chave), monkeypatch, dict(REGRAS_2_24) | {"SERIE_DE_REFERENCIA_PELO_RAZAO": chave})
+        pac = _modulo("v2_08", (PASTA / "camada" / "v2_08_serie_referencia.py").read_text("utf8"), PASTA / "camada" / "v2_08_serie_referencia.py")
+        if not chave:
+            pac.main()
+            assert not pac.REFERENCIA.exists()
+    acoes, dados = pac.acoes, pac.comum.DADOS
+    pl.DataFrame({"company_id": ["a", "b"], "especie": ["ON", "ON"], "data_ex": [D("2015-01-19"), D("2016-01-04")], "razao": [0.01, 1.1]}).write_parquet(pac.EVENTOS_DO_RAZAO)
+    pl.DataFrame([("c", "UNT", D("2018-11-22"), 0.1), ("c", "PN", D("2018-11-23"), 0.1), ("d", "UNT", D("2018-11-22"), 0.5), ("d", "PN", D("2018-11-22"), 0.1)],
+                 schema=["company_id", "classe", "data_ex", "razao_composta"], orient="row").write_parquet(pac.COMPOSICAO)
+    pl.DataFrame([("b", "ON", D("2016-01-04"), 1.1, "ok", "BONIFICACAO", "FRE")], schema=["company_id", "classe", "data_ex", "razao", "status", "label", "fonte"],
+                 orient="row").write_parquet(dados / "eventos.parquet")
+    pl.DataFrame({"company_id": ["a"], "ano_mes": ["2015-01"], "mktcap_total": [100.0]}).write_parquet(dados / "mktcap_mensal.parquet")
+    esq = {"company_id": pl.String, "data": pl.Date, "especie": pl.String, "emitidas": pl.Float64, "tesouraria": pl.Float64, "fonte": pl.String, "entrega": pl.Date}
+    itr = pl.DataFrame([("a", D("2015-03-31"), "ON", 1e3, 0.0, "ITR/DFP", D("2015-05-10"))], schema=esq, orient="row")
+    fre = pl.DataFrame([("a", D("2014-06-02"), "ON", 1e7, None, "FRE", D("2014-06-02"))], schema=esq, orient="row")
+    monkeypatch.setattr(acoes, "ancoras_itr", lambda: itr)
+    monkeypatch.setattr(acoes, "snapshots_fre", lambda: None)
+    monkeypatch.setattr(acoes, "ancoras_fre", lambda _s: fre)
+    vistos = []
+
+    def v2_06():
+        vistos.append(acoes.eventos_especie().sort("company_id").select("company_id", "razao").rows())
+        assert (acoes.DADOS / "eventos.parquet").exists() and (acoes.DADOS / "acoes_diarias.parquet").parent != dados
+        pl.DataFrame(schema={"data_ex": pl.Date, "razao": pl.Float64, "company_id": pl.String, "especie": pl.String}).write_parquet(acoes.DADOS / "eventos_inferidos.parquet")
+        pl.DataFrame({"company_id": ["a", "b", "b"], "especie": ["ON"] * 3, "data": [D("2015-03-31"), D("2016-03-31"), D("2016-06-30")], "fonte": ["ITR/DFP"] * 3,
+                      "ancora": [1e5, 1e6, 1.1e6], "projetada": [1e5, 1.1e6, 1.1e6], "dif_log": [0.0, -math.log(1.1), 0.0],
+                      "tratamento": ["confere", "defasagem_de_base_ignorada", "confere"]}) \
+            .write_parquet(acoes.DADOS / "conferencia_ancoras.parquet")
+    monkeypatch.setattr(acoes, "main", v2_06)
+    monkeypatch.setattr(pac.montar, "main", lambda: pl.DataFrame({"company_id": ["a"], "ano_mes": ["2015-01"], "data_mes": [D("2015-01-30")], "entidade_acoes": ["a"], "ticker_mais_liquido": ["A3"],
+                         "mktcap_total": [1.0], "mktcap_classes_negociadas": [1.0], "mktcap_classes_sem_cotacao_estimado": [0.0], "preco_mais_liquida": [1.0], "ticker_ON": ["A3"],
+                         "dias_desde_ultimo_negocio_ON": [0], "mktcap_ON": [1.0]})
+                        .write_parquet(pac.montar.DADOS / "mktcap_mensal.parquet"))
+    pac.main()
+    assert vistos == [[("a", 0.01), ("b", 1.1)]]
+    ler = lambda n: pl.read_parquet(pac.REFERENCIA / f"{n}.parquet")
+    assert ler("mktcap_mensal")["mktcap_total"].to_list() == [1.0] and pl.read_parquet(dados / "mktcap_mensal.parquet")["mktcap_total"].to_list() == [100.0]
+    # 1.000 no ITR contra 10 milhões do FRE: sem o grupamento de 100 para 1, a escala mais próxima é x1000 (1 milhão); com ele, a referência é 100 mil: segue x1000
+    assert ler("escala_itr_diferente").height == 0
+    assert ler("eventos_desmentidos").select("company_id", "na_camada", "suspeito").rows() == [("b", True, False)]          # a segunda âncora confere: atraso
+    conf = ler("conferencia_ancoras").with_columns(pl.when(pl.col("company_id") == "b").then(-math.log(1.1)).otherwise(0.0).alias("dif_log"))
+    ev = pl.read_parquet(pac.EVENTOS_DO_RAZAO)
+    assert pac.eventos_desmentidos(ev, ev.head(0), conf).select("company_id", "na_camada", "suspeito").rows() == [("b", False, True)]
+    # a serie() de verdade: evento errado de 0,5 e três FRE de 1.000 ações (perto da data ex, defasagem ignorada; longe, a série reinicia), e o atraso com reinício
+    for ex, qs, esperado in (("2019-07-01", (1000.0, 1000.0, 1000.0), True), ("2019-02-01", (1000.0, 1000.0, 1000.0), True), ("2019-02-01", (1000.0, 1000.0, 500.0), False)):
+        ancs = [(D(t), q, "FRE", D(t)) for t, q in zip(("2018-08-01", "2019-08-01", "2020-08-01"), qs)]
+        cf = pl.DataFrame(acoes.serie(ancs, [(D(ex), 0.5)], [], D("2010-01-04"), D("2026-11-30"))[1], infer_schema_length=None).with_columns(company_id=pl.lit("z"), especie=pl.lit("ON"))
+        ez = pl.DataFrame({"company_id": ["z"], "especie": ["ON"], "data_ex": [D(ex)], "razao": [0.5]})
+        assert pac.eventos_desmentidos(ez, ez, cf)["suspeito"].to_list() == [esperado], (ex, qs)
+    assert ler("eventos_so_da_unit")["company_id"].to_list() == ["d"] and ler("eventos_inferidos").height == 0
+    for ruim in (None, 0.0, -1.0):
+        with pytest.raises(SystemExit, match="eventos_especie"):
+            pac.conferir_eventos(ev.with_columns(pl.lit(ruim, pl.Float64).alias("razao")))
+    assert not (pac.REFERENCIA / "tmp").exists() and "v2_08_serie_referencia" in json.loads((pac.comum.BASE / "manifest.json").read_text("utf8"))
+    dif = pac.escala_diferente(itr.with_columns(pl.lit(2e3).alias("emitidas")), fre, pl.DataFrame(schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64}),
+                               pl.DataFrame({"company_id": ["a"], "especie": ["ON"], "data_ex": [D("2015-01-19")], "razao": [1e-4]}))
+    assert dif.select("camada", "razao").rows() == [("ITR/DFP_milhares", "ITR/DFP")]
+
+
+def test_v2_08_leva_o_preco_velho_a_base_do_fim_do_mes(tmp_path, monkeypatch):
+    """E5ao, 011215 e 021725: grupamento de 10 para 1 depois do último negócio. O preço de antes vai à base de depois, na classe e no valor estimado da espécie sem cotação;
+    com negócio na data ex ou depois, ou com o preço vencido (sem valor na classe), nada muda no total."""
+    D = date.fromisoformat
+    monkeypatch.syspath_prepend(str(PASTA / "camada"))
+    _series_2_24_e_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"SERIE_DE_REFERENCIA_PELO_RAZAO": True})
+    pac = _modulo("v2_08b", (PASTA / "camada" / "v2_08_serie_referencia.py").read_text("utf8"), PASTA / "camada" / "v2_08_serie_referencia.py")
+    ev = pl.DataFrame({"company_id": ["a", "a"], "especie": ["ON", "PN"], "data_ex": [D("2016-06-06")] * 2, "razao": [0.1, 0.1]})
+
+    def linha(cia, dias, valor=100.0):
+        return {"company_id": cia, "data_mes": D("2016-06-30"), "entidade_acoes": cia, "ticker_mais_liquido": "A5", "mktcap_total": 150.0, "mktcap_classes_negociadas": 100.0,
+                "mktcap_classes_sem_cotacao_estimado": 50.0, "preco_mais_liquida": 1.0, "ticker_ON": None, "dias_desde_ultimo_negocio_ON": None, "mktcap_ON": None,
+                "ticker_PNA": "A5", "dias_desde_ultimo_negocio_PNA": dias, "mktcap_PNA": valor}
+    m = pl.DataFrame([linha("a", 45), linha("a", 24), linha("a", 0), linha("b", 45)],
+                     schema_overrides={"ticker_ON": pl.String, "dias_desde_ultimo_negocio_ON": pl.Int64, "mktcap_ON": pl.Float64})
+    r = pac.preco_na_base_do_mes(m, ev)
+    assert r["mktcap_total"].to_list() == pytest.approx([1500.0, 150.0, 150.0, 150.0]) and r["preco_ajustado_por_evento"].to_list() == [True, False, False, False]
+    assert r.row(0, named=True)["preco_mais_liquida"] == pytest.approx(10.0) and r.row(0, named=True)["mktcap_PNA"] == pytest.approx(1000.0)
+    assert r[1:].drop("preco_ajustado_por_evento").equals(m[1:])
+    vencida = m[:1].with_columns(ticker_mais_liquido=pl.lit("A3"), mktcap_PNA=pl.lit(None, pl.Float64))
+    assert pac.preco_na_base_do_mes(vencida, ev)["mktcap_total"].to_list() == [150.0]
+
+
+def test_v2_08_roda_entre_o_e02_e_o_e04():
+    i = executar.NOMES.index
+    assert i("e02_documentos_acoes") + 1 == i(executar.REFERENCIA) < i("e04_capitalizacao") and executar.script("camada", executar.REFERENCIA).is_file()
 
 
 def _caso(rnd):
