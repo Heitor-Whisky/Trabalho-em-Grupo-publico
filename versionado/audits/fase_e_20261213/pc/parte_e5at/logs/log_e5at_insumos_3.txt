@@ -1,0 +1,29 @@
+
+## conversoes_curadas.csv: 1 linhas acrescentadas, 0 tiradas ou mudadas da base; 1 propostas na E5as
+  BR_CVM_021636/ON/2020-03-24: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim; 748234.pdf em 1 pasta(s), 2/2 trechos -> OK
+
+## descartes_curados_2_25.csv: 11 linhas acrescentadas, 0 tiradas ou mudadas da base; 11 propostas na E5as
+  E5as_004537_94518_ON: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim; itr_cia_aberta_2020.zip::itr_cia_aberta_composicao_capital_2020.csv, 1/1 trechos -> OK
+  E5as_004537_94518_PN: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim; itr_cia_aberta_2020.zip::itr_cia_aberta_composicao_capital_2020.csv, 1/1 trechos -> OK
+  E5as_016705_130588_PN: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim; itr_cia_aberta_2023.zip::itr_cia_aberta_composicao_capital_2023.csv, 1/1 trechos -> OK
+  E5as_016705_133130_PN: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim; itr_cia_aberta_2023.zip::itr_cia_aberta_composicao_capital_2023.csv, 1/1 trechos -> OK
+  E5as_016705_133131_PN: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim; itr_cia_aberta_2023.zip::itr_cia_aberta_composicao_capital_2023.csv, 1/1 trechos -> OK
+  E5as_005380_147301_ON: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim; itr_cia_aberta_2025.zip::itr_cia_aberta_composicao_capital_2025.csv, 1/1 trechos -> OK
+  E5as_005380_147301_PN: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim; itr_cia_aberta_2025.zip::itr_cia_aberta_composicao_capital_2025.csv, 1/1 trechos -> OK
+  E5as_021180_130043_ON: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim; itr_cia_aberta_2023.zip::itr_cia_aberta_composicao_capital_2023.csv, 1/1 trechos -> OK
+  E5as_022055_139652_ON: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim; itr_cia_aberta_2024.zip::itr_cia_aberta_composicao_capital_2024.csv, 1/1 trechos -> OK
+  E5as_025100_124165_ON: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim; dfp_cia_aberta_2022.zip::dfp_cia_aberta_composicao_capital_2022.csv, 1/1 trechos -> OK
+  E5as_025232_110184_ON: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim; itr_cia_aberta_2021.zip::itr_cia_aberta_composicao_capital_2021.csv, 1/1 trechos -> OK
+
+## leituras_curadas_2_25.csv: 4 linhas acrescentadas, 0 tiradas ou mudadas da base; 4 propostas na E5as
+  L_022799_39241_ON: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim;  -> OK
+  L_022799_45818_ON: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim;  -> OK
+  L_022799_46479_ON: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim; fre_cia_aberta_2014.zip::fre_cia_aberta_capital_social_2014.csv, 3/3 trechos -> OK
+  L_022799_38413_ON: igual à proposta: sim; sha256 confere; trecho achado; sem nome sim;  -> OK
+
+## quantidades_curadas_2_25.csv: 2 linhas acrescentadas, 0 tiradas ou mudadas da base; 2 propostas na E5as
+  Q_016101_1283905_ON: igual à proposta: NÃO ['observacao']; sha256 confere; trecho achado; sem nome sim; 1283905.pdf em 1 pasta(s) -> FALHA
+  Q_022799_392202_ON: igual à proposta: NÃO ['observacao']; sha256 confere; trecho achado; sem nome sim; 392202.pdf em 1 pasta(s) -> FALHA
+
+erros: 2
+[conferir] fim: código 0, pico 0.05 GB (teto 4.0 GB), 0.7 s

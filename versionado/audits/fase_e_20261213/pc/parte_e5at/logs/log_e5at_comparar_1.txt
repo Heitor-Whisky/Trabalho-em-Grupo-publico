@@ -1,0 +1,676 @@
+### 1. tabelas
+  dados/acoes_docs_arquivados.parquet: DIFERE (linhas 3791 -> 3793, colunas iguais True)
+  dados/acoes_docs_emitidas.parquet: DIFERE (linhas 85090 -> 85092, colunas iguais True)
+  dados/acoes_docs_emitidas_temporal.parquet: DIFERE (linhas 85609 -> 85611, colunas iguais True)
+  dados/acoes_docs_fluxos.parquet: DIFERE (5000 linhas)
+  dados/acoes_docs_fre_desmentido.parquet: DIFERE (linhas 427 -> 426, colunas iguais True)
+  dados/acoes_docs_fre_desmentido_so_pela_principal.parquet: DIFERE (linhas 32575 -> 32577, colunas iguais True)
+  dados/acoes_docs_fre_mantido_so_pela_principal.parquet: DIFERE (linhas 32487 -> 32489, colunas iguais True)
+  dados/acoes_docs_tesouraria_temporal.parquet: DIFERE (linhas 59198 -> 59186, colunas iguais True)
+  dados/cadeia_entradas_curados.parquet: DIFERE (linhas 70 -> 72, colunas iguais True)
+  dados/cadeia_entradas_descartes.parquet: DIFERE (linhas 50 -> 61, colunas iguais True)
+  dados/cadeia_entradas_fre.parquet: DIFERE (59410 linhas)
+  dados/capitalizacao_documental.parquet: DIFERE (linhas 64715 -> 64715, colunas iguais False)
+  dados/reconciliacao_quantidades.parquet: DIFERE (linhas 81118 -> 81122, colunas iguais True)
+
+### 2. capitalizacao_documental: linhas 64715 64715 | colunas iguais: False
+colunas com célula diferente: {'leitura_descartada_data_prova': 15, 'leitura_descartada_prova_posterior': 15, 'tesouraria_para_leitura_PN': 3, 'tesouraria_data_prova_PN': 3, 'tesouraria_queda_sem_ato_ON': 1, 'recon_anterior_PN': 3, 'recon_categoria_PN': 3, 'recon_seguinte_PN': 22, 'recon_anterior_ON': 6, 'recon_categoria_ON': 6, 'recon_seguinte_ON': 25, 'circ_ON': 29, 'estado_PN': 4, 'circ_PN': 9, 'q_ON': 29, 'q_PN': 9, 'q_PNA': 4, 'q_PNB': 4, 'q_PNC': 4, 'q_PND': 4, 'q_PN_total': 9, 'pn_sem_divisao_publicada': 3, 'me_ON': 29, 'me_PN': 9, 'p_PNA': 4, 'me_PNA': 7, 'me_PNB': 4, 'me_PNC': 4, 'me_PND': 4, 'me_documental': 33, 'me_reconstruida': 32, 'quantidade_comprovada_completa': 5, 'movimento_sem_documento_razao': 1, 'classe_sem_preco_valida': 3, 'tem_documento': 4, 'tesouraria_publicada_PN': 4, 'tesouraria_sem_incerteza_conhecida_PN': 4, 'tesouraria_sem_incerteza_conhecida': 4, 'recon_status_ON': 6, 'recon_status_PN': 3, 'leitura_corrigida_data_prova': 1, 'leitura_corrigida_prova_posterior': 1, 'tes_doc_PN': 6, 'tes_ref_PN': 6, 'tes_ref_original_PN': 6, 'tes_pub_PN': 3, 'tes_pub_versao_PN': 3, 'n_mov_nao_comprovados_ON': 1, 'mov_nao_comprovado_mais_antigo_ON': 1, 'tipos_mov_nao_comprovados_ON': 1, 'tes_doc_ON': 11, 'tes_ref_ON': 11, 'tes_ref_original_ON': 11, 'tes_pub_ON': 11, 'tes_pub_versao_ON': 11, 'emitidas_ON': 19, 'tes_ON': 10, 'circ_reconstruida_ON': 28, 'doc_ON': 2, 'versao_ON': 2, 'tipo_doc_ON': 2, 'ref_ON': 2, 'ref_efetiva_ON': 2, 'pub_ON': 2, 'utilizavel_desde_ON': 2, 'idade_ON': 2, 'escala_evidencia_ON': 2, 'versao_maior_que_1_ON': 2, 'n_conversoes_ON': 3, 'sem_tes_PN': 4, 'emitidas_PN': 7, 'tes_PN': 6, 'circ_reconstruida_PN': 9, 'preco_da_unica_preferencial_negociada': 4, 'estimada_PNA': 3}
+linhas que mudam: 56 | mudam valor ( me_documental, q_ON, q_PN, q_PNA, q_PNB, q_PNC, q_PND, emitidas_ON, emitidas_PN, tes_ON, tes_PN ): 33 | só marcas ou colunas de apoio: 23
+mudam valor dentro da janela esperada: 33 | FORA da janela: 0
+só marca, por companhia: [('BR_CVM_005380', 1), ('BR_CVM_021636', 21), ('BR_CVM_022799', 1)]
+colunas que mudam nas linhas só de marca: {'leitura_descartada_data_prova': 1, 'leitura_descartada_prova_posterior': 1, 'recon_anterior_PN': 2, 'recon_categoria_PN': 2, 'recon_seguinte_PN': 19, 'recon_anterior_ON': 3, 'recon_categoria_ON': 3, 'recon_seguinte_ON': 19, 'recon_status_ON': 3, 'recon_status_PN': 2, 'tes_doc_PN': 1, 'tes_ref_PN': 1, 'tes_ref_original_PN': 1, 'tes_pub_PN': 1, 'tes_pub_versao_PN': 1, 'tes_doc_ON': 1, 'tes_ref_ON': 1, 'tes_ref_original_ON': 1, 'tes_pub_ON': 1, 'tes_pub_versao_ON': 1}
+
+-- BR_CVM_004537 2020-06 mensal (esperada): me_documental None -> 513596062.78999996 | série 514160582.15
+    leitura_descartada_data_prova: None -> 2020-07-09
+    leitura_descartada_prova_posterior: False -> True
+    tesouraria_para_leitura_PN: indeterminada_acima_de_10pct_sem_documento_que_confirme -> None
+    tesouraria_data_prova_PN: 2020-06-30 -> None
+    circ_ON: 7592052.0 -> 8151313.0
+    estado_PN: indeterminado -> positivo
+    circ_PN: None -> 11628970.0
+    q_ON: 7592052.0 -> 8151313.0
+    q_PN: None -> 11628970.0
+    q_PNA: None -> 0.0
+    q_PNB: None -> 0.0
+    q_PNC: None -> 0.0
+    q_PND: None -> 0.0
+    q_PN_total: None -> 11628970.0
+    pn_sem_divisao_publicada: False -> True
+    me_ON: 193825087.56 -> 208103020.89000002
+    me_PN: None -> 305493041.9
+    me_PNA: None -> 0.0
+    me_PNB: None -> 0.0
+    me_PNC: None -> 0.0
+    me_PND: None -> 0.0
+    me_reconstruida: None -> 513596062.78999996
+    quantidade_comprovada_completa: False -> True
+    tem_documento: False -> True
+    tesouraria_publicada_PN: None -> True
+    tesouraria_sem_incerteza_conhecida_PN: None -> True
+    tesouraria_sem_incerteza_conhecida: False -> True
+    tes_doc_PN: 94518 -> 91592
+    tes_ref_PN: 2020-03-31 -> 2019-12-31
+    tes_ref_original_PN: 2020-03-31 -> 2019-12-31
+    tes_pub_PN: 2020-06-30 -> 2020-03-16
+    tes_pub_versao_PN: 2020-06-30 -> 2020-03-16
+    tes_doc_ON: 94518 -> 91592
+    tes_ref_ON: 2020-03-31 -> 2019-12-31
+    tes_ref_original_ON: 2020-03-31 -> 2019-12-31
+    tes_pub_ON: 2020-06-30 -> 2020-03-16
+    tes_pub_versao_ON: 2020-06-30 -> 2020-03-16
+    tes_ON: 582361.0 -> 23100.0
+    circ_reconstruida_ON: 7592052.0 -> 8151313.0
+    sem_tes_PN: None -> False
+    emitidas_PN: None -> 11926570.0
+    tes_PN: None -> 297600.0
+    circ_reconstruida_PN: None -> 11628970.0
+
+-- BR_CVM_016101 2024-09 mensal (esperada): me_documental 199458538.93 -> 258537942.31 (+29.6199%) | série 185141290.0
+    recon_anterior_ON: True -> False
+    recon_categoria_ON: concordancia_positiva -> divergencia
+    recon_seguinte_ON: False -> True
+    circ_ON: 89443291.0 -> 115936297.0
+    q_ON: 89443291.0 -> 115936297.0
+    me_ON: 199458538.93 -> 258537942.31
+    me_reconstruida: 199458538.93 -> 258537942.31
+    recon_status_ON: reconciliada -> nao_reconciliada
+    emitidas_ON: 89443291.0 -> 115936297.0
+    circ_reconstruida_ON: 89443291.0 -> 115936297.0
+    doc_ON: 141366 -> 1283905
+    versao_ON: 4 -> 1
+    tipo_doc_ON: FRE -> ATA
+    ref_ON: 2024-08-22 -> 2024-09-19
+    ref_efetiva_ON: 2024-08-22 -> 2024-09-19
+    pub_ON: 2024-08-22 -> 2024-09-19
+    utilizavel_desde_ON: 2024-08-22 -> 2024-09-19
+    idade_ON: 39 -> 11
+    escala_evidencia_ON: n.a. -> n.a. (documento em unidades)
+    versao_maior_que_1_ON: True -> False
+
+-- BR_CVM_016705 2023-10 mensal (esperada): me_documental None -> 4746863100.0 | série 9477466200.0
+    leitura_descartada_data_prova: None -> 2024-07-09
+    leitura_descartada_prova_posterior: False -> True
+    tesouraria_para_leitura_PN: indeterminada_acima_de_10pct_sem_documento_que_confirme -> None
+    tesouraria_data_prova_PN: 2023-08-21 -> None
+    estado_PN: indeterminado -> positivo
+    circ_PN: None -> 200000.0
+    q_PN: None -> 200000.0
+    q_PNA: None -> 0.0
+    q_PNB: None -> 0.0
+    q_PNC: None -> 0.0
+    q_PND: None -> 0.0
+    q_PN_total: None -> 200000.0
+    pn_sem_divisao_publicada: False -> True
+    me_PN: None -> 8130000.0
+    me_PNA: None -> 0.0
+    me_PNB: None -> 0.0
+    me_PNC: None -> 0.0
+    me_PND: None -> 0.0
+    me_reconstruida: None -> 4746863100.0
+    quantidade_comprovada_completa: False -> True
+    tem_documento: False -> True
+    tesouraria_publicada_PN: None -> True
+    tesouraria_sem_incerteza_conhecida_PN: None -> True
+    tesouraria_sem_incerteza_conhecida: False -> True
+    tes_doc_PN: 130588 -> 130585
+    tes_ref_PN: 2023-06-30 -> 2023-03-31
+    tes_ref_original_PN: 2023-06-30 -> 2023-03-31
+    sem_tes_PN: None -> False
+    emitidas_PN: None -> 200000.0
+    tes_PN: None -> 0.0
+    circ_reconstruida_PN: None -> 200000.0
+
+-- BR_CVM_016705 2023-11 mensal (esperada): me_documental None -> 4759708240.0 | série 9503112480.0
+    leitura_descartada_data_prova: None -> 2024-07-09
+    leitura_descartada_prova_posterior: False -> True
+    tesouraria_para_leitura_PN: indeterminada_acima_de_10pct_sem_documento_que_confirme -> None
+    tesouraria_data_prova_PN: 2023-08-21 -> None
+    estado_PN: indeterminado -> positivo
+    circ_PN: None -> 200000.0
+    q_PN: None -> 200000.0
+    q_PNA: None -> 0.0
+    q_PNB: None -> 0.0
+    q_PNC: None -> 0.0
+    q_PND: None -> 0.0
+    q_PN_total: None -> 200000.0
+    pn_sem_divisao_publicada: False -> True
+    me_PN: None -> 8152000.0
+    me_PNA: None -> 0.0
+    me_PNB: None -> 0.0
+    me_PNC: None -> 0.0
+    me_PND: None -> 0.0
+    me_reconstruida: None -> 4759708240.0
+    quantidade_comprovada_completa: False -> True
+    tem_documento: False -> True
+    tesouraria_publicada_PN: None -> True
+    tesouraria_sem_incerteza_conhecida_PN: None -> True
+    tesouraria_sem_incerteza_conhecida: False -> True
+    tes_doc_PN: 130588 -> 130585
+    tes_ref_PN: 2023-06-30 -> 2023-03-31
+    tes_ref_original_PN: 2023-06-30 -> 2023-03-31
+    sem_tes_PN: None -> False
+    emitidas_PN: None -> 200000.0
+    tes_PN: None -> 0.0
+    circ_reconstruida_PN: None -> 200000.0
+
+-- BR_CVM_016705 2023-12 dezembro_formacao (esperada): me_documental 8077814762.0 -> 9503112480.0 (+17.6446%) | série 9503112480.0
+    leitura_descartada_data_prova: None -> 2024-07-11
+    leitura_descartada_prova_posterior: False -> True
+    circ_PN: 81605950.0 -> 116574000.0
+    q_PN: 81605950.0 -> 116574000.0
+    q_PN_total: 81605950.0 -> 116574000.0
+    me_PN: 3326258522.0 -> 4751556240.0
+    me_reconstruida: 8077814762.0 -> 9503112480.0
+    tes_doc_PN: 133131 -> 138084
+    tes_ref_PN: 2023-09-30 -> 2024-03-31
+    tes_ref_original_PN: 2023-09-30 -> 2024-03-31
+    tes_pub_PN: 2023-12-15 -> 2024-05-28
+    tes_pub_versao_PN: 2023-12-15 -> 2024-05-28
+    tes_PN: 34968050.0 -> 0.0
+    circ_reconstruida_PN: 81605950.0 -> 116574000.0
+
+-- BR_CVM_016705 2023-12 mensal (esperada): me_documental 8077814762.0 -> 9503112480.0 (+17.6446%) | série 9503112480.0
+    leitura_descartada_data_prova: None -> 2024-07-11
+    leitura_descartada_prova_posterior: False -> True
+    circ_PN: 81605950.0 -> 116574000.0
+    q_PN: 81605950.0 -> 116574000.0
+    q_PN_total: 81605950.0 -> 116574000.0
+    me_PN: 3326258522.0 -> 4751556240.0
+    me_reconstruida: 8077814762.0 -> 9503112480.0
+    tes_doc_PN: 133131 -> 133129
+    tes_ref_PN: 2023-09-30 -> 2023-03-31
+    tes_ref_original_PN: 2023-09-30 -> 2023-03-31
+    tes_PN: 34968050.0 -> 0.0
+    circ_reconstruida_PN: 81605950.0 -> 116574000.0
+
+-- BR_CVM_021180 2023-08 mensal (esperada): me_documental 16225526.590000002 -> 16152206.590000002 (-0.4519%) | série 16154840.0
+    leitura_descartada_data_prova: None -> 2023-11-16
+    leitura_descartada_prova_posterior: False -> True
+    circ_ON: 2655569.0 -> 2643569.0
+    q_ON: 2655569.0 -> 2643569.0
+    me_ON: 16225526.590000002 -> 16152206.590000002
+    me_reconstruida: 16225526.59 -> 16152206.59
+    tes_doc_ON: 130043 -> 126672
+    tes_ref_ON: 2023-06-30 -> 2023-03-31
+    tes_ref_original_ON: 2023-06-30 -> 2023-03-31
+    tes_pub_ON: 2023-08-10 -> 2023-05-15
+    tes_pub_versao_ON: 2023-08-10 -> 2023-05-15
+    tes_ON: 0.0 -> 12000.0
+    circ_reconstruida_ON: 2655569.0 -> 2643569.0
+
+-- BR_CVM_021180 2023-09 mensal (esperada): me_documental 15086080.0 -> 15017920.0 (-0.4518%) | série 15017920.0
+    leitura_descartada_data_prova: None -> 2023-11-16
+    leitura_descartada_prova_posterior: False -> True
+    circ_ON: 2656000.0 -> 2644000.0
+    q_ON: 2656000.0 -> 2644000.0
+    me_ON: 15086080.0 -> 15017920.0
+    me_reconstruida: 15086080.0 -> 15017920.0
+    tes_doc_ON: 130043 -> 126672
+    tes_ref_ON: 2023-06-30 -> 2023-03-31
+    tes_ref_original_ON: 2023-06-30 -> 2023-03-31
+    tes_pub_ON: 2023-08-10 -> 2023-05-15
+    tes_pub_versao_ON: 2023-08-10 -> 2023-05-15
+    tes_ON: 0.0 -> 12000.0
+    circ_reconstruida_ON: 2656000.0 -> 2644000.0
+
+-- BR_CVM_021180 2023-10 mensal (esperada): me_documental 13091955.17 -> 13032795.17 (-0.4519%) | série 13034920.0
+    leitura_descartada_data_prova: None -> 2023-11-16
+    leitura_descartada_prova_posterior: False -> True
+    circ_ON: 2655569.0 -> 2643569.0
+    q_ON: 2655569.0 -> 2643569.0
+    me_ON: 13091955.17 -> 13032795.17
+    me_reconstruida: 13091955.17 -> 13032795.17
+    tes_doc_ON: 130043 -> 126672
+    tes_ref_ON: 2023-06-30 -> 2023-03-31
+    tes_ref_original_ON: 2023-06-30 -> 2023-03-31
+    tes_pub_ON: 2023-08-10 -> 2023-05-15
+    tes_pub_versao_ON: 2023-08-10 -> 2023-05-15
+    tes_ON: 0.0 -> 12000.0
+    circ_reconstruida_ON: 2655569.0 -> 2643569.0
+
+-- BR_CVM_021636 2019-12 dezembro_formacao (esperada): me_documental 199095916.48 -> None | série 201505767.19171193
+    recon_anterior_PN: False -> None
+    recon_categoria_PN: divergencia -> indeterminada
+    recon_anterior_ON: False -> True
+    recon_categoria_ON: divergencia -> concordancia_positiva
+    circ_ON: 31352518.0 -> 32980224.0
+    estado_PN: positivo -> indeterminado
+    circ_PN: 10367206.0 -> None
+    q_ON: 31352518.0 -> 32980224.0
+    q_PN: 0.0 -> None
+    q_PNA: 10367206.0 -> None
+    q_PNB: 0.0 -> None
+    q_PNC: 0.0 -> None
+    q_PND: 0.0 -> None
+    q_PN_total: 10367206.0 -> None
+    me_ON: 161151942.51999998 -> 169518351.35999998
+    me_PN: 0.0 -> None
+    p_PNA: 3.66 -> None
+    me_PNA: 37943973.96 -> None
+    me_PNB: 0.0 -> None
+    me_PNC: 0.0 -> None
+    me_PND: 0.0 -> None
+    me_reconstruida: 199095916.48 -> None
+    quantidade_comprovada_completa: True -> False
+    tem_documento: True -> False
+    tesouraria_publicada_PN: True -> None
+    tesouraria_sem_incerteza_conhecida_PN: True -> None
+    tesouraria_sem_incerteza_conhecida: True -> False
+    recon_status_ON: nao_reconciliada -> reconciliada
+    recon_status_PN: nao_reconciliada -> reconciliada_com_seguinte
+    emitidas_ON: 31352518.0 -> 32980224.0
+    circ_reconstruida_ON: 31352518.0 -> 32980224.0
+    sem_tes_PN: False -> None
+    emitidas_PN: 10367206.0 -> None
+    tes_PN: 0.0 -> None
+    circ_reconstruida_PN: 10367206.0 -> None
+    preco_da_unica_preferencial_negociada: True -> None
+
+-- BR_CVM_021636 2020-03 mensal (esperada): me_documental 151277956.36 -> 160238816.8 (+5.9234%) | série 149227046.8
+    recon_seguinte_PN: False -> None
+    recon_seguinte_ON: False -> True
+    circ_ON: 32980224.0 -> 31352518.0
+    circ_PN: 8739500.0 -> 10367206.0
+    q_ON: 32980224.0 -> 31352518.0
+    q_PN: 0.0 -> 1627706.0
+    q_PN_total: 8739500.0 -> 10367206.0
+    me_ON: 128293071.36 -> 121961295.02000001
+    me_PN: 0.0 -> 4280866.78
+    p_PNA: 2.63 -> None
+    me_PNA: 22984885.0 -> 33996655.0
+    me_reconstruida: 151277956.36 -> 160238816.8
+    classe_sem_preco_valida: False -> True
+    emitidas_ON: 32980224.0 -> 31352518.0
+    circ_reconstruida_ON: 32980224.0 -> 31352518.0
+    n_conversoes_ON: 0 -> 1
+    emitidas_PN: 8739500.0 -> 10367206.0
+    circ_reconstruida_PN: 8739500.0 -> 10367206.0
+    preco_da_unica_preferencial_negociada: True -> None
+    estimada_PNA: None -> True
+
+-- BR_CVM_021636 2020-04 mensal (esperada): me_documental 105166840.32000001 -> 110571803.76 (+5.1394%) | série 103929783.76
+    recon_seguinte_PN: False -> None
+    recon_seguinte_ON: False -> True
+    circ_ON: 32980224.0 -> 31352518.0
+    circ_PN: 8739500.0 -> 10367206.0
+    q_ON: 32980224.0 -> 31352518.0
+    q_PN: 0.0 -> 1627706.0
+    q_PN_total: 8739500.0 -> 10367206.0
+    me_ON: 88387000.32000001 -> 84024748.24000001
+    me_PN: 0.0 -> 3125195.52
+    p_PNA: 1.92 -> None
+    me_PNA: 16779840.0 -> 23421860.0
+    me_reconstruida: 105166840.32000001 -> 110571803.76
+    classe_sem_preco_valida: False -> True
+    emitidas_ON: 32980224.0 -> 31352518.0
+    circ_reconstruida_ON: 32980224.0 -> 31352518.0
+    n_conversoes_ON: 0 -> 1
+    emitidas_PN: 8739500.0 -> 10367206.0
+    circ_reconstruida_PN: 8739500.0 -> 10367206.0
+    preco_da_unica_preferencial_negociada: True -> None
+    estimada_PNA: None -> True
+
+-- BR_CVM_021636 2020-05 mensal (esperada): me_documental 97212031.03999999 -> 101621343.32000001 (+4.5358%) | série 96202853.32
+    recon_seguinte_PN: False -> None
+    recon_seguinte_ON: False -> True
+    circ_ON: 32980224.0 -> 31352518.0
+    circ_PN: 8739500.0 -> 10367206.0
+    q_ON: 32980224.0 -> 31352518.0
+    q_PN: 0.0 -> 1627706.0
+    q_PN_total: 8739500.0 -> 10367206.0
+    me_ON: 81131351.03999999 -> 77127194.28
+    me_PN: 0.0 -> 2994979.04
+    p_PNA: 1.84 -> None
+    me_PNA: 16080680.0 -> 21499170.0
+    me_reconstruida: 97212031.03999999 -> 101621343.32
+    classe_sem_preco_valida: False -> True
+    emitidas_ON: 32980224.0 -> 31352518.0
+    circ_reconstruida_ON: 32980224.0 -> 31352518.0
+    n_conversoes_ON: 0 -> 1
+    emitidas_PN: 8739500.0 -> 10367206.0
+    circ_reconstruida_PN: 8739500.0 -> 10367206.0
+    preco_da_unica_preferencial_negociada: True -> None
+    estimada_PNA: None -> True
+
+-- BR_CVM_022055 2024-07 mensal (esperada): me_documental 98442262.08 -> 98679718.08 (+0.2412%) | série 98679718.5408
+    leitura_descartada_data_prova: None -> 2024-09-09
+    leitura_descartada_prova_posterior: False -> True
+    circ_ON: 68362682.0 -> 68527582.0
+    q_ON: 68362682.0 -> 68527582.0
+    me_ON: 98442262.08 -> 98679718.08
+    me_reconstruida: 98442262.08 -> 98679718.08
+    tes_doc_ON: 139652 -> 135845
+    tes_ref_ON: 2024-03-31 -> 2023-12-31
+    tes_ref_original_ON: 2024-03-31 -> 2023-12-31
+    tes_pub_ON: 2024-07-15 -> 2024-04-22
+    tes_pub_versao_ON: 2024-07-15 -> 2024-04-22
+    tes_ON: 205900.0 -> 41000.0
+    circ_reconstruida_ON: 68362682.0 -> 68527582.0
+
+-- BR_CVM_022055 2024-08 mensal (esperada): me_documental 600502667.31 -> 600695600.31 (+0.0321%) | série 80177271.3144
+    leitura_descartada_data_prova: None -> 2024-09-09
+    leitura_descartada_prova_posterior: False -> True
+    circ_ON: 513250143.0 -> 513415043.0
+    q_ON: 513250143.0 -> 513415043.0
+    me_ON: 600502667.31 -> 600695600.31
+    me_reconstruida: 600502667.31 -> 600695600.31
+    tes_doc_ON: 139652 -> 135845
+    tes_ref_ON: 2024-03-31 -> 2023-12-31
+    tes_ref_original_ON: 2024-03-31 -> 2023-12-31
+    tes_pub_ON: 2024-07-15 -> 2024-04-22
+    tes_pub_versao_ON: 2024-07-15 -> 2024-04-22
+    tes_ON: 205900.0 -> 41000.0
+    circ_reconstruida_ON: 513250143.0 -> 513415043.0
+
+-- BR_CVM_022799 2013-08 mensal (esperada): me_documental 137537059.4 -> 139088995.4 (+1.1284%) | série 139088995.4
+    circ_ON: 11655683.0 -> 11787203.0
+    q_ON: 11655683.0 -> 11787203.0
+    me_ON: 137537059.4 -> 139088995.4
+    quantidade_comprovada_completa: False -> True
+    movimento_sem_documento_razao: 1.0112837660392788 -> None
+    n_mov_nao_comprovados_ON: 1 -> 0
+    mov_nao_comprovado_mais_antigo_ON: 2013-08-30 -> None
+    tipos_mov_nao_comprovados_ON: fluxo -> None
+    emitidas_ON: 11655683.0 -> 11787203.0
+    doc_ON: 29549 -> 392202
+    versao_ON: 2 -> 1
+    tipo_doc_ON: FRE -> ATA
+    ref_ON: 2013-06-25 -> 2013-08-30
+    ref_efetiva_ON: 2013-06-25 -> 2013-08-30
+    pub_ON: 2013-06-25 -> 2013-08-30
+    utilizavel_desde_ON: 2013-06-25 -> 2013-08-30
+    idade_ON: 66 -> 0
+    escala_evidencia_ON: n.a. -> n.a. (documento em unidades)
+    versao_maior_que_1_ON: True -> False
+
+-- BR_CVM_022799 2014-05 mensal (esperada): me_documental 84503701.75 -> 85457221.75 (+1.1284%) | série 85457221.75
+    recon_anterior_ON: False -> True
+    recon_categoria_ON: divergencia -> concordancia_positiva
+    circ_ON: 11655683.0 -> 11787203.0
+    q_ON: 11655683.0 -> 11787203.0
+    me_ON: 84503701.75 -> 85457221.75
+    me_reconstruida: 84503701.75 -> 85457221.75
+    recon_status_ON: nao_reconciliada -> reconciliada
+    leitura_corrigida_data_prova: None -> 2014-06-09
+    leitura_corrigida_prova_posterior: False -> True
+    emitidas_ON: 11655683.0 -> 11787203.0
+    circ_reconstruida_ON: 11655683.0 -> 11787203.0
+
+-- BR_CVM_022799 2014-06 mensal (esperada): me_documental 94411032.3 -> 95476344.3 (+1.1284%) | série 95476344.3
+    circ_ON: 11655683.0 -> 11787203.0
+    q_ON: 11655683.0 -> 11787203.0
+    me_ON: 94411032.3 -> 95476344.3
+    me_reconstruida: 94411032.3 -> 95476344.3
+    emitidas_ON: 11655683.0 -> 11787203.0
+    circ_reconstruida_ON: 11655683.0 -> 11787203.0
+
+-- BR_CVM_022799 2014-07 mensal (esperada): me_documental 105950158.47 -> 107145675.27 (+1.1284%) | série 107145675.27
+    circ_ON: 11655683.0 -> 11787203.0
+    q_ON: 11655683.0 -> 11787203.0
+    me_ON: 105950158.47 -> 107145675.27
+    me_reconstruida: 105950158.47 -> 107145675.27
+    emitidas_ON: 11655683.0 -> 11787203.0
+    circ_reconstruida_ON: 11655683.0 -> 11787203.0
+
+-- BR_CVM_022799 2014-08 mensal (esperada): me_documental 107815067.75 -> 109031627.75 (+1.1284%) | série 109031627.75
+    circ_ON: 11655683.0 -> 11787203.0
+    q_ON: 11655683.0 -> 11787203.0
+    me_ON: 107815067.75 -> 109031627.75
+    me_reconstruida: 107815067.75 -> 109031627.75
+    emitidas_ON: 11655683.0 -> 11787203.0
+    circ_reconstruida_ON: 11655683.0 -> 11787203.0
+
+-- BR_CVM_022799 2014-09 mensal (esperada): me_documental 97907737.2 -> 99012505.2 (+1.1284%) | série 99012505.2
+    circ_ON: 11655683.0 -> 11787203.0
+    q_ON: 11655683.0 -> 11787203.0
+    me_ON: 97907737.2 -> 99012505.2
+    me_reconstruida: 97907737.20000002 -> 99012505.20000002
+    emitidas_ON: 11655683.0 -> 11787203.0
+    circ_reconstruida_ON: 11655683.0 -> 11787203.0
+
+-- BR_CVM_022799 2014-10 mensal (esperada): me_documental 100238873.8 -> 101369945.8 (+1.1284%) | série 101369945.8
+    circ_ON: 11655683.0 -> 11787203.0
+    q_ON: 11655683.0 -> 11787203.0
+    me_ON: 100238873.8 -> 101369945.8
+    me_reconstruida: 100238873.79999998 -> 101369945.79999998
+    emitidas_ON: 11655683.0 -> 11787203.0
+    circ_reconstruida_ON: 11655683.0 -> 11787203.0
+
+-- BR_CVM_022799 2014-11 mensal (esperada): me_documental 101287885.27 -> 102430794.07 (+1.1284%) | série 102430794.07
+    circ_ON: 11655683.0 -> 11787203.0
+    q_ON: 11655683.0 -> 11787203.0
+    me_ON: 101287885.27 -> 102430794.07
+    me_reconstruida: 101287885.26999998 -> 102430794.07000001
+    emitidas_ON: 11655683.0 -> 11787203.0
+    circ_reconstruida_ON: 11655683.0 -> 11787203.0
+
+-- BR_CVM_022799 2014-12 dezembro_formacao (esperada): me_documental 95959924.65 -> 97084420.65 (+1.1718%) | série 100780585.65
+    tesouraria_queda_sem_ato_ON: True -> False
+    recon_seguinte_ON: False -> True
+    circ_ON: 11223383.0 -> 11354903.0
+    q_ON: 11223383.0 -> 11354903.0
+    me_ON: 95959924.65 -> 97084420.65
+    me_reconstruida: 95959924.65 -> 97084420.65
+    emitidas_ON: 11655683.0 -> 11787203.0
+    circ_reconstruida_ON: 11223383.0 -> 11354903.0
+
+-- BR_CVM_022799 2014-12 mensal (esperada): me_documental 99656089.65 -> 100780585.65 (+1.1284%) | série 100780585.65
+    circ_ON: 11655683.0 -> 11787203.0
+    q_ON: 11655683.0 -> 11787203.0
+    me_ON: 99656089.65 -> 100780585.65
+    me_reconstruida: 99656089.65 -> 100780585.65
+    emitidas_ON: 11655683.0 -> 11787203.0
+    circ_reconstruida_ON: 11655683.0 -> 11787203.0
+
+-- BR_CVM_022799 2015-01 mensal (esperada): me_documental 121452216.86 -> 122822655.26 (+1.1284%) | série 118318089.26
+    circ_ON: 11655683.0 -> 11787203.0
+    q_ON: 11655683.0 -> 11787203.0
+    me_ON: 121452216.86 -> 122822655.26
+    me_reconstruida: 121452216.85999998 -> 122822655.25999999
+    emitidas_ON: 11655683.0 -> 11787203.0
+    circ_reconstruida_ON: 11655683.0 -> 11787203.0
+
+-- BR_CVM_022799 2015-02 mensal (esperada): me_documental 125298592.25 -> 126712432.25 (+1.1284%) | série 122065207.25
+    circ_ON: 11655683.0 -> 11787203.0
+    q_ON: 11655683.0 -> 11787203.0
+    me_ON: 125298592.25 -> 126712432.25
+    me_reconstruida: 125298592.25 -> 126712432.25
+    emitidas_ON: 11655683.0 -> 11787203.0
+    circ_reconstruida_ON: 11655683.0 -> 11787203.0
+
+-- BR_CVM_022799 2015-03 mensal (esperada): me_documental 116556830.0 -> 117872030.0 (+1.1284%) | série 113549030.0
+    circ_ON: 11655683.0 -> 11787203.0
+    q_ON: 11655683.0 -> 11787203.0
+    me_ON: 116556830.0 -> 117872030.0
+    me_reconstruida: 116556830.0 -> 117872030.0
+    emitidas_ON: 11655683.0 -> 11787203.0
+    circ_reconstruida_ON: 11655683.0 -> 11787203.0
+
+-- BR_CVM_022799 2015-04 mensal (esperada): me_documental 124715808.1 -> 126123072.1 (+1.1284%) | série 121497462.1
+    recon_seguinte_ON: False -> True
+    circ_ON: 11655683.0 -> 11787203.0
+    q_ON: 11655683.0 -> 11787203.0
+    me_ON: 124715808.1 -> 126123072.1
+    me_reconstruida: 124715808.1 -> 126123072.1
+    emitidas_ON: 11655683.0 -> 11787203.0
+    circ_reconstruida_ON: 11655683.0 -> 11787203.0
+
+-- BR_CVM_025100 2022-12 dezembro_formacao (esperada): me_documental 3693999214.08 -> 3668795686.08 (-0.6823%) | série 3669935086.08
+    leitura_descartada_data_prova: None -> 2023-09-14
+    leitura_descartada_prova_posterior: False -> True
+    circ_ON: 291785088.0 -> 289794288.0
+    q_ON: 291785088.0 -> 289794288.0
+    me_ON: 3693999214.08 -> 3668795686.08
+    me_reconstruida: 3693999214.08 -> 3668795686.08
+    tes_doc_ON: 124165 -> 121451
+    tes_ref_ON: 2022-12-31 -> 2022-09-30
+    tes_ref_original_ON: 2022-12-31 -> 2022-09-30
+    tes_pub_ON: 2023-03-14 -> 2022-11-08
+    tes_pub_versao_ON: 2023-03-14 -> 2022-11-08
+    tes_ON: 0.0 -> 1990800.0
+    circ_reconstruida_ON: 291785088.0 -> 289794288.0
+
+-- BR_CVM_025100 2023-03 mensal (esperada): me_documental 3743602679.04 -> 3718060715.04 (-0.6823%) | série 3719215415.04
+    leitura_descartada_data_prova: None -> 2023-09-14
+    leitura_descartada_prova_posterior: False -> True
+    circ_ON: 291785088.0 -> 289794288.0
+    q_ON: 291785088.0 -> 289794288.0
+    me_ON: 3743602679.04 -> 3718060715.04
+    me_reconstruida: 3743602679.04 -> 3718060715.04
+    tes_doc_ON: 124165 -> 121451
+    tes_ref_ON: 2022-12-31 -> 2022-09-30
+    tes_ref_original_ON: 2022-12-31 -> 2022-09-30
+    tes_pub_ON: 2023-03-14 -> 2022-11-08
+    tes_pub_versao_ON: 2023-03-14 -> 2022-11-08
+    tes_ON: 0.0 -> 1990800.0
+    circ_reconstruida_ON: 291785088.0 -> 289794288.0
+
+-- BR_CVM_025100 2023-04 mensal (esperada): me_documental 3613413589.44 -> 3588767485.44 (-0.6821%) | série 3588767485.44
+    leitura_descartada_data_prova: None -> 2023-09-14
+    leitura_descartada_prova_posterior: False -> True
+    circ_ON: 291875088.0 -> 289884288.0
+    q_ON: 291875088.0 -> 289884288.0
+    me_ON: 3613413589.44 -> 3588767485.44
+    me_reconstruida: 3613413589.44 -> 3588767485.44
+    tes_doc_ON: 124165 -> 121451
+    tes_ref_ON: 2022-12-31 -> 2022-09-30
+    tes_ref_original_ON: 2022-12-31 -> 2022-09-30
+    tes_pub_ON: 2023-03-14 -> 2022-11-08
+    tes_pub_versao_ON: 2023-03-14 -> 2022-11-08
+    tes_ON: 0.0 -> 1990800.0
+    circ_reconstruida_ON: 291875088.0 -> 289884288.0
+
+-- BR_CVM_025232 2021-11 mensal (esperada): me_documental 2402463505.0 -> 2402758020.0 (+0.0123%) | série 2400990699.77
+    leitura_descartada_data_prova: None -> 2021-12-07
+    leitura_descartada_prova_posterior: False -> True
+    circ_ON: 803499500.0 -> 803598000.0
+    q_ON: 803499500.0 -> 803598000.0
+    me_ON: 2402463505.0 -> 2402758020.0
+    me_reconstruida: 2402463505.0 -> 2402758020.0
+    tes_doc_ON: 110184 -> 107957
+    tes_ref_ON: 2021-09-30 -> 2021-06-30
+    tes_ref_original_ON: 2021-09-30 -> 2021-06-30
+    tes_pub_ON: 2021-11-16 -> 2021-08-16
+    tes_pub_versao_ON: 2021-11-16 -> 2021-08-16
+    tes_ON: 98500.0 -> 0.0
+    circ_reconstruida_ON: 803499500.0 -> 803598000.0
+
+### 3. NA
+NA novas: 1
+shape: (1, 6)
+┌───────────────┬─────────┬───────────────────┬───────────────┬─────────────────┬───────────────────┐
+│ company_id    ┆ ano_mes ┆ finalidade        ┆ me_documental ┆ causa_sem_valor ┆ causa_sem_valor_t │
+│ ---           ┆ ---     ┆ ---               ┆ ---           ┆ ---             ┆ ---               │
+│ str           ┆ str     ┆ str               ┆ f64           ┆ str             ┆ str               │
+╞═══════════════╪═════════╪═══════════════════╪═══════════════╪═════════════════╪═══════════════════╡
+│ BR_CVM_021636 ┆ 2019-12 ┆ dezembro_formacao ┆ 199095916.48  ┆ null            ┆ null              │
+└───────────────┴─────────┴───────────────────┴───────────────┴─────────────────┴───────────────────┘
+NA que somem: 3
+shape: (3, 5)
+┌───────────────┬─────────┬────────────┬─────────────────┬────────────────────┐
+│ company_id    ┆ ano_mes ┆ finalidade ┆ causa_sem_valor ┆ me_documental_t    │
+│ ---           ┆ ---     ┆ ---        ┆ ---             ┆ ---                │
+│ str           ┆ str     ┆ str        ┆ str             ┆ f64                │
+╞═══════════════╪═════════╪════════════╪═════════════════╪════════════════════╡
+│ BR_CVM_004537 ┆ 2020-06 ┆ mensal     ┆ null            ┆ 513596062.78999996 │
+│ BR_CVM_016705 ┆ 2023-10 ┆ mensal     ┆ null            ┆ 4746863100         │
+│ BR_CVM_016705 ┆ 2023-11 ┆ mensal     ┆ null            ┆ 4759708240         │
+└───────────────┴─────────┴────────────┴─────────────────┴────────────────────┘
+
+### 4. alertas, limite 2.0
+mensal: _r47 919 | _e5at 919 | somem [] | novos []
+formação: _r47 83 | _e5at 83 | somem [] | novos []
+
+### 5. leitura_descartada_data_prova nova ou mudada
+linhas: 15 | antes com marca: 17 | depois: 32
+  BR_CVM_004537 2020-06 mensal a=2020-06-30: None -> 2020-07-09 | posterior False -> True | descartes com essa prova: [('E5as_004537_94518_ON', '2020-06-30', '2020-07-09'), ('E5as_004537_94518_PN', '2020-06-30', '2020-07-09')] | entre a entrega e a prova: sim
+  BR_CVM_005380 2025-05 mensal a=2025-05-31: None -> 2025-06-02 | posterior False -> True | descartes com essa prova: [('E5as_005380_147301_ON', '2025-05-09', '2025-06-02'), ('E5as_005380_147301_PN', '2025-05-09', '2025-06-02')] | entre a entrega e a prova: sim
+  BR_CVM_016705 2023-10 mensal a=2023-10-31: None -> 2024-07-09 | posterior False -> True | descartes com essa prova: [('E5as_016705_130588_PN', '2023-08-21', '2024-07-09'), ('E5as_016705_133130_PN', '2023-08-21', '2024-07-09')] | entre a entrega e a prova: sim
+  BR_CVM_016705 2023-11 mensal a=2023-11-30: None -> 2024-07-09 | posterior False -> True | descartes com essa prova: [('E5as_016705_130588_PN', '2023-08-21', '2024-07-09'), ('E5as_016705_133130_PN', '2023-08-21', '2024-07-09')] | entre a entrega e a prova: sim
+  BR_CVM_016705 2023-12 dezembro_formacao a=2024-06-30: None -> 2024-07-11 | posterior False -> True | descartes com essa prova: [('E5as_016705_133131_PN', '2023-12-15', '2024-07-11')] | entre a entrega e a prova: sim
+  BR_CVM_016705 2023-12 mensal a=2023-12-31: None -> 2024-07-11 | posterior False -> True | descartes com essa prova: [('E5as_016705_133131_PN', '2023-12-15', '2024-07-11')] | entre a entrega e a prova: sim
+  BR_CVM_021180 2023-08 mensal a=2023-08-31: None -> 2023-11-16 | posterior False -> True | descartes com essa prova: [('E5as_021180_130043_ON', '2023-08-10', '2023-11-16')] | entre a entrega e a prova: sim
+  BR_CVM_021180 2023-09 mensal a=2023-09-30: None -> 2023-11-16 | posterior False -> True | descartes com essa prova: [('E5as_021180_130043_ON', '2023-08-10', '2023-11-16')] | entre a entrega e a prova: sim
+  BR_CVM_021180 2023-10 mensal a=2023-10-31: None -> 2023-11-16 | posterior False -> True | descartes com essa prova: [('E5as_021180_130043_ON', '2023-08-10', '2023-11-16')] | entre a entrega e a prova: sim
+  BR_CVM_022055 2024-07 mensal a=2024-07-31: None -> 2024-09-09 | posterior False -> True | descartes com essa prova: [('E5as_022055_139652_ON', '2024-07-15', '2024-09-09')] | entre a entrega e a prova: sim
+  BR_CVM_022055 2024-08 mensal a=2024-08-31: None -> 2024-09-09 | posterior False -> True | descartes com essa prova: [('E5as_022055_139652_ON', '2024-07-15', '2024-09-09')] | entre a entrega e a prova: sim
+  BR_CVM_025100 2022-12 dezembro_formacao a=2023-06-30: None -> 2023-09-14 | posterior False -> True | descartes com essa prova: [('E5as_025100_124165_ON', '2023-03-14', '2023-09-14')] | entre a entrega e a prova: sim
+  BR_CVM_025100 2023-03 mensal a=2023-03-31: None -> 2023-09-14 | posterior False -> True | descartes com essa prova: [('E5as_025100_124165_ON', '2023-03-14', '2023-09-14')] | entre a entrega e a prova: sim
+  BR_CVM_025100 2023-04 mensal a=2023-04-30: None -> 2023-09-14 | posterior False -> True | descartes com essa prova: [('E5as_025100_124165_ON', '2023-03-14', '2023-09-14')] | entre a entrega e a prova: sim
+  BR_CVM_025232 2021-11 mensal a=2021-11-30: None -> 2021-12-07 | posterior False -> True | descartes com essa prova: [('E5as_025232_110184_ON', '2021-11-16', '2021-12-07')] | entre a entrega e a prova: sim
+marcas fora do intervalo: 0
+
+por descarte só da tesouraria: linhas da _r47 que usavam o documento (tes_doc_<espécie>) e linhas marcadas com a prova dele na _e5at
+  E5as_004537_94518_ON (entrega 2020-06-30, prova 2020-07-09): usavam 1 linha(s) (1 com a antes da prova) [('2020-06', 'men')] | marcadas 1 [('2020-06', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: []
+  E5as_004537_94518_PN (entrega 2020-06-30, prova 2020-07-09): usavam 1 linha(s) (1 com a antes da prova) [('2020-06', 'men')] | marcadas 1 [('2020-06', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: []
+  E5as_005380_147301_ON (entrega 2025-05-09, prova 2025-06-02): usavam 1 linha(s) (1 com a antes da prova) [('2025-05', 'men')] | marcadas 1 [('2025-05', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: []
+  E5as_005380_147301_PN (entrega 2025-05-09, prova 2025-06-02): usavam 1 linha(s) (1 com a antes da prova) [('2025-05', 'men')] | marcadas 1 [('2025-05', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: []
+  E5as_016705_130588_PN (entrega 2023-08-21, prova 2024-07-09): usavam 2 linha(s) (2 com a antes da prova) [('2023-10', 'men'), ('2023-11', 'men')] | marcadas 2 [('2023-10', 'men'), ('2023-11', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: []
+  E5as_016705_133130_PN (entrega 2023-08-21, prova 2024-07-09): usavam 0 linha(s) (0 com a antes da prova) [] | marcadas 2 [('2023-10', 'men'), ('2023-11', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: ['2023-10 men', '2023-11 men']
+  E5as_016705_133131_PN (entrega 2023-12-15, prova 2024-07-11): usavam 2 linha(s) (2 com a antes da prova) [('2023-12', 'dez'), ('2023-12', 'men')] | marcadas 2 [('2023-12', 'dez'), ('2023-12', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: []
+  E5as_021180_130043_ON (entrega 2023-08-10, prova 2023-11-16): usavam 3 linha(s) (3 com a antes da prova) [('2023-08', 'men'), ('2023-09', 'men'), ('2023-10', 'men')] | marcadas 3 [('2023-08', 'men'), ('2023-09', 'men'), ('2023-10', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: []
+  E5as_022055_139652_ON (entrega 2024-07-15, prova 2024-09-09): usavam 2 linha(s) (2 com a antes da prova) [('2024-07', 'men'), ('2024-08', 'men')] | marcadas 2 [('2024-07', 'men'), ('2024-08', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: []
+  E5as_025100_124165_ON (entrega 2023-03-14, prova 2023-09-14): usavam 3 linha(s) (3 com a antes da prova) [('2022-12', 'dez'), ('2023-03', 'men'), ('2023-04', 'men')] | marcadas 3 [('2022-12', 'dez'), ('2023-03', 'men'), ('2023-04', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: []
+  E5as_025232_110184_ON (entrega 2021-11-16, prova 2021-12-07): usavam 1 linha(s) (1 com a antes da prova) [('2021-11', 'men')] | marcadas 1 [('2021-11', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: []
+
+### 6. conversões desfeitas
+colunas na _e5at: ['n_conversoes_desfeitas_ON', 'n_conversoes_desfeitas_PN'] | na _r47: []
+linhas com conversão desfeita: 1 | por companhia: [('BR_CVM_021636', 1)]
+  BR_CVM_021636 2019-12 dezembro_formacao: me 199095916.48 -> None | emitidas ON 31352518.0 -> 32980224.0, PN 10367206.0 -> None | q ON 31352518.0 -> 32980224.0, PN 0.0 -> None | desfeitas [1, 0] | causa None -> None | conversões curadas [('ON', 'PN', '2020-03-24', '1.0', '1627706')]
+
+### 7. 016705 10 a 12/2023 e 022055 08/2024
+  BR_CVM_016705 2023-10 mensal: me None -> 4746863100.0 | série 9477466200.0
+     ON: emitidas 116574000.0 (ITR 130588 v1, entrega 2023-08-21) -> 116574000.0 (ITR 130588 v1, entrega 2023-08-21) | tes 0.0 (doc 130588) -> 0.0 (doc 130588) | q 116574000.0 -> 116574000.0
+     PN: emitidas None (FRE 124153 v2, entrega 2023-03-14) -> 200000.0 (FRE 124153 v2, entrega 2023-03-14) | tes None (doc 130588) -> 0.0 (doc 130585) | q None -> 200000.0
+  BR_CVM_016705 2023-11 mensal: me None -> 4759708240.0 | série 9503112480.0
+     ON: emitidas 116574000.0 (ITR 130588 v1, entrega 2023-08-21) -> 116574000.0 (ITR 130588 v1, entrega 2023-08-21) | tes 0.0 (doc 130588) -> 0.0 (doc 130588) | q 116574000.0 -> 116574000.0
+     PN: emitidas None (FRE 124153 v2, entrega 2023-03-14) -> 200000.0 (FRE 124153 v2, entrega 2023-03-14) | tes None (doc 130588) -> 0.0 (doc 130585) | q None -> 200000.0
+  BR_CVM_016705 2023-12 dezembro_formacao: me 8077814762.0 -> 9503112480.0 | série 9503112480.0
+     ON: emitidas 116574000.0 (ITR 133131 v1, entrega 2023-12-15) -> 116574000.0 (ITR 133131 v1, entrega 2023-12-15) | tes 0.0 (doc 133131) -> 0.0 (doc 133131) | q 116574000.0 -> 116574000.0
+     PN: emitidas 116574000.0 (ITR 133131 v1, entrega 2023-12-15) -> 116574000.0 (ITR 133131 v1, entrega 2023-12-15) | tes 34968050.0 (doc 133131) -> 0.0 (doc 138084) | q 81605950.0 -> 116574000.0
+  BR_CVM_016705 2023-12 mensal: me 8077814762.0 -> 9503112480.0 | série 9503112480.0
+     ON: emitidas 116574000.0 (ITR 133131 v1, entrega 2023-12-15) -> 116574000.0 (ITR 133131 v1, entrega 2023-12-15) | tes 0.0 (doc 133131) -> 0.0 (doc 133131) | q 116574000.0 -> 116574000.0
+     PN: emitidas 116574000.0 (ITR 133131 v1, entrega 2023-12-15) -> 116574000.0 (ITR 133131 v1, entrega 2023-12-15) | tes 34968050.0 (doc 133131) -> 0.0 (doc 133129) | q 81605950.0 -> 116574000.0
+  BR_CVM_022055 2024-07 mensal: me 98442262.08 -> 98679718.08 | série 98679718.5408
+     ON: emitidas 68568582.0 (FRE 139689 v2, entrega 2024-07-17) -> 68568582.0 (FRE 139689 v2, entrega 2024-07-17) | tes 205900.0 (doc 139652) -> 41000.0 (doc 135845) | q 68362682.0 -> 68527582.0
+     PN: emitidas 0.0 (FRE 139689 v2, entrega 2024-07-17) -> 0.0 (FRE 139689 v2, entrega 2024-07-17) | tes 0.0 (doc 139652) -> 0.0 (doc 139652) | q 0.0 -> 0.0
+  BR_CVM_022055 2024-08 mensal: me 600502667.31 -> 600695600.31 | série 80177271.3144
+     ON: emitidas 513456043.0 (FRE 140567 v3, entrega 2024-08-08) -> 513456043.0 (FRE 140567 v3, entrega 2024-08-08) | tes 205900.0 (doc 139652) -> 41000.0 (doc 135845) | q 513250143.0 -> 513415043.0
+     PN: emitidas 0.0 (FRE 140567 v3, entrega 2024-08-08) -> 0.0 (FRE 140567 v3, entrega 2024-08-08) | tes 0.0 (doc 139652) -> 0.0 (doc 139652) | q 0.0 -> 0.0
+  BR_CVM_022055 2024-09 mensal: me 539085795.15 -> 539085795.15 | série 361382700.0
+     ON: emitidas 513456043.0 (FRE 140567 v3, entrega 2024-08-08) -> 513456043.0 (FRE 140567 v3, entrega 2024-08-08) | tes 41000.0 (doc 141728) -> 41000.0 (doc 141728) | q 513415043.0 -> 513415043.0
+     PN: emitidas 0.0 (FRE 140567 v3, entrega 2024-08-08) -> 0.0 (FRE 140567 v3, entrega 2024-08-08) | tes 0.0 (doc 141728) -> 0.0 (doc 141728) | q 0.0 -> 0.0
+  BR_CVM_022799 2013-08 mensal: me 137537059.4 -> 139088995.4 | série 139088995.4
+     ON: emitidas 11655683.0 (FRE 29549 v2, entrega 2013-06-25) -> 11787203.0 (ATA 392202 v1, entrega 2013-08-30) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11655683.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 29549 v2, entrega 2013-06-25) -> 0.0 (FRE 29549 v2, entrega 2013-06-25) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2013-09 mensal: me 136731554.79999998 -> 136731554.79999998 | série 136731554.79999998
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2013-10 mensal: me 119993726.53999999 -> 119993726.53999999 | série 119993726.53999999
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2013-11 mensal: me 132488161.72 -> 132488161.72 | série 132488161.72
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2013-12 dezembro_formacao: me 132606033.75 -> 132606033.75 | série 132606033.75
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc 39241) -> 0.0 (doc 39241) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2013-12 mensal: me 132606033.75 -> 132606033.75 | série 132606033.75
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2014-01 mensal: me 122586911.2 -> 122586911.2 | série 122586911.2
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2014-02 mensal: me 111978428.5 -> 111978428.5 | série 122586911.2
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2014-03 mensal: me 95240600.24 -> 95240600.24 | série 95240600.24
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2014-04 mensal: me 94179751.97 -> 94179751.97 | série 94179751.97
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2014-05 mensal: me 84503701.75 -> 85457221.75 | série 85457221.75
+     ON: emitidas 11655683.0 (FRE 38413 v1, entrega 2014-05-29) -> 11787203.0 (FRE 38413 v1, entrega 2014-05-29) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11655683.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 38413 v1, entrega 2014-05-29) -> 0.0 (FRE 38413 v1, entrega 2014-05-29) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+[conferir] fim: código 0, pico 0.69 GB (teto 4.0 GB), 2.1 s
