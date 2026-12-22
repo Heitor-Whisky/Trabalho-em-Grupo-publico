@@ -41,6 +41,7 @@ O arquivo é `saidas/e5af_linhas_que_mudam.csv`, uma linha por linha×espécie. 
 - **Esperadas:** as 146 linhas×espécie não contraditas do universo da E5ad, mais as 6 da 021130 (ON, 2015-06 a 2015-11). Total: 152.
 - **Faltam:** nenhuma (`saidas/e5af_faltam.csv` está vazio).
 - **Sobram:** nenhuma (`saidas/e5af_sobram.csv` está vazio). Nenhuma linha fora das 146+6 muda ou leva a marca, nem no caso maior.
+- **Qualquer coluna:** 146 linhas (chave) têm alguma coluna comum diferente entre as duas rodadas, e nenhuma está fora das 146+6. As colunas que mudam são circulação, tesouraria, q, me, a data e a marca de prova, e `movimento_sem_documento_razao` (2 linhas).
 
 ## 3. Conferências
 
@@ -63,7 +64,7 @@ Todas dão zero (`saidas/e5af_conferencias.csv` está vazio):
 
 ## 4. Linhas com tesouraria_queda_sem_ato
 
-O arquivo é `saidas/e5af_queda_sem_ato.csv`. São 4 linhas×espécie, nada baixado:
+O arquivo é `saidas/e5af_queda_sem_ato.csv`. São 4 linhas×espécie, nada baixado. O cache `f_ipe` da E5ad não tem 020362 e 024848; os atos dessas duas vêm da busca no índice do IPE feita na E5ae (`casos_sem_arquivo.csv`), e a coluna `atos_no_indice` junta as duas fontes.
 
 | companhia | espécie | tesouraria | mês | queda | % da circulação | ato no índice do IPE |
 |---|---|---|---|---|---|---|
@@ -72,9 +73,14 @@ O arquivo é `saidas/e5af_queda_sem_ato.csv`. São 4 linhas×espécie, nada baix
 | 022799 | ON | 2014-12-31 | 2014-12 (dezembro_formacao) | 131.520 | 1,17% | nenhum (contradita na E5ad) |
 | 024848 | ON | 2026-09-30 | 2026-11 (mensal) | 6.306.587 | 2,18% | sim: 1584151 e 1584227 (não baixados) |
 
-## 5. Caso "ato maior que a queda": emissão no meio, não cancelamento parcial
+## 5. Caso "ato maior que a queda": emissão no meio
 
-Em todas as 16 linhas×espécie (7 grupos), a série de emitidas cai **exatamente** a quantidade do ato e depois sobe por emissão de ações antes da linha. A queda que a E5ad mediu é o saldo entre cancelar e emitir. A tesouraria seguinte, quando existe, confirma o cancelamento inteiro.
+Em nenhum dos 7 grupos (16 linhas×espécie) o PC mostra cancelamento parcial. A queda que a E5ad mediu é o saldo entre cancelar e emitir ações antes da linha. O apoio a isso varia por grupo:
+- **Fluxo do FRE que fecha a conta (12 linhas):** 004537 PN 2017, 008133, 019917, 020915 e 020931. Em todos, as emitidas caem exatamente o ato, exceto 020915, onde o mesmo ato emite as ações.
+- **Só a série de emitidas (2 linhas):** 022187. As emitidas caem exatamente o ato e depois sobem, sem fluxo no FRE.
+- **Nada (2 linhas):** 004537 PN 2026. Um passo só, e a diferença não tem documento.
+
+A conferência do caso maior no item 3 é uma identidade, porque usa ato − queda como a emissão. O apoio independente é este item.
 
 Fontes: `saidas/e5af_emissao_no_meio.csv` e `logs/log_emissao.txt`, este com os fluxos, as emitidas e as tesourarias por referência, e a movimentação e as reduções do FRE.
 
@@ -91,13 +97,15 @@ Fontes: `saidas/e5af_emissao_no_meio.csv` e `logs/log_emissao.txt`, este com os 
 - **Cancelamento:** em 06/03/2015 caem a 147.891.706, exatamente −12.684.458.
 - **Conta de 2015-03:** 12.684.458 − 1.698.879 = 10.985.579, exato.
 - **Conta de 2015-04:** mais um aumento de 662.676 em 02/04/2015 dá 12.684.458 − 2.361.555 = 10.322.903, exato.
-- **Tesouraria:** era 12.936.958 e fica com 252.500 depois do ato. O ITR de 30/06/2015 mostra 0, então o restante saiu depois, por alienação ou entrega.
+- **Tesouraria:** era 12.936.958 e fica com 252.500 depois do ato. O ITR de 30/06/2015 mostra 0, então o restante saiu depois, por um caminho que os documentos do PC não dizem.
 - **FRE:** a movimentação de 2014 não registra cancelamento, porque ele foi em 2015. A redução de 16/12/2014 é de capital em dinheiro (R$ 205 milhões), sem ações.
 - **Conclusão:** cancelamento inteiro com emissão no meio.
 
 **Os outros cinco grupos:**
 - **004537 PN 2017-05 a 09** (ato 900.000, queda 823.544): as emitidas caem de 13.278.949 a 12.378.949 (−900.000) e sobem 76.456 no aumento de 28/04/2017 (FRE 65904). A conta 900.000 − 76.456 = 823.544 é exata. O mês 2017-04, antes do aumento, é do caso igual.
-- **004537 PN 2026-05 e 06** (ato 343.317, queda 270.107): o ato cancela toda a tesouraria PN de 31/03/2026, que é 0 no ITR de 30/06/2026. As emitidas PN caem 270.107 em 28/05/2026. Os 73.210 de diferença não têm fluxo no FRE do PC: é emissão sem fluxo documentado. Não é cancelamento parcial, porque a tesouraria zera.
+- **004537 PN 2026-05 e 06** (ato 343.317, queda 270.107): o ato cancela toda a tesouraria PN de 31/03/2026, que é 0 no ITR de 30/06/2026. As emitidas PN caem 270.107 num passo só em 28/05/2026.
+  - Os 73.210 de diferença **não têm documento no PC**: nem fluxo no FRE, nem aumento ou total de PN na ata 1509830, que só ratifica aumentos de 2025, já nas emitidas de 31/03/2026.
+  - A tesouraria zerada combina com o ato inteiro, mas não exclui um cancelamento parcial com saída do resto.
 - **020915 ON 2014-02 a 04** (ato 6.000.000, queda 5.880.657): a mesma RCA de 27/01/2014 emite 119.121 ações por opções; os fluxos do FRE mostram 7.653 + 111.468 na mesma data. A conta 6.000.000 − 119.121 = 5.880.879 difere 222 da queda, pelo arredondamento do ITR.
 - **020931 ON 2013-10** (ato 5.230.532, queda 2.601.154): as emitidas caem exatamente 5.230.532 em 23/09/2013, e por isso 2013-09 é do caso igual. Sobem 2.629.378 em 03/10/2013 (FRE 38081).
   - O ITR de 30/09/2013 mostra tesouraria 0, enquanto a regra deixa 3.815.700 (9.046.232 − 5.230.532).
@@ -105,12 +113,12 @@ Fontes: `saidas/e5af_emissao_no_meio.csv` e `logs/log_emissao.txt`, este com os 
 - **022187 ON 2026-01 e 02** (ato 26.890.385, queda 23.850.910): as emitidas caem exatamente o ato em 26/12/2025 e sobem 3.039.475 em 19/01/2026, sem fluxo no FRE do PC. A conta 26.890.385 − 3.039.475 = 23.850.910 é exata.
   - A tesouraria do ITR de 31/12/2025 (59.533.057 = 85.997.942 − 26.890.385 + recompras de 425.500) confirma o cancelamento inteiro.
 
-**O que isso diz da regra:** no caso maior, tirar a quantidade do ato, e não a queda, está certo nas 16 linhas. A premissa do cartão ("a quantidade cancelada é a queda das emitidas") só vale sem emissão no meio.
+**O que isso diz da regra:** no caso maior, tirar a quantidade do ato, e não a queda, é o que os documentos mostram em 14 das 16 linhas; nas 2 de 004537 PN 2026, falta documento para a diferença. Isso se afasta do texto do cartão ("a quantidade cancelada é a queda das emitidas"), que só vale sem emissão no meio, e cabe ao Heitor confirmar.
 
 ## Comparação com o CSV do PR
 
-O PR traz `versionado/insumos/ff3/cancelamentos_curados_2_25.csv`, com 61 linhas e a quantidade do ato. Comparei com o meu `parte_e5ae/saidas/cancelamentos_curados_proposta.csv`, que foi refeito depois desta revisão:
-- Todas as quantidades conferem.
+O PR traz `versionado/insumos/ff3/cancelamentos_curados_2_25.csv`, com 61 linhas e a quantidade do ato. Comparei com o meu `parte_e5ae/saidas/cancelamentos_curados_proposta.csv`, que foi refeito depois desta revisão (`saidas/e5af_csv_e5ae_contra_pr.csv`):
+- As 61 chaves são as mesmas, e todas as quantidades e documentos conferem.
 - A única diferença é 020745: 6.364.180 no PR contra 6.364.181 no meu. A diferença de 1 ação vem de eu ter passado a usar o fator do `eventos_ledger` (1,0999058…) no lugar de 1,099906, e fica dentro da folga de 0,5%.
 
 ## Nada apagado, nada baixado

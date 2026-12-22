@@ -29,8 +29,8 @@ efeito: Counter({'cancelamento_aprovado': 61, 'item_15_1_fre': 1, 'movimentacao_
        cancelamento, tendo sido executado 93,97% do Programa de Recompra de Ações; (ii) o cancelamento de 52.991.847 (cinquenta e dois milhões, novecentas n
 008672 PN 2024-12-31 7713294 7713294 sim cancelamento 2025-02-04 1330319  | 2025-02-04 
        aprovado o cancelamento, sem redução do capital social, de 3.856.651 ações ordinárias e 7.713.294 ações preferencias, todas nominativas e
-011592 PN 2020-06-30 1442498 1442900 sim cancelamento 2020-07-09 775126;775121  | 2020-07-09;2020-05-13 
-       aprovar o cancelamento de 2.201.300 (dois milhões, duzentas e uma mil e tre || .400 (setecentas e cinquenta e oito mil e quatrocentas) ações ordinárias; (ii) 78.500 (setenta e oito mil e quinhentas) ações preferenciais classe “A”;
+011592 PN 2020-06-30 1442498 1442900 sim cancelamento 2020-07-09 775126  | 2020-07-09 
+       aprovar o cancelamento de 2.201.300 (dois milhões, duzentas e uma mil e tre | 775121: 78.500 ações preferenciais classe “A”; e 1.364.400 ações preferenciais classe “B” de emissão da Companhia, adquiridas c
 013773 ON 2020-12-31 3958639 3959156 sim cancelamento 2021-01-20 823981  | 2021-01-20 
        Autorizar o cancelamento de 3.959.156 ações ordinárias em Tesouraria na Compa
 013986 ON 2023-12-31 20000000 20000000 sim cancelamento 2024-01-26 1186691  | 2024-01-26 
@@ -57,7 +57,7 @@ efeito: Counter({'cancelamento_aprovado': 61, 'item_15_1_fre': 1, 'movimentacao_
        aprovou: 5.I.​ O cancelamento de 20.000.000 (vinte milhões) ações ordinárias de emi
 020036 ON 2016-03-31 1337684 1337684 sim cancelamento 2016-09-20 531837  | 2016-09-20 
        canceladas 1.337.684 ações ordinárias que se encontravam em
-020125 ON 2022-12-31 15970140 15970140 sim item_15_1_fr 2023-04-19 125319  |  
+020125 ON 2022-12-31 15970140 15970140 sim item_15_1_fr 2023-04-19 FRE:125319  |  
        15.1: ações em tesouraria ON = 0 (antes 15.970.140)
 020524 ON 2018-09-30 8000000 8000000 sim cancelamento 2018-10-01 643343  | 2018-09-27 
        aprovou o cancelamento de 8.000.000 (oito milhões) de ações ordinárias de e
@@ -81,11 +81,11 @@ efeito: Counter({'cancelamento_aprovado': 61, 'item_15_1_fre': 1, 'movimentacao_
        aprovar, nos termos da ICVM 10/1980, o cancelamento da totalidade das 5.230.532 (cinco milhões, duzentas e trinta mil,
 020931 ON 2013-06-30 5230532 5230532 sim cancelamento 2013-09-16 394119  | 2013-09-12 
        aprovar, nos termos da ICVM 10/1980, o cancelamento da totalidade das 5.230.532 (cinco milhões, duzentas e trinta mil,
-020974 ON 2009-12-31 2442000 2442000 sim movimentacao 2012-05-31 18872  |  
+020974 ON 2009-12-31 2442000 2442000 sim movimentacao 2012-05-31 FRE:18872  |  
        saldo inicial + aquisição − alienação − cancelamento = saldo final: 2442000.0+149100.0-0.0-2442000.0=149100.0
 021016 ON 2024-09-30 20000149 20000000 sim cancelamento 2024-11-06 1298907  | 2024-11-05 
        aprovado o cancelamento de 20.000.000 (vinte milhões) de ações ordinárias de
-021130 ON 2014-12-31 3040231 3040000 sim reducao_fre 2015-06-09 48548  | 2015-02-27 
+021130 ON 2014-12-31 3040231 3040000 sim reducao_fre 2015-06-09 FRE:48548  | 2015-02-27 
        redução de capital em 2015-02-27: 3.040.000 ações ordinárias
 021148 ON 2018-09-30 1999877 2000000 sim cancelamento 2018-12-06 654828 52.172.123 | 2018-12-06 
        aprovou, nesta data, o cancelamento de 2.000.000 (dois milhões) de ações de emissão da C
@@ -129,4 +129,4 @@ efeito: Counter({'cancelamento_aprovado': 61, 'item_15_1_fre': 1, 'movimentacao_
        cancelamento compreende a totalidade de 3.905.400 (três milhões, novecentos e cinco mil,
 025895 ON 2024-09-30 1201537 1201600 sim cancelamento 2025-02-03 1329786  | 2025-02-03 
        aprovado, em reunião de seu Conselho de Administração realizada nesta data, o cancelamento da totalidade de 1.201.600 (um milhão, duzentas e uma mil e seisce
-[conferir] fim: código 0, pico 0.05 GB (teto 4.0 GB), 0.8 s
+[conferir] fim: código 0, pico 0.05 GB (teto 4.0 GB), 0.7 s

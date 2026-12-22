@@ -22,9 +22,9 @@ M = {
  ('004537', 'ON', '2016-12-31', 300000): (['552039'], 300000, 'sim', 'cancelamento_aprovado', 'Ata do Conselho de 09/03/2017 (PDF sem camada de texto, lido na imagem da página): 1.200.000 ações, sendo 300.000 ON e 900.000 PN; a AGO/E de 06/04/2017 (556382) referendou.', '8.459.925'),
  ('004537', 'PN', '2016-12-31', 900000): (['552039'], 900000, 'sim', 'cancelamento_aprovado', 'Ata do Conselho de 09/03/2017 (PDF sem camada de texto, lido na imagem da página): 300.000 ON e 900.000 PN; a AGO/E de 06/04/2017 (556382) referendou.', '12.378.949'),
  ('004537', 'PN', '2016-12-31', 823544): (['552039'], 900000, 'nao', 'cancelamento_aprovado', 'A ata de 09/03/2017 (lida na imagem) cancela 900.000 PN; as emitidas caem exatamente 900.000 (13.278.949 para 12.378.949, documento de 20/04/2017) e sobem 76.456 PN no aumento de 28/04/2017 (FRE 65904): 900.000 − 76.456 = 823.544, a queda das linhas de 2017-05 a 09. Emissão no meio, não cancelamento parcial (E5af).', '12.378.949'),
- ('004537', 'PN', '2026-03-31', 270107): (['1509830'], 343317, 'nao', 'cancelamento_aprovado', 'AGO/E de 2026 aprovou 413.601 (70.284 ON e 343.317 PN): toda a tesouraria PN de 31/03/2026 (343.317), que é 0 no ITR de 30/06/2026. As emitidas PN caem 270.107 (13.949.369 para 13.679.262 em 28/05/2026); os 73.210 de diferença não têm fluxo no FRE do PC: emissão no meio sem documento de fluxo, e não cancelamento parcial, porque a tesouraria zera (E5af).', ''),
+ ('004537', 'PN', '2026-03-31', 270107): (['1509830'], 343317, 'nao', 'cancelamento_aprovado', 'AGO/E de 2026 aprovou o cancelamento de 343.317 PN, toda a tesouraria PN de 31/03/2026, que é 0 no ITR de 30/06/2026. As emitidas PN caem 270.107 num passo só (13.949.369 para 13.679.262 em 28/05/2026). Os 73.210 de diferença não têm documento no PC: nem fluxo no FRE, nem aumento ou total de PN na ata (que só ratifica aumentos de 2025, já nas emitidas de 31/03/2026). Emissão no meio sem documento (E5af).', ''),
  ('008133', 'ON', '2022-09-30', 11836007): (['1050799'], 13000000, 'nao', 'cancelamento_aprovado', 'RCA de 19/01/2023 aprovou 13.000.000; as emitidas caem exatamente 13.000.000 (991.226.993 para 978.226.993, 27/01/2023) depois do aumento de 1.163.694 de 23/11/2022 (FRE 126261): 13.000.000 − 1.163.694 = 11.836.306, a queda de 11.836.007 contra o ITR de 30/09/2022 em milhares (990.063.000 contra 990.063.299). Emissão no meio; a tesouraria de 20.842.000 vai a 7.842.000 (E5af).', ''),
- ('011592', 'PN', '2020-06-30', 1442498): (['775126', '775121'], 1442900, 'sim', 'cancelamento_aprovado', 'Ata da Diretoria (775126): 2.201.300 no total; o fato relevante do mesmo dia (775121) dá as espécies: 758.400 ON, 78.500 PNA e 1.364.400 PNB; PN = 1.442.900. Mesmo ato em dois documentos, não soma de atos.', ''),
+ ('011592', 'PN', '2020-06-30', 1442498): (['775126'], 1442900, 'sim', 'cancelamento_aprovado', 'Ata da Diretoria (775126): 2.201.300 no total; o fato relevante do mesmo dia (775121) dá as espécies: 758.400 ON, 78.500 PNA e 1.364.400 PNB; PN = 1.442.900. O fato relevante 775121 fica só aqui e no trecho, porque ";" em numProtocolo é soma de atos.', ''),
  ('014460', 'ON', '2024-09-30', 15743000): (['1309819', '1317651'], 15742799, 'soma', 'cancelamento_aprovado', 'Soma de dois atos do Conselho: 6.742.799 (01/12/2024) + 9.000.000 (19/12/2024).', ''),
  ('016101', 'ON', '2014-09-30', 27492838): (['446623', '448126'], 27493039, 'soma', 'cancelamento_aprovado', 'Soma de dois atos do Conselho: 11.993.039 (18/11/2014) + 15.500.000 (03/12/2014).', ''),
  ('019917', 'ON', '2014-09-30', 10985579): (['456708'], 12684458, 'nao', 'cancelamento_aprovado', 'RCA de 25/02/2015 aprovou 12.684.458; as emitidas caem exatamente 12.684.458 (160.576.164 para 147.891.706, 06/03/2015), depois dos aumentos de 558.879 (10/12/2014) e 1.140.000 (19/12/2014): 12.684.458 − 1.698.879 = 10.985.579, a queda de 2015-03. Emissão no meio (E5af).', ''),
@@ -161,11 +161,12 @@ for r in saida:
     if False:
         tx = T['556382']; i = tx.find('aprovaram o cancelamento das ações existentes em tesouraria'); j = tx.find('dividido em 20.838.874')
         r['trecho_literal'] = tx[i:i + 59] + ' ... ' + re.sub(r'\s*\([^)]*\)', '', tx[j:j + 420])[:150].strip()
-# formato para a regra: quantidades em inteiros sem separador; id do FRE sem prefixo (documento_tipo já diz FRE)
+    if ps[0] == '775126' and r['especie'] == 'PN':
+        tx = T['775121']; i = tx.find('(ii) 78.500'); r['trecho_literal'] = r['trecho_literal'] + ' | 775121: ' + re.sub(r'\s*\([^)]*\)', '', tx[i:i + 400])[:120].strip()
+# formato para a regra: quantidades em inteiros sem separador; o id do FRE fica com o prefixo FRE:, como no CSV do PR 136
 for r in saida:
     for k in ('quantidade_cancelada', 'quantidade_no_ato'):
         r[k] = r[k].replace('.', '')
-    r['numProtocolo'] = r['numProtocolo'].replace('FRE:', '')
 COLS = ['company_id', 'especie', 'ref_tesouraria', 'quantidade_cancelada', 'quantidade_no_ato', 'confere', 'efeito', 'documento_tipo', 'documento_titulo', 'documento_data_entrega',
         'numProtocolo', 'url', 'sha256', 'trecho_literal', 'observacao']
 with open(D + '/cancelamentos_curados_proposta.csv', 'w', encoding='utf-8', newline='') as f:

@@ -1,12 +1,12 @@
 """E5af: prova da chave TESOURARIA_SEM_O_CANCELADO (PR 136 8994b61e) contra a E5ac2 (PR 134 f0bd8150), que só difere por ela.
 Itens 1 a 4 do pedido: linhas que mudam, contra o universo da E5ad, conferências e linhas com tesouraria_queda_sem_ato.
-Uso: e5af_comparar.py <pacote_e5ac2> <pacote_e5af> <cancelamentos_curados.csv> <e5ad_saidas> <saida> <casos_sem_arquivo.csv da E5ae>
+Uso: e5af_comparar.py <pacote_e5ac2> <pacote_e5af> <cancelamentos_curados.csv> <e5ad_saidas> <saida> <casos_sem_arquivo.csv da E5ae> <cancelamentos_curados_proposta.csv da E5ae>
 Sem as emitidas do documento da tesouraria no pacote (020974, 022020, 020710, 022799), a queda vem do delta da E5ad."""
 import sys, os
 import polars as pl
 sys.stdout.reconfigure(encoding='utf-8'); pl.Config.set_tbl_rows(200); pl.Config.set_tbl_cols(30); pl.Config.set_tbl_width_chars(250); pl.Config.set_fmt_str_lengths(60)
 c = pl.col
-PA, PB, CUR, E5AD, OUT, SEMARQ = sys.argv[1:7]
+PA, PB, CUR, E5AD, OUT, SEMARQ, PROP = sys.argv[1:8]
 os.makedirs(OUT, exist_ok=True)
 K = ['company_id', 'ano_mes', 'finalidade']
 ler = lambda p: pl.read_parquet(p + '/dados/capitalizacao_documental.parquet')
@@ -27,7 +27,11 @@ for col in COM:
     dif.append((~ig).alias('dif__' + col))
 J = J.with_columns(dif)
 cont = sorted([(col, J['dif__' + col].sum()) for col in COM if J['dif__' + col].sum() > 0], key=lambda t: -t[1])
-print('colunas que mudam (linhas):', cont)
+print('colunas que mudam (linhas):')
+for col, n in cont:
+    print(f'   {col}: {n}')
+DIFQ = J.filter(pl.any_horizontal([c('dif__' + col) for col in COM])).select(K)
+print('linhas (chave) com qualquer coluna comum diferente:', DIFQ.height)
 ESP = ('ON', 'PN')
 # emitidas do próprio documento da tesouraria, levadas à base de d pelos eventos de ações (mesma conta da E5ad)
 EM = pl.read_parquet(PB + '/dados/acoes_docs_emitidas.parquet').select('company_id', 'especie', c('doc_id').cast(pl.Utf8), 'data_ref', 'emitidas') \
@@ -97,6 +101,9 @@ fz.write_csv(OUT + '/e5af_faltam.csv'); print(fz)
 sob = M.filter(~c('esperada'))
 sob.select(col1).write_csv(OUT + '/e5af_sobram.csv')
 print('marcadas/mudadas fora das 146+6:', sob.height); print(sob.select('company_id', 'especie', 'finalidade', 'ano_mes', 'muda', 'marca_sem_o_cancelado', 'caso', 'classe', 'tes_ref', 'documento', 'queda_emitidas', 'q_csv_d'))
+EXPK = pl.concat([U.select('company_id', 'finalidade', 'ano_mes'), M.filter(c('company_id') == 'BR_CVM_021130').select('company_id', 'finalidade', 'ano_mes')]).unique()
+foraK = DIFQ.join(EXPK, on=['company_id', 'finalidade', 'ano_mes'], how='anti')
+print('linhas (chave) com qualquer coluna diferente fora das 146+6:', foraK.height); print(foraK)
 r21 = M.filter(c('company_id') == 'BR_CVM_021130')
 print('021130:', r21.height, r21.select('especie', 'finalidade', 'ano_mes', 'caso', 'documento').rows())
 # 3) conferências
@@ -132,9 +139,20 @@ ip = ip.group_by('company_id', 'tes_ref').agg(pl.len().alias('atos_no_indice'), 
 sa = pl.read_csv(SEMARQ, infer_schema_length=0).select('company_id', 'especie', c('ref_tesouraria').str.to_date().alias('tes_ref'), c('situacao').alias('situacao_e5ae'),
                                                       c('atos_de_cancelamento_no_indice_ipe').alias('atos_indice_ipe_e5ae'), c('motivo').alias('motivo_e5ae'))
 G = G.join(sa, on=['company_id', 'especie', 'tes_ref'], how='left')
-G = G.join(ip, on=['company_id', 'tes_ref'], how='left').with_columns(c('atos_no_indice').fill_null(0),
+G = G.join(ip, on=['company_id', 'tes_ref'], how='left').with_columns(c('atos_no_indice').fill_null(0).alias('atos_no_cache_f_ipe'),
                                                                       companhia_no_cache_ipe=c('company_id').is_in(IP['company_id'].unique().implode())).sort('company_id', 'especie', 'tes_ref')
+G.write_csv(OUT + '/e5af_queda_sem_ato.csv')
+G = G.with_columns(atos_no_indice=pl.max_horizontal(c('atos_no_cache_f_ipe'), c('atos_indice_ipe_e5ae').fill_null('').str.count_matches(r'(^|\|\| )\d{6,} ')))
 G.write_csv(OUT + '/e5af_queda_sem_ato.csv')
 print('linhas×espécie:', Q.height, '| grupos:', G.height, '| com ato no índice:', G.filter(c('atos_no_indice') > 0).height)
 print(G.drop('atos', 'atos_indice_ipe_e5ae', 'motivo_e5ae')); print(G.select('company_id', 'atos_indice_ipe_e5ae', 'motivo_e5ae').rows())
 X.select(col1).write_parquet(OUT + '/e5af_x.parquet')
+
+# CSV da E5ae contra o do PR 136 (quantidade do ato e documento)
+print('\n### CSV da E5ae contra o do PR')
+a_ = pl.read_csv(PROP, infer_schema_length=0).group_by('company_id', 'especie', 'ref_tesouraria').agg(c('quantidade_no_ato').unique().str.join('/'), c('numProtocolo').unique().str.join('/'))
+b_ = pl.read_csv(CUR, infer_schema_length=0).select('company_id', 'especie', 'ref_tesouraria', c('quantidade_cancelada').alias('q_pr'), c('numProtocolo').alias('doc_pr'))
+j_ = a_.join(b_, on=['company_id', 'especie', 'ref_tesouraria'], how='full', coalesce=True)
+d_ = j_.filter(c('q_pr').is_null() | c('quantidade_no_ato').is_null() | (c('q_pr') != c('quantidade_no_ato')) | (c('doc_pr') != c('numProtocolo')))
+print('chaves:', a_.height, 'na E5ae,', b_.height, 'no PR | diferentes:', d_.height); print(d_)
+d_.write_csv(OUT + '/e5af_csv_e5ae_contra_pr.csv')
