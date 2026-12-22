@@ -960,6 +960,45 @@ def test_e04_tesouraria_da_serie_das_emitidas(tmp_path, monkeypatch):
     assert regra(fre, t1, [itr1, fre], [t2], conv=[(D("2021-06-10"), "PN", "ON", 1.0, None, None)]) is None
 
 
+def test_e04_tesouraria_sem_o_cancelado(tmp_path, monkeypatch):
+    """Chave TESOURARIA_SEM_O_CANCELADO (E5ad): cancelamento provado por ato, seguido de recompra. A tesouraria antiga perde a queda das emitidas; sem ato, só a marca."""
+    _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"TESOURARIA_SEM_O_CANCELADO": True})
+    e04 = _modulo("e04_pacote", (PASTA / "etapas" / "e04_capitalizacao.py").read_text("utf8"), PASTA / "etapas" / "e04_capitalizacao.py")
+    D = date.fromisoformat
+    d, a = D("2021-05-28"), D("2021-05-31")
+
+    def doc(id_, ref, q):
+        return {"doc_id": id_, "ref": D(ref), "ref_sel": D(ref), "pub": D(ref), "q": q, "tipo": "ITR", "versao": 1, "descartado": False}
+
+    def regra(anc_q, tes_q, curados, eventos=()):
+        em = e04.MQ.Empresa(list(eventos), [], [], [], [])
+        itr, fre, ta = doc("i", "2021-03-31", 1000e6), doc("f", "2021-05-28", anc_q), doc("i", "2021-03-31", tes_q)
+        q, c = e04.tesouraria_sem_o_cancelado(em, "ON", anc_q, fre, ta, [itr, fre], curados, a, d)
+        return (round(q) if q is not None else None), (c["doc"] if isinstance(c, dict) else c)
+
+    def ato(q, ref="2021-03-31", doc_="ato", entrega="2021-05-10"):
+        return {"ref": D(ref), "q": q, "doc": doc_, "entrega": D(entrega)}
+    assert regra(960e6, 50e6, [ato(40e6)]) == (10e6, "ato")
+    # a quantidade do ato bate a 0,5%; a tesouraria cai o mesmo que as emitidas, e a circulação é a do documento da tesouraria (950 mi)
+    assert regra(960e6, 50e6, [ato(40.1e6)]) == (10e6, "ato")
+    # ato maior que a queda: a companhia emitiu ações no meio (020931 2013-10), e sai da tesouraria a quantidade do ato, se já entregue e se cabe nela
+    assert regra(960e6, 50e6, [ato(45e6)]) == (5e6, "ato")
+    assert regra(960e6, 50e6, [ato(45e6, entrega="2021-06-10")]) == regra(960e6, 50e6, [ato(60e6)]) == (None, "sem_ato")
+    # soma de dois atos (014460, 016101): só vale igual à queda; com só o primeiro cancelamento nas emitidas, tiraria demais
+    assert regra(960e6, 50e6, [ato(45e6, doc_="1;2")]) == (None, "sem_ato") and regra(960e6, 50e6, [ato(40e6, doc_="1;2")]) == (10e6, "1;2")
+    # ato menor que a queda não a explica
+    assert regra(960e6, 50e6, [ato(35e6)]) == (None, "sem_ato")
+    # sem ato, ou com o ato de outra posição de tesouraria: fica como está, com a marca
+    assert regra(960e6, 50e6, []) == regra(960e6, 50e6, [ato(40e6, ref="2020-12-31")]) == (None, "sem_ato")
+    # dois cancelamentos sobre a mesma posição: vale o total que bate com a queda
+    assert regra(960e6, 50e6, [ato(15e6, doc_="so_o_primeiro"), ato(40e6, doc_="os_dois"), ato(45e6, doc_="maior")]) == (10e6, "os_dois")
+    # queda um pouco acima da tesouraria (arredondamento) não a deixa negativa; queda que não cabe nela, aumento ou diferença de até 1% não são cancelamento de tesouraria
+    assert regra(960e6, 39.9e6, [ato(40e6)]) == (0, "ato")
+    assert regra(960e6, 30e6, [ato(40e6)]) == regra(1040e6, 50e6, [ato(40e6)]) == regra(992e6, 50e6, [ato(8e6)]) == (None, None)
+    # desdobramento de 2 para 1 entre a tesouraria e a linha: o curado está na base da referência da tesouraria, e a posição devolvida também
+    assert regra(1920e6, 50e6, [ato(40e6)], [(D("2021-04-15"), "ON", 2.0, D("2021-04-10"))]) == (10e6, "ato")
+
+
 def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     """Cartão de 20/12/2026 ("Fora se o seguinte desmente"): o FRE que muda a quantidade e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois,
     que repete a antiga, fica fora com a data da prova; os outros casos não mudam."""
@@ -1461,6 +1500,27 @@ def test_fluxos_curados_da_2_25():
         assert (date.fromisoformat(r["data_fluxo"]) - date.fromisoformat(r["documento_data_entrega"])).days <= 20, r["company_id"]
         assert bool(r["total_depois_especie"]) == bool(r["trecho_total"]) and (not r["total_depois_especie"] or float(r["total_depois_especie"]) > q), r["company_id"]
         assert r["efeito"] in ("confere", "substitui") and (abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] == "BR_CVM_004146", r["company_id"]
+        assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["company_id"]
+
+
+def test_cancelamentos_curados_da_2_25():
+    """Cada linha tem documento (com sha256, ou o id do FRE) e trecho, e a quantidade está no trecho (soma de atos: a soma das partes); uma linha por companhia, espécie e tesouraria."""
+    v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
+    assert v25["cancelamentos_curados"] == "versionado/insumos/ff3/cancelamentos_curados_2_25.csv" and "cancelamentos_curados" not in v24
+    linhas = list(csv.DictReader((ROOT / v25["cancelamentos_curados"]).read_text("utf8").splitlines()))
+    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 61
+    for r in linhas:
+        q = int(r["quantidade_cancelada"])
+        assert q > 0 and r["especie"] in ("ON", "PN") and r["trecho_literal"], r["company_id"]
+        if r["efeito"] == "cancelamento_aprovado":
+            assert all(re.fullmatch(r"[0-9a-f]{64}", h) for h in r["sha256"].split(";")) and len(r["sha256"].split(";")) == len(r["numProtocolo"].split(";")), r["company_id"]
+        else:       # lido nas tabelas do FRE, sem PDF: o documento é o id do FRE
+            assert re.fullmatch(r"FRE:\d+", r["numProtocolo"]) and not r["sha256"], r["company_id"]
+        assert date.fromisoformat(r["documento_data_entrega"]) > date.fromisoformat(r["ref_tesouraria"]), r["company_id"]
+        assert r["efeito"] in ("cancelamento_aprovado", "movimentacao_fre", "reducao_fre", "item_15_1_fre"), r["company_id"]
+        nums = [int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])] + [int(float(x)) for x in re.findall(r"\d{6,}\.0", r["trecho_literal"])]
+        # 011592 (PNA + PNB) e 020745 (base antes da bonificação): a conta está na observação
+        assert q in nums or sum(nums) == q or f"{q:,}".replace(",", ".") in r["observacao"] or r["company_id"] == "BR_CVM_011592", (r["company_id"], q, nums)
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["company_id"]
 
 

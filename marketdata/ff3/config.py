@@ -80,7 +80,10 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "TESOURARIA_ITEM_15_1_CONFIRMA": bool,
           # fase E (E5ac; cartão do pesquisador de 21/12/2026 23:48 UTC, 011312), e04: emitidas e tesouraria de documentos diferentes, e a posição seguinte prova que a
           # tesouraria estava defasada (muda o mesmo que as emitidas mudaram): vale a posição seguinte, com a data da prova
-          "TESOURARIA_DA_SERIE_DAS_EMITIDAS": bool}
+          "TESOURARIA_DA_SERIE_DAS_EMITIDAS": bool,
+          # fase E (E5ad; cartão do pesquisador de 22/12/2026 01:08 UTC, "Corrigir com ato ou prova"), e04: cancelamento de ações em tesouraria seguido de recompra; a
+          # tesouraria antiga perde a queda das emitidas quando um ato ou FRE lido (cancelamentos_curados) prova o cancelamento
+          "TESOURARIA_SEM_O_CANCELADO": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")
@@ -140,6 +143,8 @@ class Config:
             out["descartes_curados"] = str(self.do_projeto(d["descartes_curados"]))
         if d.get("eventos_data_ex"):       # data ex, escrita em documento da época, dos eventos de ações que só o FRE 17.3 registra: curado e versionado no checkout
             out["eventos_data_ex"] = str(self.do_projeto(d["eventos_data_ex"]))
+        if d.get("cancelamentos_curados"):  # fase E (E5ad): cancelamentos de ações em tesouraria provados por ato ou FRE, curados e versionados no checkout
+            out["cancelamentos_curados"] = str(self.do_projeto(d["cancelamentos_curados"]))
         if d.get("documentos_extra"):      # fase E (E5t/E5u): pasta de ITR/DFP baixados do RAD fora das fontes do FF3 (docs/<código>_<data>_<ITR|DFP>_<ID>.zip), declarados arquivo a arquivo
             out["documentos_extra"] = str(self.caminho(d["documentos_extra"]))
         for chave in ("constantes", "constantes_camada", "datados"):
