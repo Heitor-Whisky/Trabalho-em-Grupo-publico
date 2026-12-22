@@ -96,9 +96,21 @@ São 5 linhas, todas com `campos` = `tesouraria`:
 - A ata não escreve o crédito nem o primeiro pregão: "Tão logo o crédito decorrente da subscrição seja efetivado, a Companhia informará mediante Aviso aos Acionistas". O aviso seria o 1284554, de 23/09/2024, que não foi baixado.
 - **Critério da FF3:** o crédito vem antes da homologação, e a ata remete o crédito a um aviso (1283907, de 19/09, e 1284554, de 23/09). Nenhum dos dois foi lido.
 - Um aviso entregue em 23/09 não prova crédito até 30/09. Na 011312, o crédito veio 15 dias depois da homologação.
-- **Linha proposta, PROVISÓRIA** (`proposta_quantidades_curadas_2_25.csv`): `Q_016101_1283905_ON`, tipo ATA, 115.936.297, com data de referência e de entrega 2024-09-19. Segue a forma de `Q_016101_1350804_ON`.
+- **Linha proposta, PROVISÓRIA (retirada depois; ver os avisos abaixo)** (`proposta_quantidades_curadas_2_25.csv`): `Q_016101_1283905_ON`, tipo ATA, 115.936.297, com data de referência e de entrega 2024-09-19. Segue a forma de `Q_016101_1350804_ON`.
   - Vale só se os avisos 1283907 e 1284554 derem o crédito até 30/09/2024. Eles estão fora dos 6 documentos aprovados.
 - **Efeito na linha de 09/2024, se o crédito for até 30/09:** de 199.458.538,93 para 258.537.942,31 (+29,6%).
+
+### 016101, os 2 avisos aos acionistas (1283907 e 1284554), lidos depois
+
+Baixei os dois avisos depois de o Heitor responder "Baixar os 2 avisos" (22/12/2026 13:17 UTC). Os sha256 estão em `saidas/ipe_e5as_indice.csv`, e a lista está em `scripts/lista_2.csv`.
+
+- **1283907** (19/09/2024) repete a homologação: "mediante a emissão de 26.493.006 (vinte e seis milhões, quatrocentos e noventa e três mil e seis) ações". Não fala de crédito nem de negociação.
+- **1284554** (23/09/2024) repete a homologação e acrescenta o cancelamento dos pedidos condicionados ao valor máximo. Os "valores referentes às Ações Canceladas [...] serão restituídos aos respectivos investidores no dia 24 de setembro de 2024".
+  - Essa é a única data escrita, e é a da devolução do dinheiro, não a do crédito das ações novas.
+- **Conclusão:** nenhum dos três documentos (ata e dois avisos) escreve a data do crédito das 26.493.006 ON nem a do primeiro pregão com elas.
+  - Por isso, retiro a linha `Q_016101_1283905_ON` e não proponho linha.
+  - O e04 passa a contar as 115.936.297 ON em 10/2024, pelo FRE 142424, entregue em 30/10/2024. A linha de 09/2024 fica com 89.443.291.
+- A tabela `e5as_antes_depois.csv` ainda traz a linha `d_quantidade_ata` de 09/2024, mas ela não vale mais.
 
 ### 011312, aumento homologado em 28/10/2024 (1295400, 1297911, 1297917 e 1301328)
 
