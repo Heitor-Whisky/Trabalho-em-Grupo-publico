@@ -99,7 +99,7 @@ def test_comum_so_muda_caminhos(pasta):
     _datado (o caminho de pasta datada pela configuração)."""
     antes = _defs(ast.parse(_lf(FONTE / "ff3_v2_24" / ORIGEM[pasta] / "comum.py.txt").decode("utf8")))
     depois = _defs(ast.parse((PASTA / pasta / "comum.py").read_text("utf8")))
-    assert set(depois) - set(antes) == {"_datado", "_espelho"} and set(antes) <= set(depois)
+    assert set(depois) - set(antes) == {"_datado", "_espelho"} | ({"eventos_da_quantidade"} if pasta == "etapas" else set()) and set(antes) <= set(depois)
     for nome, n in antes.items():
         if nome == "_na_variante":
             continue
@@ -618,6 +618,81 @@ def test_e02_descartes_curados(tmp_path, monkeypatch):
     assert m.descartes_no_corte(dd, date(2016, 11, 9))["doc_id"].to_list() == ["2"] and m.descartes_no_corte(dd, date(2016, 11, 10))["doc_id"].to_list() == ["2", "9"]
     monkeypatch.setattr(comum, "DESCARTES_CURADOS", None)
     assert m.descartes_no_corte(dd, date(2016, 11, 9)).height == 0
+
+
+def test_e02_leituras_curadas(tmp_path, monkeypatch):
+    """Chave "leituras_curadas": a leitura do arquivo troca pela certa, em unidades ou em milhares (na mesma escala); outra quantidade fica; sem a chave, nada."""
+    m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
+
+    class Etapa:
+        def ler_csv(self, p, **k):
+            return pl.read_csv(p, **k)
+    df = pl.DataFrame({"company_id": ["A"] * 5, "doc_id": ["1", "1", "2", "3", "4"], "especie": ["ON", "PN", "ON", "ON", "PN"], "emitidas": [1361.0, 1587.0, 100.0, 7.0, 0.0]})
+    feitas = set()
+    assert m.leituras_curadas(Etapa()) == {} and m.corrigir_leituras(df, {}, feitas).equals(df)
+    arq = tmp_path / "leituras.csv"
+    _csv(arq, ["company_id", "especie", "doc_id", "quantidade_lida", "quantidade_certa"],
+         [["A", "ON", "1", "1361000", "1587000"], ["A", "PN", "1", "1587000", "1361000"], ["A", "ON", "2", "100", "350"], ["A", "ON", "3", "8", "80"], ["A", "PN", "4", "0", "5"]])
+    monkeypatch.setattr(sys.modules["comum"], "LEITURAS_CURADAS", arq)
+    lc = m.leituras_curadas(Etapa())
+    assert m.corrigir_leituras(df, lc, feitas)["emitidas"].to_list() == [1587.0, 1361.0, 350.0, 7.0, 5.0]
+    assert set(lc) - feitas == {("A", "3", "ON")}                       # a linha que não acha a quantidade para a rodada (main)
+
+
+def test_e02_fluxo_igual_ao_total_depois_do_evento(tmp_path, monkeypatch):
+    """Chave FLUXO_TOTAL_APOS_O_EVENTO (005380 05/2018): 975.000 ON com desdobramento de 10 para 1 e "aumento" de 9.750.000 no 17.2 são o mesmo evento; um aumento de
+    outra quantidade, ou longe do evento, continua aumento."""
+    D, S = date.fromisoformat, pl.String
+    cols = ("company_id", "ID_Documento", "Tipo_Subscricao", "Data_Emissao", "Data_Deliberacao", "data_entrega", "Quantidade_Total_Acoes", "Valor_Total_Emissao", "Preco_Emissao",
+            "Fator_Cotacao", "Quantidade_Acoes_Ordinarias", "Quantidade_Acoes_Preferenciais")
+    aum = pl.DataFrame([(c_, c_, "Particular", d, None, "2018-05-30", q, None, None, "Unidade", q, "0") for c_, d, q in
+                        (("A", "2018-04-30", "9750000"), ("B", "2018-04-30", "8000000"), ("C", "2017-04-30", "9750000"))], schema={k: S for k in cols}, orient="row")
+    red = pl.DataFrame(schema={k: S for k in ("company_id", "ID_Documento", "Data_Reducao", "data_entrega", "Quantidade_Acoes_Ordinarias", "Quantidade_Acoes_Preferenciais")})
+
+    class _E:
+        def ler_v2(self, nome):
+            return {"fre_aumento": aum, "fre_reducao": red}[nome]
+    led = pl.DataFrame({"company_id": list("ABC"), "especie": ["ON"] * 3, "label": ["DESDOBRAMENTO"] * 3, "data_ex": [D("2018-05-02")] * 3, "razao": [10.0] * 3, "evento_id": list("abc")})
+    emit = pl.DataFrame({"company_id": list("ABC"), "especie": ["ON"] * 3, "data_ref": [D("2016-12-31")] * 3, "emitidas": [975000.0] * 3, "descartado_por_inconsistencia": [False] * 3})
+    for ligada in (True, False):
+        pac = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {"FLUXO_TOTAL_APOS_O_EVENTO": ligada})
+        fl = pac.fluxos(_E(), led, emit).filter(pl.col("especie") == "ON").sort("company_id")
+        assert fl["duplicata_de_bonificacao"].to_list() == [ligada, False, False] and fl["evento_duplicado"].to_list() == ["a" if ligada else None, None, None]
+
+
+def test_eventos_da_quantidade(tmp_path, monkeypatch):
+    """Arquivo "eventos_sem_quantidade" (006173 07/2011): sai do cálculo das ações emitidas o evento que não muda o total da companhia; linha do arquivo sem o evento no
+    razão para a rodada."""
+    D = date.fromisoformat
+    _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
+    comum = sys.modules["comum"]
+    comp = pl.DataFrame([("C", "ON", D("2018-11-20"), 0.5), ("C", "UNT", D("2018-11-21"), 0.1), ("D", "ON", D("2018-11-20"), 0.1)],
+                        schema=["company_id", "classe", "data_ex", "razao_composta"], orient="row")
+    assert comum.eventos_da_quantidade(comp).equals(comp)
+    arq = tmp_path / "sem.csv"
+    monkeypatch.setattr(comum, "EVENTOS_SEM_QUANTIDADE", arq)
+    _csv(arq, ["company_id", "classe", "data_ex"], [["C", "ON", "2018-11-20"]])
+    assert comum.eventos_da_quantidade(comp).height == comp.height - 1
+    _csv(arq, ["company_id", "classe", "data_ex"], [["C", "ON", "2018-11-22"]])
+    with pytest.raises(SystemExit, match="sem o evento no razão"):
+        comum.eventos_da_quantidade(comp)
+
+
+def test_e04_conversao_desmentida_e_leitura_corrigida(tmp_path, monkeypatch):
+    """CONVERSAO_DESMENTIDA_PELO_BALANCO (008818: MMAQ3 e MMAQ4 em 27/12/2024): a conversão inferida cai com o primeiro balanço que ainda traz a espécie de origem, e a data
+    é a entrega dele; balanço sem a espécie, ou a mais de 400 dias, não a desmente. Leitura corrigida: a prova só marca a linha de antes dela."""
+    m, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    doc = lambda tipo, ref, pub, q, fora=False: {"tipo": tipo, "ref_doc": D(ref), "pub_versao": D(pub), "q": q, "descartado": fora}
+    v, antes, dfp = D("2024-12-27"), doc("ITR", "2024-09-30", "2024-11-14", 1000.0), doc("DFP", "2024-12-31", "2025-03-21", 1000.0)
+    f = m.prova_contra_a_conversao
+    assert f([antes, dfp], v) == D("2025-03-21")
+    assert f([antes, {**dfp, "q": 0.0}], v) is None and f([antes], v) is None and f([dfp], v) is None and f([antes, {**dfp, "descartado": True}], v) is None
+    assert f([antes, {**dfp, "tipo": "FRE"}], v) is None and f([antes, doc("DFP", "2026-12-31", "2027-03-21", 1000.0)], v) is None
+    assert f([antes, {**dfp, "q": 0.0}, doc("ITR", "2025-03-31", "2025-05-10", 1000.0)], v) is None                          # vale o primeiro balanço
+    p = {("A", "ON", "1"): D("2014-05-30")}
+    g = lambda docs, a: m.prova_da_leitura_corrigida(p, "A", docs, D(a))
+    assert g({"ON": "1"}, "2012-01-31") == D("2014-05-30") and g({"ON": 1}, "2012-01-31") == D("2014-05-30")
+    assert g({"ON": "1"}, "2014-05-30") is None and g({"PN": "1"}, "2012-01-31") is None and g({"ON": "2"}, "2012-01-31") is None
 
 
 def test_e04_marca_da_leitura_descartada(tmp_path, monkeypatch):
@@ -1570,6 +1645,21 @@ def test_descartes_curados_da_2_25():
     for r in linhas:
         assert r["especie"] in ("ON", "PN") and set(r["campos"].split(";")) <= {"emitidas", "tesouraria"} and "emitidas" in r["campos"], r["caso"]
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["motivo"] and r["evidencia_doc"] and date.fromisoformat(r["evidencia_disponivel_desde"]), r["caso"]
+
+
+def test_leituras_curadas_da_2_25():
+    """Cada leitura corrigida muda a quantidade, tem prova com sha256 e trecho (sem CPF) e não se repete nem está nos descartes; idem o evento sem quantidade; a 2.24 não lê."""
+    v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
+    assert not {"leituras_curadas", "eventos_sem_quantidade"} & set(v24)
+    ler = lambda k: list(csv.DictReader((ROOT / v25[k]).read_text("utf8").splitlines()))
+    linhas, chave = ler("leituras_curadas"), lambda r: (r["company_id"], r["doc_id"], r["especie"])
+    assert len(linhas) >= 38 and len({chave(r) for r in linhas}) == len({r["caso"] for r in linhas}) == len(linhas)
+    assert not {chave(r) for r in linhas} & {chave(r) for r in ler("descartes_curados")}
+    for r in linhas:
+        assert r["especie"] in ("ON", "PN") and int(r["quantidade_certa"]) > 0 and int(r["quantidade_lida"]) != int(r["quantidade_certa"]), r["caso"]
+    for r in linhas + ler("eventos_sem_quantidade"):
+        assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and r["trecho_literal"] and r["motivo"] and r["evidencia_doc"] and date.fromisoformat(r["evidencia_disponivel_desde"])
+        assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["nota"])
 
 
 def test_fluxos_curados_da_2_25():

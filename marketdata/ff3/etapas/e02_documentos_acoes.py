@@ -1142,9 +1142,34 @@ def descartes_sem_documento(emit):
     return c.join(emit.select("company_id", pl.col("doc_id").cast(pl.String), "especie").unique(), on=["company_id", "doc_id", "especie"], how="anti").rows()
 
 
+def leituras_curadas(E):
+    """marketdata (chave "leituras_curadas"): quantidade que o próprio documento, ou outro da época, prova estar escrita de outro jeito (quadro em milhares, ON e PN
+    trocadas, só um dos blocos do 17.1): {(company_id, doc_id, especie): (lida, certa)}. Com a quantidade certa provada, a leitura é corrigida em vez de descartada."""
+    from comum import LEITURAS_CURADAS as _LC
+    if _LC is None:
+        return {}
+    return {(r["company_id"], r["doc_id"], r["especie"]): (float(r["quantidade_lida"]), float(r["quantidade_certa"])) for r in E.ler_csv(_LC, infer_schema_length=0).iter_rows(named=True)}
+
+
+def corrigir_leituras(df, lc, feitas):
+    """Troca em df (leituras de FRE ou de ITR/DFP antes da escala) a quantidade lida pela certa. A lida tem de ser a do arquivo, em unidades ou em milhares (a certa entra
+    na mesma escala, e a regra da escala segue valendo); outra quantidade fica como está. feitas recebe as chaves corrigidas."""
+    if not lc:
+        return df
+    q = df["emitidas"].to_list()
+    for i, k in enumerate(zip(df["company_id"].to_list(), df["doc_id"].cast(pl.String).to_list(), df["especie"].to_list())):
+        if k in lc and q[i] is not None:
+            for esc in (1.0, 1000.0):
+                if q[i] * esc == lc[k][0]:
+                    q[i] = lc[k][1] / esc
+                    feitas.add(k)
+                    break
+    return df.with_columns(pl.Series("emitidas", q, dtype=df.schema["emitidas"]))
+
+
 def eventos_especie(E):
     led = E.ler_dado("eventos_ledger")
-    comp = E.ler_dado("eventos_composicao").with_columns(pl.when(pl.col("classe") == "ON").then(pl.lit("ON")).otherwise(pl.lit("PN")).alias("especie"))
+    comp = _cm_b2.eventos_da_quantidade(E.ler_dado("eventos_composicao")).with_columns(pl.when(pl.col("classe") == "ON").then(pl.lit("ON")).otherwise(pl.lit("PN")).alias("especie"))
     # razão da ESPÉCIE na data: composta por classe; classes PN simultâneas (PNA, PNB) NÃO se multiplicam: usa-se a média das razões compostas das classes com evento na data
     # (exata quando as razões coincidem, o caso dos dados; o motor de e03 trata cada classe separadamente)
     return comp.group_by("company_id", "especie", "data_ex").agg(pl.col("razao_composta").sort().mean().alias("razao")).sort("data_ex"), led
@@ -2403,6 +2428,13 @@ def fluxos(E, led, emit, corte=None):
     bon = led.filter(pl.col("label") == "BONIFICACAO").select("company_id", "especie", pl.col("data_ex").alias("d_ex"), pl.col("razao").alias("r_led"), pl.col("evento_id"))
     m = a.with_columns(pl.int_range(pl.len()).alias("_k")).join(bon, on=["company_id", "especie"], how="left").filter(
         ((pl.col("d_ex") - pl.col("data")).dt.total_days().abs() <= 200), ((pl.col("razao_implicita") / pl.col("r_led")) - 1).abs() < 0.03)
+    if _cm_b2.FLUXO_TOTAL_APOS_O_EVENTO:
+        # marketdata (005380, FRE 75517): a bonificação informada no 17.2 com o total de ações depois dela (975.000 ON x 10 = 9.750.000) no lugar das ações novas; a
+        # razão implícita fica 1 + r, a regra acima não a reconhece, e o aumento somado ao evento dava 11 x 10. Vale para bonificação e desdobramento
+        evs_ = led.filter(pl.col("razao") > 1.0).select("company_id", "especie", pl.col("data_ex").alias("d_ex"), pl.col("razao").alias("r_led"), pl.col("evento_id"))
+        t_ = a.with_columns(pl.int_range(pl.len()).alias("_k")).join(evs_, on=["company_id", "especie"], how="left").filter(
+            (pl.col("d_ex") - pl.col("data")).dt.total_days().abs() <= 60, (pl.col("delta_informado") / (pl.col("emitidas") * pl.col("r_led")) - 1).abs() <= 0.005)
+        m = pl.concat([m, t_.select(m.columns)], how="vertical_relaxed")
     dup = m.sort("_k", (pl.col("d_ex") - pl.col("data")).dt.total_days().abs()).unique("_k", keep="first").select("_k", pl.col("evento_id").alias("evento_duplicado"))
     a = a.with_columns(pl.int_range(pl.len()).alias("_k")).join(dup, on="_k", how="left").drop("_k", "data_ref")
     a = a.with_columns(pl.col("evento_duplicado").is_not_null().alias("duplicata_de_bonificacao"), pl.lit("aumento").alias("tipo_fluxo"))
@@ -2852,6 +2884,10 @@ def main():
             fre = fre.drop("valor_capital")                             # marketdata: a coluna só serve à regra (a); desligada, as tabelas são as da 2.24
         E.extra["chaves_v2_25"] = dict(_cm.CHAVES_V2_25)                 # v2.25 (revisão, item 1): chaves e caminho do RAD no manifesto
         itr, reg_arq = _itr_completo(E)          # marketdata: dados abertos + RAD + arquivados (T2.1), uma vez por rodada
+        lc_, feitas_ = leituras_curadas(E), set()
+        fre, itr = corrigir_leituras(fre, lc_, feitas_), corrigir_leituras(itr, lc_, feitas_)
+        if sobra_ := sorted(set(lc_) - feitas_):
+            raise SystemExit(f"leituras_curadas: linha sem a leitura correspondente nos documentos: {sobra_}")
         itr_bruto = itr
         # v2.13 (V2): árbitro interno da escala, avaliado com TODOS os documentos (critério de adoção pré-registrado: troca decidida); a decisão de adoção é uma escolha de
         # regra (não informação datada) e vale para todos os critérios

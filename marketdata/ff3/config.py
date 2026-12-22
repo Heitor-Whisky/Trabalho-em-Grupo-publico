@@ -41,6 +41,9 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "FRE_SO_O_AUMENTO": bool,
           # marketdata (leitura O1 de 22/12/2026; 017973, 021636), e02: o mesmo, provado pelo próprio FRE (17.1 a 17.4), sem esperar o ITR/DFP seguinte
           "FRE_SO_O_AUMENTO_PELO_17_1": bool,
+          # marketdata (leitura dos dezembros de 22/12/2026): aumento que é o total depois da bonificação (e02, 005380)
+          # e conversão inferida pelo preço que o balanço seguinte desmente (e04, 008818)
+          "FLUXO_TOTAL_APOS_O_EVENTO": bool, "CONVERSAO_DESMENTIDA_PELO_BALANCO": bool,
           # fase E, E5v (cartão do pesquisador de 20/12/2026): a tesouraria do ITR/DFP fica na base (antes/depois do evento) das emitidas do mesmo documento
           "TESOURARIA_BASE_DAS_EMITIDAS": bool,
           # marketdata (revisão do PR 117, M3; 002437 12/2010), e02: o fluxo que junta o mesmo aumento de vários FRE fica com a data e a entrega do MESMO FRE
@@ -143,6 +146,10 @@ class Config:
             out["fluxos_curados"] = str(self.do_projeto(d["fluxos_curados"]))
         if d.get("descartes_curados"):     # leituras de documento provadamente erradas, com a data da prova: curado e versionado no checkout
             out["descartes_curados"] = str(self.do_projeto(d["descartes_curados"]))
+        if d.get("leituras_curadas"):      # leituras de documento corrigidas pela quantidade provada, com a data da prova: curado e versionado no checkout
+            out["leituras_curadas"] = str(self.do_projeto(d["leituras_curadas"]))
+        if d.get("eventos_sem_quantidade"):   # eventos que não mudam o total de ações da companhia: curado e versionado no checkout
+            out["eventos_sem_quantidade"] = str(self.do_projeto(d["eventos_sem_quantidade"]))
         if d.get("eventos_data_ex"):       # data ex, escrita em documento da época, dos eventos de ações que só o FRE 17.3 registra: curado e versionado no checkout
             out["eventos_data_ex"] = str(self.do_projeto(d["eventos_data_ex"]))
         if d.get("cancelamentos_curados"):  # fase E (E5ad): cancelamentos de ações em tesouraria provados por ato ou FRE, curados e versionados no checkout

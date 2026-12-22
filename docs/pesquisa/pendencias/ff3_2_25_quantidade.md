@@ -76,3 +76,13 @@ Leitura em `pc/parte_ff3_documentos_baixados` (privado). Entraram 71 movimentos 
 - **O ato cancela mais do que as emitidas caem** (16 linhas×espécie: 004537 PN, 008133, 019917, 020915, 020931 e 022187): sai da tesouraria a quantidade do ato, e a diferença é tratada como ações emitidas no meio. Os aumentos registrados no FRE fecham a conta em 008133, 019917, 020915, 020931 e 004537 PN 2017. Em 022187 ela fecha só pela série de emitidas, e em 004537 PN 2026 a diferença de 73.210 ações segue sem documento, com a tesouraria seguinte zerada.
 - **Prova E5af** (`pc/parte_e5af`, contra a saída da E5ac): mudam 152 linhas×espécie (146 linhas mensais, 43 companhias), exatamente as 146 não contraditas da E5ad mais as 6 da 021130. A circulação sobe de 1,1% a 9,4% (mediana de 3,4%); nenhuma linha vira NA, nenhuma tesouraria fica negativa e só a 020974 2011-09 tem prova posterior.
 - **Ficam como estão, com a marca:** 020710 e 022799, formação de 12/2018 e 12/2014 (o FRE traz cancelamento zero no exercício, e não há ato no IPE); 020362 e 024848 em 11/2026, com atos no índice (1587840; 1584151 e 1584227) ainda não baixados.
+
+## PR 137: leituras trocadas e eventos em dobro (22/12/2026)
+
+- **De onde vieram.** A varredura D3 da `_r39` comparou a formação de dezembro com o documento seguinte e deixou 18 casos suspeitos. As leituras P e Q (branch `claude/project-thread-nw6ypo` do privado, `pc/parte_ff3_leituras_p` e `parte_ff3_leituras_q`) acharam a causa de cada um.
+- **Leitura do documento (`leituras_curadas`, 38 leituras de 11 companhias):** 009083, 010472, 011231, 012572, 013765, 014109, 020028, 021636, 022284, 022365 e 025160.
+- **Evento contado duas vezes:** 005380 (`FLUXO_TOTAL_APOS_O_EVENTO`) e 006173 (`eventos_sem_quantidade`). A 021636 de 11/2018 a 05/2020 (grupamento na PN e na unit) é do PR 138 (`EVENTO_DE_CLASSE_UMA_VEZ`).
+- **Conversão que não houve:** 008818 (`CONVERSAO_DESMENTIDA_PELO_BALANCO`).
+- **Aumentos com ato:** 017973, oferta de 30/06/2011 e lote suplementar de 02/08/2011 (este pelo quadro 17.2 do FRE 11465; falta a ata 299693).
+- **Diferenças legítimas:** 011975, 016632 e 014133. A PN da 006173 fica NA de 11/2011 a 02/2012, por tesouraria sem posição confirmada.
+- **Abertos antes de a 2.25 valer:** 008672 (FRE 110904, já depois do desdobramento ainda não ex), 009989 (12/2014 a 05/2020), 019100 e 027740 (formações NA por falta do ato).
