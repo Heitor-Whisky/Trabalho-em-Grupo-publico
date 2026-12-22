@@ -1946,6 +1946,8 @@ def test_eventos_fora_do_razao_que_alcancam_linha():
     fora = efr.fora_do_razao(ev, desc)
     x = efr.linhas_alcancadas(fora, cap)
     assert fora.height == 3 and x.select("company_id", "ano_mes", "posicao", "valor_com_evento").rows() == [("A", "2020-10", "emitidas", 50.0), ("B", "2020-02", "emitidas", pytest.approx(113.0))]
+    razao = pl.DataFrame({"company_id": ["A", "A", "B"], "classe": ["ON", "PNA", "ON"], "data_ex": [D("2020-11-16"), D("2022-01-03"), D("2020-01-02")], "razao": [0.5, 0.5, 2.0]})
+    assert efr.sem_os_do_razao(fora, razao).select("company_id", "classe").sort("company_id").rows() == [("A", "PN"), ("B", "ON")]     # outra data e outra razão ficam
     lidos = pl.DataFrame({"company_id": ["A", "B"], "data_aprovacao_fre": ["2020-10-13", "2020-01-01"], "razao": ["0.5", "2"]})
     assert efr.nao_lidas(x, lidos)["company_id"].to_list() == ["B"]                            # outra razão na mesma data não vale como leitura
     lista = list(csv.DictReader((ROOT / "versionado/insumos/ff3/eventos_fora_do_razao_lidos_2_25.csv").read_text("utf8").splitlines()))

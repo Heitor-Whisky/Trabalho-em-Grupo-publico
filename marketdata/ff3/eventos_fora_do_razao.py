@@ -3,7 +3,7 @@
 O v2_05 procura a data ex pelo salto de preço. O evento aprovado antes do primeiro pregão, ou num dia sem negócio, não tem salto e sai do razão (status "ex_nao_localizado"); o de razão
 quebrada é descartado. Isso só importa quando a linha usa uma posição de antes do evento (emitidas ou tesouraria, referência anterior à aprovação) numa data igual ou posterior a ele: a
 quantidade pode estar na base antiga (025500, 02/2021: 18.339.103.855 ON, com 41.176.470 depois do grupamento). Não há regra geral que corrija, porque o formulário às vezes já escreve a posição
-na base nova (026034). Cada caso é lido: ou entra em `eventos_data_ex`, ou fica na lista de lidos, com a causa. Evento que alcança linha e não está em nenhum dos dois é erro.
+na base nova (026034). O mesmo evento pode estar no razão por outra fonte (B3 ou curadoria), com outra data: a projeção já o aplica, e ele sai do controle. Cada caso que sobra é lido: ou entra em `eventos_data_ex`, ou fica na lista de lidos, com a causa. Evento que alcança linha e não está em nenhum dos dois é erro.
 
     python -m marketdata.ff3.eventos_fora_do_razao <pasta dados da camada> <pasta dados da cadeia> <lista de lidos> <saida.csv>
 """
@@ -15,6 +15,8 @@ from pathlib import Path
 import polars as pl
 
 TOL_RAZAO = 0.01
+DIAS_ATE_A_DATA_EX = 365  # da aprovação à data ex do mesmo evento no razão
+DIAS_ANTES_DA_APROVACAO = 31  # o FRE às vezes traz a data da ratificação, posterior à data ex
 CHAVE = ["company_id", "data_aprovacao", "classe"]
 
 
@@ -24,6 +26,16 @@ def fora_do_razao(eventos: pl.DataFrame, descartados: pl.DataFrame) -> pl.DataFr
     return pl.concat([eventos.filter(pl.col("status") == "ex_nao_localizado").select(*col, pl.lit("ex_nao_localizado").alias("situacao")),
                       descartados.filter(pl.col("motivo") == "razao_quebrada").select(*col, pl.lit("razao_quebrada").alias("situacao"))]) \
         .filter(pl.col("razao") > 0, pl.col("data_aprovacao").is_not_null()).unique()
+
+
+def sem_os_do_razao(ev: pl.DataFrame, razao: pl.DataFrame) -> pl.DataFrame:
+    """Tira o evento que está no razão por outra fonte: mesma companhia e espécie, razão igual (1%) e data ex perto da aprovação."""
+    esp = pl.when(pl.col("classe") == "ON").then(pl.lit("ON")).otherwise(pl.lit("PN")).alias("_esp")
+    r = razao.select("company_id", esp, pl.col("data_ex").alias("_dx"), pl.col("razao").alias("_rz"))
+    x = ev.with_row_index("_k").with_columns(esp)
+    dias = (pl.col("_dx") - pl.col("data_aprovacao")).dt.total_days()
+    la = x.join(r, on=["company_id", "_esp"], how="inner").filter((pl.col("razao") / pl.col("_rz")).log().abs() < TOL_RAZAO, dias.is_between(-DIAS_ANTES_DA_APROVACAO, DIAS_ATE_A_DATA_EX))
+    return x.join(la.select("_k").unique(), on="_k", how="anti", maintain_order="left").drop("_k", "_esp")
 
 
 def linhas_alcancadas(ev: pl.DataFrame, cap: pl.DataFrame) -> pl.DataFrame:
@@ -49,10 +61,12 @@ def nao_lidas(linhas: pl.DataFrame, lidos: pl.DataFrame) -> pl.DataFrame:
 def main(argv: list[str]) -> int:
     camada, cadeia, lidos, saida = (Path(a) for a in argv)
     ev = fora_do_razao(pl.read_parquet(camada / "eventos.parquet"), pl.read_parquet(camada / "eventos_fre_descartados.parquet"))
+    todos = ev.height
+    ev = sem_os_do_razao(ev, pl.read_parquet(cadeia / "eventos_ledger.parquet"))
     linhas = linhas_alcancadas(ev, pl.read_parquet(cadeia / "capitalizacao_documental.parquet"))
     falta = nao_lidas(linhas, pl.read_csv(lidos, infer_schema_length=0))
     falta.write_csv(saida)
-    print(f"eventos fora do razão: {ev.height}; alcançam {linhas.height} linhas de {linhas['company_id'].n_unique()} companhias; sem leitura: {falta.height} linhas de {falta['company_id'].n_unique()}")
+    print(f"eventos fora do razão: {ev.height} (outros {todos - ev.height} estão nele por outra fonte); alcançam {linhas.height} linhas de {linhas['company_id'].n_unique()} companhias; sem leitura: {falta.height} linhas de {falta['company_id'].n_unique()}")
     return 1 if falta.height else 0
 
 
