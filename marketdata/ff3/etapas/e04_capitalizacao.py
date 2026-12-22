@@ -126,9 +126,17 @@ def prova_contra_a_conversao(origem, destino, vigencia, fator=lambda d1, d2: 1.0
 
 def prova_da_mudanca_sem_data(quant, d, a):
     """marketdata ("quantidades_curadas"): o total escrito numa ata pode já valer antes dela, desde a data em que a mudança ficou possível (009989: subscrição encerrada em
-    21/09/2015, total novo só na proposta de 15/12/2015, homologação sem data lida). Na linha entre as duas, devolve a entrega da ata e o total (ON mais PN) que ela traz.
+    21/09/2015, total novo só na proposta de 15/12/2015, homologação sem data lida). Na linha entre as duas, devolve a entrega da ata, o total (ON mais PN) que ela traz e a referência.
     quant: [(desde, ref, entrega, total)]; vale a ata mais próxima da linha."""
-    return min(((r, e, t) for s, r, e, t in quant if s <= d < r and e > a), default=(None, None, None))[1:]
+    r_, e_, t_ = min(((r, e, t) for s, r, e, t in quant if s <= d < r and e > a), default=(None, None, None))
+    return e_, t_, r_
+
+
+def razao_da_mudanca_sem_data(total, emitidas, eventos, d, ref):
+    """Quantas vezes o total da ata (referência ref) difere do da linha (data d), para mais ou para menos, na mesma base: as emitidas de cada espécie ({"ON": q, "PN": q})
+    são levadas à base da ata pelos eventos de ações com data ex entre as duas, um por data. eventos: [(data ex, classe, razão, ...)]. None sem quantidade na linha."""
+    base = sum((q or 0.0) * math.prod({e_[0]: e_[2] for e_ in eventos if e_[2] and d < e_[0] <= ref and MQ.especie_da_classe(e_[1]) == esp}.values()) for esp, q in emitidas.items())
+    return max(total / base, base / total) if total > 0 and base > 0 else None
 
 
 def prova_da_leitura_corrigida(provas, ent, docs, a):
@@ -1734,14 +1742,14 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 if fora_:
                     row["me_documental"], conhecido = None, False
             if CONTEMP and _cm0.QUANTIDADES_CURADAS is not None:
-                pq_, tq_ = prova_da_mudanca_sem_data(QUANT_D.get(ent, ()), d, a)
+                pq_, tq_, rq_ = prova_da_mudanca_sem_data(QUANT_D.get(ent, ()), d, a)
                 row["mudanca_sem_data_data_prova"], row["mudanca_sem_data_prova_posterior"] = pq_, pq_ is not None
                 if pq_ is not None:
                     row["quantidade_comprovada_completa"] = False
                     # mesmo limite do MOVIMENTO_SEM_DOCUMENTO_NA (cartão de 21/12/2026 23:18 UTC): total escrito mais de 20% diferente do da linha, sem data nem divisão provadas
-                    em_ = (row.get("emitidas_ON") or 0.0) + (row.get("emitidas_PN") or 0.0)
-                    if _cm0.MOVIMENTO_SEM_DOCUMENTO_NA and conhecido and em_ > 0 and max(tq_ / em_, em_ / tq_) > 1 + LIMITE_MOVIMENTO_SEM_DOCUMENTO:
-                        row["movimento_sem_documento_razao"], row["movimento_sem_documento_data_prova"] = max(tq_ / em_, em_ / tq_), pq_
+                    rz_ = razao_da_mudanca_sem_data(tq_, {e_: row.get(f"emitidas_{e_}") for e_ in ("ON", "PN")}, eventos.get(ent, []), d, rq_)
+                    if _cm0.MOVIMENTO_SEM_DOCUMENTO_NA and conhecido and rz_ is not None and rz_ > 1 + LIMITE_MOVIMENTO_SEM_DOCUMENTO:
+                        row["movimento_sem_documento_razao"], row["movimento_sem_documento_data_prova"] = rz_, pq_
                         row["movimento_sem_documento_valor_retirado"], row["causa_sem_valor"] = row["me_documental"], "mudanca_de_capital_sem_data_ou_divisao_provada"
                         row["me_documental"], conhecido = None, False
             row["classe_sem_preco_valida"] = sem_preco

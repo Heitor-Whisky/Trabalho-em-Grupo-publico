@@ -721,9 +721,16 @@ def test_e04_conversao_desmentida_e_leitura_corrigida(tmp_path, monkeypatch):
     p = {("A", "ON", "1"): D("2014-05-30")}
     q = [(D("2015-09-21"), D("2015-12-15"), D("2015-12-15"), 1353832578.0), (D("2014-03-28"), D("2014-12-02"), D("2014-12-02"), 1142129842.0)]
     h = lambda d, a=None: m.prova_da_mudanca_sem_data(q, D(d), D(a or d))
-    nada = (None, None)
-    assert h("2015-09-30") == h("2015-11-30") == (D("2015-12-15"), 1353832578.0) and h("2015-08-31") == h("2015-12-31") == h("2015-11-30", "2015-12-31") == nada
-    assert h("2014-03-31") == h("2014-11-28") == (D("2014-12-02"), 1142129842.0) and h("2014-02-28") == h("2014-12-30") == nada
+    nada = (None, None, None)
+    assert h("2015-09-30") == h("2015-11-30") == (D("2015-12-15"), 1353832578.0, D("2015-12-15")) and h("2015-08-31") == h("2015-12-31") == h("2015-11-30", "2015-12-31") == nada
+    assert h("2014-03-31") == h("2014-11-28") == (D("2014-12-02"), 1142129842.0, D("2014-12-02")) and h("2014-02-28") == h("2014-12-30") == nada
+    # o limite de 20% compara na mesma base: 009989 em 2014 passa dele (NA), em 2015 não; com um grupamento no meio, só a mudança de capital conta
+    z = lambda total, on, pn=0.0, ev=(), d="2014-03-31", ref="2014-12-02": m.razao_da_mudanca_sem_data(total, {"ON": on, "PN": pn}, ev, D(d), D(ref))
+    lim = 1 + m.LIMITE_MOVIMENTO_SEM_DOCUMENTO
+    assert z(1142129842.0, 780863314.0, 150588206.0) > lim > z(1353832578.0, 1142129842.0) and z(100.0, 130.0) == 1.3 and z(100.0, 0.0) is None is z(100.0, None, None)
+    gr = lambda dt, *cl: [(D(dt), c, 0.1, D(dt)) for c in cl]
+    assert abs(z(100.0, 800.0, 200.0, gr("2014-06-02", "ON", "PNA", "PNB")) - 1) < 1e-9 and z(100.0, 1000.0, 0.0, gr("2014-03-31", "ON")) == 10
+    assert z(100.0, 1000.0, 0.0, gr("2014-12-03", "ON")) == 10 and abs(z(820.0, 200.0, 800.0, gr("2014-06-02", "ON")) - 1) < 1e-9
     g = lambda docs, a: m.prova_da_leitura_corrigida(p, "A", docs, D(a))
     assert g({"ON": "1"}, "2012-01-31") == D("2014-05-30") and g({"ON": 1}, "2012-01-31") == D("2014-05-30")
     assert g({"ON": "1"}, "2014-05-30") is None and g({"PN": "1"}, "2012-01-31") is None and g({"ON": "2"}, "2012-01-31") is None
