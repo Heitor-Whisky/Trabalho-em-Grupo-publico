@@ -1570,6 +1570,18 @@ def test_e04_aumento_curado_com_conversao_no_meio(tmp_path, monkeypatch):
             assert q + s_ == certo and not duv, (esp, q)
 
 
+def test_insumos_curados_tem_colunas_certas():
+    """Vírgula sem aspas num trecho deslocava as colunas: o csv.DictReader aceitava e o e02 parava na leitura (E5ak). Toda linha tem as colunas do cabeçalho, e o polars lê."""
+    import polars as pl
+    arquivos = sorted((ROOT / "versionado" / "insumos" / "ff3").glob("*.csv"))
+    assert arquivos
+    for a in arquivos:
+        with open(a, encoding="utf8", newline="") as f:
+            linhas = list(csv.reader(f))
+        assert {len(r) for r in linhas} == {len(linhas[0])}, a.name
+        assert pl.read_csv(a, infer_schema_length=0).height == len(linhas) - 1, a.name
+
+
 def test_descartes_curados_da_2_25():
     """Cada descarte tem prova com sha256 e trecho, e nenhum se repete; a 2.24 não lê o arquivo."""
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
