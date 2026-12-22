@@ -1,0 +1,6 @@
+company_id,data_ex,razao_composta,classe_par,data_ex_par,razao_par,dias_par_menos_unt,no_acumulado_da_especie
+BR_CVM_012653,2024-05-07,1.1,PN,2024-05-07,1.1,0,mesmo dia: média das razões das classes
+BR_CVM_021490,2016-04-22,1.065,PN,2016-04-29,1.0649999984113232,7,"o UNT vem antes: fica o UNT, sai o par"
+BR_CVM_021490,2023-04-18,1.04,PN,2023-04-18,1.039999998440575,0,mesmo dia: média das razões das classes
+BR_CVM_021490,2024-04-22,1.04,PN,2024-04-22,1.04,0,mesmo dia: média das razões das classes
+BR_CVM_021636,2018-11-22,0.1,PN,2018-11-22,0.10000343166418629,0,mesmo dia: média das razões das classes

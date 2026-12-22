@@ -43,3 +43,31 @@ for r in U.sort("company_id", "data_ex").iter_rows(named=True):
     print(f"\n### {r['company_id']} {r['data_ex']} UNT {r['rotulos']} {r['razao_composta']} (par: {r['par']})")
     print(comp.filter((c("company_id") == r["company_id"]) & ((c("data_ex") - r["data_ex"]).dt.total_days().abs() <= 30)).select("classe", "data_ex", "razao_composta", "rotulos", "fontes"))
     print(em2.filter((c("company_id") == r["company_id"]) & ((c("data_ref") - r["data_ex"]).dt.total_days().abs() <= 550)).sort("especie", "data_ref"))
+# revisão: (1) dias com sinal entre o UNT e o par, e o registro que fica pela regra de atos_da_especie do e02 (motor_quantidades.py, 0 < dias <= 10, razão a 1%; no mesmo dia, a média);
+# (2) contas citadas no LEIA_ME; (3) 080152 nos fluxos e nas divulgações de capital do IPE entre 12/2019 e 06/2020; (4) 021490 PN na reconciliação de 2015 a 2017
+print("\n### revisão 1: dias com sinal (data ex do par menos a do UNT) e o que fica no acumulado da espécie (regra do e02)")
+pr = unt.join(pn, on="company_id").filter(((c("data_ex_par") - c("data_ex")).dt.total_days().abs() <= 10) & ((c("razao_composta") / c("razao_par") - 1).abs() <= 0.01)).with_columns(
+    (c("data_ex_par") - c("data_ex")).dt.total_days().alias("dias_par_menos_unt"))
+pr = pr.with_columns(pl.when(c("dias_par_menos_unt") == 0).then(pl.lit("mesmo dia: média das razões das classes"))
+                     .when(c("dias_par_menos_unt") > 0).then(pl.lit("o UNT vem antes: fica o UNT, sai o par"))
+                     .otherwise(pl.lit("o par vem antes: fica o par, sai o UNT")).alias("no_acumulado_da_especie"),
+                     ((c("razao_composta") + c("razao_par")) / 2).alias("media"), (((c("razao_composta") + c("razao_par")) / 2 / c("razao_par") - 1) * 100).alias("media_contra_par_pct"))
+print(pr.select("company_id", "data_ex", "razao_composta", "classe_par", "data_ex_par", "razao_par", "dias_par_menos_unt", "no_acumulado_da_especie", "media", "media_contra_par_pct"))
+pr.select("company_id", "data_ex", "razao_composta", "classe_par", "data_ex_par", "razao_par", "dias_par_menos_unt", "no_acumulado_da_especie").write_csv(OUT + "/e5an_pares_dias.csv")
+camada = pl.read_parquet(P + "/camada_dados/dados/eventos.parquet") if __import__("os").path.exists(P + "/camada_dados/dados/eventos.parquet") else None
+if camada is not None:
+    print("camada eventos.parquet, 080152 em 2020:", camada.filter((c("company_id") == "BR_CVM_080152") & (c("data_ex").dt.year() == 2020)).select("classe", "data_ex", "razao", "label", "fonte", "status"))
+print("\n### revisão 2: contas")
+print("080152: 91010620/30 =", 91010620 / 30, "| 2814667 - 91010620/30 =", 2814667 - 91010620 / 30, "| 2814667/91010620 =", 2814667 / 91010620,
+      "| ITR 09/2020: 938223 + 1876444 =", 938223 + 1876444, "| 1876444/938223 =", 1876444 / 938223)
+print("021636: ON 31352518/329805243 =", 31352518 / 329805243, "| PN 10367206/87392001 =", 10367206 / 87392001, "| ON e PN /10:", 329805243 / 10, 87392001 / 10)
+print("\n### revisão 3: 080152 de 2019-12 a 2020-06 nos fluxos do FRE e nas divulgações de capital do IPE")
+fl = pl.read_parquet(P + "/dados/acoes_docs_fluxos.parquet")
+print(fl.filter((c("company_id") == "BR_CVM_080152") & c("data").is_between(pl.date(2019, 12, 1), pl.date(2020, 6, 30))).select("especie", "data", "delta", "emitidas", "tipo_fluxo", "doc_id", "publicado_em"))
+print("todos os fluxos da 080152:", fl.filter(c("company_id") == "BR_CVM_080152").height)
+ipe = pl.read_parquet(P + "/dados/ipe_divulgacoes_capital.parquet")
+print(ipe.filter((c("company_id") == "BR_CVM_080152") & c("data_entrega_ipe").is_between(pl.date(2019, 12, 1), pl.date(2020, 6, 30))).select("data_entrega_ipe", "data_referencia_ipe", "categoria", "tipo", "assunto", "protocolo"))
+print("\n### revisão 4: 021490 PN na reconciliação, com referência de destino de 2015 a 2017")
+rq = pl.read_parquet(P + "/dados/reconciliacao_quantidades.parquet")
+print(rq.filter((c("company_id") == "BR_CVM_021490") & (c("especie") == "PN") & c("ref_destino").is_between(pl.date(2015, 6, 1), pl.date(2017, 6, 30))).select(
+    "doc_origem", "doc_destino", "ref_origem", "ref_destino", "q_origem", "q_destino_publicado", "q_projetado", "n_eventos", "categoria", "reconciliado"))
