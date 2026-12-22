@@ -9,6 +9,7 @@
 - Dos 40 eventos curados em que a série errava pelo fator inteiro (E5aj), 36 ficam a 1% do e04 no mês do evento, e 34 ficam a 1% nos 4 meses medidos.
 - O alerta `serie_diverge` cai de 1.445 para 958 linhas mensais: somem 500 e entram 13. Nas linhas de formação, o alerta cai de 131 para 87: somem 45 e entra 1.
 - Dos 14 alertas novos, 9 vêm de erro da série (011215, 011312, 016632 e 021725) e 5 (012319) já estavam na fronteira do limite, sem mudança real (detalhes em d).
+- As maiores pioras não aparecem como alerta novo, porque essas linhas já alertavam antes: 017450 (16 linhas, até 1,90 em |ln|), 012319 em 2019-02 e 03 (3,61) e 012572 (até 0,69). Ver c.
 
 ## Como rodou
 
@@ -31,7 +32,7 @@
 
 - **Pasta temporária da v2_08:** 38,8 MB, apagada no fim (`logs/v2_08_serie_referencia.log`).
 - **conferir:** saiu com 1, como na _e5am. Deu 51 tabelas iguais, 32 diferentes e 10 só no pacote (eram 9).
-- **linhas:** 912.010.
+- **linhas:** 912.010, eram 910.026 na _e5am. Só a `capitalizacao_documental` muda: `so_no_pacote` e `so_na_referencia` passam de 49.574 para 50.566 cada, porque mais linhas da série diferem da 2.24.
 - **Espaço livre:** 11,80 GB antes. O log da rodada diz 4,35 GB depois, mas a _e5ao ocupa só 0,35 GB.
   - A queda veio de `AppData/Roaming/Claude/vm_bundles/claudevm.bundle/rootfs.vhdx` (6,71 GB, gravado às 10:22 UTC).
   - Às 10:45 UTC havia 9,8 GB livres.
@@ -66,7 +67,7 @@ Lista completa em `saidas/e5ao_arquivos.csv`.
 - sem mês: sem mês;
 - o resto: outro.
 
-Aplicada à _e5am, a regra reproduz as categorias da E5aj, com uma exceção: um "outro" passa a "igual". Tabelas em `saidas/e5ao_curados_categorias.csv`; meses em `saidas/e5ao_curados_meses.csv`.
+A E5aj mediu o pacote da E5ai. Aplicada à _e5am, a regra reproduz a razão do mês 0 da E5aj, com 3 exceções (`logs/log_e5ao_revisao_1.txt`): a 006173 ON (07/07/2011) já é "igual" na _e5am (0,9975, contra 0,9225 na E5ai), e a 010472 ON e PN ficam em 34,62 em vez de 35,00 (continuam fator inteiro). As colunas abaixo partem da categoria da E5aj. Tabelas em `saidas/e5ao_curados_categorias.csv`; meses em `saidas/e5ao_curados_meses.csv`.
 
 | Categoria na E5aj | Eventos | Na _e5ao, no mês do evento | Os 4 meses a 1% (_e5am → _e5ao) |
 |---|---|---|---|
@@ -171,9 +172,9 @@ Aplicada à _e5am, a regra reproduz as categorias da E5aj, com uma exceção: um
 |---|---|---|---|
 | 011215, 2016-06 e 07 | 0,99993 → 0,09999 | PN e ON 06/06/2016 × 0,1 (curado; a camada não tinha) | **Da série.** Não há pregão entre 16/05/2016 e 08/02/2017. O preço salta de 0,98 para 9,8 em 08/02/2017, que a camada inferia como evento 0,1. A série aplica o grupamento à quantidade em 06/2016, mas o preço é o último negócio antes do grupamento. O e04 não muda: 958.444,30. |
 | 011312, 2024-11, 2024-12 e a formação de 12/2024 | 1,949 → 0,205 | PN e ON 17/06/2024 × 0,1 | **Da série.** O grupamento é real: o preço vai de 0,50 para 4,44 em 17/06/2024, e o e04 já tem 64.453.102 ON em 06/2024. Em 11/2024, o e04 tem 328.544.466 ON (FRE 143542, aumento de capital) a R$ 1,60. A série nova não vê esse aumento. A antiga também errava, por 1,95. |
-| 012319, 2013-06 a 08 e 2014-07 e 08 | 2,0000000 → 2,00000003 | ON e PN 02/05/2013 × 0,01 | **Sem mudança real.** A série já era o dobro do e04 antes; a razão estava exatamente no limite e passou dele no oitavo algarismo. Quem erra (série ou e04) fica para conferência. |
+| 012319, 2013-06 a 08 e 2014-07 e 08 | 2,0000000 → 2,00000003 | ON e PN 02/05/2013 × 0,01 | **Sem mudança real.** A série já era o dobro do e04 antes; a razão estava exatamente no limite e passou dele no oitavo algarismo. Os meses com o dobro são os que antecedem o documento em que a quantidade do e04 dobra: FRE 31600 (27/09/2013) e a ata curada 440505 (AGE, 26/09/2014). A série data o aumento antes do documento do e04. Qual data vale depende do ato. |
 | 016632, 2011-08 a 10 | 1,218 → 2,436 | ON 09/08/2011 × 2 (desdobramento; na camada, sem data) | **Da série.** A camada põe em 08/08/2011 um aumento para 254.424.851 ações (+150.000.000), antes do desdobramento, e a série nova dobra também esse aumento. O FRE 13081 (21/11/2011) dá 358.849.702, o que é 2 × 104.424.851 + 150.000.000, ou seja, aumento depois do desdobramento. O e04 usa 208.849.702 até 10/2011, sem o aumento; se ele ocorreu em agosto, o e04 também fica abaixo nesses meses. |
-| 021725, 2017-01 | 1,003 → 0,251 | ON 23/01/2017 × 0,25 | **Da série.** O grupamento é real: o preço vai de 1,12 para 3,62 em 23/01/2017. O FRE 62210 (31/01/2017) já traz 7.562.598 ON, depois do grupamento, e o e04 está certo: 7.562.598 × 3,15. A série aplica 0,25 de novo sobre a âncora que já o inclui, porque a âncora é de depois da data ex. Em 02/2017 volta a bater. |
+| 021725, 2017-01 | 1,003 → 0,251 | ON 23/01/2017 × 0,25 | **Da série.** O grupamento é real: o preço de ADHM3 vai de 1,12 para 3,62 em 23/01/2017, e o e04 está certo: FRE 62210 (31/01/2017), 7.562.598 ON × 3,15. Na `mktcap_mensal` da referência, 01/2017 usa 7.562.598,23 ações (já agrupadas) com o preço de VTLM3, o ticker antigo: 0,79, de 29/12/2016, 33 dias sem negócio. A camada usava 30.250.392,91 ações com o mesmo preço velho, e por isso batia. É o mesmo padrão da 011215: quantidade nova com preço de antes do grupamento. Em 02/2017 o preço passa a ser o de ADHM3 e volta a bater. |
 
 ## e) `camada_dados/referencia`
 
@@ -214,7 +215,7 @@ Aplicada à _e5am, a regra reproduz as categorias da E5aj, com uma exceção: um
     - 021725 ON 19/12/2019;
     - 022454 ON 28/05/2025;
     - 025160 ON 31/05/2024.
-  - Quase todos são saltos de preço que o razão agora explica com um evento curado. A exceção é o 011215: o salto de 08/02/2017 sumiu e o evento do razão ficou em 06/06/2016, o que gera o alerta novo (d).
+  - 6 dos 10 têm um evento do razão da mesma companhia a até 60 dias: 007811, 020702, 022454 e 025160 no mesmo dia; 014133 ON e PN, 8 a 9 dias depois do grupamento de 18/08/2015. Os outros 4 não têm (000094 ON 09/01/2014, 011215 PN 08/02/2017, 012572 PN 19/01/2017, 021725 ON 19/12/2019); somem porque a série da referência não mostra mais esses saltos, e não verifiquei por quê. No 011215, o evento do razão de 06/06/2016 explica o salto de 08/02/2017 (o primeiro negócio depois do grupamento), e é isso que gera o alerta novo (d). Ver `logs/log_e5ao_revisao_1.txt`.
   - Nenhum dos novos tem a mesma chave na camada a até 60 dias, então nenhum é uma data mudada.
   - Arquivos: `saidas/e5ao_inferidos_novos.csv` e `saidas/e5ao_inferidos_sumidos.csv`.
 
@@ -264,5 +265,6 @@ Aplicada à _e5am, a regra reproduz as categorias da E5aj, com uma exceção: um
 - `v2_25_pacote_pc_e5ao.json`: a config.
 - `e5ao_comparar.py`: os itens a, b, c, d, e e a 080152.
 - `e5ao_extra.py`: a piora por tamanho e os preços da 080152.
-- `e5ao_alertas.py`: o preço diário e as linhas do e04 dos alertas novos. As rodadas 1 e 2 falharam por erro meu de seleção de colunas; vale a 3.
+- `e5ao_alertas.py`: o preço diário e as linhas do e04 dos alertas novos. A rodada 1 saiu larga demais para ler, e a 2 falhou por erro meu de seleção de colunas; vale a 3.
+- `e5ao_revisao.py`: as conferências da revisão (mês 0 da E5aj contra a _e5am, 021725 na `mktcap_mensal`, inferidos sumidos e `linhas.csv`).
 - `rodar.sh`: roda cada script pelo `conferir`.
