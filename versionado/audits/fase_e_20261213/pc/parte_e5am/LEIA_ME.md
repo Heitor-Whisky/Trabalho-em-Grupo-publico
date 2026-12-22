@@ -21,7 +21,7 @@ Mudam só as linhas esperadas: 016101 em 03, 04 e 05/2025, 020362 em 11/2026 e 0
   - copiei a _r44 e rodei `cadeia --so-registrar --desde e02_documentos_acoes`;
   - a cadeia levou 2.484 s, com saída 0;
   - `conferir` contra a 2.24 deu saída 1, com 51 tabelas iguais, 32 diferentes e 9 só no pacote, o mesmo resultado da _r44;
-  - `linhas` deu 910.026, contra 910.017 na _r44. São 9 entradas a mais, das linhas desta tabela.
+  - `linhas` deu 910.026, contra 910.017 na _r44. São 9 linhas a mais, todas nas tabelas da E5am: 1 em arquivados, 1 em emitidas, 1 em emitidas_temporal, 1 em curados, 4 em capitalizacao_documental (2 da 020362 e 2 da 024848) e 1 em reconciliação.
 - **Espaço livre:** 13,40 GB antes e 12,40 GB depois.
 - **Comparação:** `scripts/e5am_comparar.py`, pelo `conferir` (`logs/log_e5am_comparar_1.txt`, `saidas/`).
 
@@ -45,6 +45,11 @@ Mudam 5 linhas, todas mensais (`saidas/e5am_linhas_que_mudam.csv`; célula a cé
   - `evidencia_exclusao_ON` passa de `documental_posterior` a `documental_contemporanea`.
 - **Colunas `recon_*` da 016101, de 12/2024 a 06/2025:**
   - 03 e 04/2025: `recon_anterior_ON` passa de verdadeira a falsa, `recon_seguinte_ON` de falsa a verdadeira, `recon_categoria_ON` de `concordancia_positiva` a `divergencia` e `recon_status_ON` de `reconciliada` a `nao_reconciliada`. Isso acontece porque a ata (134.575.629) não concilia com o FRE anterior (115.936.297) sem um evento entre os dois.
+    - `saidas/e5am_dif_reconciliacao_quantidades.csv` mostra a troca de pares. Sai o par FRE 144144 → ITR 147900 (`divergencia`, 18.639.703 de diferença). Entram dois pares:
+      - FRE 144144 → ATA 1350804, `divergencia`, 18.639.332 de diferença, sem evento no intervalo;
+      - ATA 1350804 → ITR 147900, `concordancia_positiva`, 371 de diferença.
+    - A divergência só muda de lugar: passa a cair entre o FRE e a ata, e o ITR de 31/03/2025 passa a conciliar.
+    - Saldo: há uma linha `nao_reconciliada` a mais. Entram 03 e 04/2025 e sai 05/2025.
   - 05/2025: `recon_anterior_ON` passa de falsa a verdadeira, `recon_categoria_ON` de `divergencia` a `concordancia_positiva` e `recon_status_ON` de `nao_reconciliada` a `reconciliada`.
   - Nos outros meses, nada muda.
 - **Marcas de 020362 e 024848 em 11/2026:**
@@ -63,8 +68,8 @@ Mudam 5 linhas, todas mensais (`saidas/e5am_linhas_que_mudam.csv`; célula a cé
   - `cadeia_entradas_curados`: mais 1 linha;
   - `cadeia_entradas_descartes`: os 2 descartes com o texto novo;
   - `reconciliacao_quantidades`: 1 par sai e entram 2.
-- **Mesmo conteúdo, bytes diferentes:** `acoes_docs_classes`, `acoes_docs_fluxos`, `acoes_docs_tesouraria_fre_*`, `cadeia_entradas_empresas_com_pn`, `cadeia_entradas_tesouraria_fre`, `fre_indice_versoes`, `ipe_divulgacoes_capital` e `precos_classe`.
-- **Iguais byte a byte:** a camada inteira (inclusive `mktcap_mensal`) e mais 111 arquivos.
+- **Mesmo conteúdo, bytes diferentes:** `acoes_docs_classes`, `acoes_docs_fluxos`, `acoes_docs_tesouraria_fre_*`, `cadeia_entradas_empresas_com_pn`, `cadeia_entradas_tesouraria_fre`, `fre_indice_versoes`, `ipe_divulgacoes_capital` e `precos_classe`. O mesmo vale para os arquivos de `conferencia/linhas/` dessas tabelas, como `camada__acoes_diarias`, `dados__acoes_docs_fluxos` e `dados__acoes_docs_tesouraria_fre_classe`.
+- **Iguais byte a byte:** 111 arquivos no total, entre eles a camada inteira (inclusive `mktcap_mensal`).
 
 ## NA e tesouraria negativa
 
