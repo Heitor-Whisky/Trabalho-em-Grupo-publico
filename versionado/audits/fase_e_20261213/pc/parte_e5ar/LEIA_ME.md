@@ -2,24 +2,29 @@
 
 ## Resumo
 
-Nada foi baixado e nada foi apagado. Para cinco dos seis casos, um documento que já está no disco decide. Só o 3 precisa de um ato para ter prova contemporânea.
+Nada foi baixado e nada foi apagado.
+
+- **Decidem com documentos já no disco:** os casos 1 (03 a 05/2020), 2, 4 e 6.
+- **Caso 3:** decide só com prova posterior a d. A ata contemporânea é o único download necessário.
+- **Caso 5:** nenhum documento decide, mas também não há efeito no valor.
 
 | Caso | Hoje no e04 | O que os documentos dizem | Decide no disco? | Efeito no `me_documental` |
 |---|---|---|---|---|
-| 1. 021636 | Conversão aplicada desde o ITR de 03/2020, ou seja, em 06/2020 | Escriturador registrou 1.627.706 ON → PN em **24/03/2020** (comunicado 748234) | Sim | 03, 04 e 05/2020: −1,36%, −1,18%, −1,04% (iguais à série). Formação de 12/2019: +1,21% |
+| 1. 021636 | Conversão aplicada desde o ITR de 03/2020, ou seja, em 06/2020 | Escriturador registrou 1.627.706 ON → PN em **24/03/2020** (comunicado 748234) | Sim | 03, 04 e 05/2020: −1,36%, −1,18%, −1,04% (iguais à série). Formação de 12/2019: +1,21%, pela leitura do comunicado (nenhum documento periódico a confirma) |
 | 2. 004537 06/2020 | NA (tesouraria PN "indeterminada") | Versão 1 do ITR de 03/2020 traz tesouraria de 582.361 ON e 7.350.361 PN; a versão 2, nove dias depois, traz 23.100 e 297.600 | Sim (prova posterior: 09/07/2020) | De NA para 513.596.062,79 (série: 514.160.582,15) |
 | 3. 016101 09/2024 | 89.443.291 ON (FRE 141366) | Homologação em 19/09/2024: 115.936.297 ON (FRE 142424 e ITR do 3T24) | Só com prova posterior (30/10 e 13/11/2024) | +29,6% |
-| 4. 020710 12/2018 e 022799 12/2014 | Valor com a marca `tesouraria_queda_sem_ato` | Nenhum cancelamento no exercício (FRE). A "queda" é de emitidas, não de tesouraria | Sim: a marca é falso alarme | 020710: nenhum. 022799: +1,17% se contar as 131.520 ações homologadas e ainda não pagas |
+| 4. 020710 12/2018 e 022799 12/2014 | Valor com a marca `tesouraria_queda_sem_ato` | Nenhum cancelamento no exercício (FRE). A "queda" é de emitidas, não de tesouraria | Sim: a marca é falso alarme | 020710: nenhum. 022799: as 131.520 ações homologadas e não pagas ficam de fora em 13 linhas (05/2014 a 04/2015). Efeito de +1,13% nas mensais e +1,17% na formação |
 | 5. 080152 | Sem valor (sem preço válido) | Divisão ON/PN diverge entre FRE e ITR em 2020. Conversão de 2022 já tratada no PR 142 | Não, mas sem efeito | Nenhum |
 | 6. 011312 11 e 12/2024 | 328.544.466 ON (FRE 143542) | Integralizado com data de 28/10/2024; a DFP 2024 confirma | Sim: o e04 está certo, a série erra | Nenhum |
 
-**Já resolvidos pela FF3 no PR 142:**
-- 080152, conversão do 1T22: o fato relevante 929905 não fala da conversão. Não há valor de 12/2021 a 06/2022 por falta de preço.
-- 080152, ITR do 3T21 em milhares com a espécie errada (`F2_080152_111379`).
-- 021636, leituras de 2011 e 2012.
-- 016101, os FRE de 2025 descartados e o aumento de 03/2025.
+**O que a FF3 já fez (PR 142 e leituras):**
+- **080152, conversão do 1T22:** lido no PR 142, que deixa o caso em ABERTAS e sem efeito. O fato relevante 929905 trata só da mudança do grupo de controle (leituras T e Y), e o índice do IPE não traz outro ato sobre a conversão. Não há o que baixar.
+- **080152, ITR do 3T21:** descartado (`F2_080152_111379` e `110132`).
+- **021636:** as leituras de 2011, 2012 e 2016, e os descartes de 2021.
+- **016101:** os FRE de 2025 descartados e o aumento de 03/2025.
+- **021636, conversão de 2020:** o comunicado 748234 já foi baixado e lido pela FF3 (leituras T: "escriturador registrou em 24/03/2020"). O PR 142 ainda a lista como ABERTA e não a aplica.
 
-**Continuam abertos no PR 142:** 021636 (conversão), 016101 09/2024, 004537 ON 06/2020 e a marca de 020710 e 022799. Este relatório fecha a leitura de todos eles.
+**Continuam abertos no PR 142:** 021636 (conversão), 016101 09/2024, 004537 ON 06/2020 e a marca de 020710 e 022799.
 
 ## Como rodou
 
@@ -47,8 +52,12 @@ Nada foi baixado e nada foi apagado. Para cinco dos seis casos, um documento que
   - parte delas saiu do acordo de acionistas;
   - dois acionistas converteram 1.627.706 ON em PN;
   - o escriturador informou "no dia 24 de março de 2020" que registrou as movimentações.
-- **Depois da conversão:** 31.352.518 ON e 10.367.206 PN, num total de 41.719.724. É o total do FRE de 2018, que portanto vale até 23/03/2020.
-- **Conclusão:** a conversão não aconteceu "entre 22/11/2018 e 31/03/2020", e sim em 24/03/2020. De 11/2018 a 02/2020 o e04 está certo.
+- **Depois da conversão:** 31.352.518 ON e 10.367.206 PN, num total de 41.719.724, o mesmo total de antes.
+- **Conclusão:** a conversão foi registrada em 24/03/2020. Até essa data, as ações eram ON (a conversão vale pelo registro no escriturador). As linhas de 03 a 05/2020 ficam certas com a nova divisão, que bate exatamente com a série.
+- **Limite inferior:**
+  - O último documento periódico com a divisão antiga é o FRE 82431, de 26/04/2019 (329.805.243 ON e 87.392.001 PN, antes do grupamento de 10 para 1). O documento seguinte com quantidades por espécie já é o ITR de 03/2020.
+  - A DFP 2019 (754665, entregue em 16/04/2020) está no índice, mas não na camada.
+  - Por isso, a formação de 12/2019 se apoia só na leitura do comunicado: a conversão foi pedida depois da liquidação do fundo, e o registro é de 24/03/2020. Nenhum documento com data entre 04/2019 e 03/2020 a confirma.
 - **O que erra:**
   - 03, 04 e 05/2020 ainda contam ON e PN de antes;
   - a formação de 12/2019 (d = 30/12/2019) conta as de depois.
@@ -61,23 +70,23 @@ Nada foi baixado e nada foi apagado. Para cinco dos seis casos, um documento que
 | 2020-05 mensal | 97.212.031,04 | 96.202.853,32 | −1,04% | 96.202.853,32 |
 | 2019-12 formação | 199.095.916,48 | 201.504.921,36 | +1,21% | 201.505.767,19 |
 
-- **Limite inferior da data:**
-  - a camada não tem a composição de 31/12/2019: a DFP 2019 (754665) está no índice, mas não em `cvm_composicao`;
-  - o limite vem do próprio comunicado, pela ordem dos atos e pela data do registro.
 - **Downloads:** nenhum.
 
 ## 2. 004537 ON, 06/2020
 
 - **O que o e04 usa:** emitidas do FRE 94077 (17/06/2020: 8.174.413 ON e 11.926.570 PN). A tesouraria vem da versão 1 do ITR de 03/2020 (94518, entregue em 30/06/2020): 582.361 ON e 7.350.361 PN.
-  - A tesouraria PN é 61,6% das emitidas e fica `indeterminada_acima_de_10pct_sem_documento_que_confirme`, então a linha fica NA.
+  - A tesouraria PN é 61,63% das emitidas e fica `indeterminada_acima_de_10pct_sem_documento_que_confirme`, então a linha fica NA.
   - A ON entraria com circulação de 7.592.052.
 - **Documento vizinho, no disco:** a versão 2 do mesmo ITR (94671, entregue em 09/07/2020) traz 23.100 ON e 297.600 PN.
   - A camada já liga as duas: `acoes_docs_errata_reapresentacao`, com `errata_tesouraria` verdadeiro.
   - O mesmo saldo aparece na DFP 2019 (91592), no ITR de 06/2020 (96235) e no ITR de 09/2020, todos com 23.100 e 297.600.
 - **Efeito:**
   - Com a versão 2, a linha passa de NA para 513.596.062,79; a série dá 514.160.582,15.
-  - Só a ON, com a tesouraria da versão 2: circulação de 8.151.313 em vez de 7.592.052 (+7,4% na ON).
-- **Decide no disco?** Sim. A prova é posterior a d (09/07 > 30/06), então é questão de regra, não de documento. É a mesma da E5ac ("Corrigir, com a data da prova").
+  - Só a ON, com a tesouraria da versão 2: circulação de 8.151.313 em vez de 7.592.052 (+7,37% na ON).
+- **Decide no disco?** Sim, com prova posterior a d (09/07 > 30/06).
+  - O e04 já tem a troca pela tesouraria do ITR de mesma data (`tesouraria_do_itr_da_mesma_data`).
+  - Aqui ela não dispara, porque a versão 2 só saiu depois de `a` (30/06/2020).
+  - Usar a versão 2 nesta linha é questão de regra, não de documento.
 - **Downloads:** nenhum.
 
 ## 3. 016101, 09/2024
@@ -85,12 +94,12 @@ Nada foi baixado e nada foi apagado. Para cinco dos seis casos, um documento que
 - **O que o e04 usa:** o FRE 141366 (22/08/2024), com integralizado de 89.443.291 ON e data de 03/06/2024. A linha dá 199.458.538,93.
 - **Documentos no disco, todos posteriores a 30/09/2024:**
   - o FRE 142424 (entregue em 30/10/2024), quadro 17.1 com integralizado, subscrito e emitido de 115.936.297 ON, todos com data de 19/09/2024;
-  - o ITR do 3T24 (entregue em 13/11/2024), com posição em 30/09/2024 de 115.936 mil ON e tesouraria de 32.913 (a mesma quantidade, em ações, que o FRE 142849 traz).
+  - o ITR do 3T24 (143194, entregue em 13/11/2024), com posição em 30/09/2024 de 115.936 mil ON. A tesouraria é de 32.913 ações, a que o e04 já usa desse ITR em 11/2024.
 - **No índice do IPE:** ata do conselho de 19/09/2024, "Homologação do Aumento de Capital Social da Companhia" (1283905), e aviso aos acionistas de mesma data (1283907, versão 2 em 1284554).
 - **Efeito:**
   - com 115.936.297 ON: 258.537.942,31 (+29,6%);
   - com a tesouraria do ITR do 3T24: 258.464.546,32 (+29,6%);
-  - a série dá 185.141.290, porque usa 83,0 milhões de ações em todo o período.
+  - a série dá 185.141.290. A quantidade implícita nela é 69,3 milhões de 04 a 06/2024, 89,41 milhões em 07 e 08/2024 e 83,02 milhões de 09/2024 a 01/2025: a série erra de outro jeito.
 - **Decide no disco?** Só com prova posterior. A prova contemporânea é a ata 1283905, entregue em 19/09/2024, antes de d.
 - **Downloads:** a ata **1283905**.
 
@@ -109,8 +118,12 @@ Nada foi baixado e nada foi apagado. Para cinco dos seis casos, um documento que
   - O FRE da tesouraria (48531, 08/06/2015) traz 11.787.203 nos três blocos.
   - A diferença de 131.520 é o aumento de 30/08/2013 ("verificação da subscrição integral", RCA no índice): ações subscritas e homologadas, ainda não pagas em 04/2015.
   - O item 19 do FRE 48531 mostra a tesouraria de 2014: 0 no início, 432.300 compradas, nenhum cancelamento, 432.300 no fim. A tesouraria está certa e a marca é falso alarme.
-  - Pela decisão de 11/12/2026 (a ação conta desde a homologação, paga ou não), as emitidas seriam 11.787.203. Com elas, a formação vai de 95.959.924,65 para 97.084.420,65 (+1,17%).
-  - As linhas mensais de 2014-05 a 2015-03 usam o mesmo 11.655.683.
+  - Pela decisão de 11/12/2026 (a ação conta desde a homologação, paga ou não), as emitidas seriam 11.787.203.
+  - É a mesma classe das `leituras_curadas` do PR 142: o integralizado deixa de fora ações homologadas e não pagas.
+  - **Linhas afetadas:** as mensais de 05/2014 a 04/2015 (FRE 38413, 39241 e 45818) e a formação de 12/2014, 13 linhas no total.
+    - As mensais sobem +1,13%. A série já usa 11.787.203 nas mensais de 05 a 12/2014.
+    - A formação vai de 95.959.924,65 para 97.084.420,65 (+1,17%).
+  - **Linhas certas:** as de 03 a 08/2013 também usam 11.655.683, mas são de antes do aumento de 30/08/2013.
 - **Downloads:** nenhum.
 
 ## 5. 080152
@@ -134,10 +147,11 @@ Nada foi baixado e nada foi apagado. Para cinco dos seis casos, um documento que
   - o ITR do 3T24 (30/09/2024) ainda traz 64.453 mil;
   - no índice do IPE: fato relevante "Homologação do Aumento de Capital" de 28/10/2024 (1295400) e ata do conselho de 28/10/2024 (1297911, entregue em 04/11/2024).
 - **Conclusão:** o aumento já existia em 29/11 e em 30/12/2024. **O e04 está certo; a série erra:** 109.163.090 e 91.722.104, contra 531.786.279,76 e 445.669.025,16.
-- **Observação sobre 10/2024**, fora do pedido: d = 31/10/2024 cai depois de 28/10.
-  - Com as 328,5 milhões de ON, a linha iria de 277.630.819,98 para 1.463.401.044,34.
-  - Mas o FRE só saiu em 26/11. O índice mostra a anuência prévia da ANATEL (04/11) e o "Cumprimento das Condicionantes Anatel para Aumento de Capital" (08/11). O preço cai de R$ 4,49 (31/10) para R$ 1,60 (29/11).
-  - Tudo indica que as ações novas não existiam em 31/10. Quem diria a data de emissão é o fato relevante 1295400. Não entra na lista, porque o e04 hoje não muda 10/2024.
+- **Observação sobre 10/2024**, fora do pedido e em aberto: d = 31/10/2024 cai depois da homologação de 28/10.
+  - Hoje a linha conta 64.453.102 ON. Com as 328.544.466, iria de 277.630.819,98 para 1.463.401.044,34.
+  - O FRE com as ações novas só saiu em 26/11.
+  - O índice traz, depois de 28/10, a ata da homologação (1297911, entregue em 04/11), a anuência prévia da ANATEL (1297917, 04/11) e o cumprimento das condicionantes da ANATEL (1301328, 08/11).
+  - Esses atos, com o fato relevante 1295400, dizem se as ações já existiam em 31/10. Deixo a decisão com o coordenador.
 
 ## Lista única de downloads
 
@@ -151,8 +165,9 @@ Nada foi baixado e nada foi apagado. Para cinco dos seis casos, um documento que
 
 ## Arquivos
 
-- `scripts/`: `e5ar_casos.py`, `e5ar_linhas.py`, `e5ar_ipe.py`, `e5ar_tes.py`, `e5ar_provas.py`, `e5ar_efeitos.py`, `rodar.sh`.
+- `scripts/`: `e5ar_casos.py`, `e5ar_linhas.py`, `e5ar_ipe.py`, `e5ar_tes.py`, `e5ar_provas.py`, `e5ar_efeitos.py`, `e5ar_revisao.py`, `rodar.sh`.
 - `saidas/`:
   - `e5ar_efeitos.csv`: efeito por linha;
-  - `e5ar_<cvm>_e04.csv`: linhas do e04 nas janelas de cada caso.
-- `logs/`: `log_e5ar_provas_1.txt` (os números dos documentos), `log_e5ar_efeitos_2.txt`, `log_e5ar_linhas_1.txt` e `log_rodadas.txt`.
+  - `e5ar_<cvm>_e04.csv`: linhas do e04 nas janelas de cada caso;
+  - `e5ar_protocolos_citados.csv`: os protocolos do IPE citados, tirados do índice completo, com o PDF no disco ou não. Não traz nomes de pessoas.
+- `logs/`: `log_e5ar_provas_1.txt` (os números dos documentos), `log_e5ar_efeitos_2.txt`, `log_e5ar_linhas_1.txt`, `log_e5ar_revisao_1.txt` e `log_rodadas.txt`.
