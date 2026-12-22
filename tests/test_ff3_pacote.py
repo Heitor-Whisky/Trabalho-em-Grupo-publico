@@ -1738,7 +1738,8 @@ def test_e04_aumento_entre_o_quadro_e_a_entrega_do_fre(tmp_path, monkeypatch):
     # o total no campo do aumento conta só a diferença, uma vez; o aumento que dobra o capital conta inteiro
     dia, prova = D("2020-01-31"), D("2020-06-11")
     dobro, tot = [(dia, "ON", 87.8e6, prova)], [(dia, "ON", 119e6, prova)]
-    assert f(fl=dobro, totais=[(D("2020-06-30"), 87.8e6)]) == [] and f(fl=dobro, totais=[(D("2020-06-30"), 175.6e6), (D("2019-12-31"), 87.8e6)]) == dobro
+    assert f(fl=dobro, totais=[(D("2020-06-30"), 87.8e6)]) == [] and f(fl=dobro, totais=[(D("2019-12-31"), 87.8e6)]) == dobro
+    assert f(fl=dobro, totais=[(dia, 87.8e6), (D("2020-06-30"), 175.6e6)]) == dobro            # um documento atrasado repete o capital de antes, e o seguinte mostra a soma
     assert f(fl=tot, totais=[(D("2020-06-30"), 119e6)]) == [(dia, "ON", 31.2e6, prova)]
     assert f(fl=[(dia, "ON", 31.2e6, prova)] + tot, totais=[(D("2020-06-30"), 119e6)]) == [(dia, "ON", 31.2e6, prova)]
     assert f(totais=[(dia, 54e6)]) == fl                                                       # menor que o capital: é o FRE que escreveu só o aumento

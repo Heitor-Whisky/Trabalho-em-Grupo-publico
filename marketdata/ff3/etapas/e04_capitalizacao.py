@@ -344,15 +344,19 @@ def aumentos_fora_do_quadro_da_ancora(anc, fl, esp, d, a, curados, atos, q_anter
     futuro o registra, QUADRO_ANTES_DO_FLUXO ainda não age (depende da mesma prova). O movimento volta a contar como não comprovado.
     anc: âncora da linha; fl: fluxos (data, espécie, delta, comprovado_em); curados: datas dos fluxos com documento curado (regra própria); atos: datas dos eventos e
     conversões da espécie; q_anterior(antes_de): quantidade do último documento conhecido em a com referência antes da data, levada até a âncora, ou None.
-    totais: [(referência, quantidade)] dos documentos não descartados. O "aumento" não menor que a quantidade e igual (0,5%) à de um documento de referência na data dele ou
-    depois é o total de ações no campo do aumento: conta só a diferença, uma vez (007811 12/2014: 240.928.258, com 63.157.895 em outra linha; 012319: diferença zero). O
-    aumento que dobra o capital não cai nisso, porque o total seguinte é a soma. Com evento ou conversão entre o quadro e a entrega a base do número é incerta, e nada muda.
+    totais: [(referência, quantidade)] dos documentos não descartados, fora a âncora; a referência do FRE é a data do quadro, para o quadro antigo que repete o capital de antes
+    não servir de prova. O "aumento" não menor que a quantidade é o total de ações no campo do aumento quando um documento da data dele ou posterior mostra essa quantidade
+    (0,5%) e nenhum, em 800 dias, mostra a soma: conta só a diferença, uma vez (007811 12/2014: 240.928.258, com 63.157.895 em outra linha; 012319: diferença zero). Sem essa
+    prova, conta inteiro. Com evento ou conversão entre o quadro e a entrega a base do número é incerta, e nada muda.
     Devolve os fluxos."""
     au_, q_ = anc.get("aut_17_1"), anc["q"]
     if anc.get("tipo") != "FRE" or au_ is None or not q_ or q_ <= 0:
         return []
     out = [f_ for f_ in fl if f_[1] == esp and au_ < f_[0] <= min(anc["ref"], d) and (f_[3] is None or f_[3] > a) and f_[0] not in curados]
-    e_total = [f_[2] >= 0.995 * q_ and any(t_ >= f_[0] and x_ and abs(f_[2] / x_ - 1) <= 0.005 for (t_, x_) in totais) for f_ in out]
+
+    def visto(f_, alvo, ate=date.max):
+        return any(x_ and f_[0] <= t_ <= ate and abs(alvo / x_ - 1) <= 0.005 for (t_, x_) in totais)
+    e_total = [f_[2] >= 0.995 * q_ and visto(f_, f_[2]) and not visto(f_, q_ + f_[2], f_[0] + timedelta(days=800)) for f_ in out]
     outros = [f_ for f_, e_ in zip(out, e_total) if not e_]
     vistos = set()
     for f_ in (f_ for f_, e_ in zip(out, e_total) if e_):
@@ -745,6 +749,14 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     if dsub:
                         substituir.add((r["company_id"], r["especie"], date.fromisoformat(dsub)))
                 documentados.append((r["company_id"], date.fromisoformat(r["data"]), r["especie"], float(r["delta"]), date.fromisoformat(r["comprovado_em"])))
+        PROVA_NO_FRE = {}                          # chave ANCORA_COM_QUADRO_ANTERIOR: entrega do FRE que registra o fluxo já provado por ato da época
+        if _cm0.ANCORA_COM_QUADRO_ANTERIOR:
+            fre_ = {}
+            for r in fl.iter_rows(named=True):
+                if r["tipo_fluxo"] == "aumento" and r["publicado_em"] is not None:
+                    fre_.setdefault((r["company_id"], r["especie"]), []).append((r["data"], r["publicado_em"]))
+            for (cid_, dt_, esp_, dl_, pv_) in documentados:
+                PROVA_NO_FRE[(cid_, esp_, dt_, dl_)] = min((p_ for (t_, p_) in fre_.get((cid_, esp_), []) if abs((t_ - dt_).days) <= 60), default=None)
         for (cid_, esp_, dt_, q_, ent_, das_) in fc_sub:
             substituir.add((cid_, esp_, dt_))
             documentados.append((cid_, das_, esp_, q_, ent_))
@@ -781,6 +793,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 continue
             dd_ = prova_doc(r, r["delta"])
             if dd_ is not None and not r["delta_parece_total_apos"]:
+                if dd_ < r["publicado_em"]:
+                    PROVA_NO_FRE[(r["company_id"], r["especie"], r["data"], r["delta"])] = r["publicado_em"]
                 fluxos.setdefault(r["company_id"], []).append((r["data"], r["especie"], r["delta"], min(dd_, r["publicado_em"])))
                 continue
             if r["delta_parece_total_apos"] and CONTEMP:
@@ -1560,8 +1574,11 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                             return None if inf_q["indeterminado"] else sum(st_q.values())
                         cur_ = {t_ for (e_, t0_), h_ in homol.get(ent, {}).items() if e_ == esp for t_ in (t0_, h_)} if _cm0.FLUXOS_CURADOS is not None else set()
                         atos_ = [e_[0] for e_ in em.ev if MQ.especie_da_classe(e_[1]) == esp] + [c_[0] for c_ in em.cv if esp in (MQ.especie_da_classe(c_[1]), MQ.especie_da_classe(c_[2]))]
-                        fora_q = aumentos_fora_do_quadro_da_ancora(anc, em_q.fl, esp, d, a, cur_, atos_, q_anterior_,
-                                                                   [(x["ref"], x["q"]) for x in docs if not x["descartado"]])
+                        # o fluxo provado por ato da época ainda sem a data das ações (fluxos_v24) também não está no quadro antigo: até o FRE que o registra, não comprovado
+                        # (revisão do PR 145, A2: 011312 04/2014, 021040 10/2019)
+                        fl_fre = [(t_, e_, q_, PROVA_NO_FRE.get((ent, e_, t_, q_), p_)) for (t_, e_, q_, p_) in em_q.fl]
+                        fora_q = aumentos_fora_do_quadro_da_ancora(anc, fl_fre, esp, d, a, cur_, atos_, q_anterior_,
+                                                                   [(x.get("aut_17_1") or x["ref"], x["q"]) for x in docs if not x["descartado"] and x["doc_id"] != anc["doc_id"]])
                         row[f"aumento_fora_do_quadro_da_ancora_{esp}"] = sum(f_[2] for f_ in fora_q) if fora_q else None
                         if fora_q:
                             info["nao_comprovados"] += [(f_[0], "fluxo", esp, f_[2], f_[3]) for f_ in fora_q]
