@@ -1,0 +1,129 @@
+
+### BR_CVM_027626 ON _r52
+| tipo_doc | doc_id | versao | data_ref_efetiva | data_pub   | emitidas     | escala_corrigida_x1000 | descartado_por_inconsistencia | evidencia_exclusao |
+|----------|--------|--------|------------------|------------|--------------|------------------------|-------------------------------|--------------------|
+| ITR      | 144150 | 2      | 2024-03-31       | 2025-01-07 | 1e6          | true                   | false                         | nenhuma            |
+| ITR      | 141002 | 1      | 2024-06-30       | 2024-08-14 | 1e6          | true                   | false                         | nenhuma            |
+| ITR      | 143809 | 3      | 2024-09-30       | 2024-12-16 | 1000.0       | true                   | true                          | contemporanea      |
+| DFP      | 146049 | 1      | 2024-12-31       | 2025-03-31 | 1.97584471e8 | false                  | false                         | nenhuma            |
+| FRE      | 145130 | 6      | 2025-02-28       | 2025-02-28 | 1.97585471e8 | false                  | false                         | nenhuma            |
+| ITR      | 147926 | 1      | 2025-03-31       | 2025-05-15 | 1.97584471e8 | false                  | false                         | nenhuma            |
+| FRE      | 148989 | 1      | 2025-05-30       | 2025-05-30 | 1.97585471e8 | false                  | false                         | nenhuma            |
+| ITR      | 151400 | 1      | 2025-06-30       | 2025-08-14 | 1.97584471e8 | false                  | false                         | nenhuma            |
+| FRE      | 151515 | 3      | 2025-08-19       | 2025-08-19 | 3.39094779e8 | false                  | false                         | nenhuma            |
+| ITR      | 153516 | 3      | 2025-09-30       | 2025-11-19 | 3.39094779e8 | false                  | false                         | nenhuma            |
+
+### BR_CVM_027626 ON _e5aw
+| tipo_doc | doc_id | versao | data_ref_efetiva | data_pub   | emitidas     | escala_corrigida_x1000 | descartado_por_inconsistencia | evidencia_exclusao |
+|----------|--------|--------|------------------|------------|--------------|------------------------|-------------------------------|--------------------|
+| ITR      | 144150 | 2      | 2024-03-31       | 2025-01-07 | 1e6          | true                   | false                         | nenhuma            |
+| ITR      | 141002 | 1      | 2024-06-30       | 2024-08-14 | 1e6          | true                   | false                         | nenhuma            |
+| ITR      | 143809 | 3      | 2024-09-30       | 2024-12-16 | 1000.0       | true                   | true                          | contemporanea      |
+| DFP      | 146049 | 1      | 2024-12-31       | 2025-03-31 | 1.97584471e8 | false                  | false                         | nenhuma            |
+| FRE      | 145130 | 6      | 2025-02-28       | 2025-02-28 | 1.97585471e8 | false                  | false                         | nenhuma            |
+| ITR      | 147926 | 1      | 2025-03-31       | 2025-05-15 | 1.97584471e8 | false                  | false                         | nenhuma            |
+| FRE      | 148989 | 1      | 2025-05-30       | 2025-05-30 | 1.97585471e8 | false                  | false                         | nenhuma            |
+| ITR      | 151400 | 1      | 2025-06-30       | 2025-08-14 | 1.97584471e8 | false                  | false                         | nenhuma            |
+| FRE      | 151515 | 3      | 2025-08-19       | 2025-08-19 | 3.39094779e8 | false                  | false                         | nenhuma            |
+| ITR      | 153516 | 3      | 2025-09-30       | 2025-11-19 | 3.39094779e8 | false                  | false                         | nenhuma            |
+| company_id    | especie | data_ex    | razao |
+|---------------|---------|------------|-------|
+| BR_CVM_027626 | ON      | 2026-07-09 | 0.1   |
+
+### BR_CVM_011215 ON _r52
+| tipo_doc | doc_id | versao | data_ref_efetiva | data_pub   | emitidas | escala_corrigida_x1000 | descartado_por_inconsistencia | evidencia_exclusao                               |
+|----------|--------|--------|------------------|------------|----------|------------------------|-------------------------------|--------------------------------------------------|
+| ITR      | 100543 | 1      | 2020-03-31       | 2021-03-01 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 102356 | 1      | 2020-06-30       | 2021-03-29 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| FRE      | 95172  | 1      | 2020-07-30       | 2020-07-30 | 18089.0  | false                  | false                         | nenhuma                                          |
+| ITR      | 102357 | 1      | 2020-09-30       | 2021-03-29 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| DFP      | 102358 | 1      | 2020-12-31       | 2021-03-29 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 113724 | 2      | 2021-03-31       | 2022-04-13 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| FRE      | 105171 | 1      | 2021-05-31       | 2021-05-31 | 18089.0  | false                  | false                         | nenhuma                                          |
+| ITR      | 113725 | 2      | 2021-06-30       | 2022-04-13 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 113726 | 2      | 2021-09-30       | 2022-04-13 | 180894.0 | false                  | false                         | nenhuma                                          |
+| DFP      | 113727 | 2      | 2021-12-31       | 2022-04-13 | 180894.0 | false                  | false                         | nenhuma                                          |
+| ITR      | 115058 | 1      | 2022-03-31       | 2022-05-13 | 180894.0 | false                  | false                         | nenhuma                                          |
+| FRE      | 115813 | 1      | 2022-05-27       | 2022-05-27 | 18089.0  | false                  | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+| ITR      | 119387 | 1      | 2022-06-30       | 2022-08-10 | 180894.0 | false                  | false                         | nenhuma                                          |
+| ITR      | 121873 | 1      | 2022-09-30       | 2022-11-11 | 180894.0 | false                  | false                         | nenhuma                                          |
+| DFP      | 124547 | 1      | 2022-12-31       | 2023-03-24 | 180894.0 | false                  | false                         | nenhuma                                          |
+| ITR      | 126638 | 1      | 2023-03-31       | 2023-05-15 | 180894.0 | false                  | false                         | nenhuma                                          |
+| FRE      | 127296 | 1      | 2023-05-29       | 2023-05-29 | 18089.0  | false                  | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+| ITR      | 130371 | 1      | 2023-06-30       | 2023-08-14 | 180894.0 | false                  | false                         | nenhuma                                          |
+
+### BR_CVM_011215 ON _e5aw
+| tipo_doc | doc_id | versao | data_ref_efetiva | data_pub   | emitidas | escala_corrigida_x1000 | descartado_por_inconsistencia | evidencia_exclusao                               |
+|----------|--------|--------|------------------|------------|----------|------------------------|-------------------------------|--------------------------------------------------|
+| ITR      | 100543 | 1      | 2020-03-31       | 2021-03-01 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 102356 | 1      | 2020-06-30       | 2021-03-29 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| FRE      | 95172  | 1      | 2020-07-30       | 2020-07-30 | 18089.0  | false                  | false                         | nenhuma                                          |
+| ITR      | 102357 | 1      | 2020-09-30       | 2021-03-29 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| DFP      | 102358 | 1      | 2020-12-31       | 2021-03-29 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 113724 | 2      | 2021-03-31       | 2022-04-13 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| FRE      | 105171 | 1      | 2021-05-31       | 2021-05-31 | 18089.0  | false                  | false                         | nenhuma                                          |
+| ITR      | 113725 | 2      | 2021-06-30       | 2022-04-13 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 113726 | 2      | 2021-09-30       | 2022-04-13 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| DFP      | 113727 | 2      | 2021-12-31       | 2022-04-13 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 115058 | 1      | 2022-03-31       | 2022-05-13 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| FRE      | 115813 | 1      | 2022-05-27       | 2022-05-27 | 18089.0  | false                  | false                         | nenhuma                                          |
+| ITR      | 119387 | 1      | 2022-06-30       | 2022-08-10 | 180894.0 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 121873 | 1      | 2022-09-30       | 2022-11-11 | 180894.0 | false                  | false                         | nenhuma                                          |
+| DFP      | 124547 | 1      | 2022-12-31       | 2023-03-24 | 180894.0 | false                  | false                         | nenhuma                                          |
+| ITR      | 126638 | 1      | 2023-03-31       | 2023-05-15 | 180894.0 | false                  | false                         | nenhuma                                          |
+| FRE      | 127296 | 1      | 2023-05-29       | 2023-05-29 | 18089.0  | false                  | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+| ITR      | 130371 | 1      | 2023-06-30       | 2023-08-14 | 180894.0 | false                  | false                         | nenhuma                                          |
+| company_id    | especie | data_ex    | razao |
+|---------------|---------|------------|-------|
+| BR_CVM_011215 | ON      | 2016-06-06 | 0.1   |
+
+### BR_CVM_011215 PN _r52
+| tipo_doc | doc_id | versao | data_ref_efetiva | data_pub   | emitidas   | escala_corrigida_x1000 | descartado_por_inconsistencia | evidencia_exclusao                               |
+|----------|--------|--------|------------------|------------|------------|------------------------|-------------------------------|--------------------------------------------------|
+| ITR      | 100543 | 1      | 2020-03-31       | 2021-03-01 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 102356 | 1      | 2020-06-30       | 2021-03-29 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| FRE      | 95172  | 1      | 2020-07-30       | 2020-07-30 | 102590.0   | false                  | false                         | nenhuma                                          |
+| ITR      | 102357 | 1      | 2020-09-30       | 2021-03-29 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| DFP      | 102358 | 1      | 2020-12-31       | 2021-03-29 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 113724 | 2      | 2021-03-31       | 2022-04-13 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| FRE      | 105171 | 1      | 2021-05-31       | 2021-05-31 | 102590.0   | false                  | false                         | nenhuma                                          |
+| ITR      | 113725 | 2      | 2021-06-30       | 2022-04-13 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 113726 | 2      | 2021-09-30       | 2022-04-13 | 1.025897e6 | false                  | false                         | nenhuma                                          |
+| DFP      | 113727 | 2      | 2021-12-31       | 2022-04-13 | 1.025897e6 | false                  | false                         | nenhuma                                          |
+| ITR      | 115058 | 1      | 2022-03-31       | 2022-05-13 | 1.025897e6 | false                  | false                         | nenhuma                                          |
+| FRE      | 115813 | 1      | 2022-05-27       | 2022-05-27 | 102590.0   | false                  | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+| ITR      | 119387 | 1      | 2022-06-30       | 2022-08-10 | 1.025897e6 | false                  | false                         | nenhuma                                          |
+| ITR      | 121873 | 1      | 2022-09-30       | 2022-11-11 | 1.025897e6 | false                  | false                         | nenhuma                                          |
+| DFP      | 124547 | 1      | 2022-12-31       | 2023-03-24 | 1.025897e6 | false                  | false                         | nenhuma                                          |
+| ITR      | 126638 | 1      | 2023-03-31       | 2023-05-15 | 1.025897e6 | false                  | false                         | nenhuma                                          |
+| FRE      | 127296 | 1      | 2023-05-29       | 2023-05-29 | 102590.0   | false                  | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+| ITR      | 130371 | 1      | 2023-06-30       | 2023-08-14 | 1.025897e6 | false                  | false                         | nenhuma                                          |
+
+### BR_CVM_011215 PN _e5aw
+| tipo_doc | doc_id | versao | data_ref_efetiva | data_pub   | emitidas   | escala_corrigida_x1000 | descartado_por_inconsistencia | evidencia_exclusao                               |
+|----------|--------|--------|------------------|------------|------------|------------------------|-------------------------------|--------------------------------------------------|
+| ITR      | 100543 | 1      | 2020-03-31       | 2021-03-01 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 102356 | 1      | 2020-06-30       | 2021-03-29 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| FRE      | 95172  | 1      | 2020-07-30       | 2020-07-30 | 102590.0   | false                  | false                         | nenhuma                                          |
+| ITR      | 102357 | 1      | 2020-09-30       | 2021-03-29 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| DFP      | 102358 | 1      | 2020-12-31       | 2021-03-29 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 113724 | 2      | 2021-03-31       | 2022-04-13 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| FRE      | 105171 | 1      | 2021-05-31       | 2021-05-31 | 102590.0   | false                  | false                         | nenhuma                                          |
+| ITR      | 113725 | 2      | 2021-06-30       | 2022-04-13 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 113726 | 2      | 2021-09-30       | 2022-04-13 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| DFP      | 113727 | 2      | 2021-12-31       | 2022-04-13 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 115058 | 1      | 2022-03-31       | 2022-05-13 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| FRE      | 115813 | 1      | 2022-05-27       | 2022-05-27 | 102590.0   | false                  | false                         | nenhuma                                          |
+| ITR      | 119387 | 1      | 2022-06-30       | 2022-08-10 | 1.025897e6 | false                  | true                          | interna_quantidade_impossivel_contra_fre         |
+| ITR      | 121873 | 1      | 2022-09-30       | 2022-11-11 | 1.025897e6 | false                  | false                         | nenhuma                                          |
+| DFP      | 124547 | 1      | 2022-12-31       | 2023-03-24 | 1.025897e6 | false                  | false                         | nenhuma                                          |
+| ITR      | 126638 | 1      | 2023-03-31       | 2023-05-15 | 1.025897e6 | false                  | false                         | nenhuma                                          |
+| FRE      | 127296 | 1      | 2023-05-29       | 2023-05-29 | 102590.0   | false                  | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+| ITR      | 130371 | 1      | 2023-06-30       | 2023-08-14 | 1.025897e6 | false                  | false                         | nenhuma                                          |
+| company_id    | especie | data_ex    | razao |
+|---------------|---------|------------|-------|
+| BR_CVM_011215 | PN      | 2016-06-06 | 0.1   |
+
+BR_CVM_011215: linhas da capitalização na _r52 95, de 2010-01 a 2017-04
+
+BR_CVM_027626: linhas da capitalização na _r52 23, de 2025-02 a 2026-11
