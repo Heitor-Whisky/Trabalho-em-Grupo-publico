@@ -13,22 +13,25 @@ for r in csv.DictReader(open(D + '/protocolos.csv', encoding='utf-8')):
 G = list(csv.DictReader(open(D + '/grupos.csv', encoding='utf-8')))
 CAND = list(csv.DictReader(open(D + '/candidatos.csv', encoding='utf-8')))
 U = list(csv.DictReader(open(E5AD + '/e5ad_universo.csv', encoding='utf-8'))) + list(csv.DictReader(open(E5AD + '/e5ad_mais_de_400_dias.csv', encoding='utf-8')))
+import polars as _pl
+_ev = _pl.read_parquet(sys.argv[5] + '/dados/eventos_ledger.parquet') if len(sys.argv) > 5 else None
+RAZAO_020745 = float(_ev.filter((_pl.col('company_id') == 'BR_CVM_020745') & (_pl.col('label') == 'BONIFICACAO') & (_pl.col('data_ex').dt.year() == 2023))['razao'][0]) if _ev is not None else 1.099906
 fmt = lambda v: f'{int(round(v)):,}'.replace(',', '.')
 # decisões da leitura: chave (cvm, especie, ref_tes, queda) -> protocolos, quantidade no ato, confere, efeito, observação
 M = {
  ('004537', 'ON', '2016-12-31', 300000): (['552039'], 300000, 'sim', 'cancelamento_aprovado', 'Ata do Conselho de 09/03/2017 (PDF sem camada de texto, lido na imagem da página): 1.200.000 ações, sendo 300.000 ON e 900.000 PN; a AGO/E de 06/04/2017 (556382) referendou.', '8.459.925'),
  ('004537', 'PN', '2016-12-31', 900000): (['552039'], 900000, 'sim', 'cancelamento_aprovado', 'Ata do Conselho de 09/03/2017 (PDF sem camada de texto, lido na imagem da página): 300.000 ON e 900.000 PN; a AGO/E de 06/04/2017 (556382) referendou.', '12.378.949'),
- ('004537', 'PN', '2016-12-31', 823544): (['552039'], 900000, 'nao', 'cancelamento_aprovado', 'Segunda queda da mesma tesouraria: a linha (2017-05 a 09) tem 12.455.405 PN, 76.456 acima do total da ata (12.378.949); a ata de 09/03/2017 (lida na imagem) cancela 900.000 PN.', '12.378.949'),
- ('004537', 'PN', '2026-03-31', 270107): (['1509830'], 343317, 'nao', 'cancelamento_aprovado', 'AGO/E de 2026 aprovou 413.601 (70.284 ON e 343.317 PN); a queda das PN é 270.107.', ''),
- ('008133', 'ON', '2022-09-30', 11836007): (['1050799'], 13000000, 'nao', 'cancelamento_aprovado', 'RCA de 19/01/2023 aprovou 13.000.000; a queda é 11.836.007.', ''),
- ('011592', 'PN', '2020-06-30', 1442498): (['775126'], 1442900, 'sim', 'cancelamento_aprovado', 'Ata da Diretoria: 2.201.300 no total; PN = 78.500 PNA + 1.364.400 PNB (fato relevante 775121 do mesmo dia dá as espécies).', ''),
+ ('004537', 'PN', '2016-12-31', 823544): (['552039'], 900000, 'nao', 'cancelamento_aprovado', 'A ata de 09/03/2017 (lida na imagem) cancela 900.000 PN; as emitidas caem exatamente 900.000 (13.278.949 para 12.378.949, documento de 20/04/2017) e sobem 76.456 PN no aumento de 28/04/2017 (FRE 65904): 900.000 − 76.456 = 823.544, a queda das linhas de 2017-05 a 09. Emissão no meio, não cancelamento parcial (E5af).', '12.378.949'),
+ ('004537', 'PN', '2026-03-31', 270107): (['1509830'], 343317, 'nao', 'cancelamento_aprovado', 'AGO/E de 2026 aprovou 413.601 (70.284 ON e 343.317 PN): toda a tesouraria PN de 31/03/2026 (343.317), que é 0 no ITR de 30/06/2026. As emitidas PN caem 270.107 (13.949.369 para 13.679.262 em 28/05/2026); os 73.210 de diferença não têm fluxo no FRE do PC: emissão no meio sem documento de fluxo, e não cancelamento parcial, porque a tesouraria zera (E5af).', ''),
+ ('008133', 'ON', '2022-09-30', 11836007): (['1050799'], 13000000, 'nao', 'cancelamento_aprovado', 'RCA de 19/01/2023 aprovou 13.000.000; as emitidas caem exatamente 13.000.000 (991.226.993 para 978.226.993, 27/01/2023) depois do aumento de 1.163.694 de 23/11/2022 (FRE 126261): 13.000.000 − 1.163.694 = 11.836.306, a queda de 11.836.007 contra o ITR de 30/09/2022 em milhares (990.063.000 contra 990.063.299). Emissão no meio; a tesouraria de 20.842.000 vai a 7.842.000 (E5af).', ''),
+ ('011592', 'PN', '2020-06-30', 1442498): (['775126', '775121'], 1442900, 'sim', 'cancelamento_aprovado', 'Ata da Diretoria (775126): 2.201.300 no total; o fato relevante do mesmo dia (775121) dá as espécies: 758.400 ON, 78.500 PNA e 1.364.400 PNB; PN = 1.442.900. Mesmo ato em dois documentos, não soma de atos.', ''),
  ('014460', 'ON', '2024-09-30', 15743000): (['1309819', '1317651'], 15742799, 'soma', 'cancelamento_aprovado', 'Soma de dois atos do Conselho: 6.742.799 (01/12/2024) + 9.000.000 (19/12/2024).', ''),
  ('016101', 'ON', '2014-09-30', 27492838): (['446623', '448126'], 27493039, 'soma', 'cancelamento_aprovado', 'Soma de dois atos do Conselho: 11.993.039 (18/11/2014) + 15.500.000 (03/12/2014).', ''),
- ('019917', 'ON', '2014-09-30', 10985579): (['456708'], 12684458, 'nao', 'cancelamento_aprovado', 'RCA de 25/02/2015 aprovou 12.684.458; a queda (2015-03) é 10.985.579.', ''),
- ('019917', 'ON', '2014-09-30', 10322903): (['456708'], 12684458, 'nao', 'cancelamento_aprovado', 'Segunda queda da mesma tesouraria (2015-04): 10.322.903; o ato aprovou 12.684.458.', ''),
- ('020915', 'ON', '2013-09-30', 5880657): (['408655'], 6000000, 'nao', 'cancelamento_aprovado', 'RCA de 27/01/2014 aprovou 6.000.000; a queda é 5.880.657 (2,0% menor).', ''),
- ('020931', 'ON', '2013-06-30', 2601154): (['394119'], 5230532, 'nao', 'cancelamento_aprovado', 'Segunda queda da mesma tesouraria (2013-10): 2.601.154; o ato aprovou 5.230.532 (a primeira queda, 2013-09, confere).', ''),
- ('022187', 'ON', '2025-09-30', 23850910): (['1458846'], 26890385, 'nao', 'cancelamento_aprovado', 'RCA de 17/12/2025 aprovou 26.890.385; a queda é 23.850.910.', ''),
+ ('019917', 'ON', '2014-09-30', 10985579): (['456708'], 12684458, 'nao', 'cancelamento_aprovado', 'RCA de 25/02/2015 aprovou 12.684.458; as emitidas caem exatamente 12.684.458 (160.576.164 para 147.891.706, 06/03/2015), depois dos aumentos de 558.879 (10/12/2014) e 1.140.000 (19/12/2014): 12.684.458 − 1.698.879 = 10.985.579, a queda de 2015-03. Emissão no meio (E5af).', ''),
+ ('019917', 'ON', '2014-09-30', 10322903): (['456708'], 12684458, 'nao', 'cancelamento_aprovado', 'Segunda queda da mesma tesouraria (2015-04): além dos aumentos de dezembro de 2014, mais 662.676 em 02/04/2015: 12.684.458 − 2.361.555 = 10.322.903. Emissão no meio (E5af).', ''),
+ ('020915', 'ON', '2013-09-30', 5880657): (['408655'], 6000000, 'nao', 'cancelamento_aprovado', 'RCA de 27/01/2014 aprovou o cancelamento de 6.000.000 e, no mesmo ato, a emissão de 119.121 ações por exercício de opções: 6.000.000 − 119.121 = 5.880.879, a queda líquida (5.880.657, diferença de 222). A tesouraria caiu 6.000.000; as emitidas caíram 5.880.879.', '477.221.343'),
+ ('020931', 'ON', '2013-06-30', 2601154): (['394119'], 5230532, 'nao', 'cancelamento_aprovado', 'O ato aprovou 5.230.532 e as emitidas caem exatamente isso em 23/09/2013 (2013-09 confere); em 2013-10 o aumento de 2.629.378 de 03/10/2013 (FRE 38081) reduz a queda a 2.601.154. Emissão no meio (E5af).', ''),
+ ('022187', 'ON', '2025-09-30', 23850910): (['1458846'], 26890385, 'nao', 'cancelamento_aprovado', 'RCA de 17/12/2025 aprovou 26.890.385; as emitidas caem exatamente isso (896.346.173 para 869.455.788, 26/12/2025) e sobem 3.039.475 em 19/01/2026 (872.495.263), sem fluxo no FRE do PC: 26.890.385 − 3.039.475 = 23.850.910. Emissão no meio; a tesouraria do ITR de 31/12/2025 (59.533.057) confirma o cancelamento inteiro (E5af).', ''),
  ('019992', 'ON', '2024-09-30', 17781600): (['1299191'], 17781600, 'sim', 'cancelamento_aprovado', '', ''),
  ('019992', 'ON', '2026-06-30', 20000000): (['1551977'], 20000000, 'sim', 'cancelamento_aprovado', '', ''),
  ('008133', 'ON', '2025-09-30', 52991905): (['1453746'], 52991847, 'sim', 'cancelamento_aprovado', '', ''),
@@ -102,8 +105,8 @@ for k, u in sorted(ugr.items()):
     base_obs = ''
     qref = q
     if k[0] == '020745':  # bonificação de 9,9906% com data ex 09/05/2023, entre a ref_tesouraria e o cancelamento
-        f = 1.099906; qref = q / f
-        base_obs = f'Bonificação (fator 1,099906, ex 09/05/2023) entre a ref_tesouraria e o cancelamento: queda de {fmt(q)} na base da linha = {fmt(qref)} na base da ref_tesouraria; o ato cancela 7.000.000 depois da bonificação = {fmt(7000000 / f)} na base da ref_tesouraria.'
+        f = RAZAO_020745; qref = q / f
+        base_obs = f'Bonificação (fator do ledger {RAZAO_020745}, ex 09/05/2023) entre a ref_tesouraria e o cancelamento: queda de {fmt(q)} na base da linha = {fmt(qref)} na base da ref_tesouraria; o ato cancela 7.000.000 depois da bonificação = {fmt(7000000 / f)} na base da ref_tesouraria.'
     linha = dict(company_id=u['company_id'], especie=k[1], ref_tesouraria=k[2], quantidade_cancelada=fmt(qref))
     if k in FRE:
         ef, fonte, obs = FRE[k]
@@ -127,7 +130,7 @@ for k, u in sorted(ugr.items()):
         fora.append(dict(company_id=u['company_id'], especie=k[1], ref_tesouraria=k[2], quantidade_cancelada=fmt(q), motivo='nenhum ato baixado traz cancelamento com quantidade, e a E5ad não achou prova no FRE'))
         continue
     if k[0] == '020745':
-        qa = qa / 1.099906
+        qa = qa / RAZAO_020745
     if conf is None:
         conf = 'sim' if abs(qa - qref) <= 0.005 * qref else 'nao'
     p0 = ps[-1]; t0 = T.get(ps[0], '')
@@ -135,7 +138,7 @@ for k, u in sorted(ugr.items()):
     partes = []
     for p in ps:
         t = T.get(p, '')
-        alvo = {'1309819': 6742799, '1317651': 9000000, '446623': 11993039, '448126': 15500000, '775126': 2201300, '556382': None, '1509830': 70284}.get(p, qa if k[0] != '020745' else 7000000)
+        alvo = {'1309819': 6742799, '1317651': 9000000, '446623': 11993039, '448126': 15500000, '775126': 2201300, '775121': 1364400, '556382': None, '1509830': 70284}.get(p, qa if k[0] != '020745' else 7000000)
         if p == '552039':
             partes.append('[transcrito da imagem] o cancelamento da totalidade das ações mantidas em tesouraria, ou seja, 1.200.000 (hum milhão e duzentas mil) ações, sem redução do valor do capital social, sendo 300.000 (trezentas mil) ações ordinárias e 900.000 (novecentas mil) ações preferenciais'); continue
         partes.append(trecho(t, alvo) if alvo else re.search(r'(?i)aprovaram o cancelamento[^.]{0,120}', t).group(0) + ' ... ' + re.search(r'(?i)sendo [\d\.]+ \([^)]*\) ações ordinárias e [\d\.]+', t).group(0))
@@ -158,6 +161,11 @@ for r in saida:
     if False:
         tx = T['556382']; i = tx.find('aprovaram o cancelamento das ações existentes em tesouraria'); j = tx.find('dividido em 20.838.874')
         r['trecho_literal'] = tx[i:i + 59] + ' ... ' + re.sub(r'\s*\([^)]*\)', '', tx[j:j + 420])[:150].strip()
+# formato para a regra: quantidades em inteiros sem separador; id do FRE sem prefixo (documento_tipo já diz FRE)
+for r in saida:
+    for k in ('quantidade_cancelada', 'quantidade_no_ato'):
+        r[k] = r[k].replace('.', '')
+    r['numProtocolo'] = r['numProtocolo'].replace('FRE:', '')
 COLS = ['company_id', 'especie', 'ref_tesouraria', 'quantidade_cancelada', 'quantidade_no_ato', 'confere', 'efeito', 'documento_tipo', 'documento_titulo', 'documento_data_entrega',
         'numProtocolo', 'url', 'sha256', 'trecho_literal', 'observacao']
 with open(D + '/cancelamentos_curados_proposta.csv', 'w', encoding='utf-8', newline='') as f:

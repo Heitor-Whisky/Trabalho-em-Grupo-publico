@@ -61,6 +61,8 @@
 - 020931 ON 2013, segunda queda: 2.601.154 contra 5.230.532.
 - 022187 ON 2025: 23.850.910 contra 26.890.385.
 
+**Causa das divergências (revisão depois do commit 8d32776f, conferida na E5af):** em todas, as emitidas caem exatamente a quantidade do ato e depois sobem por emissão de ações (exercício de opções ou aumento) antes da linha. A queda é o saldo entre cancelar e emitir; a tesouraria caiu a quantidade do ato. Não há cancelamento parcial. O `observacao` de cada linha `nao` traz a conta; o detalhe está em `parte_e5af/LEIA_ME.md`, item 5. Isso corrige a premissa do cartão de que a quantidade cancelada é a queda das emitidas: com emissão no meio, é a quantidade do ato.
+
 **Listados à parte** (`saidas/casos_sem_arquivo.csv`):
 - **Contraditas da E5ad**, 020710 ON 2018-12 e 022799 ON 2014-12: nenhum ato de cancelamento no índice do IPE no intervalo.
 - **`sem_posicao_seguinte` com a queda cabendo na tesouraria:**
@@ -70,10 +72,12 @@
 ## Formato do CSV
 
 **`cancelamentos_curados_proposta.csv`:**
-- Codificação: UTF-8, quebra LF, quantidades com ponto de milhar.
+- Codificação: UTF-8, quebra LF, quantidades em inteiros sem separador (até o commit 8d32776f tinham ponto de milhar).
 - Colunas: company_id, especie, ref_tesouraria, quantidade_cancelada, quantidade_no_ato, confere, efeito, documento_tipo, documento_titulo, documento_data_entrega, numProtocolo, url, sha256, trecho_literal, observacao.
 - **Soma de atos:** os protocolos, as urls e os sha256 vêm separados por `;`, e a data de entrega é a do último ato.
-- **FRE:** numProtocolo é `FRE:<id do documento>`.
+- **FRE:** numProtocolo é o id do documento do FRE, sem prefixo; `documento_tipo` diz que é FRE (até o commit 8d32776f era `FRE:<id>`).
+- **020745:** a base é convertida pelo fator da própria bonificação no `eventos_ledger` (1,0999058…), lido do pacote, e não mais digitado; a quantidade muda em 1 ação.
+- **011592 PN:** a linha cita a ata da Diretoria (775126) e o fato relevante do mesmo dia (775121), que dá as espécies.
 
 **`atos_cancelamento.csv`:** as mesmas linhas, mais a data da deliberação e o total de ações da espécie depois do cancelamento, quando o ato traz.
 
@@ -86,3 +90,12 @@
 - `e5ae_curar.py`: as decisões por grupo, com o motivo de cada uma.
 - `e5ae_resumo.py`: o resumo.
 - `e5ae_sem_arquivo.py`: os casos à parte.
+
+## Releitura dos candidatos mistos
+
+017671, 023248 e 024090 tinham candidatos de aprovação e de proposta. Relidos até o fim do parágrafo:
+- **017671:** a ata 1403848 apresenta a "proposta de cancelamento" ao Conselho, e o Conselho a aprova no mesmo item, por unanimidade; o comunicado 1403845 confirma.
+- **023248:** o fato relevante 793966 diz que o Conselho deliberou o cancelamento de 3.500.000.
+- **024090:** o comunicado 1086060 diz que o Conselho aprovou o cancelamento de 4.139.434.
+
+Nenhum vai à assembleia: os três ficam como `cancelamento_aprovado`.

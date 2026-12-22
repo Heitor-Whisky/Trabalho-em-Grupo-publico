@@ -1,0 +1,3 @@
+marketdata ff3: reexecutando com {'PYTHONHASHSEED': '0', 'MKL_THREADING_LAYER': 'sequential', 'MKL_CBWR': 'COMPATIBLE'} (ambiente documentado das rodadas de pesquisa)
+{"config": "C:\\motor_execucoes\\repo_e5af\\config\\ff3\\v2_25_pacote_pc_e5af.json", "declarados": 4, "ok": 4, "falta": 0, "sha256_diferente": 0, "aprovado": true, "sem_sha256_esperado": 4}
+e04_capitalizacao: saída 0 (67s)

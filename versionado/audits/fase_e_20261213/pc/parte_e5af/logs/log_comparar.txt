@@ -1,0 +1,122 @@
+e5ac2 (64715, 185) | e5af (64715, 193) | chaves únicas 64715 64715
+colunas novas: ['tesouraria_antes_do_cancelamento_ON', 'tesouraria_antes_do_cancelamento_PN', 'tesouraria_cancelamento_doc_ON', 'tesouraria_cancelamento_doc_PN', 'tesouraria_queda_sem_ato_ON', 'tesouraria_queda_sem_ato_PN', 'tesouraria_sem_o_cancelado_ON', 'tesouraria_sem_o_cancelado_PN'] | sumidas: []
+linhas só numa das rodadas: 0
+colunas que mudam (linhas): [('me_documental', 146), ('me_reconstruida', 146), ('tesouraria_data_prova_ON', 127), ('circ_ON', 127), ('q_ON', 127), ('me_ON', 127), ('tes_ON', 127), ('circ_reconstruida_ON', 127), ('tesouraria_data_prova_PN', 25), ('circ_PN', 25), ('q_PN_total', 25), ('tes_PN', 25), ('circ_reconstruida_PN', 25), ('q_PN', 23), ('me_PN', 23), ('q_PNA', 2), ('q_PNB', 2), ('me_PNA', 2), ('me_PNB', 2), ('movimento_sem_documento_razao', 2), ('tesouraria_prova_posterior_ON', 1)]
+
+### 1) linhas×espécie que mudam ou levam a marca: 152 | linhas (chave): 146 | companhias: 43 | por finalidade: [('mensal', 152)] | caso: [('ato_maior_que_a_queda', 16), ('igual', 136)]
+shape: (63, 11)
+┌───────────────┬─────────┬────────────┬───────────────────────┬─────┬─────────┬─────────┬─────────────────┬────────────────┬──────────────┬─────────────────┐
+│ company_id    ┆ especie ┆ tes_ref    ┆ caso                  ┆ n   ┆ ini     ┆ fim     ┆ documento       ┆ queda_emitidas ┆ q_csv_d      ┆ prova_posterior │
+│ ---           ┆ ---     ┆ ---        ┆ ---                   ┆ --- ┆ ---     ┆ ---     ┆ ---             ┆ ---            ┆ ---          ┆ ---             │
+│ str           ┆ str     ┆ date       ┆ str                   ┆ u32 ┆ str     ┆ str     ┆ str             ┆ f64            ┆ f64          ┆ bool            │
+╞═══════════════╪═════════╪════════════╪═══════════════════════╪═════╪═════════╪═════════╪═════════════════╪════════════════╪══════════════╪═════════════════╡
+│ BR_CVM_003980 ┆ PN      ┆ 2022-09-30 ┆ igual                 ┆ 4   ┆ 2022-11 ┆ 2023-02 ┆ 1030028         ┆ 4.4564e7       ┆ 4.4564e7     ┆ false           │
+│ BR_CVM_003980 ┆ PN      ┆ 2024-12-31 ┆ igual                 ┆ 2   ┆ 2025-02 ┆ 2025-03 ┆ 1326236         ┆ 2.5e7          ┆ 2.5e7        ┆ false           │
+│ BR_CVM_003980 ┆ PN      ┆ 2025-06-30 ┆ igual                 ┆ 2   ┆ 2025-08 ┆ 2025-09 ┆ 1406205         ┆ 1.41014e7      ┆ 1.41014e7    ┆ false           │
+│ BR_CVM_004170 ┆ ON      ┆ 2021-06-30 ┆ igual                 ┆ 1   ┆ 2021-09 ┆ 2021-09 ┆ 901600          ┆ 1.52015602e8   ┆ 1.52016372e8 ┆ false           │
+│ BR_CVM_004170 ┆ ON      ┆ 2021-12-31 ┆ igual                 ┆ 1   ┆ 2022-03 ┆ 2022-03 ┆ 947393          ┆ 1.33417949e8   ┆ 1.33418347e8 ┆ false           │
+│ BR_CVM_004170 ┆ ON      ┆ 2022-06-30 ┆ igual                 ┆ 2   ┆ 2022-08 ┆ 2022-09 ┆ 1001234         ┆ 2.20150749e8   ┆ 2.201508e8   ┆ false           │
+│ BR_CVM_004170 ┆ ON      ┆ 2022-12-31 ┆ igual                 ┆ 1   ┆ 2023-03 ┆ 2023-03 ┆ 1067875         ┆ 2.39881432e8   ┆ 2.39881683e8 ┆ false           │
+│ BR_CVM_004537 ┆ ON      ┆ 2016-12-31 ┆ igual                 ┆ 6   ┆ 2017-04 ┆ 2017-09 ┆ 552039          ┆ 300000.0       ┆ 300000.0     ┆ false           │
+│ BR_CVM_004537 ┆ PN      ┆ 2016-12-31 ┆ igual                 ┆ 1   ┆ 2017-04 ┆ 2017-04 ┆ 552039          ┆ 900000.0       ┆ 900000.0     ┆ false           │
+│ BR_CVM_004537 ┆ PN      ┆ 2016-12-31 ┆ ato_maior_que_a_queda ┆ 5   ┆ 2017-05 ┆ 2017-09 ┆ 552039          ┆ 823544.0       ┆ 900000.0     ┆ false           │
+│ BR_CVM_004537 ┆ PN      ┆ 2026-03-31 ┆ ato_maior_que_a_queda ┆ 2   ┆ 2026-05 ┆ 2026-06 ┆ 1509830         ┆ 270107.0       ┆ 343317.0     ┆ false           │
+│ BR_CVM_008133 ┆ ON      ┆ 2022-09-30 ┆ ato_maior_que_a_queda ┆ 1   ┆ 2023-01 ┆ 2023-01 ┆ 1050799         ┆ 1.1836007e7    ┆ 1.3e7        ┆ false           │
+│ BR_CVM_008133 ┆ ON      ┆ 2025-09-30 ┆ igual                 ┆ 3   ┆ 2025-12 ┆ 2026-02 ┆ 1453746         ┆ 5.2991905e7    ┆ 5.2991847e7  ┆ false           │
+│ BR_CVM_008672 ┆ PN      ┆ 2024-12-31 ┆ igual                 ┆ 2   ┆ 2025-02 ┆ 2025-03 ┆ 1330319         ┆ 7.713294e6     ┆ 7.713294e6   ┆ false           │
+│ BR_CVM_011592 ┆ PN      ┆ 2020-06-30 ┆ igual                 ┆ 2   ┆ 2020-08 ┆ 2020-09 ┆ 775126          ┆ 1.442498e6     ┆ 1.4429e6     ┆ false           │
+│ BR_CVM_013773 ┆ ON      ┆ 2020-12-31 ┆ igual                 ┆ 2   ┆ 2021-03 ┆ 2021-04 ┆ 823981          ┆ 3.958639e6     ┆ 3.959156e6   ┆ false           │
+│ BR_CVM_013986 ┆ ON      ┆ 2023-12-31 ┆ igual                 ┆ 3   ┆ 2024-02 ┆ 2024-04 ┆ 1186691         ┆ 2e7            ┆ 2e7          ┆ false           │
+│ BR_CVM_014460 ┆ ON      ┆ 2024-09-30 ┆ igual                 ┆ 3   ┆ 2024-12 ┆ 2025-02 ┆ 1309819;1317651 ┆ 1.5743e7       ┆ 1.5742799e7  ┆ false           │
+│ BR_CVM_016101 ┆ ON      ┆ 2014-09-30 ┆ igual                 ┆ 2   ┆ 2014-12 ┆ 2015-01 ┆ 446623;448126   ┆ 2.7492838e7    ┆ 2.7493039e7  ┆ false           │
+│ BR_CVM_016101 ┆ ON      ┆ 2014-12-31 ┆ igual                 ┆ 3   ┆ 2015-02 ┆ 2015-04 ┆ 453917          ┆ 2.9999838e7    ┆ 3e7          ┆ false           │
+│ BR_CVM_016292 ┆ ON      ┆ 2015-12-31 ┆ igual                 ┆ 2   ┆ 2016-03 ┆ 2016-04 ┆ 502323          ┆ 6e7            ┆ 6e7          ┆ false           │
+│ BR_CVM_017671 ┆ ON      ┆ 2025-06-30 ┆ igual                 ┆ 2   ┆ 2025-08 ┆ 2025-09 ┆ 1403845         ┆ 3.474077e7     ┆ 3.474077e7   ┆ false           │
+│ BR_CVM_019836 ┆ ON      ┆ 2019-09-30 ┆ igual                 ┆ 3   ┆ 2019-11 ┆ 2020-01 ┆ 717412          ┆ 4.694353e6     ┆ 4.694353e6   ┆ false           │
+│ BR_CVM_019917 ┆ ON      ┆ 2014-09-30 ┆ ato_maior_que_a_queda ┆ 2   ┆ 2015-03 ┆ 2015-04 ┆ 456708          ┆ 1.0985579e7    ┆ 1.2684458e7  ┆ false           │
+│ BR_CVM_019992 ┆ ON      ┆ 2024-09-30 ┆ igual                 ┆ 3   ┆ 2024-11 ┆ 2025-01 ┆ 1299191         ┆ 1.77816e7      ┆ 1.77816e7    ┆ false           │
+│ BR_CVM_019992 ┆ ON      ┆ 2026-06-30 ┆ igual                 ┆ 3   ┆ 2026-08 ┆ 2026-10 ┆ 1551977         ┆ 2e7            ┆ 2e7          ┆ false           │
+│ BR_CVM_020036 ┆ ON      ┆ 2016-03-31 ┆ igual                 ┆ 8   ┆ 2016-09 ┆ 2017-04 ┆ 531837          ┆ 1.337684e6     ┆ 1.337684e6   ┆ false           │
+│ BR_CVM_020125 ┆ ON      ┆ 2022-12-31 ┆ igual                 ┆ 1   ┆ 2023-04 ┆ 2023-04 ┆ FRE:125319      ┆ 1.597014e7     ┆ 1.597014e7   ┆ false           │
+│ BR_CVM_020524 ┆ ON      ┆ 2018-09-30 ┆ igual                 ┆ 4   ┆ 2018-11 ┆ 2019-02 ┆ 643343          ┆ 8e6            ┆ 8e6          ┆ false           │
+│ BR_CVM_020524 ┆ ON      ┆ 2020-03-31 ┆ igual                 ┆ 1   ┆ 2020-06 ┆ 2020-06 ┆ 766389          ┆ 5e6            ┆ 5e6          ┆ false           │
+│ BR_CVM_020575 ┆ ON      ┆ 2011-12-31 ┆ igual                 ┆ 2   ┆ 2012-03 ┆ 2012-04 ┆ 319998          ┆ 9.7519895e7    ┆ 9.7519895e7  ┆ false           │
+│ BR_CVM_020575 ┆ ON      ┆ 2016-09-30 ┆ igual                 ┆ 1   ┆ 2017-02 ┆ 2017-02 ┆ 547950          ┆ 1.28110093e8   ┆ 1.28110093e8 ┆ false           │
+│ BR_CVM_020575 ┆ ON      ┆ 2016-12-31 ┆ igual                 ┆ 2   ┆ 2017-03 ┆ 2017-04 ┆ 547950          ┆ 1.28110093e8   ┆ 1.28110093e8 ┆ false           │
+│ BR_CVM_020745 ┆ ON      ┆ 2023-03-31 ┆ igual                 ┆ 3   ┆ 2023-05 ┆ 2023-07 ┆ 1102582         ┆ 6.98e6         ┆ 6.999999e6   ┆ false           │
+│ BR_CVM_020788 ┆ ON      ┆ 2024-06-30 ┆ igual                 ┆ 3   ┆ 2024-08 ┆ 2024-10 ┆ 1272115         ┆ 2.6e7          ┆ 2.6e7        ┆ false           │
+│ BR_CVM_020842 ┆ ON      ┆ 2017-06-30 ┆ igual                 ┆ 1   ┆ 2017-10 ┆ 2017-10 ┆ 582660          ┆ 854500.0       ┆ 854500.0     ┆ false           │
+│ BR_CVM_020915 ┆ ON      ┆ 2013-09-30 ┆ ato_maior_que_a_queda ┆ 3   ┆ 2014-02 ┆ 2014-04 ┆ 408655          ┆ 5.880657e6     ┆ 6e6          ┆ false           │
+│ BR_CVM_020931 ┆ ON      ┆ 2013-06-30 ┆ ato_maior_que_a_queda ┆ 1   ┆ 2013-10 ┆ 2013-10 ┆ 394119          ┆ 2.601154e6     ┆ 5.230532e6   ┆ false           │
+│ BR_CVM_020931 ┆ ON      ┆ 2013-06-30 ┆ igual                 ┆ 1   ┆ 2013-09 ┆ 2013-09 ┆ 394119          ┆ 5.230532e6     ┆ 5.230532e6   ┆ false           │
+│ BR_CVM_020974 ┆ ON      ┆ 2009-12-31 ┆ igual                 ┆ 1   ┆ 2011-09 ┆ 2011-09 ┆ FRE:18872       ┆ 2.442e6        ┆ 2.442e6      ┆ true            │
+│ BR_CVM_021016 ┆ ON      ┆ 2024-09-30 ┆ igual                 ┆ 4   ┆ 2024-11 ┆ 2025-02 ┆ 1298907         ┆ 2.0000149e7    ┆ 2e7          ┆ false           │
+│ BR_CVM_021130 ┆ ON      ┆ 2014-12-31 ┆ igual                 ┆ 6   ┆ 2015-06 ┆ 2015-11 ┆ FRE:48548       ┆ 3.040231e6     ┆ 3.04e6       ┆ false           │
+│ BR_CVM_021148 ┆ ON      ┆ 2018-09-30 ┆ igual                 ┆ 3   ┆ 2018-12 ┆ 2019-02 ┆ 654828          ┆ 1.999877e6     ┆ 2e6          ┆ false           │
+│ BR_CVM_021350 ┆ ON      ┆ 2021-03-31 ┆ igual                 ┆ 3   ┆ 2021-05 ┆ 2021-07 ┆ 865530          ┆ 3.398749e6     ┆ 3.398749e6   ┆ false           │
+│ BR_CVM_022020 ┆ ON      ┆ 2014-12-31 ┆ igual                 ┆ 3   ┆ 2016-05 ┆ 2016-07 ┆ 511350          ┆ 4e6            ┆ 4e6          ┆ false           │
+│ BR_CVM_022187 ┆ ON      ┆ 2025-09-30 ┆ ato_maior_que_a_queda ┆ 2   ┆ 2026-01 ┆ 2026-02 ┆ 1458846         ┆ 2.385091e7     ┆ 2.6890385e7  ┆ false           │
+│ BR_CVM_022519 ┆ ON      ┆ 2022-06-30 ┆ igual                 ┆ 3   ┆ 2022-08 ┆ 2022-10 ┆ 1004982         ┆ 2e6            ┆ 2e6          ┆ false           │
+│ BR_CVM_022519 ┆ ON      ┆ 2023-03-31 ┆ igual                 ┆ 3   ┆ 2023-05 ┆ 2023-07 ┆ 1098710         ┆ 1.8e6          ┆ 1.8e6        ┆ false           │
+│ BR_CVM_022519 ┆ ON      ┆ 2024-03-31 ┆ igual                 ┆ 2   ┆ 2024-05 ┆ 2024-06 ┆ 1237484         ┆ 2.2e6          ┆ 2.2e6        ┆ false           │
+│ BR_CVM_022519 ┆ ON      ┆ 2024-12-31 ┆ igual                 ┆ 2   ┆ 2025-03 ┆ 2025-04 ┆ 1344863         ┆ 750000.0       ┆ 750000.0     ┆ false           │
+│ BR_CVM_022519 ┆ ON      ┆ 2026-06-30 ┆ igual                 ┆ 3   ┆ 2026-08 ┆ 2026-10 ┆ 1555467         ┆ 730000.0       ┆ 730000.0     ┆ false           │
+│ BR_CVM_023248 ┆ ON      ┆ 2020-06-30 ┆ igual                 ┆ 2   ┆ 2020-09 ┆ 2020-10 ┆ 793966          ┆ 3.5e6          ┆ 3.5e6        ┆ false           │
+│ BR_CVM_023264 ┆ ON      ┆ 2026-06-30 ┆ igual                 ┆ 2   ┆ 2026-08 ┆ 2026-09 ┆ 1557375         ┆ 2.79000111e8   ┆ 2.79e8       ┆ false           │
+│ BR_CVM_024090 ┆ ON      ┆ 2022-12-31 ┆ igual                 ┆ 1   ┆ 2023-04 ┆ 2023-04 ┆ 1086060         ┆ 4.139839e6     ┆ 4.139434e6   ┆ false           │
+│ BR_CVM_024228 ┆ ON      ┆ 2022-02-28 ┆ igual                 ┆ 2   ┆ 2022-05 ┆ 2022-06 ┆ 967139          ┆ 1e7            ┆ 1e7          ┆ false           │
+│ BR_CVM_024295 ┆ ON      ┆ 2023-12-31 ┆ igual                 ┆ 1   ┆ 2024-04 ┆ 2024-04 ┆ 1219053         ┆ 4.6e7          ┆ 4.6e7        ┆ false           │
+│ BR_CVM_024821 ┆ ON      ┆ 2026-03-31 ┆ igual                 ┆ 2   ┆ 2026-06 ┆ 2026-07 ┆ 1533439         ┆ 4.9e7          ┆ 4.9e7        ┆ false           │
+│ BR_CVM_024910 ┆ ON      ┆ 2026-06-30 ┆ igual                 ┆ 3   ┆ 2026-08 ┆ 2026-10 ┆ 1557292         ┆ 1.8578978e7    ┆ 1.8578978e7  ┆ false           │
+│ BR_CVM_025062 ┆ ON      ┆ 2024-09-30 ┆ igual                 ┆ 1   ┆ 2025-02 ┆ 2025-02 ┆ 1330277         ┆ 4.1e6          ┆ 4.1e6        ┆ false           │
+│ BR_CVM_025208 ┆ PN      ┆ 2024-09-30 ┆ igual                 ┆ 4   ┆ 2024-11 ┆ 2025-02 ┆ 1306700         ┆ 3e6            ┆ 3e6          ┆ false           │
+│ BR_CVM_025208 ┆ PN      ┆ 2024-12-31 ┆ igual                 ┆ 1   ┆ 2025-04 ┆ 2025-04 ┆ 1350218         ┆ 3.5e6          ┆ 3.5e6        ┆ false           │
+│ BR_CVM_025500 ┆ ON      ┆ 2023-06-30 ┆ igual                 ┆ 3   ┆ 2023-08 ┆ 2023-10 ┆ 1132288         ┆ 3.9054e6       ┆ 3.9054e6     ┆ false           │
+│ BR_CVM_025895 ┆ ON      ┆ 2024-09-30 ┆ igual                 ┆ 1   ┆ 2025-02 ┆ 2025-02 ┆ 1329786         ┆ 1.201537e6     ┆ 1.2016e6     ┆ false           │
+└───────────────┴─────────┴────────────┴───────────────────────┴─────┴─────────┴─────────┴─────────────────┴────────────────┴──────────────┴─────────────────┘
+
+### 2) contra a E5ad
+universo não contradito: 146 | marcadas: 146 | faltam: 0
+shape: (0, 13)
+┌────────────┬─────────┬────────────┬─────────┬────────┬────────────┬──────────────┬───────────────────────┬─────────────────────┬─────────┬─────────┬────────────────┬───────────┐
+│ company_id ┆ especie ┆ finalidade ┆ ano_mes ┆ classe ┆ delta_e5ad ┆ ref_tes_e5ad ┆ marca_sem_o_cancelado ┆ marca_queda_sem_ato ┆ tes_ref ┆ tes_doc ┆ queda_emitidas ┆ tes_antes │
+│ ---        ┆ ---     ┆ ---        ┆ ---     ┆ ---    ┆ ---        ┆ ---          ┆ ---                   ┆ ---                 ┆ ---     ┆ ---     ┆ ---            ┆ ---       │
+│ str        ┆ str     ┆ str        ┆ str     ┆ str    ┆ f64        ┆ str          ┆ bool                  ┆ bool                ┆ date    ┆ str     ┆ f64            ┆ f64       │
+╞════════════╪═════════╪════════════╪═════════╪════════╪════════════╪══════════════╪═══════════════════════╪═════════════════════╪═════════╪═════════╪════════════════╪═══════════╡
+└────────────┴─────────┴────────────┴─────────┴────────┴────────────┴──────────────┴───────────────────────┴─────────────────────┴─────────┴─────────┴────────────────┴───────────┘
+marcadas/mudadas fora das 146+6: 0
+shape: (0, 12)
+┌────────────┬─────────┬────────────┬─────────┬──────┬───────────────────────┬──────┬────────┬─────────┬───────────┬────────────────┬─────────┐
+│ company_id ┆ especie ┆ finalidade ┆ ano_mes ┆ muda ┆ marca_sem_o_cancelado ┆ caso ┆ classe ┆ tes_ref ┆ documento ┆ queda_emitidas ┆ q_csv_d │
+│ ---        ┆ ---     ┆ ---        ┆ ---     ┆ ---  ┆ ---                   ┆ ---  ┆ ---    ┆ ---     ┆ ---       ┆ ---            ┆ ---     │
+│ str        ┆ str     ┆ str        ┆ str     ┆ bool ┆ bool                  ┆ str  ┆ str    ┆ date    ┆ str       ┆ f64            ┆ f64     │
+╞════════════╪═════════╪════════════╪═════════╪══════╪═══════════════════════╪══════╪════════╪═════════╪═══════════╪════════════════╪═════════╡
+└────────────┴─────────┴────────────┴─────────┴──────┴───────────────────────┴──────┴────────┴─────────┴───────────┴────────────────┴─────────┘
+021130: 6 [('ON', 'mensal', '2015-06', 'igual', 'FRE:48548'), ('ON', 'mensal', '2015-07', 'igual', 'FRE:48548'), ('ON', 'mensal', '2015-08', 'igual', 'FRE:48548'), ('ON', 'mensal', '2015-09', 'igual', 'FRE:48548'), ('ON', 'mensal', '2015-10', 'igual', 'FRE:48548'), ('ON', 'mensal', '2015-11', 'igual', 'FRE:48548')]
+
+### 3) conferências
+muda_sem_marca: 0
+marca_sem_mudar: 0
+vira_NA: 0
+tesouraria_negativa: 0
+tirado_diferente_do_esperado: 0
+igual_circ_fora_de_0_5pct: 0
+maior_circ_fora_de_0_5pct: 0
+caso_outro: 0
+ato_entregue_depois_de_a_no_caso_maior: 0
+
+### 4) tesouraria_queda_sem_ato
+linhas×espécie: 4 | grupos: 4 | com ato no índice: 0
+shape: (4, 14)
+┌───────────────┬─────────┬────────────┬─────────┬────────┬─────────┬───────────────────┬─────────┬──────────────┬────────────┬─────────────┬───────────────────────────────────────────────────────────┬────────────────┬────────────────────────┐
+│ company_id    ┆ especie ┆ tes_ref    ┆ tes_doc ┆ linhas ┆ meses   ┆ finalidades       ┆ queda   ┆ pct_circ_max ┆ d_max      ┆ classe_e5ad ┆ situacao_e5ae                                             ┆ atos_no_indice ┆ companhia_no_cache_ipe │
+│ ---           ┆ ---     ┆ ---        ┆ ---     ┆ ---    ┆ ---     ┆ ---               ┆ ---     ┆ ---          ┆ ---        ┆ ---         ┆ ---                                                       ┆ ---            ┆ ---                    │
+│ str           ┆ str     ┆ date       ┆ str     ┆ u32    ┆ str     ┆ str               ┆ str     ┆ f64          ┆ date       ┆ str         ┆ str                                                       ┆ u32            ┆ bool                   │
+╞═══════════════╪═════════╪════════════╪═════════╪════════╪═════════╪═══════════════════╪═════════╪══════════════╪════════════╪═════════════╪═══════════════════════════════════════════════════════════╪════════════════╪════════════════════════╡
+│ BR_CVM_020362 ┆ ON      ┆ 2026-09-30 ┆ 162307  ┆ 1      ┆ 2026-11 ┆ mensal            ┆ 2000000 ┆ 1.466        ┆ 2026-11-30 ┆             ┆ sem_posicao_seguinte, cabe na tesouraria (2026-11)        ┆ 0              ┆ false                  │
+│ BR_CVM_020710 ┆ ON      ┆ 2018-12-31 ┆ 85152   ┆ 1      ┆ 2018-12 ┆ dezembro_formacao ┆ 915290  ┆ 2.483        ┆ 2018-12-28 ┆ contradita  ┆ contradita na E5ad (movimentação de 2018: cancelamento 0) ┆ 0              ┆ true                   │
+│ BR_CVM_022799 ┆ ON      ┆ 2014-12-31 ┆ 48531   ┆ 1      ┆ 2014-12 ┆ dezembro_formacao ┆ 131520  ┆ 1.172        ┆ 2014-12-30 ┆ contradita  ┆ contradita na E5ad (movimentação de 2015: cancelamento 0) ┆ 0              ┆ true                   │
+│ BR_CVM_024848 ┆ ON      ┆ 2026-09-30 ┆ 161997  ┆ 1      ┆ 2026-11 ┆ mensal            ┆ 6306587 ┆ 2.177        ┆ 2026-11-30 ┆             ┆ sem_posicao_seguinte, cabe na tesouraria (2026-11)        ┆ 0              ┆ false                  │
+└───────────────┴─────────┴────────────┴─────────┴────────┴─────────┴───────────────────┴─────────┴──────────────┴────────────┴─────────────┴───────────────────────────────────────────────────────────┴────────────────┴────────────────────────┘
+[('BR_CVM_020362', '1587840 2026-11-11 Reunião da Administração | Conselho de Administração | aprovação ITR 3T26||Cancelamento de Ações em Tesouraria', 'ato no índice, não baixado (fora dos 163)'), ('BR_CVM_020710', None, 'nenhum ato de cancelamento no índice do IPE no intervalo'), ('BR_CVM_022799', None, 'nenhum ato de cancelamento no índice do IPE no intervalo'), ('BR_CVM_024848', '1584151 2026-11-04 Reunião da Administração | Conselho de Administração | Analisar e deliberar sobre as Informações Contábeis Int || 1584227 2026-11-04 Comunicado ao Mercado | Outros Comunicados Não Considerados Fatos Relevantes | Encerramento do Programa de Rec', 'ato no índice, não baixado (fora dos 163)')]
+[conferir] fim: código 0, pico 0.54 GB (teto 4.0 GB), 1.0 s

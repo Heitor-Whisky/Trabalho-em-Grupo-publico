@@ -1,0 +1,2 @@
+marketdata ff3: reexecutando com {'PYTHONHASHSEED': '0', 'MKL_THREADING_LAYER': 'sequential', 'MKL_CBWR': 'COMPATIBLE'} (ambiente documentado das rodadas de pesquisa)
+{"tabelas": {"igual": 57, "igual_12_algarismos": 0, "diferente": 26, "so_no_pacote": 9}, "vigia_limpa": false, "tudo_ok": false}
