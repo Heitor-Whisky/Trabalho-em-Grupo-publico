@@ -1708,6 +1708,15 @@ def test_e04_aumento_curado_vale_na_homologacao(tmp_path, monkeypatch):
     assert f([(D("2018-01-10"), "PN", 0.1, D("2018-01-02"))], "2017-09-30") == na
 
 
+def test_e04_ato_lido_encerra_a_divergencia_entre_fre(tmp_path, monkeypatch):
+    """_r51, 011258 (PN de 11/01/2018): depois da ata que confere com um dos números, o FRE com outro número não conta; sem ata, ou ata que não confere com nenhum, nada muda."""
+    f, D = _e04_puro(tmp_path, monkeypatch).sequencia_ate_o_ato, date.fromisoformat
+    ata, errado, certo = (D("2018-01-11"), 8232412.0), (D("2018-04-26"), 18232412.0), (D("2020-04-29"), 8232412.0)
+    assert f([ata, errado, certo], [ata]) == [ata] and f([errado, certo], []) == [errado, certo]
+    antes = (D("2017-12-27"), 18232412.0)
+    assert f([antes, ata, certo], [ata]) == [antes, ata] and f([errado, certo], [(D("2018-01-11"), 5.0)]) == [errado, certo]
+
+
 def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch):
     """Revisão do PR 133, A3 a A6: âncora de antes do aumento que já o inclui não o conta de novo (022500); a de depois da homologação com o quadro de antes recebe o aumento
     (014451), na base da âncora; repetir o documento anterior não basta quando este já trazia o aumento; com menos ações do que só o aumento, a linha leva a marca

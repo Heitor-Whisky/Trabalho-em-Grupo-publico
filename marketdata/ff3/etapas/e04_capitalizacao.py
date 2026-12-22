@@ -212,6 +212,14 @@ def ancora_ja_inclui(q_ancora, pares):
     return False, p0_
 
 
+def sequencia_ate_o_ato(seq, atos):
+    """chave "fluxos_curados" (_r51, 011258): quando os FRE discordam sobre um aumento, vale em cada data o número mais recente. O ato lido que confere com um deles (1%) encerra a
+    discussão: a partir da entrega dele, o FRE que traz outro número não conta mais (PN de 11/01/2018: 8.232.412 na ata, 18.232.412 no FRE de 04/2018, corrigido só em 2020).
+    seq: [(entrega, quantidade)] em ordem, já com o ato; atos: [(entrega, quantidade)] do aumento. Devolve a sequência até o ato, inclusive."""
+    conf_ = min(((d_, v_) for (d_, v_) in atos if v_ and any(abs(v_ / q_ - 1) <= 0.01 for (_d, q_) in seq if q_)), default=None)
+    return seq if conf_ is None else [x_ for x_ in seq if x_[0] < conf_[0]] + [conf_]
+
+
 def fluxos_na_homologacao(fl, homol, eventos, esp, ref, q_ancora=None, anteriores=None, na_base=()):
     """chave "fluxos_curados": o FRE data o aumento pela aprovação, e o documento curado prova a emissão (homologação) depois. fl: fluxos da companhia
     (data, espécie, delta, comprovado_em); homol: {(espécie, data do FRE): entrega do documento}; ref e q_ancora: referência e quantidade da âncora da linha;
@@ -803,7 +811,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         pass
         # marketdata ("fluxos_curados" na configuração): documentos da época lidos para os aumentos que só um FRE posterior registra. efeito "confere": prova desde a
         # entrega, e o fluxo vale na homologação (fluxos_na_homologacao); "substitui": o FRE pôs o máximo ou o total depois do aumento, e vale a quantidade do documento
-        homol, homol_total, fc_sub, fc_nao, NAO_HOUVE, fc_hom, homol_base, INC_CURADA, SUC_CURADA = {}, {}, [], {}, {}, {}, {}, {}, {}
+        homol, homol_total, fc_sub, fc_nao, NAO_HOUVE, fc_hom, homol_base, INC_CURADA, SUC_CURADA, fc_ato = {}, {}, [], {}, {}, {}, {}, {}, {}, {}
         if _cm.FLUXOS_CURADOS is not None:
             for r in E.ler_csv(_cm.FLUXOS_CURADOS, infer_schema_length=0).iter_rows(named=True):
                 ch_, ent_ = (r["company_id"], r["especie"], date.fromisoformat(r["data_fluxo"])), date.fromisoformat(r["documento_data_entrega"])
@@ -817,6 +825,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     fc_hom.setdefault(ch_[:2], []).append((ch_[2], ent_, float(r["quantidade_documento_especie"])))
                 if r["efeito"] == "confere":
                     doc_ok.setdefault(ch_, []).append((ent_, float(r["delta_fre"])))
+                    fc_ato.setdefault(ch_, []).append((ent_, float(r["delta_fre"])))
                     # "data_das_acoes" (cartão de 13/12/2026, "Contar desde a entrega"): primeiro pregão das ações novas escrito no documento, ou a liquidação; sem ela, a do documento
                     homol.setdefault(ch_[0], {})[ch_[1:]] = date.fromisoformat(r["data_das_acoes"]) if r.get("data_das_acoes") else ent_
                     if r.get("data_das_acoes"):
@@ -903,7 +912,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     or [(r["entrega_primeiro_fre"], r["delta_primeiro_fre"]), (r["entrega_ultimo_fre"], r["delta_ultimo_fre"])]
                 seq_ = [(d_, so_o_da_data(v_)) for (d_, v_) in seq_]
                 seq_ += [(d_, v_) for (d_, v_) in doc_ok.get((r["company_id"], r["especie"], r["data"]), []) if v_ and any(abs(v_ / q_ - 1) <= 0.01 for (_d, q_) in seq_)]
-                seq_ = sorted((d_, v_) for (d_, v_) in seq_ if d_ is not None)
+                seq_ = sequencia_ate_o_ato(sorted((d_, v_) for (d_, v_) in seq_ if d_ is not None), fc_ato.get((r["company_id"], r["especie"], r["data"]), ()))
                 ant_ = 0.0
                 for (d_, v_) in seq_:
                     if abs(v_ - ant_) > 0.5:
