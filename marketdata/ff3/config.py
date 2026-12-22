@@ -72,6 +72,8 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           # marketdata (revisão do PR 131, 018309 2013-2015), e04: linha que mudaria acima do limite com um aumento ou redução que só um FRE entregue depois da data de
           # informação registra, sem documento da época que o prove, fica sem valor, com a causa e a data da prova
           "MOVIMENTO_SEM_DOCUMENTO_NA": bool,
+          # marketdata (medição D1 de 21/12/2026; 015458 12/2018), e04: ON e PN de documentos diferentes que concordam no total e não na divisão vêm do mesmo documento
+          "EMITIDAS_DO_MESMO_DOCUMENTO": bool,
           # fase E (revisão do PR 129, M1; 002429 PN 2020), e02: sem vizinha a até 400 dias, a posição mais próxima com o mesmo número (2%) confirma a qualquer distância
           "TESOURARIA_VIZINHA_DISTANTE_IGUAL": bool,
           # fase E (revisão do PR 129, M5; 011991), e02: a tesouraria do item 15.1 do FRE (curada em rad_conferencia) confirma pelo mesmo número; não vira posição
@@ -140,6 +142,10 @@ class Config:
             out["conversoes_curadas"] = str(self.do_projeto(d["conversoes_curadas"]))
         if d.get("fluxos_curados"):        # documentos da época que provam aumentos registrados só em FRE posterior: curado e versionado no checkout
             out["fluxos_curados"] = str(self.do_projeto(d["fluxos_curados"]))
+        if d.get("descartes_curados"):     # leituras de documento provadamente erradas, com a data da prova: curado e versionado no checkout
+            out["descartes_curados"] = str(self.do_projeto(d["descartes_curados"]))
+        if d.get("eventos_data_ex"):       # data ex, escrita em documento da época, dos eventos de ações que só o FRE 17.3 registra: curado e versionado no checkout
+            out["eventos_data_ex"] = str(self.do_projeto(d["eventos_data_ex"]))
         if d.get("cancelamentos_curados"):  # fase E (E5ad): cancelamentos de ações em tesouraria provados por ato ou FRE, curados e versionados no checkout
             out["cancelamentos_curados"] = str(self.do_projeto(d["cancelamentos_curados"]))
         if d.get("documentos_extra"):      # fase E (E5t/E5u): pasta de ITR/DFP baixados do RAD fora das fontes do FF3 (docs/<código>_<data>_<ITR|DFP>_<ID>.zip), declarados arquivo a arquivo

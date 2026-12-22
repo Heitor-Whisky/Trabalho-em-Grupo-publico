@@ -1045,11 +1045,34 @@ def descartes_documentais(E):
     from comum import FONTES as _F
     arq, conf = _F / "recuperacoes_v214" / "quantidades" / "descartes_documentais_v214.csv", _F / "recuperacoes_v214" / "quantidades" / "conferencia_trechos_v214.csv"
     sch = {"company_id": pl.String, "doc_id": pl.String, "especie": pl.String, "campos": pl.String, "evidencia_disponivel_desde": pl.Date}
+    col = ["company_id", "doc_id", "especie", "campos", pl.col("evidencia_disponivel_desde").str.to_date()]
+    from comum import DESCARTES_CURADOS as _DC           # marketdata: lote da 2.25, versionado no checkout (chave "descartes_curados"; sem ela, nenhum)
+    novos = E.ler_csv(_DC, infer_schema_length=0).select(col) if _DC is not None else pl.DataFrame(schema=sch)
     if not arq.exists():
-        return pl.DataFrame(schema=sch)
+        return novos.cast(sch)
     x = E.ler_csv(arq, infer_schema_length=0)
     ok = E.ler_csv(conf, infer_schema_length=0).filter(pl.col("conferencia") == "conferido").select("caso") if conf.exists() else pl.DataFrame(schema={"caso": pl.String})
-    return x.join(ok, on="caso", how="inner").select("company_id", "doc_id", "especie", "campos", pl.col("evidencia_disponivel_desde").str.to_date())
+    return pl.concat([x.join(ok, on="caso", how="inner").select(col), novos.cast(sch)])
+
+
+def descartes_no_corte(desc_doc, a):
+    """Descartes que valem no corte a da contemporânea: os da 2.14, desde a evidência; marketdata: os de "descartes_curados", desde a entrega do próprio documento, com a
+    data da prova marcada no e04 (regra do FRE desmentido, cartão do pesquisador de 20/12/2026 14:00 UTC, "Fora também antes, com a data")."""
+    from comum import DESCARTES_CURADOS as _DC
+    vale = pl.col("evidencia_disponivel_desde") <= a
+    if _DC is None:
+        return desc_doc.filter(vale)
+    c = pl.read_csv(_DC, infer_schema_length=0).select("company_id", "doc_id", "especie", pl.lit(True).alias("_cur"))
+    return desc_doc.join(c, on=["company_id", "doc_id", "especie"], how="left").filter(vale | pl.col("_cur").fill_null(False)).drop("_cur")
+
+
+def descartes_sem_documento(emit):
+    """marketdata: linhas de "descartes_curados" que não acham a leitura que tirariam (documento ou espécie errados no arquivo): a rodada para em vez de seguir sem o descarte."""
+    from comum import DESCARTES_CURADOS as _DC
+    if _DC is None:
+        return []
+    c = pl.read_csv(_DC, infer_schema_length=0).select("company_id", "doc_id", "especie")
+    return c.join(emit.select("company_id", pl.col("doc_id").cast(pl.String), "especie").unique(), on=["company_id", "doc_id", "especie"], how="anti").rows()
 
 
 def eventos_especie(E):
@@ -2691,7 +2714,7 @@ def estados_contemporaneos(itr_bruto, fre, tes_fre, ev, led, reg_arq, qc, com_pn
         itr_a, fre_a, qc_a, tf_a = itr_bruto.filter(f), fre.filter(f), qc.filter(f), tes_fre.filter(f)
         if itr_a.height + fre_a.height + qc_a.height == 0:
             continue
-        dd_a = desc_doc.filter(pl.col("evidencia_disponivel_desde") <= a)
+        dd_a = descartes_no_corte(desc_doc, a)
         global _CORTE_ATUAL
         _CORTE_ATUAL = a
         it, em, err, zt, dup, _ = cadeia(itr_a, fre_a, ev, led, reg_arq, qc_a, com_pn, desc_doc=dd_a)
@@ -2791,6 +2814,8 @@ def main():
         cls = E.ler_dado("base_mestre_diaria", columns=["company_id", "classe"]).unique()
         com_pn = cls.filter(pl.col("classe").is_in(["PN", "PNA", "PNB", "PNC", "UNT"]))["company_id"].unique().implode()
         itr, emit, errata, zt, dup, pre = cadeia(itr_bruto, fre, ev, led, reg_arq, qc, com_pn, itr_arb if adotar else None, desc_doc=desc_doc)
+        if sobra_ := descartes_sem_documento(emit):
+            raise SystemExit(f"descartes_curados: linha sem a leitura correspondente nos documentos: {sobra_}")
         # v2.25 (a): registro dos descartes por quantidade impossível (cadeia com todos os documentos recebidos); (d): registro das versões do RAD
         if _cm.QUANTIDADE_IMPOSSIVEL_CONTRA_FRE:                         # marketdata: as tabelas novas só existem com a regra ligada
             E.gravar(pl.DataFrame(_IMPOSSIVEIS_D225, infer_schema_length=None).sort("company_id", "tipo_doc", "doc_id", "versao", "especie") if _IMPOSSIVEIS_D225 else pl.DataFrame(schema={"company_id": pl.String, "doc_id": pl.String, "especie": pl.String, "criterio": pl.String}),
