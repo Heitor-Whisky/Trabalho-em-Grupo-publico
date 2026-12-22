@@ -625,7 +625,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                                                                    "doc": r["numProtocolo"], "entrega": date.fromisoformat(r["documento_data_entrega"])})
         if arq_fc.exists():
             # TLPP4 2011: o documento só traz o total após a incorporação; a quantidade anterior não consta de nenhum documento baixado -> conferência indireta, não usada como prova
-            doc_ok = {k: v for k, v in doc_ok.items() if not (k[0] == "BR_CVM_017671" and k[2] == date(2011, 4, 27))}
+            # (marketdata: a ata curada em "fluxos_curados", que traz o total por espécie, vale)
+            doc_ok = {k: v for k, v in doc_ok.items() if not (k[0] == "BR_CVM_017671" and k[2] == date(2011, 4, 27)) or k in homol_total}
 
         def prova_doc(r_, q_):
             """v2.19 (D43): data do documento curado que confere com a quantidade q_ do fluxo (1%; também a quantidade informada no FRE); None se nenhum confere."""

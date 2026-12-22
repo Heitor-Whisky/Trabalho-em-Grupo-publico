@@ -88,10 +88,7 @@ Leitura em `pc/parte_ff3_documentos_baixados` (privado). Entraram 71 movimentos 
 - **009989, 12/2014 a 03/2020 (`quantidades_curadas`):** a cadeia usava o FRE de 10/2013 até o ITR de 03/2020. Três atos dão o total: 991.541.636 ON e 150.588.206 PN (02/12/2014), 1.142.129.842 ON depois da conversão (16/12/2014) e 1.353.832.578 ON (15/12/2015). O grupamento de 20 para 1 leva ao ITR de 2020. Faltam a data do aumento de 2013-2014 (210.678.322 ON) e a da homologação do aumento de 2015 (ato 492818): até lá, 2013-2014 (total 22,6% abaixo do que a ata de 02/12/2014 mostra) segue com o total anterior, como antes do PR, e 09 a 11/2015 passa de NA a valor com marca (`mudanca_sem_data_data_prova`, `quantidade_comprovada_completa` falsa), porque o aumento de 18,5% fica abaixo do limite de 20%. Antes de a 2.25 valer: ler os atos 403188, 407167, 411920, 414209, 414886 e 492818; sem data provada, NA com causa (revisão do PR 137, A1).
 - **019100:** aumentos de 19/12/2019 e 06/01/2020 com os avisos aos acionistas (728658 e 728760).
 - **Prova:** `_r44` (`pc/parte_ff3_v2_25_r44` do branch `claude/project-thread-nw6ypo`), a partir da `_e5ak` da fase E: 297 linhas em 20 companhias mudam, e as NA caem de 42 para 23.
-- **ABERTAS, a corrigir no PR seguinte, antes de a 2.25 valer** (atos lidos em `pc/parte_ff3_leituras_t` e `parte_ff3_leituras_u`):
-  - **021636, 08 a 12/2011:** a leitura corrigida do FRE 11417 (24/08/2011) traz 146.813.876 ON, com 53.108.330 ainda em subscrição. O certo é 93.705.546 ON e 49.075.491 PN em 08 e 09/2011 (IPE 305315). A RCA de 25/10/2011 homologou só parte: o integralizado passa a 146.520.757 ON (FRE 14026, que dá 52.815.211 novas; o aviso IPE 307500 dá 52.817.511).
-  - **027740:** 10/2017 e 11/2017 contam 932.905.407 ON antes da homologação de 21/12/2017. Nessa data a conversão das debêntures leva a 2.665.444.020 ON (IPE 591344); hoje a linha de 12/2017 fica NA e a série só mostra esse total em 01/2018.
-  - **009989:** as ações do aumento de 2014 negociam desde 28/03/2014 (IPE 414209), e a linha segue com o total anterior até 11/2014. A quantidade de cada espécie nesses meses não está escrita em documento. O IPE 492818 (26/11/2015) já mostra 1.353.832.578 ON, sem a data da homologação.
+- **Abertas no fim do PR (021636, 027740 e 009989):** tratadas na seção "Leituras do quadro 17.1 e atos de aumento", no fim deste arquivo.
 
 ## PR 138: leituras de emitidas que faltavam (22/12/2026)
 
@@ -109,3 +106,20 @@ Medições E5ag e E5ah (`pc/parte_e5ag` e `pc/parte_e5ah` do branch `claude/fase
 - **021180, DFP 131109 v2 (item (e) da E5z):** a data efetiva da reapresentação muda 431 ações (0,016%) em 09/2023. Fica como está.
 - **Seguem sem decisão:** 020060 07 e 08/2014 (5,44 ou 4,70 bi), 012572 ON formação de 12/2019 (25,4 mi nos ITR, 3,17 mi nos FRE), 016101 09/2024 (89,4 mi contra 115,9 mi no ITR entregue depois) e 004537 ON 06/2020 (tesouraria da versão 1, corrigida nove dias depois da data).
 - **No PR 137** (quadro 17.1 que traz só a emissão nova): 020028, 013765, 022365 e os FRE de 2011 da 021636.
+
+## Leituras do quadro 17.1 e atos de aumento (22/12/2026)
+
+Leituras V a ZA (`pc/parte_ff3_leituras_v` a `parte_ff3_leituras_za` do branch `claude/project-thread-nw6ypo` do privado), com 41 e depois 44 documentos do IPE baixados com autorização do pesquisador.
+
+- **Por que o quadro 17.1 engana.** Ele tem um bloco por tipo de capital, e o motor prefere o integralizado, depois o emitido, depois o subscrito. Dois casos fogem disso. O bloco emitido pode trazer um aumento só aprovado, cujas ações ainda não existem (018414, 020265, 021180, 011932): até a homologação vale o capital anterior. E o integralizado pode deixar de fora ações já emitidas e ainda não pagas (024112, 012572, 009415): a ação conta desde a homologação, paga ou não (decisão de 11/12/2026). As correções estão em `leituras_curadas`, documento a documento.
+- **Aumentos com ato lido (`fluxos_curados`):** 021636 (2011 e 2012), 027740, 011762, 011975, 020060, 024236, 011312, 021148, 017973, 020877, 022845, 019925 e 017671. Na 017671 as ações da incorporação da Vivo contam desde 08/06/2011, primeiro pregão só com o código da Telesp (aviso 293483); a linha de 05/2011 já vem do FRE 8348, que as inclui, e fica assim.
+- **Movimento que não houve:** 006173 (04/2019) e 014869 (04/2016: capitalização de reservas sem ações novas, em que o FRE pôs o capital inteiro no lugar do aumento).
+- **Total escrito em ata (`quantidades_curadas`):** 003174 (duas emissões de 48.484.848 ON, em 08/02 e 11/03/2011, que o FRE junta numa só), 009989, 012572 (04/2023), 021148 (03/2011), 024112 (04/2025) e 026069 (07/2021; o desdobramento de 1 para 240 falta no razão de eventos).
+- **009989, de 03 a 11/2014:** as ações do aumento negociam desde 28/03/2014 (IPE 414209), mas nenhum documento escreve a divisão entre ON e PN antes de 02/12/2014. O total muda mais de 20%, e as linhas ficam NA com causa. Em 2015, o IPE 492818 (27/11/2015) já traz 1.353.832.578 ON; 09 e 10/2015 ficam com o total anterior e a marca, porque a homologação, depois de 21/09/2015, não tem data escrita.
+- **Conferidas e certas:** 013765, 022284, 020702 (formação de 12/2017), 024627, 016195, 009083 (até o grupamento de 2016), 008605. A 019100 fica sem 16.800 ON em 12/2019, porque o aviso só foi entregue em 03/01/2020.
+- **Seguem NA:** 020702 03/2017 (os atos não datam as conversões) e 021881 04/2023 (nenhum ato data a passagem de 367,2 para 521,1 milhões).
+- **ABERTAS:**
+  - **022020, 01 a 05/2012:** a cadeia usa 198.889.656 ON; a DFP de 2011 traz 201.329.600 e o ITR de 06/2012, 216.799.134. Faltam os atos 316812, 319317 e 320895.
+  - **024058, 10/2016 a 04/2017:** 14.062.649 ON subscritas e não integralizadas; falta saber se já tinham sido homologadas (atos 535396, 535411 e 536664).
+  - **021148, 02/2011:** a proposta de 10/03/2011 parte de 449.016.000 ON, e a cadeia usa 400.652.450 (cerca de 11% a menos). A data do aumento anterior não está nos documentos lidos.
+  - **080152:** o fato relevante 929905 não fala da conversão. As linhas de 12/2021 a 06/2022 não têm valor por falta de preço válido, e nada muda.
