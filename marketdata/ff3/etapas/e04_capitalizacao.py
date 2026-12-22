@@ -792,6 +792,11 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             pxd[(r["company_id"], r["ano_mes"], r["classe"])] = (r["fechamento"] / f_ if r["fechamento"] is not None else None, r["dias_desde_ultimo_negocio"], r["ticker"])
         print("preços levados à base de d por evento depois do último negócio:", n_aj, "| critério:", _cm0.CRITERIO, "| D2 conversões curadas sem data (fora da contemporânea):", sem_data_d2)
         mcd = {(r["company_id"], r["ano_mes"]): r["mktcap_total"] for r in mc.iter_rows(named=True)}
+        mcd_sem = None                                  # marketdata (E5aj): a série refeita pelo v2_08 com os eventos do razão; a da camada fica em mktcap_serie_sem_curados
+        if _cm0.SERIE_DE_REFERENCIA_PELO_RAZAO:
+            mcd_sem = mcd
+            mcd = {(r["company_id"], r["ano_mes"]): r["mktcap_total"]
+                   for r in E.ler(_cm0.V2_DADOS.parent / "referencia" / "mktcap_mensal.parquet", columns=["company_id", "ano_mes", "mktcap_total"]).iter_rows(named=True)}
 
         # --- reconciliação com totais publicados: projeção de cada documento até o documento seguinte ---
         def reconciliar():
@@ -1730,6 +1735,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             row["classe_sem_preco_valida"] = sem_preco
             row["tem_documento"] = bool(conhecido and (row.get("q_ON") or 0) + (row.get("q_PN_total") or 0) > 0)
             row["mktcap_serie_v2"] = mcd.get((cid, am))
+            if mcd_sem is not None:
+                row["mktcap_serie_sem_curados"] = mcd_sem.get((cid, am))
             row["idade_doc_max_dias"] = max([row[k] for k in ("idade_ON", "idade_PN") if row.get(k) is not None], default=None)
             row["sem_tesouraria_publicada"] = bool(row.get("sem_tes_ON") or row.get("sem_tes_PN"))
             # v2.17 (DECLARACOES_V2_17.md, D27): tesouraria PUBLICADA x tesouraria SEM INCERTEZA CONHECIDA (registro v217, superada, classe extinta reclassificada, capa

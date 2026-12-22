@@ -2876,6 +2876,8 @@ def main():
     import comum as _cm
     with Etapa(__file__) as E:
         ev, led = eventos_especie(E)
+        if _cm.SERIE_DE_REFERENCIA_PELO_RAZAO:
+            E.gravar(ev, "eventos_especie")            # marketdata (E5aj): o v2_08 refaz a série de referência com estes eventos
         carregar_datas_fluxos(E)                       # v2.19 (D42)
         # v2.25 (a): conversões entre espécies (e01) e eventos por espécie para a quantidade esperada
         global _CONV_D225, _EV_D225, _VALOR_CAPITAL_D225
