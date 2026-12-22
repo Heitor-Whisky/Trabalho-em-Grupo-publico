@@ -131,6 +131,8 @@ TESOURARIA_ITEM_15_1 = _RAD_DIR_CONF / "tesouraria_item_15_1.csv"          # mar
 CONVERSOES_CURADAS = Path(_CAM["conversoes_curadas"]) if _CAM.get("conversoes_curadas") else FONTES / "reorganizacoes" / "conversoes_curadas.csv"
 # marketdata: documentos da época (atas, avisos) que provam aumentos de capital registrados só em FRE posterior; sem a chave "fluxos_curados", nenhum
 FLUXOS_CURADOS = Path(_CAM["fluxos_curados"]) if _CAM.get("fluxos_curados") else None
+# marketdata: leituras de documento provadamente erradas (quadro antigo repetido, escala, outro quadro), com a data da prova; sem a chave "descartes_curados", nenhuma
+DESCARTES_CURADOS = Path(_CAM["descartes_curados"]) if _CAM.get("descartes_curados") else None
 # fase E (E5t/E5u, cartão do pesquisador de 20/12/2026, "Só os 10 das linhas NA"): ITR/DFP baixados do RAD para posições de tesouraria sem composição nos dados abertos
 # (antes de 2020) ficam numa pasta própria, fora das fontes do FF3; o e02 os lê como os zips arquivados de fontes/recuperacoes_*/**/docs. Sem a chave, nenhum
 DOCUMENTOS_EXTRA = Path(_CAM["documentos_extra"]) if _CAM.get("documentos_extra") else None

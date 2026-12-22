@@ -597,6 +597,24 @@ def _e02_pacote(tmp_path, monkeypatch, regras):
     return _modulo("e02_pacote", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
 
 
+def test_e02_descartes_curados(tmp_path, monkeypatch):
+    """Chave "descartes_curados": o lote do checkout soma-se ao da 2.14; linha que não acha a leitura é apontada; sem a chave, nada."""
+    m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
+
+    class Etapa:
+        def ler_csv(self, p, **k):
+            return pl.read_csv(p, **k)
+    comum, base = sys.modules["comum"], m.descartes_documentais(Etapa())
+    emit = pl.DataFrame({"company_id": ["A", "A"], "doc_id": ["1", "1"], "especie": ["ON", "PN"]})
+    assert comum.DESCARTES_CURADOS is None and m.descartes_sem_documento(emit) == []
+    arq = tmp_path / "descartes.csv"
+    _csv(arq, ["caso", "company_id", "especie", "doc_id", "campos", "evidencia_disponivel_desde"], [["x", "A", "PN", "1", "emitidas", "2016-11-10"], ["y", "A", "PN", "2", "emitidas", "2016-11-10"]])
+    monkeypatch.setattr(comum, "DESCARTES_CURADOS", arq)
+    s = m.descartes_documentais(Etapa())
+    assert s.height == base.height + 2 and s.schema == base.schema and s.tail(1)["evidencia_disponivel_desde"].item() == date(2016, 11, 10)
+    assert m.descartes_sem_documento(emit) == [("A", "2", "PN")]
+
+
 def test_e02_fluxo_data_e_entrega_do_mesmo_fre(tmp_path, monkeypatch):
     """Revisão do PR 117 (M3; chave FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE): o aumento informado por dois FRE fica com a data mais antiga e a entrega do FRE que a
     informa (002437: deliberação de 11/01/2011 só no FRE de 28/05/2012; o FRE de 18/05/2011 traz a emissão de 16/03/2011); desligada, a entrega mais antiga."""
