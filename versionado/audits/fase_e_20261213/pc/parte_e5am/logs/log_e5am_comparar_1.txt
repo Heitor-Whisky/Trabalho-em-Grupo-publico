@@ -1,0 +1,731 @@
+### 0. arquivos do pacote (fora logs e aberturas)
+shape: (2, 2)
+┌───────────┬───────┐
+│ situacao  ┆ count │
+│ ---       ┆ ---   │
+│ str       ┆ u32   │
+╞═══════════╪═══════╡
+│ diferente ┆ 32    │
+│ igual     ┆ 111   │
+└───────────┴───────┘
+shape: (32, 2)
+┌───────────────────────────────────────────┬───────────┐
+│ arquivo                                   ┆ situacao  │
+│ ---                                       ┆ ---       │
+│ str                                       ┆ str       │
+╞═══════════════════════════════════════════╪═══════════╡
+│ conferencia/linhas.csv                    ┆ diferente │
+│ conferencia/linhas/camada__acoes_diarias… ┆ diferente │
+│ conferencia/linhas/dados__acoes_docs_arq… ┆ diferente │
+│ conferencia/linhas/dados__acoes_docs_emi… ┆ diferente │
+│ conferencia/linhas/dados__acoes_docs_emi… ┆ diferente │
+│ conferencia/linhas/dados__acoes_docs_flu… ┆ diferente │
+│ conferencia/linhas/dados__acoes_docs_tes… ┆ diferente │
+│ conferencia/linhas/dados__cadeia_entrada… ┆ diferente │
+│ conferencia/linhas/dados__cadeia_entrada… ┆ diferente │
+│ conferencia/linhas/dados__cadeia_entrada… ┆ diferente │
+│ conferencia/linhas/dados__capitalizacao_… ┆ diferente │
+│ conferencia/linhas/dados__reconciliacao_… ┆ diferente │
+│ conferencia/resumo.json                   ┆ diferente │
+│ conferencia/tabelas.csv                   ┆ diferente │
+│ dados/acoes_docs_arquivados.parquet       ┆ diferente │
+│ dados/acoes_docs_classes.parquet          ┆ diferente │
+│ dados/acoes_docs_emitidas.parquet         ┆ diferente │
+│ dados/acoes_docs_emitidas_temporal.parqu… ┆ diferente │
+│ dados/acoes_docs_fluxos.parquet           ┆ diferente │
+│ dados/acoes_docs_tesouraria_fre_classe.p… ┆ diferente │
+│ dados/acoes_docs_tesouraria_fre_para_lei… ┆ diferente │
+│ dados/cadeia_entradas_curados.parquet     ┆ diferente │
+│ dados/cadeia_entradas_descartes.parquet   ┆ diferente │
+│ dados/cadeia_entradas_empresas_com_pn.pa… ┆ diferente │
+│ dados/cadeia_entradas_tesouraria_fre.par… ┆ diferente │
+│ dados/capitalizacao_documental.parquet    ┆ diferente │
+│ dados/fre_indice_versoes.parquet          ┆ diferente │
+│ dados/ipe_divulgacoes_capital.parquet     ┆ diferente │
+│ dados/precos_classe.parquet               ┆ diferente │
+│ dados/reconciliacao_quantidades.parquet   ┆ diferente │
+│ insumos/resumo.json                       ┆ diferente │
+│ manifest.json                             ┆ diferente │
+└───────────────────────────────────────────┴───────────┘
+
+### 1. capitalizacao_documental: r44 (64715, 208) | e5am (64715, 208) | chaves 64715 64715
+colunas novas: [] | sumidas: []
+linhas só numa das rodadas: 0
+colunas que mudam (linhas):
+   circ_ON: 4
+   q_ON: 4
+   me_ON: 4
+   me_documental: 4
+   me_reconstruida: 4
+   circ_reconstruida_ON: 4
+   recon_anterior_ON: 3
+   recon_categoria_ON: 3
+   recon_status_ON: 3
+   tesouraria_data_prova_ON: 2
+   tesouraria_sem_o_cancelado_ON: 2
+   tesouraria_cancelamento_doc_ON: 2
+   tesouraria_antes_do_cancelamento_ON: 2
+   tesouraria_queda_sem_ato_ON: 2
+   recon_seguinte_ON: 2
+   emitidas_ON: 2
+   tes_ON: 2
+   doc_ON: 2
+   versao_ON: 2
+   tipo_doc_ON: 2
+   ref_ON: 2
+   ref_efetiva_ON: 2
+   pub_ON: 2
+   utilizavel_desde_ON: 2
+   idade_ON: 2
+   escala_evidencia_ON: 2
+   versao_maior_que_1_ON: 2
+   leitura_descartada_data_prova: 1
+   leitura_descartada_prova_posterior: 1
+   evidencia_exclusao_ON: 1
+   idade_doc_max_dias: 1
+linhas (company, ano_mes, finalidade) que mudam: 5
+shape: (5, 5)
+┌───────────────┬───────────────────────────────────────────┬────────┬─────────┬─────────┐
+│ company_id    ┆ colunas_que_mudam                         ┆ linhas ┆ de      ┆ ate     │
+│ ---           ┆ ---                                       ┆ ---    ┆ ---     ┆ ---     │
+│ str           ┆ str                                       ┆ u32    ┆ str     ┆ str     │
+╞═══════════════╪═══════════════════════════════════════════╪════════╪═════════╪═════════╡
+│ BR_CVM_016101 ┆ circ_ON;q_ON;me_ON;me_documental;me_reco… ┆ 1      ┆ 2025-03 ┆ 2025-03 │
+│ BR_CVM_016101 ┆ recon_anterior_ON;recon_categoria_ON;rec… ┆ 1      ┆ 2025-05 ┆ 2025-05 │
+│ BR_CVM_016101 ┆ circ_ON;q_ON;me_ON;me_documental;me_reco… ┆ 1      ┆ 2025-04 ┆ 2025-04 │
+│ BR_CVM_020362 ┆ circ_ON;q_ON;me_ON;me_documental;me_reco… ┆ 1      ┆ 2026-11 ┆ 2026-11 │
+│ BR_CVM_024848 ┆ circ_ON;q_ON;me_ON;me_documental;me_reco… ┆ 1      ┆ 2026-11 ┆ 2026-11 │
+└───────────────┴───────────────────────────────────────────┴────────┴─────────┴─────────┘
+shape: (5, 17)
+┌───────────────┬─────────┬────────────┬─────────┬───────────────────┬───────────┬────────────┬─────────────┬────────────────┬─────────────────┬───────────┬────────────┬──────────────────┬──────────────────┬──────────────┬──────────────────┬──────────────────┐
+│ company_id    ┆ ano_mes ┆ finalidade ┆ especie ┆ colunas           ┆ doc_antes ┆ doc_depois ┆ tipo_depois ┆ emitidas_antes ┆ emitidas_depois ┆ tes_antes ┆ tes_depois ┆ mktcap_serie_v2_ ┆ mktcap_serie_v2_ ┆ doc_seguinte ┆ ano_mes_seguinte ┆ emitidas_seguint │
+│ ---           ┆ ---     ┆ ---        ┆ ---     ┆ ---               ┆ ---       ┆ ---        ┆ ---         ┆ ---            ┆ ---             ┆ ---       ┆ ---        ┆ antes            ┆ depois           ┆ ---          ┆ ---              ┆ e                │
+│ str           ┆ str     ┆ str        ┆ str     ┆ str               ┆ str       ┆ str        ┆ str         ┆ f64            ┆ f64             ┆ f64       ┆ f64        ┆ ---              ┆ ---              ┆ str          ┆ str              ┆ ---              │
+│               ┆         ┆            ┆         ┆                   ┆           ┆            ┆             ┆                ┆                 ┆           ┆            ┆ f64              ┆ f64              ┆              ┆                  ┆ f64              │
+╞═══════════════╪═════════╪════════════╪═════════╪═══════════════════╪═══════════╪════════════╪═════════════╪════════════════╪═════════════════╪═══════════╪════════════╪══════════════════╪══════════════════╪══════════════╪══════════════════╪══════════════════╡
+│ BR_CVM_016101 ┆ 2025-03 ┆ mensal     ┆ ON      ┆ circ_ON;q_ON;me_O ┆ 144144    ┆ 1350804    ┆ ATA         ┆ 115936297      ┆ 134575629       ┆ 32913     ┆ 32913      ┆ 305412610        ┆ 305412610        ┆ 147900       ┆ 2025-05          ┆ 134576000        │
+│               ┆         ┆            ┆         ┆ N;circ_reconstrui ┆           ┆            ┆             ┆                ┆                 ┆           ┆            ┆                  ┆                  ┆              ┆                  ┆                  │
+│               ┆         ┆            ┆         ┆ da_ON;…           ┆           ┆            ┆             ┆                ┆                 ┆           ┆            ┆                  ┆                  ┆              ┆                  ┆                  │
+│ BR_CVM_016101 ┆ 2025-04 ┆ mensal     ┆ ON      ┆ circ_ON;q_ON;me_O ┆ 144144    ┆ 1350804    ┆ ATA         ┆ 115936297      ┆ 134575629       ┆ 32913     ┆ 32913      ┆ 188360200        ┆ 188360200        ┆ 147900       ┆ 2025-05          ┆ 134576000        │
+│               ┆         ┆            ┆         ┆ N;circ_reconstrui ┆           ┆            ┆             ┆                ┆                 ┆           ┆            ┆                  ┆                  ┆              ┆                  ┆                  │
+│               ┆         ┆            ┆         ┆ da_ON;…           ┆           ┆            ┆             ┆                ┆                 ┆           ┆            ┆                  ┆                  ┆              ┆                  ┆                  │
+│ BR_CVM_016101 ┆ 2025-05 ┆ mensal     ┆ ON      ┆ recon_anterior_ON ┆ 147900    ┆ 147900     ┆ ITR         ┆ 134576000      ┆ 134576000       ┆ 33000     ┆ 33000      ┆ 164142460        ┆ 164142460        ┆ 149426       ┆ 2025-06          ┆ 6728781          │
+│               ┆         ┆            ┆         ┆ ;recon_categoria_ ┆           ┆            ┆             ┆                ┆                 ┆           ┆            ┆                  ┆                  ┆              ┆                  ┆                  │
+│               ┆         ┆            ┆         ┆ ON;rec…           ┆           ┆            ┆             ┆                ┆                 ┆           ┆            ┆                  ┆                  ┆              ┆                  ┆                  │
+│ BR_CVM_020362 ┆ 2026-11 ┆ mensal     ┆ ON      ┆ circ_ON;q_ON;me_O ┆ 162753    ┆ 162753     ┆ FRE         ┆ 139800000      ┆ 139800000       ┆ 3329000   ┆ 1329000    ┆ 484648500        ┆ 484648500        ┆ null         ┆ null             ┆ null             │
+│               ┆         ┆            ┆         ┆ N;circ_reconstrui ┆           ┆            ┆             ┆                ┆                 ┆           ┆            ┆                  ┆                  ┆              ┆                  ┆                  │
+│               ┆         ┆            ┆         ┆ da_ON;…           ┆           ┆            ┆             ┆                ┆                 ┆           ┆            ┆                  ┆                  ┆              ┆                  ┆                  │
+│ BR_CVM_024848 ┆ 2026-11 ┆ mensal     ┆ ON      ┆ circ_ON;q_ON;me_O ┆ 162603    ┆ 162603     ┆ FRE         ┆ 301938481      ┆ 301938481       ┆ 12181945  ┆ 5875358    ┆ 2714898837.91    ┆ 2714898837.91    ┆ null         ┆ null             ┆ null             │
+│               ┆         ┆            ┆         ┆ N;circ_reconstrui ┆           ┆            ┆             ┆                ┆                 ┆           ┆            ┆                  ┆                  ┆              ┆                  ┆                  │
+│               ┆         ┆            ┆         ┆ da_ON;…           ┆           ┆            ┆             ┆                ┆                 ┆           ┆            ┆                  ┆                  ┆              ┆                  ┆                  │
+└───────────────┴─────────┴────────────┴─────────┴───────────────────┴───────────┴────────────┴─────────────┴────────────────┴─────────────────┴───────────┴────────────┴──────────────────┴──────────────────┴──────────────┴──────────────────┴──────────────────┘
+
+### BR_CVM_016101
+shape: (8, 14)
+┌───────────────┬─────────┬───────────────────┬────────┬──────────┬───────────────┬──────────────────┬─────────────┬───────────────┬──────────┬────────────────────┬────────────────────┬──────────────────────────┬──────────────────────────────────┐
+│ company_id    ┆ ano_mes ┆ finalidade        ┆ doc_ON ┆ doc_ON_b ┆ tipo_doc_ON_b ┆ ref_efetiva_ON_b ┆ emitidas_ON ┆ emitidas_ON_b ┆ tes_ON_b ┆ me_ON              ┆ me_ON_b            ┆ evidencia_exclusao_ON_b  ┆ anchor_afetada_por_exclusao_ON_b │
+│ ---           ┆ ---     ┆ ---               ┆ ---    ┆ ---      ┆ ---           ┆ ---              ┆ ---         ┆ ---           ┆ ---      ┆ ---                ┆ ---                ┆ ---                      ┆ ---                              │
+│ str           ┆ str     ┆ str               ┆ str    ┆ str      ┆ str           ┆ date             ┆ f64         ┆ f64           ┆ f64      ┆ f64                ┆ f64                ┆ str                      ┆ bool                             │
+╞═══════════════╪═════════╪═══════════════════╪════════╪══════════╪═══════════════╪══════════════════╪═════════════╪═══════════════╪══════════╪════════════════════╪════════════════════╪══════════════════════════╪══════════════════════════════════╡
+│ BR_CVM_016101 ┆ 2024-12 ┆ dezembro_formacao ┆ 145879 ┆ 145879   ┆ DFP           ┆ 2024-12-31       ┆ 115936000   ┆ 115936000     ┆ 32913    ┆ 136765642.66       ┆ 136765642.66       ┆ null                     ┆ false                            │
+│ BR_CVM_016101 ┆ 2024-12 ┆ mensal            ┆ 143947 ┆ 143947   ┆ FRE           ┆ 2024-12-23       ┆ 115936297   ┆ 115936297     ┆ 32913    ┆ 136765993.12       ┆ 136765993.12       ┆ null                     ┆ false                            │
+│ BR_CVM_016101 ┆ 2025-01 ┆ mensal            ┆ 144144 ┆ 144144   ┆ FRE           ┆ 2025-01-07       ┆ 115936297   ┆ 115936297     ┆ 32913    ┆ 158787636.08       ┆ 158787636.08       ┆ null                     ┆ false                            │
+│ BR_CVM_016101 ┆ 2025-02 ┆ mensal            ┆ 144144 ┆ 144144   ┆ FRE           ┆ 2025-01-07       ┆ 115936297   ┆ 115936297     ┆ 32913    ┆ 127493722.4        ┆ 127493722.4        ┆ null                     ┆ false                            │
+│ BR_CVM_016101 ┆ 2025-03 ┆ mensal            ┆ 144144 ┆ 1350804  ┆ ATA           ┆ 2025-03-24       ┆ 115936297   ┆ 134575629     ┆ 32913    ┆ 263100681.68       ┆ 305411965.32       ┆ null                     ┆ false                            │
+│ BR_CVM_016101 ┆ 2025-04 ┆ mensal            ┆ 144144 ┆ 1350804  ┆ ATA           ┆ 2025-03-24       ┆ 115936297   ┆ 134575629     ┆ 32913    ┆ 162264737.6        ┆ 188359802.39999998 ┆ documental_contemporanea ┆ true                             │
+│ BR_CVM_016101 ┆ 2025-05 ┆ mensal            ┆ 147900 ┆ 147900   ┆ ITR           ┆ 2025-03-31       ┆ 134576000   ┆ 134576000     ┆ 33000    ┆ 164142460          ┆ 164142460          ┆ documental_contemporanea ┆ true                             │
+│ BR_CVM_016101 ┆ 2025-06 ┆ mensal            ┆ 149426 ┆ 149426   ┆ FRE           ┆ 2025-06-15       ┆ 6728781     ┆ 6728781       ┆ 1650     ┆ 140597037.89999998 ┆ 140597037.89999998 ┆ null                     ┆ false                            │
+└───────────────┴─────────┴───────────────────┴────────┴──────────┴───────────────┴──────────────────┴─────────────┴───────────────┴──────────┴────────────────────┴────────────────────┴──────────────────────────┴──────────────────────────────────┘
+
+### conferencia/linhas/camada__acoes_diarias.parquet: r44 (290640, 9) | e5am (290640, 9) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 0
+shape: (0, 3)
+┌────────────┬────────┬─────────┐
+│ company_id ┆ so_r44 ┆ so_e5am │
+│ ---        ┆ ---    ┆ ---     │
+│ str        ┆ u32    ┆ u32     │
+╞════════════╪════════╪═════════╡
+└────────────┴────────┴─────────┘
+(mesmo conteúdo, ordem ou bytes diferentes)
+
+### conferencia/linhas/dados__acoes_docs_arquivados.parquet: r44 (62, 21) | e5am (63, 21) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 1
+shape: (1, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 0      ┆ 1       │
+└───────────────┴────────┴─────────┘
+shape: (1, 21)
+┌─────────┬──────────────┬──────────────┬──────────┬─────────┬────────────┬────────────┬──────────────┬──────────────┬────────┬────────┬────────────┬────────────┬──────────┬─────────────┬─────────────┬─────────────┬─────────┬───────────┬────────────┬─────────┐
+│ arquivo ┆ origem_arqui ┆ company_id   ┆ tipo_doc ┆ doc_id  ┆ data_ref   ┆ data_pub   ┆ data_pub_fon ┆ escala_decla ┆ on_xml ┆ pn_xml ┆ on_tes_xml ┆ pn_tes_xml ┆ decisao  ┆ escala_x100 ┆ escala_evid ┆ origem      ┆ especie ┆ emitidas  ┆ tesouraria ┆ lado    │
+│ ---     ┆ vo           ┆ ---          ┆ ---      ┆ ---     ┆ ---        ┆ ---        ┆ te           ┆ rada         ┆ ---    ┆ ---    ┆ ---        ┆ ---        ┆ ---      ┆ 0_aplicada  ┆ encia       ┆ ---         ┆ ---     ┆ ---       ┆ ---        ┆ ---     │
+│ str     ┆ ---          ┆ str          ┆ str      ┆ str     ┆ date       ┆ date       ┆ ---          ┆ ---          ┆ f64    ┆ f64    ┆ f64        ┆ f64        ┆ str      ┆ ---         ┆ ---         ┆ str         ┆ str     ┆ f64       ┆ f64        ┆ str     │
+│         ┆ str          ┆              ┆          ┆         ┆            ┆            ┆ str          ┆ str          ┆        ┆        ┆            ┆            ┆          ┆ bool        ┆ str         ┆             ┆         ┆           ┆            ┆         │
+╞═════════╪══════════════╪══════════════╪══════════╪═════════╪════════════╪════════════╪══════════════╪══════════════╪════════╪════════╪════════════╪════════════╪══════════╪═════════════╪═════════════╪═════════════╪═════════╪═══════════╪════════════╪═════════╡
+│ null    ┆ null         ┆ BR_CVM_01610 ┆ ATA      ┆ 1350804 ┆ 2025-03-24 ┆ 2025-03-24 ┆ null         ┆ null         ┆ null   ┆ null   ┆ null       ┆ null       ┆ incluido ┆ null        ┆ null        ┆ lote_curado ┆ ON      ┆ 134575629 ┆ null       ┆ so_e5am │
+│         ┆              ┆ 1            ┆          ┆         ┆            ┆            ┆              ┆              ┆        ┆        ┆            ┆            ┆          ┆             ┆             ┆ _v211       ┆         ┆           ┆            ┆         │
+└─────────┴──────────────┴──────────────┴──────────┴─────────┴────────────┴────────────┴──────────────┴──────────────┴────────┴────────┴────────────┴────────────┴──────────┴─────────────┴─────────────┴─────────────┴─────────┴───────────┴────────────┴─────────┘
+
+### conferencia/linhas/dados__acoes_docs_emitidas.parquet: r44 (97526, 40) | e5am (97527, 40) | colunas novas [] | sumidas []
+linhas só na r44: 4 | só na e5am: 5
+shape: (1, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 4      ┆ 5       │
+└───────────────┴────────┴─────────┘
+shape: (9, 40)
+┌────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬───┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│ compan ┆ especi ┆ tipo_d ┆ doc_id ┆ versao ┆ data_r ┆ data_p ┆ pub_pr ┆ versao ┆ emitid ┆ tipo_c ┆ ano_fr ┆ escala ┆ escala ┆ ref_ba ┆ … ┆ desca ┆ evide ┆ ln_ra ┆ ln_ra ┆ q_nor ┆ corro ┆ corro ┆ corro ┆ corro ┆ versa ┆ utili ┆ uso_d ┆ vigen ┆ vigen ┆ lado  │
+│ y_id   ┆ e      ┆ oc     ┆ ---    ┆ ---    ┆ ef     ┆ ub     ┆ imeira ┆ _maxim ┆ as     ┆ apital ┆ e      ┆ _corri ┆ _evide ┆ se_fre ┆   ┆ rtado ┆ ncia_ ┆ zao_a ┆ zao_p ┆ maliz ┆ borac ┆ borac ┆ borac ┆ borad ┆ o_mai ┆ zavel ┆ e_ver ┆ cia_f ┆ cia_i ┆ ---   │
+│ ---    ┆ ---    ┆ ---    ┆ str    ┆ i64    ┆ ---    ┆ ---    ┆ ---    ┆ a      ┆ ---    ┆ ---    ┆ ---    ┆ gida_x ┆ ncia   ┆ ---    ┆   ┆ _por_ ┆ exclu ┆ nteri ┆ roxim ┆ ada   ┆ ao_do ┆ ao_pu ┆ ao_da ┆ o_por ┆ or_qu ┆ _desd ┆ sao_p ┆ im    ┆ nicio ┆ str   │
+│ str    ┆ str    ┆ str    ┆        ┆        ┆ date   ┆ date   ┆ date   ┆ ---    ┆ f64    ┆ str    ┆ i32    ┆ 1000   ┆ ---    ┆ date   ┆   ┆ incon ┆ sao   ┆ or    ┆ o     ┆ ---   ┆ c_id  ┆ blica ┆ ta_re ┆ _docu ┆ e_1   ┆ e     ┆ oster ┆ ---   ┆ ---   ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ i64    ┆        ┆        ┆        ┆ ---    ┆ str    ┆        ┆   ┆ siste ┆ ---   ┆ ---   ┆ ---   ┆ f64   ┆ ---   ┆ cao   ┆ f     ┆ mento ┆ ---   ┆ ---   ┆ ior_p ┆ date  ┆ date  ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ bool   ┆        ┆        ┆   ┆ ncia  ┆ str   ┆ f64   ┆ f64   ┆       ┆ str   ┆ ---   ┆ ---   ┆ _cont ┆ bool  ┆ date  ┆ ossiv ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆ ---   ┆       ┆       ┆       ┆       ┆       ┆ date  ┆ date  ┆ empor ┆       ┆       ┆ el    ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆ bool  ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ aneo  ┆       ┆       ┆ ---   ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ ---   ┆       ┆       ┆ bool  ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ bool  ┆       ┆       ┆       ┆       ┆       ┆       │
+╞════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪═══╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╡
+│ BR_CVM ┆ ON     ┆ FRE    ┆ 144144 ┆ 11     ┆ 2025-0 ┆ 2025-0 ┆ null   ┆ 11     ┆ 115936 ┆ Capita ┆ 2024   ┆ false  ┆ n.a.   ┆ null   ┆ … ┆ false ┆ nenhu ┆ 0     ┆ 0.000 ┆ 13923 ┆ null  ┆ null  ┆ null  ┆ false ┆ true  ┆ 2025- ┆ false ┆ 2025- ┆ 2025- ┆ so_r4 │
+│ _01610 ┆        ┆        ┆        ┆        ┆ 1-07   ┆ 1-07   ┆        ┆        ┆ 297    ┆ l Inte ┆        ┆        ┆        ┆        ┆   ┆       ┆ ma    ┆       ┆ 00256 ┆ 81028 ┆       ┆       ┆       ┆       ┆       ┆ 01-07 ┆       ┆ 03-27 ┆ 01-07 ┆ 4     │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ graliz ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆ 17549 ┆ 6.535 ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ado    ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆ 30042 ┆ 624   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆ 1195  ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ ON     ┆ DFP    ┆ 145879 ┆ 1      ┆ 2024-1 ┆ 2025-0 ┆ 2025-0 ┆ 1      ┆ 115936 ┆ null   ┆ null   ┆ true   ┆ contem ┆ null   ┆ … ┆ false ┆ nenhu ┆ -0.00 ┆ -0.14 ┆ 13923 ┆ null  ┆ null  ┆ null  ┆ false ┆ false ┆ 2025- ┆ false ┆ 2025- ┆ 2025- ┆ so_r4 │
+│ _01610 ┆        ┆        ┆        ┆        ┆ 2-31   ┆ 3-27   ┆ 3-27   ┆        ┆ 000    ┆        ┆        ┆        ┆ porane ┆        ┆   ┆       ┆ ma    ┆ 00025 ┆ 90907 ┆ 77461 ┆       ┆       ┆       ┆       ┆       ┆ 03-27 ┆       ┆ 04-24 ┆ 03-27 ┆ 4     │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ a      ┆        ┆   ┆       ┆       ┆ 61754 ┆ 80507 ┆ 7.191 ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆ 93010 ┆ 41487 ┆ 664   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆ 2143  ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ ON     ┆ FRE    ┆ 146498 ┆ 14     ┆ 2025-0 ┆ 2025-0 ┆ null   ┆ 14     ┆ 115936 ┆ Capita ┆ 2024   ┆ false  ┆ n.a.   ┆ null   ┆ … ┆ true  ┆ docum ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ false ┆ true  ┆ 2025- ┆ false ┆ 2025- ┆ 2025- ┆ so_r4 │
+│ _01610 ┆        ┆        ┆        ┆        ┆ 4-24   ┆ 4-24   ┆        ┆        ┆ 297    ┆ l Inte ┆        ┆        ┆        ┆        ┆   ┆       ┆ ental ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ 04-24 ┆       ┆ 05-09 ┆ 04-24 ┆ 4     │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ graliz ┆        ┆        ┆        ┆        ┆   ┆       ┆ _post ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ado    ┆        ┆        ┆        ┆        ┆   ┆       ┆ erior ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ ON     ┆ FRE    ┆ 147220 ┆ 15     ┆ 2025-0 ┆ 2025-0 ┆ null   ┆ 15     ┆ 115936 ┆ Capita ┆ 2024   ┆ false  ┆ n.a.   ┆ null   ┆ … ┆ true  ┆ docum ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ false ┆ true  ┆ 2025- ┆ false ┆ 2025- ┆ 2025- ┆ so_r4 │
+│ _01610 ┆        ┆        ┆        ┆        ┆ 5-09   ┆ 5-09   ┆        ┆        ┆ 297    ┆ l Inte ┆        ┆        ┆        ┆        ┆   ┆       ┆ ental ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ 05-09 ┆       ┆ 05-15 ┆ 05-09 ┆ 4     │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ graliz ┆        ┆        ┆        ┆        ┆   ┆       ┆ _post ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ado    ┆        ┆        ┆        ┆        ┆   ┆       ┆ erior ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ ON     ┆ FRE    ┆ 144144 ┆ 11     ┆ 2025-0 ┆ 2025-0 ┆ null   ┆ 11     ┆ 115936 ┆ Capita ┆ 2024   ┆ false  ┆ n.a.   ┆ null   ┆ … ┆ false ┆ nenhu ┆ 0     ┆ -0.14 ┆ 13923 ┆ null  ┆ null  ┆ null  ┆ false ┆ true  ┆ 2025- ┆ false ┆ 2025- ┆ 2025- ┆ so_e5 │
+│ _01610 ┆        ┆        ┆        ┆        ┆ 1-07   ┆ 1-07   ┆        ┆        ┆ 297    ┆ l Inte ┆        ┆        ┆        ┆        ┆   ┆       ┆ ma    ┆       ┆ 90854 ┆ 81028 ┆       ┆       ┆       ┆       ┆       ┆ 01-07 ┆       ┆ 03-24 ┆ 01-07 ┆ am    │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ graliz ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆ 61942 ┆ 6.535 ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ado    ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆ 12186 ┆ 624   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ ON     ┆ ATA    ┆ 135080 ┆ 1      ┆ 2025-0 ┆ 2025-0 ┆ 2025-0 ┆ 1      ┆ 134575 ┆ null   ┆ null   ┆ false  ┆ n.a.   ┆ null   ┆ … ┆ false ┆ nenhu ┆ 0.149 ┆ 0.149 ┆ 16162 ┆ null  ┆ null  ┆ null  ┆ false ┆ false ┆ 2025- ┆ false ┆ 2025- ┆ 2025- ┆ so_e5 │
+│ _01610 ┆        ┆        ┆ 4      ┆        ┆ 3-24   ┆ 3-24   ┆ 3-24   ┆        ┆ 629    ┆        ┆        ┆        ┆ (docum ┆        ┆   ┆       ┆ ma    ┆ 08546 ┆ 08802 ┆ 37171 ┆       ┆       ┆       ┆       ┆       ┆ 03-24 ┆       ┆ 03-27 ┆ 03-24 ┆ am    │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ento   ┆        ┆   ┆       ┆       ┆ 19421 ┆ 36970 ┆ 5.108 ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ em uni ┆        ┆   ┆       ┆       ┆ 2174  ┆ 519   ┆ 356   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ dades) ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ ON     ┆ DFP    ┆ 145879 ┆ 1      ┆ 2024-1 ┆ 2025-0 ┆ 2025-0 ┆ 1      ┆ 115936 ┆ null   ┆ null   ┆ true   ┆ contem ┆ null   ┆ … ┆ false ┆ nenhu ┆ -0.14 ┆ -0.14 ┆ 13923 ┆ null  ┆ null  ┆ null  ┆ false ┆ false ┆ 2025- ┆ false ┆ 2025- ┆ 2025- ┆ so_e5 │
+│ _01610 ┆        ┆        ┆        ┆        ┆ 2-31   ┆ 3-27   ┆ 3-27   ┆        ┆ 000    ┆        ┆        ┆        ┆ porane ┆        ┆   ┆       ┆ ma    ┆ 90880 ┆ 90907 ┆ 77461 ┆       ┆       ┆       ┆       ┆       ┆ 03-27 ┆       ┆ 04-24 ┆ 03-27 ┆ am    │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ a      ┆        ┆   ┆       ┆       ┆ 23697 ┆ 80507 ┆ 7.191 ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆ 05193 ┆ 41487 ┆ 664   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ ON     ┆ FRE    ┆ 146498 ┆ 14     ┆ 2025-0 ┆ 2025-0 ┆ null   ┆ 14     ┆ 115936 ┆ Capita ┆ 2024   ┆ false  ┆ n.a.   ┆ null   ┆ … ┆ true  ┆ docum ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ false ┆ true  ┆ 2025- ┆ false ┆ 2025- ┆ 2025- ┆ so_e5 │
+│ _01610 ┆        ┆        ┆        ┆        ┆ 4-24   ┆ 4-24   ┆        ┆        ┆ 297    ┆ l Inte ┆        ┆        ┆        ┆        ┆   ┆       ┆ ental ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ 04-24 ┆       ┆ 05-09 ┆ 04-24 ┆ am    │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ graliz ┆        ┆        ┆        ┆        ┆   ┆       ┆ _cont ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ado    ┆        ┆        ┆        ┆        ┆   ┆       ┆ empor ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆ anea  ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ ON     ┆ FRE    ┆ 147220 ┆ 15     ┆ 2025-0 ┆ 2025-0 ┆ null   ┆ 15     ┆ 115936 ┆ Capita ┆ 2024   ┆ false  ┆ n.a.   ┆ null   ┆ … ┆ true  ┆ docum ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ false ┆ true  ┆ 2025- ┆ false ┆ 2025- ┆ 2025- ┆ so_e5 │
+│ _01610 ┆        ┆        ┆        ┆        ┆ 5-09   ┆ 5-09   ┆        ┆        ┆ 297    ┆ l Inte ┆        ┆        ┆        ┆        ┆   ┆       ┆ ental ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ 05-09 ┆       ┆ 05-15 ┆ 05-09 ┆ am    │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ graliz ┆        ┆        ┆        ┆        ┆   ┆       ┆ _cont ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ado    ┆        ┆        ┆        ┆        ┆   ┆       ┆ empor ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆ anea  ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴───┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+
+### conferencia/linhas/dados__acoes_docs_emitidas_temporal.parquet: r44 (51823, 18) | e5am (51824, 18) | colunas novas [] | sumidas []
+linhas só na r44: 2 | só na e5am: 3
+shape: (1, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 2      ┆ 3       │
+└───────────────┴────────┴─────────┘
+shape: (5, 18)
+┌───────────────┬─────────┬──────────┬─────────┬────────┬──────────────┬────────────┬────────────┬────────────┬───────────┬──────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────┐
+│ company_id    ┆ especie ┆ tipo_doc ┆ doc_id  ┆ versao ┆ estado_desde ┆ estado_ate ┆ data_pub   ┆ data_ref   ┆ emitidas  ┆ escala_corrigida ┆ escala_evidenci ┆ base_do_documen ┆ data_ref_efetiv ┆ descartado_por_ ┆ evidencia_exclu ┆ estado_emitidas ┆ lado    │
+│ ---           ┆ ---     ┆ ---      ┆ ---     ┆ ---    ┆ ---          ┆ ---        ┆ ---        ┆ ---        ┆ ---       ┆ _x1000           ┆ a               ┆ to              ┆ a               ┆ inconsistencia  ┆ sao             ┆ ---             ┆ ---     │
+│ str           ┆ str     ┆ str      ┆ str     ┆ i64    ┆ date         ┆ date       ┆ date       ┆ date       ┆ f64       ┆ ---              ┆ ---             ┆ ---             ┆ ---             ┆ ---             ┆ ---             ┆ str             ┆ str     │
+│               ┆         ┆          ┆         ┆        ┆              ┆            ┆            ┆            ┆           ┆ bool             ┆ str             ┆ str             ┆ date            ┆ bool            ┆ str             ┆                 ┆         │
+╞═══════════════╪═════════╪══════════╪═════════╪════════╪══════════════╪════════════╪════════════╪════════════╪═══════════╪══════════════════╪═════════════════╪═════════════════╪═════════════════╪═════════════════╪═════════════════╪═════════════════╪═════════╡
+│ BR_CVM_016101 ┆ ON      ┆ FRE      ┆ 146498  ┆ 14     ┆ 2025-04-30   ┆ null       ┆ 2025-04-24 ┆ 2025-04-24 ┆ 115936297 ┆ false            ┆ n.a.            ┆ sem_evento_no_i ┆ 2025-04-24      ┆ true            ┆ documental_post ┆ positivo        ┆ so_r44  │
+│               ┆         ┆          ┆         ┆        ┆              ┆            ┆            ┆            ┆           ┆                  ┆                 ┆ ntervalo        ┆                 ┆                 ┆ erior           ┆                 ┆         │
+│ BR_CVM_016101 ┆ ON      ┆ FRE      ┆ 147220  ┆ 15     ┆ 2025-05-31   ┆ null       ┆ 2025-05-09 ┆ 2025-05-09 ┆ 115936297 ┆ false            ┆ n.a.            ┆ sem_evento_no_i ┆ 2025-05-09      ┆ true            ┆ documental_post ┆ positivo        ┆ so_r44  │
+│               ┆         ┆          ┆         ┆        ┆              ┆            ┆            ┆            ┆           ┆                  ┆                 ┆ ntervalo        ┆                 ┆                 ┆ erior           ┆                 ┆         │
+│ BR_CVM_016101 ┆ ON      ┆ ATA      ┆ 1350804 ┆ 1      ┆ 2025-03-31   ┆ null       ┆ 2025-03-24 ┆ 2025-03-24 ┆ 134575629 ┆ false            ┆ n.a. (documento ┆ sem_evento_no_i ┆ 2025-03-24      ┆ false           ┆ nenhuma         ┆ positivo        ┆ so_e5am │
+│               ┆         ┆          ┆         ┆        ┆              ┆            ┆            ┆            ┆           ┆                  ┆ em unidades)    ┆ ntervalo        ┆                 ┆                 ┆                 ┆                 ┆         │
+│ BR_CVM_016101 ┆ ON      ┆ FRE      ┆ 146498  ┆ 14     ┆ 2025-04-30   ┆ null       ┆ 2025-04-24 ┆ 2025-04-24 ┆ 115936297 ┆ false            ┆ n.a.            ┆ sem_evento_no_i ┆ 2025-04-24      ┆ true            ┆ documental_cont ┆ positivo        ┆ so_e5am │
+│               ┆         ┆          ┆         ┆        ┆              ┆            ┆            ┆            ┆           ┆                  ┆                 ┆ ntervalo        ┆                 ┆                 ┆ emporanea       ┆                 ┆         │
+│ BR_CVM_016101 ┆ ON      ┆ FRE      ┆ 147220  ┆ 15     ┆ 2025-05-31   ┆ null       ┆ 2025-05-09 ┆ 2025-05-09 ┆ 115936297 ┆ false            ┆ n.a.            ┆ sem_evento_no_i ┆ 2025-05-09      ┆ true            ┆ documental_cont ┆ positivo        ┆ so_e5am │
+│               ┆         ┆          ┆         ┆        ┆              ┆            ┆            ┆            ┆           ┆                  ┆                 ┆ ntervalo        ┆                 ┆                 ┆ emporanea       ┆                 ┆         │
+└───────────────┴─────────┴──────────┴─────────┴────────┴──────────────┴────────────┴────────────┴────────────┴───────────┴──────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────┘
+
+### conferencia/linhas/dados__acoes_docs_fluxos.parquet: r44 (3204, 30) | e5am (3204, 30) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 0
+shape: (0, 3)
+┌────────────┬────────┬─────────┐
+│ company_id ┆ so_r44 ┆ so_e5am │
+│ ---        ┆ ---    ┆ ---     │
+│ str        ┆ u32    ┆ u32     │
+╞════════════╪════════╪═════════╡
+└────────────┴────────┴─────────┘
+(mesmo conteúdo, ordem ou bytes diferentes)
+
+### conferencia/linhas/dados__acoes_docs_tesouraria_fre_classe.parquet: r44 (38, 11) | e5am (38, 11) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 0
+shape: (0, 3)
+┌────────────┬────────┬─────────┐
+│ company_id ┆ so_r44 ┆ so_e5am │
+│ ---        ┆ ---    ┆ ---     │
+│ str        ┆ u32    ┆ u32     │
+╞════════════╪════════╪═════════╡
+└────────────┴────────┴─────────┘
+(mesmo conteúdo, ordem ou bytes diferentes)
+
+### conferencia/linhas/dados__cadeia_entradas_curados.parquet: r44 (6, 13) | e5am (7, 13) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 1
+shape: (1, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 0      ┆ 1       │
+└───────────────┴────────┴─────────┘
+chave ['company_id', 'especie', 'data_ref', 'doc_id'] | linhas com a chave só na r44: 0
+colunas que mudam: {'tipo_doc': 1, 'versao': 1, 'data_pub': 1, 'pub_primeira': 1, 'versao_maxima': 1, 'n_versoes_indice': 1, 'emitidas': 1, 'lado': 1}
+
+### conferencia/linhas/dados__cadeia_entradas_descartes.parquet: r44 (33, 6) | e5am (33, 6) | colunas novas [] | sumidas []
+linhas só na r44: 2 | só na e5am: 2
+shape: (1, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 2      ┆ 2       │
+└───────────────┴────────┴─────────┘
+chave ['company_id', 'doc_id', 'especie'] | linhas com a chave só na r44: 0
+colunas que mudam: {'evidencia_disponivel_desde': 2}
+
+### conferencia/linhas/dados__cadeia_entradas_tesouraria_fre.parquet: r44 (28645, 12) | e5am (28645, 12) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 0
+shape: (0, 3)
+┌────────────┬────────┬─────────┐
+│ company_id ┆ so_r44 ┆ so_e5am │
+│ ---        ┆ ---    ┆ ---     │
+│ str        ┆ u32    ┆ u32     │
+╞════════════╪════════╪═════════╡
+└────────────┴────────┴─────────┘
+(mesmo conteúdo, ordem ou bytes diferentes)
+
+### conferencia/linhas/dados__capitalizacao_documental.parquet: r44 (99144, 155) | e5am (99148, 155) | colunas novas [] | sumidas []
+linhas só na r44: 3 | só na e5am: 7
+shape: (3, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 3      ┆ 3       │
+│ BR_CVM_020362 ┆ 0      ┆ 2       │
+│ BR_CVM_024848 ┆ 0      ┆ 2       │
+└───────────────┴────────┴─────────┘
+shape: (10, 155)
+┌────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬───┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│ compan ┆ E      ┆ ano_me ┆ d      ┆ a      ┆ finali ┆ capa_l ┆ especi ┆ recon_ ┆ recon_ ┆ recon_ ┆ anchor ┆ eviden ┆ capa_l ┆ especi ┆ … ┆ n_flu ┆ n_con ┆ corro ┆ corro ┆ suces ┆ suces ┆ suces ┆ estim ┆ estim ┆ preco ┆ estim ┆ estim ┆ class ┆ estim ┆ lado  │
+│ y_id   ┆ ---    ┆ s      ┆ ---    ┆ ---    ┆ dade   ┆ iquida ┆ es_tro ┆ anteri ┆ catego ┆ seguin ┆ _afeta ┆ cia_ex ┆ iquida ┆ es_tro ┆   ┆ xos_P ┆ verso ┆ borac ┆ borac ┆ sao_d ┆ sao_p ┆ sao_c ┆ ada_O ┆ ada_P ┆ _da_u ┆ ada_P ┆ ada_P ┆ e_pn_ ┆ ada_P ┆ ---   │
+│ ---    ┆ str    ┆ ---    ┆ date   ┆ date   ┆ ---    ┆ _de_te ┆ cadas_ ┆ or_PN  ┆ ria_PN ┆ te_PN  ┆ da_por ┆ clusao ┆ _de_te ┆ cadas_ ┆   ┆ N     ┆ es_PN ┆ ao_do ┆ ao_pu ┆ ocs_P ┆ ub_do ┆ orrob ┆ N     ┆ N     ┆ nica_ ┆ NA    ┆ NC    ┆ fora_ ┆ NB    ┆ str   │
+│ str    ┆        ┆ str    ┆        ┆        ┆ str    ┆ sourar ┆ no_doc ┆ ---    ┆ ---    ┆ ---    ┆ _exclu ┆ _PN    ┆ sourar ┆ no_doc ┆   ┆ ---   ┆ ---   ┆ c_PN  ┆ b_PN  ┆ N     ┆ cs_PN ┆ oraca ┆ ---   ┆ ---   ┆ prefe ┆ ---   ┆ ---   ┆ do_co ┆ ---   ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆ ia_PN  ┆ umento ┆ bool   ┆ str    ┆ bool   ┆ sao_PN ┆ ---    ┆ ia_ON  ┆ umento ┆   ┆ i64   ┆ i64   ┆ ---   ┆ ---   ┆ ---   ┆ ---   ┆ o_pub ┆ bool  ┆ bool  ┆ renci ┆ bool  ┆ bool  ┆ njunt ┆ bool  ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆ ---    ┆ _PN    ┆        ┆        ┆        ┆ ---    ┆ str    ┆ ---    ┆ _ON    ┆   ┆       ┆       ┆ null  ┆ null  ┆ str   ┆ date  ┆ _PN   ┆       ┆       ┆ al_ne ┆       ┆       ┆ o     ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆ bool   ┆ ---    ┆        ┆        ┆        ┆ bool   ┆        ┆ bool   ┆ ---    ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆ ---   ┆       ┆       ┆ gocia ┆       ┆       ┆ ---   ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆ bool   ┆        ┆        ┆        ┆        ┆        ┆        ┆ bool   ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆ null  ┆       ┆       ┆ da    ┆       ┆       ┆ f64   ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ ---   ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ bool  ┆       ┆       ┆       ┆       ┆       │
+╞════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪═══╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╡
+│ BR_CVM ┆ BR_CVM ┆ 2025-0 ┆ 2025-0 ┆ 2025-0 ┆ mensal ┆ false  ┆ false  ┆ true   ┆ concor ┆ true   ┆ false  ┆ null   ┆ false  ┆ false  ┆ … ┆ 0     ┆ 0     ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ so_r4 │
+│ _01610 ┆ _01610 ┆ 3      ┆ 3-31   ┆ 3-31   ┆        ┆        ┆        ┆        ┆ dancia ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ 4     │
+│ 1      ┆ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ _em_ze ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ro     ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ BR_CVM ┆ 2025-0 ┆ 2025-0 ┆ 2025-0 ┆ mensal ┆ false  ┆ false  ┆ true   ┆ concor ┆ true   ┆ false  ┆ null   ┆ false  ┆ false  ┆ … ┆ 0     ┆ 0     ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ so_r4 │
+│ _01610 ┆ _01610 ┆ 4      ┆ 4-30   ┆ 4-30   ┆        ┆        ┆        ┆        ┆ dancia ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ 4     │
+│ 1      ┆ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ _em_ze ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ro     ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ BR_CVM ┆ 2025-0 ┆ 2025-0 ┆ 2025-0 ┆ mensal ┆ false  ┆ false  ┆ true   ┆ concor ┆ true   ┆ false  ┆ null   ┆ false  ┆ false  ┆ … ┆ 0     ┆ 0     ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ so_r4 │
+│ _01610 ┆ _01610 ┆ 5      ┆ 5-30   ┆ 5-31   ┆        ┆        ┆        ┆        ┆ dancia ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ 4     │
+│ 1      ┆ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ _em_ze ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ro     ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ BR_CVM ┆ 2025-0 ┆ 2025-0 ┆ 2025-0 ┆ mensal ┆ false  ┆ false  ┆ true   ┆ concor ┆ true   ┆ false  ┆ null   ┆ false  ┆ false  ┆ … ┆ 0     ┆ 0     ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ so_e5 │
+│ _01610 ┆ _01610 ┆ 3      ┆ 3-31   ┆ 3-31   ┆        ┆        ┆        ┆        ┆ dancia ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ am    │
+│ 1      ┆ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ _em_ze ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ro     ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ BR_CVM ┆ 2025-0 ┆ 2025-0 ┆ 2025-0 ┆ mensal ┆ false  ┆ false  ┆ true   ┆ concor ┆ true   ┆ false  ┆ null   ┆ false  ┆ false  ┆ … ┆ 0     ┆ 0     ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ so_e5 │
+│ _01610 ┆ _01610 ┆ 4      ┆ 4-30   ┆ 4-30   ┆        ┆        ┆        ┆        ┆ dancia ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ am    │
+│ 1      ┆ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ _em_ze ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ro     ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ BR_CVM ┆ 2025-0 ┆ 2025-0 ┆ 2025-0 ┆ mensal ┆ false  ┆ false  ┆ true   ┆ concor ┆ true   ┆ false  ┆ null   ┆ false  ┆ false  ┆ … ┆ 0     ┆ 0     ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ so_e5 │
+│ _01610 ┆ _01610 ┆ 5      ┆ 5-30   ┆ 5-31   ┆        ┆        ┆        ┆        ┆ dancia ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ am    │
+│ 1      ┆ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ _em_ze ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ro     ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ BR_CVM ┆ 2026-1 ┆ 2026-1 ┆ 2026-1 ┆ mensal ┆ false  ┆ false  ┆ true   ┆ concor ┆ null   ┆ false  ┆ null   ┆ false  ┆ false  ┆ … ┆ 0     ┆ 0     ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ so_e5 │
+│ _02036 ┆ _02036 ┆ 1      ┆ 1-30   ┆ 1-30   ┆        ┆        ┆        ┆        ┆ dancia ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ am    │
+│ 2      ┆ 2      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ _em_ze ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ro     ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ BR_CVM ┆ 2026-1 ┆ 2026-1 ┆ 2026-1 ┆ mensal ┆ false  ┆ false  ┆ true   ┆ concor ┆ null   ┆ false  ┆ null   ┆ false  ┆ false  ┆ … ┆ 0     ┆ 0     ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ so_e5 │
+│ _02484 ┆ _02484 ┆ 1      ┆ 1-30   ┆ 1-30   ┆        ┆        ┆        ┆        ┆ dancia ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ am    │
+│ 8      ┆ 8      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ _em_ze ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ro     ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ BR_CVM ┆ 2026-1 ┆ 2026-1 ┆ 2026-1 ┆ mensal ┆ false  ┆ false  ┆ true   ┆ concor ┆ null   ┆ false  ┆ null   ┆ false  ┆ false  ┆ … ┆ 0     ┆ 0     ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ so_e5 │
+│ _02036 ┆ _02036 ┆ 1      ┆ 1-30   ┆ 1-30   ┆        ┆        ┆        ┆        ┆ dancia ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ am    │
+│ 2      ┆ 2      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ _em_ze ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ro     ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ BR_CVM ┆ 2026-1 ┆ 2026-1 ┆ 2026-1 ┆ mensal ┆ false  ┆ false  ┆ true   ┆ concor ┆ null   ┆ false  ┆ null   ┆ false  ┆ false  ┆ … ┆ 0     ┆ 0     ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ null  ┆ so_e5 │
+│ _02484 ┆ _02484 ┆ 1      ┆ 1-30   ┆ 1-30   ┆        ┆        ┆        ┆        ┆ dancia ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ am    │
+│ 8      ┆ 8      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ _em_ze ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ ro     ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴───┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+
+### conferencia/linhas/dados__reconciliacao_quantidades.parquet: r44 (93796, 23) | e5am (93797, 23) | colunas novas [] | sumidas []
+linhas só na r44: 1 | só na e5am: 2
+shape: (1, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 1      ┆ 2       │
+└───────────────┴────────┴─────────┘
+shape: (3, 23)
+┌───────────┬─────────┬───────────┬───────────┬───────────┬───────────┬───────────┬───────────┬───────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬─────────┐
+│ company_i ┆ especie ┆ doc_orige ┆ doc_desti ┆ ref_orige ┆ ref_desti ┆ tipo_dest ┆ q_origem  ┆ q_destino ┆ q_projet ┆ ln_publi ┆ n_evento ┆ n_fluxos ┆ n_conver ┆ indeterm ┆ versao_d ┆ base_des ┆ dif_unid ┆ toleranc ┆ categori ┆ pub_dest ┆ reconcil ┆ lado    │
+│ d         ┆ ---     ┆ m         ┆ no        ┆ m         ┆ no        ┆ ino       ┆ ---       ┆ _publicad ┆ ado      ┆ cado_sob ┆ s        ┆ ---      ┆ soes     ┆ inado    ┆ estino   ┆ tino     ┆ ades     ┆ ia_unida ┆ a        ┆ ino      ┆ iado     ┆ ---     │
+│ ---       ┆ str     ┆ ---       ┆ ---       ┆ ---       ┆ ---       ┆ ---       ┆ f64       ┆ o         ┆ ---      ┆ re_proje ┆ ---      ┆ i64      ┆ ---      ┆ ---      ┆ ---      ┆ ---      ┆ ---      ┆ des      ┆ ---      ┆ ---      ┆ ---      ┆ str     │
+│ str       ┆         ┆ str       ┆ str       ┆ date      ┆ date      ┆ str       ┆           ┆ ---       ┆ f64      ┆ tado     ┆ i64      ┆          ┆ i64      ┆ bool     ┆ i64      ┆ str      ┆ f64      ┆ ---      ┆ str      ┆ date     ┆ bool     ┆         │
+│           ┆         ┆           ┆           ┆           ┆           ┆           ┆           ┆ f64       ┆          ┆ ---      ┆          ┆          ┆          ┆          ┆          ┆          ┆          ┆ f64      ┆          ┆          ┆          ┆         │
+│           ┆         ┆           ┆           ┆           ┆           ┆           ┆           ┆           ┆          ┆ f64      ┆          ┆          ┆          ┆          ┆          ┆          ┆          ┆          ┆          ┆          ┆          ┆         │
+╞═══════════╪═════════╪═══════════╪═══════════╪═══════════╪═══════════╪═══════════╪═══════════╪═══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪═════════╡
+│ BR_CVM_01 ┆ ON      ┆ 144144    ┆ 147900    ┆ 2025-01-0 ┆ 2025-03-3 ┆ ITR       ┆ 115936297 ┆ 134576000 ┆ 11593629 ┆ 0.149088 ┆ 0        ┆ 0        ┆ 0        ┆ false    ┆ 1        ┆ sem_even ┆ 18639703 ┆ 269152   ┆ divergen ┆ 2025-05- ┆ false    ┆ so_r44  │
+│ 6101      ┆         ┆           ┆           ┆ 7         ┆ 1         ┆           ┆           ┆           ┆ 7        ┆ 21875248 ┆          ┆          ┆          ┆          ┆          ┆ to_no_in ┆          ┆          ┆ cia      ┆ 15       ┆          ┆         │
+│           ┆         ┆           ┆           ┆           ┆           ┆           ┆           ┆           ┆          ┆ 457      ┆          ┆          ┆          ┆          ┆          ┆ tervalo  ┆          ┆          ┆          ┆          ┆          ┆         │
+│ BR_CVM_01 ┆ ON      ┆ 144144    ┆ 1350804   ┆ 2025-01-0 ┆ 2025-03-2 ┆ ATA       ┆ 115936297 ┆ 134575629 ┆ 11593629 ┆ 0.149085 ┆ 0        ┆ 0        ┆ 0        ┆ false    ┆ 1        ┆ sem_even ┆ 18639332 ┆ 269151.2 ┆ divergen ┆ 2025-03- ┆ false    ┆ so_e5am │
+│ 6101      ┆         ┆           ┆           ┆ 7         ┆ 4         ┆           ┆           ┆           ┆ 7        ┆ 46194212 ┆          ┆          ┆          ┆          ┆          ┆ to_no_in ┆          ┆ 58000000 ┆ cia      ┆ 24       ┆          ┆         │
+│           ┆         ┆           ┆           ┆           ┆           ┆           ┆           ┆           ┆          ┆ 174      ┆          ┆          ┆          ┆          ┆          ┆ tervalo  ┆          ┆ 03       ┆          ┆          ┆          ┆         │
+│ BR_CVM_01 ┆ ON      ┆ 1350804   ┆ 147900    ┆ 2025-03-2 ┆ 2025-03-3 ┆ ITR       ┆ 134575629 ┆ 134576000 ┆ 13457562 ┆ 0.000002 ┆ 0        ┆ 0        ┆ 0        ┆ false    ┆ 1        ┆ sem_even ┆ 371      ┆ 269152   ┆ concorda ┆ 2025-05- ┆ true     ┆ so_e5am │
+│ 6101      ┆         ┆           ┆           ┆ 4         ┆ 1         ┆           ┆           ┆           ┆ 9        ┆ 75681036 ┆          ┆          ┆          ┆          ┆          ┆ to_no_in ┆          ┆          ┆ ncia_pos ┆ 15       ┆          ┆         │
+│           ┆         ┆           ┆           ┆           ┆           ┆           ┆           ┆           ┆          ┆ 27247016 ┆          ┆          ┆          ┆          ┆          ┆ tervalo  ┆          ┆          ┆ itiva    ┆          ┆          ┆         │
+└───────────┴─────────┴───────────┴───────────┴───────────┴───────────┴───────────┴───────────┴───────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴─────────┘
+
+### dados/acoes_docs_arquivados.parquet: r44 (3775, 20) | e5am (3776, 20) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 1
+shape: (1, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 0      ┆ 1       │
+└───────────────┴────────┴─────────┘
+chave ['company_id', 'especie', 'data_ref', 'doc_id'] | linhas com a chave só na r44: 0
+colunas que mudam: {'tipo_doc': 1, 'data_pub': 1, 'decisao': 1, 'origem': 1, 'emitidas': 1}
+
+### dados/acoes_docs_classes.parquet: r44 (1203, 7) | e5am (1203, 7) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 0
+shape: (0, 3)
+┌────────────┬────────┬─────────┐
+│ company_id ┆ so_r44 ┆ so_e5am │
+│ ---        ┆ ---    ┆ ---     │
+│ str        ┆ u32    ┆ u32     │
+╞════════════╪════════╪═════════╡
+└────────────┴────────┴─────────┘
+(mesmo conteúdo, ordem ou bytes diferentes)
+
+### dados/acoes_docs_emitidas.parquet: r44 (85074, 39) | e5am (85075, 39) | colunas novas [] | sumidas []
+linhas só na r44: 4 | só na e5am: 5
+shape: (1, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 4      ┆ 5       │
+└───────────────┴────────┴─────────┘
+chave ['company_id', 'especie', 'data_ref', 'doc_id'] | linhas com a chave só na r44: 0
+colunas que mudam: {'tipo_doc': 1, 'versao': 1, 'data_pub': 1, 'pub_primeira': 1, 'versao_maxima': 1, 'emitidas': 1, 'escala_corrigida_x1000': 1, 'escala_evidencia': 1, 'estado_emitidas': 1, 'base_do_documento': 1, 'data_ref_efetiva': 1, 'emitidas_no_documento': 1, 'descartado_por_inconsistencia': 1, 'evidencia_exclusao': 3, 'ln_razao_anterior': 2, 'ln_razao_proximo': 2, 'q_normalizada': 1, 'corroborado_por_documento_contemporaneo': 1, 'versao_maior_que_1': 1, 'utilizavel_desde': 1, 'uso_de_versao_posterior_possivel': 1, 'vigencia_fim': 2, 'vigencia_inicio': 1}
+
+### dados/acoes_docs_emitidas_temporal.parquet: r44 (85598, 17) | e5am (85599, 17) | colunas novas [] | sumidas []
+linhas só na r44: 2 | só na e5am: 3
+shape: (1, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 2      ┆ 3       │
+└───────────────┴────────┴─────────┘
+shape: (5, 18)
+┌───────────────┬─────────┬──────────┬─────────┬────────┬──────────────┬────────────┬────────────┬────────────┬───────────┬──────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────┐
+│ company_id    ┆ especie ┆ tipo_doc ┆ doc_id  ┆ versao ┆ estado_desde ┆ estado_ate ┆ data_pub   ┆ data_ref   ┆ emitidas  ┆ escala_corrigida ┆ escala_evidenci ┆ base_do_documen ┆ data_ref_efetiv ┆ descartado_por_ ┆ evidencia_exclu ┆ estado_emitidas ┆ lado    │
+│ ---           ┆ ---     ┆ ---      ┆ ---     ┆ ---    ┆ ---          ┆ ---        ┆ ---        ┆ ---        ┆ ---       ┆ _x1000           ┆ a               ┆ to              ┆ a               ┆ inconsistencia  ┆ sao             ┆ ---             ┆ ---     │
+│ str           ┆ str     ┆ str      ┆ str     ┆ i64    ┆ date         ┆ date       ┆ date       ┆ date       ┆ f64       ┆ ---              ┆ ---             ┆ ---             ┆ ---             ┆ ---             ┆ ---             ┆ str             ┆ str     │
+│               ┆         ┆          ┆         ┆        ┆              ┆            ┆            ┆            ┆           ┆ bool             ┆ str             ┆ str             ┆ date            ┆ bool            ┆ str             ┆                 ┆         │
+╞═══════════════╪═════════╪══════════╪═════════╪════════╪══════════════╪════════════╪════════════╪════════════╪═══════════╪══════════════════╪═════════════════╪═════════════════╪═════════════════╪═════════════════╪═════════════════╪═════════════════╪═════════╡
+│ BR_CVM_016101 ┆ ON      ┆ FRE      ┆ 146498  ┆ 14     ┆ 2025-04-30   ┆ null       ┆ 2025-04-24 ┆ 2025-04-24 ┆ 115936297 ┆ false            ┆ n.a.            ┆ sem_evento_no_i ┆ 2025-04-24      ┆ true            ┆ documental_post ┆ positivo        ┆ so_r44  │
+│               ┆         ┆          ┆         ┆        ┆              ┆            ┆            ┆            ┆           ┆                  ┆                 ┆ ntervalo        ┆                 ┆                 ┆ erior           ┆                 ┆         │
+│ BR_CVM_016101 ┆ ON      ┆ FRE      ┆ 147220  ┆ 15     ┆ 2025-05-31   ┆ null       ┆ 2025-05-09 ┆ 2025-05-09 ┆ 115936297 ┆ false            ┆ n.a.            ┆ sem_evento_no_i ┆ 2025-05-09      ┆ true            ┆ documental_post ┆ positivo        ┆ so_r44  │
+│               ┆         ┆          ┆         ┆        ┆              ┆            ┆            ┆            ┆           ┆                  ┆                 ┆ ntervalo        ┆                 ┆                 ┆ erior           ┆                 ┆         │
+│ BR_CVM_016101 ┆ ON      ┆ ATA      ┆ 1350804 ┆ 1      ┆ 2025-03-31   ┆ null       ┆ 2025-03-24 ┆ 2025-03-24 ┆ 134575629 ┆ false            ┆ n.a. (documento ┆ sem_evento_no_i ┆ 2025-03-24      ┆ false           ┆ nenhuma         ┆ positivo        ┆ so_e5am │
+│               ┆         ┆          ┆         ┆        ┆              ┆            ┆            ┆            ┆           ┆                  ┆ em unidades)    ┆ ntervalo        ┆                 ┆                 ┆                 ┆                 ┆         │
+│ BR_CVM_016101 ┆ ON      ┆ FRE      ┆ 146498  ┆ 14     ┆ 2025-04-30   ┆ null       ┆ 2025-04-24 ┆ 2025-04-24 ┆ 115936297 ┆ false            ┆ n.a.            ┆ sem_evento_no_i ┆ 2025-04-24      ┆ true            ┆ documental_cont ┆ positivo        ┆ so_e5am │
+│               ┆         ┆          ┆         ┆        ┆              ┆            ┆            ┆            ┆           ┆                  ┆                 ┆ ntervalo        ┆                 ┆                 ┆ emporanea       ┆                 ┆         │
+│ BR_CVM_016101 ┆ ON      ┆ FRE      ┆ 147220  ┆ 15     ┆ 2025-05-31   ┆ null       ┆ 2025-05-09 ┆ 2025-05-09 ┆ 115936297 ┆ false            ┆ n.a.            ┆ sem_evento_no_i ┆ 2025-05-09      ┆ true            ┆ documental_cont ┆ positivo        ┆ so_e5am │
+│               ┆         ┆          ┆         ┆        ┆              ┆            ┆            ┆            ┆           ┆                  ┆                 ┆ ntervalo        ┆                 ┆                 ┆ emporanea       ┆                 ┆         │
+└───────────────┴─────────┴──────────┴─────────┴────────┴──────────────┴────────────┴────────────┴────────────┴───────────┴──────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────┘
+
+### dados/acoes_docs_fluxos.parquet: r44 (5000, 29) | e5am (5000, 29) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 0
+shape: (0, 3)
+┌────────────┬────────┬─────────┐
+│ company_id ┆ so_r44 ┆ so_e5am │
+│ ---        ┆ ---    ┆ ---     │
+│ str        ┆ u32    ┆ u32     │
+╞════════════╪════════╪═════════╡
+└────────────┴────────┴─────────┘
+(mesmo conteúdo, ordem ou bytes diferentes)
+
+### dados/acoes_docs_tesouraria_fre_classe.parquet: r44 (4949, 10) | e5am (4949, 10) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 0
+shape: (0, 3)
+┌────────────┬────────┬─────────┐
+│ company_id ┆ so_r44 ┆ so_e5am │
+│ ---        ┆ ---    ┆ ---     │
+│ str        ┆ u32    ┆ u32     │
+╞════════════╪════════╪═════════╡
+└────────────┴────────┴─────────┘
+(mesmo conteúdo, ordem ou bytes diferentes)
+
+### dados/acoes_docs_tesouraria_fre_para_leitura.parquet: r44 (421, 16) | e5am (421, 16) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 0
+shape: (0, 3)
+┌────────────┬────────┬─────────┐
+│ company_id ┆ so_r44 ┆ so_e5am │
+│ ---        ┆ ---    ┆ ---     │
+│ str        ┆ u32    ┆ u32     │
+╞════════════╪════════╪═════════╡
+└────────────┴────────┴─────────┘
+(mesmo conteúdo, ordem ou bytes diferentes)
+
+### dados/cadeia_entradas_curados.parquet: r44 (54, 12) | e5am (55, 12) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 1
+shape: (1, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 0      ┆ 1       │
+└───────────────┴────────┴─────────┘
+chave ['company_id', 'especie', 'data_ref', 'doc_id'] | linhas com a chave só na r44: 0
+colunas que mudam: {'tipo_doc': 1, 'versao': 1, 'data_pub': 1, 'pub_primeira': 1, 'versao_maxima': 1, 'n_versoes_indice': 1, 'emitidas': 1}
+
+### dados/cadeia_entradas_descartes.parquet: r44 (36, 5) | e5am (36, 5) | colunas novas [] | sumidas []
+linhas só na r44: 2 | só na e5am: 2
+shape: (1, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 2      ┆ 2       │
+└───────────────┴────────┴─────────┘
+chave ['company_id', 'doc_id', 'especie'] | linhas com a chave só na r44: 0
+colunas que mudam: {'evidencia_disponivel_desde': 2}
+
+### dados/cadeia_entradas_empresas_com_pn.parquet: r44 (188, 1) | e5am (188, 1) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 0
+shape: (0, 3)
+┌────────────┬────────┬─────────┐
+│ company_id ┆ so_r44 ┆ so_e5am │
+│ ---        ┆ ---    ┆ ---     │
+│ str        ┆ u32    ┆ u32     │
+╞════════════╪════════╪═════════╡
+└────────────┴────────┴─────────┘
+(mesmo conteúdo, ordem ou bytes diferentes)
+
+### dados/cadeia_entradas_tesouraria_fre.parquet: r44 (33489, 11) | e5am (33489, 11) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 0
+shape: (0, 3)
+┌────────────┬────────┬─────────┐
+│ company_id ┆ so_r44 ┆ so_e5am │
+│ ---        ┆ ---    ┆ ---     │
+│ str        ┆ u32    ┆ u32     │
+╞════════════╪════════╪═════════╡
+└────────────┴────────┴─────────┘
+(mesmo conteúdo, ordem ou bytes diferentes)
+
+### dados/capitalizacao_documental.parquet: r44 (64715, 208) | e5am (64715, 208) | colunas novas [] | sumidas []
+linhas só na r44: 5 | só na e5am: 5
+shape: (3, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 3      ┆ 3       │
+│ BR_CVM_020362 ┆ 1      ┆ 1       │
+│ BR_CVM_024848 ┆ 1      ┆ 1       │
+└───────────────┴────────┴─────────┘
+chave ['company_id', 'ano_mes', 'finalidade'] | linhas com a chave só na r44: 0
+colunas que mudam: {'leitura_descartada_data_prova': 1, 'leitura_descartada_prova_posterior': 1, 'tesouraria_data_prova_ON': 2, 'tesouraria_sem_o_cancelado_ON': 2, 'tesouraria_cancelamento_doc_ON': 2, 'tesouraria_antes_do_cancelamento_ON': 2, 'tesouraria_queda_sem_ato_ON': 2, 'recon_anterior_ON': 3, 'recon_categoria_ON': 3, 'recon_seguinte_ON': 2, 'evidencia_exclusao_ON': 1, 'circ_ON': 4, 'q_ON': 4, 'me_ON': 4, 'me_documental': 4, 'me_reconstruida': 4, 'idade_doc_max_dias': 1, 'recon_status_ON': 3, 'emitidas_ON': 2, 'tes_ON': 2, 'circ_reconstruida_ON': 4, 'doc_ON': 2, 'versao_ON': 2, 'tipo_doc_ON': 2, 'ref_ON': 2, 'ref_efetiva_ON': 2, 'pub_ON': 2, 'utilizavel_desde_ON': 2, 'idade_ON': 2, 'escala_evidencia_ON': 2, 'versao_maior_que_1_ON': 2}
+
+### dados/fre_indice_versoes.parquet: r44 (44988, 9) | e5am (44988, 9) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 0
+shape: (0, 3)
+┌────────────┬────────┬─────────┐
+│ company_id ┆ so_r44 ┆ so_e5am │
+│ ---        ┆ ---    ┆ ---     │
+│ str        ┆ u32    ┆ u32     │
+╞════════════╪════════╪═════════╡
+└────────────┴────────┴─────────┘
+(mesmo conteúdo, ordem ou bytes diferentes)
+
+### dados/ipe_divulgacoes_capital.parquet: r44 (18264, 8) | e5am (18264, 8) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 0
+shape: (0, 3)
+┌────────────┬────────┬─────────┐
+│ company_id ┆ so_r44 ┆ so_e5am │
+│ ---        ┆ ---    ┆ ---     │
+│ str        ┆ u32    ┆ u32     │
+╞════════════╪════════╪═════════╡
+└────────────┴────────┴─────────┘
+(mesmo conteúdo, ordem ou bytes diferentes)
+
+### dados/precos_classe.parquet: r44 (87495, 9) | e5am (87495, 9) | colunas novas [] | sumidas []
+linhas só na r44: 0 | só na e5am: 0
+shape: (0, 3)
+┌────────────┬────────┬─────────┐
+│ company_id ┆ so_r44 ┆ so_e5am │
+│ ---        ┆ ---    ┆ ---     │
+│ str        ┆ u32    ┆ u32     │
+╞════════════╪════════╪═════════╡
+└────────────┴────────┴─────────┘
+(mesmo conteúdo, ordem ou bytes diferentes)
+
+### dados/reconciliacao_quantidades.parquet: r44 (81095, 22) | e5am (81096, 22) | colunas novas [] | sumidas []
+linhas só na r44: 1 | só na e5am: 2
+shape: (1, 3)
+┌───────────────┬────────┬─────────┐
+│ company_id    ┆ so_r44 ┆ so_e5am │
+│ ---           ┆ ---    ┆ ---     │
+│ str           ┆ u32    ┆ u32     │
+╞═══════════════╪════════╪═════════╡
+│ BR_CVM_016101 ┆ 1      ┆ 2       │
+└───────────────┴────────┴─────────┘
+shape: (3, 23)
+┌───────────┬─────────┬───────────┬───────────┬───────────┬───────────┬───────────┬───────────┬───────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬──────────┬─────────┐
+│ company_i ┆ especie ┆ doc_orige ┆ doc_desti ┆ ref_orige ┆ ref_desti ┆ tipo_dest ┆ q_origem  ┆ q_destino ┆ q_projet ┆ ln_publi ┆ n_evento ┆ n_fluxos ┆ n_conver ┆ indeterm ┆ versao_d ┆ base_des ┆ dif_unid ┆ toleranc ┆ categori ┆ pub_dest ┆ reconcil ┆ lado    │
+│ d         ┆ ---     ┆ m         ┆ no        ┆ m         ┆ no        ┆ ino       ┆ ---       ┆ _publicad ┆ ado      ┆ cado_sob ┆ s        ┆ ---      ┆ soes     ┆ inado    ┆ estino   ┆ tino     ┆ ades     ┆ ia_unida ┆ a        ┆ ino      ┆ iado     ┆ ---     │
+│ ---       ┆ str     ┆ ---       ┆ ---       ┆ ---       ┆ ---       ┆ ---       ┆ f64       ┆ o         ┆ ---      ┆ re_proje ┆ ---      ┆ i64      ┆ ---      ┆ ---      ┆ ---      ┆ ---      ┆ ---      ┆ des      ┆ ---      ┆ ---      ┆ ---      ┆ str     │
+│ str       ┆         ┆ str       ┆ str       ┆ date      ┆ date      ┆ str       ┆           ┆ ---       ┆ f64      ┆ tado     ┆ i64      ┆          ┆ i64      ┆ bool     ┆ i64      ┆ str      ┆ f64      ┆ ---      ┆ str      ┆ date     ┆ bool     ┆         │
+│           ┆         ┆           ┆           ┆           ┆           ┆           ┆           ┆ f64       ┆          ┆ ---      ┆          ┆          ┆          ┆          ┆          ┆          ┆          ┆ f64      ┆          ┆          ┆          ┆         │
+│           ┆         ┆           ┆           ┆           ┆           ┆           ┆           ┆           ┆          ┆ f64      ┆          ┆          ┆          ┆          ┆          ┆          ┆          ┆          ┆          ┆          ┆          ┆         │
+╞═══════════╪═════════╪═══════════╪═══════════╪═══════════╪═══════════╪═══════════╪═══════════╪═══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪══════════╪═════════╡
+│ BR_CVM_01 ┆ ON      ┆ 144144    ┆ 147900    ┆ 2025-01-0 ┆ 2025-03-3 ┆ ITR       ┆ 115936297 ┆ 134576000 ┆ 11593629 ┆ 0.149088 ┆ 0        ┆ 0        ┆ 0        ┆ false    ┆ 1        ┆ sem_even ┆ 18639703 ┆ 269152   ┆ divergen ┆ 2025-05- ┆ false    ┆ so_r44  │
+│ 6101      ┆         ┆           ┆           ┆ 7         ┆ 1         ┆           ┆           ┆           ┆ 7        ┆ 21875248 ┆          ┆          ┆          ┆          ┆          ┆ to_no_in ┆          ┆          ┆ cia      ┆ 15       ┆          ┆         │
+│           ┆         ┆           ┆           ┆           ┆           ┆           ┆           ┆           ┆          ┆ 457      ┆          ┆          ┆          ┆          ┆          ┆ tervalo  ┆          ┆          ┆          ┆          ┆          ┆         │
+│ BR_CVM_01 ┆ ON      ┆ 144144    ┆ 1350804   ┆ 2025-01-0 ┆ 2025-03-2 ┆ ATA       ┆ 115936297 ┆ 134575629 ┆ 11593629 ┆ 0.149085 ┆ 0        ┆ 0        ┆ 0        ┆ false    ┆ 1        ┆ sem_even ┆ 18639332 ┆ 269151.2 ┆ divergen ┆ 2025-03- ┆ false    ┆ so_e5am │
+│ 6101      ┆         ┆           ┆           ┆ 7         ┆ 4         ┆           ┆           ┆           ┆ 7        ┆ 46194212 ┆          ┆          ┆          ┆          ┆          ┆ to_no_in ┆          ┆ 58000000 ┆ cia      ┆ 24       ┆          ┆         │
+│           ┆         ┆           ┆           ┆           ┆           ┆           ┆           ┆           ┆          ┆ 174      ┆          ┆          ┆          ┆          ┆          ┆ tervalo  ┆          ┆ 03       ┆          ┆          ┆          ┆         │
+│ BR_CVM_01 ┆ ON      ┆ 1350804   ┆ 147900    ┆ 2025-03-2 ┆ 2025-03-3 ┆ ITR       ┆ 134575629 ┆ 134576000 ┆ 13457562 ┆ 0.000002 ┆ 0        ┆ 0        ┆ 0        ┆ false    ┆ 1        ┆ sem_even ┆ 371      ┆ 269152   ┆ concorda ┆ 2025-05- ┆ true     ┆ so_e5am │
+│ 6101      ┆         ┆           ┆           ┆ 4         ┆ 1         ┆           ┆           ┆           ┆ 9        ┆ 75681036 ┆          ┆          ┆          ┆          ┆          ┆ to_no_in ┆          ┆          ┆ ncia_pos ┆ 15       ┆          ┆         │
+│           ┆         ┆           ┆           ┆           ┆           ┆           ┆           ┆           ┆          ┆ 27247016 ┆          ┆          ┆          ┆          ┆          ┆ tervalo  ┆          ┆          ┆ itiva    ┆          ┆          ┆         │
+└───────────┴─────────┴───────────┴───────────┴───────────┴───────────┴───────────┴───────────┴───────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┴─────────┘
+
+### 5. NA e tesouraria negativa (capitalizacao_documental)
+vira NA (ON) 0
+sai de NA (ON) 0
+tesouraria negativa (ON) 0
+vira NA (PN) 0
+sai de NA (PN) 0
+tesouraria negativa (PN) 0
+me_documental vira NA 0
+me_documental sai de NA 0
+camada: tesouraria negativa 0 | circulacao negativa 0
+
+### revisão: 016101 de 12/2024 a 06/2025 (r44 -> e5am)
+shape: (8, 31)
+┌────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬───┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│ compan ┆ ano_me ┆ finali ┆ doc_ON ┆ doc_ON ┆ tipo_d ┆ tipo_d ┆ emitid ┆ emitid ┆ tes_ON ┆ tes_ON ┆ circ_O ┆ circ_O ┆ me_ON  ┆ me_ON_ ┆ … ┆ p_ON_ ┆ mktca ┆ mktca ┆ leitu ┆ leitu ┆ leitu ┆ leitu ┆ evide ┆ evide ┆ ancho ┆ ancho ┆ emiti ┆ emiti ┆ estad ┆ estad │
+│ y_id   ┆ s      ┆ dade   ┆ ---    ┆ _b     ┆ oc_ON  ┆ oc_ON_ ┆ as_ON  ┆ as_ON_ ┆ ---    ┆ _b     ┆ N      ┆ N_b    ┆ ---    ┆ b      ┆   ┆ b     ┆ p_ser ┆ p_ser ┆ ra_de ┆ ra_de ┆ ra_de ┆ ra_de ┆ ncia_ ┆ ncia_ ┆ r_afe ┆ r_afe ┆ das_P ┆ das_P ┆ o_ON  ┆ o_ON_ │
+│ ---    ┆ ---    ┆ ---    ┆ str    ┆ ---    ┆ ---    ┆ b      ┆ ---    ┆ b      ┆ f64    ┆ ---    ┆ ---    ┆ ---    ┆ f64    ┆ ---    ┆   ┆ ---   ┆ ie_v2 ┆ ie_v2 ┆ scart ┆ scart ┆ scart ┆ scart ┆ exclu ┆ exclu ┆ tada_ ┆ tada_ ┆ N     ┆ N_b   ┆ ---   ┆ b     │
+│ str    ┆ str    ┆ str    ┆        ┆ str    ┆ str    ┆ ---    ┆ f64    ┆ ---    ┆        ┆ f64    ┆ f64    ┆ f64    ┆        ┆ f64    ┆   ┆ f64   ┆ ---   ┆ _b    ┆ ada_p ┆ ada_p ┆ ada_d ┆ ada_d ┆ sao_O ┆ sao_O ┆ por_e ┆ por_e ┆ ---   ┆ ---   ┆ str   ┆ ---   │
+│        ┆        ┆        ┆        ┆        ┆        ┆ str    ┆        ┆ f64    ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆ f64   ┆ ---   ┆ rova_ ┆ rova_ ┆ ata_p ┆ ata_p ┆ N     ┆ N_b   ┆ xclus ┆ xclus ┆ f64   ┆ f64   ┆       ┆ str   │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆ f64   ┆ poste ┆ poste ┆ rova  ┆ rova_ ┆ ---   ┆ ---   ┆ ao_ON ┆ ao_ON ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆ rior  ┆ rior_ ┆ ---   ┆ b     ┆ str   ┆ str   ┆ ---   ┆ _b    ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆ ---   ┆ b     ┆ date  ┆ ---   ┆       ┆       ┆ bool  ┆ ---   ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆ bool  ┆ ---   ┆       ┆ date  ┆       ┆       ┆       ┆ bool  ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆ bool  ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+╞════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪═══╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╪═══════╡
+│ BR_CVM ┆ 2024-1 ┆ dezemb ┆ 145879 ┆ 145879 ┆ DFP    ┆ DFP    ┆ 115936 ┆ 115936 ┆ 32913  ┆ 32913  ┆ 115903 ┆ 115903 ┆ 136765 ┆ 136765 ┆ … ┆ 1.18  ┆ 97967 ┆ 97967 ┆ false ┆ false ┆ null  ┆ null  ┆ null  ┆ null  ┆ false ┆ false ┆ 0     ┆ 0     ┆ posit ┆ posit │
+│ _01610 ┆ 2      ┆ ro_for ┆        ┆        ┆        ┆        ┆ 000    ┆ 000    ┆        ┆        ┆ 087    ┆ 087    ┆ 642.66 ┆ 642.66 ┆   ┆       ┆ 140   ┆ 140   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ ivo   ┆ ivo   │
+│ 1      ┆        ┆ macao  ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ 2024-1 ┆ mensal ┆ 143947 ┆ 143947 ┆ FRE    ┆ FRE    ┆ 115936 ┆ 115936 ┆ 32913  ┆ 32913  ┆ 115903 ┆ 115903 ┆ 136765 ┆ 136765 ┆ … ┆ 1.18  ┆ 97967 ┆ 97967 ┆ false ┆ false ┆ null  ┆ null  ┆ null  ┆ null  ┆ false ┆ false ┆ 0     ┆ 0     ┆ posit ┆ posit │
+│ _01610 ┆ 2      ┆        ┆        ┆        ┆        ┆        ┆ 297    ┆ 297    ┆        ┆        ┆ 384    ┆ 384    ┆ 993.12 ┆ 993.12 ┆   ┆       ┆ 140   ┆ 140   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ ivo   ┆ ivo   │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ 2025-0 ┆ mensal ┆ 144144 ┆ 144144 ┆ FRE    ┆ FRE    ┆ 115936 ┆ 115936 ┆ 32913  ┆ 32913  ┆ 115903 ┆ 115903 ┆ 158787 ┆ 158787 ┆ … ┆ 1.37  ┆ 11374 ┆ 11374 ┆ false ┆ false ┆ null  ┆ null  ┆ null  ┆ null  ┆ false ┆ false ┆ 0     ┆ 0     ┆ posit ┆ posit │
+│ _01610 ┆ 1      ┆        ┆        ┆        ┆        ┆        ┆ 297    ┆ 297    ┆        ┆        ┆ 384    ┆ 384    ┆ 636.08 ┆ 636.08 ┆   ┆       ┆ 1510. ┆ 1510. ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ ivo   ┆ ivo   │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆ 00000 ┆ 00000 ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆ 001   ┆ 001   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ 2025-0 ┆ mensal ┆ 144144 ┆ 144144 ┆ FRE    ┆ FRE    ┆ 115936 ┆ 115936 ┆ 32913  ┆ 32913  ┆ 115903 ┆ 115903 ┆ 127493 ┆ 127493 ┆ … ┆ 1.1   ┆ 91325 ┆ 91325 ┆ false ┆ false ┆ null  ┆ null  ┆ null  ┆ null  ┆ false ┆ false ┆ 0     ┆ 0     ┆ posit ┆ posit │
+│ _01610 ┆ 2      ┆        ┆        ┆        ┆        ┆        ┆ 297    ┆ 297    ┆        ┆        ┆ 384    ┆ 384    ┆ 722.4  ┆ 722.4  ┆   ┆       ┆ 300   ┆ 300   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ ivo   ┆ ivo   │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ 2025-0 ┆ mensal ┆ 144144 ┆ 135080 ┆ FRE    ┆ ATA    ┆ 115936 ┆ 134575 ┆ 32913  ┆ 32913  ┆ 115903 ┆ 134542 ┆ 263100 ┆ 305411 ┆ … ┆ 2.27  ┆ 30541 ┆ 30541 ┆ false ┆ false ┆ null  ┆ null  ┆ null  ┆ null  ┆ false ┆ false ┆ 0     ┆ 0     ┆ posit ┆ posit │
+│ _01610 ┆ 3      ┆        ┆        ┆ 4      ┆        ┆        ┆ 297    ┆ 629    ┆        ┆        ┆ 384    ┆ 716    ┆ 681.68 ┆ 965.32 ┆   ┆       ┆ 2610  ┆ 2610  ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ ivo   ┆ ivo   │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ 2025-0 ┆ mensal ┆ 144144 ┆ 135080 ┆ FRE    ┆ ATA    ┆ 115936 ┆ 134575 ┆ 32913  ┆ 32913  ┆ 115903 ┆ 134542 ┆ 162264 ┆ 188359 ┆ … ┆ 1.4   ┆ 18836 ┆ 18836 ┆ true  ┆ false ┆ 2025- ┆ null  ┆ docum ┆ docum ┆ true  ┆ true  ┆ 0     ┆ 0     ┆ posit ┆ posit │
+│ _01610 ┆ 4      ┆        ┆        ┆ 4      ┆        ┆        ┆ 297    ┆ 629    ┆        ┆        ┆ 384    ┆ 716    ┆ 737.6  ┆ 802.39 ┆   ┆       ┆ 0200  ┆ 0200  ┆       ┆       ┆ 05-15 ┆       ┆ ental ┆ ental ┆       ┆       ┆       ┆       ┆ ivo   ┆ ivo   │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ 999998 ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ _post ┆ _cont ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ erior ┆ empor ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ anea  ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ 2025-0 ┆ mensal ┆ 147900 ┆ 147900 ┆ ITR    ┆ ITR    ┆ 134576 ┆ 134576 ┆ 33000  ┆ 33000  ┆ 134543 ┆ 134543 ┆ 164142 ┆ 164142 ┆ … ┆ 1.22  ┆ 16414 ┆ 16414 ┆ false ┆ false ┆ null  ┆ null  ┆ docum ┆ docum ┆ true  ┆ true  ┆ 0     ┆ 0     ┆ posit ┆ posit │
+│ _01610 ┆ 5      ┆        ┆        ┆        ┆        ┆        ┆ 000    ┆ 000    ┆        ┆        ┆ 000    ┆ 000    ┆ 460    ┆ 460    ┆   ┆       ┆ 2460  ┆ 2460  ┆       ┆       ┆       ┆       ┆ ental ┆ ental ┆       ┆       ┆       ┆       ┆ ivo   ┆ ivo   │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ _cont ┆ _cont ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ empor ┆ empor ┆       ┆       ┆       ┆       ┆       ┆       │
+│        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ anea  ┆ anea  ┆       ┆       ┆       ┆       ┆       ┆       │
+│ BR_CVM ┆ 2025-0 ┆ mensal ┆ 149426 ┆ 149426 ┆ FRE    ┆ FRE    ┆ 672878 ┆ 672878 ┆ 1650   ┆ 1650   ┆ 672713 ┆ 672713 ┆ 140597 ┆ 140597 ┆ … ┆ 20.9  ┆ 14059 ┆ 14059 ┆ false ┆ false ┆ null  ┆ null  ┆ null  ┆ null  ┆ false ┆ false ┆ 0     ┆ 0     ┆ posit ┆ posit │
+│ _01610 ┆ 6      ┆        ┆        ┆        ┆        ┆        ┆ 1      ┆ 1      ┆        ┆        ┆ 1      ┆ 1      ┆ 037.89 ┆ 037.89 ┆   ┆       ┆ 0120  ┆ 0120  ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆ ivo   ┆ ivo   │
+│ 1      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆ 999998 ┆ 999998 ┆   ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       ┆       │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴───┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+colunas recon_* que mudam na 016101 (12/2024 a 06/2025): {'recon_anterior_ON': ['2025-03/mensal', '2025-04/mensal', '2025-05/mensal'], 'recon_categoria_ON': ['2025-03/mensal', '2025-04/mensal', '2025-05/mensal'], 'recon_seguinte_ON': ['2025-03/mensal', '2025-04/mensal'], 'recon_status_ON': ['2025-03/mensal', '2025-04/mensal', '2025-05/mensal']}
+016101, linhas PN que existem só na e5am (emitidas_PN nula na r44 e não nula na e5am): 0
+
+### revisão: 020362 e 024848 em 11/2026
+shape: (6, 19)
+┌──────────────┬─────────┬────────────┬─────────────┬──────────────┬──────────┬──────────┬───────────┬───────────┬──────────────┬──────────────┬──────────────┬──────────────┬──────────────┬──────────────┬─────────────┬─────────────┬─────────────┬─────────────┐
+│ company_id   ┆ ano_mes ┆ finalidade ┆ emitidas_ON ┆ emitidas_ON_ ┆ tes_ON   ┆ tes_ON_b ┆ circ_ON   ┆ circ_ON_b ┆ me_ON        ┆ me_ON_b      ┆ tesouraria_s ┆ tesouraria_s ┆ tesouraria_c ┆ tesouraria_c ┆ tesouraria_ ┆ tesouraria_ ┆ tesouraria_ ┆ tesouraria_ │
+│ ---          ┆ ---     ┆ ---        ┆ ---         ┆ b            ┆ ---      ┆ ---      ┆ ---       ┆ ---       ┆ ---          ┆ ---          ┆ em_o_cancela ┆ em_o_cancela ┆ ancelamento_ ┆ ancelamento_ ┆ antes_do_ca ┆ antes_do_ca ┆ queda_sem_a ┆ queda_sem_a │
+│ str          ┆ str     ┆ str        ┆ f64         ┆ ---          ┆ f64      ┆ f64      ┆ f64       ┆ f64       ┆ f64          ┆ f64          ┆ do_ON        ┆ do_ON_b      ┆ doc_ON       ┆ doc_ON_b     ┆ ncelamento_ ┆ ncelamento_ ┆ to_ON       ┆ to_ON_b     │
+│              ┆         ┆            ┆             ┆ f64          ┆          ┆          ┆           ┆           ┆              ┆              ┆ ---          ┆ ---          ┆ ---          ┆ ---          ┆ ON          ┆ ON_b        ┆ ---         ┆ ---         │
+│              ┆         ┆            ┆             ┆              ┆          ┆          ┆           ┆           ┆              ┆              ┆ bool         ┆ bool         ┆ str          ┆ str          ┆ ---         ┆ ---         ┆ bool        ┆ bool        │
+│              ┆         ┆            ┆             ┆              ┆          ┆          ┆           ┆           ┆              ┆              ┆              ┆              ┆              ┆              ┆ f64         ┆ f64         ┆             ┆             │
+╞══════════════╪═════════╪════════════╪═════════════╪══════════════╪══════════╪══════════╪═══════════╪═══════════╪══════════════╪══════════════╪══════════════╪══════════════╪══════════════╪══════════════╪═════════════╪═════════════╪═════════════╪═════════════╡
+│ BR_CVM_02036 ┆ 2026-09 ┆ mensal     ┆ 141800000   ┆ 141800000    ┆ 3329000  ┆ 3329000  ┆ 138471000 ┆ 138471000 ┆ 513727410    ┆ 513727410    ┆ false        ┆ false        ┆ null         ┆ null         ┆ null        ┆ null        ┆ false       ┆ false       │
+│ 2            ┆         ┆            ┆             ┆              ┆          ┆          ┆           ┆           ┆              ┆              ┆              ┆              ┆              ┆              ┆             ┆             ┆             ┆             │
+│ BR_CVM_02036 ┆ 2026-10 ┆ mensal     ┆ 141800000   ┆ 141800000    ┆ 3329000  ┆ 3329000  ┆ 138471000 ┆ 138471000 ┆ 402950610    ┆ 402950610    ┆ false        ┆ false        ┆ null         ┆ null         ┆ null        ┆ null        ┆ false       ┆ false       │
+│ 2            ┆         ┆            ┆             ┆              ┆          ┆          ┆           ┆           ┆              ┆              ┆              ┆              ┆              ┆              ┆             ┆             ┆             ┆             │
+│ BR_CVM_02036 ┆ 2026-11 ┆ mensal     ┆ 139800000   ┆ 139800000    ┆ 3329000  ┆ 1329000  ┆ 136471000 ┆ 138471000 ┆ 477648500    ┆ 484648500    ┆ false        ┆ true         ┆ null         ┆ 1587840      ┆ null        ┆ 3329000     ┆ true        ┆ false       │
+│ 2            ┆         ┆            ┆             ┆              ┆          ┆          ┆           ┆           ┆              ┆              ┆              ┆              ┆              ┆              ┆             ┆             ┆             ┆             │
+│ BR_CVM_02484 ┆ 2026-09 ┆ mensal     ┆ 308245068   ┆ 308245068    ┆ 8231945  ┆ 8231945  ┆ 300013123 ┆ 300013123 ┆ 3009131623.6 ┆ 3009131623.6 ┆ false        ┆ false        ┆ null         ┆ null         ┆ null        ┆ null        ┆ false       ┆ false       │
+│ 8            ┆         ┆            ┆             ┆              ┆          ┆          ┆           ┆           ┆ 899996       ┆ 899996       ┆              ┆              ┆              ┆              ┆             ┆             ┆             ┆             │
+│ BR_CVM_02484 ┆ 2026-10 ┆ mensal     ┆ 308245068   ┆ 308245068    ┆ 8231945  ┆ 8231945  ┆ 300013123 ┆ 300013123 ┆ 1965085955.6 ┆ 1965085955.6 ┆ false        ┆ false        ┆ null         ┆ null         ┆ null        ┆ null        ┆ false       ┆ false       │
+│ 8            ┆         ┆            ┆             ┆              ┆          ┆          ┆           ┆           ┆ 499999       ┆ 499999       ┆              ┆              ┆              ┆              ┆             ┆             ┆             ┆             │
+│ BR_CVM_02484 ┆ 2026-11 ┆ mensal     ┆ 301938481   ┆ 301938481    ┆ 12181945 ┆ 5875358  ┆ 289756536 ┆ 296063123 ┆ 2657067435.1 ┆ 2714898837.9 ┆ false        ┆ true         ┆ null         ┆ 1584151      ┆ null        ┆ 12181945    ┆ true        ┆ false       │
+│ 8            ┆         ┆            ┆             ┆              ┆          ┆          ┆           ┆           ┆ 2            ┆ 1            ┆              ┆              ┆              ┆              ┆             ┆             ┆             ┆             │
+└──────────────┴─────────┴────────────┴─────────────┴──────────────┴──────────┴──────────┴───────────┴───────────┴──────────────┴──────────────┴──────────────┴──────────────┴──────────────┴──────────────┴─────────────┴─────────────┴─────────────┴─────────────┘
+
+### revisão: companhias com alguma mudança em capitalizacao_documental: ['BR_CVM_016101', 'BR_CVM_020362', 'BR_CVM_024848']
+[conferir] fim: código 0, pico 0.95 GB (teto 4.0 GB), 4.1 s

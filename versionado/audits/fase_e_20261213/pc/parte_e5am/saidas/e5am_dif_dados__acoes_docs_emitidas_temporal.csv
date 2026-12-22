@@ -1,0 +1,6 @@
+company_id,especie,tipo_doc,doc_id,versao,estado_desde,estado_ate,data_pub,data_ref,emitidas,escala_corrigida_x1000,escala_evidencia,base_do_documento,data_ref_efetiva,descartado_por_inconsistencia,evidencia_exclusao,estado_emitidas,lado
+BR_CVM_016101,ON,FRE,146498,14,2025-04-30,,2025-04-24,2025-04-24,115936297.0,false,n.a.,sem_evento_no_intervalo,2025-04-24,true,documental_posterior,positivo,so_r44
+BR_CVM_016101,ON,FRE,147220,15,2025-05-31,,2025-05-09,2025-05-09,115936297.0,false,n.a.,sem_evento_no_intervalo,2025-05-09,true,documental_posterior,positivo,so_r44
+BR_CVM_016101,ON,ATA,1350804,1,2025-03-31,,2025-03-24,2025-03-24,134575629.0,false,n.a. (documento em unidades),sem_evento_no_intervalo,2025-03-24,false,nenhuma,positivo,so_e5am
+BR_CVM_016101,ON,FRE,146498,14,2025-04-30,,2025-04-24,2025-04-24,115936297.0,false,n.a.,sem_evento_no_intervalo,2025-04-24,true,documental_contemporanea,positivo,so_e5am
+BR_CVM_016101,ON,FRE,147220,15,2025-05-31,,2025-05-09,2025-05-09,115936297.0,false,n.a.,sem_evento_no_intervalo,2025-05-09,true,documental_contemporanea,positivo,so_e5am
