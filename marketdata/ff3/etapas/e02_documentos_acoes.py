@@ -2891,6 +2891,7 @@ def main():
         fre, itr = corrigir_leituras(fre, lc_, feitas_), corrigir_leituras(itr, lc_, feitas_)
         if sobra_ := sorted(set(lc_) - feitas_):
             raise SystemExit(f"leituras_curadas: linha sem a leitura correspondente nos documentos: {sobra_}")
+        _SO_A_EMISSAO.difference_update({x_ for x_ in _SO_A_EMISSAO if any(k_[:2] == x_[:2] for k_ in lc_)})   # a leitura corrigida já não é só a emissão nova (021636 FRE 11417)
         itr_bruto = itr
         # v2.13 (V2): árbitro interno da escala, avaliado com TODOS os documentos (critério de adoção pré-registrado: troca decidida); a decisão de adoção é uma escolha de
         # regra (não informação datada) e vale para todos os critérios

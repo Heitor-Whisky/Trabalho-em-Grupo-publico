@@ -682,13 +682,20 @@ def test_e04_conversao_desmentida_e_leitura_corrigida(tmp_path, monkeypatch):
     """CONVERSAO_DESMENTIDA_PELO_BALANCO (008818: MMAQ3 e MMAQ4 em 27/12/2024): a conversão inferida cai com o primeiro balanço que ainda traz a espécie de origem, e a data
     é a entrega dele; balanço sem a espécie, ou a mais de 400 dias, não a desmente. Leitura corrigida: a prova só marca a linha de antes dela."""
     m, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
-    doc = lambda tipo, ref, pub, q, fora=False: {"tipo": tipo, "ref_doc": D(ref), "pub_versao": D(pub), "q": q, "descartado": fora}
+    doc = lambda tipo, ref, pub, q, fora=False: {"tipo": tipo, "doc_id": tipo + ref, "ref_doc": D(ref), "pub_versao": D(pub), "q": q, "descartado": fora}
     v, antes, dfp = D("2024-12-27"), doc("ITR", "2024-09-30", "2024-11-14", 1000.0), doc("DFP", "2024-12-31", "2025-03-21", 1000.0)
-    f = m.prova_contra_a_conversao
-    assert f([antes, dfp], v) == D("2025-03-21")
-    assert f([antes, {**dfp, "q": 0.0}], v) is None and f([antes], v) is None and f([dfp], v) is None and f([antes, {**dfp, "descartado": True}], v) is None
-    assert f([antes, {**dfp, "tipo": "FRE"}], v) is None and f([antes, doc("DFP", "2026-12-31", "2027-03-21", 1000.0)], v) is None
-    assert f([antes, {**dfp, "q": 0.0}, doc("ITR", "2025-03-31", "2025-05-10", 1000.0)], v) is None                          # vale o primeiro balanço
+    itr = doc("ITR", "2025-03-31", "2025-05-10", 1000.0)
+
+    def f(docs, dest=lambda x: 600.0, **k):
+        return m.prova_contra_a_conversao(docs, [{**x, "q": dest(x)} for x in docs], v, **k)
+    assert f([antes, dfp]) == f([antes, dfp, itr]) == D("2025-03-21")
+    assert f([antes]) is None and f([dfp]) is None and f([antes, {**dfp, "descartado": True}]) is None
+    assert f([antes, {**dfp, "q": 0.0}, itr]) is None and f([antes, dfp, {**itr, "q": 0.0}]) is None                          # um quadro velho não basta
+    assert f([antes, dfp], lambda x: 600.0 if x is antes else 1600.0) is None                                                  # o destino recebeu as ações
+    assert m.prova_contra_a_conversao([antes, dfp], [], v) is None                                                             # sem a outra espécie, nada se conclui
+    assert f([antes, {**dfp, "tipo": "FRE"}]) is None and f([antes, doc("DFP", "2026-12-31", "2027-03-21", 1000.0)]) is None
+    grup = lambda d1, d2: 0.1
+    assert f([antes, {**dfp, "q": 100.0}], lambda x: x["q"], fator=grup) == D("2025-03-21") and f([antes, {**dfp, "q": 100.0}]) is None      # mesma base
     p = {("A", "ON", "1"): D("2014-05-30")}
     g = lambda docs, a: m.prova_da_leitura_corrigida(p, "A", docs, D(a))
     assert g({"ON": "1"}, "2012-01-31") == D("2014-05-30") and g({"ON": 1}, "2012-01-31") == D("2014-05-30")

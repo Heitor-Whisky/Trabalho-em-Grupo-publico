@@ -105,14 +105,23 @@ def prova_distribuicao_rad(ext, docs, a, d):
     return anc_["_prova"] if anc_ is not None and "_prova" in anc_ else None
 
 
-def prova_contra_a_conversao(docs, vigencia):
+def prova_contra_a_conversao(origem, destino, vigencia, fator=lambda d1, d2: 1.0):
     """marketdata (chave CONVERSAO_DESMENTIDA_PELO_BALANCO; 008818, MMAQ3 e MMAQ4 em 27/12/2024): conversão entre espécies inferida só pela troca de código e pelo preço, sem
-    documento da razão, não houve se o primeiro ITR/DFP com balanço na vigência ou depois (até 400 dias) ainda traz a espécie de origem com ao menos metade das ações do
-    documento anterior. Devolve a entrega desse ITR/DFP, ou None."""
-    ok = [x for x in docs if not x["descartado"] and x["q"] is not None]
+    documento da razão, não houve se todos os ITR/DFP com balanço na vigência ou até 400 dias depois ainda trazem a espécie de origem com ao menos metade das ações do documento
+    anterior, e no primeiro deles a de destino não recebeu metade delas. origem e destino: documentos das duas espécies; fator(d1, d2): eventos de ações entre as referências.
+    Devolve a entrega do primeiro desses ITR/DFP, ou None (sem as duas espécies nos documentos, nada se conclui)."""
+    ok = [x for x in origem if not x["descartado"] and x["q"] is not None]
     ant = [x for x in ok if x["ref_doc"] < vigencia and x["q"] > 0]
     seg = sorted((x for x in ok if x["tipo"] in ("ITR", "DFP") and 0 <= (x["ref_doc"] - vigencia).days <= 400), key=lambda x: (x["ref_doc"], x["pub_versao"]))
-    return seg[0]["pub_versao"] if ant and seg and seg[0]["q"] >= 0.5 * ant[-1]["q"] else None
+    if not ant or not seg:
+        return None
+    q0, r0 = ant[-1]["q"], ant[-1]["ref_doc"]
+    if any(x["q"] < 0.5 * q0 * fator(r0, x["ref_doc"]) for x in seg):
+        return None
+    dq = {str(x["doc_id"]): x["q"] for x in destino if not x["descartado"] and x["q"] is not None}
+    d0, d1 = dq.get(str(ant[-1]["doc_id"])), dq.get(str(seg[0]["doc_id"]))
+    f = fator(r0, seg[0]["ref_doc"])
+    return None if d0 is None or d1 is None or d1 - d0 * f >= 0.5 * q0 * f else seg[0]["pub_versao"]
 
 
 def prova_da_leitura_corrigida(provas, ent, docs, a):
@@ -722,7 +731,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         CONV_DESM = {}                                  # marketdata: {companhia: [(vigência, data da prova)]} das conversões desmentidas
         for r in convs.iter_rows(named=True):
             if _cm0.CONVERSAO_DESMENTIDA_PELO_BALANCO and r["situacao_razao"] != "razao_documentada" and r["data_vigencia"] is not None:
-                pv_ = prova_contra_a_conversao(emit_d.get((r["company_id"], MQ.especie_da_classe(r["classe_origem"])), []), r["data_vigencia"])
+                eo_, ed_ = MQ.especie_da_classe(r["classe_origem"]), MQ.especie_da_classe(r["classe_destino"])
+                fe_ = lambda d1, d2, c_=r["company_id"], e_=eo_: math.prod({dx_: rz_ for (dx_, cl_, rz_, _p) in eventos.get(c_, []) if rz_ and d1 < dx_ <= d2 and MQ.especie_da_classe(cl_) == e_}.values())
+                pv_ = prova_contra_a_conversao(emit_d.get((r["company_id"], eo_), []), emit_d.get((r["company_id"], ed_), []), r["data_vigencia"], fe_) if eo_ != ed_ else None
                 if pv_ is not None:
                     CONV_DESM.setdefault(r["company_id"], []).append((r["data_vigencia"], pv_))
                     continue
