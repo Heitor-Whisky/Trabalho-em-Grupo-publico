@@ -1968,7 +1968,7 @@ def test_leituras_curadas_da_2_25():
 
 
 def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
-    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 021148 e a 026069 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
+    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 021148, a 022799 e a 026069 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert "quantidades_curadas" not in v24
     linhas = list(csv.DictReader((ROOT / v25["quantidades_curadas"]).read_text("utf8").splitlines()))
@@ -1976,7 +1976,7 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
     especies = {}
     for r in linhas:
         especies.setdefault((r["company_id"], r["doc_id"]), []).append(r["especie"])
-    assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_021148", "BR_CVM_026069") else ["ON", "PN"]) for (c, _), e in especies.items())
+    assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069") else ["ON", "PN"]) for (c, _), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         assert r["emitidas"] == "0" or f"{int(r['emitidas']):,}".replace(",", ".") in r["trecho_literal"], r["caso"]
