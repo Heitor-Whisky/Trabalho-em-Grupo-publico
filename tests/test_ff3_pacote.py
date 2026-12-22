@@ -1935,7 +1935,8 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
     assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_021148", "BR_CVM_026069") else ["ON", "PN"]) for (c, _), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
-        assert r["emitidas"] == "0" or f"{int(r['emitidas']):,}".replace(",", ".") in r["trecho_literal"], r["caso"]
+        no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
+        assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] == "Q_014524_580662_PN"}, r["caso"]
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["caso"]
     m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
 
