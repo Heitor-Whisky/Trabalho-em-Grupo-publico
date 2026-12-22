@@ -1,0 +1,9 @@
+== e5ap_comparar 2026-12-22T07:58:29-03:00
+rc=0 2026-12-22T07:58:33-03:00
+[conferir] fim: código 0, pico 0.87 GB (teto 4.0 GB), 1.2 s
+== e5ap_casos 2026-12-22T07:59:25-03:00
+rc=0 2026-12-22T07:59:28-03:00
+[conferir] fim: código 0, pico 0.64 GB (teto 4.0 GB), 0.6 s
+== e5ap_comparar 2026-12-22T08:00:01-03:00
+rc=0 2026-12-22T08:00:03-03:00
+[conferir] fim: código 0, pico 0.78 GB (teto 4.0 GB), 0.9 s
