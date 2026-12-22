@@ -29,7 +29,7 @@ ORIGEM = {"etapas": "scripts", "camada": "camada_dados/scripts"}
 # os scripts com as regras da 2.25: o texto é o do FF3 2.25, com as chaves que faltavam e a correção do recuo do v2_06 (desvios conferidos contra o
 # arquivo abaixo, que é a revisão do que mudou em relação ao FF3 2.25). O e04 (igual na 2.24 e na 2.25) entra pela chave TESOURARIA_POSICAO_MAIS_RECENTE (fase E, E5j):
 # a posição de tesouraria para leitura deixa a espécie indeterminada
-# o motor_quantidades (também igual nas duas) entra pela chave EVENTO_DE_CLASSE_UMA_VEZ (fase E, E5ah)
+# o motor_quantidades (também igual nas duas) entra pelas chaves EVENTO_DE_CLASSE_UMA_VEZ (fase E, E5ah) e CONVERSAO_PARCIAL_DESFEITA (revisão do PR 144)
 DA_2_25 = {"e02_documentos_acoes.py", "v2_06_acoes.py", "e04_capitalizacao.py", "motor_quantidades.py"}
 DESVIOS_2_25 = ROOT / "tests" / "ff3_desvios_2_25.diff"
 
@@ -849,6 +849,23 @@ def test_e04_marca_da_leitura_descartada(tmp_path, monkeypatch):
     assert marca("2016-09-30", "2016-09-30") == D("2016-11-14") and marca("2016-11-30", "2016-11-30") is None and marca("2016-08-15", "2016-08-15") is None
 
 
+def test_e04_marca_da_tesouraria_descartada(tmp_path, monkeypatch):
+    """Descarte só da tesouraria (004537, ITR 94518 entregue em 30/06/2020 e corrigido em 09/07/2020): a linha entre a entrega e a prova leva a data da prova, com ou sem
+    outra posição; depois da prova, antes da entrega ou com posição mais recente em uso, não."""
+    m, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    doc = lambda i, ref, pub: {"doc_id": i, "versao": 1, "tipo": "ITR", "ref": D(ref), "pub": D(pub), "q": 1.0, "descartado": False}
+    docs = [doc("91592", "2019-12-31", "2020-03-30"), doc("94518", "2020-03-31", "2020-06-30"), doc("97000", "2020-06-30", "2020-08-14")]
+    prova = {"94518": D("2020-07-09")}
+    marca = lambda ta, a: m.prova_da_tesouraria_descartada(ta, docs, prova, D(a), D(a))
+    assert marca(docs[0], "2020-06-30") == D("2020-07-09") == marca(None, "2020-06-30")
+    assert marca(docs[0], "2020-05-31") is None and marca(docs[0], "2020-07-31") is None and marca(docs[2], "2020-08-31") is None
+    longe = {"94518": D("2020-12-31")}
+    assert m.prova_da_tesouraria_descartada(docs[2], docs, longe, D("2020-08-31"), D("2020-08-31")) is None                  # a posição em uso é mais recente
+    # o documento descartado é o da âncora: a seleção o prefere a outra posição mais perto de d (revisão do PR 144, M1)
+    perto, d_ = {**doc("93000", "2020-05-31", "2020-06-20"), "tipo": "FRE"}, D("2020-06-30")
+    assert m.prova_da_tesouraria_descartada(perto, docs, prova, d_, d_) is None and m.prova_da_tesouraria_descartada(perto, docs, prova, d_, d_, "94518") == D("2020-07-09")
+
+
 def test_e02_fluxo_data_e_entrega_do_mesmo_fre(tmp_path, monkeypatch):
     """Revisão do PR 117 (M3; chave FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE): o aumento informado por dois FRE fica com a data mais antiga e a entrega do FRE que a
     informa (002437: deliberação de 11/01/2011 só no FRE de 28/05/2012; o FRE de 18/05/2011 traz a emissão de 16/03/2011); desligada, a entrega mais antiga."""
@@ -1245,6 +1262,45 @@ def test_e04_tesouraria_da_serie_das_emitidas(tmp_path, monkeypatch):
     assert regra(dict(fre, q=644.0497e6), t1, [itr1, fre], [dict(t2, q=64.402e6)], tarde) is None
     # conversão entre espécies no meio: não julga
     assert regra(fre, t1, [itr1, fre], [t2], conv=[(D("2021-06-10"), "PN", "ON", 1.0, None, None)]) is None
+
+
+def test_motor_conversao_parcial_desfeita():
+    """Chave CONVERSAO_PARCIAL_DESFEITA (revisão do PR 144, A1): para trás, a conversão parcial com quantidade e razão se desfaz; sem uma delas, a espécie fica indeterminada."""
+    mq = _modulo("motor_pacote", (PASTA / "etapas" / "motor_quantidades.py").read_text("utf8"), PASTA / "etapas" / "motor_quantidades.py")
+    D = date.fromisoformat
+
+    def q(esp, q0, conv=("ON", "PN", 1.0, 1627706.0), liga=True, r="2020-03-31", d="2019-12-31", eventos=(), classes=(), transf=None, kind="emit", pv="2020-03-25"):
+        em = mq.Empresa([(D(t), c, z, D(t)) for t, c, z in eventos], [], [(D("2020-03-24"), *conv, D(pv))], [], [(D("2018-01-01"), dict(classes))] if classes else [])
+        em.desfaz_conversao = liga
+        st, inf = mq.projetar(em, esp, q0, D(r), D(d), D("2020-06-30"), kind, transf, prova=D("2020-06-30"))
+        return {c: round(v, 4) for c, v in st.items()}, inf["indeterminado"], inf["n_conversoes_desfeitas"]
+    # 021636: do ITR de 31/03/2020 para 12/2019
+    assert q("ON", 31352518.0) == ({"ON": 32980224.0}, False, 1) and q("PN", 10367206.0) == ({"PN": 8739500.0}, False, 1)
+    assert q("ON", 31352518.0, liga=False)[1:] == q("PN", 10367206.0, liga=False)[1:] == (True, 0)
+    # a companhia só tem PNA: com o destino na letra, desfaz; com "PN", a classe não está no estado e fica indeterminada (E5at)
+    assert q("PN", 10367206.0, ("ON", "PNA", 1.0, 1627706.0), classes={"PNA": 1.0}) == ({"PNA": 8739500.0}, False, 1)
+    assert q("PN", 10367206.0, classes={"PNA": 1.0}) == ({"PNA": 10367206.0}, True, 0)
+    # ida e volta, com a razão e um desdobramento depois da conversão
+    conv, ev = ("PN", "ON", 0.9, 100.0), [("2020-03-28", "ON", 2.0), ("2020-03-28", "PN", 2.0)]
+    ida = lambda e, q0, t=None: q(e, q0, conv, r="2019-12-31", d="2020-03-31", eventos=ev, transf=t)[0][e]
+    pn, on = ida("PN", 1000.0), ida("ON", 500.0, {(D("2020-03-24"), "conversao", "ON"): 90.0})
+    assert (pn, on) == (1800.0, 1180.0) and q("PN", pn, conv, eventos=ev)[0] == {"PN": 1000.0} and q("ON", on, conv, eventos=ev)[0] == {"ON": 500.0}
+    # sem quantidade, sem razão, destino menor que o recebido ou classe de destino fora do estado: indeterminada
+    for esp, q0, c in (("ON", 9.0, ("PN", "ON", 1.0, None)), ("ON", 9.0, ("PN", "ON", None, 5.0)), ("ON", 9.0, ("PN", "ON", 1.0, 50.0)), ("PN", 9.0, ("PN", "ON", None, 5.0))):
+        assert q(esp, q0, c) == ({esp: 9.0}, True, 0), c
+    assert q("PN", 100.0, ("ON", "PN", 1.0, 5.0), classes={"PNA": 0.7, "PNB": 0.3}) == ({"PNA": 70.0, "PNB": 30.0}, True, 0)
+    # a origem sem divisão em classes reparte; a tesouraria não adere à conversão parcial; a não comprovada não entra
+    assert q("PN", 100.0, ("PN", "ON", 1.0, 10.0), classes={"PNA": 0.7, "PNB": 0.3}) == ({"PNA": 77.0, "PNB": 33.0}, False, 1)
+    assert q("ON", 50.0, kind="tes") == ({"ON": 50.0}, False, 0) and q("ON", 50.0, pv="2020-07-31") == ({"ON": 50.0}, False, 0)
+
+
+def test_e04_conversao_curada_com_classe_que_nao_existe(tmp_path, monkeypatch):
+    """Revisão do PR 144 (E5at): a classe da linha curada tem de existir nos documentos da companhia na data; "PN" de origem é a espécie inteira."""
+    m, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    v, cl = D("2020-03-24"), {"A": [(D("2011-05-11"), {"PNA": 10.0, "PNB": 5.0}), (D("2021-05-14"), {"PNA": 10.0})]}
+    f = lambda co, cd, cid="A", d=v: m.conversoes_sem_classe([(cid, d, co, cd)], cl)
+    assert f("ON", "PN") == [("A", v, "ON", "PN", ["PNA"])] and f("PNB", "ON") and not f("ON", "PNA") and not f("PN", "ON") and not f("PNA", "ON")
+    assert not f("PNB", "ON", d=D("2012-01-01")) and not f("ON", "PN", cid="sem documento de classes")
 
 
 def test_motor_evento_de_classe_uma_vez():
@@ -1990,7 +2046,7 @@ def test_descartes_curados_da_2_25():
     linhas = list(csv.DictReader((ROOT / v25["descartes_curados"]).read_text("utf8").splitlines()))
     assert linhas and len({(r["company_id"], r["doc_id"], r["especie"]) for r in linhas}) == len({r["caso"] for r in linhas}) == len(linhas)
     for r in linhas:
-        assert r["especie"] in ("ON", "PN") and set(r["campos"].split(";")) <= {"emitidas", "tesouraria"} and "emitidas" in r["campos"], r["caso"]
+        assert r["especie"] in ("ON", "PN") and set(r["campos"].split(";")) <= {"emitidas", "tesouraria"}, r["caso"]
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["motivo"] and r["evidencia_doc"] and date.fromisoformat(r["evidencia_disponivel_desde"]), r["caso"]
 
 
@@ -2010,7 +2066,7 @@ def test_leituras_curadas_da_2_25():
 
 
 def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
-    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 020710, a 021148 e a 026069 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
+    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 020710, a 021148, a 022799 e a 026069 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert "quantidades_curadas" not in v24
     linhas = list(csv.DictReader((ROOT / v25["quantidades_curadas"]).read_text("utf8").splitlines()))
@@ -2018,7 +2074,7 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
     especies = {}
     for r in linhas:
         especies.setdefault((r["company_id"], r["doc_id"]), []).append(r["especie"])
-    assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_026069") else ["ON", "PN"]) for (c, _), e in especies.items())
+    assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069") else ["ON", "PN"]) for (c, _), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
@@ -2092,7 +2148,7 @@ def test_cancelamentos_curados_da_2_25():
 def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fre():
     """Fase E (E5o): a cópia versionada de conversoes_curadas.csv (chave "conversoes_curadas" da 2.25) é o arquivo do FF3 com o comprovado_em da 017892 preenchido e
     as conversões PN->ON 1:1 da 014826 (2020) e da 002429 (2020), provadas pelos FRE (ON + PN antes = ON depois), mais as da 015458 (2017), 019100 (2016), provadas
-    pelo ato, e a criação da PN da 006505 (2013), provada pela conta exata das quantidades; a 2.24 lê o original."""
+    pelo ato, a criação da PN da 006505 (2013), provada pela conta exata das quantidades, e a ON->PN da 021636 (2020), pelo comunicado do IPE; a 2.24 lê o original."""
     orig = (FONTE / "fontes_cadeia/ff3_v2_24/fontes/reorganizacoes/conversoes_curadas.csv").read_text("utf8").splitlines()
     nova = (ROOT / "versionado/insumos/ff3/conversoes_curadas.csv").read_text("utf8").splitlines()
     assert hashlib.sha256((FONTE / "fontes_cadeia/ff3_v2_24/fontes/reorganizacoes/conversoes_curadas.csv").read_bytes()).hexdigest().startswith("f2132016")
@@ -2101,7 +2157,8 @@ def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fr
     assert [(r["company_id"], r["classe_origem"], r["classe_destino"], r["data_vigencia"], r["k"], r["comprovado_em"]) for r in novas] == [
         ("BR_CVM_014826", "PN", "ON", "2020-02-29", "1.0", "2020-02-21"), ("BR_CVM_002429", "PN", "ON", "2020-12-12", "1.0", "2020-12-08"),
         ("BR_CVM_015458", "PN", "ON", "2017-07-03", "1.0", "2017-07-13"), ("BR_CVM_019100", "PN", "ON", "2016-04-21", "1.0", "2016-04-20"),
-        ("BR_CVM_006505", "ON", "PN", "2013-11-28", "1.0", "2013-11-25"), ("BR_CVM_004723", "PN", "ON", "2022-06-03", "1.0", "2022-05-31")]
+        ("BR_CVM_006505", "ON", "PN", "2013-11-28", "1.0", "2013-11-25"), ("BR_CVM_004723", "PN", "ON", "2022-06-03", "1.0", "2022-05-31"),
+        ("BR_CVM_021636", "ON", "PNA", "2020-03-24", "1.0", "2020-03-25")]
     assert (124040 + 248079) * 5 == 1860595
     assert 322687786 * 4 == 659164518 + 631586626
     v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))

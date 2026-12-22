@@ -89,7 +89,8 @@
   "SUCESSAO_SEM_A_UNIT": true,
   "PRECO_COM_EVENTO_DA_CLASSE_PN": true,
   "ANCORA_COM_QUADRO_ANTERIOR": true,
-  "QUANTIDADE_DESMENTIDA_DEPOIS": true
+  "QUANTIDADE_DESMENTIDA_DEPOIS": true,
+  "CONVERSAO_PARCIAL_DESFEITA": true
  },
  "rad_versoes": "C:/motor_execucoes/fre_versoes_rad_20261207",
  "rad_conferencia": "versionado/insumos/ff3/rad_conferencia",
