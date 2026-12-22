@@ -1,0 +1,120 @@
+### 012653, art. 11, referência 2024 (todas as entregas e versões)
+shape: (24, 6)
+┌─────────────────┬──────────────┬───────────────────────────────────────────────────┬────────┬──────────────┬────────────────────────────────┐
+│ Data_Referencia ┆ Data_Entrega ┆ Tipo                                              ┆ Versao ┆ numProtocolo ┆ Protocolo_Entrega              │
+│ ---             ┆ ---          ┆ ---                                               ┆ ---    ┆ ---          ┆ ---                            │
+│ str             ┆ str          ┆ str                                               ┆ str    ┆ str          ┆ str                            │
+╞═════════════════╪══════════════╪═══════════════════════════════════════════════════╪════════╪══════════════╪════════════════════════════════╡
+│ 2024-01-01      ┆ 2024-02-09   ┆ Posição Consolidada                               ┆ 1      ┆ 1192258      ┆ 012653IPE010120240104533102-41 │
+│ 2024-01-01      ┆ 2024-02-09   ┆ Posição Individual - Cia, Controladas e Coligadas ┆ 1      ┆ 1192259      ┆ 012653IPE010120240104533102-15 │
+│ 2024-02-01      ┆ 2024-03-08   ┆ Posição Consolidada                               ┆ 1      ┆ 1205297      ┆ 012653IPE010220240104535904-03 │
+│ 2024-02-01      ┆ 2024-03-08   ┆ Posição Individual - Cia, Controladas e Coligadas ┆ 1      ┆ 1205293      ┆ 012653IPE010220240104535904-10 │
+│ 2024-03-01      ┆ 2024-04-10   ┆ Posição Consolidada                               ┆ 1      ┆ 1220282      ┆ 012653IPE010320240104539207-17 │
+│ 2024-03-01      ┆ 2024-04-10   ┆ Posição Individual - Cia, Controladas e Coligadas ┆ 1      ┆ 1220281      ┆ 012653IPE010320240104539206-71 │
+│ 2024-04-01      ┆ 2024-05-10   ┆ Posição Consolidada                               ┆ 1      ┆ 1236733      ┆ 012653IPE010420240104542204-29 │
+│ 2024-04-01      ┆ 2024-05-10   ┆ Posição Individual - Cia, Controladas e Coligadas ┆ 1      ┆ 1236732      ┆ 012653IPE010420240104542203-96 │
+│ 2024-05-01      ┆ 2024-06-10   ┆ Posição Consolidada                               ┆ 1      ┆ 1248366      ┆ 012653IPE010520240104545304-03 │
+│ 2024-05-01      ┆ 2024-10-10   ┆ Posição Individual - Cia, Controladas e Coligadas ┆ 2      ┆ 1290633      ┆ 012653IPE010520240204545303-77 │
+│ 2024-06-01      ┆ 2024-07-10   ┆ Posição Consolidada                               ┆ 1      ┆ 1258481      ┆ 012653IPE010620240104548303-55 │
+│ 2024-06-01      ┆ 2024-07-10   ┆ Posição Individual - Cia, Controladas e Coligadas ┆ 1      ┆ 1258463      ┆ 012653IPE010620240104548303-40 │
+│ 2024-07-01      ┆ 2024-08-09   ┆ Posição Consolidada                               ┆ 1      ┆ 1269566      ┆ 012653IPE010720240104551307-43 │
+│ 2024-07-01      ┆ 2024-08-09   ┆ Posição Individual - Cia, Controladas e Coligadas ┆ 1      ┆ 1269565      ┆ 012653IPE010720240104551307-74 │
+│ 2024-08-01      ┆ 2024-09-10   ┆ Posição Consolidada                               ┆ 1      ┆ 1280840      ┆ 012653IPE010820240104554503-78 │
+│ 2024-08-01      ┆ 2024-09-10   ┆ Posição Individual - Cia, Controladas e Coligadas ┆ 1      ┆ 1280825      ┆ 012653IPE010820240104554503-57 │
+│ 2024-09-01      ┆ 2024-10-10   ┆ Posição Consolidada                               ┆ 1      ┆ 1290667      ┆ 012653IPE010920240104557504-02 │
+│ 2024-09-01      ┆ 2024-10-10   ┆ Posição Individual - Cia, Controladas e Coligadas ┆ 1      ┆ 1290657      ┆ 012653IPE010920240104557504-32 │
+│ 2024-10-01      ┆ 2024-11-08   ┆ Posição Consolidada                               ┆ 1      ┆ 1301135      ┆ 012653IPE011020240104560403-36 │
+│ 2024-10-01      ┆ 2024-11-08   ┆ Posição Individual - Cia, Controladas e Coligadas ┆ 1      ┆ 1301137      ┆ 012653IPE011020240104560403-29 │
+│ 2024-11-01      ┆ 2024-12-10   ┆ Posição Consolidada                               ┆ 1      ┆ 1314080      ┆ 012653IPE011120240104563605-40 │
+│ 2024-11-01      ┆ 2024-12-10   ┆ Posição Individual - Cia, Controladas e Coligadas ┆ 1      ┆ 1314077      ┆ 012653IPE011120240104563605-47 │
+│ 2024-12-01      ┆ 2025-01-10   ┆ Posição Consolidada                               ┆ 1      ┆ 1323671      ┆ 012653IPE011220240104566706-24 │
+│ 2024-12-01      ┆ 2025-01-10   ┆ Posição Individual - Cia, Controladas e Coligadas ┆ 1      ┆ 1323667      ┆ 012653IPE011220240104566706-41 │
+└─────────────────┴──────────────┴───────────────────────────────────────────────────┴────────┴──────────────┴────────────────────────────────┘
+
+### 012653, atos 03 a 07/2024
+shape: (12, 6)
+┌──────────────┬──────────────────────────┬───────────────────────────┬───────────────────────────────────────────────────────────────────────────────────┬────────┬──────────────┐
+│ Data_Entrega ┆ Categoria                ┆ Tipo                      ┆ Assunto                                                                           ┆ Versao ┆ numProtocolo │
+│ ---          ┆ ---                      ┆ ---                       ┆ ---                                                                               ┆ ---    ┆ ---          │
+│ str          ┆ str                      ┆ str                       ┆ str                                                                               ┆ str    ┆ str          │
+╞══════════════╪══════════════════════════╪═══════════════════════════╪═══════════════════════════════════════════════════════════════════════════════════╪════════╪══════════════╡
+│ 2024-04-16   ┆ Assembleia               ┆ AGO/E                     ┆ Ata AGOE 2024                                                                     ┆ 1      ┆ 1222595      │
+│ 2024-03-19   ┆ Assembleia               ┆ AGO/E                     ┆ Edital de Convocação da Assembleia Geral Ordinária e Extraordinária de 2024       ┆ 2      ┆ 1209104      │
+│ 2024-04-04   ┆ Assembleia               ┆ AGO/E                     ┆                                                                                   ┆ 4      ┆ 1218231      │
+│ 2024-04-15   ┆ Assembleia               ┆ AGO/E                     ┆ mapa Consolidado de voto a distância                                              ┆ 1      ┆ 1222026      │
+│ 2024-04-12   ┆ Assembleia               ┆ AGO/E                     ┆ Mapa do Escriturador AGOE                                                         ┆ 1      ┆ 1221645      │
+│ 2024-04-24   ┆ Assembleia               ┆ AGO/E                     ┆ Mapa Final Detalhado                                                              ┆ 1      ┆ 1225471      │
+│ 2024-04-16   ┆ Assembleia               ┆ AGO/E                     ┆ Mapa final de votação sintético                                                   ┆ 1      ┆ 1222587      │
+│ 2024-03-20   ┆ Assembleia               ┆ AGO/E                     ┆ AGOE 2024                                                                         ┆ 3      ┆ 1209926      │
+│ 2024-07-17   ┆ Aviso aos Acionistas     ┆ Outros avisos             ┆ Bonificação/Desdobramento                                                         ┆ 1      ┆ 1260569      │
+│ 2024-04-16   ┆ Fato Relevante           ┆                           ┆ Bonificação de Ações                                                              ┆ 1      ┆ 1222602      │
+│ 2024-03-07   ┆ Reunião da Administração ┆ Conselho de Administração ┆ Deliberação sobre (a) propor à Assembleia Geral o aumento do capital social da C… ┆ 1      ┆ 1204639      │
+│ 2024-03-07   ┆ Reunião da Administração ┆ Conselho Fiscal           ┆ Parecer sobre aumento de capital                                                  ┆ 1      ┆ 1204646      │
+└──────────────┴──────────────────────────┴───────────────────────────┴───────────────────────────────────────────────────────────────────────────────────┴────────┴──────────────┘
+
+### 016101, atos de capital 01 a 05/2025
+shape: (22, 6)
+┌──────────────┬──────────────────────────┬───────────────────────────┬───────────────────────────┬───────────────────────────────────────────────────────────────────────────────────┬──────────────┐
+│ Data_Entrega ┆ Categoria                ┆ Tipo                      ┆ Especie                   ┆ Assunto                                                                           ┆ numProtocolo │
+│ ---          ┆ ---                      ┆ ---                       ┆ ---                       ┆ ---                                                                               ┆ ---          │
+│ str          ┆ str                      ┆ str                       ┆ str                       ┆ str                                                                               ┆ str          │
+╞══════════════╪══════════════════════════╪═══════════════════════════╪═══════════════════════════╪═══════════════════════════════════════════════════════════════════════════════════╪══════════════╡
+│ 2025-02-11   ┆ Assembleia               ┆ AGE                       ┆ Edital de Convocação      ┆ Grupamento de ações, alteração do art.5o em virtude do grupamento, Criação do pl… ┆ 1333725      │
+│ 2025-02-14   ┆ Assembleia               ┆ AGE                       ┆ Edital de Convocação      ┆ Grupamento de ações, alteração do art.5o em virtude do grupamento, Criação do pl… ┆ 1335225      │
+│ 2025-03-10   ┆ Assembleia               ┆ AGE                       ┆ Edital de Convocação      ┆ Redução Capital Autorizado / Consolidação Estatuto Social                         ┆ 1345094      │
+│ 2025-02-11   ┆ Assembleia               ┆ AGE                       ┆ Proposta da Administração ┆ Grupamento de ações, alteração do art.5o em virtude do grupamento, Criação do pl… ┆ 1333724      │
+│ 2025-02-12   ┆ Assembleia               ┆ AGE                       ┆ Proposta da Administração ┆ Grupamento de ações, alteração do art.5o em virtude do grupamento, Criação do pl… ┆ 1334217      │
+│ 2025-03-10   ┆ Assembleia               ┆ AGE                       ┆ Proposta da Administração ┆ Redução Capital Autorizado / Consolidação Estatuto Social                         ┆ 1345100      │
+│ 2025-03-28   ┆ Assembleia               ┆ AGO/E                     ┆ Edital de Convocação      ┆ Ajuste do limite do capital autorizado||Aumento de capital dentro do limite do c… ┆ 1354156      │
+│ 2025-03-28   ┆ Assembleia               ┆ AGO/E                     ┆ Proposta da Administração ┆ Aumento do limite do capital autorizado||Criação do Plano de Outorga de ILP (Sto… ┆ 1354199      │
+│ 2025-04-24   ┆ Assembleia               ┆ AGO/E                     ┆ Proposta da Administração ┆ Aumento do limite do capital autorizado||Criação do Plano de Outorga de ILP (Sto… ┆ 1365068      │
+│ 2025-03-24   ┆ Aviso aos Acionistas     ┆ Outros avisos             ┆                           ┆ Conversão da Debênture da 17º Emissão                                             ┆ 1350801      │
+│ 2025-05-13   ┆ Aviso aos Acionistas     ┆ Outros avisos             ┆                           ┆ Grupamento de Ações                                                               ┆ 1377468      │
+│ 2025-03-24   ┆ Fato Relevante           ┆                           ┆                           ┆ Conversão da Debênture da 17º Emissão                                             ┆ 1350796      │
+│ 2025-03-25   ┆ Fato Relevante           ┆                           ┆                           ┆ Debenture Conversion                                                              ┆ 1351588      │
+│ 2025-04-30   ┆ Fato Relevante           ┆                           ┆                           ┆ Grupamento de ações                                                               ┆ 1367980      │
+│ 2025-01-24   ┆ Reunião da Administração ┆ Conselho de Administração ┆ Ata                       ┆ Emissão de Valores Mobiliários                                                    ┆ 1327393      │
+│ 2025-02-07   ┆ Reunião da Administração ┆ Conselho de Administração ┆ Ata                       ┆ Reforma Estatutária Plano de Incentivo de Longo Prazo (Stock Option Plan) Grupam… ┆ 1332153      │
+│ 2025-03-01   ┆ Reunião da Administração ┆ Conselho de Administração ┆ Ata                       ┆ Emissão de Valores Mobiliários                                                    ┆ 1341762      │
+│ 2025-03-01   ┆ Reunião da Administração ┆ Conselho de Administração ┆ Ata                       ┆ Aditamento a 11ª e 12ª Emissão de Debêntures                                      ┆ 1341764      │
+│ 2025-03-04   ┆ Reunião da Administração ┆ Conselho de Administração ┆ Ata                       ┆ Emissão de Valores Mobiliários                                                    ┆ 1341844      │
+│ 2025-03-24   ┆ Reunião da Administração ┆ Conselho de Administração ┆ Ata                       ┆ Conversão da Debênture da 17º Emissão                                             ┆ 1350804      │
+│ 2025-03-02   ┆ Reunião da Administração ┆ Conselho de Administração ┆ Sumário das Decisões      ┆ Emissão de Valores Mobiliários                                                    ┆ 1341773      │
+│ 2025-03-04   ┆ Reunião da Administração ┆ Conselho de Administração ┆ Sumário das Decisões      ┆ Emissão de Valores Mobiliários                                                    ┆ 1341843      │
+└──────────────┴──────────────────────────┴───────────────────────────┴───────────────────────────┴───────────────────────────────────────────────────────────────────────────────────┴──────────────┘
+
+### C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\fontes\recuperacoes_v25\eventos\eventos_coletados_v25.csv ['ticker', 'isin', 'company_id', 'cvm_code', 'data_marca_cotahist', 'tipo_evento', 'razao_novas_por_antiga', 'classe_afetada', 'data_aprovacao', 'data_com', 'data_ex', 'ativo_distribuido', 'quantidade_ativo_por_acao', 'fonte', 'documento_tipo', 'documento_titulo', 'documento_data_entrega', 'url', 'caminho_local', 'sha256', 'trecho_literal', 'observacao']
+{'ticker': 'TIBR5', 'isin': 'BRTIBRACNPA3', 'company_id': 'BR_CVM_011398', 'cvm_code': '011398', 'data_marca_cotahist': '2015-01-19', 'tipo_evento': 'grupamento', 'razao_novas_por_antiga': '0.01', 'classe_afetada': 'ON, PNA e PNB (totalidade das ações)', 'data_aprovacao': '2014-12-19', 'data_com': '2015-01-16', 'data_ex': '2015-01-19', 'ativo_distribuido': '', 'quantidade_ativo_por_acao': '', 'fonte': 'IPE', 'documento_tipo': 'IPE - Fato Relevante', 'documento_titulo': 'Grupamento de Ações', 'documento_data_entrega': '2014-12-19', 'url': 'https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=450428&numSequencia=0&numVersao=0', 'caminho_local': 'docs/TIBR5_2014-12-19_Fato_450428.pdf', 'sha256': '46648b7bf016710b0a8dc9999ef69a668219ceba1b67ffc59c0f1690d8108cae', 'trecho_literal': 'em Assembleia Geral Extraordinária realizada em 19 de dezembro de 2014, às 10:00 horas, na sua sede social, foi aprovado o grupamento da totalidade das ações representativas do capital social da Companhia [...] Será efetuado na proporção de 100 (cem) para 1 (uma), com base na posição acionária verificada em 16 de janeiro de 2015 [...] o grupamento aprovado será efetivado em 19 de janeiro de 2015, data em que as ações serão grupadas, e os bloqueios em circulação terão validades para liquidar as operações realizadas até 16 de janeiro de 2015', 'observacao': 'Companhia então denominada Cristal Pigmentos do Brasil S.A. (hoje Tronox Pigmentos do Brasil). Grupamento 100:1 de ON, PNA e PNB aprovado na AGE de 19/12/2014; posição de 16/01/2015 (data com) e negociação grupada a partir de 19/01/2015 = marca G de TIBR5. O Fato Relevante da proposta (prot. 448074) previa 22/12/2014; a AGE (ata prot. 450424) adiou para 19/01/2015 por questões operacionais. Frações completadas por doação do controlador. ret_bruto +115,7 (×116,7) compatível com ×100 (ação ilíquida). Sem candidato no FRE nem na B3.'}
+{'ticker': 'TIBR6', 'isin': 'BRTIBRACNPB1', 'company_id': 'BR_CVM_011398', 'cvm_code': '011398', 'data_marca_cotahist': '2015-01-20', 'tipo_evento': 'grupamento', 'razao_novas_por_antiga': '0.01', 'classe_afetada': 'ON, PNA e PNB (totalidade das ações)', 'data_aprovacao': '2014-12-19', 'data_com': '2015-01-16', 'data_ex': '2015-01-19', 'ativo_distribuido': '', 'quantidade_ativo_por_acao': '', 'fonte': 'IPE', 'documento_tipo': 'IPE - Fato Relevante', 'documento_titulo': 'Grupamento de Ações', 'documento_data_entrega': '2014-12-19', 'url': 'https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=450428&numSequencia=0&numVersao=0', 'caminho_local': 'docs/TIBR5_2014-12-19_Fato_450428.pdf', 'sha256': '46648b7bf016710b0a8dc9999ef69a668219ceba1b67ffc59c0f1690d8108cae', 'trecho_literal': 'em Assembleia Geral Extraordinária realizada em 19 de dezembro de 2014, às 10:00 horas, na sua sede social, foi aprovado o grupamento da totalidade das ações representativas do capital social da Companhia [...] Será efetuado na proporção de 100 (cem) para 1 (uma), com base na posição acionária verificada em 16 de janeiro de 2015 [...] o grupamento aprovado será efetivado em 19 de janeiro de 2015, data em que as ações serão grupadas, e os bloqueios em circulação terão validades para liquidar as operações realizadas até 16 de janeiro de 2015', 'observacao': 'Mesmo evento de TIBR5 (Cristal Pigmentos, hoje Tronox): grupamento 100:1 de todas as classes, data com 16/01/2015, ex 19/01/2015. DIVERGÊNCIA de data: a marca G de TIBR6 (PNB) está em 20/01/2015 porque a PNB não negociou em 19/01 (último negócio não grupado em 02/01/2015, primeiro grupado em 20/01/2015 na base diária) — não há data ex diferente por classe no documento. ret_bruto +107,3 compatível com ×100.'}
+
+### fluxos_curados_2_25.csv, 016101: 4
+shape: (4, 4)
+┌─────────┬────────────┬───────────┬──────────────┐
+│ especie ┆ data_fluxo ┆ delta_fre ┆ numProtocolo │
+│ ---     ┆ ---        ┆ ---       ┆ ---          │
+│ str     ┆ str        ┆ str       ┆ str          │
+╞═════════╪════════════╪═══════════╪══════════════╡
+│ ON      ┆ 2017-12-20 ┆ 16717752  ┆ 598382       │
+│ ON      ┆ 2019-08-15 ┆ 48968124  ┆ 717181       │
+│ ON      ┆ 2020-04-30 ┆ 75610000  ┆ 782732       │
+│ ON      ┆ 2017-04-27 ┆ -28040162 ┆ 548920       │
+└─────────┴────────────┴───────────┴──────────────┘
+acoes_docs_fluxos 016101: linhas 44 | última data 2023-01-03 | último doc 159078
+trechos.csv 140000 -> ausente
+trechos.csv 143194 -> ausente
+trechos.csv 147900 -> ausente
+trechos.csv 145879 -> ausente
+trechos.csv 147220 -> ausente
+
+### PDFs por nome (012653 ou 016101), pastas: ['C:/motor_execucoes/ipe_baixados_20261222', 'C:/motor_execucoes/pendencias_quantidade_20261211', 'C:/motor_execucoes/atos_cancelamento_e5ae_20261222', 'C:/motor_execucoes/trava_provas_20261210/rad']
+C:\motor_execucoes\pendencias_quantidade_20261211\repo\docs\conhecimento\empresas\BR_CVM_012653.md
+C:\motor_execucoes\pendencias_quantidade_20261211\repo\docs\conhecimento\empresas\BR_CVM_016101.md
+C:\motor_execucoes\pendencias_quantidade_20261211\motor_q2m\docs\conhecimento\empresas\BR_CVM_012653.md
+C:\motor_execucoes\pendencias_quantidade_20261211\motor_q2m\docs\conhecimento\empresas\BR_CVM_016101.md
+C:\motor_execucoes\pendencias_quantidade_20261211\motor_q1m_q1\docs\conhecimento\empresas\BR_CVM_012653.md
+C:\motor_execucoes\pendencias_quantidade_20261211\motor_q1m_q1\docs\conhecimento\empresas\BR_CVM_016101.md
+C:\motor_execucoes\pendencias_quantidade_20261211\motor_q1m\docs\conhecimento\empresas\BR_CVM_012653.md
+C:\motor_execucoes\pendencias_quantidade_20261211\motor_q1m\docs\conhecimento\empresas\BR_CVM_016101.md
+C:\motor_execucoes\pendencias_quantidade_20261211\motor_q1b\docs\conhecimento\empresas\BR_CVM_012653.md
+C:\motor_execucoes\pendencias_quantidade_20261211\motor_q1b\docs\conhecimento\empresas\BR_CVM_016101.md
+[conferir] fim: código 0, pico 0.16 GB (teto 4.0 GB), 5.9 s
