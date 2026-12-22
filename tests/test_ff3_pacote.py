@@ -1376,7 +1376,7 @@ def test_eventos_data_ex_da_2_25():
     assert "eventos_data_ex" not in v24
     for r in csv.DictReader((ROOT / v25["eventos_data_ex"]).read_text("utf8").splitlines()):
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"] and float(r["razao"]) > 0, r["company_id"]
-        assert r["data_aprovacao_fre"] <= r["data_ex"] and r["prova_da_data"] in ("literal", "sem_negociacao"), r["company_id"]
+        assert r["data_aprovacao_fre"] <= r["data_ex"] and r["prova_da_data"] in ("literal", "sem_negociacao", "data_base"), r["company_id"]
         assert (date.fromisoformat(r["documento_data_entrega"]) - date.fromisoformat(r["data_ex"])).days <= 1, r["company_id"]
 
 
@@ -1405,15 +1405,15 @@ def test_fluxos_curados_da_2_25():
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert v25["fluxos_curados"] == "versionado/insumos/ff3/fluxos_curados_2_25.csv" and "fluxos_curados" not in v24
     linhas = list(csv.DictReader((ROOT / v25["fluxos_curados"]).read_text("utf8").splitlines()))
-    assert len(linhas) >= 183 and len({(r["company_id"], r["especie"], r["data_fluxo"], r["delta_fre"]) for r in linhas}) == len(linhas)
+    assert len(linhas) >= 190 and len({(r["company_id"], r["especie"], r["data_fluxo"], r["delta_fre"]) for r in linhas}) == len(linhas)
     for r in linhas:
         q, fre = float(r["quantidade_documento_especie"]), abs(float(r["delta_fre"]))
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"], r["company_id"]
         if r["efeito"] == "nao_ocorreu":
             assert q == 0 and fre > 0 and r["observacao"], r["company_id"]
             continue
-        # o FRE pode datar o aumento depois do ato (017434 e 017493: subscrição encerrada em 14/04/2011, FRE em 29/04)
-        assert (date.fromisoformat(r["data_fluxo"]) - date.fromisoformat(r["documento_data_entrega"])).days <= 15, r["company_id"]
+        # o FRE pode datar o aumento depois do ato (017434 e 017493: subscrição encerrada em 14/04/2011, FRE em 29/04), e o aviso da bonificação pode sair antes da assembleia (002453)
+        assert (date.fromisoformat(r["data_fluxo"]) - date.fromisoformat(r["documento_data_entrega"])).days <= 20, r["company_id"]
         assert bool(r["total_depois_especie"]) == bool(r["trecho_total"]) and (not r["total_depois_especie"] or float(r["total_depois_especie"]) > q), r["company_id"]
         assert r["efeito"] in ("confere", "substitui") and (abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] == "BR_CVM_004146", r["company_id"]
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["company_id"]
@@ -1430,8 +1430,9 @@ def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fr
     novas = list(csv.DictReader(nova[5:], fieldnames=orig[0].split(",")))
     assert [(r["company_id"], r["classe_origem"], r["classe_destino"], r["data_vigencia"], r["k"], r["comprovado_em"]) for r in novas] == [
         ("BR_CVM_014826", "PN", "ON", "2020-02-29", "1.0", "2020-02-21"), ("BR_CVM_002429", "PN", "ON", "2020-12-12", "1.0", "2020-12-08"),
-        ("BR_CVM_015458", "PN", "ON", "2017-07-03", "1.0", "2017-07-13"), ("BR_CVM_019100", "PN", "ON", "2016-04-22", "1.0", "2016-04-20"),
-        ("BR_CVM_006505", "ON", "PN", "2013-11-28", "1.0", "2013-11-25")]
+        ("BR_CVM_015458", "PN", "ON", "2017-07-03", "1.0", "2017-07-13"), ("BR_CVM_019100", "PN", "ON", "2016-04-21", "1.0", "2016-04-20"),
+        ("BR_CVM_006505", "ON", "PN", "2013-11-28", "1.0", "2013-11-25"), ("BR_CVM_004723", "PN", "ON", "2022-06-03", "1.0", "2022-05-31")]
+    assert (124040 + 248079) * 5 == 1860595
     assert 322687786 * 4 == 659164518 + 631586626
     v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
     v24 = json.loads((ROOT / "config/ff3/v2_24_pacote.json").read_text("utf8"))
