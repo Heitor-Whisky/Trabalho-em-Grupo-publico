@@ -16,15 +16,28 @@
   - `conferir` e `linhas` não rodaram.
 - **Config:** a da E5ai, só com a saída trocada (`scripts/v2_25_pacote_pc_e5ak.json`).
 
-## O que dá para dizer já (`scripts/e5ak_comparar.py` e `e5ak_base_mestre.py`, pelo `conferir`)
+## O que dá para dizer já (`scripts/e5ak_comparar.py`, `e5ak_base_mestre.py` e `e5ak_011592.py`, pelo `conferir`)
 
 **Itens 1, 2 e 5:** não provados. `capitalizacao_documental` da _e5ak ainda é a cópia da E5ai, porque o e04 não rodou.
 
 **Item 3, camada contra a da E5ai** (`saidas_parcial/`):
-- **`acoes_diarias`:** só a 011592 PN muda, em 1.248 dias.
-  - De 21/12/2018 a 20/05/2019, as emitidas passam de 66.288.000 para 60.764.000. A tesouraria de 21 a 28/12/2018 passa de 3.360.600 para 3.080.600.
-  - De 25/04 a 29/09/2022, as emitidas passam de 74.324.000 para 67.567.000, o arredondamento da projeção. A tesouraria de 25/04 a 29/06/2022 passa de 36.421 para 33.110.
-  - De 30/09/2022 a 18/04/2024, as emitidas passam de 67.567.391 (a âncora) para 67.567.000 (a projeção arredondada). Esta mudança fica fora da janela de 2022 esperada; a diferença é de 391 ações.
+- **`acoes_diarias`:** só a 011592 PN muda, em 1.248 dias. Valores exatos em `saidas_parcial/e5ak_011592_PN_exato.csv`, de `scripts/e5ak_011592.py`:
+
+| Período | Emitidas na E5ai | Emitidas na E5ak | Diferença |
+|---|---|---|---|
+| 21/12/2018 a 20/05/2019 | 66.287.772,54 | 60.763.791,49 | −5.523.981 |
+| 25/04 a 29/09/2022 | 74.324.232,77 | 67.567.485,06 | −6.756.748 |
+| 30/09/2022 a 18/04/2024 | 67.567.391 | 67.567.485,06 | +94 |
+| 19/04/2024 a 30/11/2026 | 74.324.130,10 | 74.324.233,56 | +103 |
+
+  - **Tesouraria:** muda só de 21 a 28/12/2018 (3.360.627 para 3.080.575) e de 25/04 a 29/06/2022 (36.421 para 33.110). São as projeções da tesouraria pelo mesmo evento, contado uma vez.
+  - **As duas janelas esperadas batem:**
+    - 2018/2019: 60.763.791 é 55.700.137 × 1,0909.
+    - 2022: 67.567.485 é a projeção, que fica a 94 ações da âncora de 67.567.391.
+  - **Fora das janelas, a série muda até 11/2026:**
+    - Na E5ai, a projeção de 2022 (74,3 milhões) não conferia com o ITR de 30/09/2022 (`mudanca_de_capital_nao_datada`). A série voltava à âncora exata, 67.567.391.
+    - Na E5ak, a projeção confere com a âncora (`dif_log` −1,4e-6, `confere`), e a série não volta à âncora. Os 94 a mais seguem até a bonificação de 19/04/2024 e viram 103 depois dela.
+    - Todas as âncoras de 2022 a 2026 continuam `confere`.
 - **`base_diaria`** (só colunas de quantidade): só a 011592, em 2.056 linhas (emitidas, circulação e mktcap da classe). Tesouraria em 79 linhas.
 - **`conferencia_ancoras`:** só a 011592 PN, em 26 linhas.
   - A âncora do FRE de 21/05/2019 tem `dif_log` de −0,174, que passa a −0,087 (continua `mudanca_de_capital_nao_datada`).
@@ -38,7 +51,9 @@
 - **`base_mestre_diaria` (eA4):**
   - Na 011592, as quantidades mudam como na `base_diaria`.
   - Em 7 companhias (010456, 011592, 011975, 012572, 016101, 017973 e 022470), `fator_ajuste` e `fechamento_ajustado` diferem no último dígito, com diferença relativa de até 1,1e-15, em 22.124 linhas.
-  - Causa: a E5ai começou no e02 e herdou o eA4 da _r39. Aqui o eA4 foi refeito, então é ruído de ponto flutuante, não mudança de valor.
+  - **Onde nasce:** o ruído já está na `base_diaria` da camada (v2_07). São as mesmas 18.545 linhas das 6 companhias, com `fator_ajuste` e `fechamento_ajustado` diferentes no último dígito. O eA4 só copia esses valores.
+  - **Por quê:** a camada da E5ai era a da _r39, byte a byte; aqui a camada foi refeita. Não provei por que o fator muda no último dígito; o provável é a ordem dos produtos.
+  - **Efeito:** nenhum valor de quantidade dessas 6 companhias muda.
 - **`inventario_empresa_mes`:** só os bytes mudam; o conteúdo é igual.
 - **e01, eA2, eA5, eB2:** iguais, byte a byte (`saidas_parcial/e5ak_arquivos.csv`).
 

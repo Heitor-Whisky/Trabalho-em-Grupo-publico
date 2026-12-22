@@ -2,7 +2,7 @@
 Uso: e5ak_comparar.py <pacote_e5ai> <pacote_e5ak> <e5ai_linhas_que_mudam.csv da E5ai> <saida>"""
 import sys, os, hashlib, pathlib
 import polars as pl
-sys.stdout.reconfigure(encoding='utf-8'); pl.Config.set_tbl_rows(150); pl.Config.set_tbl_cols(30); pl.Config.set_tbl_width_chars(260); pl.Config.set_fmt_str_lengths(40)
+sys.stdout.reconfigure(encoding='utf-8'); pl.Config.set_tbl_rows(150); pl.Config.set_tbl_cols(30); pl.Config.set_tbl_width_chars(260); pl.Config.set_fmt_str_lengths(40); pl.Config.set_fmt_float("full")
 c = pl.col
 PA, PB, E5AI, OUT = sys.argv[1:5]
 os.makedirs(OUT, exist_ok=True)
