@@ -29,7 +29,7 @@ ORIGEM = {"etapas": "scripts", "camada": "camada_dados/scripts"}
 # os scripts com as regras da 2.25: o texto é o do FF3 2.25, com as chaves que faltavam e a correção do recuo do v2_06 (desvios conferidos contra o
 # arquivo abaixo, que é a revisão do que mudou em relação ao FF3 2.25). O e04 (igual na 2.24 e na 2.25) entra pela chave TESOURARIA_POSICAO_MAIS_RECENTE (fase E, E5j):
 # a posição de tesouraria para leitura deixa a espécie indeterminada
-# o motor_quantidades (também igual nas duas) entra pela chave EVENTO_DE_CLASSE_UMA_VEZ (fase E, E5ah)
+# o motor_quantidades (também igual nas duas) entra pelas chaves EVENTO_DE_CLASSE_UMA_VEZ (fase E, E5ah) e CONVERSAO_PARCIAL_DESFEITA (revisão do PR 144)
 DA_2_25 = {"e02_documentos_acoes.py", "v2_06_acoes.py", "e04_capitalizacao.py", "motor_quantidades.py"}
 DESVIOS_2_25 = ROOT / "tests" / "ff3_desvios_2_25.diff"
 
@@ -861,6 +861,9 @@ def test_e04_marca_da_tesouraria_descartada(tmp_path, monkeypatch):
     assert marca(docs[0], "2020-05-31") is None and marca(docs[0], "2020-07-31") is None and marca(docs[2], "2020-08-31") is None
     longe = {"94518": D("2020-12-31")}
     assert m.prova_da_tesouraria_descartada(docs[2], docs, longe, D("2020-08-31"), D("2020-08-31")) is None                  # a posição em uso é mais recente
+    # o documento descartado é o da âncora: a seleção o prefere a outra posição mais perto de d (revisão do PR 144, M1)
+    perto, d_ = {**doc("93000", "2020-05-31", "2020-06-20"), "tipo": "FRE"}, D("2020-06-30")
+    assert m.prova_da_tesouraria_descartada(perto, docs, prova, d_, d_) is None and m.prova_da_tesouraria_descartada(perto, docs, prova, d_, d_, "94518") == D("2020-07-09")
 
 
 def test_e02_fluxo_data_e_entrega_do_mesmo_fre(tmp_path, monkeypatch):
@@ -1259,6 +1262,33 @@ def test_e04_tesouraria_da_serie_das_emitidas(tmp_path, monkeypatch):
     assert regra(dict(fre, q=644.0497e6), t1, [itr1, fre], [dict(t2, q=64.402e6)], tarde) is None
     # conversão entre espécies no meio: não julga
     assert regra(fre, t1, [itr1, fre], [t2], conv=[(D("2021-06-10"), "PN", "ON", 1.0, None, None)]) is None
+
+
+def test_motor_conversao_parcial_desfeita():
+    """Chave CONVERSAO_PARCIAL_DESFEITA (revisão do PR 144, A1): para trás, a conversão parcial com quantidade e razão se desfaz; sem uma delas, a espécie fica indeterminada."""
+    mq = _modulo("motor_pacote", (PASTA / "etapas" / "motor_quantidades.py").read_text("utf8"), PASTA / "etapas" / "motor_quantidades.py")
+    D = date.fromisoformat
+
+    def q(esp, q0, conv=("ON", "PN", 1.0, 1627706.0), liga=True, r="2020-03-31", d="2019-12-31", eventos=(), classes=(), transf=None, kind="emit", pv="2020-03-25"):
+        em = mq.Empresa([(D(t), c, z, D(t)) for t, c, z in eventos], [], [(D("2020-03-24"), *conv, D(pv))], [], [(D("2018-01-01"), dict(classes))] if classes else [])
+        em.desfaz_conversao = liga
+        st, inf = mq.projetar(em, esp, q0, D(r), D(d), D("2020-06-30"), kind, transf, prova=D("2020-06-30"))
+        return {c: round(v, 4) for c, v in st.items()}, inf["indeterminado"], inf["n_conversoes_desfeitas"]
+    # 021636: do ITR de 31/03/2020 para 12/2019
+    assert q("ON", 31352518.0) == ({"ON": 32980224.0}, False, 1) and q("PN", 10367206.0) == ({"PN": 8739500.0}, False, 1)
+    assert q("ON", 31352518.0, liga=False)[1:] == q("PN", 10367206.0, liga=False)[1:] == (True, 0)
+    # ida e volta, com a razão e um desdobramento depois da conversão
+    conv, ev = ("PN", "ON", 0.9, 100.0), [("2020-03-28", "ON", 2.0), ("2020-03-28", "PN", 2.0)]
+    ida = lambda e, q0, t=None: q(e, q0, conv, r="2019-12-31", d="2020-03-31", eventos=ev, transf=t)[0][e]
+    pn, on = ida("PN", 1000.0), ida("ON", 500.0, {(D("2020-03-24"), "conversao", "ON"): 90.0})
+    assert (pn, on) == (1800.0, 1180.0) and q("PN", pn, conv, eventos=ev)[0] == {"PN": 1000.0} and q("ON", on, conv, eventos=ev)[0] == {"ON": 500.0}
+    # sem quantidade, sem razão, destino menor que o recebido ou classe de destino fora do estado: indeterminada
+    for esp, q0, c in (("ON", 9.0, ("PN", "ON", 1.0, None)), ("ON", 9.0, ("PN", "ON", None, 5.0)), ("ON", 9.0, ("PN", "ON", 1.0, 50.0)), ("PN", 9.0, ("PN", "ON", None, 5.0))):
+        assert q(esp, q0, c) == ({esp: 9.0}, True, 0), c
+    assert q("PN", 100.0, ("ON", "PN", 1.0, 5.0), classes={"PNA": 0.7, "PNB": 0.3}) == ({"PNA": 70.0, "PNB": 30.0}, True, 0)
+    # a origem sem divisão em classes reparte; a tesouraria não adere à conversão parcial; a não comprovada não entra
+    assert q("PN", 100.0, ("PN", "ON", 1.0, 10.0), classes={"PNA": 0.7, "PNB": 0.3}) == ({"PNA": 77.0, "PNB": 33.0}, False, 1)
+    assert q("ON", 50.0, kind="tes") == ({"ON": 50.0}, False, 0) and q("ON", 50.0, pv="2020-07-31") == ({"ON": 50.0}, False, 0)
 
 
 def test_motor_evento_de_classe_uma_vez():

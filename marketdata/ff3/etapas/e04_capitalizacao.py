@@ -161,12 +161,12 @@ def descartadas_com_prova(docs, provas):
     return [{**x, "descartado": False, "_prova": provas[str(x["doc_id"])]} for x in docs if str(x["doc_id"]) in provas and str(x.get("evid_excl") or "").startswith("documental_")]
 
 
-def prova_da_tesouraria_descartada(ta, docs, provas, a, d):
+def prova_da_tesouraria_descartada(ta, docs, provas, a, d, doc_ancora=None):
     """marketdata ("descartes_curados", só o campo tesouraria): data da prova quando a linha de data de informação a deixa de usar, por prova ainda não entregue, a
     tesouraria de um documento já entregue; senão None. O documento segue em docs pelas emitidas e conta se a seleção o põe à frente da posição usada (ta) ou se não há
-    outra posição. provas: {doc_id: data da prova} da companhia e espécie."""
+    outra posição; doc_ancora: documento da âncora das emitidas, preferido como na seleção da tesouraria. provas: {doc_id: data da prova} da companhia e espécie."""
     fora = [{**x, "descartado": False, "_prova": provas[str(x["doc_id"])]} for x in docs if str(x["doc_id"]) in provas and x["pub"] <= a < provas[str(x["doc_id"])]]
-    esc = escolher(fora + ([ta] if ta is not None else []), a, d) if fora else None
+    esc = escolher(fora + ([ta] if ta is not None else []), a, d, preferir_doc=doc_ancora) if fora else None
     return esc["_prova"] if esc is not None and "_prova" in esc else None
 
 
@@ -848,6 +848,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             clsd.setdefault(cid, []).append((pub, {r["classe"]: r["q"] for r in g.iter_rows(named=True)}))
         emps = {}
 
+        MQ.Empresa.desfaz_conversao = _cm0.CONVERSAO_PARCIAL_DESFEITA  # revisão do PR 144 (A1): conversão parcial com quantidade e razão documentadas se desfaz para trás
         MQ.Empresa.evento_uma_vez = _cm0.EVENTO_DE_CLASSE_UMA_VEZ      # fase E, E5ah: o mesmo ato registrado em duas classes de PN, sem a divisão em classes, vale uma vez
         def empresa(cid):
             if cid not in emps:
@@ -1605,7 +1606,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                 dp_ = max(x_ for x_ in (cur_["entrega"], row.get(f"tesouraria_data_prova_{esp}")) if x_ is not None)
                                 row[f"tesouraria_data_prova_{esp}"], row[f"tesouraria_prova_posterior_{esp}"] = dp_, a < dp_
                                 ta = dict(ta, q=q_tc_)
-                    if (ent, esp) in DESC_T and anc["tipo"] != "SUCESSAO" and (pv_ := prova_da_tesouraria_descartada(ta, docs, DESC_T[(ent, esp)], a, d)) is not None:
+                    if (ent, esp) in DESC_T and anc["tipo"] != "SUCESSAO" and (pv_ := prova_da_tesouraria_descartada(ta, docs, DESC_T[(ent, esp)], a, d, anc["doc_id"])) is not None:
                         DESC_HIT.add(pv_)
                     if anc["tipo"] == "SUCESSAO":
                         TES[esp] = {c: 0.0 for c in Q[esp]}
@@ -1716,6 +1717,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                 f"n_eventos_{esp}": INFO[esp].get("n_eventos", 0), f"n_fluxos_{esp}": INFO[esp].get("n_fluxos", 0), f"n_conversoes_{esp}": INFO[esp].get("n_conversoes", 0)})
                     if _cm0.EVENTO_DE_CLASSE_UMA_VEZ:
                         row[f"n_eventos_repetidos_{esp}"] = INFO[esp].get("n_eventos_repetidos", 0)
+                    if _cm0.CONVERSAO_PARCIAL_DESFEITA:
+                        row[f"n_conversoes_desfeitas_{esp}"] = INFO[esp].get("n_conversoes_desfeitas", 0)
                     # v2.22 (D60): fonte comprobatória das emitidas (só quando o valor é usado antes da publicação da versão)
                     _eu = bool(anc["uso_post"] and a < anc["pub_versao"])
                     row[f"corroboracao_doc_{esp}"] = anc.get("corrob_doc") if _eu else None
