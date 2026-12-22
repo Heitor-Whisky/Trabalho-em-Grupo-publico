@@ -1,0 +1,33 @@
+a) contra a _r52: só na referência [] | só na _e5ax ['acoes_docs_livrados_triagem.parquet']
+a) contra a _e5aw: só na referência [] | só na _e5ax []
+b) documentos livrados na _e5ax:
+| company_id    | tipo_doc | doc_id | versao | especie | linhas |
+|---------------|----------|--------|--------|---------|--------|
+| BR_CVM_016705 | ITR      | 130588 | 1      | PN      | 15     |
+| BR_CVM_025160 | ITR      | 159285 | 1      | ON      | 1      |
+| BR_CVM_025720 | ITR      | 143987 | 1      | ON      | 1      |
+| BR_CVM_027057 | ITR      | 141447 | 1      | ON      | 26     |
+| BR_CVM_027626 | FRE      | 145130 | 6      | ON      | 1      |
+| BR_CVM_080152 | ITR      | 115867 | 2      | PN      | 2      |
+d) _e5aw, linhas por passada: [('final', 46), ('primeira', 153)]
+c) linhas só na _e5aw (diferença nas colunas comuns), por documento:
+| company_id    | tipo_doc | doc_id | _lado   | len |
+|---------------|----------|--------|---------|-----|
+| BR_CVM_011215 | FRE      | 105171 | so_e5aw | 38  |
+| BR_CVM_016306 | ITR      | 141256 | so_e5aw | 19  |
+| BR_CVM_020648 | FRE      | 115478 | so_e5aw | 36  |
+| BR_CVM_025399 | FRE      | 146843 | so_e5aw | 9   |
+| BR_CVM_027650 | FRE      | 156248 | so_e5aw | 5   |
+| BR_CVM_080152 | FRE      | 116436 | so_e5aw | 1   |
+| BR_CVM_080152 | FRE      | 148438 | so_e5aw | 1   |
+e) passada final da _e5aw x _e5ax: linhas 46 46 | só na _e5aw 0 | só na _e5ax 0
+f) documentos da primeira passada da _e5aw que não são livrados na final:
+| company_id    | tipo_doc | doc_id | versao | len |
+|---------------|----------|--------|--------|-----|
+| BR_CVM_011215 | FRE      | 105171 | 1      | 38  |
+| BR_CVM_016306 | ITR      | 141256 | 1      | 19  |
+| BR_CVM_020648 | FRE      | 115478 | 10     | 36  |
+| BR_CVM_025399 | FRE      | 146843 | 5      | 9   |
+| BR_CVM_027650 | FRE      | 156248 | 19     | 5   |
+| BR_CVM_080152 | FRE      | 116436 | 1      | 1   |
+| BR_CVM_080152 | FRE      | 148438 | 1      | 1   |
