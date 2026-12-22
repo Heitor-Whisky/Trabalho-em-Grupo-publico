@@ -1308,12 +1308,23 @@ def test_eventos_data_ex_da_2_25():
         assert r["data_aprovacao_fre"] <= r["data_ex"] and r["documento_data_entrega"] <= r["data_ex"], r["company_id"]
 
 
+def test_descartes_curados_da_2_25():
+    """Cada descarte tem prova com sha256 e trecho, e nenhum se repete; a 2.24 não lê o arquivo."""
+    v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
+    assert "descartes_curados" not in v24
+    linhas = list(csv.DictReader((ROOT / v25["descartes_curados"]).read_text("utf8").splitlines()))
+    assert linhas and len({(r["company_id"], r["doc_id"], r["especie"]) for r in linhas}) == len({r["caso"] for r in linhas}) == len(linhas)
+    for r in linhas:
+        assert r["especie"] in ("ON", "PN") and set(r["campos"].split(";")) <= {"emitidas", "tesouraria"} and "emitidas" in r["campos"], r["caso"]
+        assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["motivo"] and r["evidencia_doc"] and date.fromisoformat(r["evidencia_disponivel_desde"]), r["caso"]
+
+
 def test_fluxos_curados_da_2_25():
     """Cada linha tem documento, sha256 e trecho; "confere" bate com o FRE a 1%; "substitui" é a quantidade do documento, diferente da do FRE; sem CPF no trecho."""
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert v25["fluxos_curados"] == "versionado/insumos/ff3/fluxos_curados_2_25.csv" and "fluxos_curados" not in v24
     linhas = list(csv.DictReader((ROOT / v25["fluxos_curados"]).read_text("utf8").splitlines()))
-    assert len(linhas) >= 79
+    assert len(linhas) >= 119 and len({(r["company_id"], r["especie"], r["data_fluxo"], r["delta_fre"]) for r in linhas}) == len(linhas)
     for r in linhas:
         q, fre = float(r["quantidade_documento_especie"]), abs(float(r["delta_fre"]))
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"], r["company_id"]
@@ -1325,14 +1336,18 @@ def test_fluxos_curados_da_2_25():
 
 def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fre():
     """Fase E (E5o): a cópia versionada de conversoes_curadas.csv (chave "conversoes_curadas" da 2.25) é o arquivo do FF3 com o comprovado_em da 017892 preenchido e
-    as conversões PN->ON 1:1 da 014826 (2020) e da 002429 (2020), provadas pelos FRE (ON + PN antes = ON depois); a 2.24 lê o original."""
+    as conversões PN->ON 1:1 da 014826 (2020) e da 002429 (2020), provadas pelos FRE (ON + PN antes = ON depois), mais as da 015458 (2017), 019100 (2016), provadas
+    pelo ato, e a criação da PN da 006505 (2013), provada pela conta exata das quantidades; a 2.24 lê o original."""
     orig = (FONTE / "fontes_cadeia/ff3_v2_24/fontes/reorganizacoes/conversoes_curadas.csv").read_text("utf8").splitlines()
     nova = (ROOT / "versionado/insumos/ff3/conversoes_curadas.csv").read_text("utf8").splitlines()
     assert hashlib.sha256((FONTE / "fontes_cadeia/ff3_v2_24/fontes/reorganizacoes/conversoes_curadas.csv").read_bytes()).hexdigest().startswith("f2132016")
     assert nova[0] == orig[0] and nova[2:5] == orig[2:5] and nova[1] == orig[1] + "2016-08-16"
     novas = list(csv.DictReader(nova[5:], fieldnames=orig[0].split(",")))
     assert [(r["company_id"], r["classe_origem"], r["classe_destino"], r["data_vigencia"], r["k"], r["comprovado_em"]) for r in novas] == [
-        ("BR_CVM_014826", "PN", "ON", "2020-02-29", "1.0", "2020-02-21"), ("BR_CVM_002429", "PN", "ON", "2020-12-12", "1.0", "2020-12-08")]
+        ("BR_CVM_014826", "PN", "ON", "2020-02-29", "1.0", "2020-02-21"), ("BR_CVM_002429", "PN", "ON", "2020-12-12", "1.0", "2020-12-08"),
+        ("BR_CVM_015458", "PN", "ON", "2017-07-03", "1.0", "2017-07-13"), ("BR_CVM_019100", "PN", "ON", "2016-04-22", "1.0", "2016-04-20"),
+        ("BR_CVM_006505", "ON", "PN", "2013-11-28", "1.0", "2013-11-25")]
+    assert 322687786 * 4 == 659164518 + 631586626
     v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
     v24 = json.loads((ROOT / "config/ff3/v2_24_pacote.json").read_text("utf8"))
     assert v25["conversoes_curadas"] == "versionado/insumos/ff3/conversoes_curadas.csv" and "conversoes_curadas" not in v24
