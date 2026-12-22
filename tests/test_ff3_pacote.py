@@ -1923,9 +1923,35 @@ def test_eventos_data_ex_da_2_25():
     assert "eventos_data_ex" not in v24
     for r in csv.DictReader((ROOT / v25["eventos_data_ex"]).read_text("utf8").splitlines()):
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"] and float(r["razao"]) > 0, r["company_id"]
-        assert r["data_aprovacao_fre"] <= r["data_ex"] and r["prova_da_data"] in ("literal", "sem_negociacao", "data_base"), r["company_id"]
+        assert r["data_aprovacao_fre"] <= r["data_ex"] and r["prova_da_data"] in ("literal", "sem_negociacao", "data_base", "aprovacao"), r["company_id"]
         # 025500: grupamento de antes da listagem (10/02/2021), sem negociação; o documento é o da oferta, de 09/02/2021
+        if r["prova_da_data"] == "aprovacao":       # evento de antes das linhas alcançadas, provado pelo 17.3; a data ex exata não muda nenhuma
+            assert r["data_ex"] == r["data_aprovacao_fre"] and "a posição usada" in r["observacao"], r["company_id"]
+            continue
         assert (date.fromisoformat(r["documento_data_entrega"]) - date.fromisoformat(r["data_ex"])).days <= {"BR_CVM_025500": 119}.get(r["company_id"], 1), r["company_id"]
+
+
+def test_eventos_fora_do_razao_que_alcancam_linha():
+    """O evento sem data ex alcança a linha cuja posição é de antes dele e cuja data é igual ou posterior; o lido sai; duplicata da B3 e evento no razão não entram."""
+    from marketdata.ff3 import eventos_fora_do_razao as efr
+    D = date.fromisoformat
+    ev = pl.DataFrame({"company_id": ["A", "A", "B"], "data_aprovacao": [D("2020-10-13"), D("2020-10-13"), D("2020-01-01")], "classe": ["ON", "PN", "ON"], "label": "GRUPAMENTO",
+                       "razao": [0.5, 0.5, 2.0], "status": ["ex_nao_localizado", "ex_nao_localizado", "ok"]})
+    desc = pl.DataFrame({"company_id": ["B", "C"], "data_aprovacao": [D("2020-01-01"), D("2020-01-01")], "classe": ["ON", "ON"], "label": "DESDOBRAMENTO", "razao": [1.13, 3.0],
+                         "motivo": ["razao_quebrada", "duplicata_de_evento_b3"]})
+    linha = {"finalidade": "mensal", "emitidas_PN": 0.0, "ref_PN": D("2020-09-30"), "doc_PN": "1", "tes_PN": None, "tes_ref_PN": None, "tes_doc_PN": None, "doc_ON": "1", "tes_doc_ON": "1"}
+    cap = pl.DataFrame([{**linha, "company_id": c, "ano_mes": d[:7], "d": D(d), "emitidas_ON": 100.0, "ref_ON": D(r), "tes_ON": 0.0, "tes_ref_ON": D(r)}
+                        for c, d, r in (("A", "2020-09-30", "2020-06-30"), ("A", "2020-10-13", "2020-09-30"), ("A", "2020-12-30", "2020-10-13"), ("B", "2020-02-28", "2019-12-31"), ("C", "2020-02-28", "2019-12-31"))],
+                       schema_overrides={"tes_PN": pl.Float64, "tes_ref_PN": pl.Date, "tes_doc_PN": pl.String})
+    fora = efr.fora_do_razao(ev, desc)
+    x = efr.linhas_alcancadas(fora, cap)
+    assert fora.height == 3 and x.select("company_id", "ano_mes", "posicao", "valor_com_evento").rows() == [("A", "2020-10", "emitidas", 50.0), ("B", "2020-02", "emitidas", pytest.approx(113.0))]
+    lidos = pl.DataFrame({"company_id": ["A", "B"], "data_aprovacao_fre": ["2020-10-13", "2020-01-01"], "razao": ["0.5", "2"]})
+    assert efr.nao_lidas(x, lidos)["company_id"].to_list() == ["B"]                            # outra razão na mesma data não vale como leitura
+    lista = list(csv.DictReader((ROOT / "versionado/insumos/ff3/eventos_fora_do_razao_lidos_2_25.csv").read_text("utf8").splitlines()))
+    assert lista and all(r["situacao"] in ("certa", "pendente") and r["causa"] for r in lista)
+    no_razao = {(r["company_id"], r["data_aprovacao_fre"]) for r in csv.DictReader((ROOT / "versionado/insumos/ff3/eventos_data_ex_2_25.csv").read_text("utf8").splitlines())}
+    assert not no_razao & {(r["company_id"], r["data_aprovacao_fre"]) for r in lista}
 
 
 def test_e04_aumento_repetido_na_homologacao(tmp_path, monkeypatch):
