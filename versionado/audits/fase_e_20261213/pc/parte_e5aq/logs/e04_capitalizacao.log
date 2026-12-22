@@ -1,0 +1,14 @@
+aumento repetido na data da homologação, contado uma vez: BR_CVM_020346 ON 2016-06-20 23328707.0 64884
+aumento repetido na data da homologação, contado uma vez: BR_CVM_021636 ON 2017-06-20 50888993.0 82776
+aumento repetido na data da homologação, contado uma vez: BR_CVM_021636 PN 2017-06-20 5492938.0 82776
+eventos de PN com letras de razões diferentes, fora do preço da PN sem letra: 0 []
+preços levados à base de d por evento depois do último negócio: 841 | critério: contemporanea | D2 conversões curadas sem data (fora da contemporânea): []
+v2.15 D14: reduções confirmadas pelo documento seguinte (cancelamento real, não corrigidas): 0
+v2.15 D16: documentos com as espécies trocadas: 0
+v2.15 D14: documentos com a capa líquida de tesouraria (emitidas = capa + tesouraria): 0
+reconciliação: 81096 pares; [{'categoria': 'concordancia_positiva', 'count': 51588}, {'categoria': 'concordancia_em_zero', 'count': 27245}, {'categoria': 'divergencia', 'count': 2103}, {'categoria': 'extincao_nao_projetada', 'count': 86}, {'categoria': 'emissao_nao_projetada', 'count': 67}, {'categoria': 'indeterminada', 'count': 7}]
+v2.17 D25: trocas por ações listadas {'fora_D25_instrumento_nao_resolvido_na_base': 5, 'fora_D25_mesma_entidade_das_acoes': 1, 'incorporada_ao_motor': 15, 'nova_holding_regra_C1': 4}
+v2.15 D8: reorganizações por tipo {'incorporacao_por_empresa_existente': 32, 'mudanca_de_emissor': 2, 'nova_holding': 13} | fluxos de incorporação: 18
+requisições: 64715 | com documento: 61123 | estados ON: [{'estado_ON': 'positivo', 'count': 61558}, {'estado_ON': 'zero_documentado', 'count': 43}, {'estado_ON': 'indeterminado', 'count': 49}, {'estado_ON': 'classe_inexistente', 'count': 145}, {'estado_ON': 'ausente', 'count': 2920}] | estados PN: [{'estado_PN': 'ausente', 'count': 2029}, {'estado_PN': 'classe_inexistente', 'count': 1058}, {'estado_PN': 'positivo', 'count': 24213}, {'estado_PN': 'zero_documentado', 'count': 37400}, {'estado_PN': 'indeterminado', 'count': 15}]
+
+--- stderr ---

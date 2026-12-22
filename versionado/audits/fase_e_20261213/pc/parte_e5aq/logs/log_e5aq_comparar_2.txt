@@ -1,0 +1,52 @@
+precos_classe: 87495 | igual na _e5ap: True
+conflitos (letras com razões diferentes a até 10 dias), recalculados aqui: 0
+
+### 1. preços que a regra nova muda (precos_classe): 1
+shape: (1, 14)
+┌───────────────┬─────────┬────────┬────────┬────────────┬──────────────┬────────────┬─────────────┬──────────────┬──────────────────────┬─────────────┬──────────────┬───────────────────────────────┬─────────────────────────────┐
+│ company_id    ┆ ano_mes ┆ classe ┆ ticker ┆ d          ┆ data_negocio ┆ fechamento ┆ fator_antes ┆ fator_depois ┆ eventos_usados       ┆ preco_antes ┆ preco_depois ┆ primeiro_negocio_depois_da_ex ┆ primeiro_preco_depois_da_ex │
+│ ---           ┆ ---     ┆ ---    ┆ ---    ┆ ---        ┆ ---          ┆ ---        ┆ ---         ┆ ---          ┆ ---                  ┆ ---         ┆ ---          ┆ ---                           ┆ ---                         │
+│ str           ┆ str     ┆ str    ┆ str    ┆ date       ┆ date         ┆ f64        ┆ f64         ┆ f64          ┆ str                  ┆ f64         ┆ f64          ┆ date                          ┆ f64                         │
+╞═══════════════╪═════════╪════════╪════════╪════════════╪══════════════╪════════════╪═════════════╪══════════════╪══════════════════════╪═════════════╪══════════════╪═══════════════════════════════╪═════════════════════════════╡
+│ BR_CVM_011070 ┆ 2015-09 ┆ PN     ┆ SGAS4  ┆ 2015-09-30 ┆ 2015-09-17   ┆ 50.5       ┆ 1           ┆ 5            ┆ 2015-09-29x5[ON/PNA] ┆ 50.5        ┆ 10.1         ┆ 2015-10-15                    ┆ 8                           │
+└───────────────┴─────────┴────────┴────────┴────────────┴──────────────┴────────────┴─────────────┴──────────────┴──────────────────────┴─────────────┴──────────────┴───────────────────────────────┴─────────────────────────────┘
+
+### 1. capitalizacao_documental: _e5aq contra _e5ap
+linhas: 64715 64715 | colunas iguais: True
+colunas com célula diferente: {'p_PN': 1, 'me_PN': 1, 'me_documental': 1, 'me_reconstruida': 1}
+linhas que mudam: 1
+
+-- BR_CVM_011070 2015-09 mensal
+   p_PN: 50.5 -> 10.1
+   me_PN: 1002094225.0 -> 200418845.0
+   me_documental: 1158692254.0 -> 357016874.0
+   me_reconstruida: 1158692254.0 -> 357016874.0
+   preço da classe PN (SGAS4): último negócio 2015-09-17, d 2015-09-30, preço 50.5 -> 10.1, eventos usados (data x razão [classe do registro]) 2015-09-29x5[ON/PNA], primeiro negócio depois da ex 2015-10-15 a 8.0
+shape: (3, 4)
+┌─────────┬────────────────────┬────────────────────┬────────────────────┐
+│ ano_mes ┆ me_documental      ┆ me_documental_q    ┆ mktcap_serie_v2_q  │
+│ ---     ┆ ---                ┆ ---                ┆ ---                │
+│ str     ┆ f64                ┆ f64                ┆ f64                │
+╞═════════╪════════════════════╪════════════════════╪════════════════════╡
+│ 2015-08 ┆ 291827165.38       ┆ 291827165.38       ┆ 291827165.38       │
+│ 2015-09 ┆ 1158692254         ┆ 357016874          ┆ 357016874          │
+│ 2015-10 ┆ 320979843.79999995 ┆ 320979843.79999995 ┆ 320979843.79999995 │
+└─────────┴────────────────────┴────────────────────┴────────────────────┘
+   |ln(me/média geométrica dos vizinhos)|: antes 1.3313 -> depois 0.1540 | melhora
+   série/me: antes 0.3081205322358183 -> depois 1.0
+
+### 2. varredura: evento da mesma espécie entre data_negocio (exclusive) e d (inclusive), preço ainda sem esse evento
+classes nos eventos: [('ON', 432), ('PN', 140), ('PNA', 26), ('PNB', 16), ('PNC', 1), ('UNT', 6)] | classes nos preços: [('ON', 56900), ('PN', 21401), ('PNA', 4917), ('PNB', 3974), ('PNC', 303)]
+pares (linha de preço, evento) com evento da mesma espécie, ou da unit, no intervalo: 1023 | linhas de preço: 841 | por classe do preço e do evento: [('ON', 'ON', 695), ('PN', 'PN', 34), ('PN', 'PNA', 1), ('PNA', 'PNA', 16), ('PNA', 'PNB', 16), ('PNA', 'PNC', 11), ('PNB', 'PNA', 113), ('PNB', 'PNB', 113), ('PNC', 'PNA', 8), ('PNC', 'PNB', 8), ('PNC', 'PNC', 8)]
+pares não cobertos pelo preço: 0
+
+### 3. alertas, limite 2.0
+serie_diverge (mensal), contra _e5ap: antes 924 | _e5aq 923 | somem 1 | novos 0
+  somem: [('BR_CVM_011070', '2015-09', 'mensal')]
+  novos: []
+capitalizacao_referencia (formação), contra _e5ap: antes 85 | _e5aq 85 | somem 0 | novos 0
+  somem: []
+  novos: []
+serie_diverge (mensal), contra _e5am: antes 1445 | _e5aq 923 | somem 532 | novos 10
+capitalizacao_referencia (formação), contra _e5am: antes 131 | _e5aq 85 | somem 47 | novos 1
+[conferir] fim: código 0, pico 0.63 GB (teto 4.0 GB), 1.5 s

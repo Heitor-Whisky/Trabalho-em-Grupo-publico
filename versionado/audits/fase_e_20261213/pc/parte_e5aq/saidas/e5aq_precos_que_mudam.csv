@@ -1,0 +1,2 @@
+company_id,ano_mes,classe,ticker,d,data_negocio,fechamento,fator_antes,fator_depois,eventos_usados,preco_antes,preco_depois,primeiro_negocio_depois_da_ex,primeiro_preco_depois_da_ex
+BR_CVM_011070,2015-09,PN,SGAS4,2015-09-30,2015-09-17,50.5,1.0,5.0,2015-09-29x5[ON/PNA],50.5,10.1,2015-10-15,8.0
