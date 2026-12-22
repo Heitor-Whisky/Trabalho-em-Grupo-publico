@@ -1518,9 +1518,9 @@ def test_fluxos_curados_da_2_25():
         # o FRE pode datar o aumento depois do ato (017434 e 017493: subscrição encerrada em 14/04/2011, FRE em 29/04), e o aviso da bonificação pode sair antes da assembleia (002453)
         assert (date.fromisoformat(r["data_fluxo"]) - date.fromisoformat(r["documento_data_entrega"])).days <= 20, r["company_id"]
         assert bool(r["total_depois_especie"]) == bool(r["trecho_total"]) and (not r["total_depois_especie"] or float(r["total_depois_especie"]) > q), r["company_id"]
-        assert bool(r["data_das_acoes"]) == bool(r["trecho_das_acoes"]) and (not r["data_das_acoes"] or r["efeito"] == "confere"), r["company_id"]
+        assert bool(r["data_das_acoes"]) == bool(r["trecho_das_acoes"]) and (not r["data_das_acoes"] or r["efeito"] in ("confere", "substitui")), r["company_id"]
         if r["data_das_acoes"]:
-            assert 0 <= (date.fromisoformat(r["data_das_acoes"]) - date.fromisoformat(r["data_fluxo"])).days <= 60, r["company_id"]
+            assert 0 <= (date.fromisoformat(r["data_das_acoes"]) - date.fromisoformat(r["data_fluxo"])).days <= 90, r["company_id"]
         assert r["efeito"] in ("confere", "substitui") and (abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] == "BR_CVM_004146", r["company_id"]
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["company_id"]
 

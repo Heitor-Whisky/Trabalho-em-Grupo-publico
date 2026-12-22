@@ -571,7 +571,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 elif r["efeito"] == "nao_ocorreu":          # o documento prova que o FRE registrou ação que não foi emitida nem cancelada: o movimento sai em toda data
                     fc_nao.setdefault(ch_, []).append((float(r["delta_fre"]), ent_))
                 else:
-                    fc_sub.append((*ch_, float(r["quantidade_documento_especie"]), ent_))
+                    fc_sub.append((*ch_, float(r["quantidade_documento_especie"]), ent_, date.fromisoformat(r["data_das_acoes"]) if r.get("data_das_acoes") else max(ch_[2], ent_)))
         # marketdata ("cancelamentos_curados" na configuração; fase E, E5ad): atos e FRE lidos que provam o cancelamento de ações em tesouraria seguido de recompra
         CANCELADOS = {}
         if _cm.TESOURARIA_SEM_O_CANCELADO:
@@ -605,9 +605,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     if dsub:
                         substituir.add((r["company_id"], r["especie"], date.fromisoformat(dsub)))
                 documentados.append((r["company_id"], date.fromisoformat(r["data"]), r["especie"], float(r["delta"]), date.fromisoformat(r["comprovado_em"])))
-        for (cid_, esp_, dt_, q_, ent_) in fc_sub:
+        for (cid_, esp_, dt_, q_, ent_, das_) in fc_sub:
             substituir.add((cid_, esp_, dt_))
-            documentados.append((cid_, max(dt_, ent_), esp_, q_, ent_))
+            documentados.append((cid_, das_, esp_, q_, ent_))
         for (cid_, dt_, esp_, dl_, pv_) in documentados:
             fluxos.setdefault(cid_, []).append((dt_, esp_, dl_, pv_))
         for r in fl.iter_rows(named=True):
