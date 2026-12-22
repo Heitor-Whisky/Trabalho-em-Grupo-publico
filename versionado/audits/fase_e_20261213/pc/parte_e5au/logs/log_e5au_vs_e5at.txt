@@ -1,0 +1,261 @@
+comparação e5au_vs_e5at | janelas esperadas: [('BR_CVM_021636', 'mensal', '2020-03', '2020-05'), ('BR_CVM_021636', 'dezembro_formacao', '2019-12', '2019-12'), ('BR_CVM_016705', 'mensal', '2023-10', '2023-12'), ('BR_CVM_016705', 'dezembro_formacao', '2023-12', '2023-12')]
+### 1. tabelas
+  dados/acoes_docs_arquivados.parquet: DIFERE (linhas 3793 -> 3795, colunas iguais True)
+  dados/acoes_docs_emitidas.parquet: DIFERE (linhas 85092 -> 85094, colunas iguais True)
+  dados/acoes_docs_emitidas_temporal.parquet: DIFERE (linhas 85611 -> 85614, colunas iguais True)
+  dados/acoes_docs_fre_desmentido_so_pela_principal.parquet: DIFERE (linhas 32577 -> 32578, colunas iguais True)
+  dados/acoes_docs_fre_mantido_so_pela_principal.parquet: DIFERE (linhas 32489 -> 32490, colunas iguais True)
+  dados/cadeia_entradas_curados.parquet: DIFERE (linhas 72 -> 74, colunas iguais True)
+  dados/cadeia_entradas_descartes.parquet: DIFERE (61 linhas)
+  dados/capitalizacao_documental.parquet: DIFERE (64715 linhas)
+  dados/reconciliacao_quantidades.parquet: DIFERE (linhas 81122 -> 81125, colunas iguais True)
+
+### 2. capitalizacao_documental: linhas 64715 64715 | colunas iguais: True
+colunas com célula diferente: {'leitura_descartada_data_prova': 4, 'leitura_descartada_prova_posterior': 1, 'recon_anterior_PN': 2, 'recon_categoria_PN': 2, 'recon_seguinte_PN': 2, 'estado_PN': 1, 'circ_PN': 3, 'q_PN': 6, 'q_PNA': 4, 'q_PNB': 1, 'q_PNC': 1, 'q_PND': 1, 'q_PN_total': 3, 'me_PN': 6, 'p_PNA': 4, 'me_PNA': 4, 'me_PNB': 1, 'me_PNC': 1, 'me_PND': 1, 'me_documental': 6, 'me_reconstruida': 6, 'quantidade_comprovada_completa': 1, 'classe_sem_preco_valida': 3, 'tem_documento': 1, 'idade_doc_max_dias': 2, 'tesouraria_publicada_PN': 1, 'tesouraria_sem_incerteza_conhecida_PN': 1, 'tesouraria_sem_incerteza_conhecida': 1, 'recon_status_PN': 2, 'sem_tes_PN': 1, 'emitidas_PN': 3, 'tes_PN': 1, 'circ_reconstruida_PN': 3, 'doc_PN': 2, 'versao_PN': 2, 'ref_PN': 2, 'ref_efetiva_PN': 2, 'pub_PN': 2, 'utilizavel_desde_PN': 2, 'idade_PN': 2, 'n_conversoes_desfeitas_PN': 1, 'preco_da_unica_preferencial_negociada': 4, 'estimada_PNA': 3}
+linhas que mudam: 8 | mudam valor ( me_documental, q_PN, q_PNA, p_PNA, me_PNA, estimada_PNA, q_PNB, q_PNC, q_PND, emitidas_PN, tes_PN ): 6 | só marcas ou colunas de apoio: 2
+mudam valor dentro da janela esperada: 6 | FORA da janela: 0
+só marca, por companhia: [('BR_CVM_016705', 2)]
+colunas que mudam nas linhas só de marca: {'leitura_descartada_data_prova': 2, 'leitura_descartada_prova_posterior': 1}
+
+-- BR_CVM_016705 2023-10 mensal (esperada): me_documental 4746863100.0 -> 9477466200.0 (+99.6575%) | série 9477466200.0
+    leitura_descartada_data_prova: 2024-07-09 -> 2024-04-09
+    recon_anterior_PN: False -> True
+    recon_categoria_PN: divergencia -> concordancia_positiva
+    recon_seguinte_PN: False -> True
+    circ_PN: 200000.0 -> 116574000.0
+    q_PN: 200000.0 -> 116574000.0
+    q_PN_total: 200000.0 -> 116574000.0
+    me_PN: 8130000.0 -> 4738733100.0
+    me_reconstruida: 4746863100.0 -> 9477466200.0
+    idade_doc_max_dias: 231 -> 126
+    recon_status_PN: nao_reconciliada -> reconciliada
+    emitidas_PN: 200000.0 -> 116574000.0
+    circ_reconstruida_PN: 200000.0 -> 116574000.0
+    doc_PN: 124153 -> 128640
+    versao_PN: 2 -> 3
+    ref_PN: 2023-03-14 -> 2023-06-27
+    ref_efetiva_PN: 2023-03-14 -> 2023-06-27
+    pub_PN: 2023-03-14 -> 2023-06-27
+    utilizavel_desde_PN: 2023-03-14 -> 2023-06-27
+    idade_PN: 231 -> 126
+
+-- BR_CVM_016705 2023-11 mensal (esperada): me_documental 4759708240.0 -> 9503112480.0 (+99.6575%) | série 9503112480.0
+    leitura_descartada_data_prova: 2024-07-09 -> 2024-04-09
+    recon_anterior_PN: False -> True
+    recon_categoria_PN: divergencia -> concordancia_positiva
+    recon_seguinte_PN: False -> True
+    circ_PN: 200000.0 -> 116574000.0
+    q_PN: 200000.0 -> 116574000.0
+    q_PN_total: 200000.0 -> 116574000.0
+    me_PN: 8152000.0 -> 4751556240.0
+    me_reconstruida: 4759708240.0 -> 9503112480.0
+    idade_doc_max_dias: 261 -> 156
+    recon_status_PN: nao_reconciliada -> reconciliada
+    emitidas_PN: 200000.0 -> 116574000.0
+    circ_reconstruida_PN: 200000.0 -> 116574000.0
+    doc_PN: 124153 -> 128640
+    versao_PN: 2 -> 3
+    ref_PN: 2023-03-14 -> 2023-06-27
+    ref_efetiva_PN: 2023-03-14 -> 2023-06-27
+    pub_PN: 2023-03-14 -> 2023-06-27
+    utilizavel_desde_PN: 2023-03-14 -> 2023-06-27
+    idade_PN: 261 -> 156
+
+-- BR_CVM_021636 2019-12 dezembro_formacao (esperada): me_documental None -> 201504921.35999998 | série 201505767.19171193
+    estado_PN: indeterminado -> positivo
+    circ_PN: None -> 8739500.0
+    q_PN: None -> 0.0
+    q_PNA: None -> 8739500.0
+    q_PNB: None -> 0.0
+    q_PNC: None -> 0.0
+    q_PND: None -> 0.0
+    q_PN_total: None -> 8739500.0
+    me_PN: None -> 0.0
+    p_PNA: None -> 3.66
+    me_PNA: None -> 31986570.0
+    me_PNB: None -> 0.0
+    me_PNC: None -> 0.0
+    me_PND: None -> 0.0
+    me_reconstruida: None -> 201504921.35999998
+    quantidade_comprovada_completa: False -> True
+    tem_documento: False -> True
+    tesouraria_publicada_PN: None -> True
+    tesouraria_sem_incerteza_conhecida_PN: None -> True
+    tesouraria_sem_incerteza_conhecida: False -> True
+    sem_tes_PN: None -> False
+    emitidas_PN: None -> 8739500.0
+    tes_PN: None -> 0.0
+    circ_reconstruida_PN: None -> 8739500.0
+    n_conversoes_desfeitas_PN: 0 -> 1
+    preco_da_unica_preferencial_negociada: None -> True
+
+-- BR_CVM_021636 2020-03 mensal (esperada): me_documental 160238816.8 -> 149227046.8 (-6.8721%) | série 149227046.8
+    q_PN: 1627706.0 -> 0.0
+    q_PNA: 8739500.0 -> 10367206.0
+    me_PN: 4280866.78 -> 0.0
+    p_PNA: None -> 2.63
+    me_PNA: 33996655.0 -> 27265751.779999997
+    me_reconstruida: 160238816.8 -> 149227046.8
+    classe_sem_preco_valida: True -> False
+    preco_da_unica_preferencial_negociada: None -> True
+    estimada_PNA: True -> None
+
+-- BR_CVM_021636 2020-04 mensal (esperada): me_documental 110571803.76 -> 103929783.76 (-6.0070%) | série 103929783.76
+    q_PN: 1627706.0 -> 0.0
+    q_PNA: 8739500.0 -> 10367206.0
+    me_PN: 3125195.52 -> 0.0
+    p_PNA: None -> 1.92
+    me_PNA: 23421860.0 -> 19905035.52
+    me_reconstruida: 110571803.76 -> 103929783.76
+    classe_sem_preco_valida: True -> False
+    preco_da_unica_preferencial_negociada: None -> True
+    estimada_PNA: True -> None
+
+-- BR_CVM_021636 2020-05 mensal (esperada): me_documental 101621343.32000001 -> 96202853.32 (-5.3320%) | série 96202853.32
+    q_PN: 1627706.0 -> 0.0
+    q_PNA: 8739500.0 -> 10367206.0
+    me_PN: 2994979.04 -> 0.0
+    p_PNA: None -> 1.84
+    me_PNA: 21499170.0 -> 19075659.04
+    me_reconstruida: 101621343.32 -> 96202853.32
+    classe_sem_preco_valida: True -> False
+    preco_da_unica_preferencial_negociada: None -> True
+    estimada_PNA: True -> None
+
+### 3. NA
+NA novas: 0
+shape: (0, 6)
+┌────────────┬─────────┬────────────┬───────────────┬─────────────────┬───────────────────┐
+│ company_id ┆ ano_mes ┆ finalidade ┆ me_documental ┆ causa_sem_valor ┆ causa_sem_valor_t │
+│ ---        ┆ ---     ┆ ---        ┆ ---           ┆ ---             ┆ ---               │
+│ str        ┆ str     ┆ str        ┆ f64           ┆ str             ┆ str               │
+╞════════════╪═════════╪════════════╪═══════════════╪═════════════════╪═══════════════════╡
+└────────────┴─────────┴────────────┴───────────────┴─────────────────┴───────────────────┘
+NA que somem: 1
+shape: (1, 5)
+┌───────────────┬─────────┬───────────────────┬─────────────────┬────────────────────┐
+│ company_id    ┆ ano_mes ┆ finalidade        ┆ causa_sem_valor ┆ me_documental_t    │
+│ ---           ┆ ---     ┆ ---               ┆ ---             ┆ ---                │
+│ str           ┆ str     ┆ str               ┆ str             ┆ f64                │
+╞═══════════════╪═════════╪═══════════════════╪═════════════════╪════════════════════╡
+│ BR_CVM_021636 ┆ 2019-12 ┆ dezembro_formacao ┆ null            ┆ 201504921.35999998 │
+└───────────────┴─────────┴───────────────────┴─────────────────┴────────────────────┘
+
+### 4. alertas, limite 2.0
+mensal: _base 919 | _e5au 919 | somem [] | novos []
+formação: _base 83 | _e5au 83 | somem [] | novos []
+
+### 5. leitura_descartada_data_prova nova ou mudada
+linhas: 4 | antes com marca: 32 | depois: 31
+  BR_CVM_016705 2023-10 mensal a=2023-10-31: 2024-07-09 -> 2024-04-09 | posterior True -> True | descartes com essa prova: [('E5as_016705_130588_PN', '2023-08-21', '2024-04-09'), ('E5as_016705_133130_PN', '2023-08-21', '2024-04-09'), ('E5as_016705_133131_PN', '2023-12-15', '2024-04-09')] | entre a entrega e a prova: sim
+  BR_CVM_016705 2023-11 mensal a=2023-11-30: 2024-07-09 -> 2024-04-09 | posterior True -> True | descartes com essa prova: [('E5as_016705_130588_PN', '2023-08-21', '2024-04-09'), ('E5as_016705_133130_PN', '2023-08-21', '2024-04-09'), ('E5as_016705_133131_PN', '2023-12-15', '2024-04-09')] | entre a entrega e a prova: sim
+  BR_CVM_016705 2023-12 dezembro_formacao a=2024-06-30: 2024-07-11 -> None | posterior True -> False | descartes com essa prova: [] | entre a entrega e a prova: NÃO
+  BR_CVM_016705 2023-12 mensal a=2023-12-31: 2024-07-11 -> 2024-04-09 | posterior True -> True | descartes com essa prova: [('E5as_016705_130588_PN', '2023-08-21', '2024-04-09'), ('E5as_016705_133130_PN', '2023-08-21', '2024-04-09'), ('E5as_016705_133131_PN', '2023-12-15', '2024-04-09')] | entre a entrega e a prova: sim
+marcas fora do intervalo: 0
+
+por descarte só da tesouraria: linhas da _base que usavam o documento (tes_doc_<espécie>) e linhas marcadas com a prova dele na _e5au
+  E5as_004537_94518_ON (entrega 2020-06-30, prova 2020-07-09): usavam 0 linha(s) (0 com a antes da prova) [] | marcadas 1 [('2020-06', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: ['2020-06 men']
+  E5as_004537_94518_PN (entrega 2020-06-30, prova 2020-07-09): usavam 0 linha(s) (0 com a antes da prova) [] | marcadas 1 [('2020-06', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: ['2020-06 men']
+  E5as_005380_147301_ON (entrega 2025-05-09, prova 2025-06-02): usavam 0 linha(s) (0 com a antes da prova) [] | marcadas 1 [('2025-05', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: ['2025-05 men']
+  E5as_005380_147301_PN (entrega 2025-05-09, prova 2025-06-02): usavam 0 linha(s) (0 com a antes da prova) [] | marcadas 1 [('2025-05', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: ['2025-05 men']
+  E5as_016705_130588_PN (entrega 2023-08-21, prova 2024-04-09): usavam 0 linha(s) (0 com a antes da prova) [] | marcadas 3 [('2023-10', 'men'), ('2023-11', 'men'), ('2023-12', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: ['2023-10 men', '2023-11 men', '2023-12 men']
+  E5as_016705_133130_PN (entrega 2023-08-21, prova 2024-04-09): usavam 0 linha(s) (0 com a antes da prova) [] | marcadas 3 [('2023-10', 'men'), ('2023-11', 'men'), ('2023-12', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: ['2023-10 men', '2023-11 men', '2023-12 men']
+  E5as_016705_133131_PN (entrega 2023-12-15, prova 2024-04-09): usavam 0 linha(s) (0 com a antes da prova) [] | marcadas 3 [('2023-10', 'men'), ('2023-11', 'men'), ('2023-12', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: ['2023-10 men', '2023-11 men', '2023-12 men']
+  E5as_021180_130043_ON (entrega 2023-08-10, prova 2023-11-16): usavam 0 linha(s) (0 com a antes da prova) [] | marcadas 3 [('2023-08', 'men'), ('2023-09', 'men'), ('2023-10', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: ['2023-08 men', '2023-09 men', '2023-10 men']
+  E5as_022055_139652_ON (entrega 2024-07-15, prova 2024-09-09): usavam 0 linha(s) (0 com a antes da prova) [] | marcadas 2 [('2024-07', 'men'), ('2024-08', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: ['2024-07 men', '2024-08 men']
+  E5as_025100_124165_ON (entrega 2023-03-14, prova 2023-09-14): usavam 0 linha(s) (0 com a antes da prova) [] | marcadas 3 [('2022-12', 'dez'), ('2023-03', 'men'), ('2023-04', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: ['2022-12 dez', '2023-03 men', '2023-04 men']
+  E5as_025232_110184_ON (entrega 2021-11-16, prova 2021-12-07): usavam 0 linha(s) (0 com a antes da prova) [] | marcadas 1 [('2021-11', 'men')] | usavam antes da prova e não marcadas: [] | marcadas sem usar: ['2021-11 men']
+
+### 6. conversões desfeitas
+colunas na _e5au: ['n_conversoes_desfeitas_ON', 'n_conversoes_desfeitas_PN'] | na _base: ['n_conversoes_desfeitas_ON', 'n_conversoes_desfeitas_PN']
+linhas com conversão desfeita: 1 | por companhia: [('BR_CVM_021636', 1)]
+  BR_CVM_021636 2019-12 dezembro_formacao: me None -> 201504921.35999998 | emitidas ON 32980224.0 -> 32980224.0, PN None -> 8739500.0 | q ON 32980224.0 -> 32980224.0, PN None -> 0.0 | desfeitas [1, 1] | causa None -> None | conversões curadas [('ON', 'PNA', '2020-03-24', '1.0', '1627706')]
+
+### 7. 016705 10 a 12/2023, 021636 12/2019 a 05/2020, 022055 08/2024
+  BR_CVM_016705 2023-10 mensal: me 4746863100.0 -> 9477466200.0 | série 9477466200.0 | causa None -> None
+     ON: emitidas 116574000.0 (ITR 130588 v1, entrega 2023-08-21) -> 116574000.0 (ITR 130588 v1, entrega 2023-08-21) | tes 0.0 (doc 130588) -> 0.0 (doc 130588) | q 116574000.0 -> 116574000.0
+     PN: emitidas 200000.0 (FRE 124153 v2, entrega 2023-03-14) -> 116574000.0 (FRE 128640 v3, entrega 2023-06-27) | tes 0.0 (doc 130585) -> 0.0 (doc 130585) | q 200000.0 -> 116574000.0
+  BR_CVM_016705 2023-11 mensal: me 4759708240.0 -> 9503112480.0 | série 9503112480.0 | causa None -> None
+     ON: emitidas 116574000.0 (ITR 130588 v1, entrega 2023-08-21) -> 116574000.0 (ITR 130588 v1, entrega 2023-08-21) | tes 0.0 (doc 130588) -> 0.0 (doc 130588) | q 116574000.0 -> 116574000.0
+     PN: emitidas 200000.0 (FRE 124153 v2, entrega 2023-03-14) -> 116574000.0 (FRE 128640 v3, entrega 2023-06-27) | tes 0.0 (doc 130585) -> 0.0 (doc 130585) | q 200000.0 -> 116574000.0
+  BR_CVM_016705 2023-12 dezembro_formacao: me 9503112480.0 -> 9503112480.0 | série 9503112480.0 | causa None -> None
+     ON: emitidas 116574000.0 (ITR 133131 v1, entrega 2023-12-15) -> 116574000.0 (ITR 133131 v1, entrega 2023-12-15) | tes 0.0 (doc 133131) -> 0.0 (doc 133131) | q 116574000.0 -> 116574000.0
+     PN: emitidas 116574000.0 (ITR 133131 v1, entrega 2023-12-15) -> 116574000.0 (ITR 133131 v1, entrega 2023-12-15) | tes 0.0 (doc 138084) -> 0.0 (doc 138084) | q 116574000.0 -> 116574000.0
+  BR_CVM_016705 2023-12 mensal: me 9503112480.0 -> 9503112480.0 | série 9503112480.0 | causa None -> None
+     ON: emitidas 116574000.0 (ITR 133131 v1, entrega 2023-12-15) -> 116574000.0 (ITR 133131 v1, entrega 2023-12-15) | tes 0.0 (doc 133131) -> 0.0 (doc 133131) | q 116574000.0 -> 116574000.0
+     PN: emitidas 116574000.0 (ITR 133131 v1, entrega 2023-12-15) -> 116574000.0 (ITR 133131 v1, entrega 2023-12-15) | tes 0.0 (doc 133129) -> 0.0 (doc 133129) | q 116574000.0 -> 116574000.0
+  BR_CVM_021636 2019-12 dezembro_formacao: me None -> 201504921.35999998 | série 201505767.19171193 | causa None -> None
+     PNA: q None -> 8739500.0 | p None -> 3.66 | estimada None -> None | q_PN None -> 0.0
+     ON: emitidas 32980224.0 (ITR 94407 v1, entrega 2020-06-29) -> 32980224.0 (ITR 94407 v1, entrega 2020-06-29) | tes 0.0 (doc 94407) -> 0.0 (doc 94407) | q 32980224.0 -> 32980224.0
+     PN: emitidas None (ITR 94407 v1, entrega 2020-06-29) -> 8739500.0 (ITR 94407 v1, entrega 2020-06-29) | tes None (doc 94407) -> 0.0 (doc 94407) | q None -> 0.0
+  BR_CVM_021636 2019-12 mensal: me 201504921.35999998 -> 201504921.35999998 | série 201505767.19171193 | causa None -> None
+     PNA: q 8739500.0 -> 8739500.0 | p 3.66 -> 3.66 | estimada None -> None | q_PN 0.0 -> 0.0
+     ON: emitidas 32980224.0 (FRE 77949 v4, entrega 2018-09-27) -> 32980224.0 (FRE 77949 v4, entrega 2018-09-27) | tes 0.0 (doc 72798) -> 0.0 (doc 72798) | q 32980224.0 -> 32980224.0
+     PN: emitidas 8739500.0 (FRE 77949 v4, entrega 2018-09-27) -> 8739500.0 (FRE 77949 v4, entrega 2018-09-27) | tes 0.0 (doc 72798) -> 0.0 (doc 72798) | q 0.0 -> 0.0
+  BR_CVM_021636 2020-01 mensal: me 191841767.60000002 -> 191841767.60000002 | série 191842605.73100537 | causa None -> None
+     PNA: q 8739500.0 -> 8739500.0 | p 3.46 -> 3.46 | estimada None -> None | q_PN 0.0 -> 0.0
+     ON: emitidas 32980224.0 (FRE 77949 v4, entrega 2018-09-27) -> 32980224.0 (FRE 77949 v4, entrega 2018-09-27) | tes 0.0 (doc 72798) -> 0.0 (doc 72798) | q 32980224.0 -> 32980224.0
+     PN: emitidas 8739500.0 (FRE 77949 v4, entrega 2018-09-27) -> 8739500.0 (FRE 77949 v4, entrega 2018-09-27) | tes 0.0 (doc 72798) -> 0.0 (doc 72798) | q 0.0 -> 0.0
+  BR_CVM_021636 2020-02 mensal: me 186708450.2 -> 186708450.2 | série 186709423.48875913 | causa None -> None
+     PNA: q 8739500.0 -> 8739500.0 | p 3.25 -> 3.25 | estimada None -> None | q_PN 0.0 -> 0.0
+     ON: emitidas 32980224.0 (FRE 77949 v4, entrega 2018-09-27) -> 32980224.0 (FRE 77949 v4, entrega 2018-09-27) | tes 0.0 (doc 72798) -> 0.0 (doc 72798) | q 32980224.0 -> 32980224.0
+     PN: emitidas 8739500.0 (FRE 77949 v4, entrega 2018-09-27) -> 8739500.0 (FRE 77949 v4, entrega 2018-09-27) | tes 0.0 (doc 72798) -> 0.0 (doc 72798) | q 0.0 -> 0.0
+  BR_CVM_021636 2020-03 mensal: me 160238816.8 -> 149227046.8 | série 149227046.8 | causa None -> None
+     PNA: q 8739500.0 -> 10367206.0 | p None -> 2.63 | estimada True -> None | q_PN 1627706.0 -> 0.0
+     ON: emitidas 31352518.0 (FRE 77949 v4, entrega 2018-09-27) -> 31352518.0 (FRE 77949 v4, entrega 2018-09-27) | tes 0.0 (doc 72798) -> 0.0 (doc 72798) | q 31352518.0 -> 31352518.0
+     PN: emitidas 10367206.0 (FRE 77949 v4, entrega 2018-09-27) -> 10367206.0 (FRE 77949 v4, entrega 2018-09-27) | tes 0.0 (doc 72798) -> 0.0 (doc 72798) | q 1627706.0 -> 0.0
+  BR_CVM_021636 2020-04 mensal: me 110571803.76 -> 103929783.76 | série 103929783.76 | causa None -> None
+     PNA: q 8739500.0 -> 10367206.0 | p None -> 1.92 | estimada True -> None | q_PN 1627706.0 -> 0.0
+     ON: emitidas 31352518.0 (FRE 77949 v4, entrega 2018-09-27) -> 31352518.0 (FRE 77949 v4, entrega 2018-09-27) | tes 0.0 (doc 72798) -> 0.0 (doc 72798) | q 31352518.0 -> 31352518.0
+     PN: emitidas 10367206.0 (FRE 77949 v4, entrega 2018-09-27) -> 10367206.0 (FRE 77949 v4, entrega 2018-09-27) | tes 0.0 (doc 72798) -> 0.0 (doc 72798) | q 1627706.0 -> 0.0
+  BR_CVM_021636 2020-05 mensal: me 101621343.32000001 -> 96202853.32 | série 96202853.32 | causa None -> None
+     PNA: q 8739500.0 -> 10367206.0 | p None -> 1.84 | estimada True -> None | q_PN 1627706.0 -> 0.0
+     ON: emitidas 31352518.0 (FRE 77949 v4, entrega 2018-09-27) -> 31352518.0 (FRE 77949 v4, entrega 2018-09-27) | tes 0.0 (doc 72798) -> 0.0 (doc 72798) | q 31352518.0 -> 31352518.0
+     PN: emitidas 10367206.0 (FRE 77949 v4, entrega 2018-09-27) -> 10367206.0 (FRE 77949 v4, entrega 2018-09-27) | tes 0.0 (doc 72798) -> 0.0 (doc 72798) | q 1627706.0 -> 0.0
+  BR_CVM_021636 2020-06 mensal: me 137389163.02 -> 137389163.02 | série 137389163.02 | causa None -> None
+     PNA: q 10367206.0 -> 10367206.0 | p 2.97 -> 2.97 | estimada None -> None | q_PN 0.0 -> 0.0
+     ON: emitidas 31352518.0 (ITR 94407 v1, entrega 2020-06-29) -> 31352518.0 (ITR 94407 v1, entrega 2020-06-29) | tes 0.0 (doc 94407) -> 0.0 (doc 94407) | q 31352518.0 -> 31352518.0
+     PN: emitidas 10367206.0 (ITR 94407 v1, entrega 2020-06-29) -> 10367206.0 (ITR 94407 v1, entrega 2020-06-29) | tes 0.0 (doc 94407) -> 0.0 (doc 94407) | q 0.0 -> 0.0
+  BR_CVM_022055 2024-07 mensal: me 98679718.08 -> 98679718.08 | série 98679718.5408 | causa None -> None
+     ON: emitidas 68568582.0 (FRE 139689 v2, entrega 2024-07-17) -> 68568582.0 (FRE 139689 v2, entrega 2024-07-17) | tes 41000.0 (doc 135845) -> 41000.0 (doc 135845) | q 68527582.0 -> 68527582.0
+     PN: emitidas 0.0 (FRE 139689 v2, entrega 2024-07-17) -> 0.0 (FRE 139689 v2, entrega 2024-07-17) | tes 0.0 (doc 139652) -> 0.0 (doc 139652) | q 0.0 -> 0.0
+  BR_CVM_022055 2024-08 mensal: me 600695600.31 -> 600695600.31 | série 80177271.3144 | causa None -> None
+     ON: emitidas 513456043.0 (FRE 140567 v3, entrega 2024-08-08) -> 513456043.0 (FRE 140567 v3, entrega 2024-08-08) | tes 41000.0 (doc 135845) -> 41000.0 (doc 135845) | q 513415043.0 -> 513415043.0
+     PN: emitidas 0.0 (FRE 140567 v3, entrega 2024-08-08) -> 0.0 (FRE 140567 v3, entrega 2024-08-08) | tes 0.0 (doc 139652) -> 0.0 (doc 139652) | q 0.0 -> 0.0
+  BR_CVM_022055 2024-09 mensal: me 539085795.15 -> 539085795.15 | série 361382700.0 | causa None -> None
+     ON: emitidas 513456043.0 (FRE 140567 v3, entrega 2024-08-08) -> 513456043.0 (FRE 140567 v3, entrega 2024-08-08) | tes 41000.0 (doc 141728) -> 41000.0 (doc 141728) | q 513415043.0 -> 513415043.0
+     PN: emitidas 0.0 (FRE 140567 v3, entrega 2024-08-08) -> 0.0 (FRE 140567 v3, entrega 2024-08-08) | tes 0.0 (doc 141728) -> 0.0 (doc 141728) | q 0.0 -> 0.0
+  BR_CVM_022799 2013-08 mensal: me 139088995.4 -> 139088995.4 | série 139088995.4 | causa None -> None
+     ON: emitidas 11787203.0 (ATA 392202 v1, entrega 2013-08-30) -> 11787203.0 (ATA 392202 v1, entrega 2013-08-30) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 29549 v2, entrega 2013-06-25) -> 0.0 (FRE 29549 v2, entrega 2013-06-25) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2013-09 mensal: me 136731554.79999998 -> 136731554.79999998 | série 136731554.79999998 | causa None -> None
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2013-10 mensal: me 119993726.53999999 -> 119993726.53999999 | série 119993726.53999999 | causa None -> None
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2013-11 mensal: me 132488161.72 -> 132488161.72 | série 132488161.72 | causa None -> None
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2013-12 dezembro_formacao: me 132606033.75 -> 132606033.75 | série 132606033.75 | causa None -> None
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc 39241) -> 0.0 (doc 39241) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2013-12 mensal: me 132606033.75 -> 132606033.75 | série 132606033.75 | causa None -> None
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2014-01 mensal: me 122586911.2 -> 122586911.2 | série 122586911.2 | causa None -> None
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2014-02 mensal: me 111978428.5 -> 111978428.5 | série 122586911.2 | causa None -> None
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2014-03 mensal: me 95240600.24 -> 95240600.24 | série 95240600.24 | causa None -> None
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2014-04 mensal: me 94179751.97 -> 94179751.97 | série 94179751.97 | causa None -> None
+     ON: emitidas 11787203.0 (FRE 31541 v4, entrega 2013-09-23) -> 11787203.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 31541 v4, entrega 2013-09-23) -> 0.0 (FRE 31541 v4, entrega 2013-09-23) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+  BR_CVM_022799 2014-05 mensal: me 85457221.75 -> 85457221.75 | série 85457221.75 | causa None -> None
+     ON: emitidas 11787203.0 (FRE 38413 v1, entrega 2014-05-29) -> 11787203.0 (FRE 38413 v1, entrega 2014-05-29) | tes 0.0 (doc None) -> 0.0 (doc None) | q 11787203.0 -> 11787203.0
+     PN: emitidas 0.0 (FRE 38413 v1, entrega 2014-05-29) -> 0.0 (FRE 38413 v1, entrega 2014-05-29) | tes 0.0 (doc None) -> 0.0 (doc None) | q 0.0 -> 0.0
+[conferir] fim: código 0, pico 0.68 GB (teto 4.0 GB), 1.8 s

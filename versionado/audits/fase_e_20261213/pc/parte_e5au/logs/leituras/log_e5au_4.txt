@@ -1,0 +1,54 @@
+estados que valem no corte 2023-10-31 : 21
+saem antes da triagem (registro, não pela triagem): []
+shape: (21, 14)
+┌──────────┬────────┬────────┬────────────┬──────────────────┬────────────┬───────────┬───────────────────────────────┬────────────────────┬───────────────────┬──────────────────┬──────────────┬────────────┬──────────────────┐
+│ tipo_doc ┆ doc_id ┆ versao ┆ data_ref   ┆ data_ref_efetiva ┆ data_pub   ┆ emitidas  ┆ descartado_por_inconsistencia ┆ evidencia_exclusao ┆ ln_razao_anterior ┆ ln_razao_proximo ┆ estado_desde ┆ estado_ate ┆ estado_emitidas  │
+│ ---      ┆ ---    ┆ ---    ┆ ---        ┆ ---              ┆ ---        ┆ ---       ┆ ---                           ┆ ---                ┆ ---               ┆ ---              ┆ ---          ┆ ---        ┆ ---              │
+│ str      ┆ str    ┆ i64    ┆ date       ┆ date             ┆ date       ┆ f64       ┆ bool                          ┆ str                ┆ f64               ┆ f64              ┆ date         ┆ date       ┆ str              │
+╞══════════╪════════╪════════╪════════════╪══════════════════╪════════════╪═══════════╪═══════════════════════════════╪════════════════════╪═══════════════════╪══════════════════╪══════════════╪════════════╪══════════════════╡
+│ FRE      ┆ 3751   ┆ 2      ┆ 2010-12-09 ┆ 2010-12-09       ┆ 2010-12-09 ┆ 0.0       ┆ false                         ┆ nenhuma            ┆ null              ┆ null             ┆ 2010-12-31   ┆ null       ┆ zero_documentado │
+│ FRE      ┆ 16722  ┆ 3      ┆ 2012-05-03 ┆ 2012-05-03       ┆ 2012-05-03 ┆ 0.0       ┆ false                         ┆ nenhuma            ┆ null              ┆ null             ┆ 2012-05-31   ┆ null       ┆ zero_documentado │
+│ FRE      ┆ 23179  ┆ 2      ┆ 2012-12-13 ┆ 2012-12-13       ┆ 2012-12-13 ┆ 0.0       ┆ false                         ┆ nenhuma            ┆ null              ┆ null             ┆ 2012-12-31   ┆ null       ┆ zero_documentado │
+│ FRE      ┆ 28359  ┆ 3      ┆ 2013-05-28 ┆ 2013-05-28       ┆ 2013-05-28 ┆ 0.0       ┆ false                         ┆ nenhuma            ┆ null              ┆ null             ┆ 2013-05-31   ┆ null       ┆ zero_documentado │
+│ ITR      ┆ 93684  ┆ 1      ┆ 2020-03-31 ┆ 2020-03-31       ┆ 2020-06-01 ┆ 0.0       ┆ false                         ┆ nenhuma            ┆ null              ┆ null             ┆ 2020-06-30   ┆ null       ┆ zero_documentado │
+│ ITR      ┆ 96238  ┆ 1      ┆ 2020-06-30 ┆ 2020-06-30       ┆ 2020-08-17 ┆ 0.0       ┆ false                         ┆ nenhuma            ┆ null              ┆ null             ┆ 2020-08-31   ┆ null       ┆ zero_documentado │
+│ ITR      ┆ 98557  ┆ 1      ┆ 2020-09-30 ┆ 2020-09-30       ┆ 2020-11-13 ┆ 0.0       ┆ false                         ┆ nenhuma            ┆ null              ┆ null             ┆ 2020-11-30   ┆ null       ┆ zero_documentado │
+│ DFP      ┆ 100613 ┆ 1      ┆ 2020-12-31 ┆ 2020-12-31       ┆ 2021-03-03 ┆ 0.0       ┆ false                         ┆ nenhuma            ┆ null              ┆ null             ┆ 2021-03-31   ┆ null       ┆ zero_documentado │
+│ ITR      ┆ 104235 ┆ 1      ┆ 2021-03-31 ┆ 2021-03-31       ┆ 2021-05-14 ┆ 0.0       ┆ false                         ┆ nenhuma            ┆ null              ┆ null             ┆ 2021-05-31   ┆ null       ┆ zero_documentado │
+│ ITR      ┆ 107900 ┆ 1      ┆ 2021-06-30 ┆ 2021-06-30       ┆ 2021-08-13 ┆ 0.0       ┆ false                         ┆ nenhuma            ┆ null              ┆ null             ┆ 2021-08-31   ┆ null       ┆ zero_documentado │
+│ ITR      ┆ 110068 ┆ 1      ┆ 2021-09-30 ┆ 2021-09-30       ┆ 2021-11-12 ┆ 0.0       ┆ false                         ┆ nenhuma            ┆ null              ┆ null             ┆ 2021-11-30   ┆ null       ┆ zero_documentado │
+│ FRE      ┆ 111689 ┆ 2      ┆ 2022-02-10 ┆ 2022-02-10       ┆ 2022-02-10 ┆ 200000.0  ┆ false                         ┆ nenhuma            ┆ null              ┆ 0.0              ┆ 2022-02-28   ┆ null       ┆ positivo         │
+│ DFP      ┆ 113301 ┆ 1      ┆ 2021-12-31 ┆ 2021-12-31       ┆ 2022-03-30 ┆ 0.0       ┆ false                         ┆ nenhuma            ┆ null              ┆ null             ┆ 2022-03-31   ┆ null       ┆ zero_documentado │
+│ ITR      ┆ 115532 ┆ 1      ┆ 2022-03-31 ┆ 2022-03-31       ┆ 2022-05-18 ┆ 200000.0  ┆ false                         ┆ nenhuma            ┆ 0.0               ┆ 0.0              ┆ 2022-05-31   ┆ null       ┆ positivo         │
+│ ITR      ┆ 120497 ┆ 1      ┆ 2022-06-30 ┆ 2022-06-30       ┆ 2022-09-08 ┆ 200000.0  ┆ false                         ┆ nenhuma            ┆ 0.0               ┆ -1.017619        ┆ 2022-09-30   ┆ null       ┆ positivo         │
+│ ITR      ┆ 122041 ┆ 1      ┆ 2022-09-30 ┆ 2022-09-30       ┆ 2022-11-14 ┆ 553320.0  ┆ false                         ┆ nenhuma            ┆ 1.017619          ┆ 1.017619         ┆ 2022-11-30   ┆ null       ┆ positivo         │
+│ FRE      ┆ 124153 ┆ 2      ┆ 2023-03-14 ┆ 2023-03-14       ┆ 2023-03-14 ┆ 200000.0  ┆ false                         ┆ nenhuma            ┆ -1.017619         ┆ -1.017619        ┆ 2023-03-31   ┆ null       ┆ positivo         │
+│ DFP      ┆ 124876 ┆ 1      ┆ 2022-12-31 ┆ 2022-12-31       ┆ 2023-03-31 ┆ 553320.0  ┆ false                         ┆ nenhuma            ┆ 1.017619          ┆ -5.350345        ┆ 2023-03-31   ┆ null       ┆ positivo         │
+│ FRE      ┆ 128640 ┆ 3      ┆ 2023-06-27 ┆ 2023-06-27       ┆ 2023-06-27 ┆ 1.16574e8 ┆ true                          ┆ contemporanea      ┆ 5.350345          ┆ 5.350345         ┆ 2023-06-30   ┆ null       ┆ positivo         │
+│ ITR      ┆ 130585 ┆ 2      ┆ 2023-03-31 ┆ 2023-03-31       ┆ 2023-08-21 ┆ 553320.0  ┆ true                          ┆ contemporanea      ┆ -5.350345         ┆ -5.350345        ┆ 2023-08-31   ┆ null       ┆ positivo         │
+│ ITR      ┆ 130588 ┆ 1      ┆ 2023-06-30 ┆ 2023-06-30       ┆ 2023-08-21 ┆ 1.16574e8 ┆ true                          ┆ contemporanea      ┆ 5.350345          ┆ null             ┆ 2023-08-31   ┆ null       ┆ positivo         │
+└──────────┴────────┴────────┴────────────┴──────────────────┴────────────┴───────────┴───────────────────────────────┴────────────────────┴───────────────────┴──────────────────┴──────────────┴────────────┴──────────────────┘
+('128640', 3) B2: o seguinte (130585, ref 2023-03-31) é anterior à aprovação 2023-04-19 e não conta; |rp|=5.35 contra x50=3.91
+
+conferência: os descartes recalculados batem com o temporal?
+111689 2 recalculado False | temporal False
+115532 1 recalculado False | temporal False
+120497 1 recalculado False | temporal False
+122041 1 recalculado False | temporal False
+124153 2 recalculado False | temporal False
+124876 1 recalculado False | temporal False
+128640 3 recalculado True | temporal True
+130585 2 recalculado True | temporal True
+130588 1 recalculado True | temporal True
+
+todos os estados do FRE 128640 e do ITR 130588:
+shape: (3, 9)
+┌────────┬────────┬──────────────┬────────────┬────────────┬──────────────────┬───────────┬───────────────────────────────┬────────────────────┐
+│ doc_id ┆ versao ┆ estado_desde ┆ estado_ate ┆ data_ref   ┆ data_ref_efetiva ┆ emitidas  ┆ descartado_por_inconsistencia ┆ evidencia_exclusao │
+│ ---    ┆ ---    ┆ ---          ┆ ---        ┆ ---        ┆ ---              ┆ ---       ┆ ---                           ┆ ---                │
+│ str    ┆ i64    ┆ date         ┆ date       ┆ date       ┆ date             ┆ f64       ┆ bool                          ┆ str                │
+╞════════╪════════╪══════════════╪════════════╪════════════╪══════════════════╪═══════════╪═══════════════════════════════╪════════════════════╡
+│ 128640 ┆ 3      ┆ 2023-06-30   ┆ null       ┆ 2023-06-27 ┆ 2023-06-27       ┆ 1.16574e8 ┆ true                          ┆ contemporanea      │
+│ 130585 ┆ 2      ┆ 2023-08-31   ┆ null       ┆ 2023-03-31 ┆ 2023-03-31       ┆ 553320.0  ┆ true                          ┆ contemporanea      │
+│ 130588 ┆ 1      ┆ 2023-08-31   ┆ null       ┆ 2023-06-30 ┆ 2023-06-30       ┆ 1.16574e8 ┆ true                          ┆ contemporanea      │
+└────────┴────────┴──────────────┴────────────┴────────────┴──────────────────┴───────────┴───────────────────────────────┴────────────────────┘

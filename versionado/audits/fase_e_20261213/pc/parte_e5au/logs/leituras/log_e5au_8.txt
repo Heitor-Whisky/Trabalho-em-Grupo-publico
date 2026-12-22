@@ -1,0 +1,32 @@
+
+=== 004537
+FRE 2019 (zip sha256 0b873ea969dde0ba…) 15.1 tesouraria da companhia: [('94077', '5', '2019-01-01', '0', '0', '2019-04-23')]
+FRE 2020 (zip sha256 2145d3891b8f0938…) 15.1 tesouraria da companhia: [('103338', '4', '2020-01-01', '0', '0', '2021-04-30')]
+FRE 2021 (zip sha256 4fb03b1a0a05da5c…) 15.1 tesouraria da companhia: [('114083', '5', '2021-01-01', '0', '0', '2022-01-25')]
+
+=== 005380
+FRE 2024 (zip sha256 5f4e3ec9c3a6dda0…) 15.1 tesouraria da companhia: [('148155', '6', '2024-12-31', '0', '0', None)]
+FRE 2025 (zip sha256 23e1d532d3e93d8b…) 15.1 tesouraria da companhia: [('156536', '5', '2025-12-31', '100', '100', None)]
+FRE 2026 (zip sha256 10678d356a50167c…) 15.1 tesouraria da companhia: [('162211', '3', '2026-12-31', '100', '100', None)]
+
+=== 021180
+FRE 2022 (zip sha256 ceb96d5b251dc952…) 15.1 tesouraria da companhia: [('125322', '6', '2022-01-01', '11808', '0', None)]
+   movimentação: 125322 2021-01-01 → 2021-12-31 Ordinária | inicial 797376 | adquirida 0 | alienada 206948 | cancelada 0 | final 590428
+FRE 2023 (zip sha256 183874b2a2b40514…) 15.1 tesouraria da companhia: [('135995', '9', '2023-12-31', '11808', '0', None)]
+FRE 2024 (zip sha256 5f4e3ec9c3a6dda0…) 15.1 tesouraria da companhia: [('147427', '9', '2024-12-31', '1022', '0', None)]
+
+=== 022055
+FRE 2023 (zip sha256 183874b2a2b40514…) 15.1 tesouraria da companhia: [('138004', '21', '2023-12-31', '46326', '0', '2023-04-28')]
+FRE 2024 (zip sha256 5f4e3ec9c3a6dda0…) 15.1 tesouraria da companhia: [('146805', '6', '2024-12-31', '26958', '0', None)]
+FRE 2025 (zip sha256 23e1d532d3e93d8b…) 15.1 tesouraria da companhia: [('157778', '10', '2025-12-31', '27551', '0', None)]
+
+=== 025100
+FRE 2022 (zip sha256 ceb96d5b251dc952…) 15.1 tesouraria da companhia: [('125572', '12', '2022-01-01', '1990800', '0', '2022-06-24')]
+   movimentação: 125572 2021-01-01 → 2021-12-31 Ordinária | inicial 0 | adquirida 18600 | alienada 0 | cancelada 0 | final 18600
+FRE 2023 (zip sha256 183874b2a2b40514…) 15.1 tesouraria da companhia: [('137337', '10', '2023-12-31', '1990800', '0', None)]
+
+=== 025232
+FRE 2020 (zip sha256 2145d3891b8f0938…) 15.1 tesouraria da companhia: [('103579', '7', '2020-01-01', '0', '0', None)]
+FRE 2021 (zip sha256 4fb03b1a0a05da5c…) 15.1 tesouraria da companhia: [('114472', '13', '2021-01-01', '2279062', '0', '2021-11-01')]
+FRE 2022 (zip sha256 ceb96d5b251dc952…) 15.1 tesouraria da companhia: [('124966', '15', '2022-01-01', '0', '0', '2022-05-16')]
+   movimentação: 124966 2021-01-01 → 2021-12-31 Ordinária | inicial 0 | adquirida 2279062 | alienada 0 | cancelada 0 | final 2279062

@@ -1,0 +1,131 @@
+
+== trechos/130585/DadosDocumento.xlsx
+   [Composicao Capital] 31/03/2023 | 116574000 | 553320 | 117127320 | 0 | 0 | 0 | Unidade
+   [DF Ind Passivo] 2 | Passivo Total | 2.886.639 | 18.213 | Unidade
+   [DF Ind Passivo] 2.03 | Patrimônio Líquido | 2.830.303 | -66.608 | Unidade
+   [DF Ind Passivo] 2.03.01 | Capital Social Realizado | 2.683.320 | 2.683.320 | Unidade
+   [DF Ind Passivo] 2.03.02 | Reservas de Capital | 2.603.200 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.02.05 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.02.06 | Adiantamento para Futuro Aumento de Capital | 2.603.200 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.04.09 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.05 | Lucros/Prejuízos Acumulados | -2.456.217 | -2.953.128 | Unidade
+   [DF Ind DMPL Atual] 5.01 | Saldos Iniciais | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.03 | Saldos Iniciais Ajustados | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.04 | Transações de Capital com os Sócios | 0 | 2.400.000 | 0 | 0 | 0 | 2.400.000 | Unidade
+   [DF Ind DMPL Atual] 5.04.08 | Adiantamento para Futuro Aumento de Capital - AFAC | 0 | 2.400.000 | 0 | 0 | 0 | 2.400.000 | Unidade
+   [DF Ind DMPL Atual] 5.05 | Resultado Abrangente Total | 0 | 0 | 0 | 496.911 | 0 | 496.911 | Unidade
+   [DF Ind DMPL Atual] 5.05.01 | Lucro Líquido do Período | 0 | 0 | 0 | 496.911 | 0 | 496.911 | Unidade
+   [DF Ind DMPL Atual] 5.07 | Saldos Finais | 2.683.320 | 2.603.200 | 0 | -2.456.217 | 0 | 2.830.303 | Unidade
+
+== trechos/130588/DadosDocumento.xlsx
+   [Composicao Capital] 30/06/2023 | 116574000 | 116574000 | 233148000 | 0 | 34968050 | 34968050 | Unidade
+   [DF Ind Passivo] 2 | Passivo Total | 4.665.428.679 | 18.213 | Unidade
+   [DF Ind Passivo] 2.03 | Patrimônio Líquido | 4.665.352.343 | -66.608 | Unidade
+   [DF Ind Passivo] 2.03.01 | Capital Social Realizado | 4.665.090.000 | 2.683.320 | Unidade
+   [DF Ind Passivo] 2.03.02 | Reservas de Capital | 2.603.200 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.02.05 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.02.06 | Adiantamento para Futuro Aumento de Capital | 2.603.200 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.04.09 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.05 | Lucros/Prejuízos Acumulados | -2.340.857 | -2.953.128 | Unidade
+   [DF Ind DMPL Atual] 5.01 | Saldos Iniciais | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.03 | Saldos Iniciais Ajustados | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.04 | Transações de Capital com os Sócios | 4.662.406.680 | 2.400.000 | 0 | 0 | 0 | 4.664.806.680 | Unidade
+   [DF Ind DMPL Atual] 5.04.01 | Aumentos de Capital | 4.662.406.680 | 0 | 0 | 0 | 0 | 4.662.406.680 | Unidade
+   [DF Ind DMPL Atual] 5.04.08 |   Adiantamento para Futuro Aumento de Capital | 0 | 2.400.000 | 0 | 0 | 0 | 2.400.000 | Unidade
+   [DF Ind DMPL Atual] 5.05 | Resultado Abrangente Total | 0 | 0 | 0 | 612.271 | 0 | 612.271 | Unidade
+   [DF Ind DMPL Atual] 5.05.01 | Lucro Líquido do Período | 0 | 0 | 0 | 612.271 | 0 | 612.271 | Unidade
+   [DF Ind DMPL Atual] 5.07 | Saldos Finais | 4.665.090.000 | 2.603.200 | 0 | -2.340.857 | 0 | 4.665.352.343 | Unidade
+
+== trechos/133129/DadosDocumento.xlsx
+   [Composicao Capital] 31/03/2023 | 116574000 | 553320 | 117127320 | 0 | 0 | 0 | Unidade
+   [DF Ind Passivo] 2 | Passivo Total | 2.886.639 | 18.213 | Unidade
+   [DF Ind Passivo] 2.03 | Patrimônio Líquido | 2.830.303 | -66.608 | Unidade
+   [DF Ind Passivo] 2.03.01 | Capital Social Realizado | 2.683.320 | 2.683.320 | Unidade
+   [DF Ind Passivo] 2.03.02 | Reservas de Capital | 2.603.200 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.02.05 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.02.06 | Adiantamento para Futuro Aumento de Capital | 2.603.200 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.04.09 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.05 | Lucros/Prejuízos Acumulados | -2.456.217 | -2.953.128 | Unidade
+   [DF Ind DMPL Atual] 5.01 | Saldos Iniciais | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.03 | Saldos Iniciais Ajustados | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.04 | Transações de Capital com os Sócios | 0 | 2.400.000 | 0 | 0 | 0 | 2.400.000 | Unidade
+   [DF Ind DMPL Atual] 5.04.08 | Adiantamento para Futuro Aumento de Capital - AFAC | 0 | 2.400.000 | 0 | 0 | 0 | 2.400.000 | Unidade
+   [DF Ind DMPL Atual] 5.05 | Resultado Abrangente Total | 0 | 0 | 0 | 496.911 | 0 | 496.911 | Unidade
+   [DF Ind DMPL Atual] 5.05.01 | Lucro Líquido do Período | 0 | 0 | 0 | 496.911 | 0 | 496.911 | Unidade
+   [DF Ind DMPL Atual] 5.07 | Saldos Finais | 2.683.320 | 2.603.200 | 0 | -2.456.217 | 0 | 2.830.303 | Unidade
+
+== trechos/133130/DadosDocumento.xlsx
+   [Composicao Capital] 30/06/2023 | 116574000 | 116574000 | 233148000 | 0 | 34968050 | 34968050 | Unidade
+   [DF Ind Passivo] 2 | Passivo Total | 4.665.428.679 | 18.213 | Unidade
+   [DF Ind Passivo] 2.03 | Patrimônio Líquido | 4.665.352.343 | -66.608 | Unidade
+   [DF Ind Passivo] 2.03.01 | Capital Social Realizado | 4.665.090.000 | 2.683.320 | Unidade
+   [DF Ind Passivo] 2.03.02 | Reservas de Capital | 2.603.200 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.02.05 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.02.06 | Adiantamento para Futuro Aumento de Capital | 2.603.200 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.04.09 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.05 | Lucros/Prejuízos Acumulados | -2.340.857 | -2.953.128 | Unidade
+   [DF Ind DMPL Atual] 5.01 | Saldos Iniciais | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.03 | Saldos Iniciais Ajustados | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.04 | Transações de Capital com os Sócios | 4.662.406.680 | 2.400.000 | 0 | 0 | 0 | 4.664.806.680 | Unidade
+   [DF Ind DMPL Atual] 5.04.01 | Aumentos de Capital | 4.662.406.680 | 0 | 0 | 0 | 0 | 4.662.406.680 | Unidade
+   [DF Ind DMPL Atual] 5.04.08 |   Adiantamento para Futuro Aumento de Capital | 0 | 2.400.000 | 0 | 0 | 0 | 2.400.000 | Unidade
+   [DF Ind DMPL Atual] 5.05 | Resultado Abrangente Total | 0 | 0 | 0 | 612.271 | 0 | 612.271 | Unidade
+   [DF Ind DMPL Atual] 5.05.01 | Lucro Líquido do Período | 0 | 0 | 0 | 612.271 | 0 | 612.271 | Unidade
+   [DF Ind DMPL Atual] 5.07 | Saldos Finais | 4.665.090.000 | 2.603.200 | 0 | -2.340.857 | 0 | 4.665.352.343 | Unidade
+
+== trechos/133131/DadosDocumento.xlsx
+   [Composicao Capital] 30/09/2023 | 116574000 | 116574000 | 233148000 | 0 | 34968050 | 34968050 | Unidade
+   [DF Ind Passivo] 2 | Passivo Total | 4.695.072.604 | 18.213 | Unidade
+   [DF Ind Passivo] 2.03 | Patrimônio Líquido | 4.672.058.886 | -66.608 | Unidade
+   [DF Ind Passivo] 2.03.01 | Capital Social Realizado | 4.665.090.000 | 2.683.320 | Unidade
+   [DF Ind Passivo] 2.03.02 | Reservas de Capital | 3.441.405 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.02.05 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.02.06 | Adiantamento para Futuro Aumento de Capital | 2.603.200 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.04.09 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.05 | Lucros/Prejuízos Acumulados | 3.527.481 | -2.953.128 | Unidade
+   [DF Ind DMPL Atual] 5.01 | Saldos Iniciais | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.03 | Saldos Iniciais Ajustados | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.04 | Transações de Capital com os Sócios | 4.662.406.680 | 2.400.000 | 0 | 0 | 0 | 4.664.806.680 | Unidade
+   [DF Ind DMPL Atual] 5.04.01 | Aumentos de Capital | 4.662.406.680 | 0 | 0 | 0 | 0 | 4.662.406.680 | Unidade
+   [DF Ind DMPL Atual] 5.04.08 | Adiantamento para Futuro Aumento de Capital | 0 | 2.400.000 | 0 | 0 | 0 | 2.400.000 | Unidade
+   [DF Ind DMPL Atual] 5.05 | Resultado Abrangente Total | 0 | 0 | 0 | 6.480.609 | 0 | 6.480.609 | Unidade
+   [DF Ind DMPL Atual] 5.05.01 | Lucro Líquido do Período | 0 | 0 | 0 | 6.480.609 | 0 | 6.480.609 | Unidade
+   [DF Ind DMPL Atual] 5.07 | Saldos Finais | 4.665.090.000 | 2.603.200 | 0 | 3.527.481 | 0 | 4.671.220.681 | Unidade
+
+== 133131.zip::DadosDocumento.xlsx
+   [Composicao Capital] 30/09/2023 | 116574000 | 116574000 | 233148000 | 0 | 34968050 | 34968050 | Unidade
+   [DF Ind Passivo] 2 | Passivo Total | 4.695.072.604 | 18.213 | Unidade
+   [DF Ind Passivo] 2.03 | Patrimônio Líquido | 4.672.058.886 | -66.608 | Unidade
+   [DF Ind Passivo] 2.03.01 | Capital Social Realizado | 4.665.090.000 | 2.683.320 | Unidade
+   [DF Ind Passivo] 2.03.02 | Reservas de Capital | 3.441.405 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.02.05 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.02.06 | Adiantamento para Futuro Aumento de Capital | 2.603.200 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.04.09 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.05 | Lucros/Prejuízos Acumulados | 3.527.481 | -2.953.128 | Unidade
+   [DF Ind DMPL Atual] 5.01 | Saldos Iniciais | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.03 | Saldos Iniciais Ajustados | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.04 | Transações de Capital com os Sócios | 4.662.406.680 | 2.400.000 | 0 | 0 | 0 | 4.664.806.680 | Unidade
+   [DF Ind DMPL Atual] 5.04.01 | Aumentos de Capital | 4.662.406.680 | 0 | 0 | 0 | 0 | 4.662.406.680 | Unidade
+   [DF Ind DMPL Atual] 5.04.08 | Adiantamento para Futuro Aumento de Capital | 0 | 2.400.000 | 0 | 0 | 0 | 2.400.000 | Unidade
+   [DF Ind DMPL Atual] 5.05 | Resultado Abrangente Total | 0 | 0 | 0 | 6.480.609 | 0 | 6.480.609 | Unidade
+   [DF Ind DMPL Atual] 5.05.01 | Lucro Líquido do Período | 0 | 0 | 0 | 6.480.609 | 0 | 6.480.609 | Unidade
+   [DF Ind DMPL Atual] 5.07 | Saldos Finais | 4.665.090.000 | 2.603.200 | 0 | 3.527.481 | 0 | 4.671.220.681 | Unidade
+
+== 135601.zip::DadosDocumento.xlsx
+   [Composicao Capital] 30/09/2023 | 116574000 | 116574000 | 233148000 | 0 | 0 | 0 | Unidade
+   [DF Ind Passivo] 2 | Passivo Total | 4.695.072.604 | 18.213 | Unidade
+   [DF Ind Passivo] 2.03 | Patrimônio Líquido | 4.672.058.886 | -66.608 | Unidade
+   [DF Ind Passivo] 2.03.01 | Capital Social Realizado | 4.665.090.000 | 2.683.320 | Unidade
+   [DF Ind Passivo] 2.03.02 | Reservas de Capital | 3.441.405 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.02.05 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.02.06 | Adiantamento para Futuro Aumento de Capital | 2.603.200 | 203.200 | Unidade
+   [DF Ind Passivo] 2.03.04.09 | Ações em Tesouraria | 0 | 0 | Unidade
+   [DF Ind Passivo] 2.03.05 | Lucros/Prejuízos Acumulados | 3.527.481 | -2.953.128 | Unidade
+   [DF Ind DMPL Atual] 5.01 | Saldos Iniciais | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.03 | Saldos Iniciais Ajustados | 2.683.320 | 203.200 | 0 | -2.953.128 | 0 | -66.608 | Unidade
+   [DF Ind DMPL Atual] 5.04 | Transações de Capital com os Sócios | 4.662.406.680 | 2.400.000 | 0 | 0 | 0 | 4.664.806.680 | Unidade
+   [DF Ind DMPL Atual] 5.04.01 | Aumentos de Capital | 4.662.406.680 | 0 | 0 | 0 | 0 | 4.662.406.680 | Unidade
+   [DF Ind DMPL Atual] 5.04.08 | Adiantamento para Futuro Aumento de Capital | 0 | 2.400.000 | 0 | 0 | 0 | 2.400.000 | Unidade
+   [DF Ind DMPL Atual] 5.05 | Resultado Abrangente Total | 0 | 0 | 0 | 6.480.609 | 0 | 6.480.609 | Unidade
+   [DF Ind DMPL Atual] 5.05.01 | Lucro Líquido do Período | 0 | 0 | 0 | 6.480.609 | 0 | 6.480.609 | Unidade
+   [DF Ind DMPL Atual] 5.07 | Saldos Finais | 4.665.090.000 | 2.603.200 | 0 | 3.527.481 | 0 | 4.671.220.681 | Unidade

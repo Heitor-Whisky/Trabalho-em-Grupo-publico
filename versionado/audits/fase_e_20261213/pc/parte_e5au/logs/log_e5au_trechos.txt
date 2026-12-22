@@ -1,0 +1,11 @@
+Q_016705_1087964_ON | sha256 confere: True | url protocolo: True | trecho literal no 1087964: False | sem acentos e espaços no 1087964: True | literal no 1154367: True
+Q_016705_1087964_PN | sha256 confere: True | url protocolo: True | trecho literal no 1087964: False | sem acentos e espaços no 1087964: True | literal no 1154367: True
+E5as_016705_130588_PN | doc 130588 | prova 2024-04-09 | sha256 do zip confere: True | trecho no XML sem espaços entre tags: True | literal com espaços: False
+    sha256 citado de 1091281 confere: True
+    sha256 citado de 1090853 confere: True
+E5as_016705_133130_PN | doc 133130 | prova 2024-04-09 | sha256 do zip confere: True | trecho no XML sem espaços entre tags: True | literal com espaços: False
+    sha256 citado de 1091281 confere: True
+    sha256 citado de 1090853 confere: True
+E5as_016705_133131_PN | doc 133131 | prova 2024-04-09 | sha256 do zip confere: True | trecho no XML sem espaços entre tags: True | literal com espaços: False
+    sha256 citado de 1091281 confere: True
+    sha256 citado de 1090853 confere: True

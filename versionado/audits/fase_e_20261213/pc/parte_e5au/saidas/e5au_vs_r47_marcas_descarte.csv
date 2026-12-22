@@ -1,0 +1,15 @@
+company_id,ano_mes,finalidade,a,leitura_descartada_data_prova,leitura_descartada_data_prova_t,leitura_descartada_prova_posterior,leitura_descartada_prova_posterior_t
+BR_CVM_004537,2020-06,mensal,2020-06-30,,2020-07-09,false,true
+BR_CVM_005380,2025-05,mensal,2025-05-31,,2025-06-02,false,true
+BR_CVM_016705,2023-10,mensal,2023-10-31,,2024-04-09,false,true
+BR_CVM_016705,2023-11,mensal,2023-11-30,,2024-04-09,false,true
+BR_CVM_016705,2023-12,mensal,2023-12-31,,2024-04-09,false,true
+BR_CVM_021180,2023-08,mensal,2023-08-31,,2023-11-16,false,true
+BR_CVM_021180,2023-09,mensal,2023-09-30,,2023-11-16,false,true
+BR_CVM_021180,2023-10,mensal,2023-10-31,,2023-11-16,false,true
+BR_CVM_022055,2024-07,mensal,2024-07-31,,2024-09-09,false,true
+BR_CVM_022055,2024-08,mensal,2024-08-31,,2024-09-09,false,true
+BR_CVM_025100,2022-12,dezembro_formacao,2023-06-30,,2023-09-14,false,true
+BR_CVM_025100,2023-03,mensal,2023-03-31,,2023-09-14,false,true
+BR_CVM_025100,2023-04,mensal,2023-04-30,,2023-09-14,false,true
+BR_CVM_025232,2021-11,mensal,2021-11-30,,2021-12-07,false,true

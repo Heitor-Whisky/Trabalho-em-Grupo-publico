@@ -1,0 +1,29 @@
+016705: linhas no pacote: 4 | meses: 2023-10 a 2023-12
+linhas com emitidas_PN = 200.000: [('2023-10', 'mensal', '124153', 4746863100.0), ('2023-11', 'mensal', '124153', 4759708240.0)]
+linhas de 2022 a 2024: [('2023-12', 'dezembro_formacao', 116574000.0, '133131', 9503112480.0), ('2023-10', 'mensal', 200000.0, '124153', 4746863100.0), ('2023-11', 'mensal', 200000.0, '124153', 4759708240.0), ('2023-12', 'mensal', 116574000.0, '133131', 9503112480.0)]
+coleta do RAD, FRE 128211: não coletado
+coleta do RAD, FRE 128558: não coletado
+coleta do RAD, FRE 128640: ['016705FRE31-12-2023v3.xml__cabecalho', '016705FRE31-12-2023v3.xml__DistribuicaoCapital_1', '016705FRE31-12-2023v3.xml__InformacoesCapitalSocial_1', '016705FRE31-12-2023v3.xml__NumTitularesValoresMobiliarios_1', 'FormularioCadastral.xml']
+
+021636: quadro de classes
+fre_cia_aberta_2020.zip (sha256 2145d3891b8f09385ae3c3484106c10314f6cd643f00a56022ab440fee1056fe) :: fre_cia_aberta_capital_social_classe_acao_2020.csv: 1 linha(s)
+    {'CNPJ_Companhia': '08.534.605/0001-74', 'Data_Referencia': '2020-01-01', 'Versao': '11', 'ID_Documento': '104233', 'Nome_Companhia': 'RENOVA ENERGIA S.A.', 'ID_Capital_Social': '233021', 'Tipo_Classe_Acao_Preferencial': 'Preferencial Classe A', 'Quantidade_Acoes': '49287480'}
+fre_cia_aberta_2020.zip (sha256 2145d3891b8f09385ae3c3484106c10314f6cd643f00a56022ab440fee1056fe) :: fre_cia_aberta_distribuicao_capital_classe_acao_2020.csv: 0 linha(s)
+fre_cia_aberta_2021.zip (sha256 4fb03b1a0a05da5c691dca932cf48975c76a8d1870a5d10c859ff1a8bda6df9f) :: fre_cia_aberta_capital_social_classe_acao_2021.csv: 1 linha(s)
+    {'CNPJ_Companhia': '08.534.605/0001-74', 'Data_Referencia': '2021-01-01', 'Versao': '6', 'ID_Documento': '115485', 'Nome_Companhia': 'RENOVA ENERGIA S.A.', 'ID_Capital_Social': '262125', 'Tipo_Classe_Acao_Preferencial': 'Preferencial Classe A', 'Quantidade_Acoes': '49287480'}
+fre_cia_aberta_2021.zip (sha256 4fb03b1a0a05da5c691dca932cf48975c76a8d1870a5d10c859ff1a8bda6df9f) :: fre_cia_aberta_distribuicao_capital_classe_acao_2021.csv: 0 linha(s)
+
+classes de PN por conversão curada (acoes_docs_classes)
+['company_id', 'classe_origem', 'classe_destino', 'data_vigencia', 'k', 'fonte', 'nota', 'q_convertida', 'comprovado_em']
+BR_CVM_017892 PN->ON 2016-08-20 q None: classes nos documentos mais próximos [] | classes em toda a tabela [] | destino existe ou companhia sem classes | origens/destinos com letra: []
+BR_CVM_004170 PNA->ON 2017-08-14 q 1660581830: classes nos documentos mais próximos [('65918', '20', '2017-05-22', 'PNA', 2027127706.0), ('65918', '20', '2017-05-22', 'PNE', 12.0), ('73488', '24', '2018-04-25', 'PNE', 12.0)] | classes em toda a tabela ['PNA', 'PNE'] | destino existe ou companhia sem classes | origens/destinos com letra: ['PNA']
+BR_CVM_018465 PN->ON 2011-08-17 q None: classes nos documentos mais próximos [] | classes em toda a tabela [] | destino existe ou companhia sem classes | origens/destinos com letra: []
+BR_CVM_014176 PN->ON 2017-11-27 q None: classes nos documentos mais próximos [] | classes em toda a tabela [] | destino existe ou companhia sem classes | origens/destinos com letra: []
+BR_CVM_014826 PN->ON 2020-02-29 q None: classes nos documentos mais próximos [] | classes em toda a tabela [] | destino existe ou companhia sem classes | origens/destinos com letra: []
+BR_CVM_002429 PN->ON 2020-12-12 q None: classes nos documentos mais próximos [] | classes em toda a tabela [] | destino existe ou companhia sem classes | origens/destinos com letra: []
+BR_CVM_015458 PN->ON 2017-07-03 q 7288314: classes nos documentos mais próximos [('64879', '6', '2017-05-08', 'PNA', 320000000.0), ('73828', '11', '2018-05-07', 'PNA', 320000000.0), ('73828', '11', '2018-05-07', 'PNBR', 2950367.0)] | classes em toda a tabela ['PNA', 'PNBR'] | destino existe ou companhia sem classes | origens/destinos com letra: []
+BR_CVM_019100 PN->ON 2016-04-21 q None: classes nos documentos mais próximos [] | classes em toda a tabela [] | destino existe ou companhia sem classes | origens/destinos com letra: []
+BR_CVM_006505 ON->PN 2013-11-28 q 631586626: classes nos documentos mais próximos [] | classes em toda a tabela [] | destino existe ou companhia sem classes | origens/destinos com letra: []
+BR_CVM_004723 PN->ON 2022-06-03 q 248079: classes nos documentos mais próximos [('114775', '3', '2022-05-11', 'PNA', 46000.0)] | classes em toda a tabela ['PNA'] | destino existe ou companhia sem classes | origens/destinos com letra: []
+BR_CVM_021636 ON->PN 2020-03-24 q 1627706: classes nos documentos mais próximos [('7570', '13', '2011-05-11', 'PNA', 48700635.0), ('104233', '11', '2021-05-14', 'PNA', 49287480.0)] | classes em toda a tabela ['PNA'] | destino NÃO existe | origens/destinos com letra: []
+[conferir] fim: código 0, pico 0.14 GB (teto 4.0 GB), 0.8 s

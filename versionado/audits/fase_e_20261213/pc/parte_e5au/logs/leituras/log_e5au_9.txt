@@ -1,0 +1,12 @@
+art. 5º em 1087964 {'literal': False, 'sem_acentos_espacos': True}
+art. 5º em 1154367 {'literal': True, 'sem_acentos_espacos': True}
+boletim em 1091281 {'literal': False, 'sem_acentos_espacos': True}
+cláusula 3.2 em 1091281 {'literal': True, 'sem_acentos_espacos': True}
+fato relevante 1090853 {'literal': True, 'sem_acentos_espacos': True} | "tesouraria" em 1090853: False
+proposta_quantidades_016705_final.csv sha256 2530beacebb143377284055b4ea9f4ab40784b3d4885868a04099012646b0a32 linhas 3
+  linha 1 sha256 44a8b99262837861
+  linha 2 sha256 68824f1368d65d82
+proposta_descartes_016705_final.csv sha256 13f2cd04707b2ae895c366d022bd77b90dde2c65c02b45f34577225532ef6afe linhas 4
+  linha 1 sha256 2009e28ff5c2339f
+  linha 2 sha256 60f03244664c454b
+  linha 3 sha256 2923b28e6a1afae5
