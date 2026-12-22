@@ -371,16 +371,17 @@ def aumentos_fora_do_quadro_da_ancora(anc, fl, esp, d, a, curados, atos, q_anter
     return out if q_ant and abs(q_ / q_ant - 1) <= 0.005 else []
 
 
-DIAS_ATA_SUCESSAO = 90                         # ata da sucessora entregue antes do primeiro pregão dela, com o total de ações depois da operação
-
-
-def total_da_ata_na_sucessao(datas, totais, ent, esp, primeiro_pregao, a):
-    """chave "fluxos_curados": total de ações de depois da operação escrito na ata da própria sucessora ("total_depois_especie"), de um aumento a até 90 dias antes do primeiro
-    pregão dela, conhecido em a. Vale no lugar da conta (relação de troca x ações da antiga) da âncora sintética: a antiga pode emitir ações, já sob a sucessora, que não são
-    trocadas (025003: a JSL emitiu 72 milhões na oferta de 09/2020, depois da incorporação das ações dela pela Simpar). datas: {(espécie, data do aumento): vale desde}."""
-    x_ = [(t_, totais[(ent, e_, t_)]) for (e_, t_), h_ in datas.items()
-          if e_ == esp and h_ <= a and 0 <= (primeiro_pregao - t_).days <= DIAS_ATA_SUCESSAO and (ent, e_, t_) in totais]
-    return max(x_)[1] if x_ else None
+def total_da_ata_na_sucessao(ata, eventos, fluxos_, esp, primeiro_pregao, a):
+    """chave "fluxos_curados", efeito "sucessao": total de ações de depois da operação, escrito na ata da própria sucessora que aprova a troca. Vale no lugar da conta (relação de
+    troca x ações da antiga) da âncora sintética, desde a entrega da ata: a antiga pode emitir ações, já sob a sucessora, que não são trocadas (025003, 09/2020). ata:
+    (quantidade, entrega, protocolo). Evento ou outro movimento da sucessora entre a entrega e o primeiro pregão deixa o total em outra base: a rodada para."""
+    if ata is None:
+        return None
+    meio = [x_[0] for x_ in eventos if MQ.especie_da_classe(x_[1]) == esp and ata[1] < x_[0] <= primeiro_pregao] + \
+           [f_[0] for f_ in fluxos_ if f_[1] == esp and ata[1] < f_[0] <= primeiro_pregao]
+    if meio or ata[1] > primeiro_pregao:
+        raise SystemExit(f"fluxos_curados: sucessao com movimento entre a ata {ata[2]} e o primeiro pregão {primeiro_pregao}, ou ata posterior a ele: {sorted(meio)}")
+    return ata[0] if ata[1] <= a else None
 
 
 DIAS_DESMENTIDA = 400                          # chave QUANTIDADE_DESMENTIDA_DEPOIS: entrega do documento posterior a até 400 dias da data da linha
@@ -746,12 +747,15 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         pass
         # marketdata ("fluxos_curados" na configuração): documentos da época lidos para os aumentos que só um FRE posterior registra. efeito "confere": prova desde a
         # entrega, e o fluxo vale na homologação (fluxos_na_homologacao); "substitui": o FRE pôs o máximo ou o total depois do aumento, e vale a quantidade do documento
-        homol, homol_total, fc_sub, fc_nao, NAO_HOUVE, fc_hom, homol_base, INC_CURADA = {}, {}, [], {}, {}, {}, {}, {}
+        homol, homol_total, fc_sub, fc_nao, NAO_HOUVE, fc_hom, homol_base, INC_CURADA, SUC_CURADA = {}, {}, [], {}, {}, {}, {}, {}, {}
         if _cm.FLUXOS_CURADOS is not None:
             for r in E.ler_csv(_cm.FLUXOS_CURADOS, infer_schema_length=0).iter_rows(named=True):
                 ch_, ent_ = (r["company_id"], r["especie"], date.fromisoformat(r["data_fluxo"])), date.fromisoformat(r["documento_data_entrega"])
                 if r["efeito"] == "incorporacao":           # ações que a incorporadora de fato emitiu, no primeiro pregão delas: vale no lugar do limite k x circulação
                     INC_CURADA[ch_] = (float(r["quantidade_documento_especie"]), ent_)
+                    continue
+                if r["efeito"] == "sucessao":               # total da ata da sucessora que aprova a troca, no primeiro pregão dela
+                    SUC_CURADA[ch_] = (float(r["quantidade_documento_especie"]), ent_, r["numProtocolo"])
                     continue
                 if r["efeito"] != "nao_ocorreu":
                     fc_hom.setdefault(ch_[:2], []).append((ch_[2], ent_, float(r["quantidade_documento_especie"])))
@@ -1196,7 +1200,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             else:
                 reorg_ent[en_] = min(reorg_ent.get(en_, r["ultimo_pregao_antigo"]), r["ultimo_pregao_antigo"])
 
-        ATA_SUC = set()
+        for (en_, e_, t_) in SUC_CURADA:
+            if en_ not in reorg_ent or t_ != min((m_[5] for m_ in suc_emp.get(en_, [])), default=None):
+                raise SystemExit(f"fluxos_curados: sucessao sem a operação (sucessora, espécie, primeiro pregão): {(en_, e_, t_)}")
 
         def ancora_sintetica(ent_, esp_, a_, d_):
             maps = suc_emp.get(ent_)
@@ -1244,14 +1250,14 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                             "doc_id": f"SUC:{maps[0][0]}>{ent_}:{esp_}", "versao": 1, "tipo": "SUCESSAO", "ref_doc": prim, "base": "sintetica", "ref": prim, "pub": prim, "pub_versao": prim, "q": 0.0, "estado": "zero_documentado", "descartado": False,
                             "evid_excl": "nenhuma", "escala": False, "escala_ev": "n.a.", "uso_post": False, "versao_gt1": False}
                 return None
-            q_ata = total_da_ata_na_sucessao(homol.get(ent_, {}), homol_total, ent_, esp_, prim, a_)
+            ata_, q_conta = SUC_CURADA.get((ent_, esp_, prim)), None
+            q_ata = total_da_ata_na_sucessao(ata_, empresa(ent_).ev, empresa(ent_).fl, esp_, prim, a_)
             if q_ata is not None:
-                if (ent_, esp_) not in ATA_SUC:
-                    print("âncora sintética pelo total da ata da sucessora:", ent_, esp_, prim, q, "->", q_ata)
-                    ATA_SUC.add((ent_, esp_))
-                q = q_ata
+                # o total da ata é bruto: não desconta a tesouraria, como a conta desconta a da antiga (025003: 192.700 ações, 0,1%)
+                q_conta, q = q, q_ata
+                sdocs_, spubs_, scorr_, s_sem_ = [f"ATA:{ata_[2]}:{esp_}"], [ata_[1]], [ata_[1]], False
             return {"suc_docs": ";".join(sorted(str(t__) for t__ in sdocs_)), "suc_pub": max((d__ for d__ in spubs_ if d__ is not None), default=None),
-                    "suc_corrob": None if (s_sem_ or not scorr_) else max(scorr_),
+                    "suc_corrob": None if (s_sem_ or not scorr_) else max(scorr_), "suc_conta": q_conta,
                     "doc_id": f"SUC:{','.join(sorted(set(origens)))}>{ent_}:{esp_}", "versao": 1, "tipo": "SUCESSAO", "ref_doc": prim, "base": "sintetica", "ref": prim, "pub": prim, "pub_versao": prim, "q": q, "estado": "positivo", "descartado": False,
                     "evid_excl": "nenhuma", "escala": False, "escala_ev": "n.a.", "uso_post": False, "versao_gt1": False}
 
@@ -1777,6 +1783,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             row["tesouraria_classe_extinta_reclassificada"] = leg["PN"]
             for esp_ in ("ON", "PN"):
                 row[f"ancora_sintetica_de_sucessao_{esp_}"] = bool(ANC.get(esp_) is not None and ANC[esp_]["tipo"] == "SUCESSAO")
+                if _cm.FLUXOS_CURADOS is not None:     # quantidade que a conta da sucessão dava, quando vale o total da ata da sucessora
+                    row[f"ancora_sintetica_conta_trocada_pela_ata_{esp_}"] = (ANC.get(esp_) or {}).get("suc_conta")
             # tesouraria maior que as ações emitidas: se a âncora de emitidas é mais NOVA que a de tesouraria (classe extinta/cancelamento depois da data da tesouraria), a tesouraria
             # está superada e é desconsiderada com marca (não é "corrigida" para zero: fica como tesouraria ausente); se vêm do mesmo documento, é inconsistência
             row["tesouraria_superada_desconsiderada_ON"] = row["tesouraria_superada_desconsiderada_PN"] = False

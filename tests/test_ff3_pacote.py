@@ -1867,15 +1867,18 @@ def test_e04_aumento_repetido_na_homologacao(tmp_path, monkeypatch):
 
 
 def test_e04_total_da_ata_na_sucessao(tmp_path, monkeypatch):
-    """025003 (JSL para Simpar, 09/2020): vale o total da ata da sucessora, só o conhecido na data, da espécie e a até 90 dias antes do primeiro pregão; o mais recente."""
+    """025003 (JSL para Simpar, 09/2020): o total da ata da operação vale desde a entrega; movimento da sucessora entre a ata e o primeiro pregão para a rodada."""
     f, D = _e04_puro(tmp_path, monkeypatch).total_da_ata_na_sucessao, date.fromisoformat
-    datas, tot, p = {("ON", D("2020-08-05")): D("2020-08-05")}, {("X", "ON", D("2020-08-05")): 206032081.0}, D("2020-09-18")
-    assert f(datas, tot, "X", "ON", p, D("2020-09-30")) == 206032081.0
-    assert f(datas, tot, "X", "ON", p, D("2020-08-04")) is None and f(datas, tot, "X", "PN", p, D("2020-09-30")) is None
-    assert f(datas, tot, "X", "ON", D("2020-12-18"), D("2020-12-30")) is None and f(datas, tot, "X", "ON", D("2020-08-01"), D("2020-09-30")) is None
-    assert f(datas, {}, "X", "ON", p, D("2020-09-30")) is None and f({}, tot, "X", "ON", p, D("2020-09-30")) is None
-    datas[("ON", D("2020-09-01"))], tot[("X", "ON", D("2020-09-01"))] = D("2020-09-01"), 3.0
-    assert f(datas, tot, "X", "ON", p, D("2020-09-30")) == 3.0
+    ata, p = (206032081.0, D("2020-08-05"), "781706"), D("2020-09-18")
+    antes, depois = [(D("2020-08-05"), "ON", 57940374.0, D("2020-08-05"))], [(D("2020-10-06"), "ON", 133611.0, None)]
+    assert f(ata, [], antes + depois, "ON", p, D("2020-09-30")) == 206032081.0 and f(None, [], antes, "ON", p, D("2020-09-30")) is None
+    assert f((206032081.0, D("2020-09-10"), "1"), [], [], "ON", p, D("2020-09-09")) is None                 # antes da entrega não se conhece
+    for ev, fl in (([(D("2020-09-01"), "ON", 2.0)], []), ([], [(D("2020-09-01"), "ON", 1.0, None)])):
+        with pytest.raises(SystemExit):
+            f(ata, ev, fl, "ON", p, D("2020-09-30"))
+        assert f(ata, [(x[0], "PN", *x[2:]) for x in ev], [(x[0], "PN", *x[2:]) for x in fl], "ON", p, D("2020-09-30")) == 206032081.0
+    with pytest.raises(SystemExit):
+        f((1.0, D("2020-09-20"), "1"), [], [], "ON", p, D("2020-09-30"))
 
 
 def test_e04_sucessao_sem_a_unit(tmp_path, monkeypatch):
@@ -2034,13 +2037,16 @@ def test_fluxos_curados_da_2_25():
     for r in linhas:
         # o FRE do modelo novo (2023 em diante) não traz o quadro 17.2: sem quantidade a comparar, só "substitui"
         q, fre = float(r["quantidade_documento_especie"]), abs(float(r["delta_fre"] or 0))
-        assert fre > 0 or (r["efeito"] == "substitui" and r["data_fluxo"] >= "2023-06-01"), r["company_id"]
+        assert fre > 0 or (r["efeito"] == "substitui" and r["data_fluxo"] >= "2023-06-01") or r["efeito"] == "sucessao", r["company_id"]
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"], r["company_id"]
         if r["efeito"] == "nao_ocorreu":
             assert q == 0 and fre > 0 and r["observacao"], r["company_id"]
             continue
         if r["efeito"] == "incorporacao":       # as ações emitidas pela incorporadora no lugar do limite k x circulação: data_fluxo é o primeiro pregão delas
             assert q == fre > 0 and r["data_das_acoes"] == r["data_fluxo"] and r["trecho_das_acoes"], r["company_id"]
+            continue
+        if r["efeito"] == "sucessao":           # o total da ata da sucessora que aprova a troca; data_fluxo é o primeiro pregão dela; sem movimento do FRE a comparar
+            assert q > 0 and not r["delta_fre"] and r["documento_data_entrega"] <= r["data_fluxo"] and f"{q:,.0f}".replace(",", ".") in r["trecho_literal"], r["company_id"]
             continue
         # o FRE pode datar o aumento depois do ato (017434 e 017493: subscrição encerrada em 14/04/2011, FRE em 29/04), e o aviso da bonificação pode sair antes da assembleia (002453)
         assert (date.fromisoformat(r["data_fluxo"]) - date.fromisoformat(r["documento_data_entrega"])).days <= {"BR_CVM_003174": 28}.get(r["company_id"], 20), r["company_id"]
