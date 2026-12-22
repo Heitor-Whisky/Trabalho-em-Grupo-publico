@@ -123,4 +123,10 @@ Desde a rodada definitiva de 15/12/2026, a declaração é arquivo a arquivo ([c
 
 `cadeia --desde <etapa>` retoma do meio. `conferir` compara cada tabela gravada com a mesma tabela da rodada de referência (`referencia.camada` e `referencia.dados`) pelo sha256 de conteúdo exato do FF3, que não depende da ordem das linhas. Uma tabela que só difere nos floats depois do 12º algarismo significativo conta como igual e fica listada à parte (`igual_12_algarismos`). Na prova de 13/12/2026, a `base_diaria` e a `base_mestre_diaria` saíram assim: o fator de ajuste de 8 papéis difere da 2.24 no último bit (1e-15), com o mesmo script, os mesmos insumos na mesma ordem e o pacote igual entre execuções. O ambiente da camada da 2.24 não foi registrado. O resultado fica em `<saída>/conferencia/` (`tabelas.csv` e `resumo.json`, com `tudo_ok`). Depois dele, `linhas` lista, para cada tabela diferente, as linhas que só estão no pacote e as que só estão na referência (`<saída>/conferencia/linhas/` e `linhas.csv`): é a base da prova linha a linha das regras da 2.25, em que cada linha diferente precisa de uma causa.
 
+Depois de cada `cadeia` da 2.25, rode o controle dos eventos de ações que ficaram fora do razão. Ele compara a camada com a capitalização e a lista [eventos_fora_do_razao_lidos_2_25.csv](../../versionado/insumos/ff3/eventos_fora_do_razao_lidos_2_25.csv), e a saída 1 impede a rodada de valer: cada evento que sobra é lido e entra em `eventos_data_ex` ou na lista. Ele também imprime quantos eventos não têm data de aprovação e por isso não são julgados.
+
+```powershell
+& C:/Users/hcarr/anaconda3/envs/P314/python.exe -m marketdata.ff3.eventos_fora_do_razao C:/motor_execucoes/ff3_pacote_v2_25/camada_dados/dados C:/motor_execucoes/ff3_pacote_v2_25/dados versionado/insumos/ff3/eventos_fora_do_razao_lidos_2_25.csv C:/motor_execucoes/ff3_pacote_v2_25/conferencia/eventos_sem_leitura.csv
+```
+
 Na 2.24, o `run_all.py` inteiro (125 passos) levou cerca de 30 minutos no PC, e a cadeia é uma parte dele. Siga as [regras de memória](ORGANIZACAO.md): uma rodada por vez, nunca durante outra rodada, e a saída em `C:/motor_execucoes`.

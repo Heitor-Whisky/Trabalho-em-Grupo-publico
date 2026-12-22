@@ -1960,6 +1960,8 @@ def test_eventos_fora_do_razao_que_alcancam_linha():
                         for c, d, r in (("A", "2020-09-30", "2020-06-30"), ("A", "2020-10-13", "2020-09-30"), ("A", "2020-12-30", "2020-10-13"), ("B", "2020-02-28", "2019-12-31"), ("C", "2020-02-28", "2019-12-31"))],
                        schema_overrides={"tes_PN": pl.Float64, "tes_ref_PN": pl.Date, "tes_doc_PN": pl.String})
     fora = efr.fora_do_razao(ev, desc)
+    sem_data = ev.with_columns(pl.when(pl.col("company_id") == "A").then(None).otherwise(pl.col("data_aprovacao")).alias("data_aprovacao"))
+    assert efr.fora_do_razao(sem_data, desc).height == 1 and efr.sem_data_de_aprovacao(sem_data, desc) == 2 and efr.sem_data_de_aprovacao(ev, desc) == 0       # contados, não calados
     x = efr.linhas_alcancadas(fora, cap)
     assert fora.height == 3 and x.select("company_id", "ano_mes", "posicao", "valor_com_evento").rows() == [("A", "2020-10", "emitidas", 50.0), ("B", "2020-02", "emitidas", pytest.approx(113.0))]
     razao = pl.DataFrame({"company_id": ["A", "A", "B"], "classe": ["ON", "PNA", "ON"], "data_ex": [D("2020-11-16"), D("2022-01-03"), D("2020-01-02")], "razao": [0.5, 0.5, 2.0]})
@@ -2117,7 +2119,7 @@ def test_leituras_curadas_da_2_25():
 
 
 def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
-    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 020710, a 021148, a 022799, a 026069 e a 027626 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
+    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 020710, a 021148, a 022799, a 026069 e as lidas em 22/12/2026 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert "quantidades_curadas" not in v24
     linhas = list(csv.DictReader((ROOT / v25["quantidades_curadas"]).read_text("utf8").splitlines()))
@@ -2125,7 +2127,8 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
     especies = {}
     for r in linhas:
         especies.setdefault((r["company_id"], r["doc_id"]), []).append(r["especie"])
-    assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069", "BR_CVM_027626") else ["ON", "PN"]) for (c, _), e in especies.items())
+    assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069", "BR_CVM_015423", "BR_CVM_020702",
+                                       "BR_CVM_006505", "BR_CVM_023310", "BR_CVM_025160", "BR_CVM_007811") else ["ON", "PN"]) for (c, _), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
@@ -2171,7 +2174,7 @@ def test_fluxos_curados_da_2_25():
         if r["data_das_acoes"]:
             # 003174: o FRE junta em 11/03/2011 a emissão de 08/02 e a de 11/03
             assert {"BR_CVM_003174": -31}.get(r["company_id"], 0) <= (date.fromisoformat(r["data_das_acoes"]) - date.fromisoformat(r["data_fluxo"])).days <= {"BR_CVM_016632": 91, "BR_CVM_020990": 62, "BR_CVM_022020": 62, "BR_CVM_027740": 80}.get(r["company_id"], 60), r["company_id"]    # crédito em 07/11/2011; entrega em 21/12/2017
-        assert r["efeito"] in ("confere", "substitui") and (fre > 0 and abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] == "BR_CVM_004146", r["company_id"]
+        assert r["efeito"] in ("confere", "substitui") and (fre > 0 and abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] in ("BR_CVM_004146", "BR_CVM_022306"), r["company_id"]     # 022306: 10 ações a menos no FRE; a ata prova o número
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["company_id"]
 
 

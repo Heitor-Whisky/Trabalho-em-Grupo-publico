@@ -63,6 +63,7 @@ Regras de sempre: uma tarefa pesada por vez, nunca durante outra rodada, nada de
 python -m marketdata ff3 config/ff3/v2_25_pacote.json insumos     # sha256 de cada insumo declarado; para no primeiro que falta
 python -m marketdata ff3 config/ff3/v2_25_pacote.json cadeia
 python -m marketdata ff3 config/ff3/v2_25_pacote.json conferir    # contra a 2.24: cada diferença com causa
+python -m marketdata.ff3.eventos_fora_do_razao C:/motor_execucoes/ff3_pacote_v2_25/camada_dados/dados C:/motor_execucoes/ff3_pacote_v2_25/dados versionado/insumos/ff3/eventos_fora_do_razao_lidos_2_25.csv C:/motor_execucoes/ff3_pacote_v2_25/conferencia/eventos_sem_leitura.csv    # evento de ações fora do razão e sem leitura; saída 1 impede a rodada de valer
 python -m marketdata ff3 config/ff3/v2_25_pacote.json declarar    # a lista com sha256 do que a rodada leu
 ```
 

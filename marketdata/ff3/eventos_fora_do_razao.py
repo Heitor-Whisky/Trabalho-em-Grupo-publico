@@ -20,12 +20,22 @@ DIAS_ANTES_DA_APROVACAO = 31  # o FRE às vezes traz a data da ratificação, po
 CHAVE = ["company_id", "data_aprovacao", "classe"]
 
 
-def fora_do_razao(eventos: pl.DataFrame, descartados: pl.DataFrame) -> pl.DataFrame:
+def candidatos(eventos: pl.DataFrame, descartados: pl.DataFrame) -> pl.DataFrame:
     """Eventos do FRE sem data ex e os de razão quebrada. A duplicata de evento da B3 não entra: o evento está no razão pela B3."""
     col = [*CHAVE, "label", "razao"]
     return pl.concat([eventos.filter(pl.col("status") == "ex_nao_localizado").select(*col, pl.lit("ex_nao_localizado").alias("situacao")),
                       descartados.filter(pl.col("motivo") == "razao_quebrada").select(*col, pl.lit("razao_quebrada").alias("situacao"))]) \
-        .filter(pl.col("razao") > 0, pl.col("data_aprovacao").is_not_null()).unique()
+        .filter(pl.col("razao") > 0).unique()
+
+
+def fora_do_razao(eventos: pl.DataFrame, descartados: pl.DataFrame) -> pl.DataFrame:
+    """Os candidatos com data de aprovação, que é o que diz quais linhas o evento alcança."""
+    return candidatos(eventos, descartados).filter(pl.col("data_aprovacao").is_not_null())
+
+
+def sem_data_de_aprovacao(eventos: pl.DataFrame, descartados: pl.DataFrame) -> int:
+    """Quantos candidatos não têm data de aprovação: o controle não os julga, e o total aparece na saída."""
+    return candidatos(eventos, descartados).filter(pl.col("data_aprovacao").is_null()).height
 
 
 def sem_os_do_razao(ev: pl.DataFrame, razao: pl.DataFrame) -> pl.DataFrame:
@@ -60,13 +70,15 @@ def nao_lidas(linhas: pl.DataFrame, lidos: pl.DataFrame) -> pl.DataFrame:
 
 def main(argv: list[str]) -> int:
     camada, cadeia, lidos, saida = (Path(a) for a in argv)
-    ev = fora_do_razao(pl.read_parquet(camada / "eventos.parquet"), pl.read_parquet(camada / "eventos_fre_descartados.parquet"))
+    eventos, descartados = pl.read_parquet(camada / "eventos.parquet"), pl.read_parquet(camada / "eventos_fre_descartados.parquet")
+    ev = fora_do_razao(eventos, descartados)
     todos = ev.height
     ev = sem_os_do_razao(ev, pl.read_parquet(cadeia / "eventos_ledger.parquet"))
     linhas = linhas_alcancadas(ev, pl.read_parquet(cadeia / "capitalizacao_documental.parquet"))
     falta = nao_lidas(linhas, pl.read_csv(lidos, infer_schema_length=0))
     falta.write_csv(saida)
     print(f"eventos fora do razão: {ev.height} (outros {todos - ev.height} estão nele por outra fonte); alcançam {linhas.height} linhas de {linhas['company_id'].n_unique()} companhias; sem leitura: {falta.height} linhas de {falta['company_id'].n_unique()}")
+    print(f"eventos sem data de aprovação, não julgados: {sem_data_de_aprovacao(eventos, descartados)}")
     return 1 if falta.height else 0
 
 
