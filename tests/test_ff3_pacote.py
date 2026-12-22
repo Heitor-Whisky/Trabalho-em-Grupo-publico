@@ -2027,6 +2027,9 @@ def test_fluxos_curados_da_2_25():
         if r["efeito"] == "nao_ocorreu":
             assert q == 0 and fre > 0 and r["observacao"], r["company_id"]
             continue
+        if r["efeito"] == "incorporacao":       # as ações emitidas pela incorporadora no lugar do limite k x circulação: data_fluxo é o primeiro pregão delas
+            assert q == fre > 0 and r["data_das_acoes"] == r["data_fluxo"] and r["trecho_das_acoes"], r["company_id"]
+            continue
         # o FRE pode datar o aumento depois do ato (017434 e 017493: subscrição encerrada em 14/04/2011, FRE em 29/04), e o aviso da bonificação pode sair antes da assembleia (002453)
         assert (date.fromisoformat(r["data_fluxo"]) - date.fromisoformat(r["documento_data_entrega"])).days <= {"BR_CVM_003174": 28}.get(r["company_id"], 20), r["company_id"]
         assert bool(r["total_depois_especie"]) == bool(r["trecho_total"]) and (not r["total_depois_especie"] or float(r["total_depois_especie"]) > q), r["company_id"]
