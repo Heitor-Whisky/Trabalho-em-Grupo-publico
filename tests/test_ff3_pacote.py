@@ -1381,11 +1381,46 @@ def test_eventos_data_ex_da_2_25():
 
 
 def test_e04_fluxo_que_nao_ocorreu(tmp_path, monkeypatch):
-    """Chave "fluxos_curados", efeito "nao_ocorreu": sai só o movimento do mesmo sinal e quantidade (1%); outro aumento na mesma data fica."""
-    e04 = _e04_puro(tmp_path, monkeypatch)
-    assert e04.fluxo_nao_ocorreu(75000000.0, [75000000.0]) and e04.fluxo_nao_ocorreu(-18000000.0, [-18000000.0])
-    assert not e04.fluxo_nao_ocorreu(18000000.0, [-18000000.0]) and not e04.fluxo_nao_ocorreu(1775.0, [75000000.0])
-    assert not e04.fluxo_nao_ocorreu(75000000.0, ()) and not e04.fluxo_nao_ocorreu(None, [1.0])
+    """Chave "fluxos_curados", efeito "nao_ocorreu": sai só o movimento do mesmo sinal e quantidade (1%); a marca vale só para a linha com informação de antes da prova."""
+    e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    f, p = e04.fluxo_nao_ocorreu, D("2022-05-10")
+    assert f(75000000.0, [(75000000.0, p)]) == p and f(-18000000.0, [(-18000000.0, p)]) == p
+    assert f(18000000.0, [(-18000000.0, p)]) is None and f(1775.0, [(75000000.0, p)]) is None and f(75000000.0, ()) is None and f(None, [(1.0, p)]) is None
+    m, nao = e04.prova_do_que_nao_houve, {(D("2022-03-25"), "ON", p)}
+    assert m(nao, {"ON": D("2021-12-31")}, D("2022-04-30"), D("2022-04-29")) == p                # antes da prova: marca
+    assert m(nao, {"ON": D("2021-12-31")}, D("2022-05-31"), D("2022-05-31")) is None             # depois da prova
+    assert m(nao, {"ON": D("2022-03-31")}, D("2022-04-30"), D("2022-04-29")) is None             # a âncora é posterior: o movimento não entraria
+    assert m(nao, {"ON": D("2022-03-31")}, D("2022-04-30"), D("2022-03-01")) == p                # projeção para trás
+    assert m(nao, {"PN": D("2021-12-31")}, D("2022-04-30"), D("2022-04-29")) is None
+
+
+def test_e04_aumento_curado_com_conversao_no_meio(tmp_path, monkeypatch):
+    """015458: aumento homologado em 02/2017 (total no ato) e conversão de PN em ON em 07/2017; o FRE de depois com o quadro de antes do aumento, ou de antes da conversão, vale
+    o total do ato com a conversão, nas duas espécies e sem depender da ordem em que são projetadas; o quadro certo não muda."""
+    e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    MQ, a, ref, h = e04.MQ, D("2017-10-31"), D("2017-10-01"), D("2017-02-03")
+    cv = [(D("2017-07-03"), "PN", "ON", 1.0, 7288314.0, D("2017-07-13"))]
+    antes, total = {"ON": 1996476.0, "PN": 3990633.0}, {"ON": 5120500.0, "PN": 10238681.0}
+    fl = [(D("2016-11-24"), e_, total[e_] - antes[e_], h) for e_ in ("ON", "PN")]
+    homol, tr = {(e_, D("2016-11-24")): h for e_ in ("ON", "PN")}, e04.transferencias_conhecidas(cv, a)
+    assert tr == {(D("2017-07-03"), "conversao", "ON"): 7288314.0} and e04.transferencias_conhecidas(cv, D("2017-07-05")) == {}
+    base = [(h, *f_[1:]) for f_ in fl]
+
+    def soma(esp, q):
+        def leva(q_, r_, fl_, cv_):
+            st, inf = MQ.projetar(MQ.Empresa([], fl_, cv_, [], []), esp, q_, r_, ref, a, "emit", tr, prova=a)
+            return None if inf["indeterminado"] else sum(st.values())
+
+        def pares(cv_):
+            def g(sem_, com_, _antes):
+                p_ = tuple(leva(antes[esp], D("2016-06-30"), x_, cv_) for x_ in (sem_, com_))
+                return iter([] if any(q_ is None or q_ <= 0 for q_ in p_) else [p_])
+            return g
+        return e04.conferir_aumento_na_ancora(fl, base, homol, [], esp, ref, q, pares(cv), lambda h_: [], lambda ch_: leva(total[esp], h, base, cv), pares([]))
+    for esp, certo in (("ON", 12408814.0), ("PN", 2950367.0)):
+        for q in (antes[esp], total[esp], certo):
+            fl_, s_, duv = soma(esp, q)
+            assert q + s_ == certo and not duv, (esp, q)
 
 
 def test_descartes_curados_da_2_25():
