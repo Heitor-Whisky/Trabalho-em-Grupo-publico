@@ -1317,7 +1317,7 @@ def test_base_inteira_so_aplica_a_estrutura_depois_da_entrega_do_documento_que_a
     assert fix.select("ano_mes", "@depois", "@correcao").rows() == [("2026-09", 500.0, "estrutural:classe_a_somar"),
                                                                      ("2026-10", 500.0, "estrutural:classe_a_somar")]
     assert antes.select("ano_mes", "caso").rows() == [("2026-08", "estrutura_antes_da_prova")]  # sem prova em a: só aponta, o valor não muda
-    fix, _ = cap.estruturais_base_inteira(t, {"regras": [regra], "pendentes": []}, {(CID, "2026-09")})  # o erro provado vence a estrutura
+    fix, _ = cap.estruturais_base_inteira(t, {"regras": [regra], "pendentes": []}, {(CID, "2026-09", "mensal")})  # o erro provado vence a estrutura
     assert fix["ano_mes"].to_list() == ["2026-10"]
     pend = {"company_id": CID, "documento": "ITR 1", "sha256": "b" * 64, "motivo": "m", "causa": "pendente_triagem", "entrega": "2026-10-01"}
     fix, _ = cap.estruturais_base_inteira(t, {"regras": [], "pendentes": [pend]}, set())
@@ -1380,14 +1380,19 @@ def test_base_inteira_reproduz_a_tabela_de_03_12_menos_as_regras_que_passam_a_va
     # herança da prova mensal (cartão "Herdar quando o valor é igual", 11/12/2026): as dezembro_formacao iguais ao antes das camadas copiadas
     herdadas = {"A:dezembro_formacao:herdado_da_mensal:erro_provado:correcao_v15_3": 4, "A:dezembro_formacao:herdado_da_mensal:erro_provado:correcao_v17": 12,
                 "A:dezembro_formacao:herdado_da_mensal:erro_provado:unica_A": 6}
-    assert por_causa == {"estrutural:classe_a_somar": 110, "estrutural:NA:pendente_triagem": 2, "sem_C_aqui": 6} | herdadas
+    # 110 mensais e, desde 22/12/2026, as 5 dezembro_formacao da Schulz que diferem do antes da mensal e por isso não herdam a prova dela
+    assert por_causa == {"estrutural:classe_a_somar": 115, "estrutural:NA:pendente_triagem": 2, "sem_C_aqui": 6} | herdadas
     assert set(dif.filter(pl.col("correcao_base_inteira").str.contains("herdado_da_mensal"))["finalidade"]) == {"dezembro_formacao"}
     assert set(dif.filter(pl.col("correcao_base_inteira") == "estrutural:classe_a_somar")["company_id"]) == {"BR_CVM_014664"}
-    assert dif.filter(pl.col("correcao_base_inteira") == "estrutural:classe_a_somar")["ano_mes"].min() == "2013-04"
+    soma = dif.filter(pl.col("correcao_base_inteira") == "estrutural:classe_a_somar")
+    assert soma.filter(pl.col("finalidade") == "mensal")["ano_mes"].min() == "2013-04"
+    assert soma.filter(pl.col("finalidade") == cap.DEZEMBRO)["ano_mes"].to_list() == ["2012-12", "2014-12", "2015-12", "2017-12", "2022-12"]
     assert set(dif.filter(pl.col("correcao_base_inteira").is_null())["company_id"]) == {"BR_CVM_015369"}
     casos = pl.read_csv(pasta / "saida" / cap.SAIDA_CASOS, infer_schema_length=0)
     antes = casos.filter(pl.col("caso") == "estrutura_antes_da_prova")
-    assert antes.height == 23 and antes["ano_mes"].min() == "2011-05" and antes["ano_mes"].max() == "2013-03"
+    mensais = antes.filter(pl.col("finalidade") == "mensal")
+    assert mensais.height == 23 and mensais["ano_mes"].min() == "2011-05" and mensais["ano_mes"].max() == "2013-03"
+    assert antes.filter(pl.col("finalidade") == cap.DEZEMBRO)["ano_mes"].to_list() == ["2010-12", "2011-12"]
 
 
 def test_base_inteira_com_c_poe_na_as_linhas_de_escala_errada_em_qualquer_mes(tmp_path, regras_copiadas):
@@ -1402,7 +1407,7 @@ def test_base_inteira_com_c_poe_na_as_linhas_de_escala_errada_em_qualquer_mes(tm
     with _sem_controle_tesouraria():
         m = cap.executar_base_inteira("bi_c", LINHA_BASE_V15_3, regras_copiadas, tmp_path / "s", meses_cobertura=["2026-09"], fre_capital=fre,
                                       patrimonio=painel, comparar=VIGENTE, raiz=ROOT, sem_liquidez_classe=True)
-    assert m["teste_c"]["por_teste_e_hit"]["testada|True"] == 6 and m["diferencas_vigente_por_tipo"] == {"valor_diferente": 134}  # 112 + 22 dezembro herdadas
+    assert m["teste_c"]["por_teste_e_hit"]["testada|True"] == 6 and m["diferencas_vigente_por_tipo"] == {"valor_diferente": 139}  # 112 + 22 dezembro herdadas + 5 dezembro pela estrutura
     c = pl.read_csv(tmp_path / "s" / cap.SAIDA_CORRECOES_BASE_INTEIRA, infer_schema_length=0)
     hit = c.filter(pl.col("correcao") == "C:NA:escala_contradiz_capital")
     assert hit["ano_mes"].to_list() == ["2016-05", "2016-06", "2016-07", "2016-08", "2016-09", "2016-10"]  # as mesmas de 03/12
@@ -1486,7 +1491,7 @@ def test_as_regras_de_unit_e_de_direitos_economicos_reproduzem_as_camadas_v12_3_
                                                "regra": r} | ({"fim": "2026-01-15"} if c == "BR_CVM_024112" else {}) for c, r in REGRAS_V12.items()],
                                    "pendentes": []})
     raw = pl.read_parquet(SAIDA_FF3_20261016)
-    fix, _ = cap.estruturais_base_inteira(raw, est, set(isoladas.iter_rows()), cap.ler_cotacoes_unit(ROOT / cap.COTACOES_UNIT, est))
+    fix, _ = cap.estruturais_base_inteira(raw.filter(pl.col("finalidade") == "mensal"), est, {(*x, "mensal") for x in isoladas.iter_rows()}, cap.ler_cotacoes_unit(ROOT / cap.COTACOES_UNIT, est))
     v15 = pl.read_parquet(TABELA_V15).filter(pl.col("finalidade") == "mensal").select(*k, pl.col("me_documental").alias("v15"))
     feitas = fix.filter(pl.col("@depois").is_not_null() | pl.col("@antes").is_not_null())
     esperadas = regra.unique().join(isoladas, on=k, how="anti")
@@ -1509,12 +1514,36 @@ def test_a_regra_da_gol_no_registro_reproduz_a_v12_3_sobre_a_saida_bruta_e_o_err
     # 2015-03 a 2016-03: ON e PN em circulação do documento (E6f), com as PN novas desde a homologação de 04/09/2015 (+23% a partir de 2015-09)
     e6e = reg.filter(pl.col("camada") == CONFERENCIA_E6E).with_columns((pl.col("depois").cast(pl.Float64) / pl.col("antes").cast(pl.Float64) - 1).alias("v"))
     assert (e6e["ano_mes"].min(), e6e["ano_mes"].max()) == ("2015-03", "2016-03") and e6e.filter(pl.col("ano_mes") >= "2015-09")["v"].min() > 0.22
-    fix, _ = cap.estruturais_base_inteira(pl.read_parquet(SAIDA_FF3_20261016), {"regras": gol, "pendentes": []}, set(reg.select("company_id", "ano_mes").iter_rows()))
-    fix = fix.filter(pl.col("company_id") == "BR_CVM_019569")
+    fix, _ = cap.estruturais_base_inteira(pl.read_parquet(SAIDA_FF3_20261016), {"regras": gol, "pendentes": []}, {(*x, "mensal") for x in reg.select("company_id", "ano_mes").iter_rows()})
+    dez, fix = (fix.filter(pl.col("finalidade") == f) for f in (cap.DEZEMBRO, "mensal"))
+    # a dezembro_formacao (22/12/2026): de 2015 a 2025, com a ON a 1/35 da PN; 2014-12 (a = 30/06/2015) é de antes do desdobramento e não muda
+    assert dez["ano_mes"].to_list() == [f"{y}-12" for y in range(2015, 2026)]
+    assert dez.filter(pl.col("ano_mes") == "2019-12")["@depois"].item() == pytest.approx(12_971_820_784.0, rel=1e-9)
     assert fix.height == 118 and (fix["ano_mes"].min(), fix["ano_mes"].max()) == ("2016-04", "2026-05")
     v15 = pl.read_parquet(TABELA_V15).filter((pl.col("finalidade") == "mensal") & (pl.col("company_id") == "BR_CVM_019569")).select("ano_mes", pl.col("me_documental").alias("v15"))
     j = fix.join(v15, on="ano_mes")
     assert j.height == 118 and ((j["@depois"] - j["v15"]).abs() <= 1e-9 * j["v15"].abs()).all()
+
+
+def test_a_estrutura_vale_na_dezembro_formacao_pela_data_que_a_linha_prova():
+    """Achado da FF3 2.25 (22/12/2026): a estrutura só alcançava a mensal. Nos direitos econômicos a estrutura tem de estar em vigor em d (preço e
+    quantidade de dezembro); na classe a somar, que a própria linha mostra, basta a prova entregue em a (30 de junho)."""
+    def dez(ano, me, **extra):
+        return _mn(f"{ano}-12", date(ano, 12, 30), me, finalidade=cap.DEZEMBRO, **extra) | {"a": date(ano + 1, 6, 30)}
+
+    on = dict(q_ON=10.0, q_PN=1.0, p_PN=35.0, estimada_ON=True, me_ON=350.0, me_PN=35.0)
+    e = {"company_id": CID, "documento": "x", "sha256": "a" * 64, "motivo": "m", "entrega": "2020-03-23", "fim": "2022-03-01",
+         "regra": REGRAS_V12["BR_CVM_019569"]}
+    t = pl.DataFrame([dez(y, 385.0, **on) for y in (2019, 2020, 2021, 2022)] + [_mn("2020-12", date(2020, 12, 30), 385.0, **on)])
+    fix, antes = cap.estruturais_base_inteira(t, {"regras": [e], "pendentes": []}, set())
+    # 2019-12 (a depois da entrega, d antes) só aponta; 2021-12 (d antes do fim, a depois) ainda vale; 2022-12 depois do fim
+    assert fix.select("ano_mes", "finalidade", "@depois").rows() == [("2020-12", "mensal", 45.0), ("2020-12", cap.DEZEMBRO, 45.0), ("2021-12", cap.DEZEMBRO, 45.0)]
+    assert antes.select("ano_mes", "finalidade").rows() == [("2019-12", cap.DEZEMBRO)]
+    fix, _ = cap.estruturais_base_inteira(t, {"regras": [e], "pendentes": []}, {(CID, "2020-12", "mensal")})  # a prova da mensal não segura a de dezembro
+    assert fix["finalidade"].to_list() == [cap.DEZEMBRO] * 2
+    soma = dict(classe_pn_fora_do_conjunto=200.0, q_PN=0.0, q_PNA=0.0, p_PN=2.0, doc_PN="9", tipo_doc_PN="FRE", pub_PN=date(2020, 3, 1))
+    fix, _ = cap.estruturais_base_inteira(_mt(dez(2019, 100.0, **soma)), {"regras": [SCHULZ | {"entrega": "2020-04-04"}], "pendentes": []}, set())
+    assert fix.select("ano_mes", "@depois").rows() == [("2019-12", 500.0)]
 
 
 def test_direitos_economicos_param_se_a_classe_ganha_preco_proprio_e_terminam_no_fim():

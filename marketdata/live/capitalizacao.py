@@ -1279,6 +1279,12 @@ TIPOS_ESTRUTURA = {"classe_a_somar": {"coluna_quantidade", "coluna_preco", "colu
                    "classes_pela_unit": {"unit", "acoes_por_unit"},
                    "classe_pela_unit": {"unit", "classe", "composicao"}}
 TIPOS_COM_UNIT = ("classes_pela_unit", "classe_pela_unit")
+# Na linha dezembro_formacao, a quantidade e o preço são de d (fim de dezembro) e o conhecimento é de a (30 de junho seguinte). Nestes tipos o próprio
+# documento lido na linha mostra a estrutura (a classe fora da soma, a quantidade na escala errada): basta a prova estar entregue em a. Nos outros, a
+# linha não mostra desde quando a estrutura vale: ela tem de estar em vigor em d (a GOL desdobrou a ON em 35 em 23/03/2015, e a linha de 12/2014,
+# com a = 30/06/2015, ainda traz a ON de antes).
+TIPOS_COM_ESTRUTURA_NA_LINHA = ("classe_a_somar", "escala_classe")
+DEZEMBRO = "dezembro_formacao"
 COTACOES_UNIT = insumo("cotahist_b3_cotacoes")  # COTAHIST sem ajuste, com o sha256 do arquivo da B3 por linha
 
 
@@ -1334,6 +1340,15 @@ def _me_classe(r: dict, classe: str, preco: float) -> float:
     return v if v is not None else (_num(r.get("q_" + classe)) or 0.0) * preco
 
 
+def _data_da_estrutura(r: dict, e: dict) -> date:
+    """A data da linha que se compara com entrega e fim: a (conhecimento) na linha mensal, na pendente e nos TIPOS_COM_ESTRUTURA_NA_LINHA; d (preço e
+    quantidade) na linha dezembro_formacao dos outros tipos."""
+    regra = e.get("regra")
+    if r.get("finalidade") == DEZEMBRO and regra is not None and regra["tipo"] not in TIPOS_COM_ESTRUTURA_NA_LINHA:
+        return r["d"]
+    return r["a"]
+
+
 def _estrutura_unit(r: dict, e: dict, precos: Optional[dict]):
     """Os tipos com unit (decisão de 08/12/2026, camadas v12.3 e v12.4). A regra só se aplica enquanto a classe não tem preço próprio na linha; com
     preço próprio, a linha fica como está (a classe passou a ser negociada, como a Taesa em 05/2017 e a Iguatemi em 09/2022). O preço da unit é o
@@ -1373,11 +1388,11 @@ def _estrutura_unit(r: dict, e: dict, precos: Optional[dict]):
 
 
 def _estrutura(r: dict, e: dict, precos: Optional[dict] = None):
-    """(depois, causa) de uma linha mensal nova pela regra de estrutura e, ou para (SystemExit) se o documento lido na linha contradiz a estrutura que
+    """(depois, causa) de uma linha (mensal ou dezembro_formacao) pela regra de estrutura e, ou para (SystemExit) se o documento lido na linha contradiz a estrutura que
     o documento da regra provou. A linha sem documento de quantidade e sem valor fica como está (None, None). Fica NA com causa: a linha sem valor-base
     (linha_sem_valor) e a classe sem preço, com preço não positivo ou estimado (classe_sem_preco), nos dois tipos."""
     regra, cid, me = e["regra"], e["company_id"], _num(r["me_documental"])
-    if "fim" in e and r["a"] >= date.fromisoformat(e["fim"]):
+    if "fim" in e and _data_da_estrutura(r, e) >= date.fromisoformat(e["fim"]):
         return None, None  # a estrutura terminou com o documento de fim
     if regra["tipo"] in TIPOS_COM_UNIT:
         return _estrutura_unit(r, e, precos)
@@ -2178,8 +2193,8 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
 #   1. erro provado (D5, erro_provado.csv), toda linha cujo mês a base traz: o valor da base igual ao antes aplica o depois; igual ao depois, a base
 #      já traz a correção e a linha só é listada (erro_provado_ja_na_base); um terceiro valor, ou a companhia e o mês fora da base, é divergência:
 #      a execução grava a lista ao lado da saída e para (ERRO_PROVADO_DIVERGENTE). A linha de mês depois do fim da base ainda não se aplica;
-#   2. estrutura (D3, estruturais.json), nas linhas sem erro provado e com a >= entrega do documento que prova a estrutura (o campo entrega,
-#      obrigatório aqui); antes dela, a linha que já mostra a estrutura vai para a curadoria (estrutura_antes_da_prova), sem mudar valor;
+#   2. estrutura (D3, estruturais.json), nas linhas mensais e dezembro_formacao sem erro provado e com a >= entrega do documento que prova a
+#      estrutura (o campo entrega, obrigatório aqui; na dezembro_formacao, ver _data_da_estrutura); antes dela, a linha que já mostra a estrutura vai para a curadoria (estrutura_antes_da_prova), sem mudar valor;
 #   3. B (D6, ESCOPO_B fixo), o recuo pelo FRE nas linhas mensais ainda vazias dos meses de ESCOPO_B, com os FREs lidos de 03/12/2026;
 #   4. C (D7, com as fontes da etapa 5 em todos os meses: resolve a errata da D8), nas linhas com valor: as duas razões acima de LIMITE_C ficam NA;
 #      uma linha já decidida em 1 a 3 que C reprovaria para a execução (vai à curadoria).
@@ -2266,21 +2281,22 @@ def dezembro_herda_mensal(tabela: pl.DataFrame, erro_provado: pl.DataFrame, ja_d
 
 
 def estruturais_base_inteira(tabela: pl.DataFrame, estruturais: dict, decididas: set, precos: Optional[dict] = None):
-    """As correções de estrutura e as pendentes (passo 2) em todos os meses: cada entrada só vale nas linhas mensais com a >= entrega (o documento
-    que a prova já estava entregue). Devolve (fix, antes_da_prova): as decisões e as linhas de companhia com regra anteriores à entrega cuja linha
+    """As correções de estrutura e as pendentes (passo 2) em todos os meses, nas linhas mensais e nas dezembro_formacao: cada entrada só vale nas
+    linhas com a >= entrega (o documento que a prova já estava entregue); na dezembro_formacao, a estrutura que a linha não mostra tem ainda de estar
+    em vigor em d (_data_da_estrutura). decididas: as chaves KEY (com a finalidade) que o erro provado já decidiu. Devolve (fix, antes_da_prova): as decisões e as linhas de companhia com regra anteriores à entrega cuja linha
     já mostra a estrutura (a classe fora do conjunto com quantidade, na classe_a_somar; a quantidade lida, na escala_classe), que vão à curadoria."""
     rows, antes = [], []
-    mensal = tabela.filter(pl.col("finalidade") == "mensal")
+    linhas = tabela.filter(pl.col("finalidade").is_in(["mensal", DEZEMBRO]))
     for lista in ("regras", "pendentes"):
         for e in estruturais[lista]:
             if "entrega" not in e:
                 raise SystemExit(f"{ESTRUTURAIS}: {e['company_id']} sem entrega (a data de entrega do documento que prova a estrutura); a base inteira "
                                  "só aplica a regra depois dela")
             entrega = date.fromisoformat(e["entrega"])
-            for r in mensal.filter(pl.col("company_id") == e["company_id"]).sort("ano_mes").iter_rows(named=True):
-                if (r["company_id"], r["ano_mes"]) in decididas:
+            for r in linhas.filter(pl.col("company_id") == e["company_id"]).sort("finalidade", "ano_mes", descending=[True, False]).iter_rows(named=True):
+                if tuple(r[k] for k in KEY) in decididas:
                     continue
-                if r["a"] < entrega:  # sem prova em a: a linha que a regra mudaria só vai à curadoria
+                if _data_da_estrutura(r, e) < entrega:  # sem prova em a: a linha que a regra mudaria só vai à curadoria
                     if e.get("regra") is not None and r["me_documental"] is not None:
                         try:
                             depois, causa = _estrutura(r, e, precos)
@@ -2392,7 +2408,7 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
     tes_resolvida = conferir_tesouraria_escala(base, erro_provado, conferidos)
     fix_a, ja, div, futuro = erro_provado_base_inteira(base, erro_provado)
     if erro_provado_dezembro is not None and erro_provado_dezembro.height:
-        # as linhas dezembro_formacao têm registro próprio; os passos seguintes só tratam a mensal, então não entram em decididas
+        # as linhas dezembro_formacao têm registro próprio, que vence a estrutura; a liquidez e B só tratam a mensal, então não entram em decididas
         fix_d, ja_d, div_d, futuro_d = erro_provado_base_inteira(base, erro_provado_dezembro, "dezembro_formacao")
         ja, div = pl.concat([ja, ja_d]), pl.concat([div, div_d])
         futuro = pl.concat([futuro, futuro_d.with_columns((pl.lit("dezembro_formacao:") + pl.col("camada")).alias("camada"))])
@@ -2403,8 +2419,8 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
     if div.height and ERRO_PROVADO_DIVERGENTE == "parar":
         raise ErroProvadoDivergente(div)
     decididas = set(fix_a.select("company_id", "ano_mes").iter_rows())
-    fix_e, antes_da_prova = estruturais_base_inteira(base, estruturais, decididas, precos_unit)
-    decididas |= set(fix_e.select("company_id", "ano_mes").iter_rows())
+    fix_e, antes_da_prova = estruturais_base_inteira(base, estruturais, set(pl.concat([fix_a, fix_d]).select(KEY).iter_rows()), precos_unit)
+    decididas |= set(fix_e.filter(pl.col("finalidade") == "mensal").select("company_id", "ano_mes").iter_rows())  # a liquidez e B só tratam a mensal
     decisoes = pl.concat([fix_a, fix_d, fix_e])
     liquidez_saida = None
     if liquidez is not None:

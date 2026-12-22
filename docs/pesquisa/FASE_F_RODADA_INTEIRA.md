@@ -94,7 +94,7 @@ python -m marketdata atualizar capitalizacao rodada6 --base-inteira --base-capit
     --cotahist <COTAHIST diário de 2010 em diante> versionado/research/cotahist_b3_2009_20261210/cotacoes.parquet --comparar <tabela vigente>
 ```
 
-Pronto quando não para na lista do erro provado divergente (`<saida>.erro_provado_divergente.csv`). Se parar, cada linha vai à curadoria, pela decisão "Parar e listar para curadoria" de 08/12/2026. Na 2.25, a regra do ITR contra o FRE deve levar várias das 6 linhas da curadoria do mês novo a `ja_na_base`. `diferencas_vigente.csv` explica o que muda contra a tabela vigente. Só roda para valer depois do B2.
+Pronto quando não para na lista do erro provado divergente (`<saida>.erro_provado_divergente.csv`). Se parar, cada linha vai à curadoria, pela decisão "Parar e listar para curadoria" de 08/12/2026. Já se sabe que para em 17 linhas da GOL (o `antes` é da 2.24; ver [a pendência](pendencias/capitalizacao_no_pacote.md)): refazer o `antes` sobre a saída definitiva da 2.25. Na 2.25, a regra do ITR contra o FRE deve levar várias das 6 linhas da curadoria do mês novo a `ja_na_base`. `diferencas_vigente.csv` explica o que muda contra a tabela vigente. Só roda para valer depois do B2.
 
 ### F4. Base pela cadeia do pacote (pesada)
 
