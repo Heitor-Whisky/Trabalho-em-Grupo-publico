@@ -730,6 +730,7 @@ def test_e04_conversao_desmentida_e_leitura_corrigida(tmp_path, monkeypatch):
     assert z(1142129842.0, 780863314.0, 150588206.0) > lim > z(1353832578.0, 1142129842.0) and z(100.0, 130.0) == 1.3 and z(100.0, 0.0) is None is z(100.0, None, None)
     gr = lambda dt, *cl: [(D(dt), c, 0.1, D(dt)) for c in cl]
     assert abs(z(100.0, 800.0, 200.0, gr("2014-06-02", "ON", "PNA", "PNB")) - 1) < 1e-9 and z(100.0, 1000.0, 0.0, gr("2014-03-31", "ON")) == 10
+    assert abs(z(100.0, 0.0, 1000.0, gr("2014-06-02", "PNA") + gr("2014-06-03", "PNB")) - 1) < 1e-9                             # o mesmo ato em dois dias conta uma vez
     assert z(100.0, 1000.0, 0.0, gr("2014-12-03", "ON")) == 10 and abs(z(820.0, 200.0, 800.0, gr("2014-06-02", "ON")) - 1) < 1e-9
     g = lambda docs, a: m.prova_da_leitura_corrigida(p, "A", docs, D(a))
     assert g({"ON": "1"}, "2012-01-31") == D("2014-05-30") and g({"ON": 1}, "2012-01-31") == D("2014-05-30")

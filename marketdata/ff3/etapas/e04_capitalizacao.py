@@ -134,8 +134,11 @@ def prova_da_mudanca_sem_data(quant, d, a):
 
 def razao_da_mudanca_sem_data(total, emitidas, eventos, d, ref):
     """Quantas vezes o total da ata (referência ref) difere do da linha (data d), para mais ou para menos, na mesma base: as emitidas de cada espécie ({"ON": q, "PN": q})
-    são levadas à base da ata pelos eventos de ações com data ex entre as duas, um por data. eventos: [(data ex, classe, razão, ...)]. None sem quantidade na linha."""
-    base = sum((q or 0.0) * math.prod({e_[0]: e_[2] for e_ in eventos if e_[2] and d < e_[0] <= ref and MQ.especie_da_classe(e_[1]) == esp}.values()) for esp, q in emitidas.items())
+    são levadas à base da ata pelos eventos de ações com data ex entre as duas, uma vez por ato (atos_da_especie). eventos: [(data ex, classe, razão, ...)]. None sem quantidade na linha."""
+    base = 0.0
+    for esp, q in emitidas.items():
+        atos = MQ.atos_da_especie([e_[:3] for e_ in eventos if e_[2] and d < e_[0] <= ref and MQ.especie_da_classe(e_[1]) == esp])
+        base += (q or 0.0) * math.prod({t_: r_ for t_, _c, r_ in atos}.values())
     return max(total / base, base / total) if total > 0 and base > 0 else None
 
 
