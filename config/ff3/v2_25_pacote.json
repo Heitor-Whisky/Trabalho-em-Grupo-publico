@@ -80,7 +80,8 @@
   "TESOURARIA_VIZINHA_DISTANTE_IGUAL": true,
   "TESOURARIA_ITEM_15_1_CONFIRMA": true,
   "TESOURARIA_DA_SERIE_DAS_EMITIDAS": true,
-  "TESOURARIA_SEM_O_CANCELADO": true
+  "TESOURARIA_SEM_O_CANCELADO": true,
+  "EVENTO_DE_CLASSE_UMA_VEZ": true
  },
  "rad_versoes": "C:/motor_execucoes/fre_versoes_rad_20261207",
  "rad_conferencia": "versionado/insumos/ff3/rad_conferencia",

@@ -83,7 +83,10 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "TESOURARIA_DA_SERIE_DAS_EMITIDAS": bool,
           # fase E (E5ad; cartão do pesquisador de 22/12/2026 01:08 UTC, "Corrigir com ato ou prova"), e04: cancelamento de ações em tesouraria seguido de recompra; a
           # tesouraria antiga perde a queda das emitidas quando um ato ou FRE lido (cancelamentos_curados) prova o cancelamento
-          "TESOURARIA_SEM_O_CANCELADO": bool}
+          "TESOURARIA_SEM_O_CANCELADO": bool,
+          # fase E (E5ah, 021636 2018-11 a 2020-05), motor do e04: sem a divisão da PN em classes, o mesmo ato registrado em duas classes (PN e unit, PNA e PNB; data ex a
+          # até 10 dias, razão igual a 1%) multiplica a espécie uma vez, e não duas
+          "EVENTO_DE_CLASSE_UMA_VEZ": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")

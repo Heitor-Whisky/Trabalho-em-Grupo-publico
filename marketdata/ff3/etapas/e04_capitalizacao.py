@@ -660,8 +660,10 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         if not CONTEMP:
             ev_sp = {}
             for cid_, lst_ in eventos.items():
+                pn_ = [(x_[0], x_[1], x_[2]) for x_ in lst_ if x_[2] and MQ.especie_da_classe(x_[1]) == "PN"]
+                saem_ = set(pn_) - set(MQ.atos_da_especie(pn_)) if _cm0.EVENTO_DE_CLASSE_UMA_VEZ else set()      # revisão do PR 138 (A2)
                 for (dx_, cl_, rz_, _pv) in lst_:
-                    if rz_:
+                    if rz_ and (dx_, cl_, rz_) not in saem_:
                         ev_sp.setdefault((cid_, MQ.especie_da_classe(cl_)), {}).setdefault(dx_, []).append(rz_)
             ev_sp = {k_: sorted((d_, sum(v_) / len(v_)) for d_, v_ in d.items()) for k_, d in ev_sp.items()}
             for cid_, lst_ in list(fluxos.items()):
@@ -719,6 +721,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             clsd.setdefault(cid, []).append((pub, {r["classe"]: r["q"] for r in g.iter_rows(named=True)}))
         emps = {}
 
+        MQ.Empresa.evento_uma_vez = _cm0.EVENTO_DE_CLASSE_UMA_VEZ      # fase E, E5ah: o mesmo ato registrado em duas classes de PN, sem a divisão em classes, vale uma vez
         def empresa(cid):
             if cid not in emps:
                 emps[cid] = MQ.Empresa(eventos.get(cid, []), fluxos.get(cid, []), conversoes.get(cid, []),
@@ -1567,6 +1570,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                 f"uso_de_versao_posterior_{esp}": bool(anc["uso_post"] and a < anc["pub_versao"]), f"versao_maior_que_1_{esp}": bool(anc["versao_gt1"]),
                                 f"evento_classe_sem_divisao_{esp}": INFO[esp].get("evento_classe_sem_divisao", False), f"pn_aumento_rateado_{esp}": INFO[esp].get("pn_aumento_rateado", False),
                                 f"n_eventos_{esp}": INFO[esp].get("n_eventos", 0), f"n_fluxos_{esp}": INFO[esp].get("n_fluxos", 0), f"n_conversoes_{esp}": INFO[esp].get("n_conversoes", 0)})
+                    if _cm0.EVENTO_DE_CLASSE_UMA_VEZ:
+                        row[f"n_eventos_repetidos_{esp}"] = INFO[esp].get("n_eventos_repetidos", 0)
                     # v2.22 (D60): fonte comprobatória das emitidas (só quando o valor é usado antes da publicação da versão)
                     _eu = bool(anc["uso_post"] and a < anc["pub_versao"])
                     row[f"corroboracao_doc_{esp}"] = anc.get("corrob_doc") if _eu else None

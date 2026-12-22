@@ -29,7 +29,8 @@ ORIGEM = {"etapas": "scripts", "camada": "camada_dados/scripts"}
 # os scripts com as regras da 2.25: o texto é o do FF3 2.25, com as chaves que faltavam e a correção do recuo do v2_06 (desvios conferidos contra o
 # arquivo abaixo, que é a revisão do que mudou em relação ao FF3 2.25). O e04 (igual na 2.24 e na 2.25) entra pela chave TESOURARIA_POSICAO_MAIS_RECENTE (fase E, E5j):
 # a posição de tesouraria para leitura deixa a espécie indeterminada
-DA_2_25 = {"e02_documentos_acoes.py", "v2_06_acoes.py", "e04_capitalizacao.py"}
+# o motor_quantidades (também igual nas duas) entra pela chave EVENTO_DE_CLASSE_UMA_VEZ (fase E, E5ah)
+DA_2_25 = {"e02_documentos_acoes.py", "v2_06_acoes.py", "e04_capitalizacao.py", "motor_quantidades.py"}
 DESVIOS_2_25 = ROOT / "tests" / "ff3_desvios_2_25.diff"
 
 
@@ -958,6 +959,63 @@ def test_e04_tesouraria_da_serie_das_emitidas(tmp_path, monkeypatch):
     assert regra(dict(fre, q=644.0497e6), t1, [itr1, fre], [dict(t2, q=64.402e6)], tarde) is None
     # conversão entre espécies no meio: não julga
     assert regra(fre, t1, [itr1, fre], [t2], conv=[(D("2021-06-10"), "PN", "ON", 1.0, None, None)]) is None
+
+
+def test_motor_evento_de_classe_uma_vez():
+    """Chave EVENTO_DE_CLASSE_UMA_VEZ (E5ah): sem a divisão da PN em classes, o mesmo ato registrado em duas classes multiplica a espécie uma vez."""
+    mq = _modulo("motor_pacote", (PASTA / "etapas" / "motor_quantidades.py").read_text("utf8"), PASTA / "etapas" / "motor_quantidades.py")
+    D = date.fromisoformat
+
+    def q(eventos, uma_vez=True, classes=(), q0=1000.0, r="2018-09-27", d="2020-03-31", esp="PN", a="2020-03-31"):
+        em = mq.Empresa([(D(t), c, z, D(p)) for t, c, z, p in eventos], [], [], [], [(D("2018-01-01"), dict(classes))] if classes else [])
+        em.evento_uma_vez = uma_vez
+        st, inf = mq.projetar(em, esp, q0, D(r), D(d), D(a), "emit", None, prova=D(a))
+        return round(sum(st.values()), 4), inf["n_eventos_repetidos"]
+    # 021636: grupamento de 10 para 1 na PN (17.3 do FRE) e na unit (curado)
+    par = [("2018-11-22", "PN", 0.10000343, "2018-11-22"), ("2018-11-22", "UNT", 0.1, "2018-11-22")]
+    assert q(par, False) == (10.0003, 0) and q(par) == (100.0034, 1)
+    # projeção para trás: desfaz uma vez
+    assert q(par, q0=100.00343, r="2020-03-31", d="2018-09-27") == (1000.0, 1)
+    # 021490: datas a 7 dias; 012696 e 014320: PNA e PNB
+    assert q([("2019-04-22", "UNT", 1.065, "2019-04-01"), ("2019-04-29", "PN", 1.065, "2019-04-01")]) == (1065.0, 1)
+    ab = [("2019-07-28", "PNA", 40.0, "2019-07-01"), ("2019-07-28", "PNB", 40.0, "2019-07-01")]
+    assert q(ab) == (40000.0, 1)
+    # com a divisão em classes, cada evento segue na sua classe
+    assert q(ab, classes={"PNA": 0.7, "PNB": 0.3}) == q(ab, False, classes={"PNA": 0.7, "PNB": 0.3}) == (40000.0, 0)
+    # revisão do PR 138 (A1): com a divisão, a classe que o documento não traz, a unit ou o evento da PN inteira também não repetem o ato nas classes já alcançadas
+    dois = {"PNA": 0.7, "PNB": 0.3}
+
+    def dia(*cs):
+        return [("2019-06-06", c_, 0.1, "2019-06-01") for c_ in cs]
+    for cs in (("PNA", "PNB", "PNC"), ("PNA", "PNB", "UNT"), ("UNT", "PNA", "PNB"), ("PNC", "PNA", "PNB"), ("PN", "PNA"), ("PNA", "PN")):
+        assert q(dia(*cs), classes=dois)[0] == 100.0 and q(dia(*cs), q0=100.0, r="2020-03-31", d="2018-09-27", classes=dois)[0] == 1000.0, cs
+    assert q(dia("PNA", "PNB"), classes=dois) == (100.0, 0) and q(dia("PNA"), classes=dois) == (370.0, 0)
+    # atos diferentes: razão ou data diferente, ou a mesma classe, seguem os dois
+    assert q([("2019-07-28", "PNA", 40.0, "2019-07-01"), ("2019-07-28", "PNB", 2.0, "2019-07-01")]) == (80000.0, 0)
+    assert q([("2019-04-22", "UNT", 1.04, "2019-04-01"), ("2019-05-29", "PN", 1.04, "2019-04-01")]) == (1081.6, 0)
+    assert q([("2019-04-22", "PN", 1.04, "2019-04-01"), ("2019-04-23", "PN", 1.04, "2019-04-01")]) == (1081.6, 0)
+    # um dos dois ainda não comprovado na data: vale o outro
+    assert q([par[0], (*par[1][:3], "2020-06-30")]) == (100.0034, 0)
+
+
+def test_e02_acumulado_da_especie_com_um_ato_em_duas_classes(tmp_path, monkeypatch):
+    """Revisão do PR 138 (A2): 011398, grupamento de 100 para 1 na PNA em 19/01/2015 e na PNB em 20/01/2015: o acumulado da PN é 0,01, e não 0,0001."""
+    import polars as pl
+    D = date.fromisoformat
+    linhas = [("a", "PNA", "2015-01-19", 0.01), ("a", "PNB", "2015-01-20", 0.01), ("a", "ON", "2015-01-19", 0.01), ("b", "PNA", "2022-04-22", 1.1), ("b", "PNB", "2022-04-25", 1.0999999),
+              ("c", "PNA", "2015-01-19", 0.01), ("c", "PNB", "2015-02-20", 0.01), ("d", "PN", "2015-01-19", 2.0), ("d", "PN", "2015-01-20", 2.0), ("e", "PNA", "2015-01-19", 2.0), ("e", "PNB", "2015-01-19", 2.0)]
+    comp = pl.DataFrame([(c, k, D(d), r) for c, k, d, r in linhas], schema=["company_id", "classe", "data_ex", "razao_composta"], orient="row")
+
+    class Falsa:
+        def ler_dado(self, nome):
+            return comp
+    for chave, esperado in ((True, {"a": 0.01, "b": 1.1, "c": 0.0001, "d": 4.0, "e": 2.0}), (False, {"a": 0.0001, "b": 1.21, "c": 0.0001, "d": 4.0, "e": 2.0})):
+        (tmp_path / str(chave)).mkdir()
+        pac = _e02_pacote(tmp_path / str(chave), monkeypatch, dict(REGRAS_2_24) | {"EVENTO_DE_CLASSE_UMA_VEZ": chave})
+        ev = pac.eventos_especie(Falsa())[0]
+        pn = {c: ev.filter(pl.col("company_id") == c, pl.col("especie") == "PN")["razao"].product() for c in "abcde"}
+        assert pn == pytest.approx(esperado, rel=1e-6)
+        assert ev.filter(pl.col("especie") == "ON").height == 1
 
 
 def test_e04_tesouraria_sem_o_cancelado(tmp_path, monkeypatch):
