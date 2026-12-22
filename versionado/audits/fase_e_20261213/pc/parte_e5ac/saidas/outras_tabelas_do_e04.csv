@@ -1,0 +1,9 @@
+tabela,forma_r34,forma_e5ac2,igual,igual_sem_ordem
+capa_liquida_de_tesouraria,"(0, 10)","(0, 10)",true,true
+documentos_sem_registro_da_incorporacao,"(0, 12)","(0, 12)",true,true
+especies_trocadas_no_documento,"(0, 8)","(0, 8)",true,true
+fluxos_base_posterior_ao_evento,"(0, 12)","(0, 12)",true,true
+reconciliacao_quantidades,"(81117, 22)","(81117, 22)",true,true
+reorganizacoes_fluxos_incorporacao,"(25, 19)","(25, 19)",true,true
+reorganizacoes_tipos,"(47, 9)","(47, 9)",true,true
+trocas_por_ativos_listados_decisao,"(25, 11)","(25, 11)",true,true

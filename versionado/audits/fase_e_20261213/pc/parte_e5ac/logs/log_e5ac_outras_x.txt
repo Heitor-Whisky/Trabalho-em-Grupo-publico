@@ -1,0 +1,77 @@
+capa_liquida_de_tesouraria: r34 (0, 10) e5ac2 (0, 10) | igual: True | igual sem ordem: True
+documentos_sem_registro_da_incorporacao: r34 (0, 12) e5ac2 (0, 12) | igual: True | igual sem ordem: True
+especies_trocadas_no_documento: r34 (0, 8) e5ac2 (0, 8) | igual: True | igual sem ordem: True
+fluxos_base_posterior_ao_evento: r34 (0, 12) e5ac2 (0, 12) | igual: True | igual sem ordem: True
+reconciliacao_quantidades: r34 (81117, 22) e5ac2 (81117, 22) | igual: True | igual sem ordem: True
+reorganizacoes_fluxos_incorporacao: r34 (25, 19) e5ac2 (25, 19) | igual: True | igual sem ordem: True
+reorganizacoes_tipos: r34 (47, 9) e5ac2 (47, 9) | igual: True | igual sem ordem: True
+trocas_por_ativos_listados_decisao: r34 (25, 11) e5ac2 (25, 11) | igual: True | igual sem ordem: True
+
+colunas que mudam (todas):
+shape: (34, 2)
+┌────────────────────────────────┬───────────────────┐
+│ coluna                         ┆ linhas_diferentes │
+│ ---                            ┆ ---               │
+│ str                            ┆ i64               │
+╞════════════════════════════════╪═══════════════════╡
+│ me_documental                  ┆ 143               │
+│ me_reconstruida                ┆ 143               │
+│ tesouraria_data_prova_ON       ┆ 122               │
+│ tesouraria_prova_posterior_ON  ┆ 122               │
+│ circ_ON                        ┆ 122               │
+│ q_ON                           ┆ 122               │
+│ me_ON                          ┆ 122               │
+│ tes_doc_ON                     ┆ 122               │
+│ tes_ref_ON                     ┆ 122               │
+│ tes_ref_original_ON            ┆ 122               │
+│ tes_pub_ON                     ┆ 122               │
+│ tes_pub_versao_ON              ┆ 122               │
+│ tes_uso_de_versao_posterior_ON ┆ 122               │
+│ tes_ON                         ┆ 122               │
+│ circ_reconstruida_ON           ┆ 122               │
+│ tesouraria_data_prova_PN       ┆ 27                │
+│ tesouraria_prova_posterior_PN  ┆ 27                │
+│ circ_PN                        ┆ 27                │
+│ q_PN_total                     ┆ 27                │
+│ tes_doc_PN                     ┆ 27                │
+│ tes_ref_PN                     ┆ 27                │
+│ tes_ref_original_PN            ┆ 27                │
+│ tes_pub_PN                     ┆ 27                │
+│ tes_pub_versao_PN              ┆ 27                │
+│ tes_uso_de_versao_posterior_PN ┆ 27                │
+│ tes_PN                         ┆ 27                │
+│ circ_reconstruida_PN           ┆ 27                │
+│ q_PN                           ┆ 21                │
+│ me_PN                          ┆ 21                │
+│ q_PNA                          ┆ 6                 │
+│ me_PNA                         ┆ 6                 │
+│ movimento_sem_documento_razao  ┆ 5                 │
+│ q_PNB                          ┆ 2                 │
+│ me_PNB                         ┆ 2                 │
+└────────────────────────────────┴───────────────────┘
+emitidas_* ou doc_* (âncora) mudam: []
+
+estados do pacote contra NA (antes e depois)
+ON r34 [('positivo', False, False, 61543), ('ausente', False, True, 2920), ('classe_inexistente', False, True, 145), ('indeterminado', False, True, 52), ('zero_documentado', False, False, 44), ('positivo', True, False, 11)]
+ON e5ac2 [('positivo', False, False, 61543), ('ausente', False, True, 2920), ('classe_inexistente', False, True, 145), ('indeterminado', False, True, 52), ('zero_documentado', False, False, 44), ('positivo', True, False, 11)]
+PN r34 [('zero_documentado', False, False, 37336), ('positivo', False, False, 24274), ('ausente', False, True, 2029), ('classe_inexistente', False, True, 1058), ('indeterminado', False, True, 16), ('positivo', True, False, 2)]
+PN e5ac2 [('zero_documentado', False, False, 37336), ('positivo', False, False, 24274), ('ausente', False, True, 2029), ('classe_inexistente', False, True, 1058), ('indeterminado', False, True, 16), ('positivo', True, False, 2)]
+r34 me_documental NA por causa: [(None, False, 61000), (None, True, 3573), ('movimento_de_capital_registrado_so_em_fre_posterior', True, 142)]
+e5ac2 me_documental NA por causa: [(None, False, 61000), (None, True, 3573), ('movimento_de_capital_registrado_so_em_fre_posterior', True, 142)]
+marcadas: estado e causa na r34 e na e5ac2 iguais? True
+[('positivo', 'positivo', None, 39), ('positivo', 'zero_documentado', None, 104), ('indeterminado', 'positivo', None, 2)]
+ON (rodada, estado ausente com circ, tesouraria indeterminada com circ, causa_sem_valor com me, me NA sem causa): [('r34', 0, 11, 0, 3573), ('e5ac2', 0, 11, 0, 3573)]
+PN (rodada, estado ausente com circ, tesouraria indeterminada com circ, causa_sem_valor com me, me NA sem causa): [('r34', 0, 2, 0, 3573), ('e5ac2', 0, 2, 0, 3573)]
+
+020613 na E5ab
+shape: (1, 12)
+┌───────────────────┬─────────┬────────────────┬─────────┬──────────────────┬─────────────┬───────────────────────┬───────┬─────────────────────┬─────────────────────────┬────────────┬───────────┐
+│ finalidade        ┆ especie ┆ emitidas_linha ┆ doc_tes ┆ emitidas_doc_tes ┆ tes_doc_cru ┆ emitidas_doc_emit_cru ┆ fator ┆ origem_fator        ┆ emitidas_doc_tes_levada ┆ delta      ┆ delta_pct │
+│ ---               ┆ ---     ┆ ---            ┆ ---     ┆ ---              ┆ ---         ┆ ---                   ┆ ---   ┆ ---                 ┆ ---                     ┆ ---        ┆ ---       │
+│ str               ┆ str     ┆ str            ┆ str     ┆ str              ┆ str         ┆ str                   ┆ str   ┆ str                 ┆ str                     ┆ str        ┆ str       │
+╞═══════════════════╪═════════╪════════════════╪═════════╪══════════════════╪═════════════╪═══════════════════════╪═══════╪═════════════════════╪═════════════════════════╪════════════╪═══════════╡
+│ dezembro_formacao ┆ ON      ┆ 41439330.0     ┆ 46987   ┆ 40803930.0       ┆ 635400.0    ┆ 41439330.0            ┆ 0.0   ┆ tesouraria_da_linha ┆ 0.0                     ┆ 41439330.0 ┆ inf       │
+└───────────────────┴─────────┴────────────────┴─────────┴──────────────────┴─────────────┴───────────────────────┴───────┴─────────────────────┴─────────────────────────┴────────────┴───────────┘
+linhas×espécie com Delta infinito no passo 1 da E5ab: 9 | companhias: 2
+FIM
+[conferir] fim: código 0, pico 0.19 GB (teto 4.0 GB), 0.8 s

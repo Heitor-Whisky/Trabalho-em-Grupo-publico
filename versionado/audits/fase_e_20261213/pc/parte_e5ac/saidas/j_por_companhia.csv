@@ -19,7 +19,7 @@ BR_CVM_020028,5,5,5,0,0,""
 BR_CVM_020125,6,6,6,0,0,""
 BR_CVM_020516,2,2,2,0,0,""
 BR_CVM_020605,3,3,3,0,0,""
-BR_CVM_020613,0,1,0,0,1,marcada
+BR_CVM_020613,0,1,0,0,1,"nova na e5ac2: na E5ab o Delta saiu infinito (fator zero: tesouraria da linha 0, do documento 635.400), sem teste de assinatura"
 BR_CVM_020842,4,4,4,0,0,""
 BR_CVM_020915,3,3,3,0,0,""
 BR_CVM_020931,2,2,2,0,0,""

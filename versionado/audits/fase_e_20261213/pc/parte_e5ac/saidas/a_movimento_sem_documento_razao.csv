@@ -1,0 +1,6 @@
+company_id,ano_mes,finalidade,movimento_sem_documento_razao,movimento_sem_documento_data_prova,me_documental,movimento_sem_documento_razao_b,movimento_sem_documento_data_prova_b,me_documental_b,tesouraria_da_serie_das_emitidas_ON,tesouraria_da_serie_das_emitidas_PN
+BR_CVM_004537,2021-05,mensal,1.004443630610221,,619609234.32,1.0043083215523199,,639068956.8,true,true
+BR_CVM_008087,2016-04,mensal,1.00011914839751,,19529686329.243008,1.000116469015477,,19978968831.08,true,true
+BR_CVM_011312,2022-02,mensal,1.0007182389475895,,5361299902.94,1.0007945992015665,,4846083902.94,true,false
+BR_CVM_011312,2022-03,mensal,1.0007179028663775,,5497905001.99,1.000794187880479,,4969808601.99,true,false
+BR_CVM_014761,2017-05,mensal,1.000325435573391,,3435880067.9,1.000320237680894,,3491649067.9,true,false

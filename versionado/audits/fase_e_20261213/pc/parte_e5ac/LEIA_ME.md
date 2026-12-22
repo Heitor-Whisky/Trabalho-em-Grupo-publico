@@ -31,7 +31,11 @@ Nada foi apagado. As três pastas novas em `C:/motor_execucoes` (`_e5ac`, `_e5ac
 
 **a) O que muda** (`saidas/a_linhas_marcadas_ou_que_mudam.csv`)
 - **Volume:** 145 linhas (143 mensais e 2 de dezembro_formacao) em 43 companhias; 149 linhas×espécie marcadas (122 ON e 27 PN).
-- **Colunas que mudam:** circulação, tesouraria e seu documento, referência e publicação, `q`, `me` da espécie, `me_documental`, `me_reconstruida` e os campos de prova.
+- **Colunas que mudam:** 34, todas em `saidas/a_colunas_que_mudam.csv`.
+  - Mudam a circulação, a tesouraria e seu documento, referência e publicação, `q`, `me` da espécie, `me_documental`, `me_reconstruida` e os campos de prova.
+  - **Nenhuma coluna da âncora muda** (`emitidas_*`, `doc_*`, `ref_*`, `versao_*`, `tipo_doc_*`), nem `n_mov_nao_comprovados_*`.
+  - Também muda `movimento_sem_documento_razao`, em 5 linhas marcadas (`saidas/a_movimento_sem_documento_razao.csv`). A razão vai de 1,0001 a 1,0044, longe do limite de 20%, e nenhuma vira NA.
+- **Outras tabelas que o e04 grava:** as 8 são iguais às da `_r34` (`saidas/outras_tabelas_do_e04.csv`). Não há pasta de variante: a saída principal desta configuração já é a contemporânea.
 - **Erro da _r34 sobre a nova:**
   - em quantidade: mediana −2,1%, de −11,3% a +11,1%;
   - em valor (`me_documental`): mediana −2,1%, de −9,0% a +10,7%.
@@ -42,6 +46,7 @@ Nada foi apagado. As três pastas novas em `C:/motor_execucoes` (`_e5ac`, `_e5ac
 
 **c) NA e estado:**
 - Nenhuma linha vira NA ou sai de NA.
+- Os estados do próprio pacote (`estado_ON/PN`, `tesouraria_indeterminada_*`, `causa_sem_valor`) são iguais antes e depois, linha a linha, e batem com o NA da circulação e do `me_documental` nas duas rodadas.
 - Os testes de estado inconsistente não acham nada, nem antes nem depois. Os testes: circulação ou tesouraria negativa, tesouraria acima das emitidas, marca sem data da prova ou sem documento defasado, marca com tesouraria para leitura, documento novo igual ao defasado, prova posterior incoerente com a data de informação.
 
 **d e j) Contra a E5ab** (`saidas/d_j_cruzamento_e5ab.csv`, `j_por_companhia.csv`)
@@ -51,7 +56,10 @@ Nada foi apagado. As três pastas novas em `C:/motor_execucoes` (`_e5ac`, `_e5ac
 - **Entra 1 linha que não estava na E5ab:** 020613 ON dezembro_formacao 2014.
   - Tesouraria 0 no documento 46987; a seguinte (52430, 365 dias depois) mostra 635.400.
   - Diferença de +1,56% entre as emitidas da linha e as do documento da tesouraria.
-  - Na E5ab, o Delta dessa linha saiu infinito: as emitidas do documento da tesouraria eram zero na conta dela, e por isso a assinatura não foi testada.
+  - Na E5ab, o Delta dessa linha saiu infinito e por isso a assinatura não foi testada.
+    - A E5ab juntou a versão do 46987 que traz tesouraria de 635.400, contra 0 na linha. O fator saiu zero.
+    - O passo 1 da E5ab tem 9 linhas×espécie com Delta infinito, em 2 companhias.
+  - A diferença das emitidas é exatamente igual à tesouraria da seguinte, como na 006211 do item f. Vale a sua leitura.
 - **Total:** 145 linhas, ou 144 da E5ab mais essa.
 
 **e) Prova** (`saidas/e_prova_e_circulacao.csv`)
@@ -89,6 +97,7 @@ Nada foi apagado. As três pastas novas em `C:/motor_execucoes` (`_e5ac`, `_e5ac
 - **022357 ON 2025-09 e 10:** tesouraria de 43,3 mi (151134) passa a 5,0 mi (ITR 153086); circulação de 460,9 a 499,2 mi.
 
 **i) 2dd36279 contra f0bd8150:** nenhuma linha difere, em nenhuma coluna.
+- O código do e04 muda entre os dois heads (`e04_capitalizacao.py`, 16 linhas, entre os 5 arquivos do diff), então o zero não vem de rodar o mesmo código duas vezes.
 - A regra foi chamada com a âncora depois de d em 6.132 linhas×espécie.
 - Em nenhuma delas a troca da quantidade crua da âncora pelas emitidas da linha (A1) muda o resultado neste pacote.
 
@@ -123,6 +132,7 @@ Fonte: `saidas/diag_motivos_contagem.csv`. O detalhe das marcadas, das que quase
   - `sob_trava_e5ac.py`, `sob_trava_e5ac2.py`: as rodadas;
   - `sob_trava_diag.py`, `e04_diag.py`: o motivo por linha;
   - `e5ac_comparar.py`: os itens a a l;
+  - `e5ac_outras.py`, `e5ac_movimento.py`: revisão (outras tabelas, colunas, estados);
   - `e5ac_explorar.py`, `e5ac_colunas.py`, `rodar.sh`: consultas pelo `conferir`.
-- `config/`: as três configurações locais.
+- `config/`: as três configurações locais (com os caminhos do PC, como as das partes anteriores).
 - `logs/`: logs das rodadas, do e04 e das consultas.
