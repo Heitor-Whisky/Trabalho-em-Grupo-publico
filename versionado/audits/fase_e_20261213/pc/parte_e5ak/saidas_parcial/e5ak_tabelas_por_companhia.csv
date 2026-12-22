@@ -1,0 +1,13 @@
+tabela,company_id,linhas_so_e5ai,linhas_so_e5ak
+camada_dados/dados/acoes_diarias.parquet,BR_CVM_011592,1248,1248
+camada_dados/dados/base_diaria.parquet,BR_CVM_011592,2056,2056
+camada_dados/dados/conferencia_ancoras.parquet,BR_CVM_011592,26,26
+camada_dados/dados/conferencia_b3_atual.parquet,BR_CVM_011592,1,1
+camada_dados/dados/mktcap_mensal.parquet,BR_CVM_011592,61,61
+dados/base_mestre_diaria.parquet,BR_CVM_010456,7883,7883
+dados/base_mestre_diaria.parquet,BR_CVM_011592,5635,5635
+dados/base_mestre_diaria.parquet,BR_CVM_011975,2970,2970
+dados/base_mestre_diaria.parquet,BR_CVM_012572,2526,2526
+dados/base_mestre_diaria.parquet,BR_CVM_016101,2,2
+dados/base_mestre_diaria.parquet,BR_CVM_017973,1775,1775
+dados/base_mestre_diaria.parquet,BR_CVM_022470,3389,3389

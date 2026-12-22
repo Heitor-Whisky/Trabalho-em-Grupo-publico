@@ -1,0 +1,18 @@
+== e5ak_comparar 2026-12-22T04:18:07-03:00
+rc=0 2026-12-22T04:18:16-03:00
+[conferir] fim: código 0, pico 3.29 GB (teto 4.0 GB), 6.5 s
+== e5ak_base_mestre 2026-12-22T04:18:42-03:00
+rc=1 2026-12-22T04:18:46-03:00
+[conferir] fim: código 1, pico 2.71 GB (teto 4.0 GB), 1.8 s
+== e5ak_base_mestre 2026-12-22T04:18:55-03:00
+rc=1 2026-12-22T04:18:58-03:00
+[conferir] fim: código 1, pico 2.7 GB (teto 4.0 GB), 1.6 s
+== e5ak_base_mestre 2026-12-22T04:19:05-03:00
+rc=0 2026-12-22T04:19:08-03:00
+[conferir] fim: código 0, pico 2.7 GB (teto 4.0 GB), 1.6 s
+== e5ak_base_mestre 2026-12-22T04:19:20-03:00
+rc=0 2026-12-22T04:19:24-03:00
+[conferir] fim: código 0, pico 3.55 GB (teto 4.0 GB), 2.5 s
+== e5ak_base_mestre 2026-12-22T04:19:32-03:00
+rc=0 2026-12-22T04:19:38-03:00
+[conferir] fim: código 0, pico 3.52 GB (teto 4.0 GB), 2.8 s

@@ -1,0 +1,57 @@
+{"config": "C:\\motor_execucoes\\repo_e5ak\\config\\ff3\\v2_25_pacote_pc_e5ak.json", "declarados": 4, "ok": 4, "falta": 0, "sha256_diferente": 0, "aprovado": true, "sem_sha256_esperado": 4}
+v2_06_acoes: saída 0 (5s)
+v2_07_montar: saída 0 (3s)
+eB2_cotahist_todos_mercados: saída 0 (55s)
+eA2_inventario_b3: saída 0 (17s)
+eA4_base_mestre: saída 0 (8s)
+eA5_recuperacoes: saída 0 (17s)
+e01_eventos: saída 0 (3s)
+e02_documentos_acoes: saída 1 (1905s)
+C:\motor_execucoes\repo_e5ak\marketdata\ff3\etapas\e02_documentos_acoes.py:1101: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  return df.sort(col).join_asof(cum.rename({"data": col}), on=col, by=["company_id", "especie"], strategy="backward").with_columns(pl.col("_cum").fill_null(0.0).alias(nome)).drop("_cum")
+Traceback (most recent call last):
+  File "C:\motor_execucoes\repo_e5ak\marketdata\ff3\lancar.py", line 168, in <module>
+    sys.exit(main(sys.argv))
+             ~~~~^^^^^^^^^^
+  File "C:\motor_execucoes\repo_e5ak\marketdata\ff3\lancar.py", line 154, in main
+    runpy.run_path(str(script), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\motor_execucoes\repo_e5ak\marketdata\ff3\etapas\e02_documentos_acoes.py", line 2944, in <module>
+    main()
+    ~~~~^^
+  File "C:\motor_execucoes\repo_e5ak\marketdata\ff3\etapas\e02_documentos_acoes.py", line 2820, in main
+    desc_doc = descartes_documentais(E)
+  File "C:\motor_execucoes\repo_e5ak\marketdata\ff3\etapas\e02_documentos_acoes.py", line 1050, in descartes_documentais
+    novos = E.ler_csv(_DC, infer_schema_length=0).select(col) if _DC is not None else pl.DataFrame(schema=sch)
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\motor_execucoes\repo_e5ak\marketdata\ff3\etapas\comum.py", line 439, in ler_csv
+    return pl.read_csv(io.BytesIO(self.ler_bytes(path)), **kw)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\motor_execucoes\repo_e5ak\marketdata\ff3\lancar.py", line 129, in leitor
+    return _fn(*args, **kwargs)
+  File "C:\Users\hcarr\anaconda3\Lib\site-packages\polars\_utils\deprecation.py", line 132, in wrapper
+    return function(*args, **kwargs)
+  File "C:\Users\hcarr\anaconda3\Lib\site-packages\polars\_utils\deprecation.py", line 132, in wrapper
+    return function(*args, **kwargs)
+  File "C:\Users\hcarr\anaconda3\Lib\site-packages\polars\_utils\deprecation.py", line 132, in wrapper
+    return function(*args, **kwargs)
+  [Previous line repeated 1 more time]
+  File "C:\Users\hcarr\anaconda3\Lib\site-packages\polars\io\csv\functions.py", line 592, in read_csv
+    df = _read_csv_impl(
+        data,
+    ...<27 lines>...
+        glob=glob,
+    )
+  File "C:\Users\hcarr\anaconda3\Lib\site-packages\polars\io\csv\functions.py", line 743, in _read_csv_impl
+    pydf = PyDataFrame.read_csv(
+        source,
+    ...<28 lines>...
+        schema=schema,
+    )
+polars.exceptions.ComputeError: found more fields than defined in 'Schema'
+
+Consider setting 'truncate_ragged_lines=True'.
+
