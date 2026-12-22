@@ -1032,6 +1032,34 @@ def test_e02_fre_com_quadro_desatualizado_nao_julga_o_vizinho(tmp_path, monkeypa
     assert pac.triagem(emit, ev)["descartado_por_inconsistencia"].to_list() == [True, False]
 
 
+def test_e02_balanco_antigo_reapresentado_nao_condena_documento_novo(tmp_path, monkeypatch):
+    """Fase E, E5av (chave REAPRESENTACAO_ANTIGA_NAO_CONDENA): na 027626, o ITR de 03/2024 reapresentado em 01/2025 (1.000.000) condenava o FRE de 02/2025 (197.585.471)."""
+    D = date.fromisoformat
+    ev = pl.DataFrame(schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64})
+
+    def triar(chave, linhas):
+        emit = pl.DataFrame([{"company_id": "A", "especie": "ON", "tipo_doc": t, "doc_id": str(k), "versao": v, "data_ref": D(r), "data_pub": D(p), "data_ref_efetiva": D(r),
+                              "emitidas": float(q), "data_autorizacao_17_1": None} for k, (t, v, r, p, q) in enumerate(linhas)], schema_overrides={"data_autorizacao_17_1": pl.Date})
+        pac = _e02_pacote(tmp_path / f"{chave}{len(list(tmp_path.iterdir()))}", monkeypatch, dict(REGRAS_2_24) | {"REAPRESENTACAO_ANTIGA_NAO_CONDENA": chave})
+        r = pac.triagem(emit, ev).sort("data_pub")
+        return list(zip(r["descartado_por_inconsistencia"], r["evidencia_exclusao"]))
+
+    itr, velho = ("ITR", 1, "2024-06-30", "2024-08-14", 1e6), ("ITR", 2, "2024-03-31", "2025-01-07", 1e6)
+    fre = ("FRE", 6, "2025-02-28", "2025-02-28", 197585471)
+    ok, cai = (False, "nenhuma"), (True, "contemporanea")
+    assert triar(False, [itr, velho, fre]) == [ok, ok, cai]
+    assert triar(True, [itr, velho, fre]) == [ok, ok, ok]
+    # a versão 1 entregue na ordem e o FRE reapresentado seguem julgando; a reapresentação da mesma data também
+    assert triar(True, [itr, fre])[-1] == cai
+    assert triar(True, [itr, ("FRE", 2, "2024-03-31", "2025-01-07", 1e6), fre])[-1] == cai
+    assert triar(True, [itr, ("ITR", 2, "2025-02-28", "2025-02-28", 1e6), ("FRE", 6, "2025-02-28", "2025-03-01", 197585471)])[-1] == cai
+    # erro de verdade: sem o balanço antigo, o documento seguinte ainda o derruba
+    erro = ("ITR", 1, "2024-09-30", "2025-01-10", 1000)
+    assert triar(True, [itr, velho, erro, ("ITR", 1, "2024-12-31", "2025-03-01", 1e6)])[2] == (True, "posterior")
+    # só livra: o balanço antigo que concorda com o documento continua a segurá-lo
+    assert triar(True, [itr, ("ITR", 1, "2024-09-30", "2024-11-14", 2e6), velho, ("ITR", 1, "2025-03-31", "2025-05-10", 5e8)])[1] == ok
+
+
 def test_e02_distribuicao_quadro_adiantado_fica(tmp_path, monkeypatch):
     """Revisão do PR 128 (B2; 010960 FRE 57136): o quadro (2.529.419) já está na base do grupamento 0,02 com data ex em 01/06/2016, um dia depois da
     entrega, e a distribuição é a de antes (126,5 mi); o balanço levado até depois da data ex bate com o quadro, e a versão fica."""

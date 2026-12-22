@@ -1332,6 +1332,16 @@ def triagem(emit, ev):
             if flag and rn_b2 is not None and _cm_b2.B2_VIZINHO_CONCORDANTE and abs(rn_b2) <= L2:
                 # item 8 (medição): o vizinho do B2 não condena o FRE, mas, se concorda com ele (até 2x), o FRE não cai
                 flag, ev_tipo = False, "nenhuma"
+            if flag and _cm_b2.REAPRESENTACAO_ANTIGA_NAO_CONDENA:
+                # marketdata (fase E, E5av; 027626 02/2025): ITR/DFP reapresentado (versao > 1) com referência anterior à do documento julgado é o balanço de uma data antiga e não
+                # o condena. Refaz o julgamento sem ele; a regra só livra documento, nunca descarta outro.
+                refs = g["data_ref_efetiva"]
+                velho = lambda j: g["tipo_doc"][j] in ("ITR", "DFP") and g["versao"][j] > 1 and None not in (refs[i], refs[j]) and refs[j] < refs[i]
+                va, vn = rp is not None and velho(i - 1), rn is not None and velho(i + 1)
+                if va or vn:
+                    rp, rn = (None if va else rp), (None if vn else rn)
+                    flag = any(r_ is not None and abs(r_) > L50 for r_ in (rp, rn))
+                    ev_tipo = "nenhuma" if not flag else ("contemporanea" if rp is not None else "posterior")
             res.append((cid, esp, g["doc_id"][i], g["versao"][i], g["tipo_doc"][i], flag, ev_tipo, rp, rn))
     r = pl.DataFrame(res, schema=["company_id", "especie", "doc_id", "versao", "tipo_doc", "descartado_por_inconsistencia", "evidencia_exclusao", "ln_razao_anterior", "ln_razao_proximo"], orient="row")
     out = emit.join(r, on=["company_id", "especie", "doc_id", "versao", "tipo_doc"], how="left").join(e.select("company_id", "especie", "doc_id", "versao", "tipo_doc", "q_normalizada"), on=["company_id", "especie", "doc_id", "versao", "tipo_doc"], how="left")
