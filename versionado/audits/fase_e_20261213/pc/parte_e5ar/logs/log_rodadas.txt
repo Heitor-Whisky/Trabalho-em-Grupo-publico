@@ -22,3 +22,6 @@ rc=0 2026-12-22T09:19:39-03:00
 == e5ar_efeitos 2026-12-22T09:20:13-03:00
 rc=0 2026-12-22T09:20:15-03:00
 [conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5ar_revisao 2026-12-22T09:25:22-03:00
+rc=0 2026-12-22T09:25:25-03:00
+[conferir] fim: código 0, pico 0.26 GB (teto 4.0 GB), 0.8 s
