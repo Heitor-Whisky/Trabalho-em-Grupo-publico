@@ -93,7 +93,9 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           # até 10 dias, razão igual a 1%) multiplica a espécie uma vez, e não duas
           "EVENTO_DE_CLASSE_UMA_VEZ": bool,
           # fase E (E5aj), v2_08 e e04: a série mensal de referência (mktcap_serie_v2, só alertas) refeita depois do e02 com os eventos do razão, que trazem os curados
-          "SERIE_DE_REFERENCIA_PELO_RAZAO": bool}
+          "SERIE_DE_REFERENCIA_PELO_RAZAO": bool,
+          # fase E (E5ap, 011070), só no e04: o preço sem negócio desde antes da data ex vai à base de d também pelo evento registrado na PN com outra letra (ou sem letra)
+          "PRECO_COM_EVENTO_DA_CLASSE_PN": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")

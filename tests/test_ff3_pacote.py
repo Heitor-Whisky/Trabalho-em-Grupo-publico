@@ -1700,6 +1700,23 @@ def test_e04_razao_do_movimento_sem_documento(tmp_path, monkeypatch):
     assert r([(0.0, 0.0, 10.0)]) == float("inf") and r([(0.0, None, None)]) is None
 
 
+def test_e04_eventos_do_preco_em_outra_classe_de_pn(tmp_path, monkeypatch):
+    """E5ap, 011070: o evento da PNA vale para o preço da PN quando a PNA não negocia; o da PN vale para a PNB; um ato por vez; a ON não recebe evento de PN."""
+    D = date.fromisoformat
+    e04 = _e04_puro(tmp_path, monkeypatch)
+    ex, dx2 = D("2015-09-29"), D("2015-10-05")
+    f = lambda evd, neg: e04.eventos_do_preco(evd, neg)
+    assert f({("a", "PNA"): [(ex, 5.0)], ("a", "ON"): [(ex, 5.0)]}, {("a", "PN"), ("a", "ON")})[("a", "PN")] == [(ex, 5.0)]
+    assert ("a", "PN") not in f({("a", "PNA"): [(ex, 5.0)]}, {("a", "PN"), ("a", "PNA")})
+    assert ("a", "ON") not in f({("a", "PNA"): [(ex, 5.0)]}, {("a", "PN"), ("a", "ON")})
+    assert f({("a", "PN"): [(ex, 5.0)]}, {("a", "PNB")})[("a", "PNB")] == [(ex, 5.0)]
+    assert f({("a", "PN"): [(ex, 5.0)], ("a", "PNA"): [(dx2, 5.0)]}, {("a", "PN")})[("a", "PN")] == [(ex, 5.0)]
+    assert f({("a", "PN"): [(ex, 5.0)], ("a", "PNA"): [(dx2, 2.0)]}, {("a", "PN")})[("a", "PN")] == [(ex, 5.0), (dx2, 2.0)]
+    assert ("a", "PN") not in f({("a", "PNA"): [(ex, 5.0)], ("a", "PNB"): [(ex, 2.0)]}, {("a", "PN")})         # duas letras, razões diferentes
+    assert ("a", "PNB") not in f({("a", "PNA"): [(ex, 5.0)]}, {("a", "PNB")})
+    assert f({("a", "PNA"): [(ex, 5.0)], ("a", "PNB"): [(ex, 5.0)]}, {("a", "PN")})[("a", "PN")] == [(ex, 5.0)]
+
+
 def test_e04_mesmo_documento_nas_especies(tmp_path, monkeypatch):
     """Chave EMITIDAS_DO_MESMO_DOCUMENTO: mesma soma com divisão diferente usa um documento só; total diferente, espécie ausente ou soma que já bate não mudam."""
     f, d = _e04_puro(tmp_path, monkeypatch).mesmo_documento_nas_especies, date(2018, 12, 28)

@@ -308,6 +308,26 @@ DELTA_MIN_SERIE, FOLGA_SERIE, DIAS_SEGUINTE_SERIE = 0.01, 0.10, 400      # chave
 FOLGA_CANCELADO = 0.005                                                  # chave TESOURARIA_SEM_O_CANCELADO
 
 
+def eventos_do_preco(evd, negociadas):
+    """marketdata (chave PRECO_COM_EVENTO_DA_CLASSE_PN; E5ap, 011070 em 29/09/2015): eventos que levam o preço de cada classe à base de d. O FRE registrou o desdobramento na PNA,
+    a companhia negocia a PN sem letra, e o preço ficava na base de antes com a quantidade já na de depois. O evento da PN sem letra vale para o preço de toda PN com letra; o de uma
+    PN com letra vale para o preço da PN sem letra, se aquela letra não negocia. O ato já registrado na própria classe (razão a 1%, data ex a até 10 dias) não entra de novo.
+    Se duas letras trazem razões diferentes na mesma data, não há como saber qual vale para a PN sem letra, e nenhuma entra.
+    evd: {(companhia, classe): [(data ex, razão)]}; negociadas: {(companhia, classe)} com preço."""
+    letras = ("PNA", "PNB", "PNC", "PND")
+    out = dict(evd)
+    for cid, c in sorted(negociadas):
+        irmas = [k for k in letras if (cid, k) not in negociadas] if c == "PN" else ["PN"] if c in letras else []
+        ficam = [x for x in evd.get((cid, c), []) if x[1]]
+        cand = sorted(x for k in irmas for x in evd.get((cid, k), []) if x[1])
+        for dx, rz in cand:
+            if all(abs(rz / r2 - 1) <= MQ.FOLGA_MESMO_ATO for d2, r2 in cand if d2 == dx) and not any(abs((dx - d2).days) <= MQ.DIAS_MESMO_ATO and abs(rz / r2 - 1) <= MQ.FOLGA_MESMO_ATO for d2, r2 in ficam):
+                ficam.append((dx, rz))
+        if ficam:
+            out[(cid, c)] = sorted(ficam)
+    return out
+
+
 def defasagem_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, a, d):
     """fase E, E5ac: as emitidas da linha (q_linha, com os fluxos até d) contra as do próprio documento da tesouraria (ta), na base de d, só com os eventos de ações.
     Devolve (diferença, tesouraria de ta em d, função que leva uma quantidade a d), ou None quando a diferença é de até 1% ou a linha não é julgada: mesmo documento,
@@ -782,6 +802,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         evd = {}
         for r in comp.select("company_id", "classe", "data_ex", "razao_composta").sort("company_id", "classe", "data_ex").iter_rows(named=True):
             evd.setdefault((r["company_id"], r["classe"]), []).append((r["data_ex"], r["razao_composta"]))
+        if _cm0.PRECO_COM_EVENTO_DA_CLASSE_PN:
+            evd = eventos_do_preco(evd, set(px.select("company_id", "classe").unique().iter_rows()))
         n_aj = 0
         for r in px.iter_rows(named=True):
             f_ = 1.0
