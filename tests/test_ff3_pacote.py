@@ -393,7 +393,9 @@ def test_v2_08_serie_de_referencia_com_os_eventos_do_razao(tmp_path, monkeypatch
                       "tratamento": ["confere", "defasagem_de_base_ignorada", "confere"]}) \
             .write_parquet(acoes.DADOS / "conferencia_ancoras.parquet")
     monkeypatch.setattr(acoes, "main", v2_06)
-    monkeypatch.setattr(pac.montar, "main", lambda: pl.DataFrame({"company_id": ["a"], "ano_mes": ["2015-01"], "mktcap_total": [1.0]})
+    monkeypatch.setattr(pac.montar, "main", lambda: pl.DataFrame({"company_id": ["a"], "ano_mes": ["2015-01"], "data_mes": [D("2015-01-30")], "entidade_acoes": ["a"], "ticker_mais_liquido": ["A3"],
+                         "mktcap_total": [1.0], "mktcap_classes_negociadas": [1.0], "mktcap_classes_sem_cotacao_estimado": [0.0], "preco_mais_liquida": [1.0], "ticker_ON": ["A3"],
+                         "dias_desde_ultimo_negocio_ON": [0], "mktcap_ON": [1.0]})
                         .write_parquet(pac.montar.DADOS / "mktcap_mensal.parquet"))
     pac.main()
     assert vistos == [[("a", 0.01), ("b", 1.1)]]
@@ -419,6 +421,29 @@ def test_v2_08_serie_de_referencia_com_os_eventos_do_razao(tmp_path, monkeypatch
     dif = pac.escala_diferente(itr.with_columns(pl.lit(2e3).alias("emitidas")), fre, pl.DataFrame(schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64}),
                                pl.DataFrame({"company_id": ["a"], "especie": ["ON"], "data_ex": [D("2015-01-19")], "razao": [1e-4]}))
     assert dif.select("camada", "razao").rows() == [("ITR/DFP_milhares", "ITR/DFP")]
+
+
+def test_v2_08_leva_o_preco_velho_a_base_do_fim_do_mes(tmp_path, monkeypatch):
+    """E5ao, 011215 e 021725: grupamento de 10 para 1 depois do último negócio. O preço de antes vai à base de depois, na classe e no valor estimado da espécie sem cotação;
+    com negócio na data ex ou depois, ou com o preço vencido (sem valor na classe), nada muda no total."""
+    D = date.fromisoformat
+    monkeypatch.syspath_prepend(str(PASTA / "camada"))
+    _series_2_24_e_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"SERIE_DE_REFERENCIA_PELO_RAZAO": True})
+    pac = _modulo("v2_08b", (PASTA / "camada" / "v2_08_serie_referencia.py").read_text("utf8"), PASTA / "camada" / "v2_08_serie_referencia.py")
+    ev = pl.DataFrame({"company_id": ["a", "a"], "especie": ["ON", "PN"], "data_ex": [D("2016-06-06")] * 2, "razao": [0.1, 0.1]})
+
+    def linha(cia, dias, valor=100.0):
+        return {"company_id": cia, "data_mes": D("2016-06-30"), "entidade_acoes": cia, "ticker_mais_liquido": "A5", "mktcap_total": 150.0, "mktcap_classes_negociadas": 100.0,
+                "mktcap_classes_sem_cotacao_estimado": 50.0, "preco_mais_liquida": 1.0, "ticker_ON": None, "dias_desde_ultimo_negocio_ON": None, "mktcap_ON": None,
+                "ticker_PNA": "A5", "dias_desde_ultimo_negocio_PNA": dias, "mktcap_PNA": valor}
+    m = pl.DataFrame([linha("a", 45), linha("a", 24), linha("a", 0), linha("b", 45)],
+                     schema_overrides={"ticker_ON": pl.String, "dias_desde_ultimo_negocio_ON": pl.Int64, "mktcap_ON": pl.Float64})
+    r = pac.preco_na_base_do_mes(m, ev)
+    assert r["mktcap_total"].to_list() == pytest.approx([1500.0, 150.0, 150.0, 150.0]) and r["preco_ajustado_por_evento"].to_list() == [True, False, False, False]
+    assert r.row(0, named=True)["preco_mais_liquida"] == pytest.approx(10.0) and r.row(0, named=True)["mktcap_PNA"] == pytest.approx(1000.0)
+    assert r[1:].drop("preco_ajustado_por_evento").equals(m[1:])
+    vencida = m[:1].with_columns(ticker_mais_liquido=pl.lit("A3"), mktcap_PNA=pl.lit(None, pl.Float64))
+    assert pac.preco_na_base_do_mes(vencida, ev)["mktcap_total"].to_list() == [150.0]
 
 
 def test_v2_08_roda_entre_o_e02_e_o_e04():

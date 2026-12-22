@@ -4,12 +4,14 @@ A camada roda antes do e01 e só conhece os eventos do FRE 17.3 e da B3. Os cura
 a série erra pelo fator inteiro até a âncora seguinte (011398, grupamento de 100 para 1 de 01/2015). Esta etapa roda depois do e02 e repete o v2_06 e o v2_07, sem mudar o
 código deles, com os eventos por espécie que o e02 usa (dados/eventos_especie). O mesmo fator acumulado decide a escala dos ITR/DFP e move a série. O salto de preço de um
 evento já conhecido não vira evento inferido de novo: o v2_06 infere os seus a partir desta lista. A camada não é regravada; o que os dois módulos escrevem vai para uma
-pasta temporária da saída, apagada no fim.
+pasta temporária da saída, apagada no fim. Preço sem negócio desde antes de um evento é levado à base do fim do mês, como no e04 (preco_na_base_do_mes).
 Saídas (camada_dados/referencia/): mktcap_mensal.parquet; conferencia_ancoras.parquet; escala_itr_diferente.parquet (ITR/DFP que mudam de escala com o razão);
 eventos_desmentidos.parquet (eventos do razão que a âncora seguinte desfaz: a diferença dela é o inverso da razão; "suspeito" quando a segunda também desfaz, senão o
 documento só estava atrasado); eventos_inferidos.parquet; eventos_so_da_unit.parquet (eventos da espécie PN que só a unit registra)
 """
+import math
 import shutil
+from datetime import timedelta
 from pathlib import Path
 
 import polars as pl
@@ -72,6 +74,39 @@ def eventos_so_da_unit(comp):
     return unt.join(par, on=["company_id", "data_ex", "razao_composta"], how="anti").sort("company_id", "data_ex")
 
 
+def preco_na_base_do_mes(mens, ev):
+    """A regra v2.13 do e04 (MTIG3), na série: se a data ex cai depois do último negócio e até o fim do mês, o preço ainda está na base de antes do evento e a quantidade já
+    está na de depois; o preço é dividido pela razão (011215 06/2016, 021725 01/2017). O fechamento da classe fica como negociado; preco_ajustado_por_evento marca a linha.
+    O preço tirado da unit não é ajustado: a linha só tem a data do negócio das classes ON e PN."""
+    evs = {}
+    for c, e, dx, r in ev.select("company_id", "especie", "data_ex", "razao").sort(pl.all()).iter_rows():
+        evs.setdefault((c, e), []).append((dx, r))
+    classes = [c.removeprefix("mktcap_") for c in mens.columns if c in {f"mktcap_{k}" for k in ("ON", "PN", "PNA", "PNB", "PNC", "PND")}]
+    linhas = []
+    for x in mens.iter_rows(named=True):
+        f_liq, ajustada, negociadas = 1.0, False, x["mktcap_classes_negociadas"]
+        for cl in classes:
+            dias = x[f"dias_desde_ultimo_negocio_{cl}"]
+            if dias is None:
+                continue
+            f = math.prod(r for dx, r in evs.get((x["entidade_acoes"], cl[:2]), []) if x["data_mes"] - timedelta(days=dias) < dx <= x["data_mes"])
+            if f == 1.0:
+                continue
+            if x[f"mktcap_{cl}"] is not None:
+                negociadas += x[f"mktcap_{cl}"] / f - x[f"mktcap_{cl}"]
+                x[f"mktcap_{cl}"] /= f
+                ajustada = True
+            if x[f"ticker_{cl}"] == x["ticker_mais_liquido"]:
+                f_liq, ajustada = f, True
+        if ajustada:
+            x["mktcap_classes_negociadas"] = negociadas
+            x["mktcap_classes_sem_cotacao_estimado"] /= f_liq
+            x["preco_mais_liquida"] /= f_liq
+            x["mktcap_total"] = negociadas + x["mktcap_classes_sem_cotacao_estimado"]
+        linhas.append(x | {"preco_ajustado_por_evento": ajustada})
+    return pl.DataFrame(linhas, schema=dict(mens.schema) | {"preco_ajustado_por_evento": pl.Boolean})
+
+
 def conferir_eventos(ev):
     ruins = ev.filter(pl.col("data_ex").is_null() | pl.col("razao").is_null() | ~(pl.col("razao") > 0) | pl.col("razao").is_nan())
     if ruins.height:
@@ -99,12 +134,14 @@ def main():
     montar.main()
     conf = pl.read_parquet(tmp / "conferencia_ancoras.parquet")
     des = eventos_desmentidos(razao, camada, conf)
-    saidas = {"mktcap_mensal": pl.read_parquet(tmp / "mktcap_mensal.parquet"), "conferencia_ancoras": conf, "escala_itr_diferente": esc, "eventos_desmentidos": des,
+    mens = preco_na_base_do_mes(pl.read_parquet(tmp / "mktcap_mensal.parquet"), razao)
+    saidas = {"mktcap_mensal": mens, "conferencia_ancoras": conf, "escala_itr_diferente": esc, "eventos_desmentidos": des,
               "eventos_inferidos": pl.read_parquet(tmp / "eventos_inferidos.parquet"), "eventos_so_da_unit": eventos_so_da_unit(pl.read_parquet(COMPOSICAO))}
     for nome, df in saidas.items():
         df.write_parquet(REFERENCIA / f"{nome}.parquet")
     print("ITR/DFP que mudam de escala:", esc.height, "| eventos do razão desmentidos pela âncora seguinte:", des.height, "| suspeitos:", des["suspeito"].sum(),
-          "| fora da camada:", (~des["na_camada"]).sum(), "| só da unit:", saidas["eventos_so_da_unit"].height)
+          "| fora da camada:", (~des["na_camada"]).sum(), "| só da unit:", saidas["eventos_so_da_unit"].height,
+          "| linhas com o preço levado à base do mês:", mens["preco_ajustado_por_evento"].sum())
     print("pasta temporária (MB):", round(sum(p.stat().st_size for p in tmp.iterdir()) / 1e6, 1))
     comum.registrar("v2_08_serie_referencia", [EVENTOS_DO_RAZAO, COMPOSICAO, comum.DADOS / "eventos.parquet", comum.DADOS / "mktcap_mensal.parquet"],
                     [REFERENCIA / f"{nome}.parquet" for nome in saidas])
