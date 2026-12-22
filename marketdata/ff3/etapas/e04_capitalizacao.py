@@ -338,6 +338,25 @@ def razao_movimento_sem_documento(especies):
     return max(depois / antes, antes / depois)
 
 
+def aumentos_fora_do_quadro_da_ancora(anc, fl, esp, d, a, curados, atos, q_anterior):
+    """chave ANCORA_COM_QUADRO_ANTERIOR (alertas da _r47: 020362 01 a 05/2020, 023248 01/2020, 025895 07/2021): o FRE é datado pela entrega, e o motor só vê movimentos
+    depois dessa data. Se o quadro 17.1 foi aprovado antes de um aumento ou redução e repete a quantidade do documento anterior, a âncora não o inclui; e, enquanto só um FRE
+    futuro o registra, QUADRO_ANTES_DO_FLUXO ainda não age (depende da mesma prova). O movimento volta a contar como não comprovado.
+    anc: âncora da linha; fl: fluxos (data, espécie, delta, comprovado_em); curados: datas dos fluxos com documento curado (regra própria); atos: datas dos eventos e
+    conversões da espécie; q_anterior(antes_de): quantidade do último documento conhecido em a com referência antes da data, levada até a âncora, ou None.
+    Não conta o movimento do tamanho da própria quantidade (0,5%): é o total de ações no campo do aumento (012319, 008087). Com evento ou conversão entre o quadro e a
+    entrega a base do número é incerta, e nada muda. Devolve os fluxos."""
+    au_, q_ = anc.get("aut_17_1"), anc["q"]
+    if anc.get("tipo") != "FRE" or au_ is None or not q_ or q_ <= 0:
+        return []
+    out = [f_ for f_ in fl if f_[1] == esp and au_ < f_[0] <= min(anc["ref"], d) and (f_[3] is None or f_[3] > a) and f_[0] not in curados
+           and abs(f_[2]) > 0.005 * q_ and abs(abs(f_[2]) / q_ - 1) > 0.005]
+    if not out or any(au_ < t_ <= anc["ref"] for t_ in atos):
+        return []
+    q_ant = q_anterior(min(f_[0] for f_ in out))
+    return out if q_ant and abs(q_ / q_ant - 1) <= 0.005 else []
+
+
 DELTA_MIN_SERIE, FOLGA_SERIE, DIAS_SEGUINTE_SERIE = 0.01, 0.10, 400      # chave TESOURARIA_DA_SERIE_DAS_EMITIDAS
 FOLGA_CANCELADO = 0.005                                                  # chave TESOURARIA_SEM_O_CANCELADO
 
@@ -609,6 +628,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             emit_d = docs_por(st_e, lambda r: {"doc_id": r["doc_id"], "versao": r["versao"], "tipo": r["tipo_doc"], "ref": r["data_ref_efetiva"], "ref_doc": r["data_ref"], "base": r["base_do_documento"],
                                                "pub": r["data_pub"], "pub_versao": r["data_pub"], "q": r["emitidas"], "estado": r["estado_emitidas"], "descartado": r["descartado_por_inconsistencia"],
                                                "evid_excl": r["evidencia_exclusao"], "escala": r["escala_corrigida_x1000"], "escala_ev": r["escala_evidencia"], "uso_post": False,
+                                               "aut_17_1": r.get("data_autorizacao_17_1"),
                                                "versao_gt1": r["versao_maior_que_1"], "estado_desde": r["estado_desde"], "estado_ate": r["estado_ate"]})
             st_t = E.ler_dado("acoes_docs_tesouraria_temporal")
             tes_d = docs_por(st_t, lambda r: {"doc_id": r["doc_id"], "versao": r["versao"], "tipo": r["tipo_doc"], "ref": r["data_ref_efetiva"], "ref_sel": r["data_ref"], "ref_doc": r["data_ref"],
@@ -1516,6 +1536,21 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     Q[esp], INFO[esp] = st, info
                     st_r, info_r = MQ.projetar(em_q, esp, q_anc_, anc["ref"], d, a, "emit", transf_e, prova=None)
                     QR[esp] = None if info_r["indeterminado"] else sum(st_r.values())
+                    if CONTEMP and _cm0.ANCORA_COM_QUADRO_ANTERIOR:
+                        def q_anterior_(antes_de):
+                            x_ = escolher([x for x in docs if x["ref"] < antes_de], a, d)
+                            if x_ is None or not x_["q"]:
+                                return None
+                            st_q, inf_q = MQ.projetar(em_q, esp, x_["q"], x_["ref"], anc["ref"], a, "emit", transf_e, prova=a)
+                            return None if inf_q["indeterminado"] else sum(st_q.values())
+                        cur_ = {t_ for (e_, t0_), h_ in homol.get(ent, {}).items() if e_ == esp for t_ in (t0_, h_)} if _cm0.FLUXOS_CURADOS is not None else set()
+                        atos_ = [e_[0] for e_ in em.ev if MQ.especie_da_classe(e_[1]) == esp] + [c_[0] for c_ in em.cv if esp in (MQ.especie_da_classe(c_[1]), MQ.especie_da_classe(c_[2]))]
+                        fora_q = aumentos_fora_do_quadro_da_ancora(anc, em_q.fl, esp, d, a, cur_, atos_, q_anterior_)
+                        row[f"aumento_fora_do_quadro_da_ancora_{esp}"] = sum(f_[2] for f_ in fora_q) if fora_q else None
+                        if fora_q:
+                            info["nao_comprovados"] += [(f_[0], "fluxo", esp, f_[2], f_[3]) for f_ in fora_q]
+                            st_r, info_r = MQ.projetar(em_q, esp, q_anc_ + sum(f_[2] for f_ in fora_q), anc["ref"], d, a, "emit", transf_e, prova=None)
+                            QR[esp] = None if info_r["indeterminado"] else sum(st_r.values())
                     nc = list(info["nao_comprovados"])
                     row[f"n_mov_nao_comprovados_{esp}"] = len(nc)
                     row[f"mov_nao_comprovado_mais_antigo_{esp}"] = min((x[0] for x in nc), default=None)

@@ -97,7 +97,8 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           # marketdata (025640 03 e 04/2021), e04: na troca de companhia, a unit não entra ao lado das ações de que é feita
           "SUCESSAO_SEM_A_UNIT": bool,
           # fase E (E5ap, 011070), só no e04: o preço sem negócio desde antes da data ex vai à base de d também pelo evento registrado na PN com outra letra (ou sem letra)
-          "PRECO_COM_EVENTO_DA_CLASSE_PN": bool}
+          "PRECO_COM_EVENTO_DA_CLASSE_PN": bool,
+          "ANCORA_COM_QUADRO_ANTERIOR": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")

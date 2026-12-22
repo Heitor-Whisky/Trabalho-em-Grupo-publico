@@ -1719,6 +1719,26 @@ def test_e04_razao_do_movimento_sem_documento(tmp_path, monkeypatch):
     assert r([(0.0, 0.0, 10.0)]) == float("inf") and r([(0.0, None, None)]) is None
 
 
+def test_e04_aumento_entre_o_quadro_e_a_entrega_do_fre(tmp_path, monkeypatch):
+    """Chave ANCORA_COM_QUADRO_ANTERIOR (020362 01/2020): o FRE entregue depois do aumento, com o quadro aprovado antes e a quantidade do documento anterior, não o inclui."""
+    e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    anc = {"tipo": "FRE", "aut_17_1": D("2008-03-25"), "ref": D("2020-01-31"), "q": 87.8e6}
+    fl = [(D("2020-01-31"), "ON", 54e6, D("2020-06-11"))]
+
+    def f(anc=anc, fl=fl, d="2020-01-31", a="2020-01-31", curados=(), atos=(), q_ant=87.8e6):
+        return e04.aumentos_fora_do_quadro_da_ancora(anc, fl, "ON", D(d), D(a), set(curados), atos, lambda antes_de: q_ant)
+    assert f() == fl and f(d="2020-05-29", a="2020-05-31") == fl
+    assert f(a="2020-06-11") == []                                                             # já provado: QUADRO_ANTES_DO_FLUXO cuida
+    assert f(curados=[D("2020-01-31")]) == []                                                  # tem documento curado, com regra própria
+    assert f(anc={**anc, "aut_17_1": D("2020-01-31")}) == [] and f(anc={**anc, "aut_17_1": None}) == []
+    assert f(anc={**anc, "tipo": "ITR"}) == []
+    assert f(anc={**anc, "q": 141.8e6}) == [] and f(q_ant=None) == []                          # a quantidade mudou, ou não há com que comparar
+    assert f(atos=[D("2015-01-02")]) == [] and f(atos=[D("2008-03-25"), D("2020-02-01")]) == fl
+    assert f(d="2020-01-30") == []                                                             # o aumento é posterior à data da linha
+    assert f(fl=[(D("2020-01-31"), "ON", 87.8e6, D("2020-06-11"))]) == []                      # o total no campo do aumento
+    assert f(fl=[(D("2020-01-31"), "PN", 54e6, D("2020-06-11"))]) == [] and f(fl=[(D("2020-01-31"), "ON", 4e5, D("2020-06-11"))]) == []
+
+
 def test_e04_eventos_do_preco_em_outra_classe_de_pn(tmp_path, monkeypatch):
     """E5ap, 011070: o evento da PNA vale para o preço da PN quando a PNA não negocia na época; o da PN vale para a PNB; um ato por vez; a ON não recebe evento de PN."""
     e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
