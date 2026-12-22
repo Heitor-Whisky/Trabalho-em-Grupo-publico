@@ -204,6 +204,9 @@ def fluxos_na_homologacao(fl, homol, eventos, esp, ref, q_ancora=None, anteriore
     return com(muda if ja_ is False else muda - meio), ja_ is None
 
 
+LIMITE_DIAS_AUMENTO_NA_ANCORA = 548            # 18 meses: os FRE de dois exercícios já saíram, e a projeção mais longa acumula erro maior do que o aumento que procura
+
+
 def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, anteriores, q_no_meio=None, totais=None, sem_conversao=None, na_base=()):
     """chave "fluxos_curados" (revisão do PR 133, A3 a A6): a âncora fora do intervalo entre a data do FRE e a homologação também pode trazer, ou não, o aumento provado.
     orig: fluxos com a data do FRE; fl: os mesmos, na mesma ordem, depois de fluxos_na_homologacao; anteriores: como em fluxos_na_homologacao. Só aumentos acima de 1%.
@@ -211,7 +214,8 @@ def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, ant
     - âncora depois da homologação que não o inclui (014451: FRE de 2015 com o quadro de antes do aumento): o aumento soma-se à quantidade da âncora, na base dela (os
       eventos entre o aumento e a âncora já aplicados). Fica só a marca se um documento entre a homologação e a âncora já o incluía (q_no_meio(data): as quantidades desses
       documentos levadas até ref) ou se a quantidade de antes é igual ao próprio aumento (o quadro pode trazer só ele). Com o total de depois do aumento escrito no
-      documento curado (totais(chave): esse total levado até ref), nem menor que a soma, vale ele (015458 e 012319: o quadro do FRE é o de antes);
+      documento curado (totais(chave): esse total levado até ref), nem menor que a soma, vale ele (015458 e 012319: o quadro do FRE é o de antes). Só até 18 meses depois
+      da homologação: a quantidade de anos antes levada até a âncora erra mais do que o aumento (prova _r45: 021636, nove anos; 011312, dois a três);
     - âncora até 400 dias depois da homologação com menos ações do que só o aumento (012572: FRE de 11/05/2020): fica o valor com a marca.
     - com conversão curada entre a homologação e a âncora (sem_conversao: os pares de anteriores sem ela), o quadro que só bate sem a conversão, com ou sem o aumento, é de
       antes dela; vale o total escrito no ato levado até a âncora, com a conversão (015458, FRE de 2017 e 2018).
@@ -231,7 +235,7 @@ def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, ant
         na_ref_ = [f_ if j_ != k_ else (ref, *f_[1:]) for j_, f_ in enumerate(fl)]
         if comparar(k_, na_ref_, ref)[0]:
             fl = na_ref_
-    depois = [k_ for k_ in cur if max(orig[k_][0], homol[(esp, orig[k_][0])]) <= ref]
+    depois = [k_ for k_ in cur if max(orig[k_][0], homol[(esp, orig[k_][0])]) <= ref <= homol[(esp, orig[k_][0])] + timedelta(days=LIMITE_DIAS_AUMENTO_NA_ANCORA)]
     if depois:
         k_ = max(depois, key=lambda j_: homol[(esp, orig[j_][0])])
         h_ = homol[(esp, orig[k_][0])]
@@ -285,6 +289,15 @@ def aumento_repetido_na_homologacao(data, delta, curados):
     20/06/2016; 021636: 23/12/2016 e 20/06/2017). curados: (data do FRE, entrega do ato que homologa, quantidade do ato). É repetido o fluxo de outra data, a até 5 dias da
     entrega do ato e com a quantidade dele (1%); um aumento seguinte de tamanho parecido, em outra data, fica (016861, 22/09/2022)."""
     return any(t_ < data and abs((data - h_).days) <= 5 and (data - t_).days > 5 and q_ and delta and abs(delta / q_ - 1) <= 0.01 for t_, h_, q_ in curados)
+
+
+def aumento_sem_os_da_mesma_homologacao(data, delta, curados):
+    """chave "fluxos_curados": o FRE soma na data da homologação dois aumentos homologados no mesmo dia, e um deles já está na data da aprovação (027740: 799.633.206 de
+    02/10/2017 e 1.732.538.613 de 21/12/2017, homologados em 21/12; o FRE 76000 traz 2.532.171.819 nessa data). curados: como em aumento_repetido_na_homologacao. Quando
+    delta é a soma do aumento curado desta data com os aprovados antes e homologados até 5 dias dela (0,1%), devolve só o desta data; senão, delta."""
+    proprio = sum(q_ for t_, _h, q_ in curados if t_ == data)
+    outros = sum(q_ for t_, h_, q_ in curados if t_ < data and abs((data - h_).days) <= 5)
+    return proprio if delta and proprio > 0 and outros > 0 and abs(delta / (proprio + outros) - 1) <= 0.001 else delta
 
 
 def fluxo_nao_ocorreu(delta, curados):
@@ -699,6 +712,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             if r["tipo_fluxo"] == "aumento" and aumento_repetido_na_homologacao(r["data"], r["delta"], fc_hom.get((r["company_id"], r["especie"]), ())):
                 print("aumento repetido na data da homologação, contado uma vez:", r["company_id"], r["especie"], r["data"], r["delta"], r["doc_id"])
                 continue
+            so_o_da_data = (lambda q_, r_=r: aumento_sem_os_da_mesma_homologacao(r_["data"], q_, fc_hom.get((r_["company_id"], r_["especie"]), ())) if r_["tipo_fluxo"] == "aumento" else q_)
+            if so_o_da_data(r["delta"]) != r["delta"]:
+                r = {**r, "delta": so_o_da_data(r["delta"])}
             pn_ = fluxo_nao_ocorreu(r["delta"], fc_nao.get((r["company_id"], r["especie"], r["data"]), ()))
             if pn_ is not None:
                 NAO_HOUVE.setdefault(r["company_id"], set()).add((r["data"], r["especie"], pn_))
@@ -709,6 +725,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 # v2.21 (DECLARACOES_V2_21.md, D57): a sequência completa das entregas (A->B->A volta a A na entrega do último FRE), não só o primeiro e o último candidato
                 seq_ = [(date.fromisoformat(s_.split("@")[0]), float(s_.split("@")[1])) for s_ in (r.get("sequencia_entregas_fre") or "").split(";") if s_] \
                     or [(r["entrega_primeiro_fre"], r["delta_primeiro_fre"]), (r["entrega_ultimo_fre"], r["delta_ultimo_fre"])]
+                seq_ = [(d_, so_o_da_data(v_)) for (d_, v_) in seq_]
                 seq_ += [(d_, v_) for (d_, v_) in doc_ok.get((r["company_id"], r["especie"], r["data"]), []) if v_ and any(abs(v_ / q_ - 1) <= 0.01 for (_d, q_) in seq_)]
                 seq_ = sorted((d_, v_) for (d_, v_) in seq_ if d_ is not None)
                 ant_ = 0.0

@@ -118,6 +118,10 @@ Leituras V a ZA (`pc/parte_ff3_leituras_v` a `parte_ff3_leituras_za` do branch `
 - **Movimento que não houve:** 006173 (04/2019) e 014869 (04/2016: capitalização de reservas sem ações novas, em que o FRE pôs o capital inteiro no lugar do aumento).
 - **Total escrito em ata (`quantidades_curadas`):** 003174 (duas emissões de 48.484.848 ON, em 08/02 e 11/03/2011, que o FRE junta numa só), 009989, 012572 (04/2023), 021148 (11/2010 e 03/2011), 024112 (04/2025) e 026069 (07/2021; o desdobramento de 1 para 240 falta no razão de eventos).
 - **009989, de 03 a 11/2014:** as ações do aumento negociam desde 28/03/2014 (IPE 414209), mas nenhum documento escreve a divisão entre ON e PN antes de 02/12/2014. O total muda mais de 20%, e as linhas ficam NA com causa. Em 2015, a DFP de 2014 reapresentada (492123, 19/11/2015) e o IPE 492818 (27/11/2015) já trazem 1.353.832.578 ON; 09 e 10/2015 ficam com o total anterior e a marca, porque a homologação, depois de 21/09/2015, não tem data escrita.
+- **Três erros que a prova _r45 mostrou, corrigidos:**
+  - O aumento só se soma a uma âncora que parece não o incluir até 18 meses depois da homologação. A comparação leva a quantidade de antes do aumento até a âncora, e em prazo longo erra mais do que o aumento (021636 PN em 2021 e 2022, nove anos; 011312 em 2014 e 2015, dois a três). As correções certas ficam todas em até 481 dias.
+  - Quando o FRE soma numa data dois aumentos homologados no mesmo dia, e um já está na data da aprovação, vale nela só o seu (027740, 21/12/2017: 2.532.171.819 no FRE 76000, com as 799.633.206 de 02/10).
+  - 003174: as duas emissões de 48.484.848 ON entram cada uma na sua data (08/02 e 11/03/2011). Sem isso a formação de 12/2010 contava a primeira.
 - **Conferidas e certas:** 013765, 022284, 020702 (formação de 12/2017), 024627, 016195, 009083 (até o grupamento de 2016), 008605. A 019100 fica sem 16.800 ON em 12/2019, porque o aviso só foi entregue em 03/01/2020.
 - **Seguem NA:** 020702 03/2017 (os atos não datam as conversões) e 021881 04/2023 (nenhum ato data a passagem de 367,2 para 521,1 milhões).
 - **ABERTAS:**
