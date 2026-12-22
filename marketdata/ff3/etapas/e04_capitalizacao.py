@@ -1302,6 +1302,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         # incorporação segue a D8 (conciliado com o documento seguinte, líquido dos demais fluxos, ou o limite). A v2.15 descartava o fluxo da incorporação quando havia
         # qualquer aumento a até 60 dias, e esse aumento podia não estar comprovado na data (RENT/LCAM jul–out/2022: FRE entregue em mai/2023).
         from itertools import combinations as _comb
+        if set(INC_CURADA) - set(grp_inc):
+            raise SystemExit(f"fluxos_curados: incorporacao sem a operação (sucessora, espécie, primeiro pregão): {sorted(set(INC_CURADA) - set(grp_inc))}")
         for (en_, en_esp, prim_n), g_ in sorted(grp_inc.items()):
             lim_ = g_["limite"] if g_["origens"] and not g_["sem_doc"] and not g_.get("pend_k") else None
             base_ = {"entidade_nova": en_, "entidade_antiga": ";".join(sorted(set(g_["origens"] + g_["sem_doc"] + g_.get("pend_k", [])))), "data": prim_n, "especie": en_esp,
