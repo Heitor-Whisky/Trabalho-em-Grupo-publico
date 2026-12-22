@@ -105,6 +105,37 @@ def prova_distribuicao_rad(ext, docs, a, d):
     return anc_["_prova"] if anc_ is not None and "_prova" in anc_ else None
 
 
+def prova_contra_a_conversao(origem, destino, vigencia, fator=lambda d1, d2: 1.0):
+    """marketdata (chave CONVERSAO_DESMENTIDA_PELO_BALANCO; 008818, MMAQ3 e MMAQ4 em 27/12/2024): conversão entre espécies inferida só pela troca de código e pelo preço, sem
+    documento da razão, não houve se todos os ITR/DFP com balanço na vigência ou até 400 dias depois ainda trazem a espécie de origem com ao menos metade das ações do documento
+    anterior, e no primeiro deles a de destino não recebeu metade delas. origem e destino: documentos das duas espécies; fator(d1, d2): eventos de ações entre as referências.
+    Devolve a entrega do primeiro desses ITR/DFP, ou None (sem as duas espécies nos documentos, nada se conclui)."""
+    ok = [x for x in origem if not x["descartado"] and x["q"] is not None]
+    ant = [x for x in ok if x["ref_doc"] < vigencia and x["q"] > 0]
+    seg = sorted((x for x in ok if x["tipo"] in ("ITR", "DFP") and 0 <= (x["ref_doc"] - vigencia).days <= 400), key=lambda x: (x["ref_doc"], x["pub_versao"]))
+    if not ant or not seg:
+        return None
+    q0, r0 = ant[-1]["q"], ant[-1]["ref_doc"]
+    if any(x["q"] < 0.5 * q0 * fator(r0, x["ref_doc"]) for x in seg):
+        return None
+    dq = {str(x["doc_id"]): x["q"] for x in destino if not x["descartado"] and x["q"] is not None}
+    d0, d1 = dq.get(str(ant[-1]["doc_id"])), dq.get(str(seg[0]["doc_id"]))
+    f = fator(r0, seg[0]["ref_doc"])
+    return None if d0 is None or d1 is None or d1 - d0 * f >= 0.5 * q0 * f else seg[0]["pub_versao"]
+
+
+def prova_da_mudanca_sem_data(quant, d, a):
+    """marketdata ("quantidades_curadas"): o total escrito numa ata pode já valer antes dela, desde a data em que a mudança ficou possível (009989: subscrição encerrada em
+    21/09/2015, total novo só na proposta de 15/12/2015, homologação sem data lida). Na linha entre as duas, devolve a entrega da ata. quant: {(desde, ref, entrega)}."""
+    return max((e for s, r, e in quant if s <= d < r and e > a), default=None)
+
+
+def prova_da_leitura_corrigida(provas, ent, docs, a):
+    """marketdata ("leituras_curadas"): data da prova, quando posterior ao corte a, da leitura corrigida que é a âncora de alguma espécie (docs = {espécie: doc_id})."""
+    pv = [provas[(ent, e, str(i))] for e, i in docs.items() if (ent, e, str(i)) in provas]
+    return max((p for p in pv if p > a), default=None)
+
+
 def descartadas_com_prova(docs, provas):
     """marketdata ("descartes_curados"): leituras da seleção tiradas pelo lote curado, de volta como válidas e com a data da prova, na forma que prova_distribuicao_rad
     espera. provas: {doc_id: data da prova} da companhia e espécie."""
@@ -396,7 +427,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         # ignorar um evento anunciado misturaria preço depois do evento com quantidade antes dele (MGLU 8:1 em 08/2019). Por isso, para eventos, vale a data da divulgação contemporânea
         # (comprovado_ou_divulgado_em); para aumentos/reduções de capital vale só a publicação da quantidade (regra estrita).
         evc = (tabelas["evc"] if "evc" in tabelas else E.ler_dado("eventos_comprovacao")).select("evento_id", pl.col("comprovado_ou_divulgado_em").alias("comprovado_em"))
-        comp = tabelas["comp"] if "comp" in tabelas else E.ler_dado("eventos_composicao")
+        comp = tabelas["comp"] if "comp" in tabelas else __import__("comum").eventos_da_quantidade(E.ler_dado("eventos_composicao"))
         conv = E.ler_dado("conversoes_classe")
         conv_c = E.ler_csv(__import__("comum").CONVERSOES_CURADAS, infer_schema_length=0).with_columns(pl.col("data_vigencia").str.to_date(), pl.col("k").cast(pl.Float64, strict=False)) \
             if __import__("comum").CONVERSOES_CURADAS.exists() else None
@@ -489,6 +520,15 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         if CONTEMP and _cm0.DESCARTES_CURADOS is not None:
             for r_ in E.ler_csv(_cm0.DESCARTES_CURADOS, infer_schema_length=0).iter_rows(named=True):
                 DESC_P.setdefault((r_["company_id"], r_["especie"]), {})[r_["doc_id"]] = date.fromisoformat(r_["evidencia_disponivel_desde"])
+        LEIT_P = {}                                     # marketdata: leituras corrigidas, {(companhia, espécie, doc_id): data da prova}
+        if CONTEMP and _cm0.LEITURAS_CURADAS is not None:
+            for r_ in E.ler_csv(_cm0.LEITURAS_CURADAS, infer_schema_length=0).iter_rows(named=True):
+                LEIT_P[(r_["company_id"], r_["especie"], r_["doc_id"])] = date.fromisoformat(r_["evidencia_disponivel_desde"])
+        QUANT_D = {}                                    # marketdata: "quantidades_curadas", {companhia: [(mudança possível desde, referência, entrega) do total escrito]}
+        if CONTEMP and _cm0.QUANTIDADES_CURADAS is not None:
+            for r_ in E.ler_csv(_cm0.QUANTIDADES_CURADAS, infer_schema_length=0).iter_rows(named=True):
+                if r_["mudanca_possivel_desde"]:
+                    QUANT_D.setdefault(r_["company_id"], set()).add(tuple(date.fromisoformat(r_[k_]) for k_ in ("mudanca_possivel_desde", "data_ref", "data_pub")))
         DIST_P = {}
         if CONTEMP and _cm0.DISTRIBUICAO_NO_RAD:
             for r_ in E.ler_dado("acoes_docs_fre_rad_distribuicao").iter_rows(named=True):
@@ -701,7 +741,15 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                                           "ref_seguinte": pl.Date, "erro_base_anterior": pl.Float64, "erro_base_posterior": pl.Float64}),
                      "fluxos_base_posterior_ao_evento")
         convs = conv.select("company_id", "classe_origem", "classe_destino", "data_vigencia", "k", "situacao_razao")
+        CONV_DESM = {}                                  # marketdata: {companhia: [(vigência, data da prova)]} das conversões desmentidas
         for r in convs.iter_rows(named=True):
+            if _cm0.CONVERSAO_DESMENTIDA_PELO_BALANCO and r["situacao_razao"] != "razao_documentada" and r["data_vigencia"] is not None:
+                eo_, ed_ = MQ.especie_da_classe(r["classe_origem"]), MQ.especie_da_classe(r["classe_destino"])
+                fe_ = lambda d1, d2, c_=r["company_id"], e_=eo_: math.prod({dx_: rz_ for (dx_, cl_, rz_, _p) in eventos.get(c_, []) if rz_ and d1 < dx_ <= d2 and MQ.especie_da_classe(cl_) == e_}.values())
+                pv_ = prova_contra_a_conversao(emit_d.get((r["company_id"], eo_), []), emit_d.get((r["company_id"], ed_), []), r["data_vigencia"], fe_) if eo_ != ed_ else None
+                if pv_ is not None:
+                    CONV_DESM.setdefault(r["company_id"], []).append((r["data_vigencia"], pv_))
+                    continue
             if r["data_vigencia"] is not None and MQ.especie_da_classe(r["classe_origem"]) != MQ.especie_da_classe(r["classe_destino"]):
                 conversoes.setdefault(r["company_id"], []).append((r["data_vigencia"], r["classe_origem"], r["classe_destino"], r["k"] if r["situacao_razao"] == "razao_documentada" else None, None, r["data_vigencia"]))
         sem_data_d2 = []
@@ -1727,6 +1775,17 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 # âncora de alguma espécie é o próprio FRE confirmado depois
                 docs_ = {str(row.get(f"doc_{e_}")) for e_ in ("ON", "PN") if row.get(f"doc_{e_}") is not None}
                 row.update(marcas_fre_posterior(DES_P.get(ent, []), CONF_P.get(ent, []), SOP.get(ent), a, set(ANC_ALL.values()) - {None}, docs_, SOC.get(ent)))
+            if CONTEMP and _cm0.CONVERSAO_DESMENTIDA_PELO_BALANCO:
+                cd_ = max((p_ for v_, p_ in CONV_DESM.get(ent, []) if p_ > a and any(x_ is not None and x_["ref"] < v_ <= d for x_ in ANC.values())), default=None)
+                row["conversao_desmentida_data_prova"], row["conversao_desmentida_prova_posterior"] = cd_, cd_ is not None
+            if CONTEMP and _cm0.LEITURAS_CURADAS is not None:
+                pc_ = prova_da_leitura_corrigida(LEIT_P, ent, {e_: x_.get("doc_id") for e_, x_ in ANC.items() if x_ is not None}, a)
+                row["leitura_corrigida_data_prova"], row["leitura_corrigida_prova_posterior"] = pc_, pc_ is not None
+            if CONTEMP and _cm0.QUANTIDADES_CURADAS is not None:
+                pq_ = prova_da_mudanca_sem_data(QUANT_D.get(ent, ()), d, a)
+                row["mudanca_sem_data_data_prova"], row["mudanca_sem_data_prova_posterior"] = pq_, pq_ is not None
+                if pq_ is not None:
+                    row["quantidade_comprovada_completa"] = False
             if DESC_HIT:
                 row["leitura_descartada_data_prova"], row["leitura_descartada_prova_posterior"] = max(DESC_HIT), True
             if NAO_HOUVE:

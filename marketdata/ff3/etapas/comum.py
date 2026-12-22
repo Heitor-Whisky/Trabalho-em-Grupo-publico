@@ -133,6 +133,12 @@ CONVERSOES_CURADAS = Path(_CAM["conversoes_curadas"]) if _CAM.get("conversoes_cu
 FLUXOS_CURADOS = Path(_CAM["fluxos_curados"]) if _CAM.get("fluxos_curados") else None
 # marketdata: leituras de documento provadamente erradas (quadro antigo repetido, escala, outro quadro), com a data da prova; sem a chave "descartes_curados", nenhuma
 DESCARTES_CURADOS = Path(_CAM["descartes_curados"]) if _CAM.get("descartes_curados") else None
+# marketdata: leituras de documento corrigidas pela quantidade provada (milhares, espécies trocadas, bloco incompleto do 17.1); sem a chave "leituras_curadas", nenhuma
+LEITURAS_CURADAS = Path(_CAM["leituras_curadas"]) if _CAM.get("leituras_curadas") else None
+# marketdata: total de ações escrito em ata, proposta ou aviso da época (soma-se aos lotes documentais do FF3); sem a chave "quantidades_curadas", só os lotes
+QUANTIDADES_CURADAS = Path(_CAM["quantidades_curadas"]) if _CAM.get("quantidades_curadas") else None
+# marketdata: eventos do razão que mudam o preço ou a posição do acionista, mas não o total de ações da companhia (006173 07/2011); sem a chave, nenhum
+EVENTOS_SEM_QUANTIDADE = Path(_CAM["eventos_sem_quantidade"]) if _CAM.get("eventos_sem_quantidade") else None
 # marketdata (fase E, E5ad): cancelamentos de ações em tesouraria seguidos de recompra, com o ato ou o FRE que os prova
 CANCELAMENTOS_CURADOS = Path(_CAM["cancelamentos_curados"]) if _CAM.get("cancelamentos_curados") else None
 # fase E (E5t/E5u, cartão do pesquisador de 20/12/2026, "Só os 10 das linhas NA"): ITR/DFP baixados do RAD para posições de tesouraria sem composição nos dados abertos
@@ -153,6 +159,7 @@ RAD_NA_PRINCIPAL = _R["RAD_NA_PRINCIPAL"]               # versões do RAD també
 TESOURARIA_POSICAO_MAIS_RECENTE = _R["TESOURARIA_POSICAO_MAIS_RECENTE"]
 FRE_DESMENTIDO_PELO_SEGUINTE = _R["FRE_DESMENTIDO_PELO_SEGUINTE"]   # marketdata (cartão 20/12/2026 02:31 UTC): FRE desmentido pelo ITR/DFP seguinte fica fora
 FRE_SO_O_AUMENTO = _R["FRE_SO_O_AUMENTO"]               # marketdata (cartão 20/12/2026 16:55 UTC): FRE que informa só o aumento fica fora, com a data da prova
+FRE_SO_O_AUMENTO_PELO_17_1 = _R["FRE_SO_O_AUMENTO_PELO_17_1"]   # marketdata (017973, 021636): só o aumento, provado pelos quadros 17.1 a 17.4 do próprio FRE
 FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE = _R["FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE"]   # marketdata (M3, 002437): data e entrega do fluxo vêm do mesmo FRE
 TESOURARIA_BASE_DAS_EMITIDAS = _R["TESOURARIA_BASE_DAS_EMITIDAS"]   # fase E, E5v: tesouraria do ITR/DFP na base das emitidas do mesmo documento
 ANTECIPADO_PELA_QUANTIDADE = _R["ANTECIPADO_PELA_QUANTIDADE"]       # fase E, E5x: documento antes da data ex com a quantidade nova está na base nova
@@ -174,6 +181,8 @@ VERSOES_ENET_COM_17_3_DA_ULTIMA = _R["VERSOES_ENET_COM_17_3_DA_ULTIMA"]     # ma
 DISTRIBUICAO_SEM_FLUXO_NO_MEIO = _R["DISTRIBUICAO_SEM_FLUXO_NO_MEIO"]       # marketdata (018309): balanço com aumento/redução no meio não decide a distribuição
 MOVIMENTO_SEM_DOCUMENTO_NA = _R["MOVIMENTO_SEM_DOCUMENTO_NA"]   # marketdata (018309 2013-2015): aumento só em FRE posterior e sem documento da época, acima do limite: NA
 EMITIDAS_DO_MESMO_DOCUMENTO = _R["EMITIDAS_DO_MESMO_DOCUMENTO"]   # marketdata (015458 12/2018): ON e PN do mesmo documento quando só a divisão entre elas difere
+FLUXO_TOTAL_APOS_O_EVENTO = _R["FLUXO_TOTAL_APOS_O_EVENTO"]   # marketdata (005380 05/2018): "aumento" igual ao total de ações depois de uma bonificação é a bonificação
+CONVERSAO_DESMENTIDA_PELO_BALANCO = _R["CONVERSAO_DESMENTIDA_PELO_BALANCO"]   # marketdata (008818 12/2024): conversão inferida pelo preço que o ITR/DFP seguinte desmente
 CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_DUAS_PASSADAS", "REGRA_A_POTENCIA_BRUTA", "B2_REFERENCIA_ANTES_DA_APROVACAO",
                                     "B2_VIZINHO_CONCORDANTE", "VERSOES_RAD", "RAD_NA_PRINCIPAL", "TESOURARIA_POSICAO_MAIS_RECENTE",
                                     "FRE_DESMENTIDO_PELO_SEGUINTE", "QUADRO_ANTES_DO_FLUXO", "FRE_SO_O_AUMENTO", "TESOURARIA_BASE_DAS_EMITIDAS",
@@ -181,7 +190,18 @@ CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_
                                     "VIZINHO_COM_QUADRO_DESATUALIZADO", "VERSOES_ENET_COM_17_3_DA_ULTIMA",
                                     "TESOURARIA_ESCALA_PELOS_VIZINHOS", "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR", "TESOURARIA_NEGATIVA_PELO_MODULO",
                                     "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA", "DISTRIBUICAO_SEM_FLUXO_NO_MEIO", "TESOURARIA_VIZINHA_DISTANTE_IGUAL",
-             "TESOURARIA_DA_SERIE_DAS_EMITIDAS", "TESOURARIA_SEM_O_CANCELADO", "EVENTO_DE_CLASSE_UMA_VEZ", "TESOURARIA_ITEM_15_1_CONFIRMA", "MOVIMENTO_SEM_DOCUMENTO_NA", "EMITIDAS_DO_MESMO_DOCUMENTO")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
+             "TESOURARIA_DA_SERIE_DAS_EMITIDAS", "TESOURARIA_SEM_O_CANCELADO", "EVENTO_DE_CLASSE_UMA_VEZ", "TESOURARIA_ITEM_15_1_CONFIRMA", "MOVIMENTO_SEM_DOCUMENTO_NA", "EMITIDAS_DO_MESMO_DOCUMENTO",
+             "FRE_SO_O_AUMENTO_PELO_17_1", "FLUXO_TOTAL_APOS_O_EVENTO", "CONVERSAO_DESMENTIDA_PELO_BALANCO")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
+
+
+def eventos_da_quantidade(comp):
+    """marketdata: eventos_composicao sem as linhas do arquivo "eventos_sem_quantidade", que não multiplicam as ações emitidas."""
+    if EVENTOS_SEM_QUANTIDADE is not None:
+        x = pl.read_csv(EVENTOS_SEM_QUANTIDADE, infer_schema_length=0).select("company_id", "classe", pl.col("data_ex").str.to_date())
+        if (falta := x.join(comp, on=["company_id", "classe", "data_ex"], how="anti")).height:
+            raise SystemExit(f"eventos_sem_quantidade: linha sem o evento no razão: {falta.rows()}")
+        comp = comp.join(x, on=["company_id", "classe", "data_ex"], how="anti", maintain_order="left")
+    return comp
 
 
 def _na_variante(path, leitura):

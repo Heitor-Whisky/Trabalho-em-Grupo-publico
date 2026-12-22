@@ -100,7 +100,7 @@ def test_comum_so_muda_caminhos(pasta):
     _datado (o caminho de pasta datada pela configuração)."""
     antes = _defs(ast.parse(_lf(FONTE / "ff3_v2_24" / ORIGEM[pasta] / "comum.py.txt").decode("utf8")))
     depois = _defs(ast.parse((PASTA / pasta / "comum.py").read_text("utf8")))
-    assert set(depois) - set(antes) == {"_datado", "_espelho"} and set(antes) <= set(depois)
+    assert set(depois) - set(antes) == {"_datado", "_espelho"} | ({"eventos_da_quantidade"} if pasta == "etapas" else set()) and set(antes) <= set(depois)
     for nome, n in antes.items():
         if nome == "_na_variante":
             continue
@@ -642,6 +642,91 @@ def test_e02_descartes_curados(tmp_path, monkeypatch):
     assert m.descartes_no_corte(dd, date(2016, 11, 9)).height == 0
 
 
+def test_e02_leituras_curadas(tmp_path, monkeypatch):
+    """Chave "leituras_curadas": a leitura do arquivo troca pela certa, em unidades ou em milhares (na mesma escala); outra quantidade fica; sem a chave, nada."""
+    m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
+
+    class Etapa:
+        def ler_csv(self, p, **k):
+            return pl.read_csv(p, **k)
+    df = pl.DataFrame({"company_id": ["A"] * 5, "doc_id": ["1", "1", "2", "3", "4"], "especie": ["ON", "PN", "ON", "ON", "PN"], "emitidas": [1361.0, 1587.0, 100.0, 7.0, 0.0]})
+    feitas = set()
+    assert m.leituras_curadas(Etapa()) == {} and m.corrigir_leituras(df, {}, feitas).equals(df)
+    arq = tmp_path / "leituras.csv"
+    _csv(arq, ["company_id", "especie", "doc_id", "quantidade_lida", "quantidade_certa"],
+         [["A", "ON", "1", "1361000", "1587000"], ["A", "PN", "1", "1587000", "1361000"], ["A", "ON", "2", "100", "350"], ["A", "ON", "3", "8", "80"], ["A", "PN", "4", "0", "5"]])
+    monkeypatch.setattr(sys.modules["comum"], "LEITURAS_CURADAS", arq)
+    lc = m.leituras_curadas(Etapa())
+    assert m.corrigir_leituras(df, lc, feitas)["emitidas"].to_list() == [1587.0, 1361.0, 350.0, 7.0, 5.0]
+    assert set(lc) - feitas == {("A", "3", "ON")}                       # a linha que não acha a quantidade para a rodada (main)
+
+
+def test_e02_fluxo_igual_ao_total_depois_do_evento(tmp_path, monkeypatch):
+    """Chave FLUXO_TOTAL_APOS_O_EVENTO (005380 05/2018): 975.000 ON com desdobramento de 10 para 1 e "aumento" de 9.750.000 no 17.2 são o mesmo evento; um aumento de
+    outra quantidade, ou longe do evento, continua aumento."""
+    D, S = date.fromisoformat, pl.String
+    cols = ("company_id", "ID_Documento", "Tipo_Subscricao", "Data_Emissao", "Data_Deliberacao", "data_entrega", "Quantidade_Total_Acoes", "Valor_Total_Emissao", "Preco_Emissao",
+            "Fator_Cotacao", "Quantidade_Acoes_Ordinarias", "Quantidade_Acoes_Preferenciais")
+    aum = pl.DataFrame([(c_, c_, "Particular", d, None, "2018-05-30", q, None, None, "Unidade", q, "0") for c_, d, q in
+                        (("A", "2018-04-30", "9750000"), ("B", "2018-04-30", "8000000"), ("C", "2017-04-30", "9750000"))], schema={k: S for k in cols}, orient="row")
+    red = pl.DataFrame(schema={k: S for k in ("company_id", "ID_Documento", "Data_Reducao", "data_entrega", "Quantidade_Acoes_Ordinarias", "Quantidade_Acoes_Preferenciais")})
+
+    class _E:
+        def ler_v2(self, nome):
+            return {"fre_aumento": aum, "fre_reducao": red}[nome]
+    led = pl.DataFrame({"company_id": list("ABC"), "especie": ["ON"] * 3, "label": ["DESDOBRAMENTO"] * 3, "data_ex": [D("2018-05-02")] * 3, "razao": [10.0] * 3, "evento_id": list("abc")})
+    emit = pl.DataFrame({"company_id": list("ABC"), "especie": ["ON"] * 3, "data_ref": [D("2016-12-31")] * 3, "emitidas": [975000.0] * 3, "descartado_por_inconsistencia": [False] * 3})
+    for ligada in (True, False):
+        pac = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {"FLUXO_TOTAL_APOS_O_EVENTO": ligada})
+        fl = pac.fluxos(_E(), led, emit).filter(pl.col("especie") == "ON").sort("company_id")
+        assert fl["duplicata_de_bonificacao"].to_list() == [ligada, False, False] and fl["evento_duplicado"].to_list() == ["a" if ligada else None, None, None]
+
+
+def test_eventos_da_quantidade(tmp_path, monkeypatch):
+    """Arquivo "eventos_sem_quantidade" (006173 07/2011): sai do cálculo das ações emitidas o evento que não muda o total da companhia; linha do arquivo sem o evento no
+    razão para a rodada."""
+    D = date.fromisoformat
+    _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
+    comum = sys.modules["comum"]
+    comp = pl.DataFrame([("C", "ON", D("2018-11-20"), 0.5), ("C", "UNT", D("2018-11-21"), 0.1), ("D", "ON", D("2018-11-20"), 0.1)],
+                        schema=["company_id", "classe", "data_ex", "razao_composta"], orient="row")
+    assert comum.eventos_da_quantidade(comp).equals(comp)
+    arq = tmp_path / "sem.csv"
+    monkeypatch.setattr(comum, "EVENTOS_SEM_QUANTIDADE", arq)
+    _csv(arq, ["company_id", "classe", "data_ex"], [["C", "ON", "2018-11-20"]])
+    assert comum.eventos_da_quantidade(comp).height == comp.height - 1
+    _csv(arq, ["company_id", "classe", "data_ex"], [["C", "ON", "2018-11-22"]])
+    with pytest.raises(SystemExit, match="sem o evento no razão"):
+        comum.eventos_da_quantidade(comp)
+
+
+def test_e04_conversao_desmentida_e_leitura_corrigida(tmp_path, monkeypatch):
+    """CONVERSAO_DESMENTIDA_PELO_BALANCO (008818: MMAQ3 e MMAQ4 em 27/12/2024): a conversão inferida cai com o primeiro balanço que ainda traz a espécie de origem, e a data
+    é a entrega dele; balanço sem a espécie, ou a mais de 400 dias, não a desmente. Leitura corrigida: a prova só marca a linha de antes dela."""
+    m, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    doc = lambda tipo, ref, pub, q, fora=False: {"tipo": tipo, "doc_id": tipo + ref, "ref_doc": D(ref), "pub_versao": D(pub), "q": q, "descartado": fora}
+    v, antes, dfp = D("2024-12-27"), doc("ITR", "2024-09-30", "2024-11-14", 1000.0), doc("DFP", "2024-12-31", "2025-03-21", 1000.0)
+    itr = doc("ITR", "2025-03-31", "2025-05-10", 1000.0)
+
+    def f(docs, dest=lambda x: 600.0, **k):
+        return m.prova_contra_a_conversao(docs, [{**x, "q": dest(x)} for x in docs], v, **k)
+    assert f([antes, dfp]) == f([antes, dfp, itr]) == D("2025-03-21")
+    assert f([antes]) is None and f([dfp]) is None and f([antes, {**dfp, "descartado": True}]) is None
+    assert f([antes, {**dfp, "q": 0.0}, itr]) is None and f([antes, dfp, {**itr, "q": 0.0}]) is None                          # um quadro velho não basta
+    assert f([antes, dfp], lambda x: 600.0 if x is antes else 1600.0) is None                                                  # o destino recebeu as ações
+    assert m.prova_contra_a_conversao([antes, dfp], [], v) is None                                                             # sem a outra espécie, nada se conclui
+    assert f([antes, {**dfp, "tipo": "FRE"}]) is None and f([antes, doc("DFP", "2026-12-31", "2027-03-21", 1000.0)]) is None
+    grup = lambda d1, d2: 0.1
+    assert f([antes, {**dfp, "q": 100.0}], lambda x: x["q"], fator=grup) == D("2025-03-21") and f([antes, {**dfp, "q": 100.0}]) is None      # mesma base
+    p = {("A", "ON", "1"): D("2014-05-30")}
+    q = {(D("2015-09-21"), D("2015-12-15"), D("2015-12-15"))}
+    h = lambda d, a=None: m.prova_da_mudanca_sem_data(q, D(d), D(a or d))
+    assert h("2015-09-30") == h("2015-11-30") == D("2015-12-15") and h("2015-08-31") is None and h("2015-12-31") is None and h("2015-11-30", "2015-12-31") is None
+    g = lambda docs, a: m.prova_da_leitura_corrigida(p, "A", docs, D(a))
+    assert g({"ON": "1"}, "2012-01-31") == D("2014-05-30") and g({"ON": 1}, "2012-01-31") == D("2014-05-30")
+    assert g({"ON": "1"}, "2014-05-30") is None and g({"PN": "1"}, "2012-01-31") is None and g({"ON": "2"}, "2012-01-31") is None
+
+
 def test_e04_marca_da_leitura_descartada(tmp_path, monkeypatch):
     """"descartes_curados": entre a entrega do documento errado e a prova, a linha que o usaria leva a data da prova; depois dela, ou se outro documento é o usado, não."""
     m, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
@@ -693,6 +778,76 @@ def test_e02_d35_quadro_depois_da_aprovacao(tmp_path, monkeypatch):
         assert r["base_do_documento"][0] == base
     pac._APROV_D35 = {}                                    # sem a data de aprovação no razão, vale como antes
     assert pac.alinhar_base(emit, ev).filter(pl.col("doc_id") == "v6")["base_do_documento"][0] == "pos_evento_antecipado_confirmado"
+
+
+def test_e02_fre_so_o_aumento_pelo_proprio_17_1(tmp_path, monkeypatch):
+    """Leitura O1 de 22/12/2026 (chave FRE_SO_O_AUMENTO_PELO_17_1): o 17.1 lido é só a emissão nova quando o próprio FRE traz um bloco mais antigo e maior e a
+    quantidade é a do 17.2; sai desde a entrega, salvo se um ITR/DFP a repete."""
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"FRE_DESMENTIDO_PELO_SEGUINTE": True, "FRE_SO_O_AUMENTO": True, "FRE_SO_O_AUMENTO_PELO_17_1": True})
+    D = date.fromisoformat
+    base, oferta, lote = (D("2010-09-24"), 234113715.0, 232125907.0), (D("2011-06-30"), 18500000.0, 111000000.0), (D("2011-08-02"), 1252200.0, 7513200.0)
+
+    def so(lido, *q, tipo="Capital Subscrito"):
+        return pac._quadro_so_da_emissao((*lido, tipo), *q)
+    assert so(oferta, [base, oferta], [oferta], [])                                                         # 017973 FRE 10111
+    assert not so(oferta, [base, oferta], [oferta], [], tipo="Capital Integralizado")                       # 012319, 015369: integralizado é o total
+    soma = (D("2011-08-02"), 19752200.0, 118513200.0)
+    assert so(soma, [base, soma], [oferta, lote], [])                                                       # 017973 FRE 11465: oferta e lote suplementar
+    assert so(oferta, [base, oferta], [oferta], [D("2010-09-24")])                                          # evento na data do bloco antigo já está nele
+    assert not so(oferta, [base, oferta], [oferta], [D("2011-03-01")])                                      # grupamento ou redução depois do bloco antigo
+    assert not so(oferta, [base, oferta], [lote], [])                                                       # a quantidade não é a do 17.2
+    total = (D("2011-06-30"), 252613715.0, 343125907.0)
+    assert not so(total, [base, total], [oferta], []) and not so((None, 1.0, 0.0), [base], [oferta], [])    # total certo; sem data de autorização
+    # 022284: nenhum bloco é maior que a emissão; a regra não alcança
+    assert not so((D("2011-04-27"), 123e6, 0.0), [(D("2011-02-07"), 21580396.0, 0.0)], [(D("2011-04-27"), 123e6, 0.0)], [])
+    bloco = lambda t, d, a, b: (f"<CapitalSocial><CodigoTipoCapital>{t}</CodigoTipoCapital><DataAutorizacaoCapital>{d}T00:00:00</DataAutorizacaoCapital>"
+                                f"<QuantidadeAcoesOrdinarias>{a}</QuantidadeAcoesOrdinarias><QuantidadeAcoesPreferenciais>{b}</QuantidadeAcoesPreferenciais></CapitalSocial>")
+    aum = ("<HistoricoAcrescimoCapitalEmissor><FormularioReferencia><DataDeliberacao>0001-01-01T00:00:00</DataDeliberacao></FormularioReferencia><DataDeliberacao>2011-06-30T00:00:00"
+           "</DataDeliberacao><QuantidadeAcaoOrdinaria>18500000</QuantidadeAcaoOrdinaria><QuantidadeAcaoPreferencial>111000000</QuantidadeAcaoPreferencial></HistoricoAcrescimoCapitalEmissor>")
+    red = "<X><DataDeliberacao>0001-01-01T00:00:00</DataDeliberacao><DataDeliberacao>2009-05-04T00:00:00</DataDeliberacao></X>"
+    blobs = [("CapitalSocial.xml", (bloco(4, "2011-07-01", 900000000, 0) + bloco(2, "2011-06-30", 18500000, 111000000) + bloco(3, "2010-09-24", 234113715, 232125907)).encode()),
+             ("AumentoCapitalEmissor.xml", aum.encode()), ("ReducaoCapitalEmissor.xml", red.encode())]
+    assert pac._quadros_17_trecho(blobs) == ([oferta, base], [oferta], [None, D("2009-05-04")])
+    c = pac._capital_fre_trecho(blobs)
+    assert so((c["aprov"], c["ON"], c["PN"]), *pac._quadros_17_trecho(blobs))
+    # os mesmos quadros nos dados abertos
+    S = pl.String
+    on, pn = "Quantidade_Acoes_Ordinarias", "Quantidade_Acoes_Preferenciais"
+    tab = {"fre_capital": pl.DataFrame({"ID_Documento": ["9", "9"], "Tipo_Capital": ["Capital Subscrito", "Capital Integralizado"], "Data_Autorizacao_Aprovacao": ["2011-06-30", "2010-09-24"],
+                                        on: ["18500000", "234113715"], pn: ["111000000", "232125907"]}),
+           "fre_aumento": pl.DataFrame({"ID_Documento": ["9"], "Tipo_Subscricao": ["Subscrição pública"], "Data_Deliberacao": ["2011-06-30"], "Data_Emissao": ["2011-07-01"],
+                                        on: ["18500000"], pn: ["111000000"]}),
+           "fre_desdobramento": pl.DataFrame(schema={"ID_Documento": S, "Data_Aprovacao": S}), "fre_reducao": pl.DataFrame(schema={"ID_Documento": S, "Data_Reducao": S})}
+
+    class _E:
+        def ler_v2(self, nome):
+            return tab[nome]
+    f = pl.DataFrame({"company_id": ["A"], "ID_Documento": ["9"], "Versao": ["2"], "aprov": [D("2011-06-30")], on: ["18500000"], pn: ["111000000"],
+                      "Tipo_Capital": ["Capital Subscrito"]})
+    assert pac._so_da_emissao_nos_dados_abertos(_E(), f) == {("A", "9", 2)}
+    # na cadeia: sem prova posterior quando nada confirma; confirmado pelo balanço seguinte, fica com a data; confirmado antes, fica sem marca
+    linhas = []
+
+    def doc(cid, tipo, did, pub, q, ref=None):
+        for e_, q_ in (("ON", q), ("PN", 0.0)):
+            linhas.append({"company_id": cid, "tipo_doc": tipo, "doc_id": did, "versao": 1, "especie": e_, "data_pub": D(pub), "data_ref": D(ref or pub), "emitidas": q_,
+                           "data_autorizacao_17_1": D("2011-06-30") if tipo == "FRE" else None})
+    for cid, antes, depois in (("A", 1000.0, 1230.0), ("B", 1000.0, 200.0), ("C", 200.0, 200.0)):
+        doc(cid, "ITR", cid + "1", "2011-05-10", antes, "2011-03-31")
+        doc(cid, "FRE", cid + "2", "2011-07-12", 200.0)
+        doc(cid, "ITR", cid + "3", "2011-11-10", depois, "2011-09-30")
+    doc("D", "FRE", "D2", "2011-07-12", 200.0)                                  # sem outro documento
+    doc("E", "ITR", "E1", "2011-05-10", 1000.0, "2011-03-31")
+    doc("E", "FRE", "E2", "2011-07-12", 200.0)
+    doc("E", "DFP", "E3", "2012-09-10", 200.0, "2011-12-31")                    # confirma depois de 200 dias
+    pac._SO_A_EMISSAO = {(c_, c_ + "2", 1) for c_ in "ABCDE"}
+    kd = ["company_id", "tipo_doc", "doc_id", "versao"]
+    fora = pac.fre_desmentidos(pl.DataFrame(linhas, infer_schema_length=None), kd)
+    assert sorted(set(fora["doc_id"].to_list())) == ["A2", "D2"]
+    assert {(r["causa"], r["data_prova"]) for r in pac._DESMENTIDOS_D225} == {("fre_informa_so_o_aumento_pelo_proprio_17_1", D("2011-07-12"))}
+    assert [(r["doc_id"], r["data_confirmacao"]) for r in pac._CONFIRMADOS_D225] == [("B2", D("2011-11-10")), ("E2", D("2012-09-10"))]
+    pac._SO_A_EMISSAO = set()
+    assert pac.fre_desmentidos(pl.DataFrame(linhas, infer_schema_length=None), kd).height == 0
 
 
 def test_e02_le_17_3_e_distribuicao_das_versoes_do_rad(tmp_path, monkeypatch):
@@ -1591,6 +1746,43 @@ def test_descartes_curados_da_2_25():
     for r in linhas:
         assert r["especie"] in ("ON", "PN") and set(r["campos"].split(";")) <= {"emitidas", "tesouraria"} and "emitidas" in r["campos"], r["caso"]
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["motivo"] and r["evidencia_doc"] and date.fromisoformat(r["evidencia_disponivel_desde"]), r["caso"]
+
+
+def test_leituras_curadas_da_2_25():
+    """Cada leitura corrigida muda a quantidade, tem prova com sha256 e trecho (sem CPF) e não se repete nem está nos descartes; idem o evento sem quantidade; a 2.24 não lê."""
+    v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
+    assert not {"leituras_curadas", "eventos_sem_quantidade"} & set(v24)
+    ler = lambda k: list(csv.DictReader((ROOT / v25[k]).read_text("utf8").splitlines()))
+    linhas, chave = ler("leituras_curadas"), lambda r: (r["company_id"], r["doc_id"], r["especie"])
+    assert len(linhas) >= 40 and len({chave(r) for r in linhas}) == len({r["caso"] for r in linhas}) == len(linhas)
+    assert not {chave(r) for r in linhas} & {chave(r) for r in ler("descartes_curados")}
+    for r in linhas:
+        assert r["especie"] in ("ON", "PN") and int(r["quantidade_certa"]) > 0 and int(r["quantidade_lida"]) != int(r["quantidade_certa"]), r["caso"]
+    for r in linhas + ler("eventos_sem_quantidade"):
+        assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and r["trecho_literal"] and r["motivo"] and r["evidencia_doc"] and date.fromisoformat(r["evidencia_disponivel_desde"])
+        assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["nota"])
+
+
+def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
+    """Total de ações escrito em ata ou proposta: cada documento traz as duas espécies, com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
+    v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
+    assert "quantidades_curadas" not in v24
+    linhas = list(csv.DictReader((ROOT / v25["quantidades_curadas"]).read_text("utf8").splitlines()))
+    assert len({r["caso"] for r in linhas}) == len(linhas) == 2 * len({(r["company_id"], r["doc_id"]) for r in linhas}) >= 6
+    for r in linhas:
+        assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
+        assert r["emitidas"] == "0" or f"{int(r['emitidas']):,}".replace(",", ".") in r["trecho_literal"], r["caso"]
+        assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["caso"]
+    m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
+
+    class Etapa:
+        def ler_csv(self, p, **k):
+            return pl.read_csv(p, **k)
+    antes = m.quantidades_curadas(Etapa())
+    monkeypatch.setattr(sys.modules["comum"], "QUANTIDADES_CURADAS", ROOT / v25["quantidades_curadas"])
+    depois = m.quantidades_curadas(Etapa())
+    assert depois.height == antes.height + len(linhas) and depois.schema == antes.schema
+    assert depois.tail(1).select("doc_id", "emitidas", "tesouraria").row(0) == (linhas[-1]["doc_id"], float(linhas[-1]["emitidas"]), None)
 
 
 def test_fluxos_curados_da_2_25():

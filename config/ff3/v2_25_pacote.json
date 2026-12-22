@@ -62,6 +62,9 @@
   "FRE_DESMENTIDO_PELO_SEGUINTE": true,
   "QUADRO_ANTES_DO_FLUXO": true,
   "FRE_SO_O_AUMENTO": true,
+  "FRE_SO_O_AUMENTO_PELO_17_1": true,
+  "FLUXO_TOTAL_APOS_O_EVENTO": true,
+  "CONVERSAO_DESMENTIDA_PELO_BALANCO": true,
   "TESOURARIA_BASE_DAS_EMITIDAS": true,
   "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": true,
   "ANTECIPADO_PELA_QUANTIDADE": true,
@@ -89,6 +92,9 @@
  "fluxos_curados": "versionado/insumos/ff3/fluxos_curados_2_25.csv",
  "eventos_data_ex": "versionado/insumos/ff3/eventos_data_ex_2_25.csv",
  "descartes_curados": "versionado/insumos/ff3/descartes_curados_2_25.csv",
+ "quantidades_curadas": "versionado/insumos/ff3/quantidades_curadas_2_25.csv",
+ "leituras_curadas": "versionado/insumos/ff3/leituras_curadas_2_25.csv",
+ "eventos_sem_quantidade": "versionado/insumos/ff3/eventos_sem_quantidade_2_25.csv",
  "cancelamentos_curados": "versionado/insumos/ff3/cancelamentos_curados_2_25.csv",
  "documentos_extra": "C:/motor_execucoes/ff3_documentos_extra_20261220"
 }

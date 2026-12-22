@@ -77,6 +77,22 @@ Leitura em `pc/parte_ff3_documentos_baixados` (privado). Entraram 71 movimentos 
 - **Prova E5af** (`pc/parte_e5af`, contra a saída da E5ac): mudam 152 linhas×espécie (146 linhas mensais, 43 companhias), exatamente as 146 não contraditas da E5ad mais as 6 da 021130. A circulação sobe de 1,1% a 9,4% (mediana de 3,4%); nenhuma linha vira NA, nenhuma tesouraria fica negativa e só a 020974 2011-09 tem prova posterior.
 - **Ficam como estão, com a marca:** 020710 e 022799, formação de 12/2018 e 12/2014 (o FRE traz cancelamento zero no exercício, e não há ato no IPE); 020362 e 024848 em 11/2026, com atos no índice (1587840; 1584151 e 1584227) ainda não baixados.
 
+## PR 137: leituras trocadas e eventos em dobro (22/12/2026)
+
+- **De onde vieram.** A varredura D3 da `_r39` comparou a formação de dezembro com o documento seguinte e deixou 18 casos suspeitos. As leituras P e Q (branch `claude/project-thread-nw6ypo` do privado, `pc/parte_ff3_leituras_p` e `parte_ff3_leituras_q`) acharam a causa de cada um.
+- **Leitura do documento (`leituras_curadas`, 40 leituras de 12 companhias):** 008672, 009083, 010472, 011231, 012572, 013765, 014109, 020028, 021636, 022284, 022365 e 025160.
+- **Evento contado duas vezes:** 005380 (`FLUXO_TOTAL_APOS_O_EVENTO`) e 006173 (`eventos_sem_quantidade`). A 021636 de 11/2018 a 05/2020 (grupamento na PN e na unit) é do PR 138 (`EVENTO_DE_CLASSE_UMA_VEZ`).
+- **Conversão que não houve:** 008818 (`CONVERSAO_DESMENTIDA_PELO_BALANCO`).
+- **Aumentos com ato:** 017973, oferta de 30/06/2011 e lote suplementar de 02/08/2011 (este pelo quadro 17.2 do FRE 11465; falta a ata 299693).
+- **Diferenças legítimas:** 011975, 016632 e 014133. A PN da 006173 fica NA de 11/2011 a 02/2012, por tesouraria sem posição confirmada.
+- **009989, 12/2014 a 03/2020 (`quantidades_curadas`):** a cadeia usava o FRE de 10/2013 até o ITR de 03/2020. Três atos dão o total: 991.541.636 ON e 150.588.206 PN (02/12/2014), 1.142.129.842 ON depois da conversão (16/12/2014) e 1.353.832.578 ON (15/12/2015). O grupamento de 20 para 1 leva ao ITR de 2020. Faltam a data do aumento de 2013-2014 (210.678.322 ON) e a da homologação do aumento de 2015 (ato 492818): até lá, 2013-2014 (total 22,6% abaixo do que a ata de 02/12/2014 mostra) segue com o total anterior, como antes do PR, e 09 a 11/2015 passa de NA a valor com marca (`mudanca_sem_data_data_prova`, `quantidade_comprovada_completa` falsa), porque o aumento de 18,5% fica abaixo do limite de 20%. Antes de a 2.25 valer: ler os atos 403188, 407167, 411920, 414209, 414886 e 492818; sem data provada, NA com causa (revisão do PR 137, A1).
+- **019100:** aumentos de 19/12/2019 e 06/01/2020 com os avisos aos acionistas (728658 e 728760).
+- **Prova:** `_r44` (`pc/parte_ff3_v2_25_r44` do branch `claude/project-thread-nw6ypo`), a partir da `_e5ak` da fase E: 297 linhas em 20 companhias mudam, e as NA caem de 42 para 23.
+- **ABERTAS, a corrigir no PR seguinte, antes de a 2.25 valer** (atos lidos em `pc/parte_ff3_leituras_t` e `parte_ff3_leituras_u`):
+  - **021636, 08 a 12/2011:** a leitura corrigida do FRE 11417 (24/08/2011) traz 146.813.876 ON, com 53.108.330 ainda em subscrição. O certo é 93.705.546 ON e 49.075.491 PN em 08 e 09/2011 (IPE 305315). A RCA de 25/10/2011 homologou só parte: o integralizado passa a 146.520.757 ON (FRE 14026, que dá 52.815.211 novas; o aviso IPE 307500 dá 52.817.511).
+  - **027740:** 10/2017 e 11/2017 contam 932.905.407 ON antes da homologação de 21/12/2017. Nessa data a conversão das debêntures leva a 2.665.444.020 ON (IPE 591344); hoje a linha de 12/2017 fica NA e a série só mostra esse total em 01/2018.
+  - **009989:** as ações do aumento de 2014 negociam desde 28/03/2014 (IPE 414209), e a linha segue com o total anterior até 11/2014. A quantidade de cada espécie nesses meses não está escrita em documento. O IPE 492818 (26/11/2015) já mostra 1.353.832.578 ON, sem a data da homologação.
+
 ## PR 138: leituras de emitidas que faltavam (22/12/2026)
 
 Medições E5ag e E5ah (`pc/parte_e5ag` e `pc/parte_e5ah` do branch `claude/fase-e-medicoes-20261213`), sobre a saída da E5af.

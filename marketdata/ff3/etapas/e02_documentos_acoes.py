@@ -65,6 +65,8 @@ def fre_emitidas(E):
     ruins = f.filter(pl.col("dif_log_distribuicao").abs() > 2).select("company_id", "ano_fre", "ID_Documento", "Versao", "entrega", "Quantidade_Total_Acoes", "total_implicito", "dif_log_distribuicao")
     ruins = ruins.with_columns(pl.lit("interna: total do capital incompatível com a distribuição de capital do próprio FRE (|ln| > 2)").alias("motivo"), pl.lit("interna").alias("evidencia_exclusao"))
     f = f.filter(~(pl.col("dif_log_distribuicao").abs() > 2).fill_null(False))
+    if _cm.FRE_SO_O_AUMENTO_PELO_17_1:
+        _SO_A_EMISSAO.update(_so_da_emissao_nos_dados_abertos(E, f))
     out = pl.concat([
         f.select("company_id", pl.lit("ON").alias("especie"), pl.lit("FRE").alias("tipo_doc"), pl.col("ID_Documento").alias("doc_id"), pl.col("Versao").cast(pl.Int64).alias("versao"),
                  pl.col("entrega").alias("data_ref"), pl.col("entrega").alias("data_pub"), num("Quantidade_Acoes_Ordinarias").alias("emitidas"), pl.col("Tipo_Capital").alias("tipo_capital"), "ano_fre", "aprov",
@@ -253,6 +255,69 @@ def _capital_fre_trecho(blobs, autorizado=False):
     except ValueError:
         aprov = None
     return {"tipo_capital": t, "aprov": aprov, "ON": on, "PN": pn, "valor_capital": vc}
+
+
+_SO_A_EMISSAO = set()                # marketdata (chave FRE_SO_O_AUMENTO_PELO_17_1): (company_id, doc_id, versao) dos FRE cujo próprio quadro mostra que o 17.1 lido é só a emissão
+
+
+def _quadro_so_da_emissao(lido, blocos, itens, movimentos):
+    """marketdata (chave FRE_SO_O_AUMENTO_PELO_17_1): o quadro 17.1 escolhido traz só a emissão nova, e o próprio FRE prova: a quantidade é a de um item do 17.2
+    (ou a soma dos itens deliberados depois do bloco mais antigo), e há no 17.1 um bloco autorizado antes, com total maior em mais de 5%, sem desdobramento,
+    grupamento, bonificação nem redução com data depois dele. Um aumento não deixa o total menor do que era. Só o capital emitido ou subscrito: o integralizado
+    com a quantidade do 17.2 era o total nos casos lidos (012319, 015369). lido: (autorização, ON, PN, tipo do capital); blocos: (autorização, ON, PN);
+    itens: (data, ON, PN); movimentos: datas do 17.3 e do 17.4. Igualdade de cada espécie medida contra o total, a 0,5%."""
+    ap, on, pn, tipo = lido
+    if tipo == "Capital Integralizado":
+        return False
+    tot = (on or 0.0) + (pn or 0.0)
+    if ap is None or tot <= 0:
+        return False
+    igual = lambda a, b: abs(a - (on or 0.0)) <= 0.005 * tot and abs(b - (pn or 0.0)) <= 0.005 * tot
+    for (d0, o_, p_) in blocos:
+        if d0 is None or d0 >= ap or (o_ or 0.0) + (p_ or 0.0) <= 1.05 * tot or any(m > d0 for m in movimentos if m is not None):
+            continue
+        it = [((a or 0.0), (b or 0.0)) for (d, a, b) in itens if d is not None and d0 < d <= ap]
+        if it and (any(igual(a, b) for a, b in it) or igual(sum(a for a, _ in it), sum(b for _, b in it))):
+            return True
+    return False
+
+
+def _quadros_17_trecho(blobs):
+    """blocos do 17.1 (menos o capital autorizado), itens do 17.2 e datas de movimento do 17.3 e do 17.4 de um FRE do RAD no formato antigo (o novo não tem os três)."""
+    import re as _re
+    from datetime import date as _d
+
+    def dia(t):
+        try:
+            x = _d.fromisoformat((t or "")[:10])
+        except ValueError:
+            return None
+        return x if x.year > 1 else None
+    corpo = {n: b for n, b in blobs}
+    campo = lambda b, t: (lambda m: m.group(1).decode("utf-8", "replace").strip() if m else "")(_re.search(rb"<" + t + rb">([^<]*)</" + t + rb">", b))
+    limpo = lambda b: _re.sub(rb"<FormularioReferencia>.*?</FormularioReferencia>", b"", b, flags=_re.S)
+    blocos = [(dia(campo(b, b"DataAutorizacaoCapital")), _num_br(campo(b, b"QuantidadeAcoesOrdinarias")), _num_br(campo(b, b"QuantidadeAcoesPreferenciais")))
+              for b in _re.findall(rb"<CapitalSocial>(.*?)</CapitalSocial>", corpo.get("CapitalSocial.xml", b""), _re.S) if campo(b, b"CodigoTipoCapital") in ("1", "2", "3")]
+    itens = []
+    for b in _re.findall(rb"<HistoricoAcrescimoCapitalEmissor>(.*?)</HistoricoAcrescimoCapitalEmissor>", corpo.get("AumentoCapitalEmissor.xml", b""), _re.S):
+        b = limpo(b)
+        itens.append((dia(campo(b, b"DataDeliberacao")) or dia(campo(b, b"DataEmissao")), _num_br(campo(b, b"QuantidadeAcaoOrdinaria")), _num_br(campo(b, b"QuantidadeAcaoPreferencial"))))
+    mov = [e_["aprov_ev"] for e_ in _eventos_17_3_trecho(blobs) or []]
+    mov += [dia(x.decode("utf-8", "replace")) for x in _re.findall(rb"<DataDeliberacao>([^<]*)</DataDeliberacao>", corpo.get("ReducaoCapitalEmissor.xml", b""))]
+    return blocos, itens, mov
+
+
+def _so_da_emissao_nos_dados_abertos(E, f):
+    """as leituras de fre_capital escolhidas em fre_emitidas (f) que são só a emissão nova, pelos quadros 17.1 a 17.4 do mesmo documento nos dados abertos."""
+    dia = lambda c: pl.col(c).str.to_date(strict=False)
+    on, pn = num("Quantidade_Acoes_Ordinarias"), num("Quantidade_Acoes_Preferenciais")
+    por = lambda t: {k[0]: [r[1:] for r in g.rows()] for k, g in t.group_by(["ID_Documento"], maintain_order=True)}
+    bl = por(E.ler_v2("fre_capital").filter(pl.col("Tipo_Capital").is_in(list(PRIOR))).select("ID_Documento", dia("Data_Autorizacao_Aprovacao"), on, pn))
+    it = por(E.ler_v2("fre_aumento").filter(pl.col("Tipo_Subscricao") != "Sem emissão de ações").select(
+        "ID_Documento", pl.coalesce(dia("Data_Deliberacao"), dia("Data_Emissao")).alias("d"), on, pn))
+    mv = por(pl.concat([E.ler_v2("fre_desdobramento").select("ID_Documento", dia("Data_Aprovacao").alias("d")), E.ler_v2("fre_reducao").select("ID_Documento", dia("Data_Reducao").alias("d"))]))
+    return {(c, str(i), int(v)) for (c, i, v, ap, o_, p_, t_) in f.select("company_id", "ID_Documento", "Versao", "aprov", on, pn, "Tipo_Capital").rows()
+            if _quadro_so_da_emissao((ap, o_, p_, t_), bl.get(i, []), it.get(i, []), [m[0] for m in mv.get(i, [])])}
 
 
 def _eventos_17_3_trecho(blobs):
@@ -569,6 +634,8 @@ def _versoes_rad(E):
                 else:
                     parar.append({"id_rad": r["id_rad"], "tipo_doc": "FRE", "causa": "sem_quadro_de_capital_emitido", "detalhe": ""})
                 continue
+            if _cm.FRE_SO_O_AUMENTO_PELO_17_1 and _quadro_so_da_emissao((c["aprov"], c["ON"], c["PN"], c["tipo_capital"]), *_quadros_17_trecho(blobs)):
+                _SO_A_EMISSAO.add((r["company_id"], str(r["id_rad"]), int(r["versao"])))
             if _cm.C6_17_3_DO_RAD or _cm.VIZINHO_COM_QUADRO_DESATUALIZADO or _cm.DISTRIBUICAO_NO_RAD:
                 ev3 = _eventos_17_3_trecho(blobs)
                 if ev3 is not None:
@@ -1031,6 +1098,9 @@ def quantidades_curadas(E):
         if vis.exists():
             ok = pl.concat([ok, E.ler_csv(vis, infer_schema_length=0).filter(pl.col("conferencia") == "conferido").select("caso")]).unique()
         partes.append(x_.join(ok, on="caso", how="inner"))
+    from comum import QUANTIDADES_CURADAS as _QC         # marketdata: lote da 2.25, versionado no checkout (chave "quantidades_curadas"; sem ela, nenhum)
+    if _QC is not None:
+        partes.append(E.ler_csv(_QC, infer_schema_length=0))
     if not partes:
         return pl.DataFrame(schema=sch)
     x = pl.concat(partes, how="diagonal_relaxed")
@@ -1075,9 +1145,34 @@ def descartes_sem_documento(emit):
     return c.join(emit.select("company_id", pl.col("doc_id").cast(pl.String), "especie").unique(), on=["company_id", "doc_id", "especie"], how="anti").rows()
 
 
+def leituras_curadas(E):
+    """marketdata (chave "leituras_curadas"): quantidade que o próprio documento, ou outro da época, prova estar escrita de outro jeito (quadro em milhares, ON e PN
+    trocadas, só um dos blocos do 17.1): {(company_id, doc_id, especie): (lida, certa)}. Com a quantidade certa provada, a leitura é corrigida em vez de descartada."""
+    from comum import LEITURAS_CURADAS as _LC
+    if _LC is None:
+        return {}
+    return {(r["company_id"], r["doc_id"], r["especie"]): (float(r["quantidade_lida"]), float(r["quantidade_certa"])) for r in E.ler_csv(_LC, infer_schema_length=0).iter_rows(named=True)}
+
+
+def corrigir_leituras(df, lc, feitas):
+    """Troca em df (leituras de FRE ou de ITR/DFP antes da escala) a quantidade lida pela certa. A lida tem de ser a do arquivo, em unidades ou em milhares (a certa entra
+    na mesma escala, e a regra da escala segue valendo); outra quantidade fica como está. feitas recebe as chaves corrigidas."""
+    if not lc:
+        return df
+    q = df["emitidas"].to_list()
+    for i, k in enumerate(zip(df["company_id"].to_list(), df["doc_id"].cast(pl.String).to_list(), df["especie"].to_list())):
+        if k in lc and q[i] is not None:
+            for esc in (1.0, 1000.0):
+                if q[i] * esc == lc[k][0]:
+                    q[i] = lc[k][1] / esc
+                    feitas.add(k)
+                    break
+    return df.with_columns(pl.Series("emitidas", q, dtype=df.schema["emitidas"]))
+
+
 def eventos_especie(E):
     led = E.ler_dado("eventos_ledger")
-    comp = E.ler_dado("eventos_composicao").with_columns(pl.when(pl.col("classe") == "ON").then(pl.lit("ON")).otherwise(pl.lit("PN")).alias("especie"))
+    comp = _cm_b2.eventos_da_quantidade(E.ler_dado("eventos_composicao")).with_columns(pl.when(pl.col("classe") == "ON").then(pl.lit("ON")).otherwise(pl.lit("PN")).alias("especie"))
     import comum as _cm_uv
     if _cm_uv.EVENTO_DE_CLASSE_UMA_VEZ:
         # marketdata (revisão do PR 138, A2): o mesmo ato registrado em outra classe de PN com data ex a até 10 dias não entra de novo no acumulado da espécie
@@ -2346,6 +2441,13 @@ def fluxos(E, led, emit, corte=None):
     bon = led.filter(pl.col("label") == "BONIFICACAO").select("company_id", "especie", pl.col("data_ex").alias("d_ex"), pl.col("razao").alias("r_led"), pl.col("evento_id"))
     m = a.with_columns(pl.int_range(pl.len()).alias("_k")).join(bon, on=["company_id", "especie"], how="left").filter(
         ((pl.col("d_ex") - pl.col("data")).dt.total_days().abs() <= 200), ((pl.col("razao_implicita") / pl.col("r_led")) - 1).abs() < 0.03)
+    if _cm_b2.FLUXO_TOTAL_APOS_O_EVENTO:
+        # marketdata (005380, FRE 75517): a bonificação informada no 17.2 com o total de ações depois dela (975.000 ON x 10 = 9.750.000) no lugar das ações novas; a
+        # razão implícita fica 1 + r, a regra acima não a reconhece, e o aumento somado ao evento dava 11 x 10. Vale para bonificação e desdobramento
+        evs_ = led.filter(pl.col("razao") > 1.0).select("company_id", "especie", pl.col("data_ex").alias("d_ex"), pl.col("razao").alias("r_led"), pl.col("evento_id"))
+        t_ = a.with_columns(pl.int_range(pl.len()).alias("_k")).join(evs_, on=["company_id", "especie"], how="left").filter(
+            (pl.col("d_ex") - pl.col("data")).dt.total_days().abs() <= 60, (pl.col("delta_informado") / (pl.col("emitidas") * pl.col("r_led")) - 1).abs() <= 0.005)
+        m = pl.concat([m, t_.select(m.columns)], how="vertical_relaxed")
     dup = m.sort("_k", (pl.col("d_ex") - pl.col("data")).dt.total_days().abs()).unique("_k", keep="first").select("_k", pl.col("evento_id").alias("evento_duplicado"))
     a = a.with_columns(pl.int_range(pl.len()).alias("_k")).join(dup, on="_k", how="left").drop("_k", "data_ref")
     a = a.with_columns(pl.col("evento_duplicado").is_not_null().alias("duplicata_de_bonificacao"), pl.lit("aumento").alias("tipo_fluxo"))
@@ -2527,6 +2629,15 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
                         causa, p_ = "fre_informa_so_o_aumento", pa_[-1]
                         n_ = {**n_s, "data_pub": max([n_s["data_pub"], *ent_a, *ent_p])}
                         break
+            if causa is None and _cm_b2.FRE_SO_O_AUMENTO_PELO_17_1 and (cid, str(f["doc_id"]), int(f["versao"])) in _SO_A_EMISSAO and not (ult_ and confirma(ult_[-1], f)):
+                # chave FRE_SO_O_AUMENTO_PELO_17_1: o próprio FRE prova que o 17.1 lido é só a emissão nova; fica fora desde a entrega, sem prova posterior. O
+                # ITR/DFP que repete a quantidade confirma o FRE (017450: redução que o FRE não registra); confirmado só depois, vale com a data da confirmação
+                if n_s is not None and confirma(n_s, f):
+                    conf_.append({**{k: f[k] for k in kd}, "data_pub": f["data_pub"], "ON": f["ON"], "PN": f["PN"], "confirmacao_tipo": n_s["tipo_doc"],
+                                  "confirmacao_doc_id": str(n_s["doc_id"]), "data_confirmacao": n_s["data_pub"], "motivo": "so_a_emissao_no_17_1_confirmado_pelo_seguinte"})
+                    continue
+                causa, n_ = "fre_informa_so_o_aumento_pelo_proprio_17_1", f
+                p_ = p_ or {"tipo_doc": None, "doc_id": "", "data_pub": None, "data_ref": f["data_ref"], "ON": None, "PN": None}
             if causa is None and n_ is not None and confirma(n_, f) and not (ult_ and confirma(ult_[-1], f)) \
                     and any(g_["_aprov"] == f["_aprov"] and igual(g_, f) and pr_["data_pub"] < f["data_pub"] for (g_, pr_) in des_cia):
                 # N2: repete número já desmentido, mas o ITR/DFP seguinte confirma: vale desde a entrega, com a data da confirmação (marca de confirmação posterior)
@@ -2786,6 +2897,11 @@ def main():
             fre = fre.drop("valor_capital")                             # marketdata: a coluna só serve à regra (a); desligada, as tabelas são as da 2.24
         E.extra["chaves_v2_25"] = dict(_cm.CHAVES_V2_25)                 # v2.25 (revisão, item 1): chaves e caminho do RAD no manifesto
         itr, reg_arq = _itr_completo(E)          # marketdata: dados abertos + RAD + arquivados (T2.1), uma vez por rodada
+        lc_, feitas_ = leituras_curadas(E), set()
+        fre, itr = corrigir_leituras(fre, lc_, feitas_), corrigir_leituras(itr, lc_, feitas_)
+        if sobra_ := sorted(set(lc_) - feitas_):
+            raise SystemExit(f"leituras_curadas: linha sem a leitura correspondente nos documentos: {sobra_}")
+        _SO_A_EMISSAO.difference_update({x_ for x_ in _SO_A_EMISSAO if any(k_[:2] == x_[:2] for k_ in lc_)})   # a leitura corrigida já não é só a emissão nova (021636 FRE 11417)
         itr_bruto = itr
         # v2.13 (V2): árbitro interno da escala, avaliado com TODOS os documentos (critério de adoção pré-registrado: troca decidida); a decisão de adoção é uma escolha de
         # regra (não informação datada) e vale para todos os critérios
