@@ -13,8 +13,12 @@ As atas (1087964, 1091281, 1154367), os avisos (1090853, 1315084) e o item 15.1 
 
 - os PDFs e os textos extraídos não estão aqui. Ficam no PC, em `C:/motor_execucoes/ipe_e5au_20261222` e `C:/motor_execucoes/fase_e_20261214/e5au/texto`;
 - os logs foram copiados pelo `scripts/e5au_sem_pf.py`. Em cada linha de tabela com tipo de pessoa `PF`, o nome e o CPF viram `[pessoa física omitida]`. Qualquer CPF vira `[CPF omitido]`. Os nomes conhecidos, numa lista fora do repositório, viram `[nome omitido]`;
-- a conferência final procurou CPF, os nomes conhecidos e linhas `PF` em todos os arquivos da pasta e não encontrou nenhum. O único achado é o próprio padrão `000.000.000-00` no texto do script.
-- O nome da subscritora, uma pessoa jurídica, aparece nos trechos das propostas.
+- as linhas `PF` do `logs/leituras/log_e5au_5.txt` continuam na pasta, com nome e CPF trocados por `[pessoa física omitida]`;
+- a conferência final, feita pelo `scripts/e5au_conferir_pf.py` (`logs/log_e5au_conferir_pf.txt`), monta a lista de nomes por script:
+  - nos textos das atas e dos avisos, o nome antes de cada CPF;
+  - no item 15.1 dos FRE das companhias lidas, todo acionista e acionista relacionado do tipo PF (1.209 linhas).
+  São 171 nomes, guardados fora do repositório. A busca desses nomes e de qualquer CPF em todos os arquivos da pasta (54 na última passada) deu **0 achados**. Rótulos genéricos do 15.1 que algumas companhias marcam como PF, como "Ações em Tesouraria" e "Outros", ficam fora da lista.
+- A subscritora é uma pessoa jurídica. A razão social, o CNPJ e o endereço da sede dela aparecem nos trechos das propostas mandadas ao coordenador (`saidas/proposta_*_final.csv`) e em dois scripts de `scripts/leituras/`. As linhas aplicadas no head não trazem endereço nem razão social.
 
 ## 1. Leituras da 016705
 
@@ -78,7 +82,7 @@ Os sha256 citados do 1091281 e do 1090853 também conferem.
 - **Base:** cópia da `_r47`.
 - **Execução** (`scripts/sob_trava_e5au.py` e `scripts/rodar.sh`):
   - a trava foi obtida às 14:35:32 BRT. Havia 30,99 GB livres e `Win32_Battery` BatteryStatus 2 (na tomada);
-  - cadeia `--so-registrar --desde e02_documentos_acoes`: saída 0, em 7.327 s. Entre 14:57 e 15:57 o PC ficou em espera moderna; o processo ficou congelado, mas não morreu;
+  - cadeia `--so-registrar --desde e02_documentos_acoes`: saída 0, em 7.327 s, terminando às 16:38. Entre 14:57:06 e 15:57:19 o PC ficou em espera moderna; o processo ficou congelado, mas não morreu. Antes disso, o evento 105 do Windows registra três saídas curtas da tomada: 14:53:26–14:53:28, 14:55:46–14:56:59 e 16:24:40–16:24:50. A espera começou já de volta na tomada (AcOnline=true às 14:56:59);
   - conferir: saída 1, em 47 s. Ele compara com a 2.24 e já sai com 1 na _r47 e na E5at. O resumo é o mesmo: 51 tabelas iguais, 32 diferentes e 10 só no pacote;
   - linhas: saída 0, com 912.356 linhas diferentes. Na _r47 foram 912.344 e na E5at, 912.303.
 - **A trava de classe não parou a rodada.** A conversão da 021636 agora vai para a PNA.
@@ -102,7 +106,11 @@ Script: `scripts/e5au_comparar.py`, com a opção `estreito`, que só aceita mud
 
 - **016705:**
   - Em 10 e 11/2023 a PN passa a vir do FRE 128640 v3 (entregue em 27/06/2023), com 116.574.000 PN. Antes vinha do FRE 124153, com 200.000. A linha da ata entra nas entradas curadas.
-  - O grupamento de 40 para 1 não é aplicado sobre o total da ata: `q_PN` é 116.574.000, não 2.914.350.
+  - O grupamento de 40 para 1 não é aplicado sobre o total da ata (`scripts/e5au_ata_016705.py` e `scripts/e5au_ata_estados.py`; logs `log_e5au_ata_016705.txt` e `log_e5au_ata_estados.txt`):
+    - nas emitidas, as duas linhas da ata 1087964 (ON e PN) têm `emitidas` = `q_normalizada` = 116.574.000;
+    - não há evento da 016705 em `eventos_especie`;
+    - a linha ON nunca é descartada. A PN é descartada (contemporânea) de 30/04 a 30/06/2023, porque até então só tinha o DFP 124876 (553.320) como vizinho, com |ln| 5,35 acima de ln 50. Ela sobrevive desde o corte de 30/06/2023, quando o FRE 128640 (116.574.000) chega como vizinho seguinte e confirma o valor;
+    - no corte de 31/10/2023, o ITR 130588 (06/2023 v1) e o 130585 (03/2023 v2) aparecem descartados e o 128640 vigente. As linhas de 10 e 11/2023 usam o 128640, a entrega mais recente que sobrevive. O valor da ata (116.574.000) é o mesmo.
   - A tesouraria PN é 0.
 - **021636:** em 03 a 05/2020, a PNA tem 10.367.206 ações e preço próprio (2,63; 1,92; 1,84). `estimada_PNA` deixa de ser verdadeira, `classe_sem_preco_valida` vira falsa e a PN sem letra vai a 0. Na formação de 12/2019, a PNA tem 8.739.500 ações a 3,66, e a linha conta uma conversão desfeita.
 - **Marca `leitura_descartada_data_prova`:**
@@ -116,8 +124,14 @@ Script: `scripts/e5au_comparar.py`, com a opção `estreito`, que só aceita mud
 
 Log: `logs/log_e5au_vs_r47.txt`. Saídas: `saidas/e5au_vs_r47_*`.
 
-- **Tabelas diferentes:** 13, as mesmas da E5at.
+- **Tabelas diferentes:** 13. São as mesmas 13 da E5at contra a _r47; comparei os nomes nos dois logs.
 - **capitalizacao_documental:** 56 linhas mudam. 33 mudam de valor, todas dentro das janelas da E5ar/E5as/E5at, e nenhuma fora. 23 mudam só de marca: 21 da 021636, 1 da 005380 e 1 da 022799.
 - **NA:** nenhuma nova. Somem três: 004537 06/2020 e 016705 10 e 11/2023.
 - **Alertas:** 919 e 83, iguais à _r47.
-- **Marcas:** 14 linhas novas, 31 no total, todas entre a entrega e a prova. Cada descarte só da tesouraria marca as linhas que usavam o documento. Os três da 016705 marcam 10, 11 e 12/2023 mensais.
+- **Marcas:** 14 linhas novas, 31 no total, todas entre a entrega e a prova.
+  - Nas outras companhias, cada descarte só da tesouraria marca exatamente as linhas que usavam o documento.
+  - Na 016705, os três descartes têm a mesma prova (09/04/2024), então a marca cobre a união do que eles usavam:
+    - o 130588 era usado em 10 e 11/2023 mensais;
+    - o 133131, em 12/2023 mensal e na formação de 12/2023;
+    - o 133130, em nenhuma linha.
+  - A formação de 12/2023 (informação de 30/06/2024) é posterior à prova e por isso não é marcada. As marcadas são 10, 11 e 12/2023 mensais.

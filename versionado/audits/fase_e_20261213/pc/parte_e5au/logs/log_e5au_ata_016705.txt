@@ -1,0 +1,58 @@
+colunas: ['company_id', 'especie', 'tipo_doc', 'doc_id', 'versao', 'data_ref', 'data_pub', 'pub_primeira', 'versao_maxima', 'emitidas', 'tipo_capital', 'ano_fre', 'escala_corrigida_x1000', 'escala_evidencia', 'ref_base_fre', 'evento_pos_aprovado_em', 'evento_pos_razao', 'data_autorizacao_17_1', 'estado_emitidas', 'base_do_documento', 'data_ref_efetiva', 'ln_base_pre', 'ln_base_pos', 'fator_para_base_anterior', 'emitidas_no_documento', 'descartado_por_inconsistencia', 'evidencia_exclusao', 'ln_razao_anterior', 'ln_razao_proximo', 'q_normalizada', 'corroboracao_doc_id', 'corroboracao_publicacao', 'corroboracao_data_ref', 'corroborado_por_documento_contemporaneo', 'versao_maior_que_1', 'utilizavel_desde', 'uso_de_versao_posterior_possivel', 'vigencia_fim', 'vigencia_inicio']
+
+# ata 1087964 nas emitidas
+shape: (2, 12)
+┌─────────┬──────────┬─────────┬────────┬────────────┬────────────┬───────────┬───────────────┬───────────────────────────────┬────────────────────┬───────────────────┬──────────────────┐
+│ especie ┆ tipo_doc ┆ doc_id  ┆ versao ┆ data_ref   ┆ data_pub   ┆ emitidas  ┆ q_normalizada ┆ descartado_por_inconsistencia ┆ evidencia_exclusao ┆ ln_razao_anterior ┆ ln_razao_proximo │
+│ ---     ┆ ---      ┆ ---     ┆ ---    ┆ ---        ┆ ---        ┆ ---       ┆ ---           ┆ ---                           ┆ ---                ┆ ---               ┆ ---              │
+│ str     ┆ str      ┆ str     ┆ i64    ┆ date       ┆ date       ┆ f64       ┆ f64           ┆ bool                          ┆ str                ┆ f64               ┆ f64              │
+╞═════════╪══════════╪═════════╪════════╪════════════╪════════════╪═══════════╪═══════════════╪═══════════════════════════════╪════════════════════╪═══════════════════╪══════════════════╡
+│ ON      ┆ ATA      ┆ 1087964 ┆ 1      ┆ 2023-04-19 ┆ 2023-04-19 ┆ 1.16574e8 ┆ 1.16574e8     ┆ false                         ┆ nenhuma            ┆ 0.0               ┆ 0.0              │
+│ PN      ┆ ATA      ┆ 1087964 ┆ 1      ┆ 2023-04-19 ┆ 2023-04-19 ┆ 1.16574e8 ┆ 1.16574e8     ┆ false                         ┆ nenhuma            ┆ 5.350345          ┆ 0.0              │
+└─────────┴──────────┴─────────┴────────┴────────────┴────────────┴───────────┴───────────────┴───────────────────────────────┴────────────────────┴───────────────────┴──────────────────┘
+
+# PN de 2023-01 a 2023-12 por entrega
+shape: (9, 12)
+┌─────────┬──────────┬─────────┬────────┬────────────┬────────────┬───────────┬───────────────┬───────────────────────────────┬────────────────────┬───────────────────┬──────────────────┐
+│ especie ┆ tipo_doc ┆ doc_id  ┆ versao ┆ data_ref   ┆ data_pub   ┆ emitidas  ┆ q_normalizada ┆ descartado_por_inconsistencia ┆ evidencia_exclusao ┆ ln_razao_anterior ┆ ln_razao_proximo │
+│ ---     ┆ ---      ┆ ---     ┆ ---    ┆ ---        ┆ ---        ┆ ---       ┆ ---           ┆ ---                           ┆ ---                ┆ ---               ┆ ---              │
+│ str     ┆ str      ┆ str     ┆ i64    ┆ date       ┆ date       ┆ f64       ┆ f64           ┆ bool                          ┆ str                ┆ f64               ┆ f64              │
+╞═════════╪══════════╪═════════╪════════╪════════════╪════════════╪═══════════╪═══════════════╪═══════════════════════════════╪════════════════════╪═══════════════════╪══════════════════╡
+│ PN      ┆ FRE      ┆ 124153  ┆ 2      ┆ 2023-03-14 ┆ 2023-03-14 ┆ 200000.0  ┆ 200000.0      ┆ false                         ┆ nenhuma            ┆ -1.017619         ┆ -1.017619        │
+│ PN      ┆ DFP      ┆ 124876  ┆ 1      ┆ 2022-12-31 ┆ 2023-03-31 ┆ 553320.0  ┆ 553320.0      ┆ false                         ┆ nenhuma            ┆ 1.017619          ┆ -5.350345        │
+│ PN      ┆ ATA      ┆ 1087964 ┆ 1      ┆ 2023-04-19 ┆ 2023-04-19 ┆ 1.16574e8 ┆ 1.16574e8     ┆ false                         ┆ nenhuma            ┆ 5.350345          ┆ 0.0              │
+│ PN      ┆ FRE      ┆ 128640  ┆ 3      ┆ 2023-06-27 ┆ 2023-06-27 ┆ 1.16574e8 ┆ 1.16574e8     ┆ false                         ┆ nenhuma            ┆ 0.0               ┆ null             │
+│ PN      ┆ ITR      ┆ 130585  ┆ 2      ┆ 2023-03-31 ┆ 2023-08-21 ┆ 553320.0  ┆ 553320.0      ┆ true                          ┆ contemporanea      ┆ -5.350345         ┆ -5.350345        │
+│ PN      ┆ ITR      ┆ 130588  ┆ 1      ┆ 2023-06-30 ┆ 2023-08-21 ┆ 1.16574e8 ┆ 1.16574e8     ┆ true                          ┆ contemporanea      ┆ 5.350345          ┆ 5.350345         │
+│ PN      ┆ ITR      ┆ 133129  ┆ 4      ┆ 2023-03-31 ┆ 2023-12-15 ┆ 553320.0  ┆ 553320.0      ┆ true                          ┆ contemporanea      ┆ -5.350345         ┆ -5.350345        │
+│ PN      ┆ ITR      ┆ 133130  ┆ 2      ┆ 2023-06-30 ┆ 2023-12-15 ┆ 1.16574e8 ┆ 1.16574e8     ┆ false                         ┆ nenhuma            ┆ 5.350345          ┆ 0.0              │
+│ PN      ┆ ITR      ┆ 133131  ┆ 1      ┆ 2023-09-30 ┆ 2023-12-15 ┆ 1.16574e8 ┆ 1.16574e8     ┆ false                         ┆ nenhuma            ┆ 0.0               ┆ 0.0              │
+└─────────┴──────────┴─────────┴────────┴────────────┴────────────┴───────────┴───────────────┴───────────────────────────────┴────────────────────┴───────────────────┴──────────────────┘
+
+colunas temporal: ['company_id', 'especie', 'tipo_doc', 'doc_id', 'versao', 'estado_desde', 'estado_ate', 'data_pub', 'data_ref', 'emitidas', 'escala_corrigida_x1000', 'escala_evidencia', 'base_do_documento', 'data_ref_efetiva', 'descartado_por_inconsistencia', 'evidencia_exclusao', 'estado_emitidas']
+
+# temporal PN vigente em 2023-10-31 (entregue até essa data, desde 2023-01)
+shape: (6, 10)
+┌──────────┬─────────┬────────┬──────────────┬────────────┬────────────┬────────────┬───────────┬───────────────────────────────┬────────────────────┐
+│ tipo_doc ┆ doc_id  ┆ versao ┆ estado_desde ┆ estado_ate ┆ data_pub   ┆ data_ref   ┆ emitidas  ┆ descartado_por_inconsistencia ┆ evidencia_exclusao │
+│ ---      ┆ ---     ┆ ---    ┆ ---          ┆ ---        ┆ ---        ┆ ---        ┆ ---       ┆ ---                           ┆ ---                │
+│ str      ┆ str     ┆ i64    ┆ date         ┆ date       ┆ date       ┆ date       ┆ f64       ┆ bool                          ┆ str                │
+╞══════════╪═════════╪════════╪══════════════╪════════════╪════════════╪════════════╪═══════════╪═══════════════════════════════╪════════════════════╡
+│ FRE      ┆ 124153  ┆ 2      ┆ 2023-03-31   ┆ null       ┆ 2023-03-14 ┆ 2023-03-14 ┆ 200000.0  ┆ false                         ┆ nenhuma            │
+│ DFP      ┆ 124876  ┆ 1      ┆ 2023-03-31   ┆ null       ┆ 2023-03-31 ┆ 2022-12-31 ┆ 553320.0  ┆ false                         ┆ nenhuma            │
+│ ATA      ┆ 1087964 ┆ 1      ┆ 2023-06-30   ┆ null       ┆ 2023-04-19 ┆ 2023-04-19 ┆ 1.16574e8 ┆ false                         ┆ nenhuma            │
+│ FRE      ┆ 128640  ┆ 3      ┆ 2023-06-30   ┆ null       ┆ 2023-06-27 ┆ 2023-06-27 ┆ 1.16574e8 ┆ false                         ┆ nenhuma            │
+│ ITR      ┆ 130585  ┆ 2      ┆ 2023-08-31   ┆ null       ┆ 2023-08-21 ┆ 2023-03-31 ┆ 553320.0  ┆ true                          ┆ contemporanea      │
+│ ITR      ┆ 130588  ┆ 1      ┆ 2023-08-31   ┆ null       ┆ 2023-08-21 ┆ 2023-06-30 ┆ 1.16574e8 ┆ true                          ┆ contemporanea      │
+└──────────┴─────────┴────────┴──────────────┴────────────┴────────────┴────────────┴───────────┴───────────────────────────────┴────────────────────┘
+
+colunas eventos: ['company_id', 'especie', 'data_ex', 'razao']
+# eventos da 016705
+shape: (0, 4)
+┌────────────┬─────────┬─────────┬───────┐
+│ company_id ┆ especie ┆ data_ex ┆ razao │
+│ ---        ┆ ---     ┆ ---     ┆ ---   │
+│ str        ┆ str     ┆ date    ┆ f64   │
+╞════════════╪═════════╪═════════╪═══════╡
+└────────────┴─────────┴─────────┴───────┘
+[conferir] fim: código 0, pico 0.06 GB (teto 4.0 GB), 0.6 s
