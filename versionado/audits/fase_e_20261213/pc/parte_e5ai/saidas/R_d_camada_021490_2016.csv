@@ -1,0 +1,13 @@
+company_id,especie,data,emitidas,tesouraria,circulacao,data_tes,marca_tesouraria
+BR_CVM_021490,ON,2016-01-04,461243600.0,,461243600.0,,tesouraria_nao_informada
+BR_CVM_021490,ON,2016-04-28,461243600.0,,461243600.0,,tesouraria_nao_informada
+BR_CVM_021490,ON,2016-04-29,491224434.26,,491224434.26,,tesouraria_nao_informada
+BR_CVM_021490,ON,2016-05-18,491224434.26,,491224434.26,,tesouraria_nao_informada
+BR_CVM_021490,ON,2016-05-19,554233459.26,,554233459.26,,tesouraria_nao_informada
+BR_CVM_021490,ON,2016-09-30,554233459.26,,554233459.26,,tesouraria_nao_informada
+BR_CVM_021490,PN,2016-01-04,163658200.0,,163658200.0,,tesouraria_nao_informada
+BR_CVM_021490,PN,2016-04-28,163658200.0,,163658200.0,,tesouraria_nao_informada
+BR_CVM_021490,PN,2016-04-29,174295982.74,,174295982.74,,tesouraria_nao_informada
+BR_CVM_021490,PN,2016-05-18,174295982.74,,174295982.74,,tesouraria_nao_informada
+BR_CVM_021490,PN,2016-05-19,196652810.74,,196652810.74,,tesouraria_nao_informada
+BR_CVM_021490,PN,2016-09-30,196652810.74,,196652810.74,,tesouraria_nao_informada

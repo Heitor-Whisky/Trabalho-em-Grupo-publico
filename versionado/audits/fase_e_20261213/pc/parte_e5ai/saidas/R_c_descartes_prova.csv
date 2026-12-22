@@ -1,0 +1,6 @@
+company_id,ano_mes,finalidade,d,a,a_b,leitura_descartada_data_prova,leitura_descartada_data_prova_b,leitura_descartada_prova_posterior,leitura_descartada_prova_posterior_b,evidencia_exclusao_ON_b,anchor_afetada_por_exclusao_ON_b,doc_ON,doc_ON_b,pub_ON_b,utilizavel_desde_ON_b
+BR_CVM_016101,2025-05,mensal,2025-05-30,2025-05-31,2025-05-31,,,false,false,documental_contemporanea,true,148981,147220,2025-05-09,2025-05-09
+BR_CVM_021636,2020-12,dezembro_formacao,2020-12-30,2021-06-30,2021-06-30,,,false,false,,false,100847,102453,2021-03-30,2021-03-30
+BR_CVM_021636,2020-12,mensal,2020-12-30,2020-12-31,2020-12-31,,,false,false,,false,98348,98348,2020-11-12,2020-11-12
+BR_CVM_021636,2021-03,mensal,2021-03-31,2021-03-31,2021-03-31,,2021-05-14,false,true,documental_posterior,true,100847,102453,2021-03-30,2021-03-30
+BR_CVM_021636,2021-04,mensal,2021-04-30,2021-04-30,2021-04-30,,2021-05-14,false,true,documental_posterior,true,102792,102453,2021-03-30,2021-03-30

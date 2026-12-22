@@ -60,7 +60,9 @@ Na 012653 a tesouraria publicada não cresceu os 10%. A conta antiga (×1,21) fi
   - A DFP 102453 estava descartada por inconsistência na _r39 e deixou de estar.
 - **Marca e data da prova:**
   - Em 03 e 04/2021, `evidencia_exclusao = documental_posterior` e `anchor_afetada_por_exclusao = true`. A prova é o ITR 104329, disponível desde 14/05/2021, depois desses meses.
-  - Em 12/2020 (dezembro_formacao) não há marca: com o FRE fora, a DFP é a escolha natural da data.
+  - Essas datas vêm das colunas da própria linha (revisão, parte c): `leitura_descartada_data_prova = 2021-05-14` e `leitura_descartada_prova_posterior = true` nas duas, `a = d` = 31/03 e 30/04/2021.
+  - Em 12/2020 (dezembro_formacao) não há marca. A linha tem `a = 2021-06-30`, e a DFP 102453 foi publicada em 30/03/2021, antes de `a`. Com o FRE 100847 (11/03/2021) descartado, a DFP é a leitura válida mais recente.
+  - A linha mensal de 12/2020 não muda (FRE 98348, publicado em 12/11/2020).
 - **Outro documento errado em 04/2021:** nenhum.
 - **Meses seguintes:** 05 e 06/2021 não mudam (FRE 105375).
 
@@ -73,10 +75,20 @@ Na 012653 a tesouraria publicada não cresceu os 10%. A conta antiga (×1,21) fi
 - **A causa:** os FREs 143947, 144144, 146498 e 147220 repetem o 17.1 de 19/09/2024. O ITR 147900 (31/03/2025, entregue em 15/05/2025) já mostra 134.576 mil.
   - O 147220 está desatualizado pelo mesmo motivo do 148981, e só o 148981 foi descartado.
   - O 146498 (24/04/2025, mês 04/2025) é anterior à entrega do ITR.
+  - Para 05/2025 cair no ITR 147900, o descarte proposto na E5ah (só o 148981) não basta: falta o 147220. O 146498 também repete o 17.1 antigo, mas, como é anterior à entrega do ITR, só pesaria num mês em que o ITR já existisse.
+  - Linha (revisão, parte c): `evidencia_exclusao_ON = documental_contemporanea`, `anchor_afetada_por_exclusao_ON = true`, documento 147220 publicado em 09/05/2025.
 - **06 e 07/2025:** não mudam, como pedido (FRE 149426 e FRE 149978, 6.728.781).
 - Documentos de 12/2024 a 08/2025 nas duas rodadas: `saidas/e5ai_016101_documentos.csv`.
 
 ## 5. Conferências (`saidas/e5ai_conferencias.csv`)
+
+**Qualquer coluna, não só quantidades** (revisão, parte b, `saidas/R_b_*.csv`):
+- São 60 chaves com alguma coluna comum diferente, todas nas 9 companhias conhecidas. Fora delas: 0.
+- As colunas que a primeira comparação não rastreou têm causa:
+  - **`movimento_sem_documento_razao`, 1 linha:** 013986 2011-01 (1,039501 → 1,039454), efeito da tesouraria da mesma linha.
+  - **`base_documento_PN`, 1 linha:** 011592 2022-04 (`fre_quadro_17_1_base_anterior_reconciliada` → `sem_evento_no_intervalo`). O documento novo (FRE 114070) já é posterior ao evento.
+  - **`leitura_descartada_data_prova` e `_prova_posterior`, 2 linhas cada:** 021636 03 e 04/2021 (item 3).
+  - **`n_eventos_PN`, 27 linhas:** as 23 do item 2 (2 → 1), 011398 2015-05 a 07 (2 → 0) e 011592 2022-04 (1 → 0). Nessas quatro o documento novo é posterior ao evento.
 
 - Linha nova NA, ON ou PN: 0.
 - Tesouraria negativa: 0.
@@ -102,7 +114,17 @@ Na 021490 o acumulado da espécie passa a mudar em 22/04, e não em 29/04.
   - 021490: 23 documentos, fator 1,065.
 - **Base dos documentos:**
   - no ITR 115297 da 011592 (31/03/2022), `ln_base_pos` vai de −0,1906 (1/1,21) para −0,0953 (1/1,1);
-  - nos FREs 55452 e 56778 da 021490, `data_ref_efetiva` deixa de ser 22/04/2016 e volta à própria data.
+  - na 021490, `data_ref_efetiva` deixa de ser 22/04/2016. No FRE 55452 passa a 02/05/2016, a própria data (`sem_evento_no_intervalo`). No FRE 56778 (data de referência 20/05/2016) passa a 18/05/2016, com `pre_fluxo_quadro_17_1_desatualizado`, e não à própria data.
+- **O fator da 011398 (revisão, `logs/log_e5ai_revisao_3.txt`, parte a):** a razão `q_normalizada` r39/E5ai é 80 em 68 documentos e 0,8 em 13. Não é 100 porque a data de referência da base comum também mudou.
+  - Na E5ai, as três épocas caem no mesmo número, 18.860.349:
+    - antes de 2015: 1.508.800.000 × 0,0125;
+    - de 2015 a 2019: 15.088.279 × 1,25;
+    - depois da bonificação de 30/04/2019: 18.860.349 × 1.
+  - Na _r39 não caíam. Entre os documentos de antes e de depois do grupamento, o fator relativo era 10⁴ (o grupamento contado duas vezes). Na E5ai ele é 10², uma vez só.
+  - A composição dos eventos (`eventos_composicao`) é igual nas duas rodadas. Nenhum segundo registro mudou: só o acumulado da espécie deixou de somar o PNB de 20/01.
+- **Tesouraria no e02 (revisão, parte e):** 33 linhas de `acoes_docs_tesouraria` mudam, todas da 011592 PN (FRE_tesouraria de 114070 a 125570, histórico de 2018 a 2021).
+  - A única coluna que muda é `ln_tes_base_pos`, de −0,1906 para −0,0953. É a mesma correção do ITR 115297.
+  - Nenhuma linha do e04 muda por isso. A 2022-04 da 011592 muda pelo documento de emitidas (FRE 114070).
 - As outras mudanças do e02 são dos descartes: 016101 ×3 e 021636 ×10, entre eles a DFP 102453, que volta a valer.
 
 **e04:**
@@ -112,7 +134,7 @@ Na 021490 o acumulado da espécie passa a mudar em 22/04, e não em 29/04.
 
 ## B. Documento entre as duas datas ex
 
-Nenhum, nos três pares, contando as datas inclusive.
+Nenhum, nos três pares, contando as datas inclusive. O mesmo vale para documentos de tesouraria (revisão, parte h).
 
 ## C. Evento só de UNT
 
@@ -145,7 +167,10 @@ Na camada, `eventos_especie` exclui a UNT e só junta as classes de PN quando a 
 - O `mktcap_total` da camada salta de 0,17 bi (12/2014) para 15,6 bi (01/2015).
 - O e04 aplica o grupamento uma vez (15.088.000 a partir de 01/2015).
 
-**021490:** a camada exclui a UNT e só tem PN e ON em 29/04/2016, então não há repetição.
+**021490:** a camada exclui a UNT e só tem PN e ON em 29/04/2016, então não há repetição. Conferido na própria camada (revisão, parte d):
+- os eventos são ON e PN 1,065 em 29/04/2016, com `ex_por_salto_de_preco`;
+- a PN diária vai de 163.658.204 (28/04) para 174.295.987 (29/04) e para 196.652.815 (19/05);
+- a âncora do FRE de 02/05/2016 confere (`dif_log` 2,4e−8).
 
 ## E. 021490: FRE 57102 (`saidas/fre_021490.csv`, sha256 do XML conferido contra `trechos.csv`)
 
@@ -159,6 +184,11 @@ Na camada, `eventos_especie` exclui a UNT e só junta as classes de PN quando a 
   - 20/04/2016, tipo 3 (bonificação: PN 163.658.204 → 174.295.987, × 1,065).
 - O FRE 54117 (16/03/2016) não tem nada de 2016 no 17.2 nem no 17.3.
 
+## Limites desta prova
+
+- **Ramo `ev_sp` do e04:** fica sob `if not CONTEMP`. Com `criterio = contemporanea`, CONTEMP é verdadeiro, então esta rodada não passou por ele. O que se mediu do acumulado da espécie veio do e02 (`eventos_especie`).
+- **Contador de eventos repetidos na tesouraria:** as 18 linhas de tesouraria mudam sem marca, porque `n_eventos_repetidos_{esp}` só conta a projeção das emitidas.
+
 ## Scripts
 
 - `sob_trava_e5ai.py`: a rodada.
@@ -168,6 +198,7 @@ Na camada, `eventos_especie` exclui a UNT e só junta as classes de PN quando a 
 - `e5ai_016101.py`: item 4.
 - `e5ai_080152.py`: item C.
 - `e5ai_fre_rad.py`: item E. Lê só o XML.
+- `e5ai_revisao.py`: as conferências da revisão (partes a a h). Saída em `logs/log_e5ai_revisao_3.txt` e `saidas/R_*.csv`. A versão 1 parou num `flatten` removido do Polars 2.0. A versão 2 comparava a tesouraria sem tratar nulos como iguais e marcava as 59.088 linhas.
 - `rodar.sh`: roda cada script por `conferir`.
 
 Nada foi apagado nem baixado.
