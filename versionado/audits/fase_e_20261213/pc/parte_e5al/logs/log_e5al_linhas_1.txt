@@ -1,0 +1,3 @@
+[conferir 05:18:50] trabalho pesado em curso: FF3 2.25 r44 (acf944cf): copia da e5ak, cadeia --desde e02_documentos_acoes, conferir, linhas (pid 40308, desde 2026-12-22T05:08:16); uma conferência ou rodada por vez: esperando a vez
+ok: trechos conferidos; tes Klabin fim de 05/2024: ON 22754077 PN 91025901
+[conferir] fim: código 0, pico 0.02 GB (teto 4.0 GB), 0.8 s
