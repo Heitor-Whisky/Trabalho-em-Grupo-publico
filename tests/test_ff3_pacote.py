@@ -1746,6 +1746,30 @@ def test_e04_aumento_entre_o_quadro_e_a_entrega_do_fre(tmp_path, monkeypatch):
     assert f(fl=[(D("2020-01-31"), "PN", 54e6, D("2020-06-11"))]) == [] and f(fl=[(D("2020-01-31"), "ON", 4e5, D("2020-06-11"))]) == []
 
 
+def test_e04_quantidade_desmentida_por_documento_posterior(tmp_path, monkeypatch):
+    """Chave QUANTIDADE_DESMENTIDA_DEPOIS (007811 07/2024): o ITR de 30/06, entregue em agosto, mostra o capital novo; o documento seguinte confirma."""
+    e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+
+    def doc(tipo, i, data, pub, q, **k):
+        return {"tipo": tipo, "doc_id": i, "ref": D(pub if tipo == "FRE" else data), "ref_doc": D(pub if tipo == "FRE" else data), "aut_17_1": D(data) if tipo == "FRE" else None,
+                "pub": D(pub), "q": q, "descartado": False, "estado_ate": None, **k}
+    anc = doc("FRE", "135887", "2018-03-28", "2024-04-24", 21.0)
+    itr, itr2 = doc("ITR", "140924", "2024-06-30", "2024-08-13", 246.0), doc("ITR", "142804", "2024-09-30", "2024-11-08", 246.0)
+
+    def f(docs, d="2024-07-31", a="2024-07-31"):
+        r = e04.quantidade_desmentida_depois([anc, *docs], anc, 21.0, D(d), D(a), lambda x: x["q"])
+        return r and (r[0], r[1]["doc_id"], r[2])
+    assert f([itr, itr2]) == (246.0, "140924", True)
+    assert f([itr]) == (246.0, "140924", False) and f([itr, {**itr2, "q": 21.0}]) == (246.0, "140924", False)      # sem confirmação: só a marca
+    assert f([itr, itr2], d="2024-05-31", a="2024-05-31") is None                              # a prova é de data posterior à da linha
+    assert f([itr, itr2], a="2024-08-13") is None and f([{**itr, "descartado": True}]) is None
+    assert f([{**itr, "q": 21.0}, itr2]) is None                                               # o documento seguinte confirma a linha
+    fre = doc("FRE", "1", "2024-07-10", "2024-10-01", 300.0)
+    assert f([fre, itr2]) == (300.0, "1", True) and f([{**fre, "aut_17_1": D("2024-08-10")}, itr2]) is None
+    assert f([{**fre, "aut_17_1": D("2018-03-28")}]) is None                                   # o mesmo quadro da âncora
+    assert f([{**itr, "pub": D("2025-12-31")}]) is None
+
+
 def test_e04_eventos_do_preco_em_outra_classe_de_pn(tmp_path, monkeypatch):
     """E5ap, 011070: o evento da PNA vale para o preço da PN quando a PNA não negocia na época; o da PN vale para a PNB; um ato por vez; a ON não recebe evento de PN."""
     e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
