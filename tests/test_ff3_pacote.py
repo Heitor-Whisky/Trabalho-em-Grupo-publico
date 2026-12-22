@@ -330,6 +330,27 @@ def _series_2_24_e_pacote(tmp_path, monkeypatch, regras):
     return v224.serie, pacote.serie
 
 
+def test_camada_um_ato_em_duas_classes_de_pn(tmp_path, monkeypatch):
+    """E5ai (011592): na camada, a bonificação registrada na PNA e na PNB com razões iguais a 1% (não idênticas), no mesmo dia ou a até 10 dias, vale uma vez."""
+    import polars as pl
+    D = date.fromisoformat
+    linhas = [("a", "PNA", "2018-12-21", 1.0909091693), ("a", "PNB", "2018-12-21", 1.0909090909), ("a", "ON", "2018-12-21", 1.0909091693),
+              ("b", "PNB", "2022-04-22", 1.1), ("b", "PNA", "2022-04-25", 1.0999999), ("c", "PNA", "2018-12-21", 1.1), ("c", "PNB", "2018-12-21", 2.0),
+              ("d", "PN", "2018-12-21", 1.1), ("d", "PN", "2018-12-24", 1.1), ("e", "PNA", "2018-12-21", 1.1), ("e", "PNB", "2019-01-21", 1.1)]
+    for chave, esperado in ((True, {"a": 1.0909090909, "b": 1.1, "c": 2.2, "d": 1.21, "e": 1.21}), (False, {"a": 1.0909090909 ** 2, "b": 1.21, "c": 2.2, "d": 1.21, "e": 1.21})):
+        pasta = tmp_path / str(chave)
+        pasta.mkdir()
+        _series_2_24_e_pacote(pasta, monkeypatch, dict(REGRAS_2_24) | {"EVENTO_DE_CLASSE_UMA_VEZ": chave})
+        pac = _modulo("v2_06_acoes_pacote", (PASTA / "camada" / "v2_06_acoes.py").read_text("utf8"), PASTA / "camada" / "v2_06_acoes.py")
+        pac.DADOS = pasta
+        pl.DataFrame([(c, k, D(d), r, "ok", "BONIFICACAO", "FRE") for c, k, d, r in linhas], schema=["company_id", "classe", "data_ex", "razao", "status", "label", "fonte"],
+                     orient="row").write_parquet(pasta / "eventos.parquet")
+        ev = pac.eventos_especie()
+        assert ev.columns == ["company_id", "especie", "data_ex", "razao", "label", "fonte"]
+        assert {c: ev.filter(pl.col("company_id") == c, pl.col("especie") == "PN")["razao"].product() for c in "abcde"} == pytest.approx(esperado, rel=1e-6)
+        assert ev.filter(pl.col("especie") == "ON").height == 1
+
+
 def _caso(rnd):
     """Uma companhia/espécie sintética: âncoras positivas (ITR/DFP, FRE, B3) que conferem, erram por escala, por evento ou mudam de nível; eventos,
     aumentos e saltos de preço."""
