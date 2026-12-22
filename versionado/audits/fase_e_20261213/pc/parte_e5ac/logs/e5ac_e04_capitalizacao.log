@@ -1,0 +1,10 @@
+preços levados à base de d por evento depois do último negócio: 750 | critério: contemporanea | D2 conversões curadas sem data (fora da contemporânea): []
+v2.15 D14: reduções confirmadas pelo documento seguinte (cancelamento real, não corrigidas): 0
+v2.15 D16: documentos com as espécies trocadas: 0
+v2.15 D14: documentos com a capa líquida de tesouraria (emitidas = capa + tesouraria): 0
+reconciliação: 81117 pares; [{'categoria': 'concordancia_positiva', 'count': 51534}, {'categoria': 'concordancia_em_zero', 'count': 27247}, {'categoria': 'divergencia', 'count': 2163}, {'categoria': 'extincao_nao_projetada', 'count': 89}, {'categoria': 'emissao_nao_projetada', 'count': 76}, {'categoria': 'indeterminada', 'count': 8}]
+v2.17 D25: trocas por ações listadas {'fora_D25_instrumento_nao_resolvido_na_base': 5, 'fora_D25_mesma_entidade_das_acoes': 1, 'incorporada_ao_motor': 15, 'nova_holding_regra_C1': 4}
+v2.15 D8: reorganizações por tipo {'incorporacao_por_empresa_existente': 32, 'mudanca_de_emissor': 2, 'nova_holding': 13} | fluxos de incorporação: 18
+requisições: 64715 | com documento: 61000 | estados ON: [{'estado_ON': 'ausente', 'count': 2920}, {'estado_ON': 'zero_documentado', 'count': 44}, {'estado_ON': 'classe_inexistente', 'count': 145}, {'estado_ON': 'positivo', 'count': 61554}, {'estado_ON': 'indeterminado', 'count': 52}] | estados PN: [{'estado_PN': 'positivo', 'count': 24276}, {'estado_PN': 'classe_inexistente', 'count': 1058}, {'estado_PN': 'ausente', 'count': 2029}, {'estado_PN': 'zero_documentado', 'count': 37336}, {'estado_PN': 'indeterminado', 'count': 16}]
+
+--- stderr ---

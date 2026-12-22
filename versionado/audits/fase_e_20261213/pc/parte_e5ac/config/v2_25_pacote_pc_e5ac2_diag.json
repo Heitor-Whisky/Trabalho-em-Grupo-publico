@@ -1,0 +1,91 @@
+{
+ "descricao": "E5ac: _r34 + TESOURARIA_DA_SERIE_DAS_EMITIDAS (PR 134 f0bd8150), cópia da saída da _r34, --desde e04 (diagnóstico da E5ac: motivo por linha, sem gravar)",
+ "raiz": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA",
+ "ff3": "Trabalho Fama 3 Fatores",
+ "versao": "Trabalho Fama 3 Fatores/ff3_v2_25",
+ "insumos": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130",
+ "restaurados": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4",
+ "projeto": "Trabalho em Grupo",
+ "saida": "C:/motor_execucoes/ff3_pacote_v2_25_e5ac2_diag",
+ "criterio": "contemporanea",
+ "versao_rotulos": {
+  "rotulo": "2.25",
+  "rotulo_anterior": "2.24",
+  "pacote": "ff3_v3_12"
+ },
+ "python": "C:/Users/hcarr/anaconda3/python.exe",
+ "insumos_declarados": "config/ff3/insumos_v2_25_largo_r27.csv",
+ "espelhos": {
+  "Trabalho em Grupo/data/research/round3/raw": "C:/motor_execucoes/ff3_espelhos/round3_raw",
+  "Trabalho em Grupo/data/raw/b3/cotahist": "C:/motor_execucoes/ff3_espelhos/raw_b3_cotahist"
+ },
+ "datados": {
+  "E08": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/revisao_v11_20261004/evidencias/E08_saidas_opa",
+  "E19": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/revisao_v11_1_20261004/evidencias/E19_sucessoes_codigos",
+  "EVIDENCIAS_TG": [
+   "Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias",
+   "Trabalho em Grupo/data/audits/revisao_v11_1_20261004/evidencias",
+   "Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao",
+   "Trabalho em Grupo/data/audits/revisao_v11_2_20261005/evidencias"
+  ],
+  "EVENTOS_B": [
+   "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/research/eventos_b3_20261002",
+   "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/research/eventos_b3_recuperadas_20261003",
+   "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/research/eventos_b3_v11_20261004",
+   "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/research/eventos_b3_fictor_v11_20261004",
+   "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/eventos_b3_20261207_cortado"
+  ],
+  "CENSO": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/revisao_v11_1_20261004/universo_486_conciliacao",
+  "CADASTRO": "Trabalho em Grupo/data/raw/safras/20261124/cad/cad_cia_aberta.csv",
+  "DECISOES_RETORNO": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/revisao_v11_1_20261004/retornos/decisoes_retorno_v11_1.csv",
+  "CANDIDATOS": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/formacao_v11_1_20261004/candidatos_formacao_v11_1.csv"
+ },
+ "referencia": {
+  "camada": "Trabalho Fama 3 Fatores/ff3_v2_24/camada_dados/dados",
+  "dados": "Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados"
+ },
+ "regras": {
+  "QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": true,
+  "REGRA_A_DUAS_PASSADAS": true,
+  "REGRA_A_POTENCIA_BRUTA": false,
+  "B2_REFERENCIA_ANTES_DA_APROVACAO": true,
+  "B2_VIZINHO_CONCORDANTE": true,
+  "VERSOES_RAD": true,
+  "RAD_NA_PRINCIPAL": false,
+  "ZERO_E_PASSO": true,
+  "ZERO_REGRA": "i",
+  "REINICIO_COM_TESTES": true,
+  "FRE_TODA_HISTORIA": true,
+  "PORTAO_FRE_CONFIRMADO": true,
+  "ANCORA_NA_DATA_EX": true,
+  "CAPITAL_EM_REAIS_IGNORADO": true,
+  "ITR_CONTRA_FRE_ZERO": true,
+  "EMPATE_ITR_ANTES_DO_FRE": true,
+  "TESOURARIA_POSICAO_MAIS_RECENTE": true,
+  "FRE_DESMENTIDO_PELO_SEGUINTE": true,
+  "QUADRO_ANTES_DO_FLUXO": true,
+  "FRE_SO_O_AUMENTO": true,
+  "TESOURARIA_BASE_DAS_EMITIDAS": true,
+  "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": true,
+  "ANTECIPADO_PELA_QUANTIDADE": true,
+  "D35_QUADRO_DEPOIS_DA_APROVACAO": true,
+  "C6_17_3_DO_RAD": true,
+  "DISTRIBUICAO_NO_RAD": true,
+  "VIZINHO_COM_QUADRO_DESATUALIZADO": true,
+  "VERSOES_ENET_COM_17_3_DA_ULTIMA": true,
+  "TESOURARIA_ESCALA_PELOS_VIZINHOS": true,
+  "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR": true,
+  "TESOURARIA_NEGATIVA_PELO_MODULO": true,
+  "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA": true,
+  "DISTRIBUICAO_SEM_FLUXO_NO_MEIO": true,
+  "MOVIMENTO_SEM_DOCUMENTO_NA": true,
+  "TESOURARIA_VIZINHA_DISTANTE_IGUAL": true,
+  "TESOURARIA_ITEM_15_1_CONFIRMA": true,
+  "TESOURARIA_DA_SERIE_DAS_EMITIDAS": true
+ },
+ "rad_versoes": "C:/motor_execucoes/fre_versoes_rad_20261207",
+ "conversoes_curadas": "versionado/insumos/ff3/conversoes_curadas.csv",
+ "rad_conferencia": "versionado/insumos/ff3/rad_conferencia",
+ "documentos_extra": "C:/motor_execucoes/ff3_documentos_extra_20261220",
+ "fluxos_curados": "versionado/insumos/ff3/fluxos_curados_2_25.csv"
+}
