@@ -1,0 +1,131 @@
+linhas do CSV: 64 | fora: 0
+confere: Counter({'sim': 54, 'nao': 8, 'soma': 2})
+efeito: Counter({'cancelamento_aprovado': 61, 'item_15_1_fre': 1, 'movimentacao_fre': 1, 'reducao_fre': 1})
+003980 PN 2022-09-30 44.564.000 44.564.000 sim cancelamento 2022-11-09 1030028 1.101.467.245 | 2022-11-09 
+       aprovou, por unanimidade, o cancelamento de 1.697.538 ações ordinárias e 44.564.000 ações preferenciais, todas sem valor no
+003980 PN 2024-12-31 25.000.000 25.000.000 sim cancelamento 2025-01-20 1326236 1.333.848.730 | 2025-01-20 
+       aprovou o cancelamento de 1.093.011 ações ordinárias (GGBR3) e de 25.000.000 ações preferenciais (GGBR4) de emissão
+003980 PN 2025-06-30 14.101.400 14.101.400 sim cancelamento 2025-07-31 1406205 1.295.747.330 | 2025-07-31 
+       aprovou, por unanimidade dos participantes, o cancelamento de 279.700 ações ordinárias (GGBR3) e 14.101.400 ações preferenciais (GGBR4), de emissão
+004170 ON 2021-06-30 152.015.602 152.016.372 sim cancelamento 2021-09-16 901600 5.132.458.398 | 2021-09-16 
+       aprovou o cancelamento de 152.016.372 ações ordinárias de emissão da Companhi
+004170 ON 2021-12-31 133.417.949 133.418.347 sim cancelamento 2022-02-24 947393 4.999.040.051 | 2022-02-24 
+       aprovou, por unanimidade, o cancelamento de 133.418.347 ações ordinárias de emissão da Vale man
+004170 ON 2022-06-30 220.150.749 220.150.800 sim cancelamento 2022-07-28 1001234 4.778.889.251 | 2022-07-28 
+       aprovou, por unanimidade, o cancelamento de 220.150.800 ações ordinárias de emissão da Vale man
+004170 ON 2022-12-31 239.881.432 239.881.683 sim cancelamento 2023-03-02 1067875 4.539.007.568 | 2023-03-02 
+       aprovou, por unanimidade, o cancelamento de 239.881.683 ações ordinárias de emissão da Vale mantidas em tesouraria, sem redução do valor do
+004537 ON 2016-12-31 300.000 300.000 sim cancelamento 2017-03-14 552039 8.459.925 | 2017-03-09 
+       [transcrito da imagem] o cancelamento da totalidade das ações mantidas em tesouraria, ou seja, 1.200.000 (hum milhão e duzentas mil) ações, sem redução do valor do capital social, sendo 300.000 (trezentas mil) ações ordinárias e 9
+004537 PN 2016-12-31 823.544 900.000 nao cancelamento 2017-03-14 552039 12.378.949 | 2017-03-09 
+       [transcrito da imagem] o cancelamento da totalidade das ações mantidas em tesouraria, ou seja, 1.200.000 (hum milhão e duzentas mil) ações, sem redução do valor do capital social, sendo 300.000 (trezentas mil) ações ordinárias e 9
+004537 PN 2016-12-31 900.000 900.000 sim cancelamento 2017-03-14 552039 12.378.949 | 2017-03-09 
+       [transcrito da imagem] o cancelamento da totalidade das ações mantidas em tesouraria, ou seja, 1.200.000 (hum milhão e duzentas mil) ações, sem redução do valor do capital social, sendo 300.000 (trezentas mil) ações ordinárias e 9
+004537 PN 2026-03-31 270.107 343.317 nao cancelamento 2026-04-28 1509830  | 2026-04-28 
+       cancelamento de 413.601 ações existentes em tesouraria, sendo 70.284 ações ordinárias e 343.317 ações prefer
+008133 ON 2022-09-30 11.836.007 13.000.000 nao cancelamento 2023-01-19 1050799  | 2023-01-19 
+       aprovaram, por unanimidade de votos e sem qualquer restrição: (i) o cancelamento de 13.000.000 (treze milhões) ações ordinárias de emi
+008133 ON 2025-09-30 52.991.905 52.991.847 sim cancelamento 2025-12-08 1453746  | 2025-12-08 
+       cancelamento, tendo sido executado 93,97% do Programa de Recompra de Ações; (ii) o cancelamento de 52.991.847 (cinquenta e dois milhões, novecentas n
+008672 PN 2024-12-31 7.713.294 7.713.294 sim cancelamento 2025-02-04 1330319  | 2025-02-04 
+       aprovado o cancelamento, sem redução do capital social, de 3.856.651 ações ordinárias e 7.713.294 ações preferencias, todas nominativas e
+011592 PN 2020-06-30 1.442.498 1.442.900 sim cancelamento 2020-07-09 775126  | 2020-07-09 
+       aprovar o cancelamento de 2.201.300 (dois milhões, duzentas e uma mil e tre
+013773 ON 2020-12-31 3.958.639 3.959.156 sim cancelamento 2021-01-20 823981  | 2021-01-20 
+       Autorizar o cancelamento de 3.959.156 ações ordinárias em Tesouraria na Compa
+013986 ON 2023-12-31 20.000.000 20.000.000 sim cancelamento 2024-01-26 1186691  | 2024-01-26 
+       aprovou, nesta data: (i) O cancelamento de 20.000.000 (vinte milhões) de ações ordinárias atu
+014460 ON 2024-09-30 15.743.000 15.742.799 soma cancelamento 2024-12-19 1309819;1317651  | 2024-12-01;2024-12-19 
+       Aprovar o cancelamento de 6.742.799 (seis milhões, setecentos e quarenta e || aprovou: (i) o cancelamento de 9.000.000 ações ordinárias de emissão da Companhi
+016101 ON 2014-09-30 27.492.838 27.493.039 soma cancelamento 2014-12-03 446623;448126  | 2014-11-18;2014-12-03 
+       Aprovar, nos termos no Artigo 22 (s) do Estatuto Social, o cancelamento de 11.993.039 ações ordinárias de emissão da Companhi || Aprovar, nos termos no Artigo 22 (s) do Estatuto Social, o cancelamento de 15.500.000 ações ordinária
+016101 ON 2014-12-31 29.999.838 30.000.000 sim cancelamento 2015-02-02 453917  | 2015-02-02 
+       aprovou o cancelamento de 30.000.000 ações ordinárias de emissão da Companhi
+016292 ON 2015-12-31 60.000.000 60.000.000 sim cancelamento 2016-02-26 502323 812.473.246 | 2016-02-26 
+       aprovou o cancelamento de 60.000.000 (sessenta milhões) ações ordinárias de
+017671 ON 2025-06-30 34.740.770 34.740.770 sim cancelamento 2025-07-24 1403845 3.226.546.622 | 2025-07-24 
+       aprovado o cancelamento de 34.740.770 ações ordinárias, escriturais e sem val
+019836 ON 2019-09-30 4.694.353 4.694.353 sim cancelamento 2019-10-24 717412  | 2019-10-24 
+       aprovaram por unanimidade de votos e sem ressalvas o cancelamento de 4.694.353 (quatro milhões, seiscentos e noventa e
+019917 ON 2014-09-30 10.322.903 12.684.458 nao cancelamento 2015-02-25 456708  | 2015-02-25 
+       aprovar, sem qualquer ressalva ou restrição, o cancelamento de 12.684.458 (doze milhões, seiscentas e oitenta e q
+019917 ON 2014-09-30 10.985.579 12.684.458 nao cancelamento 2015-02-25 456708  | 2015-02-25 
+       aprovar, sem qualquer ressalva ou restrição, o cancelamento de 12.684.458 (doze milhões, seiscentas e oitenta e q
+019992 ON 2024-09-30 17.781.600 17.781.600 sim cancelamento 2024-11-06 1299191  | 2024-11-06 
+       cancelamento de 17.781.600 (dezessete milhões, setecentos e oitent
+019992 ON 2026-06-30 20.000.000 20.000.000 sim cancelamento 2026-08-04 1551977  | 2026-08-04 
+       aprovou: 5.I.​ O cancelamento de 20.000.000 (vinte milhões) ações ordinárias de emi
+020036 ON 2016-03-31 1.337.684 1.337.684 sim cancelamento 2016-09-20 531837  | 2016-09-20 
+       canceladas 1.337.684 ações ordinárias que se encontravam em
+020125 ON 2022-12-31 15.970.140 15.970.140 sim item_15_1_fr 2023-04-19 FRE:125319  |  
+       15.1: ações em tesouraria ON = 0 (antes 15.970.140)
+020524 ON 2018-09-30 8.000.000 8.000.000 sim cancelamento 2018-10-01 643343  | 2018-09-27 
+       aprovou o cancelamento de 8.000.000 (oito milhões) de ações ordinárias de e
+020524 ON 2020-03-31 5.000.000 5.000.000 sim cancelamento 2020-06-03 766389  | 2020-06-03 
+       aprovou o cancelamento de 5.000.000 (cinco milhões) de ações ordinárias de
+020575 ON 2011-12-31 97.519.895 97.519.895 sim cancelamento 2012-02-09 319998  | 2012-01-31 
+       aprovar o cancelamento da totalidade das Ações mantidas em tesouraria, ou seja, 97.519.895 (noventa e sete milhões, quinhentas e d
+020575 ON 2016-09-30 128.110.093 128.110.093 sim cancelamento 2017-02-10 547950  | 2017-02-08 
+       aprovação do cancelamento das 128.110.093 ações anteriormente mantidas em tesoura
+020575 ON 2016-12-31 128.110.093 128.110.093 sim cancelamento 2017-02-10 547950  | 2017-02-08 
+       aprovação do cancelamento das 128.110.093 ações anteriormente mantidas em tesoura
+020745 ON 2023-03-31 6.345.997 6.364.180 sim cancelamento 2023-05-15 1102582  | 2023-05-15 
+       aprovou, em 15 de maio de 2023, o cancelamento de 7.000.000 (sete milhões) ações ordinárias de emis
+020788 ON 2024-06-30 26.000.000 26.000.000 sim cancelamento 2024-08-14 1272115 906.000.000 | 2024-08-14 
+       aprovado o cancelamento de 26.000.000 (vinte e seis milhões) ações ordinárias
+020842 ON 2017-06-30 854.500 854.500 sim cancelamento 2017-10-12 582660  | 2017-10-11 
+       Aprovar o cancelamento de 854.500 (oitocentas e cinquenta e quatro mil e
+020915 ON 2013-09-30 5.880.657 6.000.000 nao cancelamento 2014-01-30 408655  | 2014-01-27 
+       cancelar, nos termos do artigo 7º do Estatuto Social, 6.000.000 (seis milhões) ações da Companhia em Te
+020931 ON 2013-06-30 2.601.154 5.230.532 nao cancelamento 2013-09-16 394119  | 2013-09-12 
+       aprovar, nos termos da ICVM 10/1980, o cancelamento da totalidade das 5.230.532 (cinco milhões, duzentas e trinta mil,
+020931 ON 2013-06-30 5.230.532 5.230.532 sim cancelamento 2013-09-16 394119  | 2013-09-12 
+       aprovar, nos termos da ICVM 10/1980, o cancelamento da totalidade das 5.230.532 (cinco milhões, duzentas e trinta mil,
+020974 ON 2009-12-31 2.442.000 2.442.000 sim movimentacao 2012-05-31 FRE:18872  |  
+       saldo inicial + aquisição − alienação − cancelamento = saldo final: 2442000.0+149100.0-0.0-2442000.0=149100.0
+021016 ON 2024-09-30 20.000.149 20.000.000 sim cancelamento 2024-11-06 1298907  | 2024-11-05 
+       aprovado o cancelamento de 20.000.000 (vinte milhões) de ações ordinárias de
+021130 ON 2014-12-31 3.040.231 3.040.000 sim reducao_fre 2015-06-09 FRE:48548  | 2015-02-27 
+       redução de capital em 2015-02-27: 3.040.000 ações ordinárias
+021148 ON 2018-09-30 1.999.877 2.000.000 sim cancelamento 2018-12-06 654828 52.172.123 | 2018-12-06 
+       aprovou, nesta data, o cancelamento de 2.000.000 (dois milhões) de ações de emissão da C
+021350 ON 2021-03-31 3.398.749 3.398.749 sim cancelamento 2021-05-10 865530 150.000.000 | 2021-05-10 
+       Aprovar o cancelamento de 3.398.749 (três milhões, trezentas e noventa e oi
+022020 ON 2014-12-31 4.000.000 4.000.000 sim cancelamento 2016-04-18 511350 207.000.000 | 2016-04-18 
+       Aprovar (i) o cancelamento de 4.000.000 (quatro milhões) de ações ordinárias da
+022187 ON 2025-09-30 23.850.910 26.890.385 nao cancelamento 2025-12-17 1458846  | 2025-12-17 
+       aprovar o cancelamento de 26.890.385 (vinte e seis milhões, oitocentos e nov
+022519 ON 2022-06-30 2.000.000 2.000.000 sim cancelamento 2022-08-08 1004982 74.506.215 | 2022-08-08 
+       Aprovar o cancelamento de 2.000.000 (dois milhões) de ações ordinárias, sem
+022519 ON 2023-03-31 1.800.000 1.800.000 sim cancelamento 2023-05-08 1098710 70.906.215 | 2023-05-08 
+       aprovado por unanimidade: (i) o cancelamento de 1.800.000 (um milhão e oitocentas mil) ações ordi
+022519 ON 2024-03-31 2.200.000 2.200.000 sim cancelamento 2024-05-13 1237484 68.706.215 | 2024-05-13 
+       aprovado por unanimidade: O cancelamento de 2.200.000 (dois milhões e duzentos mil) ações ord
+022519 ON 2024-12-31 750.000 750.000 sim cancelamento 2025-03-10 1344863 63.356.215 | 2025-03-10 
+       aprovado por unanimidade: O cancelamento de 750.000 (setecentos e cinquenta mil) ações ordi
+022519 ON 2026-06-30 730.000 730.000 sim cancelamento 2026-08-10 1555467 60.176.215 | 2026-08-10 
+       aprovado por unanimidade, o cancelamento de 730.000 (setecentos e trinta mil) ações ordinár
+023248 ON 2020-06-30 3.500.000 3.500.000 sim cancelamento 2020-09-17 793966  | 2020-09-17 
+       deliberou pelo cancelamento de 3.500.000 (três milhões e quinhentas mil) ações a
+023264 ON 2026-06-30 279.000.111 279.000.000 sim cancelamento 2026-08-13 1557375 15.484.664.889 | 2026-08-13 
+       Aprovar o cancelamento de 279.000.000 ações ordinárias, nominativas, escritur
+024090 ON 2022-12-31 4.139.839 4.139.434 sim cancelamento 2023-04-13 1086060  | 2023-04-13 
+       aprovou o cancelamento da totalidade das ações de emissão da Companhia mantidas em tesouraria, correspondentes a 4.139.434 (quatro milhões, cento e trinta e nove
+024228 ON 2022-02-28 10.000.000 10.000.000 sim cancelamento 2022-04-13 967139  | 2022-04-13 
+       realizou o cancelamento do montante de 10.000.000 de ações ordinárias que estavam em teso
+024295 ON 2023-12-31 46.000.000 46.000.000 sim cancelamento 2024-04-08 1219053 1.119.000.000 | 2024-04-05 
+       aprovou o cancelamento de 46.000.000 ações ordinárias de emissão da Companhi
+024821 ON 2026-03-31 49.000.000 49.000.000 sim cancelamento 2026-06-10 1533439  | 2026-06-10 
+       Aprovar, com base no item V do artigo 17 do Estatuto Social da Companhia, o cancelamento de 49.000.000 (quarenta e nove milhões) de ações ordi
+024910 ON 2026-06-30 18.578.978 18.578.978 sim cancelamento 2026-08-13 1557292  | 2026-08-13 
+       aprovados: (i) O cancelamento de 18.578.978 (dezoito milhões quinhentas e setenta e
+025062 ON 2024-09-30 4.100.000 4.100.000 sim cancelamento 2025-02-04 1330277  | 2025-02-04 
+       deliberou pelo (i) cancelamento da totalidade das ações mantidas em tesouraria, ou seja, 4.100.000 (quatro milhões e cem mil) ações, sem a
+025208 PN 2024-09-30 3.000.000 3.000.000 sim cancelamento 2024-11-21 1306700  | 2024-11-21 
+       aprovou o cancelamento de 3.000.000 (três milhões) de ações preferenciais d
+025208 PN 2024-12-31 3.500.000 3.500.000 sim cancelamento 2025-03-21 1350218  | 2025-03-21 
+       aprovar, por unanimidade e sem quaisquer restrições, o quanto segue: (A) o cancelamento de 3.500.000 (três milhões e quinhentas mil) ações p
+025500 ON 2023-06-30 3.905.400 3.905.400 sim cancelamento 2023-08-10 1132288  | 2023-08-10 
+       cancelamento compreende a totalidade de 3.905.400 (três milhões, novecentos e cinco mil,
+025895 ON 2024-09-30 1.201.537 1.201.600 sim cancelamento 2025-02-03 1329786  | 2025-02-03 
+       aprovado, em reunião de seu Conselho de Administração realizada nesta data, o cancelamento da totalidade de 1.201.600 (um milhão, duzentas e uma mil e seisce

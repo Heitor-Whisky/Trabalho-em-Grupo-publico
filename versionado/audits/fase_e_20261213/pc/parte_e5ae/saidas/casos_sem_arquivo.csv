@@ -1,0 +1,5 @@
+company_id,especie,ref_tesouraria,quantidade_cancelada,situacao,atos_de_cancelamento_no_indice_ipe,motivo
+BR_CVM_020710,ON,2018-12-31,915.290,contradita na E5ad (movimentação de 2018: cancelamento 0),,nenhum ato de cancelamento no índice do IPE no intervalo
+BR_CVM_022799,ON,2014-12-31,131.520,contradita na E5ad (movimentação de 2015: cancelamento 0),,nenhum ato de cancelamento no índice do IPE no intervalo
+BR_CVM_020362,ON,2026-09-30,2.000.000,"sem_posicao_seguinte, cabe na tesouraria (2026-11)",1587840 2026-11-11 Reunião da Administração | Conselho de Administração | aprovação ITR 3T26||Cancelamento de Ações em Tesouraria,"ato no índice, não baixado (fora dos 163)"
+BR_CVM_024848,ON,2026-09-30,6.306.587,"sem_posicao_seguinte, cabe na tesouraria (2026-11)",1584151 2026-11-04 Reunião da Administração | Conselho de Administração | Analisar e deliberar sobre as Informações Contábeis Int || 1584227 2026-11-04 Comunicado ao Mercado | Outros Comunicados Não Considerados Fatos Relevantes | Encerramento do Programa de Rec,"ato no índice, não baixado (fora dos 163)"

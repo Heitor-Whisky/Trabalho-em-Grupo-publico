@@ -1,35 +1,88 @@
-# E5ae: atos de cancelamento de ações das reduções da E5ad. Preparo, sem download.
+# E5ae: atos de cancelamento de ações das reduções da E5ad
 
-**Situação:** só leitura. Não baixei nem apaguei nada.
+**O que foi feito:** baixei e li os atos de cancelamento de ações em tesouraria dos grupos da E5ad. Não apaguei nada.
+- **Autorização:** Heitor, neste tópico, em 22/12/2026 01:08 UTC: "Pode baixar".
+- **Download:** os 163 PDFs públicos do IPE da CVM, todos com sucesso.
+  - Ficaram em `C:/motor_execucoes/atos_cancelamento_e5ae_20261222`, que é dado não confiável: lido com `python -I` e nada executado.
+  - Fiz no máximo 1 pedido por segundo, só ao host `www.rad.cvm.gov.br`.
+  - Os PDFs não vão para o git. `saidas/downloads_indice.csv` traz a url e o sha256 de cada um.
+- **Texto:** extraído com pymupdf; 161 PDFs têm texto e 2 não. Não há OCR no PC.
+  - 552039, ata do Conselho da 004537 de 09/03/2017: li a imagem da página. Ela aprova 300.000 ON e 900.000 PN e é o primeiro ato do grupo.
+  - 318426, da 020575: é sobre garantia de dívida, não sobre cancelamento.
 
-**Por que parou:** o pedido autoriza o download citando uma mensagem antiga do Heitor, de 29/11, em outro tópico. A regra deste tópico é baixar só com OK escrito nele, e a nota manda não baixar nesse caso. Por isso parei antes do download.
+## Grupos
 
-## Universo
+**De onde vêm:** `e5ad_universo.csv`, classe diferente de contradita, agrupado por (company_id, espécie, ref_tes, queda).
+- São 63 grupos.
+- Mais a 021130 ON: tesouraria de 31/12/2014, queda de 3.040.231, com a seguinte a mais de 400 dias.
+- No total, **64 linhas** em `saidas/cancelamentos_curados_proposta.csv`.
 
-**Origem:** `e5ad_universo.csv`, classe diferente de contradita, agrupado por (company_id, espécie, ref_tes, |Delta|).
-- São 65 grupos; 2 são só contraditas (020710 2018-12 e 022799 2014-12).
-- Ficam **63 grupos**.
+**Como li:**
+- Para cada grupo, li os trechos com "cancel" de cada ato (`saidas/candidatos.csv` e `atos_quantidades.csv`).
+- Registrei o primeiro documento entregue que **aprova** o cancelamento, com a quantidade.
+- Proposta à assembleia, parecer do conselho fiscal e programa de recompra não contam como prova.
 
-**Atos no índice do IPE:**
-- 60 grupos têm ato com assunto de cancelamento no índice.
-- 3 não têm: 013773 2021-03/04, 020788 2024-08 a 10 e 020575 2012-03/04.
+**Quando nenhum ato serve, entra o FRE achado na E5ad:**
+- 020125: o 15.1 da âncora dá tesouraria 0; a AGO/E só traz a proposta.
+- 020974: movimentação de tesouraria do exercício de 2011.
+- 021130: redução de capital do FRE, de 27/02/2015, entregue em 09/06/2015.
 
-**O que procurei para os 3 sem ato:** outros atos da companhia (AGO/E, fato relevante, comunicado, reunião, aviso) entre ref_tes e ref_anc.
+**Casos especiais:**
+- **Duas quedas sobre a mesma tesouraria** (004537 PN 2016, 019917 ON 2014, 020931 ON 2013): uma linha por queda.
+- **020745:** a queda está na base da ref_tesouraria. Houve bonificação (fator 1,099906, data ex 09/05/2023) antes do cancelamento de 7.000.000 em 15/05/2023.
+  - A queda de 6.980.000 na base da linha equivale a 6.345.997 na base da ref_tesouraria.
+  - Na mesma base, o ato dá 6.364.180. Confere a 0,3%.
 
-**Listas em `saidas/protocolos.csv`:**
+## Resultado
 
-| critério | pares grupo×ato | protocolos |
-|---|---|---|
-| assunto de cancelamento | 126 | 116 |
-| outro assunto, nos 3 grupos sem ato | 37 | 37 |
-| assunto em branco (008672 e 024295) | 10 | 10 |
-| **total** | | **163** |
+**Coluna `confere`:**
 
-**Já no PC:** só 1 dos 163 protocolos (322992, da 020575), e não trata de cancelamento.
+| confere | linhas do CSV | linhas×espécie do painel | ato entregue até a data de informação |
+|---|---|---|---|
+| sim | 54 | 131 | 130 |
+| soma de atos (014460, 016101) | 2 | 5 | 5 |
+| não | 8 | 16 | 16 |
 
-## Arquivos
+- **Quantidade conferida** (sim ou soma): 56 grupos e 136 linhas×espécie.
+  - Em 135 delas, o documento foi entregue até a data de informação (a).
+  - A exceção é 020974 2011-09: só o FRE de 31/05/2012 prova.
+- **Efeito:**
+  - 61 linhas com cancelamento aprovado em ato;
+  - 1 pelo 15.1 do FRE, 1 pela movimentação do FRE e 1 pela redução do FRE;
+  - nenhum grupo fica só com proposta ou programa de recompra.
+- **Grupos sem prova:** nenhum (`saidas/grupos_fora.csv` está vazio).
 
-- `saidas/grupos.csv`: os 63 grupos, com linhas, datas e se há ato.
-- `saidas/protocolos.csv`: os protocolos candidatos, com o critério e se já estão no PC.
-- `scripts/e5ae_grupos.py` e `scripts/rodar.sh`.
-- `logs/`.
+**Divergências** (a quantidade do ato difere da queda; cada uma explicada em `observacao`):
+- 004537 PN 2016, segunda queda: 823.544 contra 900.000 no ato.
+- 004537 PN 2026: 270.107 contra 343.317.
+- 008133 ON 2022: 11.836.007 contra 13.000.000.
+- 019917 ON 2014: 10.985.579 e 10.322.903 contra 12.684.458.
+- 020915 ON 2013: 5.880.657 contra 6.000.000.
+- 020931 ON 2013, segunda queda: 2.601.154 contra 5.230.532.
+- 022187 ON 2025: 23.850.910 contra 26.890.385.
+
+**Listados à parte** (`saidas/casos_sem_arquivo.csv`):
+- **Contraditas da E5ad**, 020710 ON 2018-12 e 022799 ON 2014-12: nenhum ato de cancelamento no índice do IPE no intervalo.
+- **`sem_posicao_seguinte` com a queda cabendo na tesouraria:**
+  - 020362 ON 2026-11 e 024848 ON 2026-11.
+  - Há atos de cancelamento no índice (1587840; 1584151 e 1584227), mas não foram baixados, porque ficam fora dos 163.
+
+## Formato do CSV
+
+**`cancelamentos_curados_proposta.csv`:**
+- Codificação: UTF-8, quebra LF, quantidades com ponto de milhar.
+- Colunas: company_id, especie, ref_tesouraria, quantidade_cancelada, quantidade_no_ato, confere, efeito, documento_tipo, documento_titulo, documento_data_entrega, numProtocolo, url, sha256, trecho_literal, observacao.
+- **Soma de atos:** os protocolos, as urls e os sha256 vêm separados por `;`, e a data de entrega é a do último ato.
+- **FRE:** numProtocolo é `FRE:<id do documento>`.
+
+**`atos_cancelamento.csv`:** as mesmas linhas, mais a data da deliberação e o total de ações da espécie depois do cancelamento, quando o ato traz.
+
+## Scripts
+
+- `e5ae_grupos.py`: grupos e protocolos.
+- `e5ae_baixar.py`: download.
+- `e5ae_texto.py`: extração do texto.
+- `e5ae_trechos.py`, `e5ae_quantidades.py`, `e5ae_candidatos.py`: leitura.
+- `e5ae_curar.py`: as decisões por grupo, com o motivo de cada uma.
+- `e5ae_resumo.py`: o resumo.
+- `e5ae_sem_arquivo.py`: os casos à parte.
