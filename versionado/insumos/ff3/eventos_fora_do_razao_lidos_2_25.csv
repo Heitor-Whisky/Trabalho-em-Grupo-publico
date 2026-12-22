@@ -2,3 +2,10 @@ company_id,data_aprovacao_fre,razao,situacao,causa
 BR_CVM_026034,2021-05-11,3,certa,"o FRE 106589 já escreve a tesouraria na base nova: 8.998.919 = 3 x 2.999.640 do ITR 1T21; aplicar o evento triplicaria de novo"
 BR_CVM_022691,2012-03-30,1.5,pendente,"o FRE repete 415.848 ON em tesouraria de 2009 a 2012, sem dizer a base; o ITR de 2013 traz zero"
 BR_CVM_024384,2018-03-27,0.4659445482464739,pendente,"a mesma posição de 31/12/2017 aparece nas duas bases: 661.235 nas versões 1 a 6 do FRE de 2018 e 308.099 da versão 7 em diante; efeito de 0,1% nas linhas de 04 a 10/2018"
+BR_CVM_004081,2020-06-25,58.28871603256545,certa,"bonificação de 72.000.000 PN a todos os acionistas, com data ex em 02/07/2020 (fato relevante 771419): em 30/06 quantidade e preço são os de antes; a razão 58 é só a da PN"
+BR_CVM_011231,2013-04-29,1.0312878134261672,certa,bonificação de 31 por 1.000 sobre a posição de 29/04/2013 (AGE 377758): na linha de 04/2013 a quantidade e o último preço (24/04) são os de antes
+BR_CVM_011231,2013-04-29,32.96132584847446,certa,"razão que não é evento: o FRE 26930 mostra 1.538.371 ON, 1,0313 vezes a anterior"
+BR_CVM_012319,2018-09-21,0.12166496260022601,certa,"razão que não é evento: o único grupamento de 2018 é o de 30 para 1 (data ex 24/09/2018), que está no razão"
+BR_CVM_017493,2016-04-29,0.009999950434123774,certa,"grupamento de 100 para 1 sem negócio entre 14/04/2016 e o FRE 57275: quantidade e preço são os dois de antes do grupamento, e o valor é o certo"
+BR_CVM_019569,2015-03-21,35,certa,"desdobramento só da ON, que não é negociada; a relação entre a ON e a PN muda junto (35 ON por PN) e o valor da linha de 03/2015 é o mesmo nas duas bases"
+BR_CVM_020478,2019-08-23,0.1,certa,o grupamento não valeu até 01/2020: o preço não salta e o FRE 90573 (23/01/2020) mantém 8.066.955 ações
