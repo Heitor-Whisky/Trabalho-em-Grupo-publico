@@ -1,0 +1,128 @@
+[conferir 00:58:20] trabalho pesado em curso: FF3 2.25 r39 (6598761f): copia da r38, cadeia --desde e02_documentos_acoes, conferir, linhas (pid 23436, desde 2026-12-22T00:46:59); uma conferência ou rodada por vez: esperando a vez
+DFP 102453 2021-03-30 CNPJ_CIA 08.534.605/0001-74; DT_REFER 2020-12-31; VERSAO 1; QT_ACAO_ORDIN_CAP_INTEGR 31352518; QT_ACAO_PREF_CAP_INTEGR 10367206; QT_ACAO_TOTAL_CAP_INTEGR 41719724
+FRE 100847 2021-03-11 021636202001010808.fre__CapitalSocial.xml b545ffae20a31c153bb9ec1f1b89ed9d47e99899eafe3b452b7f3b4e389f0657 CodigoTipoCapital=2; TipoCapital=; DataAutorizacaoCapital=2021-03-01T00:00:00; ValorCapitalSocial=4381562343.52; QuantidadeAcoesOrdinarias=207000636; QuantidadeAcoesPreferenciais=68448034; QuantidadeTotalAcoes=275448670 | CodigoTipoCapital=1; TipoCapital=; DataAutorizacaoCapital=2016-12-23T00:00:00; ValorCapitalSocial=2960775976.98; QuantidadeAcoesOrdinarias=31352518; QuantidadeAcoesPreferenciais=10367206; QuantidadeTotalAcoes=41719724 | CodigoTipoCapital=3; TipoCapital=; DataAutorizacaoCapital=2016-12-23T00:00:00; ValorCapitalSocial=2960775976.98; QuantidadeAcoesOrdinarias=329805243; QuantidadeAcoesPreferenciais=87392001; QuantidadeTotalAcoes=417197244 | CodigoTipoCapital=4; TipoCapital=; DataAutorizacaoCapital=2014-12-22T00:00:00; ValorCapitalSocial=5002000000.00; QuantidadeAcoesOrdinarias=278916250; QuantidadeAcoesPreferenciais=81899063; QuantidadeTotalAcoes=360815313
+FRE 102792 2021-04-09 021636202001010809.fre__CapitalSocial.xml 02cc0e2917a1a052fbe5096cefab2a57ab98f976f553d3a0495f0406397d51ff CodigoTipoCapital=2; TipoCapital=; DataAutorizacaoCapital=2021-03-01T00:00:00; ValorCapitalSocial=4381562343.52; QuantidadeAcoesOrdinarias=207000636; QuantidadeAcoesPreferenciais=68448034; QuantidadeTotalAcoes=275448670 | CodigoTipoCapital=1; TipoCapital=; DataAutorizacaoCapital=2016-12-23T00:00:00; ValorCapitalSocial=2960775976.98; QuantidadeAcoesOrdinarias=31352518; QuantidadeAcoesPreferenciais=10367206; QuantidadeTotalAcoes=41719724 | CodigoTipoCapital=3; TipoCapital=; DataAutorizacaoCapital=2016-12-23T00:00:00; ValorCapitalSocial=2960775976.98; QuantidadeAcoesOrdinarias=329805243; QuantidadeAcoesPreferenciais=87392001; QuantidadeTotalAcoes=417197244 | CodigoTipoCapital=4; TipoCapital=; DataAutorizacaoCapital=2014-12-22T00:00:00; ValorCapitalSocial=5002000000.00; QuantidadeAcoesOrdinarias=278916250; QuantidadeAcoesPreferenciais=81899063; QuantidadeTotalAcoes=360815313
+FRE 8410 17.1 CNPJ_Companhia 33.113.309/0001-47; ID_Documento 8410; Versao 9; Tipo_Capital Capital Emitido; Data_Autorizacao_Aprovacao 2011-05-06; Quantidade_Acoes_Ordinarias 56650000; Quantidade_Total_Acoes 56650000 | 17.2 2011-05-06 5150000 38.46000000
+FRE 1812 2010-08-09 d3a3cad30ec57431b8375296760e7d2102115677700b07bffcab706efbe252b9 CodigoTipoCapital=1; TipoCapital=; DataAutorizacaoCapital=2008-04-11T00:00:00; ValorCapitalSocial=28200.00; QuantidadeAcoesOrdinarias=1500000; QuantidadeAcoesPreferenciais=0; QuantidadeTotalAcoes=1500000 | CodigoTipoCapital=1; TipoCapital=; DataAutorizacaoCapital=2006-04-04T00:00:00; ValorCapitalSocial=130000.00; QuantidadeAcoesOrdinarias=50000000; QuantidadeAcoesPreferenciais=0; QuantidadeTotalAcoes=50000000 | registros no 17.2: 0
+FRE 3836 2010-12-16 f99166381fd0b87b20d7e44bca77f45a76cded07c80daa87ad27368df6c59ced CodigoTipoCapital=1; TipoCapital=; DataAutorizacaoCapital=2008-04-11T00:00:00; ValorCapitalSocial=28200.00; QuantidadeAcoesOrdinarias=1500000; QuantidadeAcoesPreferenciais=0; QuantidadeTotalAcoes=1500000 | CodigoTipoCapital=1; TipoCapital=; DataAutorizacaoCapital=2006-04-04T00:00:00; ValorCapitalSocial=130000.00; QuantidadeAcoesOrdinarias=50000000; QuantidadeAcoesPreferenciais=0; QuantidadeTotalAcoes=50000000 | registros no 17.2: 0
+FRE 4519 2011-02-01 163029d0c1435da564a598e78c7a081bf8fe341478536a25d23bf4c1df0a70be CodigoTipoCapital=1; TipoCapital=; DataAutorizacaoCapital=2008-04-11T00:00:00; ValorCapitalSocial=28200.00; QuantidadeAcoesOrdinarias=1500000; QuantidadeAcoesPreferenciais=0; QuantidadeTotalAcoes=1500000 | CodigoTipoCapital=1; TipoCapital=; DataAutorizacaoCapital=2006-04-04T00:00:00; ValorCapitalSocial=130000.00; QuantidadeAcoesOrdinarias=50000000; QuantidadeAcoesPreferenciais=0; QuantidadeTotalAcoes=50000000 | registros no 17.2: 0
+ITR 147900 2025-05-15 CNPJ_CIA 01.545.826/0001-07; DT_REFER 2025-03-31; VERSAO 1; QT_ACAO_ORDIN_CAP_INTEGR 134576; QT_ACAO_PREF_CAP_INTEGR 0; QT_ACAO_TOTAL_CAP_INTEGR 134576
+FRE 148981 2025-05-30 8a40046a3729f7c9639fbcf78e034493f1e113b3008144cc0ac8a58c56c993ea TipoCapital=Capital Emitido; DataAutorizacao=19/09/2024; ValorCapital=1.701.598.382,04; QtdAcoesOrdinarias=115936297; QtdAcoesPreferenciais=0; QtdTotalAcoes=115936297 | TipoCapital=Capital Autorizado; DataAutorizacao=07/08/2020; ValorCapital=0; QtdAcoesOrdinarias=442717977; QtdAcoesPreferenciais=0; QtdTotalAcoes=442717977 | TipoCapital=Capital Subscrito; DataAutorizacao=19/09/2024; ValorCapital=1.701.598.382,04; QtdAcoesOrdinarias=115936297; QtdAcoesPreferenciais=0; QtdTotalAcoes=115936297 | TipoCapital=Capital Integralizado; DataAutorizacao=19/09/2024; ValorCapital=1.701.598.382,04; QtdAcoesOrdinarias=115936297; QtdAcoesPreferenciais=0; QtdTotalAcoes=115936297
+FRE 149426 2025-06-11 b2c5187eb5cf32612aa3259ff198a22378df21f857fa5895977915df62a085f6 TipoCapital=Capital Emitido; DataAutorizacao=02/06/2025; ValorCapital=2.056.450.362,19; QtdAcoesOrdinarias=6.728.781; QtdAcoesPreferenciais=0; QtdTotalAcoes=6.728.781 | TipoCapital=Capital Autorizado; DataAutorizacao=02/06/2025; ValorCapital=0,00; QtdAcoesOrdinarias=30.000.000; QtdAcoesPreferenciais=0; QtdTotalAcoes=30.000.000 | TipoCapital=Capital Subscrito; DataAutorizacao=02/06/2025; ValorCapital=2.056.450.362,19; QtdAcoesOrdinarias=6.728.781; QtdAcoesPreferenciais=0; QtdTotalAcoes=6.728.781 | TipoCapital=Capital Integralizado; DataAutorizacao=02/06/2025; ValorCapital=2.056.450.362,19; QtdAcoesOrdinarias=6.728.781; QtdAcoesPreferenciais=0; QtdTotalAcoes=6.728.781
+FRE 146498 (antes do ITR) 2025-04-24 TipoCapital=Capital Subscrito; DataAutorizacao=19/09/2024; ValorCapital=1.701.598.382,04; QtdAcoesOrdinarias=115936297; QtdAcoesPreferenciais=0; QtdTotalAcoes=115936297 | TipoCapital=Capital Emitido; DataAutorizacao=19/09/2024; ValorCapital=1.701.598.382,04; QtdAcoesOrdinarias=115936297; QtdAcoesPreferenciais=0; QtdTotalAcoes=115936297 | TipoCapital=Capital Integralizado; DataAutorizacao=19/09/2024; ValorCapital=1.701.598.382,04; QtdAcoesOrdinarias=115936297; QtdAcoesPreferenciais=0; QtdTotalAcoes=115936297 | TipoCapital=Capital Autorizado; DataAutorizacao=07/08/2020; ValorCapital=0; QtdAcoesOrdinarias=442717977; QtdAcoesPreferenciais=0; QtdTotalAcoes=442717977
+
+propostas: 8
+IPE 013765 2010-06-16 2010-06-16 Assembleia | Alteração da redação do Art. 5º do Estatuto Social||Eleição dos Membros do Conselho de Adm | 
+IPE 013765 2010-06-16 2010-05-13 Assembleia | Alteração da redação do Art. 5º do Estatuto Social||Eleição dos Membros do Conselho de Adm | 
+IPE 013765 2010-06-16 2010-05-13 Assembleia | Alteração da redação do Art. 5º do Estatuto Social||Eleição dos Membros do Conselho de Adm | 
+IPE 013765 2010-09-01 2010-09-01 Aviso aos Acionistas | Aumento de capital||Emissão Particular de Ações | 
+IPE 013765 2010-09-10 2010-09-10 Comunicado ao Mercado | Reativação Unidade de Passo Fundo - RS | 
+IPE 013765 2010-09-27 2010-09-27 Comunicado ao Mercado | Aumento de capital | 
+IPE 013765 2010-10-08 2010-10-08 Comunicado ao Mercado | Alteração do Prazo para Subscrição de ações | 
+IPE 013765 2010-10-15 2010-10-15 Comunicado ao Mercado | Contrato de Exportação | 
+IPE 013765 2010-11-05 2010-11-05 Comunicado ao Mercado | Emissão Pública de Ações | 
+IPE 013765 2010-04-05 2010-04-05 Fato Relevante | Desdobro de Ações | 
+IPE 013765 2010-12-31 2010-06-21 Formulário de Referênc | Alteração de administrador ou membro do conselho fiscal | 
+IPE 013765 2010-04-05 2010-04-05 Reunião da Administraç | Desdobro de Ações | 
+IPE 013765 2010-06-16 2010-06-21 Reunião da Administraç | Eleição de Diretor(es)||Eleição do Diretor de Relações com Investidores||Posse dos Conselh | 
+IPE 013765 2010-09-01 2010-09-01 Reunião da Administraç | Aumento de capital | 
+IPE 013765 2010-11-05 2010-11-05 Reunião da Administraç | Homologar o aumento do Capital  social | 
+IPE 022365 2011-01-17 2011-02-04 Assembleia | Desdobramento de ações||Reforma Estatutária | 
+IPE 022365 2011-01-26 2011-02-08 Comunicado ao Mercado | Distribuição pública de ações | 
+IPE 022365 2011-02-08 2011-02-08 Comunicado ao Mercado | Anúncio de Início de Distribuição Pública | 
+IPE 022365 2011-03-09 2011-03-11 Comunicado ao Mercado | Anúncio de Encerramento de Distribuição Pública | 
+IPE 022365 2011-02-08 2011-02-08 Prospecto de Distribui | Prospecto Definitivo | 
+IPE 022365 2011-01-17 2011-02-04 Reunião da Administraç | Distribuição individual da remuneração da administração | 
+IPE 022365 2011-02-07 2011-02-08 Reunião da Administraç | Aprovação do aumento de capital da Companhia||Aprovação do Prospecto e do Offering Memoran | 
+IPE 022365 2011-02-08 2011-02-08 Reunião da Administraç | Homologação do aumento de capital||Verificação da subscrição das ações | 
+IPE 022365 2011-03-02 2011-03-02 Reunião da Administraç | Aumento do capital social da Companhia||Determinação da forma de subscrição e integralizaç | 
+IPE 013765 2011-08-25 2011-10-18 Assembleia | Eleição dos Membros do Conselho da Administração||Em Regime Extraordinário: Alteração da R | 
+IPE 013765 2011-08-25 2011-07-21 Assembleia | Alteração Art. 5º do Estatuto Social - Quantidade de ações Emitidas||Eleição de Membros do | 
+IPE 013765 2011-08-25 2011-07-21 Assembleia | Alteração Art. 5º do Estatuto Social - Quantidade de Ações Emitidas||Eleição de Membros do | 
+IPE 013765 2011-06-28 2011-06-28 Aviso aos Acionistas | Aumento de capital | 
+IPE 013765 2011-07-07 2011-07-07 Aviso aos Acionistas | Informações adicionais sobre o Aumento de Capital | 
+IPE 013765 2011-07-14 2011-07-15 Aviso aos Acionistas | Informações adicionais sobre o Aumento de Capital | 
+IPE 013765 2011-02-18 2011-02-18 Comunicado ao Mercado | Renovação do Contrato de Exportação Com a empresa Al Kafeel Company | 
+IPE 013765 2011-09-27 2011-09-27 Comunicado ao Mercado | Emissão Particular de Ações | 
+IPE 013765 2010-12-31 2011-07-18 Dados Econômico-Financ |  | 
+IPE 013765 2011-06-28 2011-06-28 Reunião da Administraç | Aumento de capital | 
+IPE 013765 2011-08-25 2011-10-18 Reunião da Administraç | Eleição da Diretoria||Posse dos Conselheiros | 
+IPE 013765 2011-09-28 2011-10-18 Reunião da Administraç | Eleição de Diretor||Homologar o aumento de capital||Renúncia do Diretor Presidente | 
+IPE 021636 2018-11-21 2018-11-21 Assembleia | Eleição de membros do Conselho de Administração||Grupamento de Ações | 021636IPE211120180104342508-61
+IPE 021636 2018-11-21 2018-11-05 Assembleia | Ajuste no valor da remuneração global dos administradores||Alteração de Membros do Conselh | 021636IPE211120180104340911-87
+IPE 021636 2018-11-21 2018-11-05 Assembleia | Alteração de Membros do Conselho de Administração||Grupamento de Ações||Remuneração dos Ad | 021636IPE211120180104340911-95
+IPE 021636 2018-10-22 2018-10-22 Comunicado ao Mercado | Cronograma para grupamento de ações | 021636IPE221020180104339514-07
+IPE 021636 2018-09-30 2018-11-26 Dados Econômico-Financ | Versão em Inglês | 021636IPE300920180104342708-61
+IPE 021636 2018-10-15 2018-10-15 Fato Relevante | Grupamento de Ações - Cronograma | 021636IPE151020180104338813-30
+IPE 021636 2018-10-24 2018-10-24 Fato Relevante | Grupamento de Ações - Cronograma | 021636IPE241020180104339711-51
+IPE 021636 2018-12-12 2018-12-12 Fato Relevante | Penhora ações Chipley | 021636IPE121220180104344612-88
+IPE 021636 2018-09-12 2018-10-15 Reunião da Administraç | (i) Ratificação das contratações dos Instrumentos Particulares de Prestação Fiança de CUST | 021636IPE120920180104338811-29
+IPE 021636 2018-10-01 2018-10-15 Reunião da Administraç | (i) Orientação de voto dos representantes da Chipley SP Participações S.A. ("Chipley") na  | 021636IPE011020180104338811-42
+IPE 021636 2018-11-05 2018-11-05 Reunião da Administraç | Eleição de membros do Conselho de Administração||Proposta AGE: Grupamento de Ações, Ratifi | 021636IPE051120180104340911-65
+IPE 021636 2019-12-12 2019-11-26 Assembleia | Autorizar a administração da Companhia a tomar as providências e praticar os atos necessár | 021636IPE121220190104379514-22
+IPE 021636 2019-12-12 2019-11-26 Assembleia | Autorizar a administração da Companhia a tomar as providências e praticar os atos necessár | 021636IPE121220190104379514-43
+IPE 021636 2019-04-30 2019-04-30 Assembleia | Destinação dos Resultados||Eleição de Membros dos Conselhos de Administração e Fiscal||Rem | 021636IPE300420190104358512-25
+IPE 021636 2019-04-30 2019-03-29 Assembleia | Destinação dos Resultados||Eleição de Membros dos Conselhos de Administração e Fiscal||Rem | 021636IPE300420190104355311-58
+IPE 021636 2019-04-30 2019-03-29 Assembleia | Destinação dos Resultados||Eleição de Membros dos Conselhos de Administração e Fiscal||Rem | 021636IPE300420190104355312-60
+IPE 021636 2018-12-19 2019-01-07 Comunicado ao Mercado | Reunião pública com o Mercado | 021636IPE191220180104347208-66
+IPE 021636 2019-12-18 2019-12-20 Comunicado ao Mercado | Reunião Aberta ao Mercado APIMEC | 021636IPE181220190104381905-41
+IPE 021636 2018-12-31 2019-03-27 Dados Econômico-Financ |  | 021636IPE311220180204355112-16
+IPE 021636 2018-12-31 2019-05-10 Dados Econômico-Financ | Versão em Inglês | 021636IPE311220180104359506-68
+IPE 021636 2019-03-31 2019-06-26 Dados Econômico-Financ | Versão em Inglês | 021636IPE310320190104364206-76
+IPE 021636 2019-06-30 2019-09-11 Dados Econômico-Financ | Versão em Inglês | 021636IPE300620190104371909-19
+IPE 021636 2019-04-09 2019-04-09 Fato Relevante | Celebração do Contrato de Compra e Venda de Ações do complexo eólico Alto Sertão III para  | 021636IPE090420190104356413-81
+IPE 021636 2019-03-27 2019-03-27 Reunião da Administraç | (i) Apreciar e encaminhar para deliberação da Assembleia Geral o relatório da administraçã | 021636IPE270320190104355112-88
+IPE 021636 2019-05-13 2019-05-14 Reunião da Administraç | Apreciar as demonstrações financeiras trimestrais, notas explicativas e press release da C | 021636IPE130520190104359812-79
+IPE 021636 2019-02-18 2019-07-23 Reunião da Administraç | (i) Aprovar a postergação dos vencimentos dos TARDs celebrados com partes relacionadas, CE | 021636IPE180220190104366913-66
+IPE 021636 2019-04-25 2019-07-23 Reunião da Administraç | (i) aprovar, nos termos do artigo 25 do Estatuto Social da Companhia, a retificação da ree | 021636IPE250420190104366913-72
+IPE 021636 2019-07-17 2019-07-23 Reunião da Administraç | (i) Tomar conhecimento da renúncia apresentada por membro do conselho de administração e e | 021636IPE170720190104366913-78
+IPE 021636 2019-08-14 2019-08-15 Reunião da Administraç | (i) Apreciar as demonstrações financeiras trimestrais, notas explicativas e press release  | 021636IPE140820190104369111-41
+IPE 021636 2019-03-27 2019-03-29 Reunião da Administraç | Parecer acerca das Demonstrações Financeiras | 021636IPE270320190104355311-84
+IPE 021636 2020-06-29 2020-06-29 Comunicado ao Mercado | Negociações atípicas de valores mobiliários | 021636IPE290620200104401112-10
+IPE 021636 2020-03-24 2020-03-25 Comunicado ao Mercado | Liquidação do CGI Desvinculação e Conversão de Ações | 021636IPE240320200204391411-43
+IPE 021636 2019-12-31 2020-04-16 Dados Econômico-Financ |  | 021636IPE311220190104393711-66
+IPE 021636 2019-12-31 2020-05-13 Dados Econômico-Financ | Versão em Inglês | 021636IPE311220190104396409-79
+IPE 021636 2020-02-20 2020-02-20 Fato Relevante | Encerramento investigações | 021636IPE200220200104388112-55
+IPE 021636 2020-04-15 2020-04-16 Reunião da Administraç | (i) Apreciar e encaminhar para deliberação da Assembleia Geral o relatório da administraçã | 021636IPE150420200104393711-48
+IPE 021636 2020-06-29 2020-06-29 Reunião da Administraç | Aprovação da convocação da AGO||Aprovação das informações trimestrais do primeiro trimestr | 021636IPE290620200104401111-14
+IPE 021636 2020-04-16 2020-04-16 Reunião da Administraç | Parecer acerca das Demonstrações Financeiras | 021636IPE160420200104393711-70
+
+conversoes_classe 021636: 0 linhas
+shape: (0, 14)
+┌───────────┬───────────┬───────────┬───────────┬───┬───────────┬───────────┬───────────┬──────────┐
+│ company_i ┆ classe_or ┆ classe_de ┆ ticker_or ┆ … ┆ fontes_of ┆ documento ┆ situacao_ ┆ data_vig │
+│ d         ┆ igem      ┆ stino     ┆ igem      ┆   ┆ iciais    ┆ ---       ┆ razao     ┆ encia    │
+│ ---       ┆ ---       ┆ ---       ┆ ---       ┆   ┆ ---       ┆ str       ┆ ---       ┆ ---      │
+│ str       ┆ str       ┆ str       ┆ str       ┆   ┆ str       ┆           ┆ str       ┆ date     │
+╞═══════════╪═══════════╪═══════════╪═══════════╪═══╪═══════════╪═══════════╪═══════════╪══════════╡
+└───────────┴───────────┴───────────┴───────────┴───┴───────────┴───────────┴───────────┴──────────┘
+
+013765 FRE 2243 17.3 328fd74852985b94b3f4693b8ebb752039223080451c26cf0c23f416077ba2ff 2007-11-07 2415000->24150000 | 2009-05-27 24150000->96600000 | 2010-04-05 96600000->289800000
+022365 fre_cia_aberta_2010.zip 5396 2010-09-02 2010-09-02 55818966 Subscricao_Capital_Anterior 697745.00000000
+022365 fre_cia_aberta_2010.zip 5396 2010-12-16 2010-12-16 6202196 Subscricao_Capital_Anterior 11.11000000
+022365 fre_cia_aberta_2010.zip 5396 2011-02-08 2011-02-08 69340017 Subscricao_Capital_Anterior 2.12351000
+022365 fre_cia_aberta_2010.zip 5396 2011-03-02 2011-03-02 10401002 Subscricao_Capital_Anterior 0.10197000
+013765 fre_cia_aberta_2010.zip 3485 2010-09-01 2010-11-05 115920000 Subscricao_Capital_Anterior 40.00000000
+022365 fre_cia_aberta_2011.zip 18076 2010-09-02 2010-09-02 55818966 Subscricao_Capital_Anterior 697745.00000000
+022365 fre_cia_aberta_2011.zip 18076 2010-12-16 2010-12-16 6202196 Subscricao_Capital_Anterior 11.11000000
+022365 fre_cia_aberta_2011.zip 18076 2011-02-08 2011-02-08 69340017 Subscricao_Capital_Anterior 2.12351000
+022365 fre_cia_aberta_2011.zip 18076 2011-03-02 2011-03-02 10401002 Subscricao_Capital_Anterior 0.10197000
+013765 fre_cia_aberta_2011.zip 16977 2010-09-01 2010-11-05 115920000 Subscricao_Capital_Anterior 40.00000000
+013765 fre_cia_aberta_2011.zip 16977 2011-06-28 2011-09-28 101430000 Subscricao_Capital_Anterior 25.00000000
+022365 fre_cia_aberta_2012.zip 23105 2010-09-02 2010-09-02 55818966 Subscricao_Capital_Anterior 697745.00000000
+022365 fre_cia_aberta_2012.zip 23105 2010-12-16 2010-12-16 6202196 Subscricao_Capital_Anterior 11.11000000
+022365 fre_cia_aberta_2012.zip 23105 2011-02-08 2011-02-08 69340017 Subscricao_Capital_Anterior 2.12351000
+022365 fre_cia_aberta_2012.zip 23105 2011-03-02 2011-03-02 10401002 Subscricao_Capital_Anterior 0.10197000
+013765 fre_cia_aberta_2012.zip 28043 2010-09-01 2010-11-05 115920000 Subscricao_Capital_Anterior 40.00000000
+013765 fre_cia_aberta_2012.zip 28043 2011-06-28 2011-09-28 101430000 Subscricao_Capital_Anterior 25.00000000
+013765 fre_cia_aberta_2012.zip 28043 2012-08-27 2012-11-29 202860000 Subscricao_Capital_Anterior 40.00000000
+022365 fre_cia_aberta_2013.zip 37303 2010-09-02 2010-09-02 55818966 Subscricao_Capital_Anterior 697745.00000000
+022365 fre_cia_aberta_2013.zip 37303 2010-12-16 2010-12-16 6202196 Subscricao_Capital_Anterior 11.11000000
+022365 fre_cia_aberta_2013.zip 37303 2011-02-08 2011-02-08 69340017 Subscricao_Capital_Anterior 2.12351000
+022365 fre_cia_aberta_2013.zip 37303 2011-03-02 2011-03-02 10401002 Subscricao_Capital_Anterior 0.10197000
+022365 fre_cia_aberta_2014.zip 43219 2011-02-07 2011-02-07 69340017 Subscricao_Capital_Anterior 212.35113930
+022365 fre_cia_aberta_2014.zip 43219 2011-03-02 2011-03-02 10401002 Subscricao_Capital_Anterior 10.19771187
+cadeia 013765: 289.800.000 (17.3, 05/04/2010) + 115.920.000 (17.2, 40% de 289,8 mi) = 405.720.000; + 101.430.000 (17.2, 25% de 405,72 mi) = 507.150.000 (17.1 do FRE 16977)
+022365 FRE 9340 2011-05-31 9320015e0af4ee7a62264ad09c5706fa1a754d304f4c1d07b3da66878722c7a1 2 2011-03-04 10401002 | 3 2011-03-04 10401002 | 1 2011-03-02 10401002 | 2 2011-02-11 69340017 | 3 2011-02-11 69340017 | 1 2011-02-07 69340017 | 1 2011-01-17 186065886 | 2 2011-01-17 186065886 | 3 2011-01-17 186065886 | 4 2010-10-26 0
+022365 FRE 22684 2012-11-14 89fd1ed111d5719430017f883b336b29ec3e0b5e9f1da43a47acc1fb000a5c79 2 2011-03-04 10401002 | 3 2011-03-04 10401002 | 1 2011-03-02 10401002 | 2 2011-02-11 69340017 | 3 2011-02-11 69340017 | 1 2011-02-07 69340017 | 1 2011-01-17 186065886 | 2 2011-01-17 186065886 | 3 2011-01-17 186065886 | 4 2010-10-26 0
+[conferir] fim: código 0, pico 0.13 GB (teto 4.0 GB), 1.0 s
