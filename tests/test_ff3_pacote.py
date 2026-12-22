@@ -1697,6 +1697,13 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     assert confere("2014-09-15", 100.0, meio=(140.0,), total=140.0) == (fre, 40.0, False)
     assert confere("2014-09-15", 100.0, delta=100.0, total=200.0) == (fre, 100.0, False) and confere("2014-09-15", 100.0, delta=100.0, total=150.0) == (fre, 0.0, True)
     assert confere("2014-09-15", 100.0, total=180.0) == (fre, 80.0, False)            # o quadro também não trazia o aumento anterior (012319 em 2017)
+    # dois aumentos da mesma homologação entram ou faltam juntos (020060: 9.393.834, 14.659.783 e 15.130.239)
+    fl = [(D("2018-02-28"), "ON", q_, D("2018-03-06")) for q_ in (5265949.0, 470456.0)]
+    hm, a_ref = {("ON", D("2018-02-28")): D("2018-03-06")}, D("2018-03-19")
+    na_h = e04.fluxos_na_homologacao(fl, hm, [], "ON", a_ref)[0]
+    for q_, soma_ in ((9393834.0, 5736405.0), (15130239.0, 0.0)):
+        for t_ in (None, lambda ch_: 15130239.0):
+            assert e04.conferir_aumento_na_ancora(fl, na_h, hm, [], "ON", a_ref, q_, lambda s_, c_, d_: iter([tuple(9393834.0 + sum(f_[2] for f_ in x_) for x_ in (s_, c_))]), None, t_)[1:] == (soma_, False)
     # só até 18 meses depois da homologação (021636, nove anos; 011312, dois a três)
     assert confere("2015-12-24", 100.0) == (fre, 40.0, False) and confere("2015-12-25", 100.0) == fica and confere("2021-12-31", 100.0, total=140.0) == fica
 

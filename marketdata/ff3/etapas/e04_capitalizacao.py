@@ -225,27 +225,29 @@ def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, ant
     if not q_ancora or not cur:
         return fl, 0.0, False
 
-    def comparar(k_, com_, antes_de):
-        ja_, p_ = ancora_ja_inclui(q_ancora, anteriores([f_ for j_, f_ in enumerate(fl) if j_ != k_], com_, antes_de))
+    def comparar(ks_, com_, antes_de):
+        ja_, p_ = ancora_ja_inclui(q_ancora, anteriores([f_ for j_, f_ in enumerate(fl) if j_ not in ks_], com_, antes_de))
         return (None, None) if p_ is None or abs(p_[1] / p_[0] - 1) <= 0.01 else (ja_, p_[1] - p_[0])
     antes = [k_ for k_ in cur if ref < orig[k_][0] <= ref + timedelta(days=120)
              and not any(ref < e_[0] <= orig[k_][0] and MQ.especie_da_classe(e_[1]) == esp for e_ in eventos)]
     if antes:
         k_ = min(antes, key=lambda j_: orig[j_][0])
         na_ref_ = [f_ if j_ != k_ else (ref, *f_[1:]) for j_, f_ in enumerate(fl)]
-        if comparar(k_, na_ref_, ref)[0]:
+        if comparar({k_}, na_ref_, ref)[0]:
             fl = na_ref_
     depois = [k_ for k_ in cur if max(orig[k_][0], homol[(esp, orig[k_][0])]) <= ref <= homol[(esp, orig[k_][0])] + timedelta(days=LIMITE_DIAS_AUMENTO_NA_ANCORA)]
     if depois:
         k_ = max(depois, key=lambda j_: homol[(esp, orig[j_][0])])
         h_ = homol[(esp, orig[k_][0])]
-        ja_, soma_ = comparar(k_, fl, orig[k_][0])
+        # os aumentos da mesma homologação entram ou faltam juntos (020060: duas conversões no aviso de 06/03/2018, e o FRE 72406, com o quadro de antes das duas)
+        juntos = {j_ for j_ in depois if homol[(esp, orig[j_][0])] == h_}
+        de_ = min(orig[j_][0] for j_ in juntos)
+        tot_ = max((t_ for j_ in juntos if (t_ := totais((esp, orig[j_][0])))), default=None) if totais is not None else None
+        ja_, soma_ = comparar(juntos, fl, de_)
         if ja_ is None and sem_conversao is not None:
-            tot_ = totais((esp, orig[k_][0])) if totais is not None else None
-            if tot_ and abs(tot_ / q_ancora - 1) > 0.005 and ancora_ja_inclui(q_ancora, sem_conversao([f_ for j_, f_ in enumerate(fl) if j_ != k_], fl, orig[k_][0]))[0] is not None:
+            if tot_ and abs(tot_ / q_ancora - 1) > 0.005 and ancora_ja_inclui(q_ancora, sem_conversao([f_ for j_, f_ in enumerate(fl) if j_ not in juntos], fl, de_))[0] is not None:
                 return fl, tot_ - q_ancora, False
         if ja_ is False:
-            tot_ = totais((esp, orig[k_][0])) if totais is not None else None
             if tot_ and tot_ >= 0.995 * (q_ancora + soma_):
                 return fl, tot_ - q_ancora, False
             voltou = any(q_ and abs(q_ / (q_ancora + soma_) - 1) <= 0.005 for q_ in (q_no_meio(h_) if q_no_meio is not None else []))
@@ -714,6 +716,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 continue
             so_o_da_data = (lambda q_, r_=r: aumento_sem_os_da_mesma_homologacao(r_["data"], q_, fc_hom.get((r_["company_id"], r_["especie"]), ())) if r_["tipo_fluxo"] == "aumento" else q_)
             if so_o_da_data(r["delta"]) != r["delta"]:
+                print("aumento somado no FRE a outro da mesma homologação, contado só o da data:", r["company_id"], r["especie"], r["data"], r["delta"], "->", so_o_da_data(r["delta"]), r["doc_id"])
                 r = {**r, "delta": so_o_da_data(r["delta"])}
             pn_ = fluxo_nao_ocorreu(r["delta"], fc_nao.get((r["company_id"], r["especie"], r["data"]), ()))
             if pn_ is not None:
