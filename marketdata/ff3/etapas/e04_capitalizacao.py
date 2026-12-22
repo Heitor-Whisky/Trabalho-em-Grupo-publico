@@ -378,26 +378,34 @@ def quantidade_desmentida_depois(docs, anc, q_linha, d, a, levar):
     """chave QUANTIDADE_DESMENTIDA_DEPOIS (alertas da _r47; 007811 07/2024, 003050 12/2024): o formulário de referência novo (2023 em diante) não traz os quadros 17.2 a 17.4, e
     sem eles nenhum movimento de capital aparece como não comprovado. O que resta é a data do quadro 17.1 (ou a referência do ITR/DFP): um documento entregue depois da data de
     informação que mostra outra quantidade numa data entre a da âncora e d prova que o capital já tinha mudado.
-    docs: documentos da espécie; anc: âncora; levar(documento): quantidade dele levada até d, ou None. O primeiro documento não descartado entregue depois de a decide; o seguinte
-    confirma se fica mais perto dele do que da linha (erro de um documento só não basta). Devolve (quantidade, documento, confirmado), ou None."""
+    Duas forças de prova. ITR/DFP com referência até d é posição: vale o de referência mais próxima de d. Só o FRE é data de aprovação, que muitas vezes vem antes da
+    homologação: vale o primeiro entregue, e a linha leva outra causa, para o ato ser lido antes. Nos dois casos, um ITR/DFP com referência na data da mudança ou depois que ainda
+    mostra a quantidade da linha (0,5%), entregue antes ou depois, anula o desmentido: naquela data as ações novas não existiam.
+    docs: documentos da espécie; anc: âncora; levar(documento): quantidade dele levada até d, ou None. O documento seguinte confirma se fica mais perto do número novo do que da
+    linha (erro de um documento só não basta). Devolve (quantidade, documento, confirmado, "posicao" ou "so_fre"), ou None."""
     def data_(x):
         return x.get("aut_17_1") if x["tipo"] == "FRE" else x["ref_doc"]
+
+    def igual_(x):
+        q_ = levar(x)
+        return bool(q_ and q_ > 0 and abs(q_ / q_linha - 1) <= 0.005)
     d0 = data_(anc) or anc["ref"]
     if not q_linha or q_linha <= 0:
         return None
-    fin = sorted((x for x in docs if x.get("estado_ate") is None and not x["descartado"] and x["q"] and x["q"] > 0 and a < x["pub"] <= d + timedelta(days=DIAS_DESMENTIDA)),
+    val = sorted((x for x in docs if x.get("estado_ate") is None and not x["descartado"] and x["q"] and x["q"] > 0 and x["pub"] <= d + timedelta(days=DIAS_DESMENTIDA)),
                  key=lambda x: (x["pub"], x["ref_doc"], str(x["doc_id"])))
-    for k_, x in enumerate(fin):
-        dt_ = data_(x)
-        if dt_ is None or not d0 < dt_ <= d:
-            continue
-        q_ = levar(x)
-        if q_ is None or q_ <= 0 or abs(q_ / q_linha - 1) <= 0.005:
-            return None
-        seg_ = next((y for y in fin[k_ + 1:] if y["doc_id"] != x["doc_id"] and y["pub"] > x["pub"] and (data_(y) or y["ref_doc"]) >= dt_), None)
-        q2_ = levar(seg_) if seg_ is not None else None
-        return q_, x, bool(q2_ and q2_ > 0 and abs(math.log(q2_ / q_)) < abs(math.log(q2_ / q_linha)))
-    return None
+    fin = [x for x in val if x["pub"] > a]
+    na_janela = [x for x in fin if data_(x) is not None and d0 < data_(x) <= d]
+    pos_ = [x for x in na_janela if x["tipo"] != "FRE"]
+    if not na_janela:
+        return None
+    x = max(pos_, key=lambda y: y["ref_doc"]) if pos_ else na_janela[0]      # na mesma referência, o primeiro entregue
+    q_, dt_ = levar(x), data_(x)
+    if q_ is None or q_ <= 0 or igual_(x) or any(y["tipo"] != "FRE" and y["ref_doc"] >= dt_ and igual_(y) for y in val):
+        return None
+    seg_ = next((y for y in fin if y["doc_id"] != x["doc_id"] and y["pub"] > x["pub"] and (data_(y) or y["ref_doc"]) >= dt_), None)
+    q2_ = levar(seg_) if seg_ is not None else None
+    return q_, x, bool(q2_ and q2_ > 0 and abs(math.log(q2_ / q_)) < abs(math.log(q2_ / q_linha))), "posicao" if pos_ else "so_fre"
 
 
 DELTA_MIN_SERIE, FOLGA_SERIE, DIAS_SEGUINTE_SERIE = 0.01, 0.10, 400      # chave TESOURARIA_DA_SERIE_DAS_EMITIDAS
@@ -1930,12 +1938,14 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                                      for e_, cls_ in (("ON", ("ON",)), ("PN", ("PN", "PNA", "PNB", "PNC", "PND")))]) if dm_ and conhecido else None
                 row["quantidade_desmentida_razao"] = rz_
                 row["quantidade_desmentida_confirmada"] = all(v_[2] for v_ in dm_.values()) if dm_ else None
+                row["quantidade_desmentida_prova"] = ("so_fre" if any(v_[3] == "so_fre" for v_ in dm_.values()) else "posicao") if dm_ else None
                 row["quantidade_desmentida_doc"] = ";".join(sorted({str(v_[1]["doc_id"]) for v_ in dm_.values()})) or None
                 row["quantidade_desmentida_data_prova"] = max((v_[1]["pub"] for v_ in dm_.values()), default=None)
                 if rz_ is not None:
                     row["quantidade_comprovada_completa"] = False
                     if rz_ > 1 + LIMITE_MOVIMENTO_SEM_DOCUMENTO and row["quantidade_desmentida_confirmada"]:
-                        row["movimento_sem_documento_valor_retirado"], row["causa_sem_valor"] = row["me_documental"], "quantidade_desmentida_por_documento_posterior"
+                        row["movimento_sem_documento_valor_retirado"], row["causa_sem_valor"] = row["me_documental"], (
+                            "quantidade_desmentida_so_por_fre_posterior" if row["quantidade_desmentida_prova"] == "so_fre" else "quantidade_desmentida_por_documento_posterior")
                         row["me_documental"], conhecido = None, False
             row["classe_sem_preco_valida"] = sem_preco
             row["tem_documento"] = bool(conhecido and (row.get("q_ON") or 0) + (row.get("q_PN_total") or 0) > 0)

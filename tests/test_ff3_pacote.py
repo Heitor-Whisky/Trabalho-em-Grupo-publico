@@ -1758,16 +1758,26 @@ def test_e04_quantidade_desmentida_por_documento_posterior(tmp_path, monkeypatch
 
     def f(docs, d="2024-07-31", a="2024-07-31"):
         r = e04.quantidade_desmentida_depois([anc, *docs], anc, 21.0, D(d), D(a), lambda x: x["q"])
-        return r and (r[0], r[1]["doc_id"], r[2])
-    assert f([itr, itr2]) == (246.0, "140924", True)
-    assert f([itr]) == (246.0, "140924", False) and f([itr, {**itr2, "q": 21.0}]) == (246.0, "140924", False)      # sem confirmação: só a marca
+        return r and (r[0], r[1]["doc_id"], r[2], r[3])
+    assert f([itr, itr2]) == (246.0, "140924", True, "posicao")
+    assert f([itr]) == (246.0, "140924", False, "posicao")                                    # sem confirmação: só a marca
+    assert f([itr, {**itr2, "q": 21.0}]) is None                                               # em 30/09 o capital ainda era o da linha
+    assert f([itr, {**itr2, "q": 30.0}]) == (246.0, "140924", False, "posicao")
     assert f([itr, itr2], d="2024-05-31", a="2024-05-31") is None                              # a prova é de data posterior à da linha
     assert f([itr, itr2], a="2024-08-13") is None and f([{**itr, "descartado": True}]) is None
     assert f([{**itr, "q": 21.0}, itr2]) is None                                               # o documento seguinte confirma a linha
     fre = doc("FRE", "1", "2024-07-10", "2024-10-01", 300.0)
-    assert f([fre, itr2]) == (300.0, "1", True) and f([{**fre, "aut_17_1": D("2024-08-10")}, itr2]) is None
+    assert f([fre, itr2]) == (300.0, "1", True, "so_fre") and f([{**fre, "aut_17_1": D("2024-08-10")}, itr2]) is None
     assert f([{**fre, "aut_17_1": D("2018-03-28")}]) is None                                   # o mesmo quadro da âncora
     assert f([{**itr, "pub": D("2025-12-31")}]) is None
+    assert f([fre, itr, itr2]) == (246.0, "140924", True, "posicao")                           # a posição vence o quadro do FRE
+    # quadro aprovado em 20/06 e homologado depois de 30/09: o ITR de 30/09 com o capital da linha anula, em qualquer ordem de entrega, também se já era conhecido
+    fre20, dfp = doc("FRE", "2", "2024-06-20", "2024-11-20", 31.5), doc("DFP", "3", "2024-12-31", "2025-03-20", 31.5)
+    velho = doc("ITR", "4", "2024-09-30", "2024-11-10", 21.0)
+    assert f([fre20, dfp]) == (31.5, "2", True, "so_fre") and f([velho, fre20, dfp]) is None and f([{**velho, "pub": D("2025-01-10")}, fre20, dfp]) is None
+    assert f([velho, fre20, dfp], d="2024-11-15", a="2024-11-15") is None
+    assert f([{**velho, "descartado": True}, fre20, dfp]) == (31.5, "2", True, "so_fre")
+    assert e04.razao_movimento_sem_documento([(100.0, 50.0, 25.0)]) == 2.0 == e04.razao_movimento_sem_documento([(100.0, 50.0, 100.0)])      # queda conta como alta
 
 
 def test_e04_eventos_do_preco_em_outra_classe_de_pn(tmp_path, monkeypatch):
