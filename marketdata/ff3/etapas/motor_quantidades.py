@@ -28,6 +28,7 @@ def especie_da_classe(c):
 class Empresa:
     """Dados de ações de uma empresa já organizados por data (listas ordenadas)."""
     evento_uma_vez = False                       # marketdata: chave EVENTO_DE_CLASSE_UMA_VEZ (o e04 liga)
+    desfaz_conversao = False                     # marketdata: chave CONVERSAO_PARCIAL_DESFEITA (o e04 liga)
 
     def __init__(self, eventos, fluxos, conversoes, acrescimos, classes_docs):
         # eventos: lista (data, classe, razao, comprovado_em) ordenada; fluxos: lista (data, especie, delta, comprovado_em) ; conversoes: lista (vigencia, cls_origem, cls_destino, k|None, q_convertida|None, comprovado_em|None); q_convertida = conversão PARCIAL (voluntária: só essa quantidade migra)
@@ -117,10 +118,31 @@ def um_por_ato(acoes, st, info):
     return out
 
 
+def desfazer_conversao(st, especie, dados):
+    """marketdata (revisão do PR 144, A1; chave CONVERSAO_PARCIAL_DESFEITA; 021636, 1.627.706 ON em PN em 24/03/2020): na projeção para trás, a conversão parcial com a quantidade
+    e a razão escritas em documento se desfaz: a origem recebe de volta a quantidade convertida, e o destino perde essa quantidade vezes a razão. Muda st e devolve True. Sem
+    uma das duas, com a classe de destino fora do estado ou com o destino menor que o recebido, st não muda e devolve False (a espécie segue indeterminada)."""
+    co, cd_, k, qc = dados
+    if k is None or qc is None:
+        return False
+    if especie_da_classe(co) == especie:
+        alvo, delta = [co] if co in st else list(st), qc
+    elif cd_ in st:
+        alvo, delta = [cd_], -qc * k
+    else:
+        return False
+    tot = sum(st[c] for c in alvo)
+    if tot + delta < -0.5:
+        return False
+    for c in alvo:
+        st[c] = max(0.0, st[c] + delta * (st[c] / tot if tot > 0 else 1.0 / len(alvo)))
+    return True
+
+
 def projetar(emp, especie, q0, r, d, a, kind="emit", transf_in=None, prova=None):
     """Projeta q0 (quantidade da ESPÉCIE na data de referência r) até d. Retorna (estado_por_classe, info).
     kind: 'emit' (emitidas) ou 'tes' (tesouraria: só eventos e conversões). transf_in: dict (data, classe_destino) -> quantidade recebida de outra espécie (já multiplicada por k)."""
-    info = {"evento_classe_sem_divisao": False, "pn_aumento_rateado": False, "indeterminado": False, "n_eventos": 0, "n_fluxos": 0, "n_conversoes": 0, "saidas": [], "nao_comprovados": [], "n_eventos_repetidos": 0}
+    info = {"evento_classe_sem_divisao": False, "pn_aumento_rateado": False, "indeterminado": False, "n_eventos": 0, "n_fluxos": 0, "n_conversoes": 0, "saidas": [], "nao_comprovados": [], "n_eventos_repetidos": 0, "n_conversoes_desfeitas": 0}
     pesos, sem_div = emp.pesos_classe(especie, r, a)
     st = {c: q0 * w for c, w in pesos.items()}
     if r == d:
@@ -212,6 +234,8 @@ def projetar(emp, especie, q0, r, d, a, kind="emit", transf_in=None, prova=None)
                 tot = sum(st.values())
                 for k in st:
                     st[k] -= dados * (st[k] / tot if tot > 0 else 1.0 / len(st))
+            elif tipo == "conversao" and emp.desfaz_conversao and desfazer_conversao(st, especie, dados):
+                info["n_conversoes_desfeitas"] += 1
             elif tipo == "conversao" or tipo == "acrescimo":
                 info["indeterminado"] = True
         info["n_eventos"] += 0

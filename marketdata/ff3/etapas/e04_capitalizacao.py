@@ -155,10 +155,32 @@ def prova_da_leitura_corrigida(provas, ent, docs, a):
     return max((p for p in pv if p > a), default=None)
 
 
+def conversoes_sem_classe(curadas, classes):
+    """marketdata (chave CONVERSAO_PARCIAL_DESFEITA; E5at, 021636, que só tem PNA e recebia a conversão numa "PN" que não existe): linhas de conversoes_curadas cuja classe de PN
+    não está entre as que os documentos da companhia dão na data (o documento mais próximo). Origem "PN" sem letra é a espécie inteira e vale; companhia sem documento de
+    classes tem uma PN só, e vale. curadas: [(companhia, vigência, origem, destino)]; classes: {companhia: [(entrega, {classe: quantidade})]}. A rodada para se houver alguma."""
+    fora = []
+    for (cid, v, co, cd_) in curadas:
+        docs = [x for x in classes.get(cid, ()) if sum(q or 0 for q in x[1].values()) > 0]
+        tem = set(min(docs, key=lambda x: abs((x[0] - v).days))[1]) if docs else None
+        if tem is not None and ((cd_ != "ON" and cd_ not in tem) or (co not in ("ON", "PN") and co not in tem)):
+            fora.append((cid, v, co, cd_, sorted(tem)))
+    return fora
+
+
 def descartadas_com_prova(docs, provas):
     """marketdata ("descartes_curados"): leituras da seleção tiradas pelo lote curado, de volta como válidas e com a data da prova, na forma que prova_distribuicao_rad
     espera. provas: {doc_id: data da prova} da companhia e espécie."""
     return [{**x, "descartado": False, "_prova": provas[str(x["doc_id"])]} for x in docs if str(x["doc_id"]) in provas and str(x.get("evid_excl") or "").startswith("documental_")]
+
+
+def prova_da_tesouraria_descartada(ta, docs, provas, a, d, doc_ancora=None):
+    """marketdata ("descartes_curados", só o campo tesouraria): data da prova quando a linha de data de informação a deixa de usar, por prova ainda não entregue, a
+    tesouraria de um documento já entregue; senão None. O documento segue em docs pelas emitidas e conta se a seleção o põe à frente da posição usada (ta) ou se não há
+    outra posição; doc_ancora: documento da âncora das emitidas, preferido como na seleção da tesouraria. provas: {doc_id: data da prova} da companhia e espécie."""
+    fora = [{**x, "descartado": False, "_prova": provas[str(x["doc_id"])]} for x in docs if str(x["doc_id"]) in provas and x["pub"] <= a < provas[str(x["doc_id"])]]
+    esc = escolher(fora + ([ta] if ta is not None else []), a, d, preferir_doc=doc_ancora) if fora else None
+    return esc["_prova"] if esc is not None and "_prova" in esc else None
 
 
 LIMITE_MOVIMENTO_SEM_DOCUMENTO = 0.20          # chave MOVIMENTO_SEM_DOCUMENTO_NA (cartão do pesquisador de 21/12/2026 23:18 UTC, "NA se mudar mais de 20%")
@@ -576,10 +598,10 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     CONF_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_confirmacao"], str(r_["doc_id"])))
         # revisão do PR 128 (M1): versões do FRE do RAD tiradas pela DISTRIBUICAO_NO_RAD com o balanço que confirma a distribuição entregue depois do FRE; entre as
         # duas entregas a versão fica fora (registro da principal, como no FRE desmentido: "Fora também antes, com a data") e a linha que a usaria leva a data da prova
-        DESC_P = {}                                     # marketdata: descartes curados, {(companhia, espécie): {doc_id: data da prova}}
+        DESC_P, DESC_T = {}, {}                         # marketdata: descartes curados, {(companhia, espécie): {doc_id: data da prova}}; DESC_T, só a tesouraria
         if CONTEMP and _cm0.DESCARTES_CURADOS is not None:
             for r_ in E.ler_csv(_cm0.DESCARTES_CURADOS, infer_schema_length=0).iter_rows(named=True):
-                DESC_P.setdefault((r_["company_id"], r_["especie"]), {})[r_["doc_id"]] = date.fromisoformat(r_["evidencia_disponivel_desde"])
+                (DESC_P if "emitidas" in r_["campos"] else DESC_T).setdefault((r_["company_id"], r_["especie"]), {})[r_["doc_id"]] = date.fromisoformat(r_["evidencia_disponivel_desde"])
         LEIT_P = {}                                     # marketdata: leituras corrigidas, {(companhia, espécie, doc_id): data da prova}
         if CONTEMP and _cm0.LEITURAS_CURADAS is not None:
             for r_ in E.ler_csv(_cm0.LEITURAS_CURADAS, infer_schema_length=0).iter_rows(named=True):
@@ -837,8 +859,12 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             acresc.setdefault(r["company_id"], []).append((r["data_ex"], cb, r.get("classe_emitida"), r["q_novas_por_antiga"]))
         for (cid, doc, ver, pub), g in cls.group_by(["company_id", "doc_id", "versao", "data_pub"], maintain_order=True):
             clsd.setdefault(cid, []).append((pub, {r["classe"]: r["q"] for r in g.iter_rows(named=True)}))
+        if _cm0.CONVERSAO_PARCIAL_DESFEITA and conv_c is not None:
+            sem_ = conversoes_sem_classe(conv_c.select("company_id", "data_vigencia", "classe_origem", "classe_destino").rows(), clsd)
+            assert not sem_, f"conversoes_curadas com classe que a companhia não tem na data: {sem_}"
         emps = {}
 
+        MQ.Empresa.desfaz_conversao = _cm0.CONVERSAO_PARCIAL_DESFEITA  # revisão do PR 144 (A1): conversão parcial com quantidade e razão documentadas se desfaz para trás
         MQ.Empresa.evento_uma_vez = _cm0.EVENTO_DE_CLASSE_UMA_VEZ      # fase E, E5ah: o mesmo ato registrado em duas classes de PN, sem a divisão em classes, vale uma vez
         def empresa(cid):
             if cid not in emps:
@@ -1596,6 +1622,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                 dp_ = max(x_ for x_ in (cur_["entrega"], row.get(f"tesouraria_data_prova_{esp}")) if x_ is not None)
                                 row[f"tesouraria_data_prova_{esp}"], row[f"tesouraria_prova_posterior_{esp}"] = dp_, a < dp_
                                 ta = dict(ta, q=q_tc_)
+                    if (ent, esp) in DESC_T and anc["tipo"] != "SUCESSAO" and (pv_ := prova_da_tesouraria_descartada(ta, docs, DESC_T[(ent, esp)], a, d, anc["doc_id"])) is not None:
+                        DESC_HIT.add(pv_)
                     if anc["tipo"] == "SUCESSAO":
                         TES[esp] = {c: 0.0 for c in Q[esp]}
                         ta = None
@@ -1705,6 +1733,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                 f"n_eventos_{esp}": INFO[esp].get("n_eventos", 0), f"n_fluxos_{esp}": INFO[esp].get("n_fluxos", 0), f"n_conversoes_{esp}": INFO[esp].get("n_conversoes", 0)})
                     if _cm0.EVENTO_DE_CLASSE_UMA_VEZ:
                         row[f"n_eventos_repetidos_{esp}"] = INFO[esp].get("n_eventos_repetidos", 0)
+                    if _cm0.CONVERSAO_PARCIAL_DESFEITA:
+                        row[f"n_conversoes_desfeitas_{esp}"] = INFO[esp].get("n_conversoes_desfeitas", 0)
                     # v2.22 (D60): fonte comprobatória das emitidas (só quando o valor é usado antes da publicação da versão)
                     _eu = bool(anc["uso_post"] and a < anc["pub_versao"])
                     row[f"corroboracao_doc_{esp}"] = anc.get("corrob_doc") if _eu else None
