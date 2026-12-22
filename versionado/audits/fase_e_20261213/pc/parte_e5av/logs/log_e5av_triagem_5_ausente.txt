@@ -1,0 +1,82 @@
+companhias: 449 | cortes com mudança (companhia, corte): 32441
+
+### controle: regra atual reproduzida contra o pacote (estados por corte)
+julgamentos (corte, documento, espécie): 2735760 | guardados: 102772 | divergentes: 0 (guardados 0 )
+
+### (1) descartes da triagem com uma reapresentação de referência anterior como vizinha
+estados descartados (corte, documento): 1213 | com reapresentação anterior vizinha: 70
+documentos distintos descartados em algum corte: 91 | com essa vizinha em algum corte: 7 | companhias: 6
+por evidência (estados): [('contemporanea', 45), ('posterior', 25)] | vizinha anterior / seguinte: 54 / 54
+shape: (7, 10)
+┌───────────────┬─────────┬──────────┬────────┬────────┬──────────────────┬──────────────┬────────────────┬──────────────┬───────────────┐
+│ company_id    ┆ especie ┆ tipo_doc ┆ doc_id ┆ versao ┆ data_ref_efetiva ┆ emitidas     ┆ primeiro_corte ┆ ultimo_corte ┆ ev_atual      │
+│ ---           ┆ ---     ┆ ---      ┆ ---    ┆ ---    ┆ ---              ┆ ---          ┆ ---            ┆ ---          ┆ ---           │
+│ str           ┆ str     ┆ str      ┆ str    ┆ i64    ┆ date             ┆ f64          ┆ date           ┆ date         ┆ str           │
+╞═══════════════╪═════════╪══════════╪════════╪════════╪══════════════════╪══════════════╪════════════════╪══════════════╪═══════════════╡
+│ BR_CVM_016705 ┆ PN      ┆ ITR      ┆ 130588 ┆ 1      ┆ 2023-06-30       ┆ 1.16574e8    ┆ 2023-08-31     ┆ 2026-04-30   ┆ contemporanea │
+│ BR_CVM_025160 ┆ ON      ┆ ITR      ┆ 159285 ┆ 1      ┆ 2026-03-31       ┆ 6.2490e9     ┆ 2026-06-30     ┆ 2026-06-30   ┆ contemporanea │
+│ BR_CVM_025720 ┆ ON      ┆ ITR      ┆ 143987 ┆ 1      ┆ 2024-09-30       ┆ 46.0         ┆ 2024-12-31     ┆ 2026-11-30   ┆ contemporanea │
+│ BR_CVM_027057 ┆ ON      ┆ ITR      ┆ 141447 ┆ 1      ┆ 2024-06-30       ┆ 1.34172428e8 ┆ 2024-08-31     ┆ 2026-11-30   ┆ posterior     │
+│ BR_CVM_027626 ┆ ON      ┆ FRE      ┆ 145130 ┆ 6      ┆ 2025-02-28       ┆ 1.97585471e8 ┆ 2025-02-28     ┆ 2025-02-28   ┆ contemporanea │
+│ BR_CVM_027626 ┆ ON      ┆ ITR      ┆ 143809 ┆ 3      ┆ 2024-09-30       ┆ 1.0          ┆ 2025-01-31     ┆ 2026-11-30   ┆ contemporanea │
+│ BR_CVM_080152 ┆ PN      ┆ ITR      ┆ 115867 ┆ 2      ┆ 2022-03-31       ┆ 1000.0       ┆ 2022-05-31     ┆ 2022-06-30   ┆ contemporanea │
+└───────────────┴─────────┴──────────┴────────┴────────┴──────────────────┴──────────────┴────────────────┴──────────────┴───────────────┘
+
+### (2) mudanças com a regra nova
+[pular] passam a sobreviver: 65 estados, 4 documentos, 4 companhias | passam a cair: 57 estados, 6 documentos, 4 companhias | mudam só a evidência: 0
+shape: (10, 13)
+┌───────────┬───────────────┬─────────┬──────────┬────────┬────────┬──────────────────┬────────────┬──────────────┬────────────────┬──────────────┬───────────────┬───────────────┐
+│ mudanca   ┆ company_id    ┆ especie ┆ tipo_doc ┆ doc_id ┆ versao ┆ data_ref_efetiva ┆ data_pub   ┆ emitidas     ┆ primeiro_corte ┆ ultimo_corte ┆ ev_atual      ┆ ev_nova       │
+│ ---       ┆ ---           ┆ ---     ┆ ---      ┆ ---    ┆ ---    ┆ ---              ┆ ---        ┆ ---          ┆ ---            ┆ ---          ┆ ---           ┆ ---           │
+│ str       ┆ str           ┆ str     ┆ str      ┆ str    ┆ i64    ┆ date             ┆ date       ┆ f64          ┆ date           ┆ date         ┆ str           ┆ str           │
+╞═══════════╪═══════════════╪═════════╪══════════╪════════╪════════╪══════════════════╪════════════╪══════════════╪════════════════╪══════════════╪═══════════════╪═══════════════╡
+│ sobrevive ┆ BR_CVM_016705 ┆ PN      ┆ ITR      ┆ 130588 ┆ 1      ┆ 2023-06-30       ┆ 2023-08-21 ┆ 1.16574e8    ┆ 2023-08-31     ┆ 2026-04-30   ┆ contemporanea ┆ nenhuma       │
+│ sobrevive ┆ BR_CVM_025720 ┆ ON      ┆ ITR      ┆ 143987 ┆ 1      ┆ 2024-09-30       ┆ 2024-12-26 ┆ 46.0         ┆ 2024-12-31     ┆ 2026-11-30   ┆ contemporanea ┆ nenhuma       │
+│ sobrevive ┆ BR_CVM_027057 ┆ ON      ┆ ITR      ┆ 141447 ┆ 1      ┆ 2024-06-30       ┆ 2024-08-27 ┆ 1.34172428e8 ┆ 2024-08-31     ┆ 2026-11-30   ┆ posterior     ┆ nenhuma       │
+│ sobrevive ┆ BR_CVM_027626 ┆ ON      ┆ ITR      ┆ 143809 ┆ 3      ┆ 2024-09-30       ┆ 2024-12-16 ┆ 1000.0       ┆ 2025-02-28     ┆ 2026-11-30   ┆ contemporanea ┆ nenhuma       │
+│ cai       ┆ BR_CVM_022055 ┆ ON      ┆ ITR      ┆ 141728 ┆ 1      ┆ 2024-06-30       ┆ 2024-09-13 ┆ 6.8568e7     ┆ 2024-11-30     ┆ 2026-11-30   ┆ nenhuma       ┆ posterior     │
+│ cai       ┆ BR_CVM_025720 ┆ ON      ┆ ITR      ┆ 133319 ┆ 1      ┆ 2023-03-31       ┆ 2023-12-28 ┆ 46.0         ┆ 2023-12-31     ┆ 2026-11-30   ┆ nenhuma       ┆ contemporanea │
+│ cai       ┆ BR_CVM_025720 ┆ ON      ┆ ITR      ┆ 139317 ┆ 2      ┆ 2024-03-31       ┆ 2024-06-28 ┆ 46000.0      ┆ 2024-06-30     ┆ 2024-06-30   ┆ nenhuma       ┆ contemporanea │
+│ cai       ┆ BR_CVM_025720 ┆ ON      ┆ ITR      ┆ 143566 ┆ 2      ┆ 2024-06-30       ┆ 2024-11-28 ┆ 46000.0      ┆ 2024-11-30     ┆ 2026-11-30   ┆ nenhuma       ┆ contemporanea │
+│ cai       ┆ BR_CVM_027650 ┆ ON      ┆ ITR      ┆ 147824 ┆ 2      ┆ 2025-03-31       ┆ 2025-05-15 ┆ 115000.0     ┆ 2025-06-30     ┆ 2026-11-30   ┆ nenhuma       ┆ posterior     │
+│ cai       ┆ BR_CVM_080152 ┆ PN      ┆ ITR      ┆ 119936 ┆ 1      ┆ 2022-06-30       ┆ 2022-08-15 ┆ 1000.0       ┆ 2022-08-31     ┆ 2022-08-31   ┆ nenhuma       ┆ contemporanea │
+└───────────┴───────────────┴─────────┴──────────┴────────┴────────┴──────────────────┴────────────┴──────────────┴────────────────┴──────────────┴───────────────┴───────────────┘
+[ausente] passam a sobreviver: 44 estados, 6 documentos, 6 companhias | passam a cair: 45 estados, 5 documentos, 3 companhias | mudam só a evidência: 10
+shape: (11, 13)
+┌───────────┬───────────────┬─────────┬──────────┬────────┬────────┬──────────────────┬────────────┬──────────────┬────────────────┬──────────────┬───────────────┬───────────┐
+│ mudanca   ┆ company_id    ┆ especie ┆ tipo_doc ┆ doc_id ┆ versao ┆ data_ref_efetiva ┆ data_pub   ┆ emitidas     ┆ primeiro_corte ┆ ultimo_corte ┆ ev_atual      ┆ ev_nova   │
+│ ---       ┆ ---           ┆ ---     ┆ ---      ┆ ---    ┆ ---    ┆ ---              ┆ ---        ┆ ---          ┆ ---            ┆ ---          ┆ ---           ┆ ---       │
+│ str       ┆ str           ┆ str     ┆ str      ┆ str    ┆ i64    ┆ date             ┆ date       ┆ f64          ┆ date           ┆ date         ┆ str           ┆ str       │
+╞═══════════╪═══════════════╪═════════╪══════════╪════════╪════════╪══════════════════╪════════════╪══════════════╪════════════════╪══════════════╪═══════════════╪═══════════╡
+│ sobrevive ┆ BR_CVM_016705 ┆ PN      ┆ ITR      ┆ 130588 ┆ 1      ┆ 2023-06-30       ┆ 2023-08-21 ┆ 1.16574e8    ┆ 2023-08-31     ┆ 2026-04-30   ┆ contemporanea ┆ nenhuma   │
+│ sobrevive ┆ BR_CVM_025160 ┆ ON      ┆ ITR      ┆ 159285 ┆ 1      ┆ 2026-03-31       ┆ 2026-06-30 ┆ 6.2490e9     ┆ 2026-06-30     ┆ 2026-06-30   ┆ contemporanea ┆ nenhuma   │
+│ sobrevive ┆ BR_CVM_025720 ┆ ON      ┆ ITR      ┆ 143987 ┆ 1      ┆ 2024-09-30       ┆ 2024-12-26 ┆ 46.0         ┆ 2024-12-31     ┆ 2024-12-31   ┆ contemporanea ┆ nenhuma   │
+│ sobrevive ┆ BR_CVM_027057 ┆ ON      ┆ ITR      ┆ 141447 ┆ 1      ┆ 2024-06-30       ┆ 2024-08-27 ┆ 1.34172428e8 ┆ 2024-08-31     ┆ 2026-11-30   ┆ posterior     ┆ nenhuma   │
+│ sobrevive ┆ BR_CVM_027626 ┆ ON      ┆ FRE      ┆ 145130 ┆ 6      ┆ 2025-02-28       ┆ 2025-02-28 ┆ 1.97585471e8 ┆ 2025-02-28     ┆ 2025-02-28   ┆ contemporanea ┆ nenhuma   │
+│ sobrevive ┆ BR_CVM_080152 ┆ PN      ┆ ITR      ┆ 115867 ┆ 2      ┆ 2022-03-31       ┆ 2022-05-27 ┆ 1000.0       ┆ 2022-05-31     ┆ 2022-06-30   ┆ contemporanea ┆ nenhuma   │
+│ cai       ┆ BR_CVM_017493 ┆ ON      ┆ ITR      ┆ 143027 ┆ 1      ┆ 2024-09-30       ┆ 2024-11-13 ┆ 815000.0     ┆ 2025-02-28     ┆ 2026-11-30   ┆ nenhuma       ┆ posterior │
+│ cai       ┆ BR_CVM_017493 ┆ PN      ┆ ITR      ┆ 143027 ┆ 1      ┆ 2024-09-30       ┆ 2024-11-13 ┆ 1.47e6       ┆ 2025-02-28     ┆ 2026-11-30   ┆ nenhuma       ┆ posterior │
+│ cai       ┆ BR_CVM_025720 ┆ ON      ┆ ITR      ┆ 133319 ┆ 1      ┆ 2023-03-31       ┆ 2023-12-28 ┆ 46.0         ┆ 2024-06-30     ┆ 2026-11-30   ┆ nenhuma       ┆ posterior │
+│ cai       ┆ BR_CVM_025720 ┆ ON      ┆ ITR      ┆ 143566 ┆ 2      ┆ 2024-06-30       ┆ 2024-11-28 ┆ 46000.0      ┆ 2024-12-31     ┆ 2026-11-30   ┆ nenhuma       ┆ posterior │
+│ cai       ┆ BR_CVM_027570 ┆ ON      ┆ ITR      ┆ 142342 ┆ 1      ┆ 2024-09-30       ┆ 2024-10-25 ┆ 1000.0       ┆ 2025-03-31     ┆ 2025-03-31   ┆ nenhuma       ┆ posterior │
+└───────────┴───────────────┴─────────┴──────────┴────────┴────────┴──────────────────┴────────────┴──────────────┴────────────────┴──────────────┴───────────────┴───────────┘
+
+documentos com algum estado mudado (regra ausente ): 11
+temporal refeito: linhas 85614 -> 85617
+tabela final: julgados 55777 | controle (atual x pacote) divergentes: 0 | mudam com a regra nova: 7
+shape: (7, 13)
+┌───────────────┬─────────┬──────────┬────────┬────────┬────────────┬───────────────┬───────────┬───────────┬─────────┬───────────┬──────────────┬────────────────────────────────────────────────────────┐
+│ company_id    ┆ especie ┆ tipo_doc ┆ doc_id ┆ versao ┆ flag_atual ┆ ev_atual      ┆ flag_nova ┆ ev_nova   ┆ rp_nova ┆ rn_nova   ┆ viz_ant_nova ┆ viz_seg_nova                                           │
+│ ---           ┆ ---     ┆ ---      ┆ ---    ┆ ---    ┆ ---        ┆ ---           ┆ ---       ┆ ---       ┆ ---     ┆ ---       ┆ ---          ┆ ---                                                    │
+│ str           ┆ str     ┆ str      ┆ str    ┆ i64    ┆ bool       ┆ str           ┆ bool      ┆ str       ┆ null    ┆ f64       ┆ null         ┆ str                                                    │
+╞═══════════════╪═════════╪══════════╪════════╪════════╪════════════╪═══════════════╪═══════════╪═══════════╪═════════╪═══════════╪══════════════╪════════════════════════════════════════════════════════╡
+│ BR_CVM_016705 ┆ PN      ┆ ITR      ┆ 130588 ┆ 1      ┆ true       ┆ contemporanea ┆ false     ┆ nenhuma   ┆ null    ┆ null      ┆ null         ┆ null                                                   │
+│ BR_CVM_017493 ┆ ON      ┆ ITR      ┆ 143027 ┆ 1      ┆ false      ┆ nenhuma       ┆ true      ┆ posterior ┆ null    ┆ 6.794208  ┆ null         ┆ FRE 144580 v3 ref 2025-02-05 pub 2025-02-05 q 913      │
+│ BR_CVM_017493 ┆ PN      ┆ ITR      ┆ 143027 ┆ 1      ┆ false      ┆ nenhuma       ┆ true      ┆ posterior ┆ null    ┆ 6.79467   ┆ null         ┆ FRE 144580 v3 ref 2025-02-05 pub 2025-02-05 q 1646     │
+│ BR_CVM_025720 ┆ ON      ┆ ITR      ┆ 133319 ┆ 1      ┆ false      ┆ nenhuma       ┆ true      ┆ posterior ┆ null    ┆ -6.907755 ┆ null         ┆ ITR 139316 v2 ref 2023-06-30 pub 2024-06-28 q 46000000 │
+│ BR_CVM_025720 ┆ ON      ┆ ITR      ┆ 143566 ┆ 2      ┆ false      ┆ nenhuma       ┆ true      ┆ posterior ┆ null    ┆ 6.907755  ┆ null         ┆ ITR 143987 v1 ref 2024-09-30 pub 2024-12-26 q 46000    │
+│ BR_CVM_025720 ┆ ON      ┆ ITR      ┆ 143987 ┆ 1      ┆ true       ┆ contemporanea ┆ true      ┆ posterior ┆ null    ┆ -6.907755 ┆ null         ┆ DFP 146227 v1 ref 2024-12-31 pub 2025-04-07 q 46000000 │
+│ BR_CVM_027057 ┆ ON      ┆ ITR      ┆ 141447 ┆ 1      ┆ true       ┆ posterior     ┆ false     ┆ nenhuma   ┆ null    ┆ null      ┆ null         ┆ null                                                   │
+└───────────────┴─────────┴──────────┴────────┴────────┴────────────┴───────────────┴───────────┴───────────┴─────────┴───────────┴──────────────┴────────────────────────────────────────────────────────┘
+emitidas final reescrita: linhas 85094 85094
+[conferir] fim: código 0, pico 0.92 GB (teto 4.0 GB), 30.4 s

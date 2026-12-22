@@ -1,0 +1,8 @@
+company_id,especie,tipo_doc,doc_id,versao,flag_atual,ev_atual,flag_nova,ev_nova,rp_nova,rn_nova,viz_ant_nova,viz_seg_nova
+BR_CVM_016705,PN,ITR,130588,1,true,contemporanea,false,nenhuma,,,,
+BR_CVM_017493,ON,ITR,143027,1,false,nenhuma,true,posterior,,6.794207511628032,,FRE 144580 v3 ref 2025-02-05 pub 2025-02-05 q 913
+BR_CVM_017493,PN,ITR,143027,1,false,nenhuma,true,posterior,,6.794669577517904,,FRE 144580 v3 ref 2025-02-05 pub 2025-02-05 q 1646
+BR_CVM_025720,ON,ITR,133319,1,false,nenhuma,true,posterior,,-6.907755278982137,,ITR 139316 v2 ref 2023-06-30 pub 2024-06-28 q 46000000
+BR_CVM_025720,ON,ITR,143566,2,false,nenhuma,true,posterior,,6.907755278982137,,ITR 143987 v1 ref 2024-09-30 pub 2024-12-26 q 46000
+BR_CVM_025720,ON,ITR,143987,1,true,contemporanea,true,posterior,,-6.907755278982137,,DFP 146227 v1 ref 2024-12-31 pub 2025-04-07 q 46000000
+BR_CVM_027057,ON,ITR,141447,1,true,posterior,false,nenhuma,,,,

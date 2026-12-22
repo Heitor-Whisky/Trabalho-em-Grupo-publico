@@ -20,6 +20,8 @@ c = pl.col
 CH = ["company_id", "especie", "tipo_doc", "doc_id", "versao"]
 TRI = {"nenhuma", "contemporanea", "posterior"}
 L5, L50, L2 = math.log(5), math.log(50), math.log(2)
+import os
+RG = os.environ.get('E5AV_REGRA', 'pular'); SUF = '' if RG == 'pular' else '_' + RG   # variante gravada para o e04 (pular = principal)
 
 t = pl.read_parquet(P / 'dados/acoes_docs_emitidas_temporal.parquet')
 e = pl.read_parquet(P / 'dados/acoes_docs_emitidas.parquet')
@@ -159,10 +161,10 @@ for rg in ('pular', 'ausente'):
     print(Z.select('mudanca', 'company_id', 'especie', 'tipo_doc', 'doc_id', 'versao', 'data_ref_efetiva', 'data_pub', 'emitidas', 'primeiro_corte', 'ultimo_corte', 'ev_atual', 'ev_nova'))
 
 # estados temporais refeitos (regra 'pular'): descartado/evidência trocados onde a regra nova muda; intervalos refeitos como no e02 (só os documentos que mudam)
-X = R.filter(c('regra') == 'pular', (c('flag_nova') != c('flag_atual')) | (c('ev_nova') != c('ev_atual')))
+X = R.filter(c('regra') == RG, (c('flag_nova') != c('flag_atual')) | (c('ev_nova') != c('ev_atual')))
 novo = {(r['corte'], *[r[k] for k in CH]): (r['flag_nova'], r['ev_nova']) for r in X.iter_rows(named=True)}
 muda = {k[1:] for k in novo}
-print('\ndocumentos com algum estado mudado (regra pular):', len(muda))
+print('\ndocumentos com algum estado mudado (regra', RG, '):', len(muda))
 CAMPOS = ["data_pub", "data_ref", "emitidas", "escala_corrigida_x1000", "escala_evidencia", "base_do_documento", "data_ref_efetiva", "descartado_por_inconsistencia", "evidencia_exclusao", "estado_emitidas"]
 chave_m = pl.DataFrame([dict(zip(CH, k)) for k in muda], schema={k: t.schema[k] for k in CH}) if muda else None
 manter = t.join(chave_m, on=CH, how='anti') if muda else t
@@ -183,7 +185,7 @@ for k in sorted(muda, key=str):
         linhas.append({**dict(zip(CH, k)), 'estado_desde': desde, 'estado_ate': hist[j + 1][0] if j + 1 < len(hist) else None, **dict(zip(CAMPOS, vals))})
 T2 = pl.concat([manter, pl.DataFrame(linhas, schema=t.schema).select(t.columns)]).sort(*CH, 'estado_desde') if linhas else t
 print('temporal refeito: linhas', t.height, '->', T2.height)
-T2.write_parquet(OUT / 'acoes_docs_emitidas_temporal_regra_nova.parquet')
+T2.write_parquet(OUT / f'acoes_docs_emitidas_temporal_regra_nova{SUF}.parquet')
 
 # tabela final (acoes_docs_emitidas): triagem de todos os documentos com a regra nova
 fin = {}
@@ -193,7 +195,7 @@ for r in e.select(*CH, 'data_pub', 'data_ref', 'data_ref_efetiva', 'emitidas', '
 mud, n_ctrl_f = [], 0
 for (cid, esp), g in fin.items():
     g = sorted([dict(r, _q=qn(cid, esp, r['data_ref_efetiva'], r['emitidas']), _aut=AUT.get(tuple(r[k] for k in CH))) for r in g], key=ordem)
-    a0, a1 = julgar(g, 'atual'), julgar(g, 'pular')
+    a0, a1 = julgar(g, 'atual'), julgar(g, RG)
     for i, d in enumerate(g):
         if (a0[i][0], a0[i][1]) != (d['descartado_por_inconsistencia'], d['evidencia_exclusao']): n_ctrl_f += 1
         if (a1[i][0], a1[i][1]) != (a0[i][0], a0[i][1]):
@@ -201,11 +203,11 @@ for (cid, esp), g in fin.items():
                         'viz_ant_nova': desc(g, a1[i][4]), 'viz_seg_nova': desc(g, a1[i][5])})
 M = pl.DataFrame(mud, infer_schema_length=None) if mud else pl.DataFrame(schema={**{k: e.schema[k] for k in CH}, 'flag_nova': pl.Boolean, 'ev_nova': pl.String, 'rp_nova': pl.Float64, 'rn_nova': pl.Float64})
 print('tabela final: julgados', sum(len(g) for g in fin.values()), '| controle (atual x pacote) divergentes:', n_ctrl_f, '| mudam com a regra nova:', M.height)
-if M.height: print(M); M.write_csv(OUT / 'final_mudancas.csv')
+if M.height: print(M); M.write_csv(OUT / f'final_mudancas{SUF}.csv')
 E2 = e.join(M.select(*CH, 'flag_nova', 'ev_nova', 'rp_nova', 'rn_nova').cast({k: e.schema[k] for k in CH}), on=CH, how='left').with_columns(
     pl.when(c('flag_nova').is_not_null()).then(c('flag_nova')).otherwise(c('descartado_por_inconsistencia')).alias('descartado_por_inconsistencia'),
     pl.when(c('ev_nova').is_not_null()).then(c('ev_nova')).otherwise(c('evidencia_exclusao')).alias('evidencia_exclusao'),
     pl.when(c('flag_nova').is_not_null()).then(c('rp_nova')).otherwise(c('ln_razao_anterior')).alias('ln_razao_anterior'),
     pl.when(c('flag_nova').is_not_null()).then(c('rn_nova')).otherwise(c('ln_razao_proximo')).alias('ln_razao_proximo')).select(e.columns)
-E2.write_parquet(OUT / 'acoes_docs_emitidas_regra_nova.parquet')
+E2.write_parquet(OUT / f'acoes_docs_emitidas_regra_nova{SUF}.parquet')
 print('emitidas final reescrita: linhas', e.height, E2.height)

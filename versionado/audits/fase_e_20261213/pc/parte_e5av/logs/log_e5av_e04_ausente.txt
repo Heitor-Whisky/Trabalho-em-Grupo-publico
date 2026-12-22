@@ -1,0 +1,8 @@
+trava obtida 18:17:16
+livre antes: 34.67 GB
+Win32_Battery BatteryStatus: 2
+== cópia já existe: as entradas da triagem são trocadas e o e04 regrava as saídas
+== e04_capitalizacao --so-registrar regra_nova_ausente: saida 0 (75s)
+== linhas regra_nova_ausente: saida 0 (18s)
+== guardados 48 arquivos de regra_nova_ausente
+livre depois: 34.64 GB
