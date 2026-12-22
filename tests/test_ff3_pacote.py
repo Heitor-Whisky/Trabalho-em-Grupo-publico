@@ -922,6 +922,39 @@ def test_e04_tesouraria_da_serie_das_emitidas(tmp_path, monkeypatch):
     assert regra(fre, t1, [itr1, fre], [t2], conv=[(D("2021-06-10"), "PN", "ON", 1.0, None, None)]) is None
 
 
+def test_e04_tesouraria_sem_o_cancelado(tmp_path, monkeypatch):
+    """Chave TESOURARIA_SEM_O_CANCELADO (E5ad): cancelamento provado por ato, seguido de recompra. A tesouraria antiga perde a queda das emitidas; sem ato, só a marca."""
+    _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"TESOURARIA_SEM_O_CANCELADO": True})
+    e04 = _modulo("e04_pacote", (PASTA / "etapas" / "e04_capitalizacao.py").read_text("utf8"), PASTA / "etapas" / "e04_capitalizacao.py")
+    D = date.fromisoformat
+    d, a = D("2021-05-28"), D("2021-05-31")
+
+    def doc(id_, ref, q):
+        return {"doc_id": id_, "ref": D(ref), "ref_sel": D(ref), "pub": D(ref), "q": q, "tipo": "ITR", "versao": 1, "descartado": False}
+
+    def regra(anc_q, tes_q, curados, eventos=()):
+        em = e04.MQ.Empresa(list(eventos), [], [], [], [])
+        itr, fre, ta = doc("i", "2021-03-31", 1000e6), doc("f", "2021-05-28", anc_q), doc("i", "2021-03-31", tes_q)
+        q, c = e04.tesouraria_sem_o_cancelado(em, "ON", anc_q, fre, ta, [itr, fre], curados, a, d)
+        return (round(q) if q is not None else None), (c["doc"] if isinstance(c, dict) else c)
+
+    def ato(q, ref="2021-03-31", doc_="ato", entrega="2021-05-10"):
+        return {"ref": D(ref), "q": q, "doc": doc_, "entrega": D(entrega)}
+    assert regra(960e6, 50e6, [ato(40e6)]) == (10e6, "ato")
+    # a quantidade do ato bate a 0,5%; a tesouraria cai o mesmo que as emitidas, e a circulação é a do documento da tesouraria (950 mi)
+    assert regra(960e6, 50e6, [ato(40.1e6)]) == (10e6, "ato")
+    assert regra(960e6, 50e6, [ato(41e6)]) == (None, "sem_ato")
+    # sem ato, ou com o ato de outra posição de tesouraria: fica como está, com a marca
+    assert regra(960e6, 50e6, []) == regra(960e6, 50e6, [ato(40e6, ref="2020-12-31")]) == (None, "sem_ato")
+    # dois cancelamentos sobre a mesma posição: vale o total que bate com a queda
+    assert regra(960e6, 50e6, [ato(15e6, doc_="so_o_primeiro"), ato(40e6, doc_="os_dois")]) == (10e6, "os_dois")
+    # queda um pouco acima da tesouraria (arredondamento) não a deixa negativa; queda que não cabe nela, aumento ou diferença de até 1% não são cancelamento de tesouraria
+    assert regra(960e6, 39.9e6, [ato(40e6)]) == (0, "ato")
+    assert regra(960e6, 30e6, [ato(40e6)]) == regra(1040e6, 50e6, [ato(40e6)]) == regra(992e6, 50e6, [ato(8e6)]) == (None, None)
+    # desdobramento de 2 para 1 entre a tesouraria e a linha: o curado está na base da referência da tesouraria, e a posição devolvida também
+    assert regra(1920e6, 50e6, [ato(40e6)], [(D("2021-04-15"), "ON", 2.0, D("2021-04-10"))]) == (10e6, "ato")
+
+
 def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     """Cartão de 20/12/2026 ("Fora se o seguinte desmente"): o FRE que muda a quantidade e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois,
     que repete a antiga, fica fora com a data da prova; os outros casos não mudam."""
