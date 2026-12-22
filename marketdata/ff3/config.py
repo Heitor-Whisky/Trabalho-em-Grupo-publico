@@ -72,6 +72,8 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           # marketdata (revisão do PR 131, 018309 2013-2015), e04: linha que mudaria acima do limite com um aumento ou redução que só um FRE entregue depois da data de
           # informação registra, sem documento da época que o prove, fica sem valor, com a causa e a data da prova
           "MOVIMENTO_SEM_DOCUMENTO_NA": bool,
+          # marketdata (medição D1 de 21/12/2026; 015458 12/2018), e04: ON e PN de documentos diferentes que concordam no total e não na divisão vêm do mesmo documento
+          "EMITIDAS_DO_MESMO_DOCUMENTO": bool,
           # fase E (revisão do PR 129, M1; 002429 PN 2020), e02: sem vizinha a até 400 dias, a posição mais próxima com o mesmo número (2%) confirma a qualquer distância
           "TESOURARIA_VIZINHA_DISTANTE_IGUAL": bool,
           # fase E (revisão do PR 129, M5; 011991), e02: a tesouraria do item 15.1 do FRE (curada em rad_conferencia) confirma pelo mesmo número; não vira posição

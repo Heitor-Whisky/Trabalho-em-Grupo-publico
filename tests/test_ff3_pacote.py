@@ -1243,6 +1243,22 @@ def test_e04_razao_do_movimento_sem_documento(tmp_path, monkeypatch):
     assert r([(0.0, 0.0, 10.0)]) == float("inf") and r([(0.0, None, None)]) is None
 
 
+def test_e04_mesmo_documento_nas_especies(tmp_path, monkeypatch):
+    """Chave EMITIDAS_DO_MESMO_DOCUMENTO: mesma soma com divisão diferente usa um documento só; total diferente, espécie ausente ou soma que já bate não mudam."""
+    f, d = _e04_puro(tmp_path, monkeypatch).mesmo_documento_nas_especies, date(2018, 12, 28)
+
+    def caso(a, b, ref_a=date(2019, 5, 30), ref_b=date(2019, 3, 27), indet=False):
+        tab = {i: {e: None if q is None else {"doc_id": i, "q": q, "ref": r} for e, q in zip(("ON", "PN"), par)} for i, par, r in (("A", a, ref_a), ("B", b, ref_b))}
+        s = f({"ON": tab["A"]["ON"], "PN": tab["B"]["PN"]}, lambda i, e: tab[i][e], lambda e, x: None if indet else x["q"], d)
+        return {e: x["doc_id"] for e, x in s.items()}
+    assert caso((15359181.0, 0.0), (12408814.0, 2950367.0)) == {"ON": "B", "PN": "B"}          # 015458: o FRE de 03/2019 é o mais próximo
+    assert caso((15359181.0, 0.0), (12408814.0, 2950367.0), ref_a=date(2018, 12, 31)) == {"ON": "A", "PN": "A"}
+    assert caso((100.0, 0.0), (100.0, 50.0)) == {}                                            # totais diferentes: aumento ou redução, não conversão
+    assert caso((18583004.0, None), (9291502.0, 18582348.0)) == {}                            # 012319 09/2014: o ato só traz a ON
+    assert caso((60.0, 40.0), (60.1, 40.0)) == {} and caso((15.0, 0.0), (12.0, 3.0), indet=True) == {}
+    assert f({"ON": {"doc_id": "A", "q": 1.0, "ref": d}, "PN": None}, None, None, d) == {}
+
+
 def _v2_05_pacote(tmp_path, monkeypatch):
     _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
     monkeypatch.setitem(sys.modules, "comum", _modulo("comum", (PASTA / "camada" / "comum.py").read_text("utf8"), PASTA / "camada" / "comum.py"))

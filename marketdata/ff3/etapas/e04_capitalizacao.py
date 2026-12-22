@@ -190,6 +190,30 @@ def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, ant
     return fl, 0.0, False
 
 
+def mesmo_documento_nas_especies(escolhidos, do_documento, levar, d):
+    """chave EMITIDAS_DO_MESMO_DOCUMENTO: a ON e a PN escolhidas em documentos diferentes, que trazem as duas espécies e concordam no total (0,5%) mas não na divisão
+    (houve conversão entre eles sem data registrada), contam duas vezes, ou perdem, as ações convertidas (015458 12/2018, 014311 12/2025). Quando a soma da linha não bate
+    com o total de nenhum dos dois, as duas espécies vêm do documento mais próximo de d. escolhidos: {espécie: documento}; do_documento(doc_id, espécie) e
+    levar(espécie, documento) -> quantidade em d ou None. Devolve {espécie: documento}, ou {} se nada muda."""
+    on, pn = escolhidos.get("ON"), escolhidos.get("PN")
+    if on is None or pn is None or str(on["doc_id"]) == str(pn["doc_id"]):
+        return {}
+    pares = [{esp: do_documento(x["doc_id"], esp) for esp in ("ON", "PN")} for x in (on, pn)]
+    if any(x is None or x["q"] is None for p in pares for x in p.values()):
+        return {}                                                   # documento que só traz uma espécie não diz o total (012319 09/2014)
+    qs = [[levar(esp, p[esp]) for esp in ("ON", "PN")] for p in (*pares, {"ON": on, "PN": pn})]
+    if any(q is None for par in qs for q in par):
+        return {}
+    t_on, t_pn, t_linha = (sum(par) for par in qs)
+    if min(t_on, t_pn) <= 0 or abs(t_on / t_pn - 1) > 0.005 or any(abs(t_linha / t - 1) <= 0.005 for t in (t_on, t_pn)):
+        return {}
+
+    def distancia(x):
+        n = (x.get("ref_sel", x["ref"]) - d).days
+        return abs(n), n > 0
+    return pares[0] if distancia(on) <= distancia(pn) else pares[1]
+
+
 def razao_movimento_sem_documento(especies):
     """chave MOVIMENTO_SEM_DOCUMENTO_NA: quanto a linha mudaria (razão >= 1, para mais ou para menos) com os aumentos e reduções que só um FRE entregue depois da data
     de informação registra. especies: [(valor de mercado, circulação, circulação com os movimentos)], uma por espécie. A redução que zera a espécie não conta: nas
@@ -1101,13 +1125,24 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             # v2.14 (C1, OMGE3 -> MEGA3 2021): depois de uma reorganização documentada (sucessão entre empresas), documento da sucessora com referência ANTERIOR à
             # reorganização (holding ainda vazia) não é âncora sozinho; vale a quantidade documentada depois dela ou a âncora sintética da sucessão
             reorg = reorg_ent.get(ent)                     # v2.15 (D8): só nova holding e mudança de emissor
+            par_doc = {}
+            row["emitidas_do_mesmo_documento"] = False
+            if _cm0.EMITIDAS_DO_MESMO_DOCUMENTO:
+                docs_p = {e_: [x for x in emit_d.get((ent, e_), []) if reorg is None or d < reorg or x["ref_doc"] >= reorg] for e_ in ("ON", "PN")}
+
+                def levar_(e_, x_):
+                    st_p, inf_p = MQ.projetar(em, e_, x_["q"], x_["ref"], d, a, "emit", None, prova=a)
+                    return None if inf_p["indeterminado"] else sum(st_p.values())
+                par_doc = mesmo_documento_nas_especies({e_: escolher(docs_p[e_], a, d) for e_ in docs_p},
+                                                       lambda i_, e_: escolher([x for x in docs_p[e_] if str(x["doc_id"]) == str(i_)], a, d, incluir_descartados=True), levar_, d)
+                row["emitidas_do_mesmo_documento"] = bool(par_doc)
             for _passada in (1, 2):   # 2 passadas: as saídas de conversão/acréscimo de uma espécie alimentam a outra (ON→PN e PN→ON)
                 duv_h = False                              # aumento curado com a âncora no meio e quantidade que não bate com nenhum dos lados (vale a última passada)
                 for esp in ("PN", "ON"):
                     docs = emit_d.get((ent, esp), [])
                     if reorg is not None and d >= reorg:
                         docs = [x for x in docs if x["ref_doc"] >= reorg]
-                    anc = escolher(docs, a, d)
+                    anc = par_doc.get(esp) or escolher(docs, a, d)
                     if anc is None:
                         anc = ancora_sintetica(ent, esp, a, d)
                     if _cm0.FLUXOS_CURADOS is not None:
