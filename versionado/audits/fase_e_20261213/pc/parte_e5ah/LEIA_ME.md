@@ -14,12 +14,14 @@
 São 8 linhas. Nenhuma delas tem descarte no PR 135 (head 01a08ddf).
 
 **021636, FRE 100847 e 102792, ON e PN.**
-- A linha "Subscrito" de 01/03/2021 (207.000.636 ON e 68.448.034 PN) é o aumento aprovado e ainda não emitido.
-- O próprio FRE traz o Emitido de 23/12/2016: 31.352.518 ON e 10.367.206 PN. A DFP 102453 (30/03/2021) e o ITR 104329 (14/05/2021) confirmam.
-- O aumento só se emite em 06/05/2021, com 19.502.468 ON e 38.920.274 PN.
+- A linha "Subscrito" de 01/03/2021 (207.000.636 ON e 68.448.034 PN) é o aumento aprovado e ainda não emitido. O aumento só se emite em 06/05/2021, com 19.502.468 ON e 38.920.274 PN.
+- A prova é o ITR 104329 (posição de 31/03/2021, entregue em 14/05/2021), com 31.352.518 ON e 10.367.206 PN.
+- Sinais anteriores, que não cobrem a data da linha, ficam na nota: o Emitido de 23/12/2016 do próprio FRE e a DFP 102453 (30/03/2021, posição de 31/12/2020, descartada no pacote).
+- No pacote, o 102792 já está descartado por inconsistência (evidência "posterior"); o 100847 não está.
 
 **020028, FRE 1812, 3836 e 4519, ON.**
 - O 17.1 tem duas linhas "Emitido": 50.000.000 (04/04/2006) e 1.500.000 (11/04/2008, R$ 28.200). O 17.2 está vazio.
+- No pacote, os 7 meses com 1,5 mi vêm desses três FRE: 1812 (2010-11), 3836 (2010-12 a 2011-01) e 4519 (2011-02 a 2011-04).
 - **Não é dígito faltando:** 1,5 mi é a emissão de 2008 numa linha própria do 17.1, e o total é 51,5 mi.
 - A prova é o FRE 8410: 56.650.000 depois da bonificação de 1 para 10 (5.150.000 ações).
 - 51.500.000 não está escrito em nenhum documento no PC. É a soma das duas linhas e também 56,65 mi / 1,1.
@@ -50,11 +52,26 @@ São 8 linhas. Nenhuma delas tem descarte no PR 135 (head 01a08ddf).
 | 012696 | PNA×PNB | 1 (2020-07) |
 | 014320 | PNA×PNB | 1 (2010-09) |
 
+**Conferência caso a caso** (`logs/log_e5ah_ajustes_x.txt`):
+
+| Companhia | Documento | Quantidade no documento | Na linha | Documento seguinte | Veredito |
+|---|---|---|---|---|---|
+| 021636 | FRE 77949 | 87.392.001 | 873.950 | ITR 94407: 10.367.206 | erro confirmado; certo seria cerca de 8,74 mi antes da conversão |
+| 012696 | 94279 | 126.462 | 126.462 × 40² | 95881: 5.058.480 = × 40 | erro confirmado |
+| 014320 | 3064 | 254.262.753 | 254.262.753 × 2² | 3154: 508.525.506 = × 2 | erro confirmado |
+| 021490 | 54117 | 163.658.204 | × 1,065² | 57102: 196.652.815, com outro movimento | não conclusivo |
+
+- Na 021636, as linhas vão de 2018-11 a 2020-05, todas com `me_PN` = 0 (a PN sozinha não tem preço; a negociação é em unit).
+  - O E5ag listou só 2020-03 a 2020-05; as demais são linhas novas com o mesmo erro.
+  - Se o erro passa ao valor de mercado pela unit, não foi medido.
+- Na 012696 e na 014320, o erro chega ao valor de mercado da PN: `me_PN` de 1,33 bi e de 22 bi.
+- Os pares sem linha que projete através da data (012653, 021490 em 2023 e 2024 e os PNA×PNB que deram "uma vez") não foram provados seguros; só não foram exercitados.
 ## 3. Conversão de 1,63 mi ON→PN da 021636 (entre o FRE 77949 e o ITR 94407)
 
 - Nenhum FRE no PC tem ato com data e quantidade, e `conversoes_classe` não tem linhas da 021636.
 - No índice do IPE, só um documento trata do assunto: o Comunicado ao Mercado de 24/03/2020 (entregue em 25/03), "Liquidação do CGI Desvinculação e Conversão de Ações", protocolo 021636IPE240320200204391411-43.
-- Esse documento não foi baixado, então não há quantidade.
+- O documento não foi localizado no PC (busca pelo protocolo nos nomes de arquivo).
+- A quantidade sai das contas, não de um ato: o 17.3 dá 32.980.224 ON e 8.739.500 PN depois do grupamento, e o ITR 94407 dá 31.352.518 ON e 10.367.206 PN. A diferença é 1.627.706 nas duas espécies, entre 22/11/2018 e 31/03/2020.
 
 Lista do índice: `saidas/ipe_itens_3a5.csv`.
 
@@ -84,6 +101,7 @@ A soma, 289,8 + 115,92 + 101,43 = 507,15 mi, é o que o 17.1 do FRE 16977 traz.
 
 ## Arquivos
 
-- `scripts/`: `e5ah_pacote.py`, `e5ah_brutos.py`, `e5ah_provas.py`, `e5ah_pares.py`, `e5ah_descartes.py`, `rodar.sh`.
+- `scripts/`: `e5ah_pacote.py`, `e5ah_brutos.py`, `e5ah_provas.py`, `e5ah_pares.py`, `e5ah_descartes.py`, `e5ah_ajustes.py`, `rodar.sh`.
 - `logs/`: as saídas de cada script.
+- Superados: a varredura de pares de `e5ah_pacote.py` (por classe, 0 pares) e a extração de trechos de `e5ah_provas.py` (marcava `DistribuicaoCapitalSocial` como 17.1). Valem `e5ah_pares.py`, `e5ah_descartes.py` e `e5ah_ajustes.py`.
 - `saidas/descartes_evidencias.txt`: o que o script de descartes leu e conferiu.
