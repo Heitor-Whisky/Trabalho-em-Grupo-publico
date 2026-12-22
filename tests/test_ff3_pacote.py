@@ -1866,6 +1866,18 @@ def test_e04_aumento_repetido_na_homologacao(tmp_path, monkeypatch):
     assert not f(D("2016-03-25"), 100.0, [(D("2016-03-24"), D("2016-03-25"), 100.0)])                # aprovação e homologação juntas: não separa
 
 
+def test_e04_total_da_ata_na_sucessao(tmp_path, monkeypatch):
+    """025003 (JSL para Simpar, 09/2020): vale o total da ata da sucessora, só o conhecido na data, da espécie e a até 90 dias antes do primeiro pregão; o mais recente."""
+    f, D = _e04_puro(tmp_path, monkeypatch).total_da_ata_na_sucessao, date.fromisoformat
+    datas, tot, p = {("ON", D("2020-08-05")): D("2020-08-05")}, {("X", "ON", D("2020-08-05")): 206032081.0}, D("2020-09-18")
+    assert f(datas, tot, "X", "ON", p, D("2020-09-30")) == 206032081.0
+    assert f(datas, tot, "X", "ON", p, D("2020-08-04")) is None and f(datas, tot, "X", "PN", p, D("2020-09-30")) is None
+    assert f(datas, tot, "X", "ON", D("2020-12-18"), D("2020-12-30")) is None and f(datas, tot, "X", "ON", D("2020-08-01"), D("2020-09-30")) is None
+    assert f(datas, {}, "X", "ON", p, D("2020-09-30")) is None and f({}, tot, "X", "ON", p, D("2020-09-30")) is None
+    datas[("ON", D("2020-09-01"))], tot[("X", "ON", D("2020-09-01"))] = D("2020-09-01"), 3.0
+    assert f(datas, tot, "X", "ON", p, D("2020-09-30")) == 3.0
+
+
 def test_e04_sucessao_sem_a_unit(tmp_path, monkeypatch):
     """Chave SUCESSAO_SEM_A_UNIT (025640 03/2021, a antiga AES Tietê): 0,2 por ON e por PN; a unit (1 por 1) é feita das mesmas ações e somava a PN de novo."""
     e04 = _e04_puro(tmp_path, monkeypatch)

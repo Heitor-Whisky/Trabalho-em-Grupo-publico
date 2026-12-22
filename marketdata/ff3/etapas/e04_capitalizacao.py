@@ -371,6 +371,18 @@ def aumentos_fora_do_quadro_da_ancora(anc, fl, esp, d, a, curados, atos, q_anter
     return out if q_ant and abs(q_ / q_ant - 1) <= 0.005 else []
 
 
+DIAS_ATA_SUCESSAO = 90                         # ata da sucessora entregue antes do primeiro pregão dela, com o total de ações depois da operação
+
+
+def total_da_ata_na_sucessao(datas, totais, ent, esp, primeiro_pregao, a):
+    """chave "fluxos_curados": total de ações de depois da operação escrito na ata da própria sucessora ("total_depois_especie"), de um aumento a até 90 dias antes do primeiro
+    pregão dela, conhecido em a. Vale no lugar da conta (relação de troca x ações da antiga) da âncora sintética: a antiga pode emitir ações, já sob a sucessora, que não são
+    trocadas (025003: a JSL emitiu 72 milhões na oferta de 09/2020, depois da incorporação das ações dela pela Simpar). datas: {(espécie, data do aumento): vale desde}."""
+    x_ = [(t_, totais[(ent, e_, t_)]) for (e_, t_), h_ in datas.items()
+          if e_ == esp and h_ <= a and 0 <= (primeiro_pregao - t_).days <= DIAS_ATA_SUCESSAO and (ent, e_, t_) in totais]
+    return max(x_)[1] if x_ else None
+
+
 DIAS_DESMENTIDA = 400                          # chave QUANTIDADE_DESMENTIDA_DEPOIS: entrega do documento posterior a até 400 dias da data da linha
 
 
@@ -1184,6 +1196,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             else:
                 reorg_ent[en_] = min(reorg_ent.get(en_, r["ultimo_pregao_antigo"]), r["ultimo_pregao_antigo"])
 
+        ATA_SUC = set()
+
         def ancora_sintetica(ent_, esp_, a_, d_):
             maps = suc_emp.get(ent_)
             if maps and _cm0.SUCESSAO_SEM_A_UNIT:
@@ -1230,6 +1244,12 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                             "doc_id": f"SUC:{maps[0][0]}>{ent_}:{esp_}", "versao": 1, "tipo": "SUCESSAO", "ref_doc": prim, "base": "sintetica", "ref": prim, "pub": prim, "pub_versao": prim, "q": 0.0, "estado": "zero_documentado", "descartado": False,
                             "evid_excl": "nenhuma", "escala": False, "escala_ev": "n.a.", "uso_post": False, "versao_gt1": False}
                 return None
+            q_ata = total_da_ata_na_sucessao(homol.get(ent_, {}), homol_total, ent_, esp_, prim, a_)
+            if q_ata is not None:
+                if (ent_, esp_) not in ATA_SUC:
+                    print("âncora sintética pelo total da ata da sucessora:", ent_, esp_, prim, q, "->", q_ata)
+                    ATA_SUC.add((ent_, esp_))
+                q = q_ata
             return {"suc_docs": ";".join(sorted(str(t__) for t__ in sdocs_)), "suc_pub": max((d__ for d__ in spubs_ if d__ is not None), default=None),
                     "suc_corrob": None if (s_sem_ or not scorr_) else max(scorr_),
                     "doc_id": f"SUC:{','.join(sorted(set(origens)))}>{ent_}:{esp_}", "versao": 1, "tipo": "SUCESSAO", "ref_doc": prim, "base": "sintetica", "ref": prim, "pub": prim, "pub_versao": prim, "q": q, "estado": "positivo", "descartado": False,
