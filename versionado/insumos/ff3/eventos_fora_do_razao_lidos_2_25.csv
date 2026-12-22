@@ -9,3 +9,10 @@ BR_CVM_012319,2018-09-21,0.12166496260022601,certa,"razão que não é evento: o
 BR_CVM_017493,2016-04-29,0.009999950434123774,certa,"grupamento de 100 para 1 sem negócio entre 14/04/2016 e o FRE 57275: quantidade e preço são os dois de antes do grupamento, e o valor é o certo"
 BR_CVM_019569,2015-03-21,35,certa,"desdobramento só da ON, que não é negociada; a relação entre a ON e a PN muda junto (35 ON por PN) e o valor da linha de 03/2015 é o mesmo nas duas bases"
 BR_CVM_020478,2019-08-23,0.1,certa,o grupamento não valeu até 01/2020: o preço não salta e o FRE 90573 (23/01/2020) mantém 8.066.955 ações
+BR_CVM_002453,2013-12-26,1.5465308604587271,certa,"a bonificação é de 30,765% em PN a todos os acionistas e está no razão com essa razão (data ex 27/12/2013); emitidas e tesouraria já estão na base nova"
+BR_CVM_008087,2016-03-29,1.1825043178148864,certa,a bonificação é de 20% sobre as ações em circulação e está no razão com essa razão (data ex 31/03/2016); emitidas e tesouraria já estão na base nova
+BR_CVM_008087,2016-03-29,1.168946738771037,certa,"a mesma bonificação de 20%, na PNA"
+BR_CVM_017973,2012-11-30,0.36854262121589026,certa,"em 30/11/2012 quantidade e preço são os de antes (data ex 05/12/2012); depois, a base é a nova. A tesouraria de 12/2012 em diante não traz as 840.171 ações vindas da conversão das PN (0,6% do valor)"
+BR_CVM_019100,2010-01-18,200,pendente,"a razão do evento é 4 e está no razão: 676.880 = 4 x 169.220 (FRE 2284, 31/12/2009). O FRE 8138 repete 169.220 em 31/12/2010 e nenhum documento diz a base"
+BR_CVM_019100,2010-01-18,0.019999878734017793,pendente,"o grupamento do mesmo ato: desdobramento de 200 e grupamento de 50 dão a razão 4, que está no razão"
+BR_CVM_022470,2020-10-07,1.0610957595525126,certa,razão que não é evento: o desdobramento é de 4 para 1 (data ex 14/10/2020) e está no razão; emitidas e tesouraria já estão na base nova
