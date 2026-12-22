@@ -1277,6 +1277,9 @@ def test_motor_conversao_parcial_desfeita():
     # 021636: do ITR de 31/03/2020 para 12/2019
     assert q("ON", 31352518.0) == ({"ON": 32980224.0}, False, 1) and q("PN", 10367206.0) == ({"PN": 8739500.0}, False, 1)
     assert q("ON", 31352518.0, liga=False)[1:] == q("PN", 10367206.0, liga=False)[1:] == (True, 0)
+    # a companhia só tem PNA: com o destino na letra, desfaz; com "PN", a classe não está no estado e fica indeterminada (E5at)
+    assert q("PN", 10367206.0, ("ON", "PNA", 1.0, 1627706.0), classes={"PNA": 1.0}) == ({"PNA": 8739500.0}, False, 1)
+    assert q("PN", 10367206.0, classes={"PNA": 1.0}) == ({"PNA": 10367206.0}, True, 0)
     # ida e volta, com a razão e um desdobramento depois da conversão
     conv, ev = ("PN", "ON", 0.9, 100.0), [("2020-03-28", "ON", 2.0), ("2020-03-28", "PN", 2.0)]
     ida = lambda e, q0, t=None: q(e, q0, conv, r="2019-12-31", d="2020-03-31", eventos=ev, transf=t)[0][e]
@@ -1289,6 +1292,15 @@ def test_motor_conversao_parcial_desfeita():
     # a origem sem divisão em classes reparte; a tesouraria não adere à conversão parcial; a não comprovada não entra
     assert q("PN", 100.0, ("PN", "ON", 1.0, 10.0), classes={"PNA": 0.7, "PNB": 0.3}) == ({"PNA": 77.0, "PNB": 33.0}, False, 1)
     assert q("ON", 50.0, kind="tes") == ({"ON": 50.0}, False, 0) and q("ON", 50.0, pv="2020-07-31") == ({"ON": 50.0}, False, 0)
+
+
+def test_e04_conversao_curada_com_classe_que_nao_existe(tmp_path, monkeypatch):
+    """Revisão do PR 144 (E5at): a classe da linha curada tem de existir nos documentos da companhia na data; "PN" de origem é a espécie inteira."""
+    m, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    v, cl = D("2020-03-24"), {"A": [(D("2011-05-11"), {"PNA": 10.0, "PNB": 5.0}), (D("2021-05-14"), {"PNA": 10.0})]}
+    f = lambda co, cd, cid="A", d=v: m.conversoes_sem_classe([(cid, d, co, cd)], cl)
+    assert f("ON", "PN") == [("A", v, "ON", "PN", ["PNA"])] and f("PNB", "ON") and not f("ON", "PNA") and not f("PN", "ON") and not f("PNA", "ON")
+    assert not f("PNB", "ON", d=D("2012-01-01")) and not f("ON", "PN", cid="sem documento de classes")
 
 
 def test_motor_evento_de_classe_uma_vez():
@@ -2051,7 +2063,7 @@ def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fr
         ("BR_CVM_014826", "PN", "ON", "2020-02-29", "1.0", "2020-02-21"), ("BR_CVM_002429", "PN", "ON", "2020-12-12", "1.0", "2020-12-08"),
         ("BR_CVM_015458", "PN", "ON", "2017-07-03", "1.0", "2017-07-13"), ("BR_CVM_019100", "PN", "ON", "2016-04-21", "1.0", "2016-04-20"),
         ("BR_CVM_006505", "ON", "PN", "2013-11-28", "1.0", "2013-11-25"), ("BR_CVM_004723", "PN", "ON", "2022-06-03", "1.0", "2022-05-31"),
-        ("BR_CVM_021636", "ON", "PN", "2020-03-24", "1.0", "2020-03-25")]
+        ("BR_CVM_021636", "ON", "PNA", "2020-03-24", "1.0", "2020-03-25")]
     assert (124040 + 248079) * 5 == 1860595
     assert 322687786 * 4 == 659164518 + 631586626
     v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))

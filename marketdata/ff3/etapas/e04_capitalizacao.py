@@ -155,6 +155,19 @@ def prova_da_leitura_corrigida(provas, ent, docs, a):
     return max((p for p in pv if p > a), default=None)
 
 
+def conversoes_sem_classe(curadas, classes):
+    """marketdata (chave CONVERSAO_PARCIAL_DESFEITA; E5at, 021636, que só tem PNA e recebia a conversão numa "PN" que não existe): linhas de conversoes_curadas cuja classe de PN
+    não está entre as que os documentos da companhia dão na data (o documento mais próximo). Origem "PN" sem letra é a espécie inteira e vale; companhia sem documento de
+    classes tem uma PN só, e vale. curadas: [(companhia, vigência, origem, destino)]; classes: {companhia: [(entrega, {classe: quantidade})]}. A rodada para se houver alguma."""
+    fora = []
+    for (cid, v, co, cd_) in curadas:
+        docs = [x for x in classes.get(cid, ()) if sum(q or 0 for q in x[1].values()) > 0]
+        tem = set(min(docs, key=lambda x: abs((x[0] - v).days))[1]) if docs else None
+        if tem is not None and ((cd_ != "ON" and cd_ not in tem) or (co not in ("ON", "PN") and co not in tem)):
+            fora.append((cid, v, co, cd_, sorted(tem)))
+    return fora
+
+
 def descartadas_com_prova(docs, provas):
     """marketdata ("descartes_curados"): leituras da seleção tiradas pelo lote curado, de volta como válidas e com a data da prova, na forma que prova_distribuicao_rad
     espera. provas: {doc_id: data da prova} da companhia e espécie."""
@@ -846,6 +859,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             acresc.setdefault(r["company_id"], []).append((r["data_ex"], cb, r.get("classe_emitida"), r["q_novas_por_antiga"]))
         for (cid, doc, ver, pub), g in cls.group_by(["company_id", "doc_id", "versao", "data_pub"], maintain_order=True):
             clsd.setdefault(cid, []).append((pub, {r["classe"]: r["q"] for r in g.iter_rows(named=True)}))
+        if _cm0.CONVERSAO_PARCIAL_DESFEITA and conv_c is not None:
+            sem_ = conversoes_sem_classe(conv_c.select("company_id", "data_vigencia", "classe_origem", "classe_destino").rows(), clsd)
+            assert not sem_, f"conversoes_curadas com classe que a companhia não tem na data: {sem_}"
         emps = {}
 
         MQ.Empresa.desfaz_conversao = _cm0.CONVERSAO_PARCIAL_DESFEITA  # revisão do PR 144 (A1): conversão parcial com quantidade e razão documentadas se desfaz para trás
