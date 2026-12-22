@@ -105,6 +105,12 @@ def prova_distribuicao_rad(ext, docs, a, d):
     return anc_["_prova"] if anc_ is not None and "_prova" in anc_ else None
 
 
+def descartadas_com_prova(docs, provas):
+    """marketdata ("descartes_curados"): leituras da seleção tiradas pelo lote curado, de volta como válidas e com a data da prova, na forma que prova_distribuicao_rad
+    espera. provas: {doc_id: data da prova} da companhia e espécie."""
+    return [{**x, "descartado": False, "_prova": provas[str(x["doc_id"])]} for x in docs if str(x["doc_id"]) in provas and str(x.get("evid_excl") or "").startswith("documental_")]
+
+
 LIMITE_MOVIMENTO_SEM_DOCUMENTO = 0.20          # chave MOVIMENTO_SEM_DOCUMENTO_NA (cartão do pesquisador de 21/12/2026 23:18 UTC, "NA se mudar mais de 20%")
 
 
@@ -366,6 +372,10 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     CONF_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_confirmacao"], str(r_["doc_id"])))
         # revisão do PR 128 (M1): versões do FRE do RAD tiradas pela DISTRIBUICAO_NO_RAD com o balanço que confirma a distribuição entregue depois do FRE; entre as
         # duas entregas a versão fica fora (registro da principal, como no FRE desmentido: "Fora também antes, com a data") e a linha que a usaria leva a data da prova
+        DESC_P = {}                                     # marketdata: descartes curados, {(companhia, espécie): {doc_id: data da prova}}
+        if CONTEMP and _cm0.DESCARTES_CURADOS is not None:
+            for r_ in E.ler_csv(_cm0.DESCARTES_CURADOS, infer_schema_length=0).iter_rows(named=True):
+                DESC_P.setdefault((r_["company_id"], r_["especie"]), {})[r_["doc_id"]] = date.fromisoformat(r_["evidencia_disponivel_desde"])
         DIST_P = {}
         if CONTEMP and _cm0.DISTRIBUICAO_NO_RAD:
             for r_ in E.ler_dado("acoes_docs_fre_rad_distribuicao").iter_rows(named=True):
@@ -1102,7 +1112,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 row["fre_data_informacao_posterior"], row["fre_mantido_por_informacao_posterior"] = None, False
             if CONTEMP and _cm0.DISTRIBUICAO_NO_RAD:
                 row["fre_rad_distribuicao_data_prova"], row["fre_rad_distribuicao_prova_posterior"] = None, False
-            DIST_HIT = set()
+            DIST_HIT, DESC_HIT = set(), set()
+            if CONTEMP and _cm0.DESCARTES_CURADOS is not None:
+                row["leitura_descartada_data_prova"], row["leitura_descartada_prova_posterior"] = None, False
             if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
                 row["tesouraria_para_leitura_ON"] = row["tesouraria_para_leitura_PN"] = None
                 row["tesouraria_do_itr_da_mesma_data_ON"] = row["tesouraria_do_itr_da_mesma_data_PN"] = False
@@ -1134,7 +1146,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     st_p, inf_p = MQ.projetar(em, e_, x_["q"], x_["ref"], d, a, "emit", None, prova=a)
                     return None if inf_p["indeterminado"] else sum(st_p.values())
                 par_doc = mesmo_documento_nas_especies({e_: escolher(docs_p[e_], a, d) for e_ in docs_p},
-                                                       lambda i_, e_: escolher([x for x in docs_p[e_] if str(x["doc_id"]) == str(i_)], a, d, incluir_descartados=True), levar_, d)
+                                                       lambda i_, e_: escolher([x for x in docs_p[e_] if str(x["doc_id"]) == str(i_) and not str(x.get("evid_excl") or "").startswith("documental_")], a, d, incluir_descartados=True), levar_, d)
                 row["emitidas_do_mesmo_documento"] = bool(par_doc)
             for _passada in (1, 2):   # 2 passadas: as saídas de conversão/acréscimo de uma espécie alimentam a outra (ON→PN e PN→ON)
                 duv_h = False                              # aumento curado com a âncora no meio e quantidade que não bate com nenhum dos lados (vale a última passada)
@@ -1161,6 +1173,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     pv_ = prova_distribuicao_rad([x for x in DIST_P.get(ent, {}).get(esp, []) if reorg is None or d < reorg or x["ref_doc"] >= reorg], docs, a, d)
                     if pv_ is not None:
                         DIST_HIT.add(pv_)
+                    if (ent, esp) in DESC_P and (pv_ := prova_distribuicao_rad(descartadas_com_prova(docs, DESC_P[(ent, esp)]), docs, a, d)) is not None:
+                        DESC_HIT.add(pv_)
                     row[f"capa_liquida_de_tesouraria_{esp}"] = bool(anc is not None and anc.get("capa_liquida"))
                     row[f"especies_trocadas_no_documento_{esp}"] = bool(anc is not None and anc.get("especies_trocadas"))
                     anc_all = escolher(docs, a, d, incluir_descartados=True)
@@ -1532,6 +1546,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 # âncora de alguma espécie é o próprio FRE confirmado depois
                 docs_ = {str(row.get(f"doc_{e_}")) for e_ in ("ON", "PN") if row.get(f"doc_{e_}") is not None}
                 row.update(marcas_fre_posterior(DES_P.get(ent, []), CONF_P.get(ent, []), SOP.get(ent), a, set(ANC_ALL.values()) - {None}, docs_, SOC.get(ent)))
+            if DESC_HIT:
+                row["leitura_descartada_data_prova"], row["leitura_descartada_prova_posterior"] = max(DESC_HIT), True
             if DIST_HIT:
                 row["fre_rad_distribuicao_data_prova"], row["fre_rad_distribuicao_prova_posterior"] = max(DIST_HIT), True
             linhas.append(row)

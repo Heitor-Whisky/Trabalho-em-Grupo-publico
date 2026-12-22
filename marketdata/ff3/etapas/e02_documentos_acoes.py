@@ -1055,6 +1055,17 @@ def descartes_documentais(E):
     return pl.concat([x.join(ok, on="caso", how="inner").select(col), novos.cast(sch)])
 
 
+def descartes_no_corte(desc_doc, a):
+    """Descartes que valem no corte a da contemporânea: os da 2.14, desde a evidência; marketdata: os de "descartes_curados", desde a entrega do próprio documento, com a
+    data da prova marcada no e04 (regra do FRE desmentido, cartão do pesquisador de 20/12/2026 14:00 UTC, "Fora também antes, com a data")."""
+    from comum import DESCARTES_CURADOS as _DC
+    vale = pl.col("evidencia_disponivel_desde") <= a
+    if _DC is None:
+        return desc_doc.filter(vale)
+    c = pl.read_csv(_DC, infer_schema_length=0).select("company_id", "doc_id", "especie", pl.lit(True).alias("_cur"))
+    return desc_doc.join(c, on=["company_id", "doc_id", "especie"], how="left").filter(vale | pl.col("_cur").fill_null(False)).drop("_cur")
+
+
 def descartes_sem_documento(emit):
     """marketdata: linhas de "descartes_curados" que não acham a leitura que tirariam (documento ou espécie errados no arquivo): a rodada para em vez de seguir sem o descarte."""
     from comum import DESCARTES_CURADOS as _DC
@@ -2703,7 +2714,7 @@ def estados_contemporaneos(itr_bruto, fre, tes_fre, ev, led, reg_arq, qc, com_pn
         itr_a, fre_a, qc_a, tf_a = itr_bruto.filter(f), fre.filter(f), qc.filter(f), tes_fre.filter(f)
         if itr_a.height + fre_a.height + qc_a.height == 0:
             continue
-        dd_a = desc_doc.filter(pl.col("evidencia_disponivel_desde") <= a)
+        dd_a = descartes_no_corte(desc_doc, a)
         global _CORTE_ATUAL
         _CORTE_ATUAL = a
         it, em, err, zt, dup, _ = cadeia(itr_a, fre_a, ev, led, reg_arq, qc_a, com_pn, desc_doc=dd_a)

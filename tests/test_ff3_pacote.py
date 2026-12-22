@@ -613,6 +613,21 @@ def test_e02_descartes_curados(tmp_path, monkeypatch):
     s = m.descartes_documentais(Etapa())
     assert s.height == base.height + 2 and s.schema == base.schema and s.tail(1)["evidencia_disponivel_desde"].item() == date(2016, 11, 10)
     assert m.descartes_sem_documento(emit) == [("A", "2", "PN")]
+    # os da 2.14 valem desde a evidência; os curados, desde a entrega do documento, antes da prova
+    dd = pl.concat([s.tail(1), s.tail(1).with_columns(pl.lit("9").alias("doc_id"))])
+    assert m.descartes_no_corte(dd, date(2016, 11, 9))["doc_id"].to_list() == ["2"] and m.descartes_no_corte(dd, date(2016, 11, 10))["doc_id"].to_list() == ["2", "9"]
+    monkeypatch.setattr(comum, "DESCARTES_CURADOS", None)
+    assert m.descartes_no_corte(dd, date(2016, 11, 9)).height == 0
+
+
+def test_e04_marca_da_leitura_descartada(tmp_path, monkeypatch):
+    """"descartes_curados": entre a entrega do documento errado e a prova, a linha que o usaria leva a data da prova; depois dela, ou se outro documento é o usado, não."""
+    m, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    doc = lambda i, ref, pub, fora: {"doc_id": i, "versao": 1, "tipo": "FRE", "ref": D(ref), "pub": D(pub), "q": 1.0, "descartado": fora, "evid_excl": "documental_posterior" if fora else None}
+    docs = [doc("1", "2016-06-30", "2016-08-10", False), doc("2", "2016-08-29", "2016-08-29", True), {**doc("3", "2016-08-29", "2016-08-29", True), "evid_excl": "interna_x"}]
+    marca = lambda a, d: m.prova_distribuicao_rad(m.descartadas_com_prova(docs, {"2": D("2016-11-14"), "3": D("2016-11-14")}), docs, D(a), D(d))
+    assert [x["doc_id"] for x in m.descartadas_com_prova(docs, {"2": D("2016-11-14"), "3": D("2016-11-14")})] == ["2"]
+    assert marca("2016-09-30", "2016-09-30") == D("2016-11-14") and marca("2016-11-30", "2016-11-30") is None and marca("2016-08-15", "2016-08-15") is None
 
 
 def test_e02_fluxo_data_e_entrega_do_mesmo_fre(tmp_path, monkeypatch):
