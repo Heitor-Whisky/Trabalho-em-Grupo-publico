@@ -1715,7 +1715,7 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
     fre, h, ev_ = "2014-06-24", "2014-06-24", []
 
-    def confere(ref, q, delta=40.0, docs=(("2014-05-01", 100.0),), meio=(), total=None, eventos=ev_, quadro=None):
+    def confere(ref, q, delta=40.0, docs=(("2014-05-01", 100.0),), meio=(), total=None, eventos=ev_, quadro=None, no_ato=None):
         fl = [(D(fre), "ON", delta, D(h))]
         homol = {("ON", D(fre)): D(h)}
         base = e04.fluxos_na_homologacao(fl, homol, eventos, "ON", D(ref))[0]
@@ -1725,7 +1725,8 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
 
         def anteriores(sem_, com_, antes_de):
             return ((levar(q_, r_, sem_), levar(q_, r_, com_)) for r_, q_ in docs if D(r_) < antes_de)
-        saida, soma, duvida = e04.conferir_aumento_na_ancora(fl, base, homol, eventos, "ON", D(ref), q, anteriores, lambda h_: list(meio), lambda ch_: total, quadro=quadro and D(quadro))
+        saida, soma, duvida = e04.conferir_aumento_na_ancora(fl, base, homol, eventos, "ON", D(ref), q, anteriores, lambda h_: list(meio), lambda ch_: total, quadro=quadro and D(quadro),
+                                                              total_no_ato=lambda ch_: no_ato)
         return saida[0][0].isoformat(), soma, duvida
     fica = (fre, 0.0, False)
     assert confere("2014-06-23", 140.0) == ("2014-06-23", 0.0, False)                 # já inclui: fora de (âncora, d]
@@ -1756,6 +1757,9 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     # âncora igual ao total do ato já inclui o aumento, mesmo igual ao documento anterior entregue depois da homologação com o capital novo (_r50: 025500, 011258)
     antes_novo = (("2014-05-30", 140.0),)
     assert confere("2014-09-15", 140.0, docs=antes_novo) == (fre, 40.0, False) and confere("2014-09-15", 140.0, docs=antes_novo, total=140.0) == fica
+    # âncora de antes do aumento igual ao total do ato: já o inclui, sem documento anterior que decida (011258, PN de 12/2017); com evento no meio, não
+    assert confere("2014-05-31", 140.0, docs=(), no_ato=140.0) == ("2014-05-31", 0.0, False) and confere("2014-05-31", 100.0, docs=(), no_ato=140.0) == fica
+    assert confere("2014-05-31", 140.0, docs=(), no_ato=140.0, eventos=[(D("2014-06-10"), "ON", 2.0, D("2014-06-01"))]) == fica
     # sem documento anterior, o próprio ato decide: âncora igual ao total menos o aumento é o quadro de antes (025704); outra quantidade não decide
     assert confere("2014-06-24", 100.0, docs=(), total=140.0) == (fre, 40.0, False) and confere("2014-06-24", 140.0, docs=(), total=140.0) == fica
     assert confere("2014-06-24", 110.0, docs=(), total=140.0) == fica and confere("2014-06-24", 100.0, docs=()) == fica
