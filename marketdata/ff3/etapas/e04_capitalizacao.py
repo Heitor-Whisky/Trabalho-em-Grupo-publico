@@ -126,8 +126,9 @@ def prova_contra_a_conversao(origem, destino, vigencia, fator=lambda d1, d2: 1.0
 
 def prova_da_mudanca_sem_data(quant, d, a):
     """marketdata ("quantidades_curadas"): o total escrito numa ata pode já valer antes dela, desde a data em que a mudança ficou possível (009989: subscrição encerrada em
-    21/09/2015, total novo só na proposta de 15/12/2015, homologação sem data lida). Na linha entre as duas, devolve a entrega da ata. quant: {(desde, ref, entrega)}."""
-    return max((e for s, r, e in quant if s <= d < r and e > a), default=None)
+    21/09/2015, total novo só na proposta de 15/12/2015, homologação sem data lida). Na linha entre as duas, devolve a entrega da ata e o total (ON mais PN) que ela traz.
+    quant: [(desde, ref, entrega, total)]; vale a ata mais próxima da linha."""
+    return min(((r, e, t) for s, r, e, t in quant if s <= d < r and e > a), default=(None, None, None))[1:]
 
 
 def prova_da_leitura_corrigida(provas, ent, docs, a):
@@ -524,11 +525,15 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         if CONTEMP and _cm0.LEITURAS_CURADAS is not None:
             for r_ in E.ler_csv(_cm0.LEITURAS_CURADAS, infer_schema_length=0).iter_rows(named=True):
                 LEIT_P[(r_["company_id"], r_["especie"], r_["doc_id"])] = date.fromisoformat(r_["evidencia_disponivel_desde"])
-        QUANT_D = {}                                    # marketdata: "quantidades_curadas", {companhia: [(mudança possível desde, referência, entrega) do total escrito]}
+        QUANT_D = {}                                    # marketdata: "quantidades_curadas", {companhia: [(mudança possível desde, referência, entrega, total escrito)]}
         if CONTEMP and _cm0.QUANTIDADES_CURADAS is not None:
+            tot_d = {}
             for r_ in E.ler_csv(_cm0.QUANTIDADES_CURADAS, infer_schema_length=0).iter_rows(named=True):
                 if r_["mudanca_possivel_desde"]:
-                    QUANT_D.setdefault(r_["company_id"], set()).add(tuple(date.fromisoformat(r_[k_]) for k_ in ("mudanca_possivel_desde", "data_ref", "data_pub")))
+                    k_ = (r_["company_id"], *(date.fromisoformat(r_[c_]) for c_ in ("mudanca_possivel_desde", "data_ref", "data_pub")))
+                    tot_d[k_] = tot_d.get(k_, 0.0) + float(r_["emitidas"])
+            for k_, t_ in tot_d.items():
+                QUANT_D.setdefault(k_[0], []).append((*k_[1:], t_))
         DIST_P = {}
         if CONTEMP and _cm0.DISTRIBUICAO_NO_RAD:
             for r_ in E.ler_dado("acoes_docs_fre_rad_distribuicao").iter_rows(named=True):
@@ -1727,6 +1732,17 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 row["causa_sem_valor"] = "movimento_de_capital_registrado_so_em_fre_posterior" if fora_ else None
                 if fora_:
                     row["me_documental"], conhecido = None, False
+            if CONTEMP and _cm0.QUANTIDADES_CURADAS is not None:
+                pq_, tq_ = prova_da_mudanca_sem_data(QUANT_D.get(ent, ()), d, a)
+                row["mudanca_sem_data_data_prova"], row["mudanca_sem_data_prova_posterior"] = pq_, pq_ is not None
+                if pq_ is not None:
+                    row["quantidade_comprovada_completa"] = False
+                    # mesmo limite do MOVIMENTO_SEM_DOCUMENTO_NA (cartão de 21/12/2026 23:18 UTC): total escrito mais de 20% diferente do da linha, sem data nem divisão provadas
+                    em_ = (row.get("emitidas_ON") or 0.0) + (row.get("emitidas_PN") or 0.0)
+                    if _cm0.MOVIMENTO_SEM_DOCUMENTO_NA and conhecido and em_ > 0 and max(tq_ / em_, em_ / tq_) > 1 + LIMITE_MOVIMENTO_SEM_DOCUMENTO:
+                        row["movimento_sem_documento_razao"], row["movimento_sem_documento_data_prova"] = max(tq_ / em_, em_ / tq_), pq_
+                        row["movimento_sem_documento_valor_retirado"], row["causa_sem_valor"] = row["me_documental"], "mudanca_de_capital_sem_data_ou_divisao_provada"
+                        row["me_documental"], conhecido = None, False
             row["classe_sem_preco_valida"] = sem_preco
             row["tem_documento"] = bool(conhecido and (row.get("q_ON") or 0) + (row.get("q_PN_total") or 0) > 0)
             row["mktcap_serie_v2"] = mcd.get((cid, am))
@@ -1781,11 +1797,6 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             if CONTEMP and _cm0.LEITURAS_CURADAS is not None:
                 pc_ = prova_da_leitura_corrigida(LEIT_P, ent, {e_: x_.get("doc_id") for e_, x_ in ANC.items() if x_ is not None}, a)
                 row["leitura_corrigida_data_prova"], row["leitura_corrigida_prova_posterior"] = pc_, pc_ is not None
-            if CONTEMP and _cm0.QUANTIDADES_CURADAS is not None:
-                pq_ = prova_da_mudanca_sem_data(QUANT_D.get(ent, ()), d, a)
-                row["mudanca_sem_data_data_prova"], row["mudanca_sem_data_prova_posterior"] = pq_, pq_ is not None
-                if pq_ is not None:
-                    row["quantidade_comprovada_completa"] = False
             if DESC_HIT:
                 row["leitura_descartada_data_prova"], row["leitura_descartada_prova_posterior"] = max(DESC_HIT), True
             if NAO_HOUVE:

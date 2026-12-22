@@ -719,9 +719,11 @@ def test_e04_conversao_desmentida_e_leitura_corrigida(tmp_path, monkeypatch):
     grup = lambda d1, d2: 0.1
     assert f([antes, {**dfp, "q": 100.0}], lambda x: x["q"], fator=grup) == D("2025-03-21") and f([antes, {**dfp, "q": 100.0}]) is None      # mesma base
     p = {("A", "ON", "1"): D("2014-05-30")}
-    q = {(D("2015-09-21"), D("2015-12-15"), D("2015-12-15"))}
+    q = [(D("2015-09-21"), D("2015-12-15"), D("2015-12-15"), 1353832578.0), (D("2014-03-28"), D("2014-12-02"), D("2014-12-02"), 1142129842.0)]
     h = lambda d, a=None: m.prova_da_mudanca_sem_data(q, D(d), D(a or d))
-    assert h("2015-09-30") == h("2015-11-30") == D("2015-12-15") and h("2015-08-31") is None and h("2015-12-31") is None and h("2015-11-30", "2015-12-31") is None
+    nada = (None, None)
+    assert h("2015-09-30") == h("2015-11-30") == (D("2015-12-15"), 1353832578.0) and h("2015-08-31") == h("2015-12-31") == h("2015-11-30", "2015-12-31") == nada
+    assert h("2014-03-31") == h("2014-11-28") == (D("2014-12-02"), 1142129842.0) and h("2014-02-28") == h("2014-12-30") == nada
     g = lambda docs, a: m.prova_da_leitura_corrigida(p, "A", docs, D(a))
     assert g({"ON": "1"}, "2012-01-31") == D("2014-05-30") and g({"ON": 1}, "2012-01-31") == D("2014-05-30")
     assert g({"ON": "1"}, "2014-05-30") is None and g({"PN": "1"}, "2012-01-31") is None and g({"ON": "2"}, "2012-01-31") is None
