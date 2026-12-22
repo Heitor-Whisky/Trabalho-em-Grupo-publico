@@ -1715,7 +1715,7 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
     fre, h, ev_ = "2014-06-24", "2014-06-24", []
 
-    def confere(ref, q, delta=40.0, docs=(("2014-05-01", 100.0),), meio=(), total=None, eventos=ev_):
+    def confere(ref, q, delta=40.0, docs=(("2014-05-01", 100.0),), meio=(), total=None, eventos=ev_, quadro=None):
         fl = [(D(fre), "ON", delta, D(h))]
         homol = {("ON", D(fre)): D(h)}
         base = e04.fluxos_na_homologacao(fl, homol, eventos, "ON", D(ref))[0]
@@ -1725,7 +1725,7 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
 
         def anteriores(sem_, com_, antes_de):
             return ((levar(q_, r_, sem_), levar(q_, r_, com_)) for r_, q_ in docs if D(r_) < antes_de)
-        saida, soma, duvida = e04.conferir_aumento_na_ancora(fl, base, homol, eventos, "ON", D(ref), q, anteriores, lambda h_: list(meio), lambda ch_: total)
+        saida, soma, duvida = e04.conferir_aumento_na_ancora(fl, base, homol, eventos, "ON", D(ref), q, anteriores, lambda h_: list(meio), lambda ch_: total, quadro=quadro and D(quadro))
         return saida[0][0].isoformat(), soma, duvida
     fica = (fre, 0.0, False)
     assert confere("2014-06-23", 140.0) == ("2014-06-23", 0.0, False)                 # já inclui: fora de (âncora, d]
@@ -1758,6 +1758,10 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     assert confere("2014-06-24", 110.0, docs=(), total=140.0) == fica and confere("2014-06-24", 100.0, docs=()) == fica
     assert confere("2014-09-15", 100.0, docs=(), meio=(140.0,), total=140.0) == (fre, 0.0, True)
     assert confere("2014-09-15", 100.0, docs=(), total=14.0, eventos=split) == fica
+    # sem total e sem quantidade anterior, decide a data do quadro da âncora (025208); com quantidade anterior que não bate, nada muda
+    assert confere("2014-06-25", 100.0, docs=(), quadro="2014-04-01") == (fre, 40.0, False) and confere("2014-06-25", 100.0, docs=(), quadro=fre) == fica
+    assert confere("2014-06-25", 100.0, docs=(("2014-05-01", 70.0),), quadro="2014-04-01") == fica and confere("2014-09-15", 10.0, docs=(), eventos=split, quadro="2014-04-01") == fica
+    assert confere("2014-09-15", 100.0, docs=(), meio=(140.0,), quadro="2014-04-01") == (fre, 0.0, True)
     # aumento do FRE que repete o de fluxos_documentados conta uma vez (021040)
     doc_ = [(D("2019-10-28"), 40000000.0), (D("2019-11-29"), 5450000.0)]
     assert e04.aumento_ja_documentado(D("2019-10-28"), 40000000.0, doc_) and not e04.aumento_ja_documentado(D("2019-11-29"), 45450000.0, doc_)
@@ -1842,6 +1846,9 @@ def test_e04_quantidade_desmentida_por_documento_posterior(tmp_path, monkeypatch
     assert f([fre20, dfp]) == (31.5, "2", True, "so_fre") and f([velho, fre20, dfp]) is None and f([{**velho, "pub": D("2025-01-10")}, fre20, dfp]) is None
     assert f([velho, fre20, dfp], d="2024-11-15", a="2024-11-15") is None
     assert f([{**velho, "descartado": True}, fre20, dfp]) == (31.5, "2", True, "so_fre")
+    is_ = []
+    e04.quantidade_desmentida_depois([anc, velho, fre20, dfp], anc, 21.0, D("2024-07-31"), D("2024-07-31"), lambda x: x["q"], is_)
+    assert [(x["doc_id"], y["doc_id"], r_) for x, y, r_ in is_] == [("2", "4", 1.5)]           # a anulação fica marcada
     assert e04.razao_movimento_sem_documento([(100.0, 50.0, 25.0)]) == 2.0 == e04.razao_movimento_sem_documento([(100.0, 50.0, 100.0)])      # queda conta como alta
 
 

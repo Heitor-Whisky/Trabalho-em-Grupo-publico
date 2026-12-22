@@ -236,7 +236,7 @@ def fluxos_na_homologacao(fl, homol, eventos, esp, ref, q_ancora=None, anteriore
 LIMITE_DIAS_AUMENTO_NA_ANCORA = 548            # 18 meses: os FRE de dois exercícios já saíram, e a projeção mais longa acumula erro maior do que o aumento que procura
 
 
-def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, anteriores, q_no_meio=None, totais=None, sem_conversao=None, na_base=()):
+def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, anteriores, q_no_meio=None, totais=None, sem_conversao=None, na_base=(), quadro=None):
     """chave "fluxos_curados" (revisão do PR 133, A3 a A6): a âncora fora do intervalo entre a data do FRE e a homologação também pode trazer, ou não, o aumento provado.
     orig: fluxos com a data do FRE; fl: os mesmos, na mesma ordem, depois de fluxos_na_homologacao; anteriores: como em fluxos_na_homologacao. Só aumentos acima de 1%.
     - âncora até 120 dias antes do aumento que já o inclui (022500, âncora de 23/06/2014): o aumento não entra de novo;
@@ -248,6 +248,8 @@ def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, ant
     - âncora até 400 dias depois da homologação com menos ações do que só o aumento (012572: FRE de 11/05/2020): fica o valor com a marca.
     - sem documento anterior que decida, o próprio ato decide: a âncora igual ao total de depois menos o aumento (0,5%) é o quadro de antes, e vale o total do ato (025704,
       04/2021: FRE entregue em 28/04 com o quadro de fevereiro, e a ata de 27/04 vai de 70.675.680 para 111.079.720);
+    - sem o total no ato e sem nenhuma quantidade anterior da espécie, decide a data do quadro 17.1 da âncora (quadro; só FRE): de antes do aumento, sem evento da espécie
+      entre as duas datas, o quadro não o traz, e ele se soma (025208, PN de 10/2020: FRE de 23/10 com o quadro de 13/08, e a ata de 22/10 emite 19.718.000);
     - com conversão curada entre a homologação e a âncora (sem_conversao: os pares de anteriores sem ela), o quadro que só bate sem a conversão, com ou sem o aumento, é de
       antes dela; vale o total escrito no ato levado até a âncora, com a conversão (015458, FRE de 2017 e 2018).
     Devolve (fluxos, quantidade a somar à âncora, em_duvida)."""
@@ -283,6 +285,11 @@ def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, ant
             if antes_ > 0 and abs(tot_ / antes_ - 1) > 0.01 and abs(q_ancora / antes_ - 1) <= 0.005:
                 voltou = any(q_ and abs(q_ / tot_ - 1) <= 0.005 for q_ in (q_no_meio(h_) if q_no_meio is not None else []))
                 return (fl, 0.0, True) if voltou else (fl, tot_ - q_ancora, False)
+        if ja_ is None and not tot_ and quadro is not None and quadro < de_ and not any(quadro < e_[0] <= ref and MQ.especie_da_classe(e_[1]) == esp for e_ in eventos):
+            soma_q = sum(orig[j_][2] for j_ in depois if orig[j_][0] > quadro)
+            if soma_q > 0.01 * q_ancora and next(iter(anteriores(fl, fl, de_)), None) is None:
+                voltou = any(q_ and abs(q_ / (q_ancora + soma_q) - 1) <= 0.005 for q_ in (q_no_meio(h_) if q_no_meio is not None else []))
+                return (fl, 0.0, True) if voltou else (fl, soma_q, False)
         if ja_ is False:
             if tot_ and tot_ >= 0.995 * (q_ancora + soma_):
                 return fl, tot_ - q_ancora, False
@@ -422,7 +429,7 @@ def total_da_ata_na_sucessao(ata, eventos, fluxos_, esp, primeiro_pregao, a):
 DIAS_DESMENTIDA = 400                          # chave QUANTIDADE_DESMENTIDA_DEPOIS: entrega do documento posterior a até 400 dias da data da linha
 
 
-def quantidade_desmentida_depois(docs, anc, q_linha, d, a, levar):
+def quantidade_desmentida_depois(docs, anc, q_linha, d, a, levar, isentos=None):
     """chave QUANTIDADE_DESMENTIDA_DEPOIS (alertas da _r47; 007811 07/2024, 003050 12/2024): o formulário de referência novo (2023 em diante) não traz os quadros 17.2 a 17.4, e
     sem eles nenhum movimento de capital aparece como não comprovado. O que resta é a data do quadro 17.1 (ou a referência do ITR/DFP): um documento entregue depois da data de
     informação que mostra outra quantidade numa data entre a da âncora e d prova que o capital já tinha mudado.
@@ -430,7 +437,8 @@ def quantidade_desmentida_depois(docs, anc, q_linha, d, a, levar):
     homologação: vale o primeiro entregue, e a linha leva outra causa, para o ato ser lido antes. Nos dois casos, um ITR/DFP com referência na data da mudança ou depois que ainda
     mostra a quantidade da linha (0,5%), entregue antes ou depois, anula o desmentido: naquela data as ações novas não existiam.
     docs: documentos da espécie; anc: âncora; levar(documento): quantidade dele levada até d, ou None. O documento seguinte confirma se fica mais perto do número novo do que da
-    linha (erro de um documento só não basta). Devolve (quantidade, documento, confirmado, "posicao" ou "so_fre"), ou None."""
+    linha (erro de um documento só não basta). Devolve (quantidade, documento, confirmado, "posicao" ou "so_fre"), ou None. isentos: lista que recebe (documento que desmentia,
+    ITR/DFP que anula), para a linha levar a marca: o balanço também pode repetir o capital velho (025720), e o ato decide."""
     def data_(x):
         return x.get("aut_17_1") if x["tipo"] == "FRE" else x["ref_doc"]
 
@@ -449,7 +457,12 @@ def quantidade_desmentida_depois(docs, anc, q_linha, d, a, levar):
         return None
     x = max(pos_, key=lambda y: y["ref_doc"]) if pos_ else na_janela[0]      # na mesma referência, o primeiro entregue
     q_, dt_ = levar(x), data_(x)
-    if q_ is None or q_ <= 0 or igual_(x) or any(y["tipo"] != "FRE" and y["ref_doc"] >= dt_ and igual_(y) for y in val):
+    if q_ is None or q_ <= 0 or igual_(x):
+        return None
+    anula = next((y for y in val if y["tipo"] != "FRE" and y["ref_doc"] >= dt_ and igual_(y)), None)
+    if anula is not None:
+        if isentos is not None:
+            isentos.append((x, anula, q_ / q_linha))
         return None
     seg_ = next((y for y in fin if y["doc_id"] != x["doc_id"] and y["pub"] > x["pub"] and (data_(y) or y["ref_doc"]) >= dt_), None)
     q2_ = levar(seg_) if seg_ is not None else None
@@ -1564,7 +1577,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 row["tesouraria_cancelamento_doc_ON"] = row["tesouraria_cancelamento_doc_PN"] = None
                 row["tesouraria_antes_do_cancelamento_ON"] = row["tesouraria_antes_do_cancelamento_PN"] = None
                 row["tesouraria_queda_sem_ato_ON"] = row["tesouraria_queda_sem_ato_PN"] = False
-            Q, TES, INFO, ANC, QR, DESM = {}, {}, {}, {}, {}, {}
+            Q, TES, INFO, ANC, QR, DESM, ISENTO = {}, {}, {}, {}, {}, {}, {}
             ANC_ALL = {}                                   # N4 (revisão do PR 121, B1): âncora que a seleção escolheria com os FRE que só a principal tira, por espécie
             SO_ATUAL = set()
             if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE and ent in SOP:
@@ -1675,7 +1688,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                             st_m, inf_m = MQ.projetar(em, esp, q_, homol[ent][ch_], anc["ref"], a, "emit", transf_h, prova=a)
                             return None if inf_m["indeterminado"] else sum(st_m.values())
                         fl_q, soma_h, duv2_ = conferir_aumento_na_ancora(em.fl, fl_q, homol[ent], em.ev, esp, anc["ref"], anc["q"], anteriores_, q_meio_, total_,
-                                                                           (lambda s_, c_, t_: anteriores_(s_, c_, t_, [x_ for x_ in em.cv if x_ not in cv_meio])) if cv_meio else None, homol_base.get(ent, ()))
+                                                                           (lambda s_, c_, t_: anteriores_(s_, c_, t_, [x_ for x_ in em.cv if x_ not in cv_meio])) if cv_meio else None, homol_base.get(ent, ()),
+                                                                           anc.get("aut_17_1") if anc.get("tipo") == "FRE" else None)
                         q_anc_ = (anc["q"] or 0) + soma_h if soma_h else anc["q"]
                         row[f"aumento_curado_somado_a_ancora_{esp}"] = soma_h or None
                         em_q = MQ.Empresa(em.ev, fl_q, em.cv, em.ac, em.cd)
@@ -1688,7 +1702,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         def levar_ate_d_(x_, em_q=em_q, esp=esp):
                             st_x, inf_x = MQ.projetar(em_q, esp, x_["q"], x_["ref"], d, a, "emit", transf_e, prova=None)
                             return None if inf_x["indeterminado"] else sum(st_x.values())
-                        DESM[esp] = quantidade_desmentida_depois(docs, anc, sum(st.values()), d, a, levar_ate_d_)
+                        ISENTO[esp] = []
+                        DESM[esp] = quantidade_desmentida_depois(docs, anc, sum(st.values()), d, a, levar_ate_d_, ISENTO[esp])
                     if CONTEMP and _cm0.ANCORA_COM_QUADRO_ANTERIOR:
                         def q_anterior_(antes_de):
                             x_ = escolher([x for x in docs if x["ref"] < antes_de], a, d)
@@ -2029,6 +2044,10 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 row["quantidade_desmentida_prova"] = ("so_fre" if any(v_[3] == "so_fre" for v_ in dm_.values()) else "posicao") if dm_ else None
                 row["quantidade_desmentida_doc"] = ";".join(sorted({str(v_[1]["doc_id"]) for v_ in dm_.values()})) or None
                 row["quantidade_desmentida_data_prova"] = max((v_[1]["pub"] for v_ in dm_.values()), default=None)
+                for e_ in ("ON", "PN"):                    # só marca, para o ato ser lido: documento que desmentia, ITR/DFP que anulou e razão das quantidades
+                    is_ = (ISENTO.get(e_) or [None])[0]
+                    row[f"quantidade_desmentida_anulada_{e_}"] = f"{is_[0]['doc_id']}>{is_[1]['doc_id']}" if is_ else None
+                    row[f"quantidade_desmentida_anulada_razao_{e_}"] = is_[2] if is_ else None
                 if rz_ is not None:
                     row["quantidade_comprovada_completa"] = False
                     if rz_ > 1 + LIMITE_MOVIMENTO_SEM_DOCUMENTO and row["quantidade_desmentida_confirmada"]:
