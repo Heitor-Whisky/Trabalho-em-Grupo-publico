@@ -1173,6 +1173,16 @@ def corrigir_leituras(df, lc, feitas):
 def eventos_especie(E):
     led = E.ler_dado("eventos_ledger")
     comp = _cm_b2.eventos_da_quantidade(E.ler_dado("eventos_composicao")).with_columns(pl.when(pl.col("classe") == "ON").then(pl.lit("ON")).otherwise(pl.lit("PN")).alias("especie"))
+    import comum as _cm_uv
+    if _cm_uv.EVENTO_DE_CLASSE_UMA_VEZ:
+        # marketdata (revisão do PR 138, A2): o mesmo ato registrado em outra classe de PN com data ex a até 10 dias não entra de novo no acumulado da espécie
+        from motor_quantidades import atos_da_especie
+        ficam = {}
+        for c_, e_, d_, k_, r_ in comp.filter(pl.col("especie") == "PN", pl.col("razao_composta") > 0).select("company_id", "especie", "data_ex", "classe", "razao_composta").iter_rows():
+            ficam.setdefault(c_, []).append((d_, k_, r_))
+        saem = [(c_, x_[0], x_[1]) for c_, l_ in ficam.items() for x_ in set(l_) - set(atos_da_especie(l_))]
+        if saem:
+            comp = comp.join(pl.DataFrame(saem, schema={"company_id": pl.String, "data_ex": pl.Date, "classe": pl.String}, orient="row"), on=["company_id", "data_ex", "classe"], how="anti")
     # razão da ESPÉCIE na data: composta por classe; classes PN simultâneas (PNA, PNB) NÃO se multiplicam: usa-se a média das razões compostas das classes com evento na data
     # (exata quando as razões coincidem, o caso dos dados; o motor de e03 trata cada classe separadamente)
     return comp.group_by("company_id", "especie", "data_ex").agg(pl.col("razao_composta").sort().mean().alias("razao")).sort("data_ex"), led
