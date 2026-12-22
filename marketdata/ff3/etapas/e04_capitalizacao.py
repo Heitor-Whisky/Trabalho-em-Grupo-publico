@@ -660,8 +660,10 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         if not CONTEMP:
             ev_sp = {}
             for cid_, lst_ in eventos.items():
+                pn_ = [(x_[0], x_[1], x_[2]) for x_ in lst_ if x_[2] and MQ.especie_da_classe(x_[1]) == "PN"]
+                saem_ = set(pn_) - set(MQ.atos_da_especie(pn_)) if _cm0.EVENTO_DE_CLASSE_UMA_VEZ else set()      # revisão do PR 138 (A2)
                 for (dx_, cl_, rz_, _pv) in lst_:
-                    if rz_:
+                    if rz_ and (dx_, cl_, rz_) not in saem_:
                         ev_sp.setdefault((cid_, MQ.especie_da_classe(cl_)), {}).setdefault(dx_, []).append(rz_)
             ev_sp = {k_: sorted((d_, sum(v_) / len(v_)) for d_, v_ in d.items()) for k_, d in ev_sp.items()}
             for cid_, lst_ in list(fluxos.items()):

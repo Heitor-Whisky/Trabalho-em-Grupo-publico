@@ -85,19 +85,34 @@ class Empresa:
         return sorted(out, key=lambda x: (x[0], x[1]))
 
 
+def atos_da_especie(eventos):
+    """marketdata (revisão do PR 138, A2; chave EVENTO_DE_CLASSE_UMA_VEZ): para o fator acumulado da ESPÉCIE, o registro que repete noutra classe um ato de até 10 dias antes,
+    com razão igual a 1%, sai (011398, PNA em 19/01/2015 e PNB em 20/01/2015, 0,01: o acumulado dava 0,0001). No mesmo dia, a média das classes já resolve.
+    eventos: [(data ex, classe, razão)] de uma companhia e espécie. Devolve os que ficam, em ordem."""
+    out = []
+    for (t, c, rz) in sorted(eventos):
+        if not any(c != c2 and 0 < (t - t2).days <= DIAS_MESMO_ATO and rz2 and abs(rz / rz2 - 1) <= FOLGA_MESMO_ATO for (t2, c2, rz2) in out):
+            out.append((t, c, rz))
+    return out
+
+
 def um_por_ato(acoes, st, info):
-    """marketdata (fase E, E5ah; chave EVENTO_DE_CLASSE_UMA_VEZ; 021636, grupamento de 10 para 1 de 22/11/2018 registrado na PN e na unit): sem a divisão da PN em classes, o
-    evento de uma classe multiplica a espécie inteira; o mesmo ato registrado noutra classe (data ex a até 10 dias, razão igual a 1%) a multiplicaria de novo. Fica o primeiro."""
-    out, inteiros = [], []
+    """marketdata (fase E, E5ah; chave EVENTO_DE_CLASSE_UMA_VEZ; 021636, grupamento de 10 para 1 de 22/11/2018 registrado na PN e na unit): cada ato multiplica cada classe
+    de PN uma vez. O evento 'PN', ou o de classe que o estado não traz, alcança a espécie inteira; o de classe do estado, só a dela. Registros de classes diferentes com data
+    ex a até 10 dias e razão igual a 1% são o mesmo ato: o seguinte só alcança as classes que os anteriores não alcançaram ("evento_em": as classes), ou nenhuma."""
+    out, vistos = [], []
     for x in acoes:
-        t, _, tipo, dados = x
-        if tipo == "evento" and (dados[0] == "PN" or dados[0] not in st):
+        t, o, tipo, dados = x
+        if tipo == "evento":
             c, rz = dados
-            if any(c != c2 and (c not in st or c2 not in st) and (t - t2).days <= DIAS_MESMO_ATO and abs(rz / rz2 - 1) <= FOLGA_MESMO_ATO
-                   for (t2, c2, rz2) in inteiros):
+            alvo = frozenset(st) if c == "PN" or c not in st else frozenset([c])
+            feitas = frozenset().union(*(a2 for (t2, c2, rz2, a2) in vistos if c != c2 and (t - t2).days <= DIAS_MESMO_ATO and abs(rz / rz2 - 1) <= FOLGA_MESMO_ATO))
+            vistos.append((t, c, rz, alvo))
+            if alvo & feitas:
                 info["n_eventos_repetidos"] += 1
+                if alvo - feitas:
+                    out.append((t, o, "evento_em", (alvo - feitas, rz)))
                 continue
-            inteiros.append((t, c, rz))
         out.append(x)
     return out
 
@@ -127,6 +142,10 @@ def projetar(emp, especie, q0, r, d, a, kind="emit", transf_in=None, prova=None)
                         info["evento_classe_sem_divisao"] = True
                         for k in st:
                             st[k] *= rz
+                info["n_eventos"] += 1
+            elif tipo == "evento_em":
+                for k in dados[0]:
+                    st[k] *= dados[1]
                 info["n_eventos"] += 1
             elif tipo == "fluxo":
                 tot = sum(st.values())
@@ -186,6 +205,9 @@ def projetar(emp, especie, q0, r, d, a, kind="emit", transf_in=None, prova=None)
                     for k in st:
                         st[k] /= rz
                     info["evento_classe_sem_divisao"] = True
+            elif tipo == "evento_em":
+                for k in dados[0]:
+                    st[k] /= dados[1]
             elif tipo == "fluxo":
                 tot = sum(st.values())
                 for k in st:
