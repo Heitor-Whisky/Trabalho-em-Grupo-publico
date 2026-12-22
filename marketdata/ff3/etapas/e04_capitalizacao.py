@@ -308,24 +308,30 @@ DELTA_MIN_SERIE, FOLGA_SERIE, DIAS_SEGUINTE_SERIE = 0.01, 0.10, 400      # chave
 FOLGA_CANCELADO = 0.005                                                  # chave TESOURARIA_SEM_O_CANCELADO
 
 
-def eventos_do_preco(evd, negociadas):
+def eventos_do_preco(evd, negocios):
     """marketdata (chave PRECO_COM_EVENTO_DA_CLASSE_PN; E5ap, 011070 em 29/09/2015): eventos que levam o preço de cada classe à base de d. O FRE registrou o desdobramento na PNA,
     a companhia negocia a PN sem letra, e o preço ficava na base de antes com a quantidade já na de depois. O evento da PN sem letra vale para o preço de toda PN com letra; o de uma
-    PN com letra vale para o preço da PN sem letra, se aquela letra não negocia. O ato já registrado na própria classe (razão a 1%, data ex a até 10 dias) não entra de novo.
-    Se duas letras trazem razões diferentes na mesma data, não há como saber qual vale para a PN sem letra, e nenhuma entra.
-    evd: {(companhia, classe): [(data ex, razão)]}; negociadas: {(companhia, classe)} com preço."""
+    PN com letra vale para o preço da PN sem letra, se aquela letra não tem negócio a até DIAS_PRECO dias da data ex. O ato já registrado na própria classe (razão a 1%, data ex a até
+    10 dias) não entra de novo. Se duas letras trazem razões diferentes a até 10 dias, não há como saber qual vale para a PN sem letra: nenhuma entra e o caso vai para a lista.
+    evd: {(companhia, classe): [(data ex, razão)]}; negocios: {(companhia, classe): datas de negócio dos preços mensais}. Devolve (eventos por classe, conflitos)."""
     letras = ("PNA", "PNB", "PNC", "PND")
-    out = dict(evd)
-    for cid, c in sorted(negociadas):
-        irmas = [k for k in letras if (cid, k) not in negociadas] if c == "PN" else ["PN"] if c in letras else []
+    perto = lambda a, b: abs((a - b).days) <= MQ.DIAS_MESMO_ATO
+    igual = lambda a, b: abs(a / b - 1) <= MQ.FOLGA_MESMO_ATO
+    out, conflitos = dict(evd), []
+    for cid, c in sorted(negocios):
         ficam = [x for x in evd.get((cid, c), []) if x[1]]
-        cand = sorted(x for k in irmas for x in evd.get((cid, k), []) if x[1])
-        for dx, rz in cand:
-            if all(abs(rz / r2 - 1) <= MQ.FOLGA_MESMO_ATO for d2, r2 in cand if d2 == dx) and not any(abs((dx - d2).days) <= MQ.DIAS_MESMO_ATO and abs(rz / r2 - 1) <= MQ.FOLGA_MESMO_ATO for d2, r2 in ficam):
+        cand = sorted((dx, rz, k) for k in (letras if c == "PN" else ("PN",) if c in letras else ()) for dx, rz in evd.get((cid, k), [])
+                      if rz and not (c == "PN" and any(abs((n - dx).days) <= DIAS_PRECO for n in negocios.get((cid, k), ()))))
+        for dx, rz, k in cand:
+            if any(perto(dx, d2) and igual(rz, r2) for d2, r2 in ficam):
+                continue
+            if any(k2 != k and perto(dx, d2) and not igual(rz, r2) for d2, r2, k2 in cand):
+                conflitos.append((cid, c, k, dx, rz))
+            else:
                 ficam.append((dx, rz))
         if ficam:
             out[(cid, c)] = sorted(ficam)
-    return out
+    return out, conflitos
 
 
 def defasagem_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, a, d):
@@ -803,7 +809,11 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         for r in comp.select("company_id", "classe", "data_ex", "razao_composta").sort("company_id", "classe", "data_ex").iter_rows(named=True):
             evd.setdefault((r["company_id"], r["classe"]), []).append((r["data_ex"], r["razao_composta"]))
         if _cm0.PRECO_COM_EVENTO_DA_CLASSE_PN:
-            evd = eventos_do_preco(evd, set(px.select("company_id", "classe").unique().iter_rows()))
+            negocios = {}
+            for c_, k_, n_ in px.filter(pl.col("data_negocio").is_not_null()).select("company_id", "classe", "data_negocio").unique().iter_rows():
+                negocios.setdefault((c_, k_), []).append(n_)
+            evd, conf_ = eventos_do_preco(evd, negocios)
+            print("eventos de PN com letras de razões diferentes, fora do preço da PN sem letra:", len(conf_), conf_)
         n_aj = 0
         for r in px.iter_rows(named=True):
             f_ = 1.0

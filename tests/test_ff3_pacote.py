@@ -1701,20 +1701,25 @@ def test_e04_razao_do_movimento_sem_documento(tmp_path, monkeypatch):
 
 
 def test_e04_eventos_do_preco_em_outra_classe_de_pn(tmp_path, monkeypatch):
-    """E5ap, 011070: o evento da PNA vale para o preço da PN quando a PNA não negocia; o da PN vale para a PNB; um ato por vez; a ON não recebe evento de PN."""
-    D = date.fromisoformat
-    e04 = _e04_puro(tmp_path, monkeypatch)
-    ex, dx2 = D("2015-09-29"), D("2015-10-05")
-    f = lambda evd, neg: e04.eventos_do_preco(evd, neg)
-    assert f({("a", "PNA"): [(ex, 5.0)], ("a", "ON"): [(ex, 5.0)]}, {("a", "PN"), ("a", "ON")})[("a", "PN")] == [(ex, 5.0)]
-    assert ("a", "PN") not in f({("a", "PNA"): [(ex, 5.0)]}, {("a", "PN"), ("a", "PNA")})
-    assert ("a", "ON") not in f({("a", "PNA"): [(ex, 5.0)]}, {("a", "PN"), ("a", "ON")})
-    assert f({("a", "PN"): [(ex, 5.0)]}, {("a", "PNB")})[("a", "PNB")] == [(ex, 5.0)]
-    assert f({("a", "PN"): [(ex, 5.0)], ("a", "PNA"): [(dx2, 5.0)]}, {("a", "PN")})[("a", "PN")] == [(ex, 5.0)]
-    assert f({("a", "PN"): [(ex, 5.0)], ("a", "PNA"): [(dx2, 2.0)]}, {("a", "PN")})[("a", "PN")] == [(ex, 5.0), (dx2, 2.0)]
-    assert ("a", "PN") not in f({("a", "PNA"): [(ex, 5.0)], ("a", "PNB"): [(ex, 2.0)]}, {("a", "PN")})         # duas letras, razões diferentes
-    assert ("a", "PNB") not in f({("a", "PNA"): [(ex, 5.0)]}, {("a", "PNB")})
-    assert f({("a", "PNA"): [(ex, 5.0)], ("a", "PNB"): [(ex, 5.0)]}, {("a", "PN")})[("a", "PN")] == [(ex, 5.0)]
+    """E5ap, 011070: o evento da PNA vale para o preço da PN quando a PNA não negocia na época; o da PN vale para a PNB; um ato por vez; a ON não recebe evento de PN."""
+    e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    ex, ex2, perto, antigo = D("2015-09-29"), D("2015-10-05"), D("2015-09-17"), D("2012-03-01")
+
+    def f(evs, **neg):
+        out, conf = e04.eventos_do_preco({("a", c): v for c, v in evs.items()}, {("a", c): [d] for c, d in neg.items()})
+        return {c: v for (_, c), v in out.items()}, [(x[2], x[4]) for x in conf]
+    s = f({"PNA": [(ex, 5.0)], "ON": [(ex, 5.0)]}, PN=perto, ON=perto)
+    assert s[0]["PN"] == [(ex, 5.0)] and s[1] == []
+    assert "PN" not in f({"PNA": [(ex, 5.0)]}, PN=perto, PNA=perto)[0]                         # a letra negocia: o evento é dela
+    assert f({"PNA": [(ex, 5.0)]}, PN=perto, PNA=antigo)[0]["PN"] == [(ex, 5.0)]               # a letra parou de negociar anos antes
+    s = f({"PNA": [(ex, 5.0)]}, PNB=perto, ON=perto)[0]
+    assert "ON" not in s and "PNB" not in s                                                    # nunca de uma letra para outra
+    assert f({"PN": [(ex, 5.0)]}, PNB=perto)[0]["PNB"] == [(ex, 5.0)]
+    assert f({"PN": [(ex, 5.0)], "PNA": [(ex2, 5.0)]}, PN=perto)[0]["PN"] == [(ex, 5.0)]
+    assert f({"PN": [(ex, 5.0)], "PNA": [(ex2, 2.0)]}, PN=perto)[0]["PN"] == [(ex, 5.0), (ex2, 2.0)]
+    assert f({"PNA": [(ex, 5.0)], "PNB": [(ex2, 5.0)]}, PN=perto)[0]["PN"] == [(ex, 5.0)]      # o mesmo ato, com seis dias entre as letras
+    s = f({"PNA": [(ex, 5.0)], "PNB": [(D("2015-09-30"), 2.0)]}, PN=perto)
+    assert "PN" not in s[0] and s[1] == [("PNA", 5.0), ("PNB", 2.0)]                           # razões diferentes a um dia: nenhuma entra
 
 
 def test_e04_mesmo_documento_nas_especies(tmp_path, monkeypatch):
