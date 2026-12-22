@@ -675,7 +675,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                            "estado": r["estado_emitidas"], "descartado": r["descartado_por_inconsistencia"], "evid_excl": r["evidencia_exclusao"], "escala": r["escala_corrigida_x1000"], "escala_ev": r["escala_evidencia"],
                                            "uso_post": r["uso_de_versao_posterior_possivel"], "versao_gt1": r["versao_maior_que_1"],
                                            # v2.22 (D60): fonte comprobatória do uso antes da publicação da versão
-                                           "corrob_doc": r.get("corroboracao_doc_id"), "corrob_pub": r.get("corroboracao_publicacao")})
+                                           "corrob_doc": r.get("corroboracao_doc_id"), "corrob_pub": r.get("corroboracao_publicacao"),
+                                           "livrado": r.get("livrado_do_documento"), "livrado_leitura": r.get("livrado_para_leitura")})
         tes_d = docs_por(tes, lambda r: {"doc_id": r["doc_id"], "versao": r["versao"], "tipo": r["tipo_doc"], "ref": r["data_ref_efetiva"], "ref_sel": r["data_ref"], "ref_doc": r["data_ref"], "pub": r["utilizavel_desde"], "pub_versao": r["data_pub"], "q": r["tesouraria"], "estado": r.get("estado_tesouraria"),
                                          "base": r["base_tesouraria"], "descartado": False, "corrob_doc": r.get("corroboracao_doc_id"), "corrob_pub": r.get("corroboracao_publicacao")})
         emit_rec = emit_d                     # reconciliação entre documentos consecutivos: estado final (diagnóstico)
@@ -762,7 +763,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                                "pub": r["data_pub"], "pub_versao": r["data_pub"], "q": r["emitidas"], "estado": r["estado_emitidas"], "descartado": r["descartado_por_inconsistencia"],
                                                "evid_excl": r["evidencia_exclusao"], "escala": r["escala_corrigida_x1000"], "escala_ev": r["escala_evidencia"], "uso_post": False,
                                                "aut_17_1": AUT_17_1.get((r["company_id"], r["especie"], str(r["doc_id"]), r["versao"])),
-                                               "versao_gt1": r["versao_maior_que_1"], "estado_desde": r["estado_desde"], "estado_ate": r["estado_ate"]})
+                                               "versao_gt1": r["versao_maior_que_1"], "estado_desde": r["estado_desde"], "estado_ate": r["estado_ate"],
+                                               "livrado": r.get("livrado_do_documento"), "livrado_leitura": r.get("livrado_para_leitura")})
             st_t = E.ler_dado("acoes_docs_tesouraria_temporal")
             tes_d = docs_por(st_t, lambda r: {"doc_id": r["doc_id"], "versao": r["versao"], "tipo": r["tipo_doc"], "ref": r["data_ref_efetiva"], "ref_sel": r["data_ref"], "ref_doc": r["data_ref"],
                                               "pub": r["data_pub"], "pub_versao": r["data_pub"], "q": r["tesouraria"], "base": r["base_tesouraria"], "descartado": False,
@@ -2130,6 +2132,10 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             if CONTEMP and _cm0.LEITURAS_CURADAS is not None:
                 pc_ = prova_da_leitura_corrigida(LEIT_P, ent, {e_: x_.get("doc_id") for e_, x_ in ANC.items() if x_ is not None}, a)
                 row["leitura_corrigida_data_prova"], row["leitura_corrigida_prova_posterior"] = pc_, pc_ is not None
+            if _cm0.REAPRESENTACAO_ANTIGA_NAO_CONDENA:                    # fase E (E5av): a âncora só sobreviveu à triagem porque o balanço antigo reapresentado não a condena
+                for e_ in ("ON", "PN"):
+                    x_ = ANC.get(e_) or {}
+                    row[f"ancora_livrada_da_triagem_{e_}"], row[f"ancora_livrada_para_leitura_{e_}"] = x_.get("livrado"), x_.get("livrado_leitura")
             if DESC_HIT:
                 row["leitura_descartada_data_prova"], row["leitura_descartada_prova_posterior"] = max(DESC_HIT), True
             if NAO_HOUVE:
