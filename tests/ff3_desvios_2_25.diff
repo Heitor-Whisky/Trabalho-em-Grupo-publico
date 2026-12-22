@@ -1481,7 +1481,7 @@
  """
 +import bisect
  import math
-@@ -94,2 +95,183 @@
+@@ -94,2 +95,224 @@
  
 +
 +def prova_distribuicao_rad(ext, docs, a, d):
@@ -1598,18 +1598,13 @@
 +
 +
 +DELTA_MIN_SERIE, FOLGA_SERIE, DIAS_SEGUINTE_SERIE = 0.01, 0.10, 400      # chave TESOURARIA_DA_SERIE_DAS_EMITIDAS
++FOLGA_CANCELADO = 0.005                                                  # chave TESOURARIA_SEM_O_CANCELADO
 +
 +
-+def tesouraria_da_serie_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, tes_docs, a, d):
-+    """fase E, E5ac (chave TESOURARIA_DA_SERIE_DAS_EMITIDAS; cartão do pesquisador de 21/12/2026 23:48 UTC, "Corrigir, com a data da prova"): a linha tira as emitidas do
-+    documento mais recente (anc) e a tesouraria de outro (ta). Se um mostra ações novas que nasceram em tesouraria, ou ações em tesouraria já canceladas, e o outro ainda
-+    não, a circulação sai errada (011312: 644 mi de ON a mais; 006173: o cancelamento é descontado duas vezes). A prova é a posição de tesouraria seguinte: ela muda,
-+    a 10%, a mesma quantidade em que as emitidas da linha diferem das emitidas do próprio documento de ta (diferença acima de 1%). Aumento de capital comum não mexe na
-+    tesouraria e não passa. Tudo é comparado na base de d, só com os eventos de ações; linha com evento ainda não comprovado em a, ou com conversão no meio, não é julgada.
-+    q_linha: emitidas da linha em d, com os aumentos e reduções entre a âncora e d (revisão do PR 134, A1): com a âncora depois de d, a linha já devolve o cancelamento
-+    posterior e está na série da tesouraria antiga; a quantidade crua da âncora acusaria uma diferença que a linha não tem.
-+    emit_docs: documentos de emitidas da espécie (o de ta vale se publicado e no estado de a); tes_docs: posições que podem provar (sem as que estão para leitura).
-+    Devolve a posição seguinte, que passa a valer na linha, ou None."""
++def defasagem_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, a, d):
++    """fase E, E5ac: as emitidas da linha (q_linha, com os fluxos até d) contra as do próprio documento da tesouraria (ta), na base de d, só com os eventos de ações.
++    Devolve (diferença, tesouraria de ta em d, função que leva uma quantidade a d), ou None quando a diferença é de até 1% ou a linha não é julgada: mesmo documento,
++    documento de ta sem as próprias emitidas, evento ainda não comprovado em a ou conversão entre espécies no meio."""
 +    if anc["doc_id"] == ta["doc_id"] or anc.get("capa_liquida") or not q_linha or ta["q"] is None:
 +        return None
 +
@@ -1623,14 +1618,60 @@
 +    if None in (a_, p_, t_) or a_ != levar(anc["q"], anc["ref"], a) or t_ != levar(ta["q"], ta["ref"], a):
 +        return None
 +    dif_ = q_linha - p_
-+    if abs(dif_) <= DELTA_MIN_SERIE * p_:
++    return None if abs(dif_) <= DELTA_MIN_SERIE * p_ else (dif_, t_, levar)
++
++
++def tesouraria_da_serie_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, tes_docs, a, d):
++    """fase E, E5ac (chave TESOURARIA_DA_SERIE_DAS_EMITIDAS; cartão do pesquisador de 21/12/2026 23:48 UTC, "Corrigir, com a data da prova"): a linha tira as emitidas do
++    documento mais recente (anc) e a tesouraria de outro (ta). Se um mostra ações novas que nasceram em tesouraria, ou ações em tesouraria já canceladas, e o outro ainda
++    não, a circulação sai errada (011312: 644 mi de ON a mais; 006173: o cancelamento é descontado duas vezes). A prova é a posição de tesouraria seguinte: ela muda,
++    a 10%, a mesma quantidade em que as emitidas da linha diferem das emitidas do próprio documento de ta (diferença acima de 1%). Aumento de capital comum não mexe na
++    tesouraria e não passa. Tudo é comparado na base de d, só com os eventos de ações; linha com evento ainda não comprovado em a, ou com conversão no meio, não é julgada.
++    q_linha: emitidas da linha em d, com os aumentos e reduções entre a âncora e d (revisão do PR 134, A1): com a âncora depois de d, a linha já devolve o cancelamento
++    posterior e está na série da tesouraria antiga; a quantidade crua da âncora acusaria uma diferença que a linha não tem.
++    emit_docs: documentos de emitidas da espécie (o de ta vale se publicado e no estado de a); tes_docs: posições que podem provar (sem as que estão para leitura).
++    Devolve a posição seguinte, que passa a valer na linha, ou None."""
++    def_ = defasagem_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, a, d)
++    if def_ is None:
 +        return None
++    dif_, t_, levar = def_
 +    r0_ = ta.get("ref_sel", ta["ref"])
 +    seg_ = min((x for x in tes_docs if x["q"] is not None and x.get("estado_ate") is None and x["doc_id"] != ta["doc_id"]
 +                and 0 < (x.get("ref_sel", x["ref"]) - r0_).days <= DIAS_SEGUINTE_SERIE),
 +               key=lambda x: (x.get("ref_sel", x["ref"]), x["pub"], 0 if x.get("tipo") in ("ITR", "DFP") else 1, str(x["doc_id"])), default=None)
 +    s_ = levar(seg_["q"], seg_["ref"]) if seg_ is not None else None
 +    return seg_ if s_ is not None and abs((s_ - t_) / dif_ - 1) <= FOLGA_SERIE else None
++
++
++def tesouraria_sem_o_cancelado(em, esp, q_linha, anc, ta, emit_docs, curados, a, d):
++    """fase E, E5ad (chave TESOURARIA_SEM_O_CANCELADO; cartão do pesquisador de 22/12/2026 01:08 UTC, "Corrigir com ato ou prova"): a companhia cancela ações em tesouraria
++    e recompra outras antes da posição seguinte. As emitidas da linha já não têm as canceladas e a tesouraria de ta ainda tem: a linha as desconta duas vezes, e a
++    posição seguinte não prova nada, porque a recompra repõe parte do saldo. O cancelamento vem do ato ou do FRE lido (curados, por companhia e espécie, sobre a mesma
++    referência de ta), levado à base de d. Se é igual à queda das emitidas a 0,5%, a tesouraria perde a queda. Se é maior que ela, cabe na tesouraria e o ato já foi
++    entregue em a, a companhia também emitiu ações no meio (020931: cancelou 5.230.532, e as emitidas caem 2.601.154 no mês seguinte): perde a quantidade do ato. Se é
++    menor, não explica a queda. Soma de atos (documentos separados por ";") só vale igual à queda: na linha em que só o primeiro ato já saiu das emitidas, a soma tiraria
++    demais (revisão do PR 136, B1). A tesouraria nunca fica negativa.
++    curados: [{"ref": referência da tesouraria, "q": quantidade na base dessa referência, "doc", "entrega"}].
++    Devolve (tesouraria na base de ta, curado), (None, None) se não há o que corrigir, ou (None, "sem_ato") quando a queda cabe na tesouraria e nenhum curado a explica."""
++    def_ = defasagem_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, a, d)
++    if def_ is None:
++        return None, None
++    dif_, t_, levar = def_
++    if dif_ >= 0 or t_ <= 0 or -dif_ > t_ * (1 + DELTA_MIN_SERIE):
++        return None, None
++    r0_, cand_ = ta.get("ref_sel", ta["ref"]), []
++    for c_ in curados:
++        q_ = levar(c_["q"], ta["ref"]) if c_["ref"] == r0_ else None
++        if q_ is None:
++            continue
++        if abs(q_ / -dif_ - 1) <= FOLGA_CANCELADO:
++            cand_.append((0, abs(q_ / -dif_ - 1), c_["entrega"], c_["doc"], -dif_, c_))
++        elif -dif_ < q_ <= t_ * (1 + DELTA_MIN_SERIE) and c_["entrega"] <= a and ";" not in c_["doc"]:
++            cand_.append((1, q_ / -dif_ - 1, c_["entrega"], c_["doc"], q_, c_))
++    if not cand_:
++        return None, "sem_ato"
++    q_c_, cur_ = min(cand_, key=lambda x: x[:4])[4:]
++    return ta["q"] * max(0.0, 1 - q_c_ / t_), cur_
 +
 +
 +def marcas_fre_posterior(des_p, conf_p, sop, a, anc_all, docs, soc=None):
@@ -1665,14 +1706,14 @@
 +            "fre_data_informacao_posterior": max(dm_) if dm_ else None, "fre_mantido_por_informacao_posterior": bool(mt_)}
 +
  def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a=None, gravar=True, tabelas=None):
-@@ -111,4 +293,4 @@
+@@ -111,4 +334,4 @@
          conv = E.ler_dado("conversoes_classe")
 -        conv_c = E.ler_csv(__import__("comum").FONTES / "reorganizacoes" / "conversoes_curadas.csv", infer_schema_length=0).with_columns(pl.col("data_vigencia").str.to_date(), pl.col("k").cast(pl.Float64, strict=False)) \
 -            if (__import__("comum").FONTES / "reorganizacoes" / "conversoes_curadas.csv").exists() else None
 +        conv_c = E.ler_csv(__import__("comum").CONVERSOES_CURADAS, infer_schema_length=0).with_columns(pl.col("data_vigencia").str.to_date(), pl.col("k").cast(pl.Float64, strict=False)) \
 +            if __import__("comum").CONVERSOES_CURADAS.exists() else None
          acr = E.ler_dado("eventos_acrescimos_outro_papel")
-@@ -151,5 +333,59 @@
+@@ -151,5 +374,59 @@
                                             "corrob_doc": r.get("corroboracao_doc_id"), "corrob_pub": r.get("corroboracao_publicacao")})
 -        tes_d = docs_por(tes, lambda r: {"doc_id": r["doc_id"], "versao": r["versao"], "tipo": r["tipo_doc"], "ref": r["data_ref_efetiva"], "ref_sel": r["data_ref"], "ref_doc": r["data_ref"], "pub": r["utilizavel_desde"], "pub_versao": r["data_pub"], "q": r["tesouraria"],
 +        tes_d = docs_por(tes, lambda r: {"doc_id": r["doc_id"], "versao": r["versao"], "tipo": r["tipo_doc"], "ref": r["data_ref_efetiva"], "ref_sel": r["data_ref"], "ref_doc": r["data_ref"], "pub": r["utilizavel_desde"], "pub_versao": r["data_pub"], "q": r["tesouraria"], "estado": r.get("estado_tesouraria"),
@@ -1733,12 +1774,12 @@
 +                            {"doc_id": r_["doc_id"], "versao": r_["versao"], "tipo": "FRE", "ref": r_["data_pub"], "ref_doc": r_["data_pub"], "pub": r_["data_pub"], "q": r_[e_],
 +                             "descartado": False, "_prova": r_["data_prova"]})
          if CONTEMP and usar_estados:
-@@ -164,3 +400,3 @@
+@@ -164,3 +441,3 @@
                                                "pub": r["data_pub"], "pub_versao": r["data_pub"], "q": r["tesouraria"], "base": r["base_tesouraria"], "descartado": False,
 -                                              "estado_desde": r["estado_desde"], "estado_ate": r["estado_ate"]})
 +                                              "estado": r.get("estado_tesouraria"), "estado_desde": r["estado_desde"], "estado_ate": r["estado_ate"]})
          # v2.18 (DECLARACOES_V2_18.md, D38): tesouraria da própria companhia pelo formulário mensal da Instrução CVM 358 (posição individual; saldo final do mês; publicação =
-@@ -207,2 +443,16 @@
+@@ -207,2 +484,22 @@
                          pass
 +        # marketdata ("fluxos_curados" na configuração): documentos da época lidos para os aumentos que só um FRE posterior registra. efeito "confere": prova desde a
 +        # entrega, e o fluxo vale na homologação (fluxos_na_homologacao); "substitui": o FRE pôs o máximo ou o total depois do aumento, e vale a quantidade do documento
@@ -1753,15 +1794,21 @@
 +                        homol_total[ch_] = float(r["total_depois_especie"])
 +                else:
 +                    fc_sub.append((*ch_, float(r["quantidade_documento_especie"]), ent_))
++        # marketdata ("cancelamentos_curados" na configuração; fase E, E5ad): atos e FRE lidos que provam o cancelamento de ações em tesouraria seguido de recompra
++        CANCELADOS = {}
++        if _cm.TESOURARIA_SEM_O_CANCELADO:
++            for r in E.ler_csv(_cm.CANCELAMENTOS_CURADOS, infer_schema_length=0).iter_rows(named=True):
++                CANCELADOS.setdefault((r["company_id"], r["especie"]), []).append({"ref": date.fromisoformat(r["ref_tesouraria"]), "q": float(r["quantidade_cancelada"]),
++                                                                                   "doc": r["numProtocolo"], "entrega": date.fromisoformat(r["documento_data_entrega"])})
 +        if arq_fc.exists():
              # TLPP4 2011: o documento só traz o total após a incorporação; a quantidade anterior não consta de nenhum documento baixado -> conferência indireta, não usada como prova
-@@ -233,2 +483,5 @@
+@@ -233,2 +530,5 @@
                  documentados.append((r["company_id"], date.fromisoformat(r["data"]), r["especie"], float(r["delta"]), date.fromisoformat(r["comprovado_em"])))
 +        for (cid_, esp_, dt_, q_, ent_) in fc_sub:
 +            substituir.add((cid_, esp_, dt_))
 +            documentados.append((cid_, max(dt_, ent_), esp_, q_, ent_))
          for (cid_, dt_, esp_, dl_, pv_) in documentados:
-@@ -857,3 +1110,24 @@
+@@ -857,3 +1157,29 @@
              row = {"company_id": cid, "E": ent, "ano_mes": am, "d": d, "a": a, "finalidade": fin}
 +            if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
 +                row["fre_desmentido_data_prova"], row["fre_desmentido_prova_posterior"] = None, False
@@ -1779,6 +1826,11 @@
 +                row["tesouraria_da_serie_das_emitidas_ON"] = row["tesouraria_da_serie_das_emitidas_PN"] = False
 +                row["tesouraria_defasada_doc_ON"] = row["tesouraria_defasada_doc_PN"] = None
 +                row["tesouraria_defasada_q_ON"] = row["tesouraria_defasada_q_PN"] = None
++            if _cm0.TESOURARIA_SEM_O_CANCELADO:
++                row["tesouraria_sem_o_cancelado_ON"] = row["tesouraria_sem_o_cancelado_PN"] = False
++                row["tesouraria_cancelamento_doc_ON"] = row["tesouraria_cancelamento_doc_PN"] = None
++                row["tesouraria_antes_do_cancelamento_ON"] = row["tesouraria_antes_do_cancelamento_PN"] = None
++                row["tesouraria_queda_sem_ato_ON"] = row["tesouraria_queda_sem_ato_PN"] = False
              Q, TES, INFO, ANC, QR = {}, {}, {}, {}, {}
 +            ANC_ALL = {}                                   # N4 (revisão do PR 121, B1): âncora que a seleção escolheria com os FRE que só a principal tira, por espécie
 +            SO_ATUAL = set()
@@ -1786,11 +1838,11 @@
 +                k_ = bisect.bisect_right(SOP[ent][0], a) - 1
 +                SO_ATUAL = SOP[ent][1][k_] if k_ >= 0 else set()
              # espécies: PN primeiro (saídas de conversão/acréscimo alimentam a ON)
-@@ -870,2 +1144,3 @@
+@@ -870,2 +1196,3 @@
              for _passada in (1, 2):   # 2 passadas: as saídas de conversão/acréscimo de uma espécie alimentam a outra (ON→PN e PN→ON)
 +                duv_h = False                              # aumento curado com a âncora no meio e quantidade que não bate com nenhum dos lados (vale a última passada)
                  for esp in ("PN", "ON"):
-@@ -877,3 +1152,18 @@
+@@ -877,3 +1204,18 @@
                          anc = ancora_sintetica(ent, esp, a, d)
 +                    if _cm0.FLUXOS_CURADOS is not None:
 +                        row[f"ancora_contradiz_aumento_curado_{esp}"] = False
@@ -1809,7 +1861,7 @@
 +                    if pv_ is not None:
 +                        DIST_HIT.add(pv_)
                      row[f"capa_liquida_de_tesouraria_{esp}"] = bool(anc is not None and anc.get("capa_liquida"))
-@@ -881,2 +1171,7 @@
+@@ -881,2 +1223,7 @@
                      anc_all = escolher(docs, a, d, incluir_descartados=True)
 +                    # prova _r21: devolve à seleção só os FRE que só a principal tira no corte (com todos os descartados, um FRE mais novo que o próprio corte
 +                    # também tira esconderia o FRE: 020362 08-10/2020, 95679 x 95572)
@@ -1817,7 +1869,7 @@
 +                        anc_so = escolher([x for x in docs if not x["descartado"] or str(x["doc_id"]) in SO_ATUAL], a, d, incluir_descartados=True)
 +                        ANC_ALL[esp] = str(anc_so["doc_id"]) if anc_so is not None else None
                      row[f"recon_anterior_{esp}"] = recp.get((ent, esp, anc["doc_id"])) if anc is not None else None
-@@ -890,5 +1185,43 @@
+@@ -890,5 +1237,43 @@
                          continue
 -                    st, info = MQ.projetar(em, esp, anc["q"], anc["ref"], d, a, "emit", transf_e, prova=a)
 +                    em_q, q_anc_ = em, anc["q"]
@@ -1863,7 +1915,7 @@
 -                    st_r, info_r = MQ.projetar(em, esp, anc["q"], anc["ref"], d, a, "emit", transf_e, prova=None)
 +                    st_r, info_r = MQ.projetar(em_q, esp, q_anc_, anc["ref"], d, a, "emit", transf_e, prova=None)
                      QR[esp] = None if info_r["indeterminado"] else sum(st_r.values())
-@@ -913,2 +1246,50 @@
+@@ -913,2 +1298,63 @@
                                      row[f"tesouraria_origem_compatibilizada_{esp}"] = True
 +                    if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
 +                        # fase E, E5j/E5l: a posição escolhida está na lista de leitura desde antes da data de informação. Se o ITR/DFP da mesma data traz tesouraria que não está
@@ -1913,13 +1965,26 @@
 +                                dp_ = max(x_ for x_ in (seg_["pub"], seg_.get("pub_versao"), row.get(f"tesouraria_data_prova_{esp}")) if x_ is not None)
 +                                row[f"tesouraria_data_prova_{esp}"], row[f"tesouraria_prova_posterior_{esp}"] = dp_, a < dp_
 +                                ta, prova_t_ = seg_, None
++                    if _cm0.TESOURARIA_SEM_O_CANCELADO:
++                        row[f"tesouraria_sem_o_cancelado_{esp}"], row[f"tesouraria_queda_sem_ato_{esp}"] = False, False
++                        row[f"tesouraria_cancelamento_doc_{esp}"], row[f"tesouraria_antes_do_cancelamento_{esp}"] = None, None
++                        # a posição seguinte, quando prova, já é a tesouraria depois do cancelamento
++                        if ta is not None and anc["tipo"] != "SUCESSAO" and row.get(f"tesouraria_para_leitura_{esp}") is None and not row.get(f"tesouraria_da_serie_das_emitidas_{esp}"):
++                            q_tc_, cur_ = tesouraria_sem_o_cancelado(em, esp, sum(Q[esp].values()), anc, ta, docs, CANCELADOS.get((ent, esp), ()), a, d)
++                            row[f"tesouraria_queda_sem_ato_{esp}"] = cur_ == "sem_ato"
++                            if q_tc_ is not None:
++                                row[f"tesouraria_sem_o_cancelado_{esp}"] = True
++                                row[f"tesouraria_cancelamento_doc_{esp}"], row[f"tesouraria_antes_do_cancelamento_{esp}"] = cur_["doc"], ta["q"]
++                                dp_ = max(x_ for x_ in (cur_["entrega"], row.get(f"tesouraria_data_prova_{esp}")) if x_ is not None)
++                                row[f"tesouraria_data_prova_{esp}"], row[f"tesouraria_prova_posterior_{esp}"] = dp_, a < dp_
++                                ta = dict(ta, q=q_tc_)
                      if anc["tipo"] == "SUCESSAO":
-@@ -920,3 +1301,3 @@
+@@ -920,3 +1366,3 @@
                          if ta["doc_id"] == anc["doc_id"] or True:
 -                            sts, infot = MQ.projetar(em, esp, ta["q"], ta["ref"], d, a, "tes", transf_t, prova=a)
 +                            sts, infot = MQ.projetar(em, esp, ta["q"], ta["ref"], d, a, "tes", transf_t, prova=prova_t_)
                              TES[esp] = sts
-@@ -961,2 +1342,11 @@
+@@ -961,2 +1407,11 @@
                          row[f"tesouraria_superada_desconsiderada_{esp}"] = True
 +            # fase E, E5m: espécie sem ação emitida com tesouraria positiva, convertida em outra depois da data da posição por conversão sem razão (a reclassificação acima
 +            # não levou o saldo): o saldo foi para a outra espécie em quantidade desconhecida; a outra espécie fica indeterminada, com a causa (002429, 014826)
@@ -1931,25 +1996,25 @@
 +                                                    for (v_, co_, cd_, k_, _q, _p) in em.cv):
 +                        CONV_SEM_RAZAO.add("ON" if esp == "PN" else "PN")
              # quantidades por espécie
-@@ -973,2 +1363,5 @@
+@@ -973,2 +1428,5 @@
                      est = "indeterminado"
 +                elif esp in CONV_SEM_RAZAO:
 +                    est = "indeterminado"
 +                    row[f"tesouraria_para_leitura_{esp}"] = "tesouraria_de_especie_convertida_sem_razao"
                  else:
-@@ -980,2 +1373,4 @@
+@@ -980,2 +1438,4 @@
                      e_tot = sum(Q[esp].values())
 +                    if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE and e_tot == 0 and TES.get(esp):
 +                        TES[esp] = {c: 0.0 for c in TES[esp]}      # fase E, E5l: espécie sem ação emitida: a tesouraria dela não entra (nem torna a espécie inconsistente)
                      t_tot = sum(TES[esp].values()) if TES.get(esp) else 0.0
-@@ -1087,2 +1482,6 @@
+@@ -1087,2 +1547,6 @@
              row["quantidade_comprovada_completa"] = bool(conhecido and (row.get("n_mov_nao_comprovados_ON") or 0) + (row.get("n_mov_nao_comprovados_PN") or 0) == 0)
 +            if _cm0.FLUXOS_CURADOS is not None:
 +                row["aumento_curado_em_duvida_na_ancora"] = duv_h
 +                if duv_h:
 +                    row["quantidade_comprovada_completa"] = False
              # v2.16 (D18): fluxo de incorporação aplicado pela vigência e publicado depois da data de informação -> não comprovado na data
-@@ -1092,2 +1491,15 @@
+@@ -1092,2 +1556,15 @@
                  row["quantidade_comprovada_completa"] = False
 +            if CONTEMP and _cm0.MOVIMENTO_SEM_DOCUMENTO_NA:
 +                # aumento ou redução com data até d que só um FRE entregue depois de a registra, sem documento da época: acima do limite a linha fica sem valor, com a causa
@@ -1965,7 +2030,7 @@
 +                if fora_:
 +                    row["me_documental"], conhecido = None, False
              row["classe_sem_preco_valida"] = sem_preco
-@@ -1133,2 +1545,11 @@
+@@ -1133,2 +1610,11 @@
              row.pop("circ_classes_PN", None)
 +            if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
 +                # revisão do PR 117 (N4): a marca vale só na linha em que o FRE seria o documento usado, e não em toda a janela da companhia entre a entrega e a
