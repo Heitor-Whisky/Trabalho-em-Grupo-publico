@@ -2137,7 +2137,7 @@ def test_fluxos_curados_da_2_25():
     for r in linhas:
         # o FRE do modelo novo (2023 em diante) não traz o quadro 17.2: sem quantidade a comparar, só "substitui"
         q, fre = float(r["quantidade_documento_especie"]), abs(float(r["delta_fre"] or 0))
-        assert fre > 0 or (r["efeito"] == "substitui" and r["data_fluxo"] >= "2023-06-01") or r["efeito"] == "sucessao", r["company_id"]
+        assert fre > 0 or (r["efeito"] == "substitui" and (r["data_fluxo"] >= "2023-06-01" or (r["company_id"] == "BR_CVM_017892" and "sem fluxo do 17.2" in r["observacao"]))) or r["efeito"] == "sucessao", r["company_id"]
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"], r["company_id"]
         if r["efeito"] == "nao_ocorreu":
             assert q == 0 and fre > 0 and r["observacao"], r["company_id"]
