@@ -77,7 +77,10 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           # fase E (revisão do PR 129, M1; 002429 PN 2020), e02: sem vizinha a até 400 dias, a posição mais próxima com o mesmo número (2%) confirma a qualquer distância
           "TESOURARIA_VIZINHA_DISTANTE_IGUAL": bool,
           # fase E (revisão do PR 129, M5; 011991), e02: a tesouraria do item 15.1 do FRE (curada em rad_conferencia) confirma pelo mesmo número; não vira posição
-          "TESOURARIA_ITEM_15_1_CONFIRMA": bool}
+          "TESOURARIA_ITEM_15_1_CONFIRMA": bool,
+          # fase E (E5ac; cartão do pesquisador de 21/12/2026 23:48 UTC, 011312), e04: emitidas e tesouraria de documentos diferentes, e a posição seguinte prova que a
+          # tesouraria estava defasada (muda o mesmo que as emitidas mudaram): vale a posição seguinte, com a data da prova
+          "TESOURARIA_DA_SERIE_DAS_EMITIDAS": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")
