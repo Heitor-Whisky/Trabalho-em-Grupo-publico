@@ -2019,7 +2019,9 @@ def test_fluxos_curados_da_2_25():
     linhas = list(csv.DictReader((ROOT / v25["fluxos_curados"]).read_text("utf8").splitlines()))
     assert len(linhas) >= 190 and len({(r["company_id"], r["especie"], r["data_fluxo"], r["delta_fre"], r["numProtocolo"]) for r in linhas}) == len(linhas)
     for r in linhas:
-        q, fre = float(r["quantidade_documento_especie"]), abs(float(r["delta_fre"]))
+        # o FRE do modelo novo (2023 em diante) não traz o quadro 17.2: sem quantidade a comparar, só "substitui"
+        q, fre = float(r["quantidade_documento_especie"]), abs(float(r["delta_fre"] or 0))
+        assert fre > 0 or (r["efeito"] == "substitui" and r["data_fluxo"] >= "2023-06-01"), r["company_id"]
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"], r["company_id"]
         if r["efeito"] == "nao_ocorreu":
             assert q == 0 and fre > 0 and r["observacao"], r["company_id"]
@@ -2031,7 +2033,7 @@ def test_fluxos_curados_da_2_25():
         if r["data_das_acoes"]:
             # 003174: o FRE junta em 11/03/2011 a emissão de 08/02 e a de 11/03
             assert {"BR_CVM_003174": -31}.get(r["company_id"], 0) <= (date.fromisoformat(r["data_das_acoes"]) - date.fromisoformat(r["data_fluxo"])).days <= {"BR_CVM_016632": 91, "BR_CVM_022020": 62, "BR_CVM_027740": 80}.get(r["company_id"], 60), r["company_id"]    # crédito em 07/11/2011; entrega em 21/12/2017
-        assert r["efeito"] in ("confere", "substitui") and (abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] == "BR_CVM_004146", r["company_id"]
+        assert r["efeito"] in ("confere", "substitui") and (fre > 0 and abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] == "BR_CVM_004146", r["company_id"]
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["company_id"]
 
 
