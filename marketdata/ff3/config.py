@@ -94,6 +94,8 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "EVENTO_DE_CLASSE_UMA_VEZ": bool,
           # fase E (E5aj), v2_08 e e04: a série mensal de referência (mktcap_serie_v2, só alertas) refeita depois do e02 com os eventos do razão, que trazem os curados
           "SERIE_DE_REFERENCIA_PELO_RAZAO": bool,
+          # marketdata (025640 03 e 04/2021), e04: na troca de companhia, a unit não entra ao lado das ações de que é feita
+          "SUCESSAO_SEM_A_UNIT": bool,
           # fase E (E5ap, 011070), só no e04: o preço sem negócio desde antes da data ex vai à base de d também pelo evento registrado na PN com outra letra (ou sem letra)
           "PRECO_COM_EVENTO_DA_CLASSE_PN": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}

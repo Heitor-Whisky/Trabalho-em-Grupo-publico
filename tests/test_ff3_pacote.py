@@ -1804,6 +1804,15 @@ def test_e04_aumento_repetido_na_homologacao(tmp_path, monkeypatch):
     assert not f(D("2016-03-25"), 100.0, [(D("2016-03-24"), D("2016-03-25"), 100.0)])                # aprovação e homologação juntas: não separa
 
 
+def test_e04_sucessao_sem_a_unit(tmp_path, monkeypatch):
+    """Chave SUCESSAO_SEM_A_UNIT (025640 03/2021, a antiga AES Tietê): 0,2 por ON e por PN; a unit (1 por 1) é feita das mesmas ações e somava a PN de novo."""
+    e04 = _e04_puro(tmp_path, monkeypatch)
+    on, pn, unit = ("A", "ON", "ON", 0.2, None, None), ("A", "PN", "ON", 0.2, None, None), ("A", "UNT", "ON", 1.0, None, None)
+    assert e04.sucessao_sem_a_unit([unit, on, pn]) == [on, pn]
+    so_unit = ("B", "UNT", "ON", 1.0, None, None)                                    # sem linha das ações, a da unit é a única informação e fica
+    assert e04.sucessao_sem_a_unit([on, so_unit]) == [on, so_unit]
+
+
 def test_e04_aumento_somado_a_outro_da_mesma_homologacao(tmp_path, monkeypatch):
     """O FRE que soma na data da homologação o aumento de outra data de aprovação fica só com o desta data (027740); soma diferente ou outra homologação não mudam."""
     f, D = _e04_puro(tmp_path, monkeypatch).aumento_sem_os_da_mesma_homologacao, date.fromisoformat

@@ -142,6 +142,13 @@ def razao_da_mudanca_sem_data(total, emitidas, eventos, d, ref):
     return max(total / base, base / total) if total > 0 and base > 0 else None
 
 
+def sucessao_sem_a_unit(maps):
+    """marketdata (chave SUCESSAO_SEM_A_UNIT; 025640 03/2021): a unit é um pacote de ações já contadas nas linhas de ON e PN da mesma companhia de origem; a linha da unit
+    (classe UNT na origem) sai quando a origem tem linha própria de alguma espécie. maps: (origem, classe na origem, classe no destino, k, datas)."""
+    com_acoes = {m[0] for m in maps if m[1] != "UNT"}
+    return [m for m in maps if m[1] != "UNT" or m[0] not in com_acoes]
+
+
 def prova_da_leitura_corrigida(provas, ent, docs, a):
     """marketdata ("leituras_curadas"): data da prova, quando posterior ao corte a, da leitura corrigida que é a âncora de alguma espécie (docs = {espécie: doc_id})."""
     pv = [provas[(ent, e, str(i))] for e, i in docs.items() if (ent, e, str(i)) in provas]
@@ -1090,6 +1097,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
 
         def ancora_sintetica(ent_, esp_, a_, d_):
             maps = suc_emp.get(ent_)
+            if maps and _cm0.SUCESSAO_SEM_A_UNIT:
+                maps = sucessao_sem_a_unit(maps)
             if not maps or ent_ not in reorg_ent:         # v2.15 (D8): incorporação por empresa existente não tem âncora sintética (a sucessora tem capital próprio)
                 return None
             prim = min(m[5] for m in maps)
