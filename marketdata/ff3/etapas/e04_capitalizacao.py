@@ -124,6 +124,12 @@ def prova_contra_a_conversao(origem, destino, vigencia, fator=lambda d1, d2: 1.0
     return None if d0 is None or d1 is None or d1 - d0 * f >= 0.5 * q0 * f else seg[0]["pub_versao"]
 
 
+def prova_da_mudanca_sem_data(quant, d, a):
+    """marketdata ("quantidades_curadas"): o total escrito numa ata pode já valer antes dela, desde a data em que a mudança ficou possível (009989: subscrição encerrada em
+    21/09/2015, total novo só na proposta de 15/12/2015, homologação sem data lida). Na linha entre as duas, devolve a entrega da ata. quant: {(desde, ref, entrega)}."""
+    return max((e for s, r, e in quant if s <= d < r and e > a), default=None)
+
+
 def prova_da_leitura_corrigida(provas, ent, docs, a):
     """marketdata ("leituras_curadas"): data da prova, quando posterior ao corte a, da leitura corrigida que é a âncora de alguma espécie (docs = {espécie: doc_id})."""
     pv = [provas[(ent, e, str(i))] for e, i in docs.items() if (ent, e, str(i)) in provas]
@@ -518,6 +524,11 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         if CONTEMP and _cm0.LEITURAS_CURADAS is not None:
             for r_ in E.ler_csv(_cm0.LEITURAS_CURADAS, infer_schema_length=0).iter_rows(named=True):
                 LEIT_P[(r_["company_id"], r_["especie"], r_["doc_id"])] = date.fromisoformat(r_["evidencia_disponivel_desde"])
+        QUANT_D = {}                                    # marketdata: "quantidades_curadas", {companhia: [(mudança possível desde, referência, entrega) do total escrito]}
+        if CONTEMP and _cm0.QUANTIDADES_CURADAS is not None:
+            for r_ in E.ler_csv(_cm0.QUANTIDADES_CURADAS, infer_schema_length=0).iter_rows(named=True):
+                if r_["mudanca_possivel_desde"]:
+                    QUANT_D.setdefault(r_["company_id"], set()).add(tuple(date.fromisoformat(r_[k_]) for k_ in ("mudanca_possivel_desde", "data_ref", "data_pub")))
         DIST_P = {}
         if CONTEMP and _cm0.DISTRIBUICAO_NO_RAD:
             for r_ in E.ler_dado("acoes_docs_fre_rad_distribuicao").iter_rows(named=True):
@@ -1763,6 +1774,11 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             if CONTEMP and _cm0.LEITURAS_CURADAS is not None:
                 pc_ = prova_da_leitura_corrigida(LEIT_P, ent, {e_: x_.get("doc_id") for e_, x_ in ANC.items() if x_ is not None}, a)
                 row["leitura_corrigida_data_prova"], row["leitura_corrigida_prova_posterior"] = pc_, pc_ is not None
+            if CONTEMP and _cm0.QUANTIDADES_CURADAS is not None:
+                pq_ = prova_da_mudanca_sem_data(QUANT_D.get(ent, ()), d, a)
+                row["mudanca_sem_data_data_prova"], row["mudanca_sem_data_prova_posterior"] = pq_, pq_ is not None
+                if pq_ is not None:
+                    row["quantidade_comprovada_completa"] = False
             if DESC_HIT:
                 row["leitura_descartada_data_prova"], row["leitura_descartada_prova_posterior"] = max(DESC_HIT), True
             if NAO_HOUVE:
