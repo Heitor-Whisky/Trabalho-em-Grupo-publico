@@ -1288,7 +1288,35 @@ def arbitro_escala(itr, fre, ev, casos):
 import comum as _cm_b2  # noqa: E402
 
 
-def triagem(emit, ev):
+LIVRADO = {"livrado_do_documento": pl.String, "livrado_ln_razao": pl.Float64, "livrado_para_leitura": pl.String}
+_LIVRADOS = []                       # registro dos documentos que a regra livra, por passada e corte (acoes_docs_livrados_triagem)
+ESQUEMA_LIVRADOS = {"passada": pl.String, "corte": pl.Date, "company_id": pl.String, "especie": pl.String, "tipo_doc": pl.String, "doc_id": pl.String, "versao": pl.Int64,
+                    "data_ref_efetiva": pl.Date, "data_pub": pl.Date, "emitidas": pl.Float64, "vizinho_restante": pl.String, "ln_razao_restante": pl.Float64, **LIVRADO}
+
+
+def _sem_balanco_antigo(g, i, rp, rn, ev_tipo, primeira):
+    """marketdata (fase E, E5av; chave REAPRESENTACAO_ANTIGA_NAO_CONDENA; cartão do pesquisador de 22/12/2026, "Não pode, em nenhuma companhia"): o ITR/DFP reapresentado
+    (versao > 1) com referência anterior à do documento julgado é o balanço de uma data antiga e não o condena. Refaz o julgamento do documento já condenado sem ele, contra
+    o outro vizinho (desvio > x50); só livra documento, nunca descarta outro. O livrado guarda quem deixou de condená-lo e a razão (ln) e vai para leitura quando não sobra
+    vizinho que o julgue ou quando a razão é de mil vezes (0,5%), que é a do erro de unidade. Devolve (descartado, evidencia, (documento, ln da razão, causa da leitura))."""
+    refs = g["data_ref_efetiva"]
+    velho = lambda j: g["tipo_doc"][j] in ("ITR", "DFP") and g["versao"][j] > 1 and None not in (refs[i], refs[j]) and refs[j] < refs[i]
+    lados = [(j, r_, velho(j)) for j, r_ in ((i - 1, rp), (i + 1, rn)) if r_ is not None]
+    fora, resto = [x for x in lados if x[2]], [x for x in lados if not x[2]]
+    if not fora:
+        return True, ev_tipo, (None, None, None)
+    if any(abs(r_) > math.log(50) for _, r_, _v in resto):
+        return True, "contemporanea" if resto[0][0] < i else "posterior", (None, None, None)
+    nome = lambda j: f"{g['tipo_doc'][j]} {g['doc_id'][j]} v{g['versao'][j]}"
+    razao = max((r_ for _, r_, _v in fora), key=abs)
+    causas = (["sem_outro_vizinho"] if not resto else []) + (["razao_de_mil"] if any(abs(abs(r_) - math.log(1000)) <= 0.005 for _, r_, _v in fora) else [])
+    livre = (" | ".join(nome(j) for j, _r, _v in fora), razao, "+".join(causas) or None)
+    _LIVRADOS.append(("primeira" if primeira else "final", _CORTE_ATUAL, *(g[k][i] for k in ("company_id", "especie", "tipo_doc")), str(g["doc_id"][i]), g["versao"][i], refs[i],
+                      g["data_pub"][i], g["emitidas"][i], nome(resto[0][0]) if resto else None, resto[0][1] if resto else None, *livre))
+    return False, "nenhuma", livre
+
+
+def triagem(emit, ev, primeira=False):
     """Valor isolado incompatível com os vizinhos (> x5 de AMBOS, vizinhos concordantes em x2; ou > x50 do único vizinho) é erro de unidade/data da fonte e não é usado.
     evidencia_exclusao: contemporanea = bastaria o documento ANTERIOR (desvio >= x50 contra o anterior); posterior = depende do documento seguinte.
     v2.25 (b, regra B2; cartão do pesquisador de 07/12/2026, 18:22 UTC): para um FRE, o vizinho SEGUINTE (na ordem de entrega) não conta quando a referência dele é anterior à
@@ -1332,18 +1360,15 @@ def triagem(emit, ev):
             if flag and rn_b2 is not None and _cm_b2.B2_VIZINHO_CONCORDANTE and abs(rn_b2) <= L2:
                 # item 8 (medição): o vizinho do B2 não condena o FRE, mas, se concorda com ele (até 2x), o FRE não cai
                 flag, ev_tipo = False, "nenhuma"
-            if flag and _cm_b2.REAPRESENTACAO_ANTIGA_NAO_CONDENA:
-                # marketdata (fase E, E5av; 027626 02/2025): ITR/DFP reapresentado (versao > 1) com referência anterior à do documento julgado é o balanço de uma data antiga e não
-                # o condena. Refaz o julgamento sem ele; a regra só livra documento, nunca descarta outro.
-                refs = g["data_ref_efetiva"]
-                velho = lambda j: g["tipo_doc"][j] in ("ITR", "DFP") and g["versao"][j] > 1 and None not in (refs[i], refs[j]) and refs[j] < refs[i]
-                va, vn = rp is not None and velho(i - 1), rn is not None and velho(i + 1)
-                if va or vn:
-                    rp, rn = (None if va else rp), (None if vn else rn)
-                    flag = any(r_ is not None and abs(r_) > L50 for r_ in (rp, rn))
-                    ev_tipo = "nenhuma" if not flag else ("contemporanea" if rp is not None else "posterior")
-            res.append((cid, esp, g["doc_id"][i], g["versao"][i], g["tipo_doc"][i], flag, ev_tipo, rp, rn))
-    r = pl.DataFrame(res, schema=["company_id", "especie", "doc_id", "versao", "tipo_doc", "descartado_por_inconsistencia", "evidencia_exclusao", "ln_razao_anterior", "ln_razao_proximo"], orient="row")
+            livre = ()
+            if _cm_b2.REAPRESENTACAO_ANTIGA_NAO_CONDENA:
+                livre = (None, None, None)
+                if flag:
+                    flag, ev_tipo, livre = _sem_balanco_antigo(g, i, rp, rn, ev_tipo, primeira)
+            res.append((cid, esp, g["doc_id"][i], g["versao"][i], g["tipo_doc"][i], flag, ev_tipo, rp, rn, *livre))
+    r = pl.DataFrame(res, schema=["company_id", "especie", "doc_id", "versao", "tipo_doc", "descartado_por_inconsistencia", "evidencia_exclusao", "ln_razao_anterior", "ln_razao_proximo"]
+                     + (list(LIVRADO) if _cm_b2.REAPRESENTACAO_ANTIGA_NAO_CONDENA else []), orient="row", schema_overrides=LIVRADO if _cm_b2.REAPRESENTACAO_ANTIGA_NAO_CONDENA else None,
+                     infer_schema_length=None)
     out = emit.join(r, on=["company_id", "especie", "doc_id", "versao", "tipo_doc"], how="left").join(e.select("company_id", "especie", "doc_id", "versao", "tipo_doc", "q_normalizada"), on=["company_id", "especie", "doc_id", "versao", "tipo_doc"], how="left")
     return out.with_columns(pl.col("descartado_por_inconsistencia").fill_null(False), pl.col("evidencia_exclusao").fill_null("nenhuma"))
 
@@ -2721,7 +2746,7 @@ def cadeia(itr, fre, ev, led, reg_arq, qc, com_pn, itr_arb=None, desc_doc=None):
     if not _cm_b2.QUANTIDADE_IMPOSSIVEL_CONTRA_FRE:                        # marketdata: chave desligada = 2.24 (nenhum descarte por quantidade impossível)
         fre_fora = None
     elif _cm_b2.REGRA_A_DUAS_PASSADAS:
-        fre_fora = triagem(emit0, ev).filter(pl.col("tipo_doc") == "FRE", pl.col("descartado_por_inconsistencia")).select(*kd, "especie")
+        fre_fora = triagem(emit0, ev, primeira=True).filter(pl.col("tipo_doc") == "FRE", pl.col("descartado_por_inconsistencia")).select(*kd, "especie")
     else:                                                                   # chave desligada: FRE de comparação sem a 1ª triagem
         fre_fora = emit0.select(*kd, "especie").clear()
     imp = (impossiveis_contra_fre(emit0.join(fre_fora, on=kd + ["especie"], how="anti"), ev, kd) if fre_fora is not None
@@ -2807,6 +2832,8 @@ def cadeia_tesouraria(itr, tes_fre, emit, errata, zt, dup, ev, desc_doc=None, co
 
 # v2.14 (T1): campos que formam o ESTADO de um documento numa data (o que a contemporânea pode decidir de outro modo antes de toda a evidência existir)
 CAMPOS_ESTADO_E = ["data_pub", "data_ref", "emitidas", "escala_corrigida_x1000", "escala_evidencia", "base_do_documento", "data_ref_efetiva", "descartado_por_inconsistencia", "evidencia_exclusao", "estado_emitidas"]
+if _cm_b2.REAPRESENTACAO_ANTIGA_NAO_CONDENA:
+    CAMPOS_ESTADO_E += list(LIVRADO)
 CAMPOS_ESTADO_T = ["data_pub", "tesouraria", "escala_corrigida_x1000", "base_tesouraria", "data_ref_efetiva", "estado_tesouraria"]
 CHAVE_E = ["company_id", "especie", "tipo_doc", "doc_id", "versao"]
 CHAVE_T = ["company_id", "especie", "tipo_doc", "doc_id", "versao", "data_ref"]
@@ -3033,6 +3060,11 @@ def main():
                 E.gravar(pl.DataFrame(_SO_CORTE, schema={"company_id": pl.String, "corte": pl.Date, "doc_id": pl.String, "versao": pl.Int64,
                                                          "data_informacao_posterior": pl.Date}).sort("company_id", "corte", "doc_id", nulls_last=True),
                          "acoes_docs_fre_mantido_so_pela_principal")
+            if _cm.REAPRESENTACAO_ANTIGA_NAO_CONDENA:                     # fase E (E5av): documentos que a triagem deixou de descartar, por passada e corte
+                liv_ = pl.DataFrame(_LIVRADOS, schema=ESQUEMA_LIVRADOS, orient="row").unique().sort(*list(ESQUEMA_LIVRADOS)[:7], nulls_last=True)
+                E.gravar(liv_, "acoes_docs_livrados_triagem")
+                print("triagem: documentos livrados do balanço antigo reapresentado:", liv_.select("company_id", "especie", "doc_id", "versao").n_unique(), "| para leitura:",
+                      liv_.filter(pl.col("livrado_para_leitura").is_not_null()).select("company_id", "especie", "doc_id", "versao").n_unique())
             # v2.14 (T4): entradas da cadeia, para o teste de truncamento recalcular com os documentos publicados até cada corte
             E.gravar(itr_bruto, "cadeia_entradas_itr")
             E.gravar(fre, "cadeia_entradas_fre")

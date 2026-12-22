@@ -1042,20 +1042,30 @@ def test_e02_balanco_antigo_reapresentado_nao_condena_documento_novo(tmp_path, m
                               "emitidas": float(q), "data_autorizacao_17_1": None} for k, (t, v, r, p, q) in enumerate(linhas)], schema_overrides={"data_autorizacao_17_1": pl.Date})
         pac = _e02_pacote(tmp_path / f"{chave}{len(list(tmp_path.iterdir()))}", monkeypatch, dict(REGRAS_2_24) | {"REAPRESENTACAO_ANTIGA_NAO_CONDENA": chave})
         r = pac.triagem(emit, ev).sort("data_pub")
+        assert ("livrado_do_documento" in r.columns) == chave
+        if chave:
+            livres[:] = r.select("doc_id", "livrado_do_documento", "livrado_ln_razao", "livrado_para_leitura", "ln_razao_anterior").filter(pl.col("livrado_do_documento").is_not_null()).rows()
+            assert [x[5] for x in pac._LIVRADOS] == [x[0] for x in livres]
         return list(zip(r["descartado_por_inconsistencia"], r["evidencia_exclusao"]))
 
+    livres = []
     itr, velho = ("ITR", 1, "2024-06-30", "2024-08-14", 1e6), ("ITR", 2, "2024-03-31", "2025-01-07", 1e6)
     fre = ("FRE", 6, "2025-02-28", "2025-02-28", 197585471)
     ok, cai = (False, "nenhuma"), (True, "contemporanea")
     assert triar(False, [itr, velho, fre]) == [ok, ok, cai]
     assert triar(True, [itr, velho, fre]) == [ok, ok, ok]
+    # o livrado guarda quem o condenava e a razão; sem outro vizinho, vai para leitura
+    ln = math.log(197.585471)
+    assert livres[0][:2] == ("2", "ITR 1 v2") and livres[0][3] == "sem_outro_vizinho" and abs(livres[0][2] - ln) < 1e-9 and abs(livres[0][4] - ln) < 1e-9
+    # razão de mil vezes: livrado, mas para leitura (025720, 46.000 contra 46.000.000)
+    assert triar(True, [itr, velho, ("ITR", 1, "2024-09-30", "2025-01-10", 1000)])[-1] == ok and livres[0][3] == "sem_outro_vizinho+razao_de_mil"
     # a versão 1 entregue na ordem e o FRE reapresentado seguem julgando; a reapresentação da mesma data também
     assert triar(True, [itr, fre])[-1] == cai
     assert triar(True, [itr, ("FRE", 2, "2024-03-31", "2025-01-07", 1e6), fre])[-1] == cai
     assert triar(True, [itr, ("ITR", 2, "2025-02-28", "2025-02-28", 1e6), ("FRE", 6, "2025-02-28", "2025-03-01", 197585471)])[-1] == cai
     # erro de verdade: sem o balanço antigo, o documento seguinte ainda o derruba
     erro = ("ITR", 1, "2024-09-30", "2025-01-10", 1000)
-    assert triar(True, [itr, velho, erro, ("ITR", 1, "2024-12-31", "2025-03-01", 1e6)])[2] == (True, "posterior")
+    assert triar(True, [itr, velho, erro, ("ITR", 1, "2024-12-31", "2025-03-01", 1e6)])[2] == (True, "posterior") and not livres
     # só livra: o balanço antigo que concorda com o documento continua a segurá-lo
     assert triar(True, [itr, ("ITR", 1, "2024-09-30", "2024-11-14", 2e6), velho, ("ITR", 1, "2025-03-31", "2025-05-10", 5e8)])[1] == ok
 
