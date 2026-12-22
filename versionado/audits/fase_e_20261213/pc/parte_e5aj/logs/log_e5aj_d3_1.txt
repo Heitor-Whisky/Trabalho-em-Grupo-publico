@@ -1,0 +1,21 @@
+DFP 2024:
+shape: (1, 10)
+┌────────────┬────────┬──────────────────────────┬─────────────────────────┬──────────────────────────┬───────────────────────┬──────────────────────┬───────────────────────┬────────┬────────────┐
+│ DT_REFER   ┆ VERSAO ┆ QT_ACAO_ORDIN_CAP_INTEGR ┆ QT_ACAO_PREF_CAP_INTEGR ┆ QT_ACAO_TOTAL_CAP_INTEGR ┆ QT_ACAO_ORDIN_TESOURO ┆ QT_ACAO_PREF_TESOURO ┆ QT_ACAO_TOTAL_TESOURO ┆ ID_DOC ┆ DT_RECEB   │
+│ ---        ┆ ---    ┆ ---                      ┆ ---                     ┆ ---                      ┆ ---                   ┆ ---                  ┆ ---                   ┆ ---    ┆ ---        │
+│ str        ┆ str    ┆ str                      ┆ str                     ┆ str                      ┆ str                   ┆ str                  ┆ str                   ┆ str    ┆ str        │
+╞════════════╪════════╪══════════════════════════╪═════════════════════════╪══════════════════════════╪═══════════════════════╪══════════════════════╪═══════════════════════╪════════╪════════════╡
+│ 2024-12-31 ┆ 1      ┆ 115936                   ┆ 0                       ┆ 115936                   ┆ 32913                 ┆ 0                    ┆ 32913                 ┆ 145879 ┆ 2025-03-27 │
+└────────────┴────────┴──────────────────────────┴─────────────────────────┴──────────────────────────┴───────────────────────┴──────────────────────┴───────────────────────┴────────┴────────────┘
+DFP 2025:
+shape: (1, 10)
+┌────────────┬────────┬──────────────────────────┬─────────────────────────┬──────────────────────────┬───────────────────────┬──────────────────────┬───────────────────────┬────────┬────────────┐
+│ DT_REFER   ┆ VERSAO ┆ QT_ACAO_ORDIN_CAP_INTEGR ┆ QT_ACAO_PREF_CAP_INTEGR ┆ QT_ACAO_TOTAL_CAP_INTEGR ┆ QT_ACAO_ORDIN_TESOURO ┆ QT_ACAO_PREF_TESOURO ┆ QT_ACAO_TOTAL_TESOURO ┆ ID_DOC ┆ DT_RECEB   │
+│ ---        ┆ ---    ┆ ---                      ┆ ---                     ┆ ---                      ┆ ---                   ┆ ---                  ┆ ---                   ┆ ---    ┆ ---        │
+│ str        ┆ str    ┆ str                      ┆ str                     ┆ str                      ┆ str                   ┆ str                  ┆ str                   ┆ str    ┆ str        │
+╞════════════╪════════╪══════════════════════════╪═════════════════════════╪══════════════════════════╪═══════════════════════╪══════════════════════╪═══════════════════════╪════════╪════════════╡
+│ 2025-12-31 ┆ 1      ┆ 11162                    ┆ 0                       ┆ 11162                    ┆ 1646                  ┆ 0                    ┆ 1646                  ┆ 155755 ┆ 2026-03-26 │
+└────────────┴────────┴──────────────────────────┴─────────────────────────┴──────────────────────────┴───────────────────────┴──────────────────────┴───────────────────────┴────────┴────────────┘
+{'doc_id': '146498', 'entrega': '2025-04-24', 'fonte': 'RAD 016101FRE31-12-2024v14.xml__InformacoesCapitalSocial_1', 'sha256': '4ccb0d3d022de5205d65c6683423c782a72e00f209fd39fd42c0268d613c0673', 'trecho_literal': 'TipoCapital=Capital Emitido; DataAutorizacao=19/09/2024; ValorCapital=1.701.598.382,04; PrazoIntegralizacao=n/a; QtdAcoesOrdinarias=115936297; QtdAcoesPreferenciais=0; QtdTotalAcoes=115936297'}
+{'doc_id': '147220', 'entrega': None, 'fonte': 'zip FRE dados abertos fre_cia_aberta_capital_social_2024.csv', 'sha256': 'f21ce4a5eb787dcb82a73b3c2ce410c328b70bf77c20f21d26061ebe52367dc4', 'trecho_literal': 'CNPJ_Companhia=01.545.826/0001-07;Data_Referencia=2024-12-31;Versao=15;ID_Documento=147220;Tipo_Capital=Capital Emitido;Data_Autorizacao_Aprovacao=2024-09-19;Valor_Capital=1701598382.04;Quantidade_Acoes_Ordinarias=115936297;Quantidade_Acoes_Preferenciais=0;Quantidade_Total_Acoes=115936297'}
+[conferir] fim: código 0, pico 0.05 GB (teto 4.0 GB), 0.7 s

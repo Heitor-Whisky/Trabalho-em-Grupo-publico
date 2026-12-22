@@ -1,0 +1,85 @@
+######## C. 012653
+shape: (16, 9)
+┌─────────┬──────────┬────────┬────────┬────────────┬────────────┬─────────────┬─────────────────────────┬──────────────────┐
+│ especie ┆ tipo_doc ┆ doc_id ┆ versao ┆ data_ref   ┆ data_pub   ┆ tesouraria  ┆ base_tesouraria         ┆ data_ref_efetiva │
+│ ---     ┆ ---      ┆ ---    ┆ ---    ┆ ---        ┆ ---        ┆ ---         ┆ ---                     ┆ ---              │
+│ str     ┆ str      ┆ str    ┆ i64    ┆ date       ┆ date       ┆ f64         ┆ str                     ┆ date             │
+╞═════════╪══════════╪════════╪════════╪════════════╪════════════╪═════════════╪═════════════════════════╪══════════════════╡
+│ ON      ┆ ITR      ┆ 131576 ┆ 1      ┆ 2023-09-30 ┆ 2023-10-25 ┆ 2.0243492e7 ┆ sem_evento_no_intervalo ┆ 2023-09-30       │
+│ PN      ┆ ITR      ┆ 131576 ┆ 1      ┆ 2023-09-30 ┆ 2023-10-25 ┆ 8.0973968e7 ┆ sem_evento_no_intervalo ┆ 2023-09-30       │
+│ ON      ┆ DFP      ┆ 133886 ┆ 1      ┆ 2023-12-31 ┆ 2024-02-07 ┆ 2.0262477e7 ┆ sem_evento_no_intervalo ┆ 2023-12-31       │
+│ PN      ┆ DFP      ┆ 133886 ┆ 1      ┆ 2023-12-31 ┆ 2024-02-07 ┆ 8.1049908e7 ┆ sem_evento_no_intervalo ┆ 2023-12-31       │
+│ ON      ┆ ITR      ┆ 135923 ┆ 1      ┆ 2024-03-31 ┆ 2024-04-25 ┆ 2.0282026e7 ┆ sem_evento_no_intervalo ┆ 2024-03-31       │
+│ PN      ┆ ITR      ┆ 135923 ┆ 1      ┆ 2024-03-31 ┆ 2024-04-25 ┆ 8.1128104e7 ┆ sem_evento_no_intervalo ┆ 2024-03-31       │
+│ ON      ┆ ITR      ┆ 140000 ┆ 1      ┆ 2024-06-30 ┆ 2024-07-30 ┆ 2.0024495e7 ┆ sem_evento_no_intervalo ┆ 2024-06-30       │
+│ PN      ┆ ITR      ┆ 140000 ┆ 1      ┆ 2024-06-30 ┆ 2024-07-30 ┆ 8.0097982e7 ┆ sem_evento_no_intervalo ┆ 2024-06-30       │
+│ ON      ┆ ITR      ┆ 142772 ┆ 2      ┆ 2024-09-30 ┆ 2024-11-07 ┆ 2.0067009e7 ┆ sem_evento_no_intervalo ┆ 2024-09-30       │
+│ PN      ┆ ITR      ┆ 142772 ┆ 2      ┆ 2024-09-30 ┆ 2024-11-07 ┆ 8.026813e7  ┆ sem_evento_no_intervalo ┆ 2024-09-30       │
+│ ON      ┆ DFP      ┆ 145024 ┆ 1      ┆ 2024-12-31 ┆ 2025-02-26 ┆ 2.0080051e7 ┆ sem_evento_no_intervalo ┆ 2024-12-31       │
+│ PN      ┆ DFP      ┆ 145024 ┆ 1      ┆ 2024-12-31 ┆ 2025-02-26 ┆ 8.0320413e7 ┆ sem_evento_no_intervalo ┆ 2024-12-31       │
+│ ON      ┆ ITR      ┆ 146901 ┆ 1      ┆ 2025-03-31 ┆ 2025-05-07 ┆ 2.0081043e7 ┆ sem_evento_no_intervalo ┆ 2025-03-31       │
+│ PN      ┆ ITR      ┆ 146901 ┆ 1      ┆ 2025-03-31 ┆ 2025-05-07 ┆ 8.032442e7  ┆ sem_evento_no_intervalo ┆ 2025-03-31       │
+│ ON      ┆ ITR      ┆ 150588 ┆ 1      ┆ 2025-06-30 ┆ 2025-08-05 ┆ 2.0998377e7 ┆ sem_evento_no_intervalo ┆ 2025-06-30       │
+│ PN      ┆ ITR      ┆ 150588 ┆ 1      ┆ 2025-06-30 ┆ 2025-08-05 ┆ 8.4003174e7 ┆ sem_evento_no_intervalo ┆ 2025-06-30       │
+└─────────┴──────────┴────────┴────────┴────────────┴────────────┴─────────────┴─────────────────────────┴──────────────────┘
+camada fre_tesouraria colunas: ['CNPJ_Companhia', 'Data_Referencia', 'Versao', 'ID_Documento', 'Nome_Companhia', 'Data_Inicio_Exercicio_Social', 'Data_Fim_Exercicio_Social', 'Valor_Mobiliario', 'Especie_Acao', 'Tipo_Classe_Acao_Preferencial', 'Descricao_Valor_Mobiliario', 'Escala_Cotacao', 'Quantidade_Inicial', 'Valor_Total_Inicial', 'Valor_Preco_Medio_Inicial', 'Quantidade_Adquirida', 'Valor_Total_Adquirido', 'Valor_Preco_Medio_Adquirido', 'Quantidade_Alienada', 'Valor_Total_Alienado', 'Valor_Preco_Medio_Alienado', 'Quantidade_Cancelada', 'Valor_Total_Cancelado', 'Valor_Preco_Medio_Cancelado', 'Quantidade_Final', 'Valor_Total_Final', 'Valor_Preco_Medio_Final', 'Percentual_Relacao_Valores_Mobiliarios_Circulacao', 'data_entrega', 'cnpj14', 'company_id', 'ano_fre']
+linhas: 60 | última Data_Referencia: 2022-01-01
+
+FRE (zips da CVM), membros de tesouraria/valores mantidos:
+2023 fre_cia_aberta_valor_mobiliario_tesouraria_movimentacao_2023.csv (sha256 f58acf39483124baf4c6583da9e04ac99e4712614f864071c3efdef3d9a7c7e3): 0 linhas da companhia
+
+ITR, composição do capital 012653:
+shape: (9, 10)
+┌────────────┬────────┬──────────────────────────┬─────────────────────────┬──────────────────────────┬───────────────────────┬──────────────────────┬───────────────────────┬────────┬────────────┐
+│ DT_REFER   ┆ VERSAO ┆ QT_ACAO_ORDIN_CAP_INTEGR ┆ QT_ACAO_PREF_CAP_INTEGR ┆ QT_ACAO_TOTAL_CAP_INTEGR ┆ QT_ACAO_ORDIN_TESOURO ┆ QT_ACAO_PREF_TESOURO ┆ QT_ACAO_TOTAL_TESOURO ┆ ID_DOC ┆ DT_RECEB   │
+│ ---        ┆ ---    ┆ ---                      ┆ ---                     ┆ ---                      ┆ ---                   ┆ ---                  ┆ ---                   ┆ ---    ┆ ---        │
+│ str        ┆ str    ┆ str                      ┆ str                     ┆ str                      ┆ str                   ┆ str                  ┆ str                   ┆ str    ┆ str        │
+╞════════════╪════════╪══════════════════════════╪═════════════════════════╪══════════════════════════╪═══════════════════════╪══════════════════════╪═══════════════════════╪════════╪════════════╡
+│ 2023-03-31 ┆ 1      ┆ 2081728595               ┆ 3536164161              ┆ 5617892756               ┆ 23208243              ┆ 92832972             ┆ 116041215             ┆ 125641 ┆ 2023-05-03 │
+│ 2023-06-30 ┆ 1      ┆ 2081728595               ┆ 3536164161              ┆ 5617892756               ┆ 20124550              ┆ 80498200             ┆ 100622750             ┆ 129649 ┆ 2023-08-01 │
+│ 2023-09-30 ┆ 1      ┆ 2081728595               ┆ 3536164161              ┆ 5617892756               ┆ 20243492              ┆ 80973968             ┆ 101217460             ┆ 131576 ┆ 2023-10-25 │
+│ 2024-03-31 ┆ 1      ┆ 2081728595               ┆ 3536164161              ┆ 5617892756               ┆ 20282026              ┆ 81128104             ┆ 101410130             ┆ 135923 ┆ 2024-04-25 │
+│ 2024-06-30 ┆ 1      ┆ 2289901455               ┆ 3889780576              ┆ 6179682031               ┆ 20024495              ┆ 80097982             ┆ 100122477             ┆ 140000 ┆ 2024-07-30 │
+│ 2024-09-30 ┆ 2      ┆ 2289901455               ┆ 3889780576              ┆ 6179682031               ┆ 20067009              ┆ 80268130             ┆ 100335139             ┆ 142772 ┆ 2024-11-07 │
+│ 2025-03-31 ┆ 1      ┆ 2289901455               ┆ 3889780576              ┆ 6179682031               ┆ 20081043              ┆ 80324420             ┆ 100405463             ┆ 146901 ┆ 2025-05-07 │
+│ 2025-06-30 ┆ 1      ┆ 2289901455               ┆ 3889780576              ┆ 6179682031               ┆ 20998377              ┆ 84003174             ┆ 105001551             ┆ 150588 ┆ 2025-08-05 │
+│ 2025-09-30 ┆ 1      ┆ 2289901455               ┆ 3889780576              ┆ 6179682031               ┆ 20998303              ┆ 84002875             ┆ 105001178             ┆ 152627 ┆ 2025-11-04 │
+└────────────┴────────┴──────────────────────────┴─────────────────────────┴──────────────────────────┴───────────────────────┴──────────────────────┴───────────────────────┴────────┴────────────┘
+
+IPE 012653, 02 a 12/2024:
+Traceback (most recent call last):
+  File "C:\motor_execucoes\wt_fase_e2\versionado\audits\fase_e_20261213\pc\parte_e5aj\scripts\e5aj_cd2.py", line 78, in <module>
+    print('\nIPE 012653, 02 a 12/2024:'); ipe(12653, '2024-02-01', '2024-12-31', 'C_ipe_012653_2024')
+                                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\motor_execucoes\wt_fase_e2\versionado\audits\fase_e_20261213\pc\parte_e5aj\scripts\e5aj_cd2.py", line 55, in ipe
+    out.append(pl.DataFrame(rows, infer_schema_length=0))
+               ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hcarr\anaconda3\envs\P314\Lib\site-packages\polars\dataframe\frame.py", line 417, in __init__
+    self._df = sequence_to_pydf(
+               ~~~~~~~~~~~~~~~~^
+        data=data,
+        ^^^^^^^^^^
+    ...<5 lines>...
+        nan_to_null=nan_to_null,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\hcarr\anaconda3\envs\P314\Lib\site-packages\polars\_utils\construction\dataframe.py", line 471, in sequence_to_pydf
+    return to_pydf(
+        first_element,
+    ...<6 lines>...
+        nan_to_null=nan_to_null,
+    )
+  File "C:\Users\hcarr\anaconda3\envs\P314\Lib\functools.py", line 982, in wrapper
+    return dispatch(args[0].__class__)(*args, **kw)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\hcarr\anaconda3\envs\P314\Lib\site-packages\polars\_utils\construction\dataframe.py", line 729, in _sequence_of_dict_to_pydf
+    pydf = PyDataFrame.from_dicts(
+        data,
+    ...<3 lines>...
+        infer_schema_length=infer_schema_length,
+    )
+polars.exceptions.ComputeError: could not append value: "89.637.490/0001-45" of type: str to the builder; make sure that all rows have the same schema or consider increasing `infer_schema_length`
+
+it might also be that a value overflows the data-type's capacity
+[conferir] fim: código 1, pico 0.19 GB (teto 4.0 GB), 1.2 s

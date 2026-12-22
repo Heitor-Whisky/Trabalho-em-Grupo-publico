@@ -1,0 +1,4 @@
+company_id,isin,classe,label,fator,razao,data_aprovacao,data_com,data_ex,ativo_emitido,outro_papel,fonte,anterior_ao_periodo,confirmado_fre,erro_salto,ticker_salto,sinal_cotahist,status
+BR_CVM_011398,BRCRPGACNOR0,ON,BONIFICACAO,25.0,1.25,2019-04-29,2019-04-29,2019-04-30,BRCRPGACNOR0,false,B3,false,false,,,,ok
+BR_CVM_011398,BRCRPGACNPA3,PNA,BONIFICACAO,25.0,1.25,2019-04-29,2019-04-29,2019-04-30,BRCRPGACNPA3,false,B3,false,false,,,,ok
+BR_CVM_011398,BRCRPGACNPB1,PNB,BONIFICACAO,25.0,1.25,2019-04-29,2019-04-29,2019-04-30,BRCRPGACNPB1,false,B3,false,false,,,,ok
