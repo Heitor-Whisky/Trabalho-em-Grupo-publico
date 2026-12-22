@@ -158,6 +158,7 @@ TESOURARIA_NEGATIVA_PELO_MODULO = _R["TESOURARIA_NEGATIVA_PELO_MODULO"]         
 TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA = _R["TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA"]     # fase E, E5z: tesouraria nova acima de 10% fica NA até um documento confirmar
 TESOURARIA_VIZINHA_DISTANTE_IGUAL = _R["TESOURARIA_VIZINHA_DISTANTE_IGUAL"]           # fase E, revisão do PR 129 (M1): vizinha distante com o mesmo número confirma
 TESOURARIA_ITEM_15_1_CONFIRMA = _R["TESOURARIA_ITEM_15_1_CONFIRMA"]                   # fase E, revisão do PR 129 (M5): o item 15.1 do FRE confirma
+TESOURARIA_DA_SERIE_DAS_EMITIDAS = _R["TESOURARIA_DA_SERIE_DAS_EMITIDAS"]             # fase E, E5ac (e04): tesouraria defasada em relação às emitidas
 QUADRO_ANTES_DO_FLUXO = _R["QUADRO_ANTES_DO_FLUXO"]     # marketdata (cartão 20/12/2026 02:31 UTC): quadro 17.1 aprovado antes de aumento não o inclui
 D35_QUADRO_DEPOIS_DA_APROVACAO = _R["D35_QUADRO_DEPOIS_DA_APROVACAO"]   # marketdata (025461 2026-10): na D35, quadro 17.1 autorizado antes da aprovação do evento não vale
 C6_17_3_DO_RAD = _R["C6_17_3_DO_RAD"]                   # marketdata (011258 12/2010): C5/C6 com o 17.3 da própria versão do RAD; C6 com evento no meio
@@ -173,7 +174,7 @@ CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_
                                     "VIZINHO_COM_QUADRO_DESATUALIZADO", "VERSOES_ENET_COM_17_3_DA_ULTIMA",
                                     "TESOURARIA_ESCALA_PELOS_VIZINHOS", "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR", "TESOURARIA_NEGATIVA_PELO_MODULO",
                                     "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA", "DISTRIBUICAO_SEM_FLUXO_NO_MEIO", "TESOURARIA_VIZINHA_DISTANTE_IGUAL",
-             "TESOURARIA_ITEM_15_1_CONFIRMA", "MOVIMENTO_SEM_DOCUMENTO_NA")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
+             "TESOURARIA_DA_SERIE_DAS_EMITIDAS", "TESOURARIA_ITEM_15_1_CONFIRMA", "MOVIMENTO_SEM_DOCUMENTO_NA")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
 
 
 def _na_variante(path, leitura):
