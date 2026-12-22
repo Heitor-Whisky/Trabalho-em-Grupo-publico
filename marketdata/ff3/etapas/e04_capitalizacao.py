@@ -225,6 +225,11 @@ def mesmo_documento_nas_especies(escolhidos, do_documento, levar, d):
     return pares[0] if distancia(on) <= distancia(pn) else pares[1]
 
 
+def fluxo_nao_ocorreu(delta, curados):
+    """chave "fluxos_curados", efeito "nao_ocorreu": o movimento do FRE com esse sinal e essa quantidade (1%) que o documento da época prova não ter havido."""
+    return any(delta and c_ and delta * c_ > 0 and abs(delta / c_ - 1) <= 0.01 for c_ in curados)
+
+
 def razao_movimento_sem_documento(especies):
     """chave MOVIMENTO_SEM_DOCUMENTO_NA: quanto a linha mudaria (razão >= 1, para mais ou para menos) com os aumentos e reduções que só um FRE entregue depois da data
     de informação registra. especies: [(valor de mercado, circulação, circulação com os movimentos)], uma por espécie. A redução que zera a espécie não conta: nas
@@ -482,7 +487,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         pass
         # marketdata ("fluxos_curados" na configuração): documentos da época lidos para os aumentos que só um FRE posterior registra. efeito "confere": prova desde a
         # entrega, e o fluxo vale na homologação (fluxos_na_homologacao); "substitui": o FRE pôs o máximo ou o total depois do aumento, e vale a quantidade do documento
-        homol, homol_total, fc_sub = {}, {}, []
+        homol, homol_total, fc_sub, fc_nao = {}, {}, [], {}
         if _cm.FLUXOS_CURADOS is not None:
             for r in E.ler_csv(_cm.FLUXOS_CURADOS, infer_schema_length=0).iter_rows(named=True):
                 ch_, ent_ = (r["company_id"], r["especie"], date.fromisoformat(r["data_fluxo"])), date.fromisoformat(r["documento_data_entrega"])
@@ -491,6 +496,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     homol.setdefault(ch_[0], {})[ch_[1:]] = ent_
                     if r.get("total_depois_especie"):
                         homol_total[ch_] = float(r["total_depois_especie"])
+                elif r["efeito"] == "nao_ocorreu":          # o documento prova que o FRE registrou ação que não foi emitida nem cancelada: o movimento sai em toda data
+                    fc_nao.setdefault(ch_, []).append(float(r["delta_fre"]))
                 else:
                     fc_sub.append((*ch_, float(r["quantidade_documento_especie"]), ent_))
         if arq_fc.exists():
@@ -527,6 +534,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             fluxos.setdefault(cid_, []).append((dt_, esp_, dl_, pv_))
         for r in fl.iter_rows(named=True):
             if (r["company_id"], r["especie"], r["data"]) in substituir and r["tipo_fluxo"] == "aumento":
+                continue
+            if fluxo_nao_ocorreu(r["delta"], fc_nao.get((r["company_id"], r["especie"], r["data"]), ())):
                 continue
             # v2.19 (D43): aumento informado por FRE conflitantes. Contemporânea: em cada data vale o número mais recente já disponível (primeiro FRE, documento curado
             # que confere, último FRE) -> fluxo inicial + ajustes na data do aumento; principal: o número escolhido no e02 (com a prova curada se conferir)

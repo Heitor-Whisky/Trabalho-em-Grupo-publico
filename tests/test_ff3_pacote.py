@@ -1360,18 +1360,32 @@ def test_v2_05_data_ex_documentada(tmp_path, monkeypatch):
     _csv(arq, ["company_id", "data_aprovacao_fre", "razao", "data_ex"], [["A", "2022-12-14", "0.125", "2023-02-09"]])
     s = m.data_ex_documentada(ev, arq)
     assert s["data_ex"].to_list() == [D("2023-02-09"), D("2023-02-09"), None] and s.columns == ev.columns and s["erro_salto"].to_list() == [None, None, None]
+    assert s["razao"].to_list() == ev["razao"].to_list()
+    _csv(arq, ["company_id", "data_aprovacao_fre", "razao", "data_ex", "razao_documento"], [["A", "2022-12-14", "0.125", "2023-02-09", "0.12"], ["B", "2022-12-14", "0.125", "2023-02-10", ""]])
+    s = m.data_ex_documentada(ev, arq)          # a razão do documento, quando escrita, vale no lugar da do FRE (020125)
+    assert s["razao"].to_list() == [0.12, 0.12, 0.125] and s["data_ex"].to_list() == [D("2023-02-09"), D("2023-02-09"), D("2023-02-10")] and s.columns == ev.columns
     _csv(arq, ["company_id", "data_aprovacao_fre", "razao", "data_ex"], [["A", "2022-12-14", "0.1", "2023-02-09"]])
     with pytest.raises(SystemExit, match="sem evento do FRE"):
         m.data_ex_documentada(ev, arq)
 
 
 def test_eventos_data_ex_da_2_25():
-    """Cada data ex tem documento, sha256 e trecho, e o documento foi entregue até a data ex; a 2.24 não lê o arquivo."""
+    """Cada data ex tem documento, sha256 e trecho, e o documento foi entregue até o dia seguinte à data ex (a ata da 008605 saiu um dia depois); a data é a escrita no
+    documento ou, sem negociação em volta, a da assembleia; a 2.24 não lê o arquivo."""
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert "eventos_data_ex" not in v24
     for r in csv.DictReader((ROOT / v25["eventos_data_ex"]).read_text("utf8").splitlines()):
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"] and float(r["razao"]) > 0, r["company_id"]
-        assert r["data_aprovacao_fre"] <= r["data_ex"] and r["documento_data_entrega"] <= r["data_ex"], r["company_id"]
+        assert r["data_aprovacao_fre"] <= r["data_ex"] and r["prova_da_data"] in ("literal", "sem_negociacao"), r["company_id"]
+        assert (date.fromisoformat(r["documento_data_entrega"]) - date.fromisoformat(r["data_ex"])).days <= 1, r["company_id"]
+
+
+def test_e04_fluxo_que_nao_ocorreu(tmp_path, monkeypatch):
+    """Chave "fluxos_curados", efeito "nao_ocorreu": sai só o movimento do mesmo sinal e quantidade (1%); outro aumento na mesma data fica."""
+    e04 = _e04_puro(tmp_path, monkeypatch)
+    assert e04.fluxo_nao_ocorreu(75000000.0, [75000000.0]) and e04.fluxo_nao_ocorreu(-18000000.0, [-18000000.0])
+    assert not e04.fluxo_nao_ocorreu(18000000.0, [-18000000.0]) and not e04.fluxo_nao_ocorreu(1775.0, [75000000.0])
+    assert not e04.fluxo_nao_ocorreu(75000000.0, ()) and not e04.fluxo_nao_ocorreu(None, [1.0])
 
 
 def test_descartes_curados_da_2_25():
@@ -1386,15 +1400,20 @@ def test_descartes_curados_da_2_25():
 
 
 def test_fluxos_curados_da_2_25():
-    """Cada linha tem documento, sha256 e trecho; "confere" bate com o FRE a 1%; "substitui" é a quantidade do documento, diferente da do FRE; sem CPF no trecho."""
+    """Cada linha tem documento, sha256 e trecho; "confere" bate com o FRE a 1%; "substitui" é a quantidade do documento, diferente da do FRE; "nao_ocorreu" é o movimento
+    que o documento prova não ter havido (quantidade zero); sem CPF no trecho."""
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert v25["fluxos_curados"] == "versionado/insumos/ff3/fluxos_curados_2_25.csv" and "fluxos_curados" not in v24
     linhas = list(csv.DictReader((ROOT / v25["fluxos_curados"]).read_text("utf8").splitlines()))
-    assert len(linhas) >= 119 and len({(r["company_id"], r["especie"], r["data_fluxo"], r["delta_fre"]) for r in linhas}) == len(linhas)
+    assert len(linhas) >= 183 and len({(r["company_id"], r["especie"], r["data_fluxo"], r["delta_fre"]) for r in linhas}) == len(linhas)
     for r in linhas:
         q, fre = float(r["quantidade_documento_especie"]), abs(float(r["delta_fre"]))
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"], r["company_id"]
-        assert date.fromisoformat(r["documento_data_entrega"]) >= date.fromisoformat(r["data_fluxo"]), r["company_id"]
+        if r["efeito"] == "nao_ocorreu":
+            assert q == 0 and fre > 0 and r["observacao"], r["company_id"]
+            continue
+        # o FRE pode datar o aumento depois do ato (017434 e 017493: subscrição encerrada em 14/04/2011, FRE em 29/04)
+        assert (date.fromisoformat(r["data_fluxo"]) - date.fromisoformat(r["documento_data_entrega"])).days <= 15, r["company_id"]
         assert bool(r["total_depois_especie"]) == bool(r["trecho_total"]) and (not r["total_depois_especie"] or float(r["total_depois_especie"]) > q), r["company_id"]
         assert r["efeito"] in ("confere", "substitui") and (abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] == "BR_CVM_004146", r["company_id"]
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["company_id"]

@@ -31,6 +31,18 @@ As chaves do PR 128 corrigem 011258 2010-12 e 2011-01 (`C6_17_3_DO_RAD`), 013765
 - **Eventos sem data ex na camada:** 42 eventos de 26 companhias, só do FRE 17.3, ficam fora do razão; parte é campo mal preenchido. 021440 resolvida pelo `eventos_data_ex`; 021091 (bonificação de 10% em 12/2021) espera o documento; os demais em leitura.
 - **Marcas que ficam (`aumento_curado_em_duvida_na_ancora`, 33 linhas):** 012572 (15), 021440 (11, pelo grupamento que falta), 013765 (4) e 021725 (3).
 
+## Documentos baixados em 22/12/2026 (580, autorizados pelo Heitor)
+
+Leitura em `pc/parte_ff3_documentos_baixados` (privado). Entraram 64 movimentos novos em `fluxos_curados_2_25.csv` (183 no total) e 5 datas ex em `eventos_data_ex_2_25.csv`. Falta a prova no PC.
+
+- **As 142 linhas sem valor pela regra dos 20%:** a leitura prova o movimento em 52, mostra documento contrário em 60 e deixa 27 sem prova; 3 dependem de movimentos fora da lista dos 73. Quantas voltam a ter valor sai da prova.
+- **Movimentos que não houve (efeito `nao_ocorreu`):** 007595 (as emissões de 25/11 e 28/12/2015 não tinham sido subscritas), 012319 09/2018 (45.218 ON e 90.435 PN são o total depois do grupamento), 020010 08/2022 (118.395.000 ON que o capital de 01/2023 não mostra), 025070 03/2022 (R$ 75 milhões lançados como ações) e as 8 reduções que zeravam a espécie (011975, 013773, 016101, 019313, 020141, 021393 e 022187): nenhuma cancelou ações pela redução. A 018597 emitiu 3.341.720 ON, e não 3.800.000.
+- **003190 06/2014:** o aumento passa a valer no fim da subscrição (31/07/2014, documento de 04/08), e não na assembleia que o aprovou.
+- **Sem resultado final, seguem NA:** 009989 (100.394.978 de 211.702.736 subscritas até 14/09/2015) e 011762 (382.828.269 dos controladores, 130.723 de outros e 21.179.945 em sobras). Só com aprovação ou proposta: 008192, 015423, 016195, 019925 (2012) e 020990.
+- **002453, bonificação em PN de 26/12/2013 (296.169.269 PN):** o aviso lido saiu em 31/01/2014, e as ações já existiam em dezembro. Ver se o aviso 404201 (10/12/2013) escreve a quantidade; até lá, segue NA.
+- **Eventos que ficaram fora:** 019569 (a razão de 35 só está no FRE, e a ON da GOL não vale o preço da PN: ver a fração do estatuto, 1/35), 020028 (o documento dá a posição de 06/05/2011 e a COTAHIST marca o ex em 10/05), 008192 (só proposta), 002437 e 014460 (bonificação em outro papel).
+- **004723 06 e 07/2022:** o aviso 986421 prova a conversão de PN em ON e o desdobramento de 5 para 1 (1.860.595 ON), mas o ITR de 30/06/2022 traz 3.720.971 ON e o razão usa fator 20. Conferir os eventos antes de pôr a conversão.
+
 ## PR 134: emitidas e tesouraria de documentos diferentes (21/12/2026)
 
 - **011312 (item M2 da revisão do PR 129) e o mesmo erro nas outras companhias.** A medição E5ab (branch `claude/fase-e-medicoes-20261213`, `versionado/audits/fase_e_20261213/pc/parte_e5ab`) achou 150 linhas de 42 companhias em que só um dos dois documentos já mostra as ações novas em tesouraria (011312 ON, +11,1%; 006211 ON, +1,1%) ou o cancelamento de ações em tesouraria (40 companhias, de −1% a −11,3%). Decidido (cartão do Heitor de 21/12/2026 23:48 UTC, "Corrigir, com a data da prova"): vale a posição seguinte de tesouraria quando ela muda o mesmo que as emitidas (`TESOURARIA_DA_SERIE_DAS_EMITIDAS`).
