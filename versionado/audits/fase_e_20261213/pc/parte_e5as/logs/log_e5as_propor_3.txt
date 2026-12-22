@@ -1,0 +1,167 @@
+### b) varredura: linhas com tesouraria "indeterminada" (tesouraria_para_leitura_*)
+ON linhas: 31 | NA: 31 | com reapresentação do mesmo documento que corrige: 0
+shape: (31, 6)
+┌───────────────┬─────────┬───────────────────┬────────────┬──────────────────────┬───────────────┐
+│ company_id    ┆ ano_mes ┆ finalidade        ┆ tes_doc_ON ┆ doc_id_reapresentado ┆ me_documental │
+│ ---           ┆ ---     ┆ ---               ┆ ---        ┆ ---                  ┆ ---           │
+│ str           ┆ str     ┆ str               ┆ str        ┆ str                  ┆ f64           │
+╞═══════════════╪═════════╪═══════════════════╪════════════╪══════════════════════╪═══════════════╡
+│ BR_CVM_011312 ┆ 2022-05 ┆ mensal            ┆ 114301     ┆ null                 ┆ null          │
+│ BR_CVM_013986 ┆ 2026-04 ┆ mensal            ┆ 156475     ┆ null                 ┆ null          │
+│ BR_CVM_013986 ┆ 2026-05 ┆ mensal            ┆ 156475     ┆ null                 ┆ null          │
+│ BR_CVM_013986 ┆ 2026-06 ┆ mensal            ┆ 156475     ┆ null                 ┆ null          │
+│ BR_CVM_013986 ┆ 2026-07 ┆ mensal            ┆ 156475     ┆ null                 ┆ null          │
+│ BR_CVM_019615 ┆ 2019-10 ┆ mensal            ┆ 88803      ┆ null                 ┆ null          │
+│ BR_CVM_019615 ┆ 2019-11 ┆ mensal            ┆ 88803      ┆ null                 ┆ null          │
+│ BR_CVM_019615 ┆ 2019-12 ┆ mensal            ┆ 88803      ┆ null                 ┆ null          │
+│ BR_CVM_019615 ┆ 2020-01 ┆ mensal            ┆ 88803      ┆ null                 ┆ null          │
+│ BR_CVM_021148 ┆ 2026-08 ┆ mensal            ┆ 160192     ┆ null                 ┆ null          │
+│ BR_CVM_021148 ┆ 2026-09 ┆ mensal            ┆ 160192     ┆ null                 ┆ null          │
+│ BR_CVM_021148 ┆ 2026-10 ┆ mensal            ┆ 160192     ┆ null                 ┆ null          │
+│ BR_CVM_021440 ┆ 2012-12 ┆ dezembro_formacao ┆ 24776      ┆ null                 ┆ null          │
+│ BR_CVM_021440 ┆ 2013-03 ┆ mensal            ┆ 24776      ┆ null                 ┆ null          │
+│ BR_CVM_021440 ┆ 2013-04 ┆ mensal            ┆ 24776      ┆ null                 ┆ null          │
+│ BR_CVM_021440 ┆ 2013-05 ┆ mensal            ┆ 24776      ┆ null                 ┆ null          │
+│ BR_CVM_022187 ┆ 2022-12 ┆ dezembro_formacao ┆ 123803     ┆ null                 ┆ null          │
+│ BR_CVM_022187 ┆ 2023-03 ┆ mensal            ┆ 123803     ┆ null                 ┆ null          │
+│ BR_CVM_022187 ┆ 2023-04 ┆ mensal            ┆ 123803     ┆ null                 ┆ null          │
+│ BR_CVM_022349 ┆ 2020-11 ┆ mensal            ┆ 98404      ┆ null                 ┆ null          │
+│ BR_CVM_022349 ┆ 2020-12 ┆ mensal            ┆ 98404      ┆ null                 ┆ null          │
+│ BR_CVM_022349 ┆ 2021-01 ┆ mensal            ┆ 98404      ┆ null                 ┆ null          │
+│ BR_CVM_022349 ┆ 2021-02 ┆ mensal            ┆ 98404      ┆ null                 ┆ null          │
+│ BR_CVM_027910 ┆ 2025-10 ┆ mensal            ┆ 151730     ┆ null                 ┆ null          │
+│ BR_CVM_027910 ┆ 2025-11 ┆ mensal            ┆ 153418     ┆ null                 ┆ null          │
+│ BR_CVM_027910 ┆ 2025-12 ┆ mensal            ┆ 153418     ┆ null                 ┆ null          │
+│ BR_CVM_027910 ┆ 2026-01 ┆ mensal            ┆ 153418     ┆ null                 ┆ null          │
+│ BR_CVM_027910 ┆ 2026-02 ┆ mensal            ┆ 153418     ┆ null                 ┆ null          │
+│ BR_CVM_027910 ┆ 2026-08 ┆ mensal            ┆ 160730     ┆ null                 ┆ null          │
+│ BR_CVM_027910 ┆ 2026-09 ┆ mensal            ┆ 160730     ┆ null                 ┆ null          │
+│ BR_CVM_027910 ┆ 2026-10 ┆ mensal            ┆ 160730     ┆ null                 ┆ null          │
+└───────────────┴─────────┴───────────────────┴────────────┴──────────────────────┴───────────────┘
+PN linhas: 15 | NA: 15 | com reapresentação do mesmo documento que corrige: 3
+shape: (15, 6)
+┌───────────────┬─────────┬────────────┬────────────┬──────────────────────┬───────────────┐
+│ company_id    ┆ ano_mes ┆ finalidade ┆ tes_doc_PN ┆ doc_id_reapresentado ┆ me_documental │
+│ ---           ┆ ---     ┆ ---        ┆ ---        ┆ ---                  ┆ ---           │
+│ str           ┆ str     ┆ str        ┆ str        ┆ str                  ┆ f64           │
+╞═══════════════╪═════════╪════════════╪════════════╪══════════════════════╪═══════════════╡
+│ BR_CVM_004537 ┆ 2020-06 ┆ mensal     ┆ 94518      ┆ 94671                ┆ null          │
+│ BR_CVM_006173 ┆ 2011-11 ┆ mensal     ┆ 12752      ┆ null                 ┆ null          │
+│ BR_CVM_006173 ┆ 2011-12 ┆ mensal     ┆ 12752      ┆ null                 ┆ null          │
+│ BR_CVM_006173 ┆ 2012-01 ┆ mensal     ┆ 12752      ┆ null                 ┆ null          │
+│ BR_CVM_006173 ┆ 2012-02 ┆ mensal     ┆ 12752      ┆ null                 ┆ null          │
+│ BR_CVM_016632 ┆ 2026-08 ┆ mensal     ┆ 160426     ┆ null                 ┆ null          │
+│ BR_CVM_016632 ┆ 2026-09 ┆ mensal     ┆ 160426     ┆ null                 ┆ null          │
+│ BR_CVM_016632 ┆ 2026-10 ┆ mensal     ┆ 160426     ┆ null                 ┆ null          │
+│ BR_CVM_016705 ┆ 2023-10 ┆ mensal     ┆ 130588     ┆ 139530               ┆ null          │
+│ BR_CVM_016705 ┆ 2023-11 ┆ mensal     ┆ 130588     ┆ 139530               ┆ null          │
+│ BR_CVM_027910 ┆ 2025-10 ┆ mensal     ┆ 151730     ┆ null                 ┆ null          │
+│ BR_CVM_027910 ┆ 2025-11 ┆ mensal     ┆ 153418     ┆ null                 ┆ null          │
+│ BR_CVM_027910 ┆ 2025-12 ┆ mensal     ┆ 153418     ┆ null                 ┆ null          │
+│ BR_CVM_027910 ┆ 2026-01 ┆ mensal     ┆ 153418     ┆ null                 ┆ null          │
+│ BR_CVM_027910 ┆ 2026-02 ┆ mensal     ┆ 153418     ┆ null                 ┆ null          │
+└───────────────┴─────────┴────────────┴────────────┴──────────────────────┴───────────────┘
+
+### b) todas as linhas cuja tesouraria vem de documento corrigido por reapresentação; depois = mecanismo do descarte curado (cadeia_tesouraria tira o documento;
+    vale a tesouraria do documento anterior entregue até a, na tabela acoes_docs_tesouraria_temporal sem os documentos corrigidos)
+shape: (15, 10)
+┌───────────────┬─────────┬───────────────────┬────────────┬────────────────────┬──────────────────┬─────────────────┬─────────────────────────────────────────────────────────────────────────┬────────────────────────┬────────────────────────────┐
+│ company_id    ┆ ano_mes ┆ finalidade        ┆ a          ┆ antes              ┆ depois_calculado ┆ mktcap_serie_v2 ┆ conta                                                                   ┆ efeito                 ┆ dif_serie                  │
+│ ---           ┆ ---     ┆ ---               ┆ ---        ┆ ---                ┆ ---              ┆ ---             ┆ ---                                                                     ┆ ---                    ┆ ---                        │
+│ str           ┆ str     ┆ str               ┆ str        ┆ f64                ┆ f64              ┆ f64             ┆ str                                                                     ┆ f64                    ┆ f64                        │
+╞═══════════════╪═════════╪═══════════════════╪════════════╪════════════════════╪══════════════════╪═════════════════╪═════════════════════════════════════════════════════════════════════════╪════════════════════════╪════════════════════════════╡
+│ BR_CVM_004537 ┆ 2020-06 ┆ mensal            ┆ 2020-06-30 ┆ null               ┆ 513596062.79     ┆ 514160582.15    ┆ ON: (8174413 - 23100 [doc 91592]) x 25.5300 | PN: (11926570 - 297600 [… ┆ null                   ┆ -0.0010979436767388773     │
+│ BR_CVM_005380 ┆ 2025-05 ┆ mensal            ┆ 2025-05-31 ┆ 332850000          ┆ 332850000        ┆ 329886000       ┆ ON: (9750000 - 0 [doc 145857]) x 15.0200 | PN: (12750000 - 0 [doc 1458… ┆ 0                      ┆ 0.008984922063985712       │
+│ BR_CVM_016705 ┆ 2023-10 ┆ mensal            ┆ 2023-10-31 ┆ null               ┆ null             ┆ 9477466200      ┆ ON: (116574000 - 0 [doc 130588]) x 40.6500 | PN: emitidas em divergênc… ┆ null                   ┆ null                       │
+│ BR_CVM_016705 ┆ 2023-11 ┆ mensal            ┆ 2023-11-30 ┆ null               ┆ null             ┆ 9503112480      ┆ ON: (116574000 - 0 [doc 130588]) x 40.7600 | PN: emitidas em divergênc… ┆ null                   ┆ null                       │
+│ BR_CVM_016705 ┆ 2023-12 ┆ dezembro_formacao ┆ 2024-06-30 ┆ 8077814762         ┆ 9503112480       ┆ 9503112480      ┆ ON: (116574000 - 0 [doc 133131]) x 40.7600 | PN: (116574000 - 0 [doc 1… ┆ 0.1764459522772106     ┆ 0                          │
+│ BR_CVM_016705 ┆ 2023-12 ┆ mensal            ┆ 2023-12-31 ┆ 8077814762         ┆ 9503112480       ┆ 9503112480      ┆ ON: (116574000 - 0 [doc 133131]) x 40.7600 | PN: (116574000 - 0 [doc 1… ┆ 0.1764459522772106     ┆ 0                          │
+│ BR_CVM_021180 ┆ 2023-08 ┆ mensal            ┆ 2023-08-31 ┆ 16225526.590000002 ┆ 16152206.59      ┆ 16154840        ┆ ON: (2655569 - 12000 [doc 126672]) x 6.1100                             ┆ -0.004518805574247997  ┆ -0.0001630105900151113     │
+│ BR_CVM_021180 ┆ 2023-09 ┆ mensal            ┆ 2023-09-30 ┆ 15086080           ┆ 15017920         ┆ 15017920        ┆ ON: (2656000 - 12000 [doc 126672]) x 5.6800                             ┆ -0.004518072289156572  ┆ 0                          │
+│ BR_CVM_021180 ┆ 2023-10 ┆ mensal            ┆ 2023-10-31 ┆ 13091955.17        ┆ 13032795.17      ┆ 13034920        ┆ ON: (2655569 - 12000 [doc 126672]) x 4.9300                             ┆ -0.004518805574247886  ┆ -0.0001630105900151113     │
+│ BR_CVM_022055 ┆ 2024-07 ┆ mensal            ┆ 2024-07-31 ┆ 98442262.08        ┆ 98679718.08      ┆ 98679718.5408   ┆ ON: (68568582 - 41000 [doc 135845]) x 1.4400                            ┆ 0.002412134737487248   ┆ -0.00000000466965266454622 │
+│ BR_CVM_022055 ┆ 2024-08 ┆ mensal            ┆ 2024-08-31 ┆ 600502667.31       ┆ null             ┆ 80177271.3144   ┆ ON: emitidas em divergência no e04 (documento 140567 traz 513456043): … ┆ null                   ┆ null                       │
+│ BR_CVM_025100 ┆ 2022-12 ┆ dezembro_formacao ┆ 2023-06-30 ┆ 3693999214.08      ┆ 3668795686.08    ┆ 3669935086.08   ┆ ON: (291785088 - 1990800 [doc 126022]) x 12.6600                        ┆ -0.006822829821927057  ┆ -0.0003104687067413403     │
+│ BR_CVM_025100 ┆ 2023-03 ┆ mensal            ┆ 2023-03-31 ┆ 3743602679.04      ┆ 3718060715.04    ┆ 3719215415.04   ┆ ON: (291785088 - 1990800 [doc 121451]) x 12.8300                        ┆ -0.006822829821927057  ┆ -0.0003104687067413403     │
+│ BR_CVM_025100 ┆ 2023-04 ┆ mensal            ┆ 2023-04-30 ┆ 3613413589.44      ┆ 3588767485.44    ┆ 3588767485.44   ┆ ON: (291875088 - 1990800 [doc 121451]) x 12.3800                        ┆ -0.006820725994950316  ┆ 0                          │
+│ BR_CVM_025232 ┆ 2021-11 ┆ mensal            ┆ 2021-11-30 ┆ 2402463505         ┆ 2402758020       ┆ 2400990699.77   ┆ ON: (803598000 - 0 [doc 107957]) x 2.9900                               ┆ 0.00012258875083315246 ┆ 0.0007360795817199506      │
+└───────────────┴─────────┴───────────────────┴────────────┴────────────────────┴──────────────────┴─────────────────┴─────────────────────────────────────────────────────────────────────────┴────────────────────────┴────────────────────────────┘
+
+### b) documentos que o descarte precisa achar na leitura (descartes_sem_documento):
+BR_CVM_004537 94518 ['ON', 'PN'] | tesouraria: [('ON', 582361.0), ('PN', 7350361.0)]
+BR_CVM_016705 130588 ['ON', 'PN'] | tesouraria: [('ON', 0.0), ('PN', 34968050.0), ('PN', 34968050.0)]
+BR_CVM_016705 133130 ['ON', 'PN'] | tesouraria: [('ON', 0.0), ('PN', 34968050.0)]
+BR_CVM_016705 133131 ['ON', 'PN'] | tesouraria: [('ON', 0.0), ('PN', 34968050.0)]
+
+### a) 021636: conversão de 1.627.706 ON em PN registrada em 24/03/2020
+sha256 do PDF 748234: 15e01f8108d8fd8905d98dbd264b5146cf894b154680a953c1ecc26ede7ee8a9
+2019-12 dezembro_formacao doc 94407 q {'ON': 31352518.0, 'PN': 10367206.0} antes 199095916.48 | mecanismo 201504921.36 | contagem do comunicado None | série 201505767.19171193
+2020-03 mensal doc 77949 q {'ON': 32980224.0, 'PN': 8739500.0} antes 151277956.36 | mecanismo 149227046.8 | contagem do comunicado 149227046.8 | série 149227046.8
+2020-04 mensal doc 77949 q {'ON': 32980224.0, 'PN': 8739500.0} antes 105166840.32000001 | mecanismo 103929783.76 | contagem do comunicado 103929783.76 | série 103929783.76
+2020-05 mensal doc 77949 q {'ON': 32980224.0, 'PN': 8739500.0} antes 97212031.03999999 | mecanismo 96202853.32 | contagem do comunicado 96202853.32 | série 96202853.32
+conversoes_curadas.csv: 1 linhas propostas
+
+### b) linhas propostas para descartes_curados_2_25.csv
+descartes_curados_2_25.csv: 5 linhas propostas
+E5as_004537_94518_ON ITR 94671 (itr_cia_aberta_2020.zip::itr_cia_aberta_composicao_capital_2020.csv) 8adc779fc614 itr_cia_aberta_composicao_capital_2020.csv: CNPJ_CIA 92.012.467/0001-70; DT_REFER 2020-03-31; VERSAO 2; QT_ACAO_ORDIN_CAP_INTEGR 8174413; QT_ACAO_PREF_CAP_INTEGR 11926570; QT_ACAO_TOTAL_CAP_INTEGR 20100983; QT_ACAO_ORDIN_TESOURO 23100; QT_ACAO_PREF_TESOURO 297600
+E5as_004537_94518_PN ITR 94671 (itr_cia_aberta_2020.zip::itr_cia_aberta_composicao_capital_2020.csv) 8adc779fc614 itr_cia_aberta_composicao_capital_2020.csv: CNPJ_CIA 92.012.467/0001-70; DT_REFER 2020-03-31; VERSAO 2; QT_ACAO_ORDIN_CAP_INTEGR 8174413; QT_ACAO_PREF_CAP_INTEGR 11926570; QT_ACAO_TOTAL_CAP_INTEGR 20100983; QT_ACAO_ORDIN_TESOURO 23100; QT_ACAO_PREF_TESOURO 297600
+E5as_016705_130588_PN ITR 139530 (itr_cia_aberta_2023.zip::itr_cia_aberta_composicao_capital_2023.csv) 487fa43861cd itr_cia_aberta_composicao_capital_2023.csv: CNPJ_CIA 02.217.319/0001-07; DT_REFER 2023-06-30; VERSAO 5; QT_ACAO_ORDIN_CAP_INTEGR 116574000; QT_ACAO_PREF_CAP_INTEGR 116574000; QT_ACAO_TOTAL_CAP_INTEGR 233148000; QT_ACAO_ORDIN_TESOURO 0; QT_ACAO_PREF_TESOURO 0
+E5as_016705_133130_PN ITR 139530 (itr_cia_aberta_2023.zip::itr_cia_aberta_composicao_capital_2023.csv) 487fa43861cd itr_cia_aberta_composicao_capital_2023.csv: CNPJ_CIA 02.217.319/0001-07; DT_REFER 2023-06-30; VERSAO 5; QT_ACAO_ORDIN_CAP_INTEGR 116574000; QT_ACAO_PREF_CAP_INTEGR 116574000; QT_ACAO_TOTAL_CAP_INTEGR 233148000; QT_ACAO_ORDIN_TESOURO 0; QT_ACAO_PREF_TESOURO 0
+E5as_016705_133131_PN ITR 139577 (itr_cia_aberta_2023.zip::itr_cia_aberta_composicao_capital_2023.csv) 487fa43861cd itr_cia_aberta_composicao_capital_2023.csv: CNPJ_CIA 02.217.319/0001-07; DT_REFER 2023-09-30; VERSAO 5; QT_ACAO_ORDIN_CAP_INTEGR 116574000; QT_ACAO_PREF_CAP_INTEGR 116574000; QT_ACAO_TOTAL_CAP_INTEGR 233148000; QT_ACAO_ORDIN_TESOURO 0; QT_ACAO_PREF_TESOURO 0
+
+### c) 022799: quadro 17.1 dos FRE usados nas linhas com 11.655.683 ON
+38413 : sem o trecho do FRE no disco (não há linha proposta)
+39241 022799201401010202.fre__CapitalSocial.xml 9c6746c562a44bcbd731ec9479f380759b4607eb8a3c3b1f71e9099164033b5f {'emitido': ('2013-08-30', '30/06/2014', '11787203'), 'subscrito': ('2013-08-30', '30/06/2014', '11787203'), 'integralizado': ('2013-08-30', '', '11655683'), 'autorizado': ('2012-12-07', '', '0')}
+45818 022799201401010203.fre__CapitalSocial.xml 29248166cafb427666d48f291cfb7a6ee973f1cb360b23465433578cb45f8225 {'emitido': ('2013-08-30', '30/06/2014', '11787203'), 'subscrito': ('2013-08-30', '30/06/2014', '11787203'), 'integralizado': ('2013-08-30', '', '11655683'), 'autorizado': ('2012-12-07', '', '0')}
+46479 nos dados abertos do FRE 2014: [('4', 'Capital Emitido', '2013-08-30', '30/06/2014', '11787203'), ('4', 'Capital Subscrito', '2013-08-30', '30/06/2014', '11787203'), ('4', 'Capital Integralizado', '2013-08-30', None, '11655683')]
+leituras_curadas_2_25.csv: 3 linhas propostas
+FRE com 11.655.683 ON depois de 30/08/2013: [('38413', 1, datetime.date(2014, 5, 29)), ('39241', 2, datetime.date(2014, 6, 9)), ('45818', 3, datetime.date(2015, 4, 6)), ('46479', 4, datetime.date(2015, 5, 6))]
+
+### 016101: ata 1283905 (RCA de 19/09/2024, homologação)
+sha256: 93b2191a7f0e0ec9e8d9c68fe23b83ea95bed3d9c5da409bca2f0c92433675bb
+quantidades_curadas_2_25.csv: 1 linhas propostas
+
+sha256 dos documentos baixados: {'1283905': '93b2191a7f0e0ec9e8d9c68fe23b83ea95bed3d9c5da409bca2f0c92433675bb', '1295400': '1561ed823e97c6923783b0c9ebe7cd4e5734c0c4bdfcffd75b59ad09da720c20', '1297911': '220bd31ed9bae5384cb169b35c64a294464ae3a18e54f2a6e9ab37f5081a70e9', '1297917': '0768a82f2fd270a8f53ec09d83918a1e1bc11fc69d6327b6e2b0e6f3e1806621', '1301328': '0be67b927a5ec43da75f5c9c8824ea3fe7903f9455dd11b8efb1e6f24456da85', '746529': '2b2437cece765502892fdf3390d1cf27516a2645c5ef763da89cbc8800353e1f'}
+
+### antes e depois (calculado)
+shape: (33, 8)
+┌───────────────────────┬───────────────┬─────────┬───────────────────┬────────────────────┬──────────────────┬────────────────────┬────────────────────────┐
+│ bloco                 ┆ company_id    ┆ ano_mes ┆ finalidade        ┆ antes              ┆ depois_calculado ┆ mktcap_serie_v2    ┆ efeito                 │
+│ ---                   ┆ ---           ┆ ---     ┆ ---               ┆ ---                ┆ ---              ┆ ---                ┆ ---                    │
+│ str                   ┆ str           ┆ str     ┆ str               ┆ f64                ┆ f64              ┆ f64                ┆ f64                    │
+╞═══════════════════════╪═══════════════╪═════════╪═══════════════════╪════════════════════╪══════════════════╪════════════════════╪════════════════════════╡
+│ b_descarte_tesouraria ┆ BR_CVM_004537 ┆ 2020-06 ┆ mensal            ┆ null               ┆ 513596062.79     ┆ 514160582.15       ┆ null                   │
+│ b_descarte_tesouraria ┆ BR_CVM_005380 ┆ 2025-05 ┆ mensal            ┆ 332850000          ┆ 332850000        ┆ 329886000          ┆ 0                      │
+│ b_descarte_tesouraria ┆ BR_CVM_016705 ┆ 2023-10 ┆ mensal            ┆ null               ┆ null             ┆ 9477466200         ┆ null                   │
+│ b_descarte_tesouraria ┆ BR_CVM_016705 ┆ 2023-11 ┆ mensal            ┆ null               ┆ null             ┆ 9503112480         ┆ null                   │
+│ b_descarte_tesouraria ┆ BR_CVM_016705 ┆ 2023-12 ┆ dezembro_formacao ┆ 8077814762         ┆ 9503112480       ┆ 9503112480         ┆ 0.1764459522772106     │
+│ b_descarte_tesouraria ┆ BR_CVM_016705 ┆ 2023-12 ┆ mensal            ┆ 8077814762         ┆ 9503112480       ┆ 9503112480         ┆ 0.1764459522772106     │
+│ b_descarte_tesouraria ┆ BR_CVM_021180 ┆ 2023-08 ┆ mensal            ┆ 16225526.590000002 ┆ 16152206.59      ┆ 16154840           ┆ -0.004518805574247997  │
+│ b_descarte_tesouraria ┆ BR_CVM_021180 ┆ 2023-09 ┆ mensal            ┆ 15086080           ┆ 15017920         ┆ 15017920           ┆ -0.004518072289156572  │
+│ b_descarte_tesouraria ┆ BR_CVM_021180 ┆ 2023-10 ┆ mensal            ┆ 13091955.17        ┆ 13032795.17      ┆ 13034920           ┆ -0.004518805574247886  │
+│ b_descarte_tesouraria ┆ BR_CVM_022055 ┆ 2024-07 ┆ mensal            ┆ 98442262.08        ┆ 98679718.08      ┆ 98679718.5408      ┆ 0.002412134737487248   │
+│ b_descarte_tesouraria ┆ BR_CVM_022055 ┆ 2024-08 ┆ mensal            ┆ 600502667.31       ┆ null             ┆ 80177271.3144      ┆ null                   │
+│ b_descarte_tesouraria ┆ BR_CVM_025100 ┆ 2022-12 ┆ dezembro_formacao ┆ 3693999214.08      ┆ 3668795686.08    ┆ 3669935086.08      ┆ -0.006822829821927057  │
+│ b_descarte_tesouraria ┆ BR_CVM_025100 ┆ 2023-03 ┆ mensal            ┆ 3743602679.04      ┆ 3718060715.04    ┆ 3719215415.04      ┆ -0.006822829821927057  │
+│ b_descarte_tesouraria ┆ BR_CVM_025100 ┆ 2023-04 ┆ mensal            ┆ 3613413589.44      ┆ 3588767485.44    ┆ 3588767485.44      ┆ -0.006820725994950316  │
+│ b_descarte_tesouraria ┆ BR_CVM_025232 ┆ 2021-11 ┆ mensal            ┆ 2402463505         ┆ 2402758020       ┆ 2400990699.77      ┆ 0.00012258875083315246 │
+│ a_conversao           ┆ BR_CVM_021636 ┆ 2019-12 ┆ dezembro_formacao ┆ 199095916.48       ┆ 201504921.36     ┆ 201505767.19171193 ┆ 0.012099720188093466   │
+│ a_conversao           ┆ BR_CVM_021636 ┆ 2020-03 ┆ mensal            ┆ 151277956.36       ┆ 149227046.8      ┆ 149227046.8        ┆ -0.013557226772150432  │
+│ a_conversao           ┆ BR_CVM_021636 ┆ 2020-04 ┆ mensal            ┆ 105166840.32000001 ┆ 103929783.76     ┆ 103929783.76       ┆ -0.011762800481938118  │
+│ a_conversao           ┆ BR_CVM_021636 ┆ 2020-05 ┆ mensal            ┆ 97212031.03999999  ┆ 96202853.32      ┆ 96202853.32        ┆ -0.010381201886264013  │
+│ c_sem_linha_proposta  ┆ BR_CVM_022799 ┆ 2014-05 ┆ mensal            ┆ 84503701.75        ┆ 85457221.75      ┆ 85457221.75        ┆ 0.01128376603927883    │
+│ c_leitura             ┆ BR_CVM_022799 ┆ 2014-06 ┆ mensal            ┆ 94411032.3         ┆ 95476344.3       ┆ 95476344.3         ┆ 0.01128376603927883    │
+│ c_leitura             ┆ BR_CVM_022799 ┆ 2014-07 ┆ mensal            ┆ 105950158.47       ┆ 107145675.27     ┆ 107145675.27       ┆ 0.01128376603927883    │
+│ c_leitura             ┆ BR_CVM_022799 ┆ 2014-08 ┆ mensal            ┆ 107815067.75       ┆ 109031627.75     ┆ 109031627.75       ┆ 0.01128376603927883    │
+│ c_leitura             ┆ BR_CVM_022799 ┆ 2014-09 ┆ mensal            ┆ 97907737.2         ┆ 99012505.2       ┆ 99012505.2         ┆ 0.01128376603927883    │
+│ c_leitura             ┆ BR_CVM_022799 ┆ 2014-10 ┆ mensal            ┆ 100238873.8        ┆ 101369945.8      ┆ 101369945.8        ┆ 0.01128376603927883    │
+│ c_leitura             ┆ BR_CVM_022799 ┆ 2014-11 ┆ mensal            ┆ 101287885.27       ┆ 102430794.07     ┆ 102430794.07       ┆ 0.01128376603927883    │
+│ c_leitura             ┆ BR_CVM_022799 ┆ 2014-12 ┆ dezembro_formacao ┆ 95959924.65        ┆ 97084420.65      ┆ 100780585.65       ┆ 0.011718391860992439   │
+│ c_leitura             ┆ BR_CVM_022799 ┆ 2014-12 ┆ mensal            ┆ 99656089.65        ┆ 100780585.65     ┆ 100780585.65       ┆ 0.01128376603927883    │
+│ c_leitura             ┆ BR_CVM_022799 ┆ 2015-01 ┆ mensal            ┆ 121452216.86       ┆ 122822655.26     ┆ 118318089.26       ┆ 0.01128376603927883    │
+│ c_leitura             ┆ BR_CVM_022799 ┆ 2015-02 ┆ mensal            ┆ 125298592.25       ┆ 126712432.25     ┆ 122065207.25       ┆ 0.01128376603927883    │
+│ c_leitura             ┆ BR_CVM_022799 ┆ 2015-03 ┆ mensal            ┆ 116556830          ┆ 117872030        ┆ 113549030          ┆ 0.01128376603927883    │
+│ c_leitura             ┆ BR_CVM_022799 ┆ 2015-04 ┆ mensal            ┆ 124715808.1        ┆ 126123072.1      ┆ 121497462.1        ┆ 0.01128376603927883    │
+│ d_quantidade_ata      ┆ BR_CVM_016101 ┆ 2024-09 ┆ mensal            ┆ 199458538.93       ┆ 258537942.31     ┆ 185141290          ┆ 0.2961989178148643     │
+└───────────────────────┴───────────────┴─────────┴───────────────────┴────────────────────┴──────────────────┴────────────────────┴────────────────────────┘
+[conferir] fim: código 0, pico 0.22 GB (teto 4.0 GB), 0.7 s

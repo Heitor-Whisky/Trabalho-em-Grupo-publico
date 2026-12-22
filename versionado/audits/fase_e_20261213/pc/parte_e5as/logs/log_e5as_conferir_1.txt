@@ -1,0 +1,6 @@
+conversoes_curadas.csv: 1 linhas, conferências 8/8 OK
+descartes_curados_2_25.csv: 5 linhas, conferências 28/28 OK
+leituras_curadas_2_25.csv: 2 linhas, conferências 15/15 OK
+quantidades_curadas_2_25.csv: 1 linhas, conferências 7/7 OK
+erros: 0
+[conferir] fim: código 0, pico 0.0 GB (teto 4.0 GB), 0.2 s

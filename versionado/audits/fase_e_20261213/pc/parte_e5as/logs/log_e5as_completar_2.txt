@@ -1,0 +1,26 @@
+descartes novos: 6
+E5as_005380_147301_ON 2025-06-02 ITR 149048 (itr_cia_aberta_2025.zip::itr_cia_aberta_composicao_capital_2025.csv) CAO_PREF_CAP_INTEGR 12750; QT_ACAO_TOTAL_CAP_INTEGR 22500; QT_ACAO_ORDIN_TESOURO 100; QT_ACAO_PREF_TESOURO 100
+E5as_005380_147301_PN 2025-06-02 ITR 149048 (itr_cia_aberta_2025.zip::itr_cia_aberta_composicao_capital_2025.csv) CAO_PREF_CAP_INTEGR 12750; QT_ACAO_TOTAL_CAP_INTEGR 22500; QT_ACAO_ORDIN_TESOURO 100; QT_ACAO_PREF_TESOURO 100
+E5as_021180_130043_ON 2023-11-16 ITR 132695 (itr_cia_aberta_2023.zip::itr_cia_aberta_composicao_capital_2023.csv) 56; QT_ACAO_PREF_CAP_INTEGR 0; QT_ACAO_TOTAL_CAP_INTEGR 2656; QT_ACAO_ORDIN_TESOURO 12; QT_ACAO_PREF_TESOURO 0
+E5as_022055_139652_ON 2024-09-09 ITR 141649 (itr_cia_aberta_2024.zip::itr_cia_aberta_composicao_capital_2024.csv) 9; QT_ACAO_PREF_CAP_INTEGR 0; QT_ACAO_TOTAL_CAP_INTEGR 68569; QT_ACAO_ORDIN_TESOURO 41; QT_ACAO_PREF_TESOURO 0
+E5as_025100_124165_ON 2023-09-14 DFP 130992 (dfp_cia_aberta_2022.zip::dfp_cia_aberta_composicao_capital_2022.csv) O_PREF_CAP_INTEGR 0; QT_ACAO_TOTAL_CAP_INTEGR 291875088; QT_ACAO_ORDIN_TESOURO 1990800; QT_ACAO_PREF_TESOURO 0
+E5as_025232_110184_ON 2021-12-07 ITR 110627 (itr_cia_aberta_2021.zip::itr_cia_aberta_composicao_capital_2021.csv) AO_PREF_CAP_INTEGR 0; QT_ACAO_TOTAL_CAP_INTEGR 803598000; QT_ACAO_ORDIN_TESOURO 591077; QT_ACAO_PREF_TESOURO 0
+
+reapresentações sem linha no e04 (só listadas):
+shape: (6, 10)
+┌───────────────┬──────────┬────────────┬─────────┬───┬────────────┬─────────────────────────┬──────────────────────┬────────────┐
+│ company_id    ┆ tipo_doc ┆ data_ref   ┆ especie ┆ … ┆ tesouraria ┆ tesouraria_versao_final ┆ doc_id_reapresentado ┆ pub_reap   │
+│ ---           ┆ ---      ┆ ---        ┆ ---     ┆   ┆ ---        ┆ ---                     ┆ ---                  ┆ ---        │
+│ str           ┆ str      ┆ str        ┆ str     ┆   ┆ f64        ┆ f64                     ┆ i64                  ┆ str        │
+╞═══════════════╪══════════╪════════════╪═════════╪═══╪════════════╪═════════════════════════╪══════════════════════╪════════════╡
+│ BR_CVM_003980 ┆ DFP      ┆ 2017-12-31 ┆ PN      ┆ … ┆ 18689895   ┆ 8704061                 ┆ 71859                ┆ 2018-02-28 │
+│ BR_CVM_020788 ┆ ITR      ┆ 2019-06-30 ┆ ON      ┆ … ┆ 1689860000 ┆ 1689860                 ┆ 86940                ┆ 2019-08-22 │
+│ BR_CVM_022519 ┆ ITR      ┆ 2024-09-30 ┆ PN      ┆ … ┆ 800320     ┆ 0                       ┆ 144550               ┆ 2025-02-04 │
+│ BR_CVM_022691 ┆ DFP      ┆ 2017-12-31 ┆ ON      ┆ … ┆ 1543166    ┆ 1522516                 ┆ 72888                ┆ 2018-03-29 │
+│ BR_CVM_023221 ┆ ITR      ┆ 2015-09-30 ┆ ON      ┆ … ┆ 351600     ┆ 349300                  ┆ 52088                ┆ 2015-11-18 │
+│ BR_CVM_023825 ┆ ITR      ┆ 2019-06-30 ┆ ON      ┆ … ┆ 1353500    ┆ 965178                  ┆ 87050                ┆ 2019-08-28 │
+└───────────────┴──────────┴────────────┴─────────┴───┴────────────┴─────────────────────────┴──────────────────────┴────────────┘
+
+38413: {'caso': 'L_022799_38413_ON', 'evidencia_disponivel_desde': '2014-06-09', 'evidencia_doc': 'FRE 39241, quadro 17.1 (022799201401010202.fre__CapitalSocial.xml): o mesmo quadro do FRE 38413, cujo trecho não está no disco', 'sha256': '9c6746c562a44bcbd731ec9479f380759b4607eb8a3c3b1f71e9099164033b5f'}
+05/2014: antes 84503701.75 | depois (calculado) 85457221.75 | série 85457221.75 | a 2014-05-31
+[conferir] fim: código 0, pico 0.21 GB (teto 4.0 GB), 0.9 s
