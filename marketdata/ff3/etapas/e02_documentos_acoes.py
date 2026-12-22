@@ -1098,6 +1098,9 @@ def quantidades_curadas(E):
         if vis.exists():
             ok = pl.concat([ok, E.ler_csv(vis, infer_schema_length=0).filter(pl.col("conferencia") == "conferido").select("caso")]).unique()
         partes.append(x_.join(ok, on="caso", how="inner"))
+    from comum import QUANTIDADES_CURADAS as _QC         # marketdata: lote da 2.25, versionado no checkout (chave "quantidades_curadas"; sem ela, nenhum)
+    if _QC is not None:
+        partes.append(E.ler_csv(_QC, infer_schema_length=0))
     if not partes:
         return pl.DataFrame(schema=sch)
     x = pl.concat(partes, how="diagonal_relaxed")

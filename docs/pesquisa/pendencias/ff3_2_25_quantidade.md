@@ -80,9 +80,11 @@ Leitura em `pc/parte_ff3_documentos_baixados` (privado). Entraram 71 movimentos 
 ## PR 137: leituras trocadas e eventos em dobro (22/12/2026)
 
 - **De onde vieram.** A varredura D3 da `_r39` comparou a formação de dezembro com o documento seguinte e deixou 18 casos suspeitos. As leituras P e Q (branch `claude/project-thread-nw6ypo` do privado, `pc/parte_ff3_leituras_p` e `parte_ff3_leituras_q`) acharam a causa de cada um.
-- **Leitura do documento (`leituras_curadas`, 38 leituras de 11 companhias):** 009083, 010472, 011231, 012572, 013765, 014109, 020028, 021636, 022284, 022365 e 025160.
+- **Leitura do documento (`leituras_curadas`, 40 leituras de 12 companhias):** 008672, 009083, 010472, 011231, 012572, 013765, 014109, 020028, 021636, 022284, 022365 e 025160.
 - **Evento contado duas vezes:** 005380 (`FLUXO_TOTAL_APOS_O_EVENTO`) e 006173 (`eventos_sem_quantidade`). A 021636 de 11/2018 a 05/2020 (grupamento na PN e na unit) é do PR 138 (`EVENTO_DE_CLASSE_UMA_VEZ`).
 - **Conversão que não houve:** 008818 (`CONVERSAO_DESMENTIDA_PELO_BALANCO`).
 - **Aumentos com ato:** 017973, oferta de 30/06/2011 e lote suplementar de 02/08/2011 (este pelo quadro 17.2 do FRE 11465; falta a ata 299693).
 - **Diferenças legítimas:** 011975, 016632 e 014133. A PN da 006173 fica NA de 11/2011 a 02/2012, por tesouraria sem posição confirmada.
-- **Abertos antes de a 2.25 valer:** 008672 (FRE 110904, já depois do desdobramento ainda não ex), 009989 (12/2014 a 05/2020), 019100 e 027740 (formações NA por falta do ato).
+- **009989, 12/2014 a 03/2020 (`quantidades_curadas`):** a cadeia usava o FRE de 10/2013 até o ITR de 03/2020. Três atos dão o total: 991.541.636 ON e 150.588.206 PN (02/12/2014), 1.142.129.842 ON depois da conversão (16/12/2014) e 1.353.832.578 ON (15/12/2015). O grupamento de 20 para 1 leva ao ITR de 2020. Faltam a data do aumento de 2013-2014 (210.678.322 ON) e a da homologação do aumento de 2015 (ato 492818): até lá, 2013-2014 e 09 a 11/2015 seguem com o total anterior.
+- **019100:** aumentos de 19/12/2019 e 06/01/2020 com os avisos aos acionistas (728658 e 728760).
+- **Aberto antes de a 2.25 valer:** 027740, formação de 12/2017 NA por falta do ato.

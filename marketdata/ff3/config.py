@@ -148,6 +148,8 @@ class Config:
             out["descartes_curados"] = str(self.do_projeto(d["descartes_curados"]))
         if d.get("leituras_curadas"):      # leituras de documento corrigidas pela quantidade provada, com a data da prova: curado e versionado no checkout
             out["leituras_curadas"] = str(self.do_projeto(d["leituras_curadas"]))
+        if d.get("quantidades_curadas"):   # total de ações escrito em ata, proposta ou aviso, quando não há FRE nem ITR/DFP da época: curado e versionado no checkout
+            out["quantidades_curadas"] = str(self.do_projeto(d["quantidades_curadas"]))
         if d.get("eventos_sem_quantidade"):   # eventos que não mudam o total de ações da companhia: curado e versionado no checkout
             out["eventos_sem_quantidade"] = str(self.do_projeto(d["eventos_sem_quantidade"]))
         if d.get("eventos_data_ex"):       # data ex, escrita em documento da época, dos eventos de ações que só o FRE 17.3 registra: curado e versionado no checkout

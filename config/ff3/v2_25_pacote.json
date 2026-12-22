@@ -91,6 +91,7 @@
  "fluxos_curados": "versionado/insumos/ff3/fluxos_curados_2_25.csv",
  "eventos_data_ex": "versionado/insumos/ff3/eventos_data_ex_2_25.csv",
  "descartes_curados": "versionado/insumos/ff3/descartes_curados_2_25.csv",
+ "quantidades_curadas": "versionado/insumos/ff3/quantidades_curadas_2_25.csv",
  "leituras_curadas": "versionado/insumos/ff3/leituras_curadas_2_25.csv",
  "eventos_sem_quantidade": "versionado/insumos/ff3/eventos_sem_quantidade_2_25.csv",
  "cancelamentos_curados": "versionado/insumos/ff3/cancelamentos_curados_2_25.csv",

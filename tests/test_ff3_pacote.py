@@ -1653,13 +1653,35 @@ def test_leituras_curadas_da_2_25():
     assert not {"leituras_curadas", "eventos_sem_quantidade"} & set(v24)
     ler = lambda k: list(csv.DictReader((ROOT / v25[k]).read_text("utf8").splitlines()))
     linhas, chave = ler("leituras_curadas"), lambda r: (r["company_id"], r["doc_id"], r["especie"])
-    assert len(linhas) >= 38 and len({chave(r) for r in linhas}) == len({r["caso"] for r in linhas}) == len(linhas)
+    assert len(linhas) >= 40 and len({chave(r) for r in linhas}) == len({r["caso"] for r in linhas}) == len(linhas)
     assert not {chave(r) for r in linhas} & {chave(r) for r in ler("descartes_curados")}
     for r in linhas:
         assert r["especie"] in ("ON", "PN") and int(r["quantidade_certa"]) > 0 and int(r["quantidade_lida"]) != int(r["quantidade_certa"]), r["caso"]
     for r in linhas + ler("eventos_sem_quantidade"):
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and r["trecho_literal"] and r["motivo"] and r["evidencia_doc"] and date.fromisoformat(r["evidencia_disponivel_desde"])
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["nota"])
+
+
+def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
+    """Total de ações escrito em ata ou proposta: cada documento traz as duas espécies, com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
+    v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
+    assert "quantidades_curadas" not in v24
+    linhas = list(csv.DictReader((ROOT / v25["quantidades_curadas"]).read_text("utf8").splitlines()))
+    assert len({r["caso"] for r in linhas}) == len(linhas) == 2 * len({(r["company_id"], r["doc_id"]) for r in linhas}) >= 6
+    for r in linhas:
+        assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
+        assert r["emitidas"] == "0" or f"{int(r['emitidas']):,}".replace(",", ".") in r["trecho_literal"], r["caso"]
+        assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["caso"]
+    m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
+
+    class Etapa:
+        def ler_csv(self, p, **k):
+            return pl.read_csv(p, **k)
+    antes = m.quantidades_curadas(Etapa())
+    monkeypatch.setattr(sys.modules["comum"], "QUANTIDADES_CURADAS", ROOT / v25["quantidades_curadas"])
+    depois = m.quantidades_curadas(Etapa())
+    assert depois.height == antes.height + len(linhas) and depois.schema == antes.schema
+    assert depois.tail(1).select("doc_id", "emitidas", "tesouraria").row(0) == (linhas[-1]["doc_id"], float(linhas[-1]["emitidas"]), None)
 
 
 def test_fluxos_curados_da_2_25():
