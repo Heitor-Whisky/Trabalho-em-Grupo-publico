@@ -1725,8 +1725,8 @@ def test_e04_aumento_entre_o_quadro_e_a_entrega_do_fre(tmp_path, monkeypatch):
     anc = {"tipo": "FRE", "aut_17_1": D("2008-03-25"), "ref": D("2020-01-31"), "q": 87.8e6}
     fl = [(D("2020-01-31"), "ON", 54e6, D("2020-06-11"))]
 
-    def f(anc=anc, fl=fl, d="2020-01-31", a="2020-01-31", curados=(), atos=(), q_ant=87.8e6):
-        return e04.aumentos_fora_do_quadro_da_ancora(anc, fl, "ON", D(d), D(a), set(curados), atos, lambda antes_de: q_ant)
+    def f(anc=anc, fl=fl, d="2020-01-31", a="2020-01-31", curados=(), atos=(), q_ant=87.8e6, totais=()):
+        return e04.aumentos_fora_do_quadro_da_ancora(anc, fl, "ON", D(d), D(a), set(curados), atos, lambda antes_de: q_ant, totais)
     assert f() == fl and f(d="2020-05-29", a="2020-05-31") == fl
     assert f(a="2020-06-11") == []                                                             # já provado: QUADRO_ANTES_DO_FLUXO cuida
     assert f(curados=[D("2020-01-31")]) == []                                                  # tem documento curado, com regra própria
@@ -1735,7 +1735,13 @@ def test_e04_aumento_entre_o_quadro_e_a_entrega_do_fre(tmp_path, monkeypatch):
     assert f(anc={**anc, "q": 141.8e6}) == [] and f(q_ant=None) == []                          # a quantidade mudou, ou não há com que comparar
     assert f(atos=[D("2015-01-02")]) == [] and f(atos=[D("2008-03-25"), D("2020-02-01")]) == fl
     assert f(d="2020-01-30") == []                                                             # o aumento é posterior à data da linha
-    assert f(fl=[(D("2020-01-31"), "ON", 87.8e6 * 1.017, D("2020-06-11"))]) == []              # o total no campo do aumento
+    # o total no campo do aumento conta só a diferença, uma vez; o aumento que dobra o capital conta inteiro
+    dia, prova = D("2020-01-31"), D("2020-06-11")
+    dobro, tot = [(dia, "ON", 87.8e6, prova)], [(dia, "ON", 119e6, prova)]
+    assert f(fl=dobro, totais=[(D("2020-06-30"), 87.8e6)]) == [] and f(fl=dobro, totais=[(D("2020-06-30"), 175.6e6), (D("2019-12-31"), 87.8e6)]) == dobro
+    assert f(fl=tot, totais=[(D("2020-06-30"), 119e6)]) == [(dia, "ON", 31.2e6, prova)]
+    assert f(fl=[(dia, "ON", 31.2e6, prova)] + tot, totais=[(D("2020-06-30"), 119e6)]) == [(dia, "ON", 31.2e6, prova)]
+    assert f(totais=[(dia, 54e6)]) == fl                                                       # menor que o capital: é o FRE que escreveu só o aumento
     assert f(fl=[(D("2020-01-31"), "PN", 54e6, D("2020-06-11"))]) == [] and f(fl=[(D("2020-01-31"), "ON", 4e5, D("2020-06-11"))]) == []
 
 

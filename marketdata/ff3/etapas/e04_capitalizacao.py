@@ -338,19 +338,29 @@ def razao_movimento_sem_documento(especies):
     return max(depois / antes, antes / depois)
 
 
-def aumentos_fora_do_quadro_da_ancora(anc, fl, esp, d, a, curados, atos, q_anterior):
+def aumentos_fora_do_quadro_da_ancora(anc, fl, esp, d, a, curados, atos, q_anterior, totais=()):
     """chave ANCORA_COM_QUADRO_ANTERIOR (alertas da _r47: 020362 01 a 05/2020, 023248 01/2020, 025895 07/2021): o FRE é datado pela entrega, e o motor só vê movimentos
     depois dessa data. Se o quadro 17.1 foi aprovado antes de um aumento ou redução e repete a quantidade do documento anterior, a âncora não o inclui; e, enquanto só um FRE
     futuro o registra, QUADRO_ANTES_DO_FLUXO ainda não age (depende da mesma prova). O movimento volta a contar como não comprovado.
     anc: âncora da linha; fl: fluxos (data, espécie, delta, comprovado_em); curados: datas dos fluxos com documento curado (regra própria); atos: datas dos eventos e
     conversões da espécie; q_anterior(antes_de): quantidade do último documento conhecido em a com referência antes da data, levada até a âncora, ou None.
-    Não conta o movimento do tamanho da própria quantidade (2%): é o total de ações no campo do aumento, antes ou depois dele (012319; 008087 11/2016, 1,7%). Com evento ou conversão entre o quadro e a
-    entrega a base do número é incerta, e nada muda. Devolve os fluxos."""
+    totais: [(referência, quantidade)] dos documentos não descartados. O "aumento" não menor que a quantidade e igual (0,5%) à de um documento de referência na data dele ou
+    depois é o total de ações no campo do aumento: conta só a diferença, uma vez (007811 12/2014: 240.928.258, com 63.157.895 em outra linha; 012319: diferença zero). O
+    aumento que dobra o capital não cai nisso, porque o total seguinte é a soma. Com evento ou conversão entre o quadro e a entrega a base do número é incerta, e nada muda.
+    Devolve os fluxos."""
     au_, q_ = anc.get("aut_17_1"), anc["q"]
     if anc.get("tipo") != "FRE" or au_ is None or not q_ or q_ <= 0:
         return []
-    out = [f_ for f_ in fl if f_[1] == esp and au_ < f_[0] <= min(anc["ref"], d) and (f_[3] is None or f_[3] > a) and f_[0] not in curados
-           and abs(f_[2]) > 0.005 * q_ and abs(abs(f_[2]) / q_ - 1) > 0.02]
+    out = [f_ for f_ in fl if f_[1] == esp and au_ < f_[0] <= min(anc["ref"], d) and (f_[3] is None or f_[3] > a) and f_[0] not in curados]
+    e_total = [f_[2] >= 0.995 * q_ and any(t_ >= f_[0] and x_ and abs(f_[2] / x_ - 1) <= 0.005 for (t_, x_) in totais) for f_ in out]
+    outros = [f_ for f_, e_ in zip(out, e_total) if not e_]
+    vistos = set()
+    for f_ in (f_ for f_, e_ in zip(out, e_total) if e_):
+        dif_ = f_[2] - q_
+        if f_[0] not in vistos and not any(o_[0] == f_[0] and abs(o_[2] - dif_) <= 0.01 * abs(dif_) for o_ in outros):
+            outros.append((f_[0], esp, dif_, f_[3]))
+            vistos.add(f_[0])
+    out = [f_ for f_ in outros if abs(f_[2]) > 0.005 * q_]
     if not out or any(au_ < t_ <= anc["ref"] for t_ in atos):
         return []
     q_ant = q_anterior(min(f_[0] for f_ in out))
@@ -1550,7 +1560,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                             return None if inf_q["indeterminado"] else sum(st_q.values())
                         cur_ = {t_ for (e_, t0_), h_ in homol.get(ent, {}).items() if e_ == esp for t_ in (t0_, h_)} if _cm0.FLUXOS_CURADOS is not None else set()
                         atos_ = [e_[0] for e_ in em.ev if MQ.especie_da_classe(e_[1]) == esp] + [c_[0] for c_ in em.cv if esp in (MQ.especie_da_classe(c_[1]), MQ.especie_da_classe(c_[2]))]
-                        fora_q = aumentos_fora_do_quadro_da_ancora(anc, em_q.fl, esp, d, a, cur_, atos_, q_anterior_)
+                        fora_q = aumentos_fora_do_quadro_da_ancora(anc, em_q.fl, esp, d, a, cur_, atos_, q_anterior_,
+                                                                   [(x["ref"], x["q"]) for x in docs if not x["descartado"]])
                         row[f"aumento_fora_do_quadro_da_ancora_{esp}"] = sum(f_[2] for f_ in fora_q) if fora_q else None
                         if fora_q:
                             info["nao_comprovados"] += [(f_[0], "fluxo", esp, f_[2], f_[3]) for f_ in fora_q]
