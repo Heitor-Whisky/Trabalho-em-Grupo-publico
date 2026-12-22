@@ -946,6 +946,8 @@ def test_e04_tesouraria_sem_o_cancelado(tmp_path, monkeypatch):
     # ato maior que a queda: a companhia emitiu ações no meio (020931 2013-10), e sai da tesouraria a quantidade do ato, se já entregue e se cabe nela
     assert regra(960e6, 50e6, [ato(45e6)]) == (5e6, "ato")
     assert regra(960e6, 50e6, [ato(45e6, entrega="2021-06-10")]) == regra(960e6, 50e6, [ato(60e6)]) == (None, "sem_ato")
+    # soma de dois atos (014460, 016101): só vale igual à queda; com só o primeiro cancelamento nas emitidas, tiraria demais
+    assert regra(960e6, 50e6, [ato(45e6, doc_="1;2")]) == (None, "sem_ato") and regra(960e6, 50e6, [ato(40e6, doc_="1;2")]) == (10e6, "1;2")
     # ato menor que a queda não a explica
     assert regra(960e6, 50e6, [ato(35e6)]) == (None, "sem_ato")
     # sem ato, ou com o ato de outra posição de tesouraria: fica como está, com a marca

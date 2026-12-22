@@ -259,7 +259,8 @@ def tesouraria_sem_o_cancelado(em, esp, q_linha, anc, ta, emit_docs, curados, a,
     posição seguinte não prova nada, porque a recompra repõe parte do saldo. O cancelamento vem do ato ou do FRE lido (curados, por companhia e espécie, sobre a mesma
     referência de ta), levado à base de d. Se é igual à queda das emitidas a 0,5%, a tesouraria perde a queda. Se é maior que ela, cabe na tesouraria e o ato já foi
     entregue em a, a companhia também emitiu ações no meio (020931: cancelou 5.230.532, e as emitidas caem 2.601.154 no mês seguinte): perde a quantidade do ato. Se é
-    menor, não explica a queda. A tesouraria nunca fica negativa.
+    menor, não explica a queda. Soma de atos (documentos separados por ";") só vale igual à queda: na linha em que só o primeiro ato já saiu das emitidas, a soma tiraria
+    demais (revisão do PR 136, B1). A tesouraria nunca fica negativa.
     curados: [{"ref": referência da tesouraria, "q": quantidade na base dessa referência, "doc", "entrega"}].
     Devolve (tesouraria na base de ta, curado), (None, None) se não há o que corrigir, ou (None, "sem_ato") quando a queda cabe na tesouraria e nenhum curado a explica."""
     def_ = defasagem_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, a, d)
@@ -275,7 +276,7 @@ def tesouraria_sem_o_cancelado(em, esp, q_linha, anc, ta, emit_docs, curados, a,
             continue
         if abs(q_ / -dif_ - 1) <= FOLGA_CANCELADO:
             cand_.append((0, abs(q_ / -dif_ - 1), c_["entrega"], c_["doc"], -dif_, c_))
-        elif -dif_ < q_ <= t_ * (1 + DELTA_MIN_SERIE) and c_["entrega"] <= a:
+        elif -dif_ < q_ <= t_ * (1 + DELTA_MIN_SERIE) and c_["entrega"] <= a and ";" not in c_["doc"]:
             cand_.append((1, q_ / -dif_ - 1, c_["entrega"], c_["doc"], q_, c_))
     if not cand_:
         return None, "sem_ato"
