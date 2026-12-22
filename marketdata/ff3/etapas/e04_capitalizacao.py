@@ -161,6 +161,15 @@ def descartadas_com_prova(docs, provas):
     return [{**x, "descartado": False, "_prova": provas[str(x["doc_id"])]} for x in docs if str(x["doc_id"]) in provas and str(x.get("evid_excl") or "").startswith("documental_")]
 
 
+def prova_da_tesouraria_descartada(ta, docs, provas, a, d):
+    """marketdata ("descartes_curados", só o campo tesouraria): data da prova quando a linha de data de informação a deixa de usar, por prova ainda não entregue, a
+    tesouraria de um documento já entregue; senão None. O documento segue em docs pelas emitidas e conta se a seleção o põe à frente da posição usada (ta) ou se não há
+    outra posição. provas: {doc_id: data da prova} da companhia e espécie."""
+    fora = [{**x, "descartado": False, "_prova": provas[str(x["doc_id"])]} for x in docs if str(x["doc_id"]) in provas and x["pub"] <= a < provas[str(x["doc_id"])]]
+    esc = escolher(fora + ([ta] if ta is not None else []), a, d) if fora else None
+    return esc["_prova"] if esc is not None and "_prova" in esc else None
+
+
 LIMITE_MOVIMENTO_SEM_DOCUMENTO = 0.20          # chave MOVIMENTO_SEM_DOCUMENTO_NA (cartão do pesquisador de 21/12/2026 23:18 UTC, "NA se mudar mais de 20%")
 
 
@@ -576,10 +585,10 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     CONF_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_confirmacao"], str(r_["doc_id"])))
         # revisão do PR 128 (M1): versões do FRE do RAD tiradas pela DISTRIBUICAO_NO_RAD com o balanço que confirma a distribuição entregue depois do FRE; entre as
         # duas entregas a versão fica fora (registro da principal, como no FRE desmentido: "Fora também antes, com a data") e a linha que a usaria leva a data da prova
-        DESC_P = {}                                     # marketdata: descartes curados, {(companhia, espécie): {doc_id: data da prova}}
+        DESC_P, DESC_T = {}, {}                         # marketdata: descartes curados, {(companhia, espécie): {doc_id: data da prova}}; DESC_T, só a tesouraria
         if CONTEMP and _cm0.DESCARTES_CURADOS is not None:
             for r_ in E.ler_csv(_cm0.DESCARTES_CURADOS, infer_schema_length=0).iter_rows(named=True):
-                DESC_P.setdefault((r_["company_id"], r_["especie"]), {})[r_["doc_id"]] = date.fromisoformat(r_["evidencia_disponivel_desde"])
+                (DESC_P if "emitidas" in r_["campos"] else DESC_T).setdefault((r_["company_id"], r_["especie"]), {})[r_["doc_id"]] = date.fromisoformat(r_["evidencia_disponivel_desde"])
         LEIT_P = {}                                     # marketdata: leituras corrigidas, {(companhia, espécie, doc_id): data da prova}
         if CONTEMP and _cm0.LEITURAS_CURADAS is not None:
             for r_ in E.ler_csv(_cm0.LEITURAS_CURADAS, infer_schema_length=0).iter_rows(named=True):
@@ -1596,6 +1605,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                 dp_ = max(x_ for x_ in (cur_["entrega"], row.get(f"tesouraria_data_prova_{esp}")) if x_ is not None)
                                 row[f"tesouraria_data_prova_{esp}"], row[f"tesouraria_prova_posterior_{esp}"] = dp_, a < dp_
                                 ta = dict(ta, q=q_tc_)
+                    if (ent, esp) in DESC_T and anc["tipo"] != "SUCESSAO" and (pv_ := prova_da_tesouraria_descartada(ta, docs, DESC_T[(ent, esp)], a, d)) is not None:
+                        DESC_HIT.add(pv_)
                     if anc["tipo"] == "SUCESSAO":
                         TES[esp] = {c: 0.0 for c in Q[esp]}
                         ta = None
