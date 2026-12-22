@@ -250,6 +250,8 @@ def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, ant
       04/2021: FRE entregue em 28/04 com o quadro de fevereiro, e a ata de 27/04 vai de 70.675.680 para 111.079.720);
     - sem o total no ato e sem nenhuma quantidade anterior da espécie, decide a data do quadro 17.1 da âncora (quadro; só FRE): de antes do aumento, sem evento da espécie
       entre as duas datas, o quadro não o traz, e ele se soma (025208, PN de 10/2020: FRE de 23/10 com o quadro de 13/08, e a ata de 22/10 emite 19.718.000);
+    - âncora igual ao total de depois escrito no ato (0,5%): já o inclui, mesmo igual ao documento anterior, que pode ter data de antes do aumento e entrega de depois, com
+      o capital novo (025500, DFP de 12/2020 entregue depois da oferta de 02/2021; 011258, DFP de 12/2017 entregue depois da homologação de 11/01/2018);
     - com conversão curada entre a homologação e a âncora (sem_conversao: os pares de anteriores sem ela), o quadro que só bate sem a conversão, com ou sem o aumento, é de
       antes dela; vale o total escrito no ato levado até a âncora, com a conversão (015458, FRE de 2017 e 2018).
     Devolve (fluxos, quantidade a somar à âncora, em_duvida)."""
@@ -290,6 +292,8 @@ def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, q_ancora, ant
             if soma_q > 0.01 * q_ancora and next(iter(anteriores(fl, fl, de_)), None) is None:
                 voltou = any(q_ and abs(q_ / (q_ancora + soma_q) - 1) <= 0.005 for q_ in (q_no_meio(h_) if q_no_meio is not None else []))
                 return (fl, 0.0, True) if voltou else (fl, soma_q, False)
+        if ja_ is False and tot_ and abs(q_ancora / tot_ - 1) <= 0.005:
+            return fl, 0.0, False
         if ja_ is False:
             if tot_ and tot_ >= 0.995 * (q_ancora + soma_):
                 return fl, tot_ - q_ancora, False
@@ -1705,17 +1709,20 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         ISENTO[esp] = []
                         DESM[esp] = quantidade_desmentida_depois(docs, anc, sum(st.values()), d, a, levar_ate_d_, ISENTO[esp])
                     if CONTEMP and _cm0.ANCORA_COM_QUADRO_ANTERIOR:
+                        # o fluxo provado por ato da época ainda sem a data das ações (fluxos_v24) também não está no quadro antigo: até o FRE que o registra, não comprovado
+                        # (revisão do PR 145, A2: 011312 04/2014, 021040 10/2019). A quantidade anterior também vem sem ele: com ele, a âncora que já o inclui pareceria
+                        # repetir o quadro de antes (024783, 01 a 04/2020: 865 milhões mais a incorporação de 03/01/2020 dão os 1.187 milhões da âncora)
+                        fl_fre = [(t_, e_, q_, PROVA_NO_FRE.get((ent, e_, t_, q_), p_)) for (t_, e_, q_, p_) in em_q.fl]
+                        em_fre = MQ.Empresa(em_q.ev, fl_fre, em_q.cv, em_q.ac, em_q.cd)
+
                         def q_anterior_(antes_de):
                             x_ = escolher([x for x in docs if x["ref"] < antes_de], a, d)
                             if x_ is None or not x_["q"]:
                                 return None
-                            st_q, inf_q = MQ.projetar(em_q, esp, x_["q"], x_["ref"], anc["ref"], a, "emit", transf_e, prova=a)
+                            st_q, inf_q = MQ.projetar(em_fre, esp, x_["q"], x_["ref"], anc["ref"], a, "emit", transf_e, prova=a)
                             return None if inf_q["indeterminado"] else sum(st_q.values())
                         cur_ = {t_ for (e_, t0_), h_ in homol.get(ent, {}).items() if e_ == esp for t_ in (t0_, h_)} if _cm0.FLUXOS_CURADOS is not None else set()
                         atos_ = [e_[0] for e_ in em.ev if MQ.especie_da_classe(e_[1]) == esp] + [c_[0] for c_ in em.cv if esp in (MQ.especie_da_classe(c_[1]), MQ.especie_da_classe(c_[2]))]
-                        # o fluxo provado por ato da época ainda sem a data das ações (fluxos_v24) também não está no quadro antigo: até o FRE que o registra, não comprovado
-                        # (revisão do PR 145, A2: 011312 04/2014, 021040 10/2019)
-                        fl_fre = [(t_, e_, q_, PROVA_NO_FRE.get((ent, e_, t_, q_), p_)) for (t_, e_, q_, p_) in em_q.fl]
                         fora_q = aumentos_fora_do_quadro_da_ancora(anc, fl_fre, esp, d, a, cur_, atos_, q_anterior_,
                                                                    [(x.get("aut_17_1") or x["ref"], x["q"]) for x in docs if not x["descartado"] and x["doc_id"] != anc["doc_id"]])
                         row[f"aumento_fora_do_quadro_da_ancora_{esp}"] = sum(f_[2] for f_ in fora_q) if fora_q else None

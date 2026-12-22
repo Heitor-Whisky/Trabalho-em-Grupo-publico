@@ -1753,6 +1753,9 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     assert confere("2014-09-15", 100.0, meio=(140.0,), total=140.0) == (fre, 40.0, False)
     assert confere("2014-09-15", 100.0, delta=100.0, total=200.0) == (fre, 100.0, False) and confere("2014-09-15", 100.0, delta=100.0, total=150.0) == (fre, 0.0, True)
     assert confere("2014-09-15", 100.0, total=180.0) == (fre, 80.0, False)            # o quadro também não trazia o aumento anterior (012319 em 2017)
+    # âncora igual ao total do ato já inclui o aumento, mesmo igual ao documento anterior entregue depois da homologação com o capital novo (_r50: 025500, 011258)
+    antes_novo = (("2014-05-30", 140.0),)
+    assert confere("2014-09-15", 140.0, docs=antes_novo) == (fre, 40.0, False) and confere("2014-09-15", 140.0, docs=antes_novo, total=140.0) == fica
     # sem documento anterior, o próprio ato decide: âncora igual ao total menos o aumento é o quadro de antes (025704); outra quantidade não decide
     assert confere("2014-06-24", 100.0, docs=(), total=140.0) == (fre, 40.0, False) and confere("2014-06-24", 140.0, docs=(), total=140.0) == fica
     assert confere("2014-06-24", 110.0, docs=(), total=140.0) == fica and confere("2014-06-24", 100.0, docs=()) == fica
