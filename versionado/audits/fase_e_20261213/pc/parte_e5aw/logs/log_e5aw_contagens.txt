@@ -1,0 +1,37 @@
+a) só na _r52: [] | só na _e5aw: ['acoes_docs_livrados_triagem.parquet']
+e) livrados: pares documento-espécie 14 | documentos 13 | final 6 | primeira 12 | nas duas 5 | só na final [('BR_CVM_080152', 'ITR', '115867', '2')] | para leitura 9
+
+b) estado final _r52 dos livrados só na primeira passada
+| company_id    | especie | tipo_doc | doc_id | versao | data_ref_efetiva | emitidas    | descartado_por_inconsistencia | evidencia_exclusao                               |
+|---------------|---------|----------|--------|--------|------------------|-------------|-------------------------------|--------------------------------------------------|
+| BR_CVM_011215 | ON      | FRE      | 105171 | 1      | 2021-05-31       | 18089.0     | false                         | nenhuma                                          |
+| BR_CVM_011215 | PN      | FRE      | 105171 | 1      | 2021-05-31       | 102590.0    | false                         | nenhuma                                          |
+| BR_CVM_016306 | ON      | ITR      | 141256 | 1      | 2024-06-30       | 2e8         | true                          | interna_quantidade_impossivel_contra_fre         |
+| BR_CVM_020648 | ON      | FRE      | 115478 | 10     | 2022-05-17       | 9.516732e6  | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+| BR_CVM_025399 | ON      | FRE      | 146843 | 5      | 2025-05-06       | 2.3866233e8 | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+| BR_CVM_027650 | ON      | FRE      | 156248 | 19     | 2026-04-16       | 1.017115e7  | false                         | nenhuma                                          |
+| BR_CVM_080152 | PN      | FRE      | 116436 | 1      | 2022-05-31       | 2.814667e6  | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+| BR_CVM_080152 | PN      | FRE      | 148438 | 1      | 2025-05-29       | 2.814667e6  | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+
+b) estado final _e5aw dos livrados só na primeira passada
+| company_id    | especie | tipo_doc | doc_id | versao | data_ref_efetiva | emitidas    | descartado_por_inconsistencia | evidencia_exclusao                               |
+|---------------|---------|----------|--------|--------|------------------|-------------|-------------------------------|--------------------------------------------------|
+| BR_CVM_011215 | ON      | FRE      | 105171 | 1      | 2021-05-31       | 18089.0     | false                         | nenhuma                                          |
+| BR_CVM_011215 | PN      | FRE      | 105171 | 1      | 2021-05-31       | 102590.0    | false                         | nenhuma                                          |
+| BR_CVM_016306 | ON      | ITR      | 141256 | 1      | 2024-06-30       | 2e8         | true                          | interna_quantidade_impossivel_contra_fre         |
+| BR_CVM_020648 | ON      | FRE      | 115478 | 10     | 2022-05-17       | 9.516732e6  | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+| BR_CVM_025399 | ON      | FRE      | 146843 | 5      | 2025-05-06       | 2.3866233e8 | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+| BR_CVM_027650 | ON      | FRE      | 156248 | 19     | 2026-04-16       | 1.017115e7  | false                         | nenhuma                                          |
+| BR_CVM_080152 | PN      | FRE      | 116436 | 1      | 2022-05-31       | 2.814667e6  | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+| BR_CVM_080152 | PN      | FRE      | 148438 | 1      | 2025-05-29       | 2.814667e6  | true                          | posterior_fre_desmentido_pelo_itr_dfp_seguint... |
+
+c) acoes_docs_emitidas_temporal: descartados pela triagem na _e5aw e não descartados na _r52: 1
+| company_id    | especie | tipo_doc | doc_id | versao | estado_desde | d_b  | e_b       | d_a  | e_a  |
+|---------------|---------|----------|--------|--------|--------------|------|-----------|------|------|
+| BR_CVM_025720 | ON      | ITR      | 143987 | 1      | 2025-04-30   | true | posterior | null | null |
+   e o contrário (descartados pela triagem na _r52 e não na _e5aw): 6 [('BR_CVM_016705', 'PN', 'ITR', '130588', 1), ('BR_CVM_025160', 'ON', 'ITR', '159285', 1), ('BR_CVM_025720', 'ON', 'ITR', '143987', 1), ('BR_CVM_027057', 'ON', 'ITR', '141447', 1), ('BR_CVM_027626', 'ON', 'FRE', '145130', 6), ('BR_CVM_080152', 'PN', 'ITR', '115867', 2)]
+
+c) acoes_docs_emitidas: descartados pela triagem na _e5aw e não descartados na _r52: 0
+   e o contrário (descartados pela triagem na _r52 e não na _e5aw): 2 [('BR_CVM_016705', 'PN', 'ITR', '130588', 1), ('BR_CVM_027057', 'ON', 'ITR', '141447', 1)]
+
+d) reconciliacao_quantidades, diferenças por companhia e lado: [('BR_CVM_011215', 'so_e5aw', 4), ('BR_CVM_011215', 'so_r52', 10), ('BR_CVM_016705', 'so_e5aw', 1), ('BR_CVM_016705', 'so_r52', 1), ('BR_CVM_027057', 'so_e5aw', 2), ('BR_CVM_027057', 'so_r52', 1)]
