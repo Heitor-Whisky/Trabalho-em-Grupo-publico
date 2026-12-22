@@ -1293,7 +1293,9 @@ def validar_estruturais(est: dict) -> dict:
     company_id, documento, sha256 (um ou mais, separados por |) e motivo; regra com tipo classe_a_somar ou escala_classe. Uma entrada por companhia.
     entrega (AAAA-MM-DD, opcional no mês novo e obrigatória na base inteira): a entrega do documento mais antigo que prova a estrutura; na base
     inteira, a entrada só vale nas linhas cuja data de conhecimento a é igual ou posterior a ela (sem informação do futuro). fim (opcional): a
-    entrega do documento que encerra a estrutura (a conversão das PN da Azul, por exemplo); a entrada não vale nas linhas com a igual ou posterior.
+    entrega do documento que encerra a estrutura (a conversão das PN da Azul, por exemplo); a entrada não vale nas linhas com a igual ou posterior
+    (na dezembro_formacao, com d igual ou posterior). vigencia (opcional): desde quando a estrutura existe, pelo documento; vale nas linhas com d
+    igual ou posterior a ela, além de a >= entrega.
     Os tipos direitos_economicos, classes_pela_unit e classe_pela_unit (decisão de 08/12/2026) vêm das camadas v12.3 e v12.4."""
     if set(est) - {"id", "data", "decisao", "nota", "regras", "pendentes"} or not {"regras", "pendentes"} <= set(est):
         raise SystemExit(f"{ESTRUTURAIS}: as listas são regras e pendentes")
@@ -1310,13 +1312,15 @@ def validar_estruturais(est: dict) -> dict:
             vistos.add(cid)
             if "entrega" in e and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e["entrega"] or "")):
                 raise SystemExit(f"{ESTRUTURAIS}, {lista}: {cid} com entrega fora do formato AAAA-MM-DD")
-            for campo in ("entrega", "fim"):
+            for campo in ("entrega", "fim", "vigencia"):
                 if campo in e and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e[campo] or "")):
                     raise SystemExit(f"{ESTRUTURAIS}, {lista}: {cid} com {campo} fora do formato AAAA-MM-DD")
                 if campo in e:
                     date.fromisoformat(e[campo])
             if "fim" in e and ("entrega" not in e or e["fim"] <= e["entrega"]):
                 raise SystemExit(f"{ESTRUTURAIS}, {lista}: {cid} com fim sem entrega ou não posterior a ela")
+            if "vigencia" in e and ("entrega" not in e or ("fim" in e and e["fim"] <= e["vigencia"])):
+                raise SystemExit(f"{ESTRUTURAIS}, {lista}: {cid} com vigencia sem entrega ou não anterior ao fim")
             if lista == "pendentes" and not str(e.get("causa") or "").strip():
                 raise SystemExit(f"{ESTRUTURAIS}, pendentes: {cid} sem causa")
             if lista == "regras":
@@ -1340,13 +1344,15 @@ def _me_classe(r: dict, classe: str, preco: float) -> float:
     return v if v is not None else (_num(r.get("q_" + classe)) or 0.0) * preco
 
 
-def _data_da_estrutura(r: dict, e: dict) -> date:
-    """A data da linha que se compara com entrega e fim: a (conhecimento) na linha mensal, na pendente e nos TIPOS_COM_ESTRUTURA_NA_LINHA; d (preço e
-    quantidade) na linha dezembro_formacao dos outros tipos."""
+def _vigencia(r: dict, e: dict) -> Optional[date]:
+    """A partir de que data a estrutura vale na linha, comparada com d (preço e quantidade): o campo vigencia da entrada, em qualquer linha; sem ele,
+    a entrega, só na dezembro_formacao dos tipos cuja linha não mostra a estrutura. None: a linha não pede vigência."""
+    if "vigencia" in e:
+        return date.fromisoformat(e["vigencia"])
     regra = e.get("regra")
     if r.get("finalidade") == DEZEMBRO and regra is not None and regra["tipo"] not in TIPOS_COM_ESTRUTURA_NA_LINHA:
-        return r["d"]
-    return r["a"]
+        return date.fromisoformat(e["entrega"])
+    return None
 
 
 def _estrutura_unit(r: dict, e: dict, precos: Optional[dict]):
@@ -1392,8 +1398,15 @@ def _estrutura(r: dict, e: dict, precos: Optional[dict] = None):
     o documento da regra provou. A linha sem documento de quantidade e sem valor fica como está (None, None). Fica NA com causa: a linha sem valor-base
     (linha_sem_valor) e a classe sem preço, com preço não positivo ou estimado (classe_sem_preco), nos dois tipos."""
     regra, cid, me = e["regra"], e["company_id"], _num(r["me_documental"])
-    if "fim" in e and _data_da_estrutura(r, e) >= date.fromisoformat(e["fim"]):
-        return None, None  # a estrutura terminou com o documento de fim
+    if "fim" in e and r["a"] >= date.fromisoformat(e["fim"]):
+        if r.get("finalidade") != DEZEMBRO or r["d"] >= date.fromisoformat(e["fim"]):
+            return None, None  # a estrutura terminou com o documento de fim
+        if regra["tipo"] in TIPOS_COM_ESTRUTURA_NA_LINHA:
+            # o fim chegou entre d e a: a quantidade é de dezembro, mas o documento lido pode já ser o que a traz certa; vale o que a linha mostra
+            try:
+                return _estrutura(r, {k: v for k, v in e.items() if k != "fim"}, precos)
+            except SystemExit:
+                return None, None
     if regra["tipo"] in TIPOS_COM_UNIT:
         return _estrutura_unit(r, e, precos)
     if regra["tipo"] == "direitos_economicos":
@@ -2194,7 +2207,7 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
 #      já traz a correção e a linha só é listada (erro_provado_ja_na_base); um terceiro valor, ou a companhia e o mês fora da base, é divergência:
 #      a execução grava a lista ao lado da saída e para (ERRO_PROVADO_DIVERGENTE). A linha de mês depois do fim da base ainda não se aplica;
 #   2. estrutura (D3, estruturais.json), nas linhas mensais e dezembro_formacao sem erro provado e com a >= entrega do documento que prova a
-#      estrutura (o campo entrega, obrigatório aqui; na dezembro_formacao, ver _data_da_estrutura); antes dela, a linha que já mostra a estrutura vai para a curadoria (estrutura_antes_da_prova), sem mudar valor;
+#      estrutura (o campo entrega, obrigatório aqui; na dezembro_formacao, ver _vigencia); antes dela, a linha que já mostra a estrutura vai para a curadoria (estrutura_antes_da_prova), sem mudar valor;
 #   3. B (D6, ESCOPO_B fixo), o recuo pelo FRE nas linhas mensais ainda vazias dos meses de ESCOPO_B, com os FREs lidos de 03/12/2026;
 #   4. C (D7, com as fontes da etapa 5 em todos os meses: resolve a errata da D8), nas linhas com valor: as duas razões acima de LIMITE_C ficam NA;
 #      uma linha já decidida em 1 a 3 que C reprovaria para a execução (vai à curadoria).
@@ -2282,8 +2295,8 @@ def dezembro_herda_mensal(tabela: pl.DataFrame, erro_provado: pl.DataFrame, ja_d
 
 def estruturais_base_inteira(tabela: pl.DataFrame, estruturais: dict, decididas: set, precos: Optional[dict] = None):
     """As correções de estrutura e as pendentes (passo 2) em todos os meses, nas linhas mensais e nas dezembro_formacao: cada entrada só vale nas
-    linhas com a >= entrega (o documento que a prova já estava entregue); na dezembro_formacao, a estrutura que a linha não mostra tem ainda de estar
-    em vigor em d (_data_da_estrutura). decididas: as chaves KEY (com a finalidade) que o erro provado já decidiu. Devolve (fix, antes_da_prova): as decisões e as linhas de companhia com regra anteriores à entrega cuja linha
+    linhas com a >= entrega (o documento que a prova já estava entregue); a estrutura tem ainda de estar em vigor em d, quando a linha não a
+    mostra ou a entrada diz a vigencia (_vigencia). decididas: as chaves KEY (com a finalidade) que o erro provado já decidiu. Devolve (fix, antes_da_prova): as decisões e as linhas de companhia com regra anteriores à entrega cuja linha
     já mostra a estrutura (a classe fora do conjunto com quantidade, na classe_a_somar; a quantidade lida, na escala_classe), que vão à curadoria."""
     rows, antes = [], []
     linhas = tabela.filter(pl.col("finalidade").is_in(["mensal", DEZEMBRO]))
@@ -2296,14 +2309,18 @@ def estruturais_base_inteira(tabela: pl.DataFrame, estruturais: dict, decididas:
             for r in linhas.filter(pl.col("company_id") == e["company_id"]).sort("finalidade", "ano_mes", descending=[True, False]).iter_rows(named=True):
                 if tuple(r[k] for k in KEY) in decididas:
                     continue
-                if _data_da_estrutura(r, e) < entrega:  # sem prova em a: a linha que a regra mudaria só vai à curadoria
-                    if e.get("regra") is not None and r["me_documental"] is not None:
+                vigencia = _vigencia(r, e)
+                if vigencia is not None and r["d"] < vigencia and "vigencia" in e:
+                    continue  # o documento diz que a estrutura ainda não existia em d
+                sem_vigencia = r["a"] >= entrega and vigencia is not None and r["d"] < vigencia
+                if r["a"] < entrega or sem_vigencia:  # sem prova: a linha que a regra mudaria só vai à curadoria, também a sem valor
+                    if e.get("regra") is not None:
                         try:
                             depois, causa = _estrutura(r, e, precos)
                         except SystemExit:  # a linha não mostra a estrutura
                             depois, causa = None, None
                         if causa and depois is not None:
-                            antes.append({k: r[k] for k in KEY} | {"me_documental": r["me_documental"], "caso": "estrutura_antes_da_prova",
+                            antes.append({k: r[k] for k in KEY} | {"me_documental": r["me_documental"], "caso": "estrutura_sem_vigencia_provada" if sem_vigencia else "estrutura_antes_da_prova",
                                                                   "entrega_da_prova": entrega})
                     continue
                 if lista == "regras":

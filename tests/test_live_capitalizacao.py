@@ -1538,12 +1538,28 @@ def test_a_estrutura_vale_na_dezembro_formacao_pela_data_que_a_linha_prova():
     fix, antes = cap.estruturais_base_inteira(t, {"regras": [e], "pendentes": []}, set())
     # 2019-12 (a depois da entrega, d antes) só aponta; 2021-12 (d antes do fim, a depois) ainda vale; 2022-12 depois do fim
     assert fix.select("ano_mes", "finalidade", "@depois").rows() == [("2020-12", "mensal", 45.0), ("2020-12", cap.DEZEMBRO, 45.0), ("2021-12", cap.DEZEMBRO, 45.0)]
-    assert antes.select("ano_mes", "finalidade").rows() == [("2019-12", cap.DEZEMBRO)]
+    assert antes.select("ano_mes", "finalidade", "caso").rows() == [("2019-12", cap.DEZEMBRO, "estrutura_sem_vigencia_provada")]
+    # vigencia (revisão do PR 146, M2): a estrutura já existia em dezembro e a prova só chegou em março
+    fix, antes = cap.estruturais_base_inteira(t, {"regras": [e | {"vigencia": "2019-05-01"}], "pendentes": []}, set())
+    assert fix["ano_mes"].to_list() == ["2020-12", "2019-12", "2020-12", "2021-12"] and antes.height == 0
+    with pytest.raises(SystemExit, match="vigencia sem entrega"):
+        cap.validar_estruturais({"regras": [e | {"vigencia": "2022-03-01"}], "pendentes": []})
+    # a unit sem valor na linha também vai à curadoria quando a vigência não está provada
+    unit = e | {"entrega": "2020-03-23", "regra": REGRAS_V12["BR_CVM_020257"]}
+    u = pl.DataFrame([dez(2019, None, q_ON=2.0, q_PN=1.0, p_ON=None, p_PN=None, estimada_ON=True, estimada_PN=True)])
+    fix, antes = cap.estruturais_base_inteira(u, {"regras": [unit], "pendentes": []}, set(), {("TAEE11", date(2019, 12, 30)): 30.0})
+    assert fix.height == 0 and antes["caso"].to_list() == ["estrutura_sem_vigencia_provada"]
     fix, _ = cap.estruturais_base_inteira(t, {"regras": [e], "pendentes": []}, {(CID, "2020-12", "mensal")})  # a prova da mensal não segura a de dezembro
     assert fix["finalidade"].to_list() == [cap.DEZEMBRO] * 2
     soma = dict(classe_pn_fora_do_conjunto=200.0, q_PN=0.0, q_PNA=0.0, p_PN=2.0, doc_PN="9", tipo_doc_PN="FRE", pub_PN=date(2020, 3, 1))
     fix, _ = cap.estruturais_base_inteira(_mt(dez(2019, 100.0, **soma)), {"regras": [SCHULZ | {"entrega": "2020-04-04"}], "pendentes": []}, set())
     assert fix.select("ano_mes", "@depois").rows() == [("2019-12", 500.0)]
+    # fim entre d e a (M1): vale a estrutura que a linha ainda mostra; se o documento lido já traz a classe no lugar certo, a linha fica como está
+    com_fim = {"regras": [SCHULZ | {"entrega": "2013-04-04", "fim": "2020-03-15"}], "pendentes": []}
+    fix, _ = cap.estruturais_base_inteira(_mt(dez(2019, 100.0, **soma)), com_fim, set())
+    assert fix["@depois"].to_list() == [500.0]
+    certo = soma | dict(classe_pn_fora_do_conjunto=None, q_PN=200.0)
+    assert cap.estruturais_base_inteira(_mt(dez(2019, 500.0, **certo)), com_fim, set())[0].height == 0
 
 
 def test_direitos_economicos_param_se_a_classe_ganha_preco_proprio_e_terminam_no_fim():
