@@ -131,6 +131,8 @@ TESOURARIA_ITEM_15_1 = _RAD_DIR_CONF / "tesouraria_item_15_1.csv"          # mar
 CONVERSOES_CURADAS = Path(_CAM["conversoes_curadas"]) if _CAM.get("conversoes_curadas") else FONTES / "reorganizacoes" / "conversoes_curadas.csv"
 # marketdata: documentos da época (atas, avisos) que provam aumentos de capital registrados só em FRE posterior; sem a chave "fluxos_curados", nenhum
 FLUXOS_CURADOS = Path(_CAM["fluxos_curados"]) if _CAM.get("fluxos_curados") else None
+# marketdata: leituras de documento provadamente erradas (quadro antigo repetido, escala, outro quadro), com a data da prova; sem a chave "descartes_curados", nenhuma
+DESCARTES_CURADOS = Path(_CAM["descartes_curados"]) if _CAM.get("descartes_curados") else None
 # marketdata (fase E, E5ad): cancelamentos de ações em tesouraria seguidos de recompra, com o ato ou o FRE que os prova
 CANCELAMENTOS_CURADOS = Path(_CAM["cancelamentos_curados"]) if _CAM.get("cancelamentos_curados") else None
 # fase E (E5t/E5u, cartão do pesquisador de 20/12/2026, "Só os 10 das linhas NA"): ITR/DFP baixados do RAD para posições de tesouraria sem composição nos dados abertos
@@ -170,6 +172,7 @@ VIZINHO_COM_QUADRO_DESATUALIZADO = _R["VIZINHO_COM_QUADRO_DESATUALIZADO"]   # ma
 VERSOES_ENET_COM_17_3_DA_ULTIMA = _R["VERSOES_ENET_COM_17_3_DA_ULTIMA"]     # marketdata (012653 03/2014): versão do FRE do ENET usa o 17.3 da última versão
 DISTRIBUICAO_SEM_FLUXO_NO_MEIO = _R["DISTRIBUICAO_SEM_FLUXO_NO_MEIO"]       # marketdata (018309): balanço com aumento/redução no meio não decide a distribuição
 MOVIMENTO_SEM_DOCUMENTO_NA = _R["MOVIMENTO_SEM_DOCUMENTO_NA"]   # marketdata (018309 2013-2015): aumento só em FRE posterior e sem documento da época, acima do limite: NA
+EMITIDAS_DO_MESMO_DOCUMENTO = _R["EMITIDAS_DO_MESMO_DOCUMENTO"]   # marketdata (015458 12/2018): ON e PN do mesmo documento quando só a divisão entre elas difere
 CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_DUAS_PASSADAS", "REGRA_A_POTENCIA_BRUTA", "B2_REFERENCIA_ANTES_DA_APROVACAO",
                                     "B2_VIZINHO_CONCORDANTE", "VERSOES_RAD", "RAD_NA_PRINCIPAL", "TESOURARIA_POSICAO_MAIS_RECENTE",
                                     "FRE_DESMENTIDO_PELO_SEGUINTE", "QUADRO_ANTES_DO_FLUXO", "FRE_SO_O_AUMENTO", "TESOURARIA_BASE_DAS_EMITIDAS",
@@ -177,7 +180,7 @@ CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_
                                     "VIZINHO_COM_QUADRO_DESATUALIZADO", "VERSOES_ENET_COM_17_3_DA_ULTIMA",
                                     "TESOURARIA_ESCALA_PELOS_VIZINHOS", "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR", "TESOURARIA_NEGATIVA_PELO_MODULO",
                                     "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA", "DISTRIBUICAO_SEM_FLUXO_NO_MEIO", "TESOURARIA_VIZINHA_DISTANTE_IGUAL",
-             "TESOURARIA_DA_SERIE_DAS_EMITIDAS", "TESOURARIA_SEM_O_CANCELADO", "TESOURARIA_ITEM_15_1_CONFIRMA", "MOVIMENTO_SEM_DOCUMENTO_NA")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
+             "TESOURARIA_DA_SERIE_DAS_EMITIDAS", "TESOURARIA_SEM_O_CANCELADO", "TESOURARIA_ITEM_15_1_CONFIRMA", "MOVIMENTO_SEM_DOCUMENTO_NA", "EMITIDAS_DO_MESMO_DOCUMENTO")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
 
 
 def _na_variante(path, leitura):
