@@ -129,6 +129,11 @@ def test_montar_insumos_declara_so_o_que_o_manifesto_confirma(tmp_path, monkeypa
     assert novo["documentos_extra"][-1] == copia.as_posix() and sorted(p.name for p in (copia / "docs").iterdir()) == ["a.zip", "c.zip", "d.zip"]
     antes, depois = m.ler(ROOT / atual["insumos_declarados"]), m.ler(novo["insumos_declarados"])
     assert depois[:len(antes)] == antes and [(r["sha256"], r["bytes"]) for r in depois[len(antes):]] == [(sha(b"a"), "1"), (sha(b"c"), "1"), (sha(b"d"), "1")]
+    monkeypatch.setattr("sys.argv", base + [str(tmp_path / "copia_2a"), "--primeiros", "1", "--config", str(destino / "v2_25_pacote.json")])
+    m.main()
+    segunda = json.loads((destino / "v2_25_pacote.json").read_text("utf8"))
+    assert segunda["documentos_extra"] == novo["documentos_extra"] + [(tmp_path / "copia_2a").as_posix()]
+    assert m.ler(segunda["insumos_declarados"])[:len(depois)] == depois and len(m.ler(segunda["insumos_declarados"])) == len(depois) + 1
     monkeypatch.setattr("sys.argv", base + [str(tmp_path / "copia2")])
     with pytest.raises(SystemExit, match="sem baixar"):
         m.main()
