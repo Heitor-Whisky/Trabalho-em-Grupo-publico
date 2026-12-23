@@ -176,6 +176,8 @@ SERIE_DE_REFERENCIA_PELO_RAZAO = _R["SERIE_DE_REFERENCIA_PELO_RAZAO"]           
 PRECO_COM_EVENTO_DA_CLASSE_PN = _R["PRECO_COM_EVENTO_DA_CLASSE_PN"]                 # fase E, E5ap (e04): preço da PN com o evento registrado em outra classe de PN
 CONVERSAO_PARCIAL_DESFEITA = _R["CONVERSAO_PARCIAL_DESFEITA"]                       # fase E, revisão do PR 144 (motor do e04): conversão parcial documentada se desfaz para trás
 REAPRESENTACAO_ANTIGA_NAO_CONDENA = _R["REAPRESENTACAO_ANTIGA_NAO_CONDENA"]         # fase E, E5av (e02): na triagem, balanço antigo reapresentado não condena documento mais novo
+CLASSES_DO_CAPITAL_EMITIDO = _R["CLASSES_DO_CAPITAL_EMITIDO"]                       # marketdata (004782), e02: divisão das classes de PN sem o quadro do capital autorizado
+CLASSES_DAS_VERSOES_DO_RAD = _R["CLASSES_DAS_VERSOES_DO_RAD"]                       # marketdata (002437 10/2026), e02: divisão das classes de PN também das versões do FRE no RAD
 QUADRO_ANTES_DO_FLUXO = _R["QUADRO_ANTES_DO_FLUXO"]     # marketdata (cartão 20/12/2026 02:31 UTC): quadro 17.1 aprovado antes de aumento não o inclui
 D35_QUADRO_DEPOIS_DA_APROVACAO = _R["D35_QUADRO_DEPOIS_DA_APROVACAO"]   # marketdata (025461 2026-10): na D35, quadro 17.1 autorizado antes da aprovação do evento não vale
 C6_17_3_DO_RAD = _R["C6_17_3_DO_RAD"]                   # marketdata (011258 12/2010): C5/C6 com o 17.3 da própria versão do RAD; C6 com evento no meio
@@ -200,7 +202,7 @@ CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_
              "TESOURARIA_DA_SERIE_DAS_EMITIDAS", "TESOURARIA_SEM_O_CANCELADO", "EVENTO_DE_CLASSE_UMA_VEZ", "TESOURARIA_ITEM_15_1_CONFIRMA", "MOVIMENTO_SEM_DOCUMENTO_NA", "EMITIDAS_DO_MESMO_DOCUMENTO",
              "FRE_SO_O_AUMENTO_PELO_17_1", "FLUXO_TOTAL_APOS_O_EVENTO", "CONVERSAO_DESMENTIDA_PELO_BALANCO", "SERIE_DE_REFERENCIA_PELO_RAZAO",
              "PRECO_COM_EVENTO_DA_CLASSE_PN", "SUCESSAO_SEM_A_UNIT", "ANCORA_COM_QUADRO_ANTERIOR",
-             "QUANTIDADE_DESMENTIDA_DEPOIS", "CONVERSAO_PARCIAL_DESFEITA", "REAPRESENTACAO_ANTIGA_NAO_CONDENA")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
+             "QUANTIDADE_DESMENTIDA_DEPOIS", "CONVERSAO_PARCIAL_DESFEITA", "REAPRESENTACAO_ANTIGA_NAO_CONDENA", "CLASSES_DAS_VERSOES_DO_RAD", "CLASSES_DO_CAPITAL_EMITIDO")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
 
 
 def eventos_da_quantidade(comp):
