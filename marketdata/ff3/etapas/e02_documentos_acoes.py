@@ -1347,7 +1347,8 @@ def tesouraria_fre_curada(E):
 
 def dividir_tesouraria_fre(df, tc):
     """Troca em df (posições de tesouraria do FRE por espécie) a linha das ON que soma as duas espécies por uma linha de cada espécie; a data cuja divisão o documento não
-    traz sai. A ON lida tem de ser a do arquivo e a PN não pode ter linha positiva própria; posição dividida que falte nos documentos interrompe a rodada."""
+    traz sai. A ON lida tem de ser a do arquivo e a PN não pode ter linha positiva própria. Interrompem a rodada a posição dividida que falte nos documentos e o documento
+    fora do arquivo que traga a mesma soma, na mesma data da mesma companhia, só nas ON."""
     if not tc:
         return df
     linhas, feitas = [], set()
@@ -1366,6 +1367,9 @@ def dividir_tesouraria_fre(df, tc):
                 linhas += [{**r, "tesouraria": on}, {**r, "especie": "PN", "tesouraria": pn}]
     if sobra := sorted(k for k, v in tc.items() if v[1] is not None and k not in feitas):
         raise SystemExit(f"tesouraria_fre_curada: posição sem a leitura correspondente nos documentos: {sobra}")
+    somas = {(c, ref, v[0]) for (c, _d, ref), v in tc.items()}
+    if fora := sorted({(r["company_id"], str(r["doc_id"]), str(r["data_ref"])) for r in linhas if r["especie"] == "ON" and (r["company_id"], str(r["data_ref"]), r["tesouraria"]) in somas} - pn_):
+        raise SystemExit(f"tesouraria_fre_curada: documento fora do arquivo com a mesma soma só nas ON: {fora}")
     return pl.DataFrame(linhas, schema=df.schema)
 
 
