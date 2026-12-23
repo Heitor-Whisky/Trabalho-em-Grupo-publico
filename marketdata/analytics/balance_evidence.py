@@ -1,8 +1,8 @@
 """Duas leituras do balanço corrigidas por prova do próprio documento, cada uma por uma chave do dicionário e desligada sem ela.
 
 - ``cash_from_cash_flow``: o caixa 1.01.01 passa ao saldo final da DFC (6.05.02) quando este é maior e a diferença é a linha de aplicações 1.01.02 inteira ou
-  até três subcontas dela: são equivalentes de caixa que a companhia lançou em outra linha. Fora disso (caixa restrito, operação à venda, conta garantida) fica
-  o do balanço.
+  até três subcontas dela: aplicações que a companhia somou ao caixa na DFC. A prova não diz que a nota explicativa as chama de equivalentes de caixa (Marfrig e
+  YDUQS de 12/2019 não chamam). Fora disso (operação à venda, conta garantida), ou com caixa restrito entre as linhas da prova, fica o do balanço.
 - ``debt_from_children``: a conta-mãe da dívida (2.01.04 ou 2.02.01) que vem zerada passa à soma das contas abaixo dela, descendo até a primeira preenchida,
   quando o total do passivo do prazo (2.01 ou 2.02) só fecha com ela. As parcelas da dívida (empréstimos, debêntures, arrendamento) seguem a mesma leitura.
 
@@ -52,7 +52,7 @@ def _with(cell, value, rows, formula, policy, **evidence):
                 {"method": formula, "version": policy["version"], "source": policy["source"], "balance_value": str(cell.value), "inputs": [cell.calculation], **evidence})
 
 
-def cash_from_cash_flow(engine, cell, policy):
+def cash_from_cash_flow(engine, cell, policy, restricted_words=()):
     """``cell`` (1.01.01), or the final balance of the cash-flow statement when the short-term investments of the balance sheet explain the difference."""
     if cell.value is None:
         return cell
@@ -69,7 +69,10 @@ def cash_from_cash_flow(engine, cell, policy):
     if not parts and len(lines) <= MAX_LINES:
         disjoint = lambda rows: not any(b["account_code"].startswith(a["account_code"] + ".") for a in rows for b in rows)
         parts = [rows for n in range(1, MAX_SUM + 1) for rows in combinations(lines, n) if abs(sum(r["analytic_value"] for r in rows) - difference) <= limit and disjoint(rows)]
-    if not parts:
+    # caixa restrito numa linha da prova, abaixo dela (preenchido) ou acima: ``stocks`` só o procura abaixo de 1.01.01
+    restricted = [r["account_code"] for r in investments.values() if r["analytic_value"] != 0 and any(w in (r["account_name"] or "").casefold() for w in restricted_words)]
+    related = lambda a, b: a == b or a.startswith(b + ".") or b.startswith(a + ".")
+    if not parts or any(related(r["account_code"], code) for rows in parts for r in rows for code in restricted):
         return cell
     return _with(cell, total["analytic_value"], [total, *parts[0]], CASH, policy, investment_lines=[r["account_code"] for r in parts[0]])
 
@@ -102,7 +105,7 @@ def debt_from_children(engine, cell, code, policy):
 def apply(engine, dictionary, rules, cells):
     """The balance cells of ``AdvancedIndicators.stocks`` with the readings the dictionary turns on."""
     if enabled(dictionary, CASH):
-        cells["cash"] = cash_from_cash_flow(engine, cells["cash"], dictionary[CASH])
+        cells["cash"] = cash_from_cash_flow(engine, cells["cash"], dictionary[CASH], dictionary["restricted_cash_words"])
     if enabled(dictionary, DEBT):
         for name in [f"{part}_{term}" for part in DEBT_PARTS for term in ("short", "long")]:
             if name in cells:

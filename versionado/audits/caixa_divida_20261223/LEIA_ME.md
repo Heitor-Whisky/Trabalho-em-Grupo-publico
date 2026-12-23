@@ -15,9 +15,13 @@ Fonte: DFP e ITR dos dados abertos da CVM, 2011 a 2026, lidos na nuvem. Das 11.7
 
 As duas linhas com prova somam 604 linhas de 55 companhias: em 494 a diferença passa de 1% do ativo, em 381 passa de 5%. Na estimativa das 558, mais 46 linhas têm a mesma prova. Tolerância de R$ 2 mil.
 
-O caixa médio passaria de 8,5% para 9,3% do ativo. A regra não deixa a série mais lisa: nas companhias afetadas, os saltos acima de 10 pontos vão de 59 para 63, porque a própria companhia às vezes muda o que chama de equivalente de caixa.
+O caixa médio passaria de 8,5% para 9,3% do ativo. A regra não deixa a série mais lisa: nas companhias afetadas, os saltos acima de 10 pontos vão de 59 para 63, porque a própria companhia às vezes muda o que soma ao caixa na DFC.
 
 Linha a linha: `caixa_linhas.csv`.
+
+**A prova mostra o que a DFC soma, não que a aplicação seja equivalente de caixa.** A revisão independente do PR 165 leu a nota de sete companhias: em Natura 12/2011, JBS 12/2019, Haga 12/2019, FICA 12/2017 e Grazziotin 12/2016 a nota confirma a DFC; na Marfrig 12/2019 (R$ 1.774,9 mi na nota e no balanço, R$ 8.410,1 mi na DFC) e na YDUQS 12/2019 (R$ 12,3 mi contra R$ 609,1 mi) ela confirma o balanço. As duas têm 44 das 604 linhas. O cartão do caixa foi refeito em 23/12/2026 com esse fato.
+
+Conta de caixa restrito preenchida entre as linhas da prova recusa a troca. Nenhuma das 604 linhas tem esse nome hoje.
 
 ## Dívida: contas 2.01.04 e 2.02.01 contra a soma das contas abaixo delas
 

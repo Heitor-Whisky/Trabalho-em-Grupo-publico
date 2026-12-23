@@ -54,6 +54,19 @@ def test_sem_prova_fica_o_caixa_do_balanco(final, investments):
     assert cash([line("DFC_MI", "6.05.02", final), line("BPA", "1.01.02", investments)]).value == 1_000_000
 
 
+def test_caixa_restrito_nas_linhas_da_prova_recusa_a_troca():
+    final, total = line("DFC_MI", "6.05.02", 6_000_000), line("BPA", "1.01.02", 5_000_000)
+    held = line("BPA", "1.01.02.01", 5_000_000, "Aplicações vinculadas - Caixa Restrito")
+    assert cash([final, total, held]).value == 1_000_000  # abaixo da linha inteira
+    assert cash([final, line("BPA", "1.01.02", 9_000_000), held]).value == 1_000_000  # a própria subconta
+    child = line("BPA", "1.01.02.01.01", 5_000_000)
+    assert cash([final, line("BPA", "1.01.02", 9_000_000), line("BPA", "1.01.02.01", 7_000_000, "caixa restrito"), child]).value == 1_000_000  # acima da usada
+    empty = line("BPA", "1.01.02.02", 0, "caixa restrito")
+    apart = line("BPA", "1.01.02.03", 4_000_000, "caixa restrito")
+    assert cash([final, total, empty]).value == 6_000_000  # conta vazia não impede
+    assert cash([final, line("BPA", "1.01.02", 9_000_000), line("BPA", "1.01.02.01", 5_000_000), apart]).value == 6_000_000  # nem a que a prova não usa
+
+
 def test_a_conta_e_a_filha_dela_nao_se_somam_e_dois_saldos_da_dfc_nao_provam():
     nested = [line("DFC_MI", "6.05.02", 7_000_000), line("BPA", "1.01.02", 9_000_000), line("BPA", "1.01.02.01", 3_000_000), line("BPA", "1.01.02.01.01", 3_000_000)]
     assert cash(nested).value == 1_000_000
