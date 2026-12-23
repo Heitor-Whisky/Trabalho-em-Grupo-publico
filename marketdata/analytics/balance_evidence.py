@@ -12,9 +12,10 @@
 - ``debt_by_note``: soma também a conta de "Outras obrigações" cujo nome não diz que é dívida, mas a nota explicativa lida diz: recebível vendido com o risco
   retido, cota de fundo que a companhia consolida, captação a juros do banco do grupo (decisões do pesquisador, 23/12/2026). ``notes`` traz
   ``{company_id, start, end, name, source}``, com o nome da conta (expressão regular) e o período que a leitura cobre. ``amounts`` ({prazo: valor}) é para a
-  conta que mistura naturezas: entra só o valor que a nota separa naquela data.
+  conta que mistura naturezas: entra só o valor que a nota separa naquela data, e só quando uma única conta do prazo tem aquele nome.
 - ``supplier_finance``: o risco sacado (o banco paga o fornecedor e a companhia paga o banco) fica fora da dívida, em ``supplier_finance_short`` e ``_long``: a
-  soma das contas do passivo com esse nome, em fornecedores ou em outras obrigações. Sem conta com esse nome o valor é ausente, e não zero.
+  soma das contas do passivo com esse nome, em fornecedores ou em outras obrigações. Sem conta com esse nome o valor é ausente, e não zero; a conta
+  que só aparece zerada também fica ausente, com causa própria, porque o zero às vezes convive com outra conta que mistura fornecedores e risco sacado.
 
 Tudo sai do documento e da data que deram a célula: nada posterior entra. Medição: versionado/audits/caixa_divida_20261223.
 """
@@ -184,6 +185,8 @@ def debt_in_other_obligations(engine, cell, code, policy):
 def debt_by_note(engine, cell, code, policy):
     """The debt of one term plus the other obligations that a note read says are debt: the whole line, or the amount that the note separates in it."""
     company, term = engine.observation["company_id"], TERMS[code[:4]]
+    others = [r for c, r in sorted((document_lines(engine, cell, ("BPP",), code[:4]) if cell.value is not None else {}).items()) if c.startswith(OTHER_PARENTS[code[:4]]) and r["analytic_value"] > 0]
+    named = lambda note: _outermost([r for r in others if re.search(note["name"], _plain(r["account_name"]))])
 
     def counts(row, end):
         for note in policy.get("notes") or []:
@@ -191,6 +194,8 @@ def debt_by_note(engine, cell, code, policy):
                 if "amounts" not in note:
                     return row["analytic_value"]
                 amount = Decimal(str(note["amounts"].get(term, 0)))
+                if len(named(note)) != 1:  # o valor da nota é um só: em duas contas, somaria duas vezes
+                    return None
                 return amount if 0 < amount <= row["analytic_value"] else None
         return None
 
@@ -204,9 +209,10 @@ def supplier_finance(engine, cell, code, policy):
     lines = document_lines(engine, cell, ("BPP",), code[:4])
     if not lines:
         return unavailable("supplier_finance_document_unresolved", [cell])
-    rows = _outermost([r for c, r in sorted(lines.items()) if not c.startswith(code) and r["analytic_value"] > 0 and _matches(r["account_name"], policy)])
+    named = [r for c, r in sorted(lines.items()) if not c.startswith(code) and _matches(r["account_name"], policy)]
+    rows = _outermost([r for r in named if r["analytic_value"] > 0])
     if not rows:
-        return unavailable("supplier_finance_not_shown_in_balance", [cell])
+        return unavailable("supplier_finance_shown_as_zero" if named else "supplier_finance_not_shown_in_balance", [cell])
     return _with(cell, sum(r["analytic_value"] for r in rows), rows, SUPPLIER, policy, lines=[f"{r['account_code']} {r['account_name']}" for r in rows])
 
 

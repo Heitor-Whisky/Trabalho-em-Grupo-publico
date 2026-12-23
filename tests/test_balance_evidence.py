@@ -281,11 +281,17 @@ def test_a_chave_do_risco_sacado_tem_a_marca_da_publicacao_e_nao_muda_outra_colu
     assert rule["marcas"] == [key["version"]] and set(rule["variaveis"]) == {"supplier_finance_short", "supplier_finance_long"}
     with open(folder / "linhas.csv", encoding="utf8", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    assert (len(rows), len({r["company_id"] for r in rows})) == (915, 64)
+    assert (len(rows), len({r["company_id"] for r in rows})) == (1085, 74)
     lines = [line("BPP", "2.01.02", 900), line("BPP", "2.01.02.01.02", 300, "Fornecedores - Risco Sacado")]
     before, after = stocks(lines), stocks(lines, supplier_finance=key)
     assert after["supplier_finance_short"].value == 300 and set(after) - set(before) <= set(rule["variaveis"])
     assert all(after[name] == cell for name, cell in before.items())
+    named = lambda name: stocks([line("BPP", "2.01.02", 900), line("BPP", "2.01.02.01.02", 300, name)], supplier_finance=key)["supplier_finance_short"].value
+    for name in ("Cessão de créditos por fornecedores", "Cessão com credito fornecedores", "Cessão de Créditos de Fornecedores com Terceiros", "Fornecedores - reverse factoring", "Fornecedores conveniados", "Fornecedores Factoring",
+                 "Acordos de financiamento de fornecedores", 'Veículos "Floor Plan"', "Financiamento de fornecimento de produtos", "Operações com Forfait e Cartas de Crédito"):
+        assert named(name) == 300, name
+    for name in ("Obrigações com conveniadas", "Fornecedores e risco sacado", "Cessão de créditos", "Fornecedores nacionais"):
+        assert named(name) is None, name
 
 
 READ = {**POLICY, "notes": [{"company_id": "C", "start": "2023-01-01", "end": END, "name": "^cessao de recebiveis$", "source": "nota 8 da DFP"}]}
@@ -307,6 +313,9 @@ def test_da_conta_mista_entra_so_o_valor_que_a_nota_separa():
     assert [read({"short": "114", "long": "250"})[f"debt_{t}"].value for t in ("short", "long")] == [114, 250]
     assert [read({"long": "250"})[f"debt_{t}"].value for t in ("short", "long")] == [0, 250]
     assert read({"short": "801"})["debt_short"].value == 0  # não cabe na conta
+    # o valor da nota é um só: com duas contas do mesmo nome no prazo, não se sabe de qual é, e nada entra
+    lines.append(line("BPP", "2.01.05.02.08", 90, "Cartão de crédito a repassar"))
+    assert [read({"short": "114", "long": "250"})[f"debt_{t}"].value for t in ("short", "long")] == [0, 250]
 
 
 def test_a_mesma_conta_nao_soma_pelo_nome_e_pela_nota():
@@ -325,3 +334,6 @@ def test_o_risco_sacado_fica_fora_da_divida_em_coluna_propria():
     # sem conta com esse nome o valor é ausente, com causa, e não zero
     assert out["supplier_finance_long"].value is None and out["supplier_finance_long"].formula == "supplier_finance_not_shown_in_balance"
     assert "supplier_finance_short" not in stocks(lines)
+    # a conta que existe e só aparece zerada tem outra causa
+    zeroed = stocks([line("BPP", "2.01.02", 900), line("BPP", "2.01.02.01.02", 0, "Fornecedores - Risco Sacado")], supplier_finance=policy)["supplier_finance_short"]
+    assert zeroed.value is None and zeroed.formula == "supplier_finance_shown_as_zero"

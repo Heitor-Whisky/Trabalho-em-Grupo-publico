@@ -21756,7 +21756,13 @@
    "^ *fornecedor.*convenio",
    "^ *convenios?$",
    "^fornecedores - antecipacao$",
-   "^fornecedores - acordos de financiamento$"
+   "^fornecedores - acordos de financiamento$",
+   "cess[a-z]+ (de |com )?creditos? (por |com |de |a )?fornecedor",
+   "reverse factoring",
+   "^fornecedores (conveniados|factoring)$",
+   "^acordos de financiamento de fornecedores",
+   "floor plan",
+   "^financiamento de fornecimento de produtos$"
   ],
   "exclude_words": [
    "^fornecedores e ",

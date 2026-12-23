@@ -3,7 +3,8 @@
     python versionado/audits/risco_sacado_20261223/medir.py <pasta dos zips dfp_cia_aberta_AAAA.zip e itr_cia_aberta_AAAA.zip (dados abertos da CVM)>
 
 Usa os nomes de ``politica.json``, os mesmos da leitura do motor (``supplier_finance``, marketdata/analytics/balance_evidence.py). Lê a última versão de cada documento no
-balanço consolidado, ou no individual quando não há consolidado, e grava ``linhas.csv``: as linhas da base com alguma dessas contas."""
+balanço consolidado, ou no individual quando não há consolidado, e grava ``linhas.csv``: as linhas da base com alguma dessas contas. Conta também as linhas em que
+a conta existe mas só aparece zerada: nelas a leitura do motor é ausente, com causa própria."""
 import json
 import sys
 import zipfile
@@ -54,10 +55,21 @@ def table(t):
     return j.select("company_id", "ticker", "formation_date", pl.col("DT_REFER").alias("reference_date"), "tipo", "escopo", pl.col("debt_assets_pct").round(4), "pct_ativo", "curto", "longo", "contas").sort("company_id", "formation_date")
 
 
+def zeroed(t, filled):
+    """As linhas da base em que alguma dessas contas existe e nenhuma tem valor."""
+    names = [n for n in t["DS_CONTA"].unique().to_list() if _matches(n, POLICY)]
+    shown = t.filter(pl.col("DS_CONTA").is_in(names)).select(pl.concat_str(pl.lit("BR_CVM_"), "cvm").alias("company_id"), pl.col("DT_REFER").alias("reference_date")).unique()
+    base = pl.read_parquet(BASE).select("company_id", "formation_date", pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+    return base.join(shown, on=["company_id", "reference_date"], how="semi").join(filled, on=["company_id", "reference_date"], how="anti")
+
+
 if __name__ == "__main__":
-    j = table(liabilities(sys.argv[1]))
+    liabilities_table = liabilities(sys.argv[1])
+    j = table(liabilities_table)
+    zero = zeroed(liabilities_table, j)
     j.write_csv(HERE / "linhas.csv")
     print({"linhas": j.height, "companhias": j["company_id"].n_unique(), "5% do ativo ou mais": j.filter(pl.col("pct_ativo") >= 5).height,
+           "conta só zerada": (zero.height, zero["company_id"].n_unique()),
            "chaves repetidas": j.height - j.select("company_id", "formation_date").unique().height})
     with pl.Config(tbl_rows=90, fmt_str_lengths=70, tbl_width_chars=170):
         print(j.group_by("company_id").agg(pl.col("ticker").last(), pl.len().alias("linhas"), pl.col("pct_ativo").median(), pl.col("pct_ativo").max().alias("max"), pl.col("contas").str.replace_all(r"[\d.]+ ", "").unique().sort().first()).sort("max", descending=True))
