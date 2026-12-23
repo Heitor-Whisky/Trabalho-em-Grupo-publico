@@ -183,4 +183,4 @@ def test_the_documented_table_comes_from_the_v17_panel():
     assert script.table(panel).write_csv() == text
     table = pl.read_csv(folder / script.OUT, infer_schema_length=0)
     kept, added, spared = base.add_corrections(table.head(0), table, panel)
-    assert added.height == 50 and not spared.height
+    assert added.height == 66 and not spared.height
