@@ -105,7 +105,15 @@ REGISTRY_COLUMNS = ["company_id", "formation_date", "simbolo_b3", "tipo", "valor
 OPTIONAL_COLUMNS = ["relacao_troca_2", "simbolo_incorporadora_2", "moeda", "cambio_brl", "cambio_documento"] + [
     # an asset received that trades only on another exchange (decision C1 of 13/12/2026): its close there at the window exit
     "relacao_externo", "ativo_externo", "preco_externo", "moeda_externo", "cambio_externo", "data_externo", "fonte_externo"] + [
+    # a subscription right the first asset received distributes inside the window, valued as in E10 (ratio × its last close seen up to the exit)
+    "direito_relacao", "direito_data_ex", "direito_preco", "direito_data_preco", "direito_fonte"] + [
+    # the day from which the first asset received carries the holder's rights, when its document leaves out a distribution the old shares still get
+    "ativo_desde", "ativo_desde_documento"] + [
+    # a distribution of the share that leaves whose com date is its last session: it never trades ex, so the series has no bar for it. The value per share is
+    # already inside ``valor_dinheiro``; the builder of the B3 series stops when the exchange registers one that is not declared here
+    "provento_final", "provento_final_documento"] + [
     "ressalva"]  # what the documented value does not prove (23/12/2026); it goes to the evidence
+RIGHT_BREAK = "spinoff_or_subscription"
 EXTERNAL_LAG_DAYS = 7  # the foreign close is the last one on or before the window exit, at most this many days before it
 EXIT_KINDS = {"dinheiro": "opa_cash_exit", "dinheiro_alternativo": "opa_cash_exit", "troca": "delisting_exchange",
               "sem_valor": "delisting_last_trade", "sem_documento": "suspend"}
@@ -140,28 +148,61 @@ def _cash(x, key):
     return value * rate, f"{currency} {value:g} a R$ {rate:g} ({source})"
 
 
-def _acquirer(bars, symbol, last_day, exit_day, key):
-    """The B3 series of an asset received in an exchange, its first session on or after ``last_day`` and its bar at ``exit_day``
-    (decision 2 of 13/12/2026, E1: a share that only starts trading after the delisted share's last session is valued at its first
-    session; a code change of the asset inside the window is followed through the series lineage). The series is the one named ``symbol``
-    or, when the bars carry ``source_ticker``, a lineage holding a bar of that ticker in [``last_day``, ``exit_day``]; exactly one of them
-    must have a bar at ``exit_day``. The first session must be of the named ticker (when ``source_ticker`` is known)."""
+def _acquirer(bars, symbol, own, last_day, exit_day, key, right=None):
+    """The value at ``exit_day`` of one share of an asset received in an exchange, with its first session on or after ``last_day`` (decision 2 of
+    13/12/2026, E1: a share that only starts trading after the delisted share's last session is valued at its first session; a code change of the
+    asset inside the window is followed through the series lineage). Returns (series, first bar, exit bar, value).
+
+    The series is the one named ``symbol`` when it has a bar at ``exit_day``; without it, and with ``source_ticker`` in the bars, the only lineage that
+    has one and holds a bar of that ticker in [``last_day``, ``exit_day``]. The first session must be of the named ticker (when ``source_ticker`` is
+    known): the bars of ``own``, the delisted share, are skipped, because the lineage of a successor (ABEV3, RAIL3) starts in its predecessor.
+    ``right`` (``_right``) explains one break: the ex day of a subscription right. The value is then the share's total return without the right,
+    chained over that day at (close + cash) / previous close, plus the right of the shares held at its last close seen (E10). Any other break stops."""
     ticker = symbol.split(".")[0]
-    names = set(bars.filter(pl.col("provider_symbol") == symbol)["provider_symbol"].unique().to_list())
-    if "source_ticker" in bars.columns:
-        names |= set(bars.filter((pl.col("source_ticker") == ticker) & (pl.col("date") >= last_day) & (pl.col("date") <= exit_day))
-                     ["provider_symbol"].unique().to_list())
-    reach = sorted(n for n in names if _bar(bars, n, exit_day) is not None)
-    if len(reach) != 1:
-        state = "nenhuma série" if not reach else "mais de uma série (" + ", ".join(reach) + ")"
+    names = [symbol] if _bar(bars, symbol, exit_day) is not None else []
+    if not names and "source_ticker" in bars.columns:
+        names = [n for n in bars.filter((pl.col("source_ticker") == ticker) & (pl.col("date") >= last_day) & (pl.col("date") <= exit_day))
+                 ["provider_symbol"].unique().sort().to_list() if _bar(bars, n, exit_day) is not None]
+    if len(names) != 1:
+        state = "nenhuma série" if not names else "mais de uma série (" + ", ".join(names) + ")"
         raise ValueError(f"Ativo recebido {symbol}: {state} com pregão na saída da janela: {key}")
-    a = bars.filter((pl.col("provider_symbol") == reach[0]) & (pl.col("date") >= last_day) & (pl.col("date") <= exit_day)).sort("date")
-    start, end = a.row(0, named=True), _bar(a, reach[0], exit_day)
-    if "source_ticker" in a.columns and start.get("source_ticker") not in (None, ticker):
-        raise ValueError(f"Primeiro pregão do ativo recebido {symbol} em outro código ({start['source_ticker']}): {key}")
-    if a["adjustment_segment"].n_unique() > 1 or a.filter(pl.col("date") > start["date"])["break_reason"].drop_nulls().len():
+    a = bars.filter((pl.col("provider_symbol") == names[0]) & (pl.col("date") >= last_day) & (pl.col("date") <= exit_day)).sort("date")
+    if "source_ticker" in a.columns and own != symbol:
+        a = a.filter(~(pl.col("source_ticker") == own.split(".")[0]).fill_null(False))
+        if a.height and a["source_ticker"][0] not in (None, ticker):
+            raise ValueError(f"Primeiro pregão do ativo recebido {symbol} em outro código ({a['source_ticker'][0]}): {key}")
+    if not a.height:
+        raise ValueError(f"Ativo recebido {symbol} sem pregão até a saída da janela: {key}")
+    start, end = a.row(0, named=True), a.row(-1, named=True)
+    before, after, value = a, a.head(0), None
+    if right:
+        ex = a.filter(pl.col("date") == right["ex"])
+        if not ex.height or right["ex"] <= start["date"] or right["seen"] > exit_day or ex["break_reason"][0] != RIGHT_BREAK:
+            raise ValueError(f"Direito do ativo recebido {symbol} sem quebra de subscrição na data ex {right['ex']}, ou com preço de depois da saída: {key}")
+        before, after = a.filter(pl.col("date") < right["ex"]), a.filter(pl.col("date") >= right["ex"])
+    if any(part.height and part["adjustment_segment"].n_unique() > 1 for part in (before, after)) or any(
+            part.filter(pl.col("date") > part["date"].min())["break_reason"].drop_nulls().len() for part in (before, after) if part.height):
         raise ValueError(f"Série do ativo recebido {symbol} quebra entre a troca e a saída da janela: {key}")
-    return reach[0], start, end
+    if right:
+        last, first = before.row(-1, named=True), after.row(0, named=True)
+        held = start["close"] / start["adjusted_close"] * last["adjusted_close"]  # value of one share received, distributions reinvested, on the eve
+        value = (held * (first["close"] + (first["cash_per_share"] or 0.0)) / last["close"] * end["adjusted_close"] / first["adjusted_close"]
+                 + held / last["close"] * right["ratio"] * right["price"])
+    else:
+        value = start["close"] * end["adjusted_close"] / start["adjusted_close"]
+    return names[0], start, end, value
+
+
+def _right(x, key):
+    """The subscription right the first asset received distributes inside the window (``direito_*``), or None: subscription ratio per share, ex day, last
+    close seen up to the window exit with its day, and the documents. All or nothing."""
+    ratio, price = _number(x.get("direito_relacao")), _number(x.get("direito_preco"))
+    ex, seen, source = (str(x.get(c) or "").strip() for c in ("direito_data_ex", "direito_data_preco", "direito_fonte"))
+    if ratio is None and price is None and not (ex or seen or source):
+        return None
+    if not (ratio and ratio > 0 and price and price > 0 and ex and seen >= ex and source and str(x["simbolo_incorporadora"] or "").strip()):
+        raise ValueError(f"Direito do ativo recebido sem relação, preço, data ou documento: {key}")
+    return {"ratio": ratio, "price": price, "ex": date.fromisoformat(ex), "seen": date.fromisoformat(seen), "source": source}
 
 
 def _load(registry):
@@ -198,12 +239,26 @@ def _external(x, exit_day, key):
     return ratio * price * rate, f"{ratio:g} de {asset} a {currency} {price:g}{fx} em {day} ({source})"
 
 
+def _since(x, last_day, key):
+    """The day from which the first asset received is valued: the delisted share's last session or, when the documents say that the new shares do not get
+    a distribution whose com date is that session, the later day they give (``ativo_desde``, with ``ativo_desde_documento``)."""
+    since, source = str(x.get("ativo_desde") or "").strip(), str(x.get("ativo_desde_documento") or "").strip()
+    if not since and not source:
+        return last_day
+    if not (since and source and str(x["simbolo_incorporadora"] or "").strip()) or (last_day and date.fromisoformat(since) <= last_day):
+        raise ValueError(f"Ativo recebido com ativo_desde sem data, documento ou símbolo, ou até o último pregão: {key}")
+    return date.fromisoformat(since)
+
+
 def _row_problem(x):
     """What a registry row lacks before it can be priced, or None (the checks that need no price)."""
     if x["tipo"] == "sem_documento":
         return None
     if not all(str(x[c] or "").strip() for c in ["documento", "sha256", "publicado_em"]):
         return "Saída sem documento"
+    final, source = _number(x.get("provento_final")), str(x.get("provento_final_documento") or "").strip()
+    if (final is None) != (not source) or (final is not None and not 0 < final <= (_number(x["valor_dinheiro"]) or 0.0)):
+        return "Provento do último pregão sem documento ou fora do valor em dinheiro"
     if x["tipo"] == "sem_valor":
         return None
     try:
@@ -219,6 +274,11 @@ def _row_problem(x):
     assets = [(x["relacao_troca"], x["simbolo_incorporadora"]), (x["relacao_troca_2"], x["simbolo_incorporadora_2"])]
     if any((_number(q) is None) != (not str(s or "").strip()) for q, s in assets):
         return "Ativo recebido sem relação de troca ou sem símbolo"
+    try:
+        _right(x, None)
+        _since(x, None, None)
+    except ValueError as e:
+        return str(e).rsplit(":", 1)[0]
     ratios = [_number(q) for q, _ in assets if _number(q) is not None]
     if not ratios and not external:
         return "Troca sem ativo recebido"
@@ -256,7 +316,8 @@ def delisting_corrections(registry, windows, bars):
     ``registry_pending`` is empty and the measurement prices every row. Refuses a row whose share still trades at the window exit, a row
     without its window, a document (except ``sem_documento``), an entry bar with B3 volume, one adjustment segment from
     entry to ``d`` (and, for each asset received, from its first session to the exit) or a positive value; a ``troca`` without an asset;
-    an asset with a ratio and no symbol or the reverse."""
+    an asset with a ratio and no symbol or the reverse. A subscription right of the first asset received (``direito_*``) is valued as the base values
+    the rights of every other window (E10): ratio × last close seen up to the exit."""
     r = _load(registry)
     if "horizon_months" in windows.columns:
         windows = windows.filter(pl.col("horizon_months") == 3)
@@ -303,15 +364,19 @@ def delisting_corrections(registry, windows, bars):
             exit_value, cash_text = _cash(x, key)
             external, external_text = _external(x, x["exit"], key)
             exit_value += external
-            parts = []
+            parts, right = [], _right(x, key)
             for i, (ratio, symbol) in enumerate(assets):
-                series, start, end = _acquirer(bars, symbol, last["date"], x["exit"], key)
-                exit_value += ratio * start["close"] * end["adjusted_close"] / start["adjusted_close"]
+                series, start, end, value = _acquirer(bars, symbol, x["simbolo_b3"], last["date"] if i else _since(x, last["date"], key), x["exit"], key,
+                                                       right if i == 0 else None)
+                exit_value += ratio * value
                 if i == 0:
                     exit_volume = end["volume"]
+                own_day = f" (sem os proventos anteriores: {x['ativo_desde_documento']})" if i == 0 and x.get("ativo_desde") else ""
                 parts.append(f"{ratio:g} de {symbol}" + (f" (série {series})" if series != symbol else "")
                              + ("" if start["date"] == last["date"] else " a partir do primeiro pregão")
-                             + f", em {start['date']} com volume {start['volume']:g}")
+                             + f", em {start['date']} com volume {start['volume']:g}"
+                             + own_day + (f", com {right['ratio']:g} direito de subscrição por ação (ex em {right['ex']}) a R$ {right['price']:g} em {right['seen']} "
+                                f"({right['source']})" if right and i == 0 else ""))
             if not assets:
                 kind = base["correction_type"] = "opa_cash_exit"  # nothing received trades on the B3: documented values only, as a cash exit
             parts += [external_text] if external_text else []
@@ -321,7 +386,9 @@ def delisting_corrections(registry, windows, bars):
         if not (entry_value > 0 and exit_value > 0):
             raise ValueError(f"Valor de saída ou de entrada não positivo: {key}")
         out.append({**base, "entry_adjusted": entry_value, "exit_adjusted": exit_value, "entry_volume": first["volume"], "exit_volume": exit_volume,
-                    "return": exit_value / entry_value - 1, "evidence": f"{RULE}: {text}; {doc}" + (f"; ressalva: {note}" if (note := str(x["ressalva"] or "").strip()) else "")})
+                    "return": exit_value / entry_value - 1, "evidence": f"{RULE}: {text}; {doc}" + (
+                        f"; o dinheiro inclui o provento do último pregão de R$ {final:g} ({x['provento_final_documento']})" if (final := _number(x["provento_final"])) else "")
+                    + (f"; ressalva: {note}" if (note := str(x["ressalva"] or "").strip()) else "")})
     schema = {"company_id": pl.String, "formation_date": pl.Date, "provider_symbol": pl.String, "entry": pl.Date, "exit": pl.Date,
               "entry_adjusted": pl.Float64, "exit_adjusted": pl.Float64, "entry_volume": pl.Float64, "exit_volume": pl.Float64, "return": pl.Float64,
               "evidence": pl.String, "correction_type": pl.String}

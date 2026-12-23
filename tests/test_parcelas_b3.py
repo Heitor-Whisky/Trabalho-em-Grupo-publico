@@ -52,7 +52,10 @@ def test_o_passo_do_yahoo_so_decide_quando_uma_combinacao_fecha():
 def test_os_eventos_documentados_novos_corrigem_a_cemig_e_a_eternit():
     antes = pl.read_csv(ROOT / "versionado/research/eventos_documentados_v15_20261024/eventos_documentados.csv", infer_schema=False)
     novos = pl.read_csv(ROOT / "versionado/live/eventos_documentados/eventos_documentados.csv", infer_schema=False)
-    assert novos.head(antes.height).equals(antes) and novos.height == antes.height + 5
+    assert novos.head(antes.height).equals(antes)
+    # 5 linhas da Eternit e da Cemig; 15 proventos da Smiles S.A. (SMLE3) e o desdobramento da Kroton de 11/09/2014, que a B3 não devolve
+    assert novos.tail(novos.height - antes.height)["code"].value_counts(sort=True).rows() == [("SMLE", 15), ("CMIG", 4), ("ETER", 1), ("COGN", 1)]
+    assert novos.is_duplicated().sum() == 0
     base = pl.read_csv(PASTA / "base_do_provento.csv", infer_schema=False)
     assert base.filter(pl.col("base") == "nova")["ticker"].to_list() == ["CMIG3"] and set(base["base"]) == {"nova", "antiga"}
 
