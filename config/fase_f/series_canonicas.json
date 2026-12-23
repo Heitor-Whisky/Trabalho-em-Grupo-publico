@@ -5,7 +5,19 @@
  "documentados": "versionado/live/eventos_documentados/eventos_documentados.csv",
  "parcelas": "versionado/live/parcelas_b3/parcelas_iguais.csv",
  "formula_dia_ex": "canonical",
- "deslistagem": "versionado/live/deslistagem/registro_deslistagem.csv",
+ "codigos_novos": {
+    "RIAA3.B3": {
+      "codigo": "RIAA3",
+      "desde": "2026-02-05",
+      "documento": "comunicado de 28/01/2026, novo código no lugar de GUAR3 (RAD 1470785)"
+    },
+    "SAUD3.B3": {
+      "codigo": "SAUD3",
+      "desde": "2026-05-05",
+      "documento": "comunicado de 23/04/2026, novo código no lugar de ODPV3 (RAD 1507466)"
+    }
+  },
+  "deslistagem": "versionado/live/deslistagem/registro_deslistagem.csv",
  "series": {
   "serie_b3_v15_20261024/serie_b3_20261002/series_b3.parquet": {"bdi": "v1", "alerta": []},
   "serie_b3_recuperadas_20261003/series_b3.parquet": {"bdi": "v1", "alerta": ["58"]},

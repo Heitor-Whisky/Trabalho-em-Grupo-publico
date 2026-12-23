@@ -27,6 +27,7 @@ As de `REGISTRY_COLUMNS`, mais as opcionais de `OPTIONAL_COLUMNS`:
   - Só explica a quebra da série na data ex dele. Qualquer outra quebra segue recusada.
   - Usam: Lojas Americanas (AMER1) e Locamerica (RENT1).
 - `ativo_desde` e `ativo_desde_documento` (23/12/2026): o dia em que a ação nova passa a valer, quando o documento diz que ela não recebe um provento que as ações antigas da incorporadora ainda recebem. É o caso da Anhanguera: as ações da Kroton emitidas na troca ficaram fora do dividendo com ex em 04/07/2014.
+- `provento_final` e `provento_final_documento` (23/12/2026): o provento da ação que saiu com data com no último pregão dela. Ele já está dentro de `valor_dinheiro`; a coluna diz quanto, para a montagem das séries conferir com o registro da B3. Usam: Locamerica, Notre Dame Intermédica e Hermes Pardini.
 - `ressalva`: o que o valor não prova (23/12/2026), acrescentado à evidência da correção. A Somos (022551) entra a R$ 24,76, que é o teto: R$ 22,32 à vista mais até R$ 2,44 retidos e contingentes. O valor da IGB (006815) não inclui a parcela contingente da oferta. A AES Brasil (025640) entra pela opção padrão da troca, e a opção em dinheiro daria outro retorno.
 
 ## Como a regra avalia a troca

@@ -4,12 +4,13 @@ Feito na nuvem, com cópia só de leitura das cotações e das séries do PC. Fe
 
 ## O que foi montado
 
-`scripts/montar_series_canonicas.py config/fase_f/series_canonicas.json <pasta nova>` refaz inteiras as séries que a v17 leu: 639 símbolos, 1.224.520 pregões de 04/01/2010 a 25/11/2026, em cerca de 10 segundos e 2,1 GB. O parquet não vai ao git: a pasta de saída fica em `data/research/`, e `saidas/manifest.json` traz os sha256 das fontes e das saídas.
+`scripts/montar_series_canonicas.py config/fase_f/series_canonicas.json <pasta nova>` refaz inteiras as séries que a v17 leu: 639 símbolos, 1.224.862 pregões de 04/01/2010 a 25/11/2026, em cerca de 10 segundos e 2,1 GB. O parquet não vai ao git: a pasta de saída fica em `data/research/`, e `saidas/manifest.json` traz os sha256 das fontes e das saídas.
 
 - **Mesmos preços.** Os 1.210.624 pregões das oito séries da v17 foram lidos de novo na COTAHIST. Fechamento, volume, ISIN e número de distribuição são iguais em todos; a montagem para se um não for.
 - **O que muda, e por quê.** 8.373 dias mudam pela fórmula do dia-ex (mediana de 0,018%) e 287 por provento (parcelas iguais somadas e registros que faltavam). Nenhum dia muda sem causa. Uma quebra sai, a do desdobramento da Kroton, e nenhuma entra.
 - **Prova com as regras antigas.** Com a fórmula antiga e sem somar parcelas, as séries da v17 saem iguais, salvo a quebra da Kroton e um dia da PNVL3 (25/09/2026, valor que a B3 revisou, diferença de um milionésimo).
 - **Seis papéis a mais**, que as saídas da bolsa pedem e nenhuma série tinha: AUAU3, BPAN4, BPAN12, EVTC31, JBSS32 e RUMO3.
+- **Dois códigos continuados com documento.** GUAR3 virou RIAA3 em 05/02/2026 (RAD 1470785) e ODPV3 virou SAUD3 em 05/05/2026 (RAD 1507466). As séries da v17 paravam no código antigo; agora seguem (`codigos_novos` na configuração), e as cinco janelas de 2026 passam a ter comparação com a B3.
 
 ### Eventos
 
@@ -18,8 +19,7 @@ As duas coletas da B3 não bastam. Entram também as de 04/10 e 17/10/2026, copi
 ### A fila (`saidas/fila_series.csv`)
 
 - 156 proventos repetidos sem prova, contados uma vez, como manda a decisão de 23/12/2026.
-- 2 códigos trocados antes do fim das séries da v17 (GUAR3 para RIAA3 e ODPV3 para SAUD3): a série para no código antigo, e cinco janelas de 2026 ficam sem comparação com a B3.
-- 35 saltos depois de 01/10/2026, medidos contra a mediana do dia. Nenhum tem evento registrado; 18 são de 26/10/2026, dia de queda geral. **Ainda não lidos um a um.**
+- 35 saltos depois de 01/10/2026, medidos contra a mediana do dia. Nenhum tem evento registrado; 18 são de 26/10/2026, em que o Ibovespa caiu 13,88% segundo a imprensa (conferido na revisão do PR 170). **Os outros 17 ainda não foram lidos.**
 
 ## O registro da saída da bolsa
 
@@ -33,13 +33,24 @@ A primeira medição recusou 7 das 60 linhas. Uma linha recusada derruba o regis
 | LAME3, LCAM3 | AMER3 e RENT3 deram direito de subscrição dentro da janela | o direito entra pela relação do aviso vezes o último fechamento dele até a saída, a mesma conta das outras janelas da base (E10). Pesa 0,4% e 0,1% da ação recebida |
 | BISA3 | a ação negociou até o próprio dia da saída da janela (02/01/2015) | saiu do registro: não é saída dentro da janela, como as outras seis de 13/12/2026. A janela segue sem retorno, como na v17, porque a série quebra no direito de subscrição de 05/12/2014. Pode entrar pela conta do E10 |
 
+### O provento do último pregão
+
+A revisão independente do PR 170 achou um dinheiro que se perdia sem aviso. Quem tem a ação no fechamento do último pregão recebe o provento com data com nesse dia, mas a ação só ficaria ex no pregão seguinte, que não existe para ela: a série não tem o dia, e a conta perdia o valor.
+
+| Linha | Provento por ação | Retorno sem ele | Retorno com ele |
+|---|---|---|---|
+| LCAM3, formação 2022-06-30 | R$ 0,8374919192 (RAD 994891) | 11,73% | 15,20% |
+| GNDI3, formação 2021-12-31 | R$ 1,613026961 (RAD 934641 e 942547) | 14,47% | 17,22% |
+
+A PARD3 já trazia o dela somado. Os três entram em `valor_dinheiro` e ficam declarados em `provento_final`. A montagem agora para quando a B3 registra um provento assim e a linha não o declara com o mesmo valor. A trava só vê o que a B3 devolve.
+
 ## A contagem do B10
 
 `contar_formula.py` roda a conta de `configurar-retornos` sobre a v17 (`saidas/contagem.json`, `janelas_formula_antiga.csv`). Das 2.518 janelas que já estão na B3 pela fórmula antiga:
 
 - **106 mudam mais de 0,1 ponto percentual**, todas com provento na janela; 21 mudam mais de 0,5 e 10 mais de 1. As duas maiores são TCNO4 2015-03 (8,7, porque o dividendo eram oito parcelas) e BRPR3 2023-06 (5,9, restituição de capital junto com grupamento).
 - 5 não têm pregão numa das pontas (SCLO4, IGBR3, TCNO4 duas vezes, JSLG3) e nenhum provento na janela: a fórmula não as muda.
-- 307 janelas do Yahoo a B3 não compara: 296 por quebra na série e 11 sem pregão numa ponta (`janelas_sem_comparacao.csv`).
+- 302 janelas do Yahoo a B3 não compara: 296 por quebra na série e 6 sem pregão numa ponta (`janelas_sem_comparacao.csv`).
 
 São poucas. Pelo roteiro, refazem-se: é aplicar a elas a fórmula que o pesquisador já decidiu em 08/12/2026 (B4). Fica para um PR próprio.
 

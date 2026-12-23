@@ -13,7 +13,7 @@ DAYS = [date(2020, 1, 1) + timedelta(days=i) for i in range(5)]
 def config(**changes):
     return {"formacao": "f.json", "cotahist": "c", "eventos": ["e1", "e2"], "documentados": "d.csv", "parcelas": None, "formula_dia_ex": "canonical",
             "series": {"s.parquet": {"bdi": "v1", "alerta": []}}, "deslistagem": "r.csv",
-            "acrescentados": {"NOVA3.B3": {"tipo": "ON", "company_id": None, "bdi": ["02"], "desde": "2020-01-01", "ate": None}}, **changes}
+            "acrescentados": {"NOVA3.B3": {"tipo": "ON", "company_id": None, "bdi": ["02"], "desde": "2020-01-01", "ate": None}}, "codigos_novos": {}, **changes}
 
 
 def frozen(symbol="AAAA3.B3", closes=(10.0, 11.0, 12.0)):
@@ -30,7 +30,7 @@ def quotes(closes=(10.0, 11.0, 12.0)):
 def test_configuration_is_exact():
     assert sc.validate(config())
     bad = [config(formula_dia_ex="outra"), config(eventos="e1"), config(eventos=[]), config(series={"s": {"bdi": "v9", "alerta": []}}),
-           config(acrescentados={"NOVA3": {}}), {**config(), "a_mais": 1}, {k: v for k, v in config().items() if k != "parcelas"}]
+           config(acrescentados={"NOVA3": {}}), config(codigos_novos={"NOVA3.B3": {"codigo": "NOVA3"}}), {**config(), "a_mais": 1}, {k: v for k, v in config().items() if k != "parcelas"}]
     for cfg in bad:
         with pytest.raises(SystemExit):
             sc.validate(cfg)
@@ -50,6 +50,29 @@ def test_a_frozen_bar_that_the_quotes_do_not_repeat_stops():
     for other in (quotes((10.0, 11.0, 12.5)), quotes((10.0, 11.0))):
         with pytest.raises(SystemExit, match="não são as da COTAHIST"):
             sc.rebuilt_bars(frozen(), other, "s")
+
+
+def test_a_code_changed_before_the_cut_continues_only_from_the_documented_day():
+    old = frozen("NOVA3.B3").with_columns(pl.lit("VELH3").alias("source_ticker"))
+    new = quotes((12.0, 13.0)).with_columns(pl.lit("NOVA3").alias("ticker"), pl.Series("date", DAYS[3:]))
+    renamed = {"NOVA3.B3": {"codigo": "NOVA3", "desde": str(DAYS[3]), "documento": "comunicado"}}
+    bars, stopped = sc.later_bars(old, new, DAYS[4], DAYS[4], renamed)
+    assert bars["date"].to_list() == DAYS[3:] and set(bars["provider_symbol"]) == {"NOVA3.B3"} and set(bars["source_ticker"]) == {"NOVA3"} and not stopped
+    bars, stopped = sc.later_bars(old, new, DAYS[4], DAYS[4], {})
+    assert bars.is_empty() and stopped[0]["provider_symbol"] == "NOVA3.B3"
+    with pytest.raises(SystemExit, match="não começa em"):
+        sc.later_bars(old, new, DAYS[4], DAYS[4], {"NOVA3.B3": {**renamed["NOVA3.B3"], "desde": str(DAYS[4])}})
+
+
+def test_a_distribution_of_the_last_session_has_to_be_declared():
+    # LCAM3 on 01/07/2022, GNDI3 on 11/02/2022 and PARD3 on 28/04/2023: the holder gets it, and no session trades ex
+    bars, end = frozen(), DAYS[4]
+    cash = pl.DataFrame({"company_id": "A", "share_type": ["ON", "ON", "PN"], "com_date": [DAYS[1], DAYS[2], DAYS[2]], "value_per_share": [0.3, 0.8, 0.5]})
+    row = lambda final: pl.DataFrame([{"simbolo_b3": "AAAA3.B3", "provento_final": final}], schema={"simbolo_b3": pl.String, "provento_final": pl.String})
+    assert sc.undeclared_final(row(None), bars, cash, end) == [("AAAA3.B3", str(DAYS[2]), 0.8, 0.0)]
+    assert sc.undeclared_final(row("0.8"), bars, cash, end) == []
+    assert sc.undeclared_final(row("0.5"), bars, cash, end) and sc.undeclared_final(row("0.8"), bars, cash.head(1), end)
+    assert sc.undeclared_final(row(None), bars, cash, DAYS[2]) == []  # still trading at the end of the vintage
 
 
 def test_registry_symbols_without_a_series_are_listed():
@@ -153,4 +176,13 @@ def test_new_shares_that_do_not_get_the_dividend_start_on_the_ex_day():
     assert got["exit_adjusted"] == pytest.approx(2 * 9.9) and "sem os proventos anteriores: fato relevante" in got["evidence"]
     for change in ({"ativo_desde": str(DAYS[2])}, {"ativo_desde": str(DAYS[1]), "ativo_desde_documento": "x"}):
         with pytest.raises(ValueError, match="ativo_desde"):
+            exit_value({**row, **change}, series)
+
+
+def test_the_final_distribution_is_part_of_the_cash_and_needs_its_document():
+    series, row = bars("AAAA3.B3", [5.0] * 5, [5.0] * 5), {"simbolo_incorporadora": "AAAA3.B3", "valor_dinheiro": "1.5"}
+    got = exit_value({**row, "provento_final": "0.5", "provento_final_documento": "aviso"}, series)
+    assert got["exit_adjusted"] == pytest.approx(2 * 5.0 + 1.5) and "provento do último pregão de R$ 0.5" in got["evidence"]
+    for change in ({"provento_final": "0.5"}, {"provento_final_documento": "aviso"}, {"provento_final": "2", "provento_final_documento": "aviso"}):
+        with pytest.raises(ValueError, match="Provento do último pregão"):
             exit_value({**row, **change}, series)

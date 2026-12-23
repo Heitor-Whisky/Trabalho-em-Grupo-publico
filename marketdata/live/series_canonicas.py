@@ -14,7 +14,10 @@ A configuração (JSON) traz exatamente:
 - ``acrescentados``: {símbolo: {"tipo": ON, PN, ..., "company_id": código ou null, "bdi": [...], "desde": data, "ate": data ou null}}, os papéis do
   registro da deslistagem que nenhuma série tem (a ação recebida, ou a que saiu e só aparece na linhagem da sucessora). Sem ``company_id`` o emissor é o do
   ISIN: a companhia não é da base;
-- ``deslistagem``: o registro; a montagem para se um símbolo dele não está em série nenhuma.
+- ``codigos_novos``: {símbolo: {"codigo": o código novo, "desde": o primeiro pregão dele, "documento": a troca}}, os papéis cujo código mudou antes do fim
+  das séries de referência, que pararam no antigo;
+- ``deslistagem``: o registro; a montagem para se um símbolo dele não está em série nenhuma, ou se a B3 registra um provento da ação que saiu com data com
+  no último pregão, ou depois, que a linha não declara em ``provento_final``: ele nunca fica ex num pregão, e a série não o tem.
 
 Saídas, numa pasta nova: series_b3.parquet (as colunas das séries de referência, todas numa tabela), eventos_vinculados.parquet, quebras.csv,
 quebras_que_mudam.csv (contra as séries de referência: as que saem e as que entram), dias_que_mudam.csv (o retorno diário que não é o congelado, com a
@@ -34,9 +37,10 @@ from marketdata.utils.code_identity import code_identity
 from marketdata.utils.files import compute_file_sha256
 from marketdata.utils.paths import localizar
 
-KEYS = {"formacao", "cotahist", "eventos", "documentados", "parcelas", "formula_dia_ex", "series", "acrescentados", "deslistagem"}
+KEYS = {"formacao", "cotahist", "eventos", "documentados", "parcelas", "formula_dia_ex", "series", "acrescentados", "codigos_novos", "deslistagem"}
 RECIPE = {"bdi", "alerta"}
 ADDED = {"tipo", "company_id", "bdi", "desde", "ate"}
+RENAMED = {"codigo", "desde", "documento"}
 LINEAGE = ["provider_symbol", "date", "company_id", "share_type", "source_ticker"]
 SAME_BAR = ["close", "volume", "isin", "dist_number"]
 REGISTRY_SYMBOLS = ("simbolo_b3", "simbolo_incorporadora", "simbolo_incorporadora_2")
@@ -58,6 +62,9 @@ def validate(cfg: dict) -> dict:
     for symbol, spec in cfg["acrescentados"].items():
         if not symbol.endswith(".B3") or not isinstance(spec, dict) or set(spec) != ADDED or not isinstance(spec["bdi"], list) or not spec["bdi"]:
             raise SystemExit(f"acrescentados.{symbol}: pede um símbolo .B3 com exatamente {sorted(ADDED)}")
+    for symbol, spec in cfg["codigos_novos"].items():
+        if not isinstance(spec, dict) or set(spec) != RENAMED or not all(isinstance(v, str) and v for v in spec.values()):
+            raise SystemExit(f"codigos_novos.{symbol}: pede exatamente {sorted(RENAMED)}")
     return cfg
 
 
@@ -73,11 +80,23 @@ def rebuilt_bars(frozen: pl.DataFrame, quotes: pl.DataFrame, name: str) -> pl.Da
     return bars
 
 
-def later_bars(frozen: pl.DataFrame, quotes: pl.DataFrame, cut: date, end: date) -> tuple:
-    """(barras depois do corte, papéis cujo código novo negociou antes dele): a regra de linhagem de ``market.extend_b3_series``."""
+def later_bars(frozen: pl.DataFrame, quotes: pl.DataFrame, cut: date, end: date, renamed: dict) -> tuple:
+    """(barras depois do fim da série, papéis cujo código novo negociou antes do corte sem estar em ``renamed``): a regra de linhagem de
+    ``market.extend_b3_series``; o papel de ``renamed`` segue pelo código novo desde o primeiro pregão dele, que tem de ser o do documento."""
     live = market.live_symbols(frozen, cut)
     last = live.select("provider_symbol", "company_id", "share_type", pl.col("source_ticker").alias("ticker"), pl.col("date").alias("_last"))
-    new, disagree = market._new_bars(last, quotes, cut, end)
+    is_renamed = pl.col("provider_symbol").is_in(list(renamed))
+    new, disagree = market._new_bars(last.filter(~is_renamed), quotes, cut, end)
+    parts = [new]
+    for row in last.filter(is_renamed).iter_rows(named=True):
+        spec = renamed[row["provider_symbol"]]
+        since = date.fromisoformat(spec["desde"])
+        own = quotes.filter((pl.col("ticker") == spec["codigo"]) & (pl.col("date") > row["_last"]) & (pl.col("date") <= end))
+        between = quotes.filter((pl.col("ticker") == row["ticker"]) & (pl.col("date") > row["_last"]))
+        if own.is_empty() or own["date"].min() != since or between.height:
+            raise SystemExit(f"codigos_novos.{row['provider_symbol']}: {spec['codigo']} não começa em {since}, ou {row['ticker']} ainda negocia depois de {row['_last']}")
+        parts.append(own.with_columns(*[pl.lit(row[c]).alias(c) for c in ("provider_symbol", "company_id", "share_type", "_last")]).select(new.columns))
+    new = pl.concat(parts)
     return new.with_columns(pl.col("ticker").alias("source_ticker")), disagree
 
 
@@ -102,6 +121,22 @@ def missing_from_registry(registry: pl.DataFrame, bars: pl.DataFrame) -> list:
     symbols, tickers = set(bars["provider_symbol"].unique()), set(bars["source_ticker"].unique())
     return sorted({(r["company_id"], r[c]) for r in registry.iter_rows(named=True) for c in REGISTRY_SYMBOLS
                    if r.get(c) and r[c] not in symbols and (c == "simbolo_b3" or r[c].removesuffix(".B3") not in tickers)})
+
+
+def undeclared_final(registry: pl.DataFrame, bars: pl.DataFrame, cash: pl.DataFrame, end: date) -> list:
+    """Os proventos da ação que saiu com data com no último pregão dela, ou depois, somados, contra o ``provento_final`` da linha: [(símbolo, último pregão,
+    registrado, declarado)] das que não batem. Quem segue negociando no fim da safra não entra."""
+    out = []
+    for r in registry.iter_rows(named=True):
+        own = bars.filter(pl.col("provider_symbol") == r["simbolo_b3"]).select("date", "company_id", "share_type").sort("date").tail(1)
+        if own.is_empty() or own["date"][0] >= end:
+            continue
+        last, company, kind = own.row(0)
+        paid = cash.filter((pl.col("company_id") == company) & (pl.col("share_type") == kind) & (pl.col("com_date") >= last))["value_per_share"].sum()
+        declared = float(r.get("provento_final") or 0)
+        if abs(paid - declared) > 1e-9:
+            out.append((r["simbolo_b3"], str(last), paid, declared))
+    return out
 
 
 def issuer_check(cash_raw: pl.DataFrame, bars: pl.DataFrame) -> pl.DataFrame:
@@ -177,7 +212,7 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
         tickers = set(f["source_ticker"]) | {s.split(".")[0] for s in f["provider_symbol"].unique()}
         quotes = market.vista_quotes(vista, tickers, BDI[spec["bdi"]], spec["alerta"], end=end)
         old = rebuilt_bars(f, quotes, name)
-        new, stopped = later_bars(f, quotes, cut, end)
+        new, stopped = later_bars(f, quotes, cut, end, cfg["codigos_novos"])
         parts += [old, new.select(old.columns)]
         disagree += stopped
         print(name, old.height, "barras relidas,", new.height, "novas", flush=True)
@@ -205,6 +240,8 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
         raise SystemExit(f"proventos de outro emissor? {wrong.rows()}")
     documented = market.documented_records(sources["documentados"], bars)
     cash, stock = market.b3_events(raw["eventos_dinheiro"], raw["eventos_acoes"], codes, *documented, installments=installments)
+    if left := undeclared_final(registry, bars, cash, end):
+        raise SystemExit(f"provento com data com no último pregão da ação que saiu, sem provento_final igual no registro: {left}")
     series, bound = total_return(bars, cash, stock, marker_breaks=True, junction_break_log=market.JUNCTION, cash_formula=cfg["formula_dia_ex"])
     series = series.with_columns(pl.lit(market.B3_PRICE_SOURCE).alias("price_source"),
                                  gross_return(pl.col("close").shift(1).over("provider_symbol"), cfg["formula_dia_ex"]).log().alias("log_gross")).drop("share_spec")

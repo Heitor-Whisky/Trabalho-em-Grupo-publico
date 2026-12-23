@@ -2,7 +2,7 @@
  "corte_das_series": "2026-10-01",
  "fim": "2026-11-25",
  "simbolos": 639,
- "barras": 1224520,
+ "barras": 1224862,
  "acrescentados": [
   "AUAU3.B3",
   "BPAN12.B3",
@@ -26,34 +26,8 @@
   "provento": 287
  },
  "codigos_conferidos": 275,
- "codigo_trocado_antes_do_corte": [
-  {
-   "provider_symbol": "RIAA3.B3",
-   "ultima_congelada": "2026-02-04",
-   "codigos": [
-    "RIAA3"
-   ],
-   "isin": [
-    "BRRIAAACNOR2"
-   ],
-   "pregoes_antes_do_corte": 164,
-   "desde": "2026-02-05"
-  },
-  {
-   "provider_symbol": "SAUD3.B3",
-   "ultima_congelada": "2026-05-04",
-   "codigos": [
-    "SAUD3"
-   ],
-   "isin": [
-    "BRSAUDACNOR9"
-   ],
-   "pregoes_antes_do_corte": 106,
-   "desde": "2026-05-05"
-  }
- ],
+ "codigo_trocado_antes_do_corte": [],
  "fila": {
-  "codigo_trocado_antes_do_corte": 2,
   "provento_repetido_sem_prova": 156,
   "salto_sem_evento": 35
  }

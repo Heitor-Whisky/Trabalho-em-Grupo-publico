@@ -109,6 +109,9 @@ OPTIONAL_COLUMNS = ["relacao_troca_2", "simbolo_incorporadora_2", "moeda", "camb
     "direito_relacao", "direito_data_ex", "direito_preco", "direito_data_preco", "direito_fonte"] + [
     # the day from which the first asset received carries the holder's rights, when its document leaves out a distribution the old shares still get
     "ativo_desde", "ativo_desde_documento"] + [
+    # a distribution of the share that leaves whose com date is its last session: it never trades ex, so the series has no bar for it. The value per share is
+    # already inside ``valor_dinheiro``; the builder of the B3 series stops when the exchange registers one that is not declared here
+    "provento_final", "provento_final_documento"] + [
     "ressalva"]  # what the documented value does not prove (23/12/2026); it goes to the evidence
 RIGHT_BREAK = "spinoff_or_subscription"
 EXTERNAL_LAG_DAYS = 7  # the foreign close is the last one on or before the window exit, at most this many days before it
@@ -253,6 +256,9 @@ def _row_problem(x):
         return None
     if not all(str(x[c] or "").strip() for c in ["documento", "sha256", "publicado_em"]):
         return "Saída sem documento"
+    final, source = _number(x.get("provento_final")), str(x.get("provento_final_documento") or "").strip()
+    if (final is None) != (not source) or (final is not None and not 0 < final <= (_number(x["valor_dinheiro"]) or 0.0)):
+        return "Provento do último pregão sem documento ou fora do valor em dinheiro"
     if x["tipo"] == "sem_valor":
         return None
     try:
@@ -380,7 +386,9 @@ def delisting_corrections(registry, windows, bars):
         if not (entry_value > 0 and exit_value > 0):
             raise ValueError(f"Valor de saída ou de entrada não positivo: {key}")
         out.append({**base, "entry_adjusted": entry_value, "exit_adjusted": exit_value, "entry_volume": first["volume"], "exit_volume": exit_volume,
-                    "return": exit_value / entry_value - 1, "evidence": f"{RULE}: {text}; {doc}" + (f"; ressalva: {note}" if (note := str(x["ressalva"] or "").strip()) else "")})
+                    "return": exit_value / entry_value - 1, "evidence": f"{RULE}: {text}; {doc}" + (
+                        f"; o dinheiro inclui o provento do último pregão de R$ {final:g} ({x['provento_final_documento']})" if (final := _number(x["provento_final"])) else "")
+                    + (f"; ressalva: {note}" if (note := str(x["ressalva"] or "").strip()) else "")})
     schema = {"company_id": pl.String, "formation_date": pl.Date, "provider_symbol": pl.String, "entry": pl.Date, "exit": pl.Date,
               "entry_adjusted": pl.Float64, "exit_adjusted": pl.Float64, "entry_volume": pl.Float64, "exit_volume": pl.Float64, "return": pl.Float64,
               "evidence": pl.String, "correction_type": pl.String}
