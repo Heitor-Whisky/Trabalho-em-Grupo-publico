@@ -23,6 +23,8 @@ def test_a_tabela_cobre_as_repeticoes_das_coletas_com_prova_coerente():
     assert set(t["prova"]) <= {"documento", "yahoo", "yahoo_uma", "outra_classe", "pendente"}
     assert t.filter(pl.col("prova").is_in(REPEAT_UNREAD) & (pl.col("conta") != 1)).is_empty()
     assert t.filter((pl.col("prova") != "pendente") & (pl.col("evidencia").fill_null("") == "")).is_empty()
+    outra = t.filter(pl.col("prova") == "outra_classe")
+    assert outra.filter(pl.col("evidencia").str.split(":").list.first() == pl.col("typeStock")).is_empty()  # a prova vem de outra classe, não de outro registro da mesma
     g = classificar().grupos().filter(pl.col("n") > 1).select(REPEAT_KEY + [pl.col("n").cast(pl.Int64)])
     assert g.height == t.height and g.join(t, on=REPEAT_KEY + ["n"], nulls_equal=True).height == t.height
     lidos = pl.read_csv(PASTA / "documentos.csv", infer_schema=False).with_columns(pl.col("conta").cast(pl.Int64))

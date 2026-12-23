@@ -1,5 +1,7 @@
 """Caixa pela DFC e dívida pela soma das contas, com prova do próprio documento (marketdata/analytics/balance_evidence.py)."""
+import json
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
@@ -11,6 +13,8 @@ from test_knowledge_quarters import docs, row
 
 END = "2023-12-31"
 POLICY = {"enabled": True, "version": "t", "source": "t", "tolerance": "2000"}
+NOTE = {"company_id": "C", "start": "2023-03-31", "end": "2023-12-31", "source": "nota 4 da DFP"}
+CASH = {**POLICY, "notes": [NOTE]}
 
 
 def line(statement, code, value, name="x", **kw):
@@ -30,8 +34,8 @@ def stocks(lines, **policies):
     return AdvancedIndicators(KnowledgeQuarters(rows, docs(rows), docs(rows)[0]), dictionary).stocks(END)
 
 
-def cash(lines, on=True):
-    return stocks(lines, **({"cash_from_cash_flow": POLICY} if on else {}))["cash"]
+def cash(lines, on=True, policy=CASH):
+    return stocks(lines, **({"cash_from_cash_flow": policy} if on else {}))["cash"]
 
 
 def test_o_caixa_da_dfc_entra_so_quando_as_aplicacoes_explicam_a_diferenca():
@@ -52,6 +56,14 @@ def test_o_caixa_da_dfc_entra_so_quando_as_aplicacoes_explicam_a_diferenca():
 ])
 def test_sem_prova_fica_o_caixa_do_balanco(final, investments):
     assert cash([line("DFC_MI", "6.05.02", final), line("BPA", "1.01.02", investments)]).value == 1_000_000
+
+
+def test_sem_a_nota_lida_da_companhia_no_periodo_fica_o_balanco():
+    lines = [line("DFC_MI", "6.05.02", 321_000_000), line("BPA", "1.01.02", 320_000_000)]
+    assert cash(lines).calculation["note"] == NOTE["source"]
+    for other in ({"company_id": "D"}, {"end": "2023-09-30"}, {"start": "2024-03-31"}, {"source": ""}):
+        assert cash(lines, policy={**POLICY, "notes": [{**NOTE, **other}]}).value == 1_000_000
+    assert cash(lines, policy=POLICY).value == 1_000_000  # ligada sem nota nenhuma, não troca nada
 
 
 def test_caixa_restrito_nas_linhas_da_prova_recusa_a_troca():
@@ -101,3 +113,14 @@ def test_o_cache_leva_as_contas_da_prova_so_com_a_chave():
     both = {"cash_from_cash_flow": POLICY, "debt_from_children": POLICY}
     assert {p for _, p in balance_evidence.projection(both)} == {"6.05.02", "1.01.02", "2.01", "2.02"}
     assert Decimal(POLICY["tolerance"]) == 2000
+
+
+def test_a_chave_da_rodada6_e_a_regra_da_publicacao_tem_a_mesma_marca():
+    root = Path(__file__).resolve().parents[1]
+    key = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))["debt_from_children"]
+    rule = json.loads((root / "versionado/live/regras_release/divida_pelas_filhas_20261223.json").read_text("utf8"))
+    assert key["enabled"] and rule["marcas"] == [key["version"]]
+    lines = [line("BPP", "2.02", 7_000_000), line("BPP", "2.02.01.01", 7_000_000, "e")]
+    out = stocks(lines, debt_from_children=key)
+    marked = {name for name, cell in out.items() if key["version"] in str(cell.calculation)}
+    assert {"debt_long", "gross_debt_reported", "net_debt", "invested_capital"} <= marked <= set(rule["variaveis"])

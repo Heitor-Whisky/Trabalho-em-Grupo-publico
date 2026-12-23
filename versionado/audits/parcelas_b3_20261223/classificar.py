@@ -127,7 +127,7 @@ def main() -> None:
         if x["prova"] not in REPEAT_UNREAD:
             provados.setdefault(ato(x), []).append(x)
     for x in linhas:
-        irmas = provados.get(ato(x), [])
+        irmas = [i for i in provados.get(ato(x), []) if i["typeStock"] != x["typeStock"]]  # outro registro da mesma classe não é prova
         if x["prova"] == "pendente" and len({i["conta"] for i in irmas}) == 1:
             x.update(conta=irmas[0]["conta"], prova="outra_classe", evidencia=f"{irmas[0]['typeStock']}: {irmas[0]['evidencia']}")
     t = totais(pl.DataFrame(linhas, infer_schema_length=None))

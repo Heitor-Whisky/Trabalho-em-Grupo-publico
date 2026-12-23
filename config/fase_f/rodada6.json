@@ -102,7 +102,8 @@
    "disclosed_ebitda_judge": {"enabled": true, "version": "disclosed-ebitda-judge-20261207", "tolerance_relative": "0.01", "no_match": "use_disclosed",
                               "implied_dda_band": ["0.5", "2"], "accepted_proofs": ["declarado", "conciliacao", "rotulo_sem_qualificador"],
                               "source": "Decisões do pesquisador de 28/11/2026 (o divulgado é o juiz), 07/12/2026 (sem par, usa o divulgado) e 08/12/2026 (faixa pela D&A das fontes)"},
-   "disclosed_ebitda_last_resort": {"enabled": true, "version": "disclosed-ebitda-last-resort-20261208", "implied_dda_band": ["0.5", "2"], "accepted_proofs": ["declarado", "conciliacao", "rotulo_sem_qualificador"]}
+   "disclosed_ebitda_last_resort": {"enabled": true, "version": "disclosed-ebitda-last-resort-20261208", "implied_dda_band": ["0.5", "2"], "accepted_proofs": ["declarado", "conciliacao", "rotulo_sem_qualificador"]},
+   "debt_from_children": {"enabled": true, "version": "divida_pelas_filhas_20261223", "source": "Decisão do pesquisador, 23/12/2026 18:27 UTC, cartão \"Somar se o passivo fechar\": a conta-mãe da dívida zerada vale a soma das contas abaixo dela quando o total do passivo do prazo só fecha com elas; medição em versionado/audits/caixa_divida_20261223", "tolerance": "2000"}
   },
   "_chaves": "Decisões do pesquisador de 28/11, 07/12 (juiz no motor, com ou sem prova, sem par usa o divulgado) e 08/12/2026 (D9 revista: o divulgado entra no próprio ebitda_ttm, ordem calculado, divulgado, estimado). Na rodada5 as duas estavam desligadas (medição M2 da fase E).",
   "preparos": [
@@ -119,7 +120,8 @@
    "versionado/live/regras_release/zero_comparativo_20261214.json",
    "versionado/live/regras_release/comparativo_copiado_20261214.json",
    "versionado/live/regras_release/capex_obra_concessao_20261209b.json",
-   "versionado/live/regras_release/juiz_ebitda_divulgado_20261208.json"
+   "versionado/live/regras_release/juiz_ebitda_divulgado_20261208.json",
+   "versionado/live/regras_release/divida_pelas_filhas_20261223.json"
   ],
   "regras_release_faltando": [],
   "regras_sem_release": {"versao1.json": "a versão 1 entra como documento novo (chave de documento que a rodada5 não tem): a publicação a aceita pela companhia, como uma safra"}

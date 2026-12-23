@@ -15,20 +15,24 @@ Quando um dividendo ou JCP é pago em parcelas de mesmo valor, a B3 grava um reg
 
 | Prova | Conta | Registros |
 |---|---|---|
-| documento | soma | 40 |
+| documento | soma | 68 |
 | documento | uma vez | 8 |
 | yahoo | soma | 143 |
-| outra_classe (o mesmo ato provado na outra espécie) | soma | 121 |
-| yahoo_uma (o Yahoo mostra um só) | uma vez, a ler | 6 |
-| pendente | uma vez, a ler | 470 |
+| outra_classe (o mesmo ato provado na outra espécie) | soma | 143 |
+| yahoo_uma (o Yahoo mostra um só) | uma vez, a ler | 1 |
+| pendente | uma vez, a ler | 425 |
 
 São 788 registros. **Nenhuma repetição que cai numa janela da base v17 ficou sem prova:** as que o Yahoo não confirmava foram lidas no RAD.
 
-As séries da B3 também alimentam o beta (61 meses antes da formação) e o momento (13 meses). As repetições sem prova que caem nesses períodos estão em `pendentes_nos_sinais.csv`, da mais pesada à mais leve, com quantas linhas da base cada uma alcança: 31 registros. No período do momento só resta um, a correção monetária de 0,05% da MNDL3 de 27/05/2011 (`RENDIMENTO`): o aviso (RAD 295710) corrige cada parcela por um valor próprio, diferente do que a B3 repete, então ela fica pendente. Os outros 30 só entram no beta.
+As séries da B3 também alimentam o beta (61 meses antes da formação) e o momento (13 meses). Das 31 repetições sem prova que caíam nesses períodos, 28 foram lidas no RAD em 23/12/2026, e todas são parcelas (ou, na 020656 de 08/11/2010, dois pagamentos do mesmo valor, um do lucro e outro de reservas). As mais pesadas são a restituição de capital da CR2 (FIEI3, 27/04/2015, quatro parcelas de R$ 0,25, faltavam 22% do preço) e os dividendos retidos da Eletrobras (ELET3, 29/01/2010, quatro parcelas anuais, faltavam 21%). Nos dois casos o aviso dá as quatro parcelas a quem tinha a ação numa só data.
+
+Restam três em `pendentes_nos_sinais.csv`, de 0,02% a 0,05% do preço: a correção monetária da MNDL3 (08/06/2007 e 27/05/2011) e a da American Banknote, hoje VLID3 (30/03/2007). O documento corrige cada parcela por um valor próprio, e a B3 repete o mesmo valor em todas, então o registro não diz quanto a segunda pagou. Na MNDL3 de 08/05/2008 o `RENDIMENTO` conta cinco vezes: somado ao JCP ele dá R$ 0,008183 por ON, a parcela sem correção que o aviso mostra.
+
+Provento repetido em outro registro da mesma classe não é prova: `outra_classe` só aceita prova de outra espécie.
 
 ## O Yahoo que mostra um só pagamento
 
-Dos doze atos em que o Yahoo mostrava um só pagamento e o documento foi lido, três eram mesmo um só (EUCA 04/2012 e 12/2013, HYPE3 02/2024) e nove eram parcelas de que o Yahoo só pôs uma (CMIG3 04/2011, SHUL4 04/2013, PNVL3 12/2013, CLSC4 04/2015, VLID3 12/2016, EALT4 05/2018, 04/2021, 04/2022 e 04/2023). Por isso `yahoo_uma` conta uma vez, como o cartão manda, mas continua na lista de leitura. Quando o Yahoo mostra a soma, os documentos lidos confirmam (CMIG3 04/2014 e 06/2022, EALT4 04/2025).
+Dos dezessete atos em que o Yahoo mostrava um só pagamento e o documento foi lido, três eram mesmo um só (EUCA 04/2012 e 12/2013, HYPE3 02/2024) e catorze eram parcelas de que o Yahoo só pôs uma (POSI3 04/2010, 021180 04/2010, PNVL3 12/2010, 08/2012, 08/2013 e 12/2013, CMIG3 04/2011, SHUL4 04/2013, CLSC4 04/2015, VLID3 12/2016, EALT4 05/2018, 04/2021, 04/2022 e 04/2023). Por isso `yahoo_uma` conta uma vez, como o cartão manda, mas continua na lista de leitura. Quando o Yahoo mostra a soma, os documentos lidos confirmam (CMIG3 04/2014 e 06/2022, EALT4 04/2025).
 
 ## A repetição que não é nem uma nem todas
 

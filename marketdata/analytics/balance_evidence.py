@@ -1,8 +1,9 @@
 """Duas leituras do balanço corrigidas por prova do próprio documento, cada uma por uma chave do dicionário e desligada sem ela.
 
 - ``cash_from_cash_flow``: o caixa 1.01.01 passa ao saldo final da DFC (6.05.02) quando este é maior e a diferença é a linha de aplicações 1.01.02 inteira ou
-  até três subcontas dela: aplicações que a companhia somou ao caixa na DFC. A prova não diz que a nota explicativa as chama de equivalentes de caixa (Marfrig e
-  YDUQS de 12/2019 não chamam). Fora disso (operação à venda, conta garantida), ou com caixa restrito entre as linhas da prova, fica o do balanço.
+  até três subcontas dela: aplicações que a companhia somou ao caixa na DFC. A troca exige ainda a nota explicativa lida, que as chama de equivalentes de caixa
+  (decisão do pesquisador, 23/12/2026: Marfrig e YDUQS de 12/2019 não chamam): ``notes`` da chave traz, por companhia, ``{company_id, start, end, source}``, o
+  período que a leitura cobre. Fora disso (operação à venda, conta garantida), ou com caixa restrito entre as linhas da prova, fica o do balanço.
 - ``debt_from_children``: a conta-mãe da dívida (2.01.04 ou 2.02.01) que vem zerada passa à soma das contas abaixo dela, descendo até a primeira preenchida,
   quando o total do passivo do prazo (2.01 ou 2.02) só fecha com ela. As parcelas da dívida (empréstimos, debêntures, arrendamento) seguem a mesma leitura.
 
@@ -52,9 +53,17 @@ def _with(cell, value, rows, formula, policy, **evidence):
                 {"method": formula, "version": policy["version"], "source": policy["source"], "balance_value": str(cell.value), "inputs": [cell.calculation], **evidence})
 
 
-def cash_from_cash_flow(engine, cell, policy, restricted_words=()):
-    """``cell`` (1.01.01), or the final balance of the cash-flow statement when the short-term investments of the balance sheet explain the difference."""
-    if cell.value is None:
+def note_read(engine, policy, end):
+    """The attestation that the notes of this company call the investments cash equivalents at ``end``; None without it."""
+    company = engine.observation["company_id"]
+    return next((n for n in policy.get("notes") or [] if n["company_id"] == company and n["start"] <= end <= n["end"] and n.get("source")), None)
+
+
+def cash_from_cash_flow(engine, cell, policy, end, restricted_words=()):
+    """``cell`` (1.01.01), or the final balance of the cash-flow statement when the short-term investments of the balance sheet explain the difference and
+    the notes call them cash equivalents."""
+    note = note_read(engine, policy, end)
+    if cell.value is None or note is None:
         return cell
     final, investments = document_lines(engine, cell, CASH_FLOW, FINAL_BALANCE), document_lines(engine, cell, ("BPA",), INVESTMENTS)
     if not final or FINAL_BALANCE not in final or not investments:
@@ -74,7 +83,7 @@ def cash_from_cash_flow(engine, cell, policy, restricted_words=()):
     related = lambda a, b: a == b or a.startswith(b + ".") or b.startswith(a + ".")
     if not parts or any(related(r["account_code"], code) for rows in parts for r in rows for code in restricted):
         return cell
-    return _with(cell, total["analytic_value"], [total, *parts[0]], CASH, policy, investment_lines=[r["account_code"] for r in parts[0]])
+    return _with(cell, total["analytic_value"], [total, *parts[0]], CASH, policy, investment_lines=[r["account_code"] for r in parts[0]], note=note["source"])
 
 
 def debt_from_children(engine, cell, code, policy):
@@ -102,10 +111,10 @@ def debt_from_children(engine, cell, code, policy):
     return _with(cell, value, rows, DEBT, policy, children=[r["account_code"] for r in rows], section_total=str(total))
 
 
-def apply(engine, dictionary, rules, cells):
+def apply(engine, dictionary, rules, cells, end):
     """The balance cells of ``AdvancedIndicators.stocks`` with the readings the dictionary turns on."""
     if enabled(dictionary, CASH):
-        cells["cash"] = cash_from_cash_flow(engine, cells["cash"], dictionary[CASH], dictionary["restricted_cash_words"])
+        cells["cash"] = cash_from_cash_flow(engine, cells["cash"], dictionary[CASH], end, dictionary["restricted_cash_words"])
     if enabled(dictionary, DEBT):
         for name in [f"{part}_{term}" for part in DEBT_PARTS for term in ("short", "long")]:
             if name in cells:
