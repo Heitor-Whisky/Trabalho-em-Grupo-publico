@@ -30,6 +30,11 @@ Base (one row per company and formation):
   is the company's real delay and is not a case.
 - ``conhecido_antes_do_periodo`` (19/12/2026): the model's data known on or before the reference date of its own document, which no
   filing allows (a knowledge date read from the wrong field).
+- ``saida_sem_retorno`` (23/12/2026, B1 of the stress): the company's last window, the one in which its trading ended, is out of the
+  base because no return was documented (the added rows of the ``deslistagem_`` scenarios, ``cenarios_linhas_adicionais.csv``). With the
+  exit registry (E1) only the exits without a document should remain, each with its cause.
+- ``janela_yahoo_sem_b3`` (23/12/2026, B3 of the stress): a window kept on Yahoo although it diverges from B3 by more than 1 p.p. or
+  has a large cash event, because the B3 series could not price it (the mark ``retorno_yahoo_sem_serie_b3`` of the returns step).
 
 A column a check needs and the frame lacks gives the check with ``executada`` false (alerta): it did not run, it did not pass.
 """
@@ -65,7 +70,12 @@ BASE_CONTROLS = {"queda_extrema": f"Retorno futuro abaixo de {FALL_PCT:g}%",
                  "cadastro_na_data": "FCA vigente na formação com registro na CVM não ativo ou emissor em falência ou liquidação",
                  "versao_tardia": (f"Documento da observação em versão posterior à primeira, conhecido mais de {LATE_DAYS} dias depois do prazo legal "
                                    f"(ITR {ITR_DAYS} dias, DFP {DFP_MONTHS} meses)"),
-                 "conhecido_antes_do_periodo": "Dados do modelo conhecidos na data de referência do próprio documento ou antes dela"}
+                 "conhecido_antes_do_periodo": "Dados do modelo conhecidos na data de referência do próprio documento ou antes dela",
+                 "saida_sem_retorno": "Última janela da companhia, a do fim da negociação, fora da base por falta de retorno documentado",
+                 "janela_yahoo_sem_b3": "Janela mantida no Yahoo com divergência da B3 ou provento grande, sem série da B3 que a precifique"}
+EXTRA_ROWS = "cenarios_linhas_adicionais.csv"  # the base's file the exit control reads, next to base_principal.parquet
+EXIT_SCENARIOS = r"^deslistagem_(menos_)?\d+$"
+FROM_EXTRA_ROWS = ("saida_sem_retorno",)
 ISSUER_ENDED = ("falên", "falen", "liquida")
 NEEDS = {
     "componentes_acima_da_divida": ("gross_debt_reported",) + DEBT_COMPONENTS,
@@ -79,6 +89,8 @@ NEEDS = {
     "cadastro_na_data": ("formation_date", "situacao_registro_fca_na_data", "situacao_emissor_fca_na_data"),
     "versao_tardia": ("formation_date", "reference_date", "document_type", "filing_version", "model_available_from"),
     "conhecido_antes_do_periodo": ("formation_date", "reference_date", "model_available_from"),
+    "saida_sem_retorno": ("scenario", "company_id", "formation_date"),
+    "janela_yahoo_sem_b3": ("formation_date", "retorno_yahoo_sem_serie_b3"),
 }
 
 
@@ -161,6 +173,16 @@ def base_cases(base: pl.DataFrame, control: str) -> pl.DataFrame:
             deadline = [pl.col("_prazo").cast(pl.String).alias("prazo_legal"), "document_type", "filing_version"]
         return found.select("company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10).alias("reference_date"),
                             pl.col("_conhecido").cast(pl.String).alias("valor"), pl.col("_ref").cast(pl.String).alias("data_do_documento"), *deadline, *extra)
+    if control == "saida_sem_retorno":  # ``base`` here is the table of the added rows: one row per scenario of the same window
+        extra = [c for c in ("name", "provider_symbol", "primary_exclusion") if c in base.columns]
+        return (base.filter(pl.col("scenario").cast(pl.String).str.contains(EXIT_SCENARIOS))
+                .select("company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10).alias("reference_date"), *extra)
+                .unique(["company_id", "reference_date"], keep="first", maintain_order=True))
+    if control == "janela_yahoo_sem_b3":
+        extra = [c for c in ("ticker", "price_source") if c in base.columns]
+        marked = pl.col("retorno_yahoo_sem_serie_b3").cast(pl.String).str.to_lowercase().is_in(["true", "1"])
+        return base.filter(marked).select("company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10).alias("reference_date"),
+                                          *([pl.col("return_future_pct").cast(pl.Float64).alias("valor")] if "return_future_pct" in base.columns else []), *extra)
     raise ValueError(f"Controle de base desconhecido: {control}")
 
 
@@ -219,5 +241,15 @@ def panel_checks(panel: pl.DataFrame, causes: list) -> tuple[list, dict]:
     return _run(panel, PANEL_CONTROLS, panel_cases, causes)
 
 
-def base_checks(base: pl.DataFrame, causes: list) -> tuple[list, dict]:
-    return _run(base, BASE_CONTROLS, base_cases, causes)
+def base_checks(base: pl.DataFrame, causes: list, extra_rows: Optional[pl.DataFrame] = None) -> tuple[list, dict]:
+    """The base controls; ``extra_rows``: the base's ``cenarios_linhas_adicionais.csv``. Without it the exit control says it did not run."""
+    own = {k: v for k, v in BASE_CONTROLS.items() if k not in FROM_EXTRA_ROWS}
+    checks, tables = _run(base, own, base_cases, causes)
+    rows = extra_rows if extra_rows is not None else pl.DataFrame()
+    more, cases = _run(rows, {k: BASE_CONTROLS[k] for k in FROM_EXTRA_ROWS}, base_cases, causes)
+    return checks + more, tables | cases
+
+
+def read_extra_rows(folder) -> Optional[pl.DataFrame]:
+    path = Path(folder) / EXTRA_ROWS
+    return pl.read_csv(path, infer_schema_length=0) if path.is_file() else None

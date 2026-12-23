@@ -131,3 +131,29 @@ def test_a_late_restated_version_and_knowledge_before_the_period():
     assert early["company_id"].to_list() == ["E"]
     checks, _ = sc.base_checks(base.drop("filing_version"), [])
     assert next(c for c in checks if c["checagem"] == "versao_tardia")["executada"] is False
+
+
+def test_an_exit_without_a_documented_return_is_a_case_once():
+    """23/12/2026 (B1 of the stress): each scenario adds the same window; the case is the window. Without the file the control did not run."""
+    base = pl.DataFrame({"company_id": ["A"], "formation_date": ["2020-09-30"]})
+    rows = pl.DataFrame({"scenario": ["deslistagem_menos_30", "deslistagem_menos_100", "deslistagem_ultimo_negocio_menos_100", "e10_limite_inferior"],
+                         "company_id": ["A", "A", "B", "C"], "formation_date": ["2020-12-31T00:00:00.000"] * 4})
+    checks, tables = sc.base_checks(base, [], rows)
+    assert tables["saida_sem_retorno"].select("company_id", "reference_date").rows() == [("A", "2020-12-31")]
+    cause = {"controle": "saida_sem_retorno", "company_id": "A", "data": "2020-12-31", "causa": "falência sem pagamento ao acionista", "documento": "fato relevante"}
+    checks, _ = sc.base_checks(base, [cause], rows)
+    assert next(c for c in checks if c["checagem"] == "saida_sem_retorno")["situacao"] == "ok"
+    checks, _ = sc.base_checks(base, [])
+    assert next(c for c in checks if c["checagem"] == "saida_sem_retorno")["executada"] is False
+
+
+def test_the_exits_of_the_published_base_are_listed():
+    from marketdata.utils.paths import localizar
+    rows = sc.read_extra_rows(localizar("versionado/exports/mestrado_didatico_v17_20261030"))
+    assert sc.base_cases(rows, "saida_sem_retorno").height == 55
+
+
+def test_a_window_kept_on_yahoo_without_a_b3_series_is_a_case():
+    for values in ([True, False, None], ["true", "false", None]):
+        base = pl.DataFrame({"company_id": ["A", "B", "C"], "formation_date": ["2020-09-30"] * 3, "return_future_pct": [4.0, 5.0, 6.0], "retorno_yahoo_sem_serie_b3": values})
+        assert sc.base_cases(base, "janela_yahoo_sem_b3").select("company_id", "valor").rows() == [("A", 4.0)]
