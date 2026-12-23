@@ -240,9 +240,10 @@ def test_a_declaracao_pede_as_duas_contagens(tmp_path):
 
 def test_o_cenario_do_ultimo_negocio_so_entra_com_saida_sem_valor():
     cfg = {"extra_row_scenarios": {"delisting": {"returns_pct": [-30]}}}
-    assert retornos.with_scenario(cfg, False) == cfg
+    assert retornos.with_scenario({}, False) == {}
+    assert retornos.with_scenario(cfg, False)["extra_row_scenarios"]["delisting"] == {"returns_pct": [-30], "exclude_still_trading": True}
     on = retornos.with_scenario(cfg, True)
-    assert on["extra_row_scenarios"]["delisting"] == {"returns_pct": [-30], "last_trade_returns_pct": [-100]}
+    assert on["extra_row_scenarios"]["delisting"] == {"returns_pct": [-30], "exclude_still_trading": True, "last_trade_returns_pct": [-100]}
     assert retornos.with_scenario(on, True) == on  # a base anterior já o trazia
     for wrong in ({"extra_row_scenarios": {"delisting": {"last_trade_returns_pct": [-50]}}}, {}):
         with pytest.raises(SystemExit):

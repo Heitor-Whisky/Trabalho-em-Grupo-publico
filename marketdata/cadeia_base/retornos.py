@@ -449,8 +449,11 @@ def _compare_run(c, run: str) -> tuple:
 
 
 def with_scenario(cfg: dict, last_trade: bool) -> dict:
-    """A configuração da base com o cenário de B1: com saída sem valor documentado, o retorno do último negócio também é medido a −100%."""
+    """A configuração da base com o cenário de B1: com saída sem valor documentado, o retorno do último negócio também é medido a −100%; e a janela em que
+    a ação seguiu negociando e só o ajuste quebrou deixa de contar como saída da bolsa (``exclude_still_trading``, 23/12/2026)."""
     out = json.loads(json.dumps(cfg))
+    if on := (out.get("extra_row_scenarios") or {}).get("delisting"):
+        out["extra_row_scenarios"]["delisting"] = {**(on if isinstance(on, dict) else {}), "exclude_still_trading": True}
     if last_trade:
         spec = (out.get("extra_row_scenarios") or {}).get("delisting")
         if not spec:
