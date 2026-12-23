@@ -27,13 +27,18 @@ As parcelas (`loans_*`, `debentures_*` e o arrendamento dentro da dívida) ficam
 
 - **Partes relacionadas:** empréstimo de controlador, sócio, coligada ou outra empresa do grupo, e mútuo.
 - **Outras contas:** arrendamento, derivativo e hedge, garantia, fornecedor, compra de ativos, tributo e parcelamento.
-- **Recebíveis vendidos e risco sacado**, que têm outra natureza e esperam decisão própria. A lista está em `fora_recebiveis_e_risco_sacado.csv`: cotas de FIDC, cessão e antecipação de recebíveis (514 linhas, 38 companhias, 126 com 5% do ativo ou mais) e risco sacado e forfait (275 linhas, 18 companhias, 44 com 5% ou mais).
+- **Recebíveis vendidos e risco sacado**, que têm outra natureza e regra própria (decisões do pesquisador, 23/12/2026 23:30 UTC). Recebível vendido: "Somar só com a nota lida", ou seja, só quando a nota mostra que a companhia ainda deve; as notas estão em leitura e nada entrou ainda. Risco sacado: "Fora da dívida, em coluna própria" ([risco_sacado](../risco_sacado_20261223/LEIA_ME.md)). A lista está em `fora_recebiveis_e_risco_sacado.csv`: cotas de FIDC, cessão e antecipação de recebíveis (521 linhas, 38 companhias, 142 com 5% do ativo ou mais; inclui as "Operações Financeiras" da Padtec, que pela nota 17 de 2023 são vendor e forfait com coobrigação) e risco sacado e forfait (275 linhas, 18 companhias, 44 com 5% ou mais).
 - **PESA e securitizados da Pomifrutas**, que a companhia mostra em nota própria, líquidos dos títulos do Tesouro.
 - **Debêntures participativas da Vale.** Pagam parte da receita das minas e ficam a valor justo.
 - **Compulsório da Eletrobras** (cerca de 0,3% do ativo). É a devolução de um empréstimo cobrado por lei na conta de luz, e não uma captação da companhia.
 - **"Credores por financiamento" da Oceanpact.** Pela nota 19.3, é a compra de embarcação e de bens a prazo, paga ao vendedor: compra de ativos.
 - **"Dívidas com e sem direito de regresso" da Embraer** (cerca de 3% do ativo). Pela nota 9.2, são recebíveis de aeronaves vendidos ou financiados por terceiros. Seguem a decisão dos recebíveis vendidos.
-- **"Captação de recursos de terceiros" da Randon** (cerca de 2%). A companhia a soma à sua dívida líquida, mas nenhuma nota do ITR de 03/2021 diz a origem do dinheiro.
+- **O que o banco ou a financeira do próprio grupo deve** (`fora_banco_do_grupo.csv`). Decisão do pesquisador (23/12/2026 23:31 UTC): "Somar só o que paga juros". Entra só o valor que a nota separa em cada data; onde ela não separa, nada se estima, e a dívida fica sem a parcela. Nenhum valor entrou ainda. São três coisas diferentes:
+  - Captação a juros. A conta de cartões do Carrefour inclui letras financeiras do Banco CSF. A Randon soma "Captação de recursos de terceiros" à sua dívida líquida, mas a nota de 09/2022 não diz a taxa nem o credor. Os depósitos interfinanceiros do Magazine Luiza (2011 e 2012) são da Luizacred junto ao Itaú, seu sócio: parte relacionada.
+  - Compras no cartão que o banco ainda vai repassar às lojas: Riachuelo, Renner e Magazine Luiza. Parecem mais conta a pagar a fornecedor.
+  - Saldo de conta digital de clientes: CSU.
+
+  Na Riachuelo, a captação da financeira já está em empréstimos (632 de 908 milhões em 12/2018), e portanto na dívida da base.
 - **"Créditos conversíveis em ações" da Saraiva** (3% a 25% do ativo, 4 balanços de 2022 e 2023). Pelo nome, são créditos da recuperação judicial que viram ações. A nota não foi lida.
 - **Provisão para debêntures da Sansuy e ajuste a valor justo de debêntures da Eneva.** Pelo nome, não são o saldo de um empréstimo. As notas dessas duas não foram lidas.
 - **Linha de nome errado** (`excecoes.csv`, com documento e data). São duas companhias:
@@ -44,7 +49,7 @@ A exceção vale só na data lida. A cada safra, rode `medir.py`. Ele avisa se s
 
 ## Notas lidas
 
-`notas_lidas.csv` traz 31 documentos, no máximo dois por companhia. As 25 companhias da medição têm prova:
+`notas_lidas.csv` traz 37 documentos, no máximo dois por companhia. As 25 companhias da medição têm prova:
 
 - 23 pela nota ou pelo comentário do próprio documento. O CRI da Rumo (2015 e 2016) é o da nota da Cosan Logística, que a controla.
 - Azul: o balanço individual do mesmo documento põe o mesmo valor em 2.02.01.02 (Debêntures), nas cinco datas.

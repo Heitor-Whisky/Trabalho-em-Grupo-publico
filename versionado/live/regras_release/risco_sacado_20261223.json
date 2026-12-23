@@ -1,0 +1,21 @@
+{
+ "id": "risco_sacado_20261223",
+ "data": "2026-12-23",
+ "descricao": "Duas variáveis novas, supplier_finance_short e supplier_finance_long: a soma das contas do passivo de cada prazo com nome de risco sacado, forfait, confirming ou convênio com fornecedores, fora da dívida, que não muda. Sem conta com esse nome o valor é ausente, com causa (chave supplier_finance do dicionário, marketdata/analytics/balance_evidence.py). Entra só no preparo completo, com o dicionário que tem a chave ligada",
+ "decisao": "pesquisador, 23/12/2026 23:30 UTC, cartão \"Fora da dívida, em coluna própria\"",
+ "documentos": [
+  "versionado/audits/risco_sacado_20261223/LEIA_ME.md",
+  "docs/pesquisa/FASE_F_RODADA_INTEIRA.md"
+ ],
+ "variaveis": [
+  "supplier_finance_short",
+  "supplier_finance_long"
+ ],
+ "colunas": [
+  "supplier_finance_short",
+  "supplier_finance_long"
+ ],
+ "marcas": [
+  "risco_sacado_20261223"
+ ]
+}

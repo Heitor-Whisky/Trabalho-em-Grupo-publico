@@ -1,0 +1,5 @@
+{
+ "tolerance": "2000",
+ "words": ["risco +sacado", "forfait", "confirming", "^ *fornecedor.*convenio", "^ *convenios?$", "^fornecedores - antecipacao$", "^fornecedores - acordos de financiamento$"],
+ "exclude_words": ["^fornecedores e ", "contas a pagar a empreiteiros"]
+}
