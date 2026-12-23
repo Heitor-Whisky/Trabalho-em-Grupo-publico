@@ -9,7 +9,7 @@ from marketdata.analytics.knowledge_quarters import Cell, quarter_end
 from marketdata.services.quarterly_research import ratio as base_ratio
 from marketdata.analytics.account_labels import label_matches, scope_account_names
 from marketdata.analytics.accounting_basis import row_keys
-from marketdata.analytics import concession_works
+from marketdata.analytics import balance_evidence, concession_works
 
 
 def ratio(numerator,denominator,formula):
@@ -244,7 +244,7 @@ class AdvancedIndicators:
 
     def stocks(self,end):
         names=['debt_short','debt_long','lease_inside_short','lease_inside_long','cash','equity','loans_short','loans_long','debentures_short','debentures_long']
-        out={n:self.component(n,end) for n in names}
+        out=balance_evidence.apply(self.engine,self.dictionary,self.rules,{n:self.component(n,end) for n in names})
         out['lease_inside']=arithmetic([out['lease_inside_short'],out['lease_inside_long']],[1,1],'lease_in_financial_debt_parents')
         out['gross_debt_reported']=arithmetic([out['debt_short'],out['debt_long']],[1,1],'reported_financial_debt_parents')
         out['gross_debt_without_leases']=arithmetic([out['gross_debt_reported'],out['lease_inside']],[1,-1],'reported_debt_minus_identified_embedded_leases')
