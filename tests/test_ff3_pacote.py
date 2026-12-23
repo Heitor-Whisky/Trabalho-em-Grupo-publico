@@ -1165,8 +1165,8 @@ def test_e02_distribuicao_quadro_adiantado_fica(tmp_path, monkeypatch):
 
 
 def test_e02_distribuicao_nao_tira_documento_com_leitura_curada(tmp_path, monkeypatch):
-    """Ensaio do PR 152 (014524 FRE 69050): o quadro traz só a emissão, e um balanço novo confirma a distribuição; com leitura ou descarte curado do documento, a
-    versão fica para a curadoria corrigir; o FRE de outra companhia com o mesmo número continua julgado."""
+    """Ensaio do PR 152 (014524 FRE 69050): o quadro traz só a emissão, e um balanço novo confirma a distribuição; com leitura ou descarte curado das emitidas, a
+    versão fica para a curadoria corrigir; o descarte só da tesouraria não a protege, e o FRE de outra companhia com o mesmo número continua julgado."""
     D, S = date.fromisoformat, pl.String
     pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"DISTRIBUICAO_NO_RAD": True})
     itr = pl.DataFrame({"company_id": ["014524"], "tipo_doc": ["ITR"], "doc_id": ["73441"], "versao": [1], "data_ref": [D("2017-09-30")], "especie": ["ON"], "emitidas": [204011012.0]})
@@ -1175,10 +1175,11 @@ def test_e02_distribuicao_nao_tira_documento_com_leitura_curada(tmp_path, monkey
             "total_implicito": 204011012.0, "dif_log_distribuicao": -2.56}
     curado = tmp_path / "curado.csv"
     pac._EV_D225 = {}
-    for chave, companhia, sai in ((None, None, True), ("LEITURAS_CURADAS", "014524", False), ("DESCARTES_CURADOS", "014524", False), ("LEITURAS_CURADAS", "000001", True)):
+    for chave, companhia, campos, sai in ((None, None, "", True), ("LEITURAS_CURADAS", "014524", None, False), ("DESCARTES_CURADOS", "014524", "emitidas;tesouraria", False),
+                                          ("DESCARTES_CURADOS", "014524", "tesouraria", True), ("LEITURAS_CURADAS", "000001", None, True)):
         for k in ("LEITURAS_CURADAS", "DESCARTES_CURADOS"):
             monkeypatch.setattr(sys.modules["comum"], k, curado if k == chave else None)
-        curado.write_text(f"company_id,doc_id\n{companhia},69050\n", "utf8")
+        curado.write_text("company_id,doc_id" + (f"\n{companhia},69050" if campos is None else f",campos\n{companhia},69050,{campos}") + "\n", "utf8")
         pac._RAD_CACHE.update({"r": (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None), "dsd": [], "ruins": [dict(ruim)]})
         assert pac._distribuicao_confirmada(itr) == ({("014524", "69050", 1)} if sai else set())
 

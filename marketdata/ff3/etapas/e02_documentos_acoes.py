@@ -831,14 +831,14 @@ def _itr_completo(E):
 
 
 def _documentos_curados():
-    """marketdata: {(company_id, doc_id)} das leituras e dos descartes curados."""
+    """marketdata: {(company_id, doc_id)} das leituras e dos descartes curados das emitidas (o descarte só da tesouraria não diz nada do quadro de capital)."""
     import csv as _csv
     import comum as _cm_cur
     out = set()
     for arq in (_cm_cur.LEITURAS_CURADAS, _cm_cur.DESCARTES_CURADOS):
         if arq is not None:
             with open(arq, encoding="utf-8-sig", newline="") as f:
-                out |= {(r["company_id"], r["doc_id"]) for r in _csv.DictReader(f)}
+                out |= {(r["company_id"], r["doc_id"]) for r in _csv.DictReader(f) if "emitidas" in (r.get("campos") or "emitidas").split(";")}
     return out
 
 
@@ -894,7 +894,7 @@ def _distribuicao_confirmada(itr_docs):
     for c_ in cand:
         cid, en = c_["company_id"], c_["entrega"]
         tq = c_["Quantidade_Total_Acoes"]
-        # ensaio dos balanços de antes de 2020 (PR 152): o quadro com leitura ou descarte curado já foi lido no documento, e a curadoria decide; julgado pela
+        # ensaio dos balanços de antes de 2020 (PR 152): o quadro com leitura ou descarte curado das emitidas já foi lido no documento, e a curadoria decide; julgado pela
         # quantidade crua, o FRE inteiro saía (014524 FRE 69050: o quadro traz só a emissão, corrigida de 9.193.408 para 118.497.924)
         if (cid, str(c_["ID_Documento"])) in curados:
             c_["causa_mantido"] = "leitura ou descarte curado"
