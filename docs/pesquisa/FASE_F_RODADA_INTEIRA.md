@@ -141,7 +141,7 @@ python -m marketdata atualizar base rodada6_base --base data/live/bases/<pasta> 
 
 Leve ao relatório da F4 `retornos/configuracao.json` (janelas por tipo) e `retornos/conferencia.json` (quem entrou e quem saiu).
 
-Antes de rodar: construir no PC as séries da B3 com `cash_formula` `canonical`, inclusive as das ações recebidas nas saídas (o passo recusa série na fórmula antiga). Só construa depois do B11. As saídas da PETZ3 (formação 2025-12-31) e da AESB3 (2024-09-30) entram no registro por PR próprio, e as séries têm de trazer PETZ3, AUAU3, AESB3 e AURE3: uma linha recusada derruba o registro inteiro.
+Antes de rodar: construir no PC as séries da B3 com `cash_formula` `canonical`, inclusive as das ações recebidas nas saídas (o passo recusa série na fórmula antiga). Só construa depois do B11. As saídas da PETZ3 (formação 2025-12-31) e da AESB3 (2024-09-30) entram no registro por PR próprio, e as séries têm de trazer PETZ3, AUAU3, AESB3 e AURE3: uma linha recusada derruba o registro inteiro. Com as séries prontas, e antes de `configurar-retornos`, rode no PC `versionado/audits/fase_e_20261213/e1_regra/medir_saida.py` sobre o registro inteiro (60 linhas em 23/12/2026) e confira que nenhuma linha é recusada (condição da revisão do PR 159).
 
 A base 4.1 parte da pasta `base_retornos` (a do último passo com formação), que tem o formato do staging de uma cadeia: `staging_anterior` aponta para ela, e os logs das marcas passam a ser só o da base inteira. A cópia grava em `partida.json`, na pasta dos recibos, de qual base, formação e camadas a cadeia seguinte parte, e o método dos passos próprios; `verificar-insumos` da seguinte confere tudo contra esse arquivo. O teste `tests/test_cadeia_duas_bases.py` monta duas bases seguidas em ponto pequeno.
 
