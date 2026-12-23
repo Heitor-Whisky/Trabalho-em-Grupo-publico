@@ -1,0 +1,43 @@
+{
+ "formacao": "versionado/audits/formacao_v17_20261030/formacao_v17.json",
+ "corte": "2026-10-01",
+ "cotahist": "data/research/cotahist_b3_20261126",
+ "eventos": "data/research/eventos_b3_20261126",
+ "yahoo": "data/research/precos_yahoo_20261126",
+ "documentados": "data/research/eventos_documentados_v15_20261024/eventos_documentados.csv",
+ "formula_dia_ex": "reinvest",
+ "series": {
+  "serie_b3_v15_20261024/serie_b3_20261002/series_b3.parquet": {
+   "bdi": "v1",
+   "alerta": [],
+   "documentados": true
+  },
+  "serie_b3_recuperadas_20261003/series_b3.parquet": {
+   "bdi": "v1",
+   "alerta": [
+    "58"
+   ],
+   "documentados": false
+  },
+  "serie_b3_v15_20261024/serie_b3_v11_20261004/series_b3.parquet": {
+   "bdi": "v1",
+   "alerta": [],
+   "documentados": true
+  },
+  "serie_b3_sucessoes_v11_20261004/series_b3.parquet": {
+   "bdi": "v1",
+   "alerta": [
+    "58"
+   ],
+   "documentados": false
+  },
+  "serie_b3_fictor_v11_20261004/series_b3.parquet": null,
+  "serie_b3_smiles_v11_2_20261005/series_b3.parquet": null,
+  "serie_b3_v15_20261024/serie_b3_v12_20261017/series_b3.parquet": {
+   "bdi": "v1",
+   "alerta": [],
+   "documentados": true
+  },
+  "serie_b3_v12_1_20261017/series_b3.parquet": null
+ }
+}
