@@ -135,6 +135,7 @@ Monta o painel de formação: datas comuns, instrumento, liquidez e retorno do t
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
 | `<config>` | sim |  |  |
+| `--esperar` | não |  | Wait for the heavy-work lock of the PC instead of refusing |
 
 ### `prepare-estimation`
 
@@ -145,6 +146,7 @@ Prepara a base didática de um painel congelado por uma configuração achatada,
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
 | `<config>` | sim |  |  |
+| `--esperar` | não |  | Wait for the heavy-work lock of the PC instead of refusing |
 
 ### `cadeia-base`
 
@@ -157,6 +159,7 @@ A cadeia da base de uma rodada no pacote (`marketdata/cadeia_base`), configurada
 | `<config>` | sim |  | a configuração da cadeia (config/cadeia_base/<rótulo>.json) |
 | `<etapa>` | sim |  | a etapa a rodar; 'plano' imprime a ordem dos comandos Opções: `preflight`, `celulas-painel`, `configurar-formacao`, `comparar-formacao`, `controle-marcas`, `camadas`, `configurar-base`, `recontar-cenarios`, `recalcular-marcas`, `trava`, `configurar-decisoes`, `conferir-decisoes`, `copiar`, `plano`. |
 | `--retomar` | não |  | preflight: o staging pode existir (retomada) |
+| `--esperar` | não |  | espera a trava de trabalho pesado do PC em vez de recusar |
 | `--so-registrar` | não |  | a vigia registra as aberturas fora da declaração sem parar a etapa |
 | `--lado` | não |  | recontar-cenarios: o lado (a = base anterior, b = base nova) Opções: `a`, `b`. |
 | `--variante` | não |  | trava: variante de controle da linha que só muda de elegibilidade Opções: `aceitar`, `recusar`. |

@@ -113,6 +113,33 @@ def uma_por_vez(oque: str, esperar: bool = False, caminho: Optional[Path] = None
             pass
 
 
+def trava_minha(caminho: Optional[Path] = None) -> bool:
+    """Se quem tem a trava é este processo ou um ancestral dele (o ``conferir`` que chamou um comando pesado): o trabalho já está na vez."""
+    dono = dono_da_trava(caminho)
+    if not dono:
+        return False
+    if dono["pid"] == os.getpid():
+        return True
+    import psutil
+
+    try:
+        return dono["pid"] in {p.pid for p in psutil.Process().parents()}
+    except psutil.Error:
+        return False
+
+
+@contextmanager
+def na_vez(oque: str, esperar: bool = False, caminho: Optional[Path] = None):
+    """A trava de trabalho pesado em volta de um comando pesado do pacote (etapas da ``cadeia-base``, ``formation``, ``prepare-estimation``). Se este
+    processo ou um ancestral já a tem, segue sem pegar outra. Fora do PC (sem a pasta das execuções e sem ``MARKETDATA_TRAVA_PESADA``) não há trava."""
+    caminho = Path(caminho or caminho_da_trava())
+    if (not os.environ.get(TRAVA_ENV) and not caminho.parent.is_dir()) or trava_minha(caminho):
+        yield None
+        return
+    with uma_por_vez(oque, esperar=esperar, caminho=caminho) as meu:
+        yield meu
+
+
 def memoria_da_arvore(pid: int) -> int:
     """Bytes residentes do processo e de todos os descendentes (no Windows, o working set de cada um)."""
     import psutil

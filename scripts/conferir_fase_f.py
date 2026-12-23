@@ -34,7 +34,7 @@ DOCUMENTOS = [ROOT / "versionado/insumos/motor/documents_v16.parquet", ROOT / "v
 CAPITALIZACAO_PRE_V15_3 = ROOT / "versionado/audits/capitalizacao_base_inteira_20261208"
 OK, PENDENTE, FORA = "ok", "pendente", "fora"
 # arquivos de versionado/live que não são regra de contrato nem do motor (registros, provas, catálogos)
-NAO_REGRA = {"causas_controles_estresse.json", "curadoria_decisoes.json", "politica_controles_provas.json", "versoes_base.json", "versoes_fora.json"}
+NAO_REGRA = {"causas_controles_estresse.json", "curadoria_decisoes.json", "dicionario_rodada6.json", "politica_controles_provas.json", "versoes_base.json", "versoes_fora.json"}
 
 
 def _item(estado: str, o_que: str, **extra) -> dict:
@@ -228,6 +228,58 @@ def cadeia_base_opcoes(cfg: dict = None) -> dict:
     return _item(estado, "B3: decisões da base na cadeia-base (arrendamento fora da dívida, situação do FCA) e ligadas na configuração da rodada6", cadeia=cadeia, **tem)
 
 
+def _configs_da_rodada_anterior(cfg: dict) -> Path:
+    return Path(cfg["pc"]["motor"]) / f"vivo_{cfg['rotulos']['anterior']}" / "configs"
+
+
+def dicionario(cfg: dict, no_pc: bool) -> dict:
+    """O dicionário da rodada é o de origem mais as chaves do roteiro, com versão própria e nada além; no PC, a origem é o dicionário que a rodada
+    anterior leu (fora a obra de concessão, que o preparo põe sozinho com uma versão composta)."""
+    f3 = cfg["f3_motor"]
+    origem = json.loads((ROOT / f3["dicionario_de_origem"]).read_text("utf8"))
+    path = ROOT / f3["dicionario_novo"]
+    if not path.exists():
+        return _item(PENDENTE, "Dicionário da rodada (F3)", causa=f"falta {f3['dicionario_novo']}")
+    novo, chaves = json.loads(path.read_text("utf8")), f3["chaves_do_dicionario_novo"]
+    diferentes = sorted(k for k in set(novo) | set(origem) | set(chaves) if k != "version" and novo.get(k) != {**origem, **chaves}.get(k))
+    versao = bool(novo.get("version")) and novo["version"] != origem.get("version")
+    out = {"origem": f3["dicionario_de_origem"], "novo": f3["dicionario_novo"], "chaves_diferentes_do_esperado": diferentes, "versao_propria": versao}
+    estado = OK if versao and not diferentes else PENDENTE
+    config = _configs_da_rodada_anterior(cfg) / "current_config_v17.json"
+    if not no_pc or not config.exists():
+        return _item(estado if estado != OK or not no_pc else PENDENTE, "Dicionário da rodada (F3)", **out,
+                     rodada_anterior="confere-se com --pc" if not no_pc else f"não achei {config}")
+    lido = json.loads(Path(json.loads(config.read_text("utf8"))["dictionary"]).read_text("utf8"))
+    fora = {"version", "capex_concession_works"}
+    out["diferentes_da_rodada_anterior"] = sorted(k for k in (set(lido) | set(origem)) - fora if lido.get(k) != origem.get(k))
+    return _item(estado if not out["diferentes_da_rodada_anterior"] else PENDENTE, "Dicionário da rodada (F3)", **out)
+
+
+def contas_documentais(cfg: dict, no_pc: bool) -> dict:
+    """B6: o id de uma conta documental é o sha256 do registro do catálogo, com o texto de source.local_file dentro (services/documentary_accounts.py).
+    Ele não depende de onde o arquivo está hoje, só do texto gravado no catálogo: enquanto a rodada lê o mesmo catálogo da v17, as chaves das
+    configurações continuam achando as contas. Aqui, no PC, cada chave documentary: de precision_evidence tem de ser o id de um registro do catálogo que
+    a mesma configuração lê. Chave sem registro é prova de precisão que o motor ignora em silêncio."""
+    titulo = "B6: as chaves documentary: das configurações acham as contas do catálogo"
+    pasta = _configs_da_rodada_anterior(cfg)
+    if not no_pc:
+        return _item(FORA, titulo, causa="o catálogo das contas documentais só existe no PC: rode com --pc")
+    linhas, catalogos = [], {}
+    for path in sorted(pasta.glob("*_config*.json")):
+        config = json.loads(path.read_text("utf8"))
+        chaves = {k for k in config.get("precision_evidence") or {} if k.startswith("documentary:")}
+        catalogo = config.get("documentary_accounts")
+        if not chaves:
+            continue
+        if catalogo and catalogo not in catalogos:
+            registros = json.loads(Path(catalogo).read_text("utf8"))["records"] if Path(catalogo).exists() else []
+            catalogos[catalogo] = {"documentary:" + hashlib.sha256(json.dumps(r, sort_keys=True).encode()).hexdigest() for r in registros}
+        sem = sorted(chaves - catalogos.get(catalogo, set()))
+        linhas.append({"config": path.name, "catalogo": catalogo, "chaves": len(chaves), "sem_registro": len(sem), "exemplos": sem[:5]})
+    ok = bool(linhas) and not any(l["sem_registro"] for l in linhas)
+    return _item(OK if ok else PENDENTE, titulo, pasta=str(pasta), configs=linhas, causa=None if linhas else "nenhuma configuração com chave documentary:")
+
+
 def disco(minimo: float) -> dict:
     try:
         livre = shutil.disk_usage("C:/").free / 2**30
@@ -245,10 +297,12 @@ def conferir(no_pc: bool = False, sha: bool = False, ano_minimo_da_safra: int = 
         "B1_regras_curadas": regras_curadas_em_documento_antigo(ano_minimo_da_safra),
         "B2_capitalizacao_pre_v15_3": capitalizacao_pre_v15_3(),
         "B3_cadeia_base": cadeia_base_opcoes(cfg),
+        "dicionario": dicionario(cfg, no_pc),
+        "B6_contas_documentais": contas_documentais(cfg, no_pc),
         "disco": disco(cfg["pc"]["disco_livre_minimo_gb"]) if no_pc else _item(FORA, "Disco livre no C:", causa="rode com --pc"),
         "prs": _item(PENDENTE, "PRs que precisam entrar antes", prs=cfg["portao"]["prs"], causa="conferir no GitHub: este script não consulta a rede"),
         "bloqueios_sem_teste": _item(PENDENTE, "Bloqueios conferidos à mão no roteiro",
-                                     bloqueios=[b for b in cfg["portao"]["bloqueios"] if b["id"] not in ("B1", "B2", "B3")]),
+                                     bloqueios=[b for b in cfg["portao"]["bloqueios"] if b["id"] not in ("B1", "B2", "B3", "B6")]),
     }
     return {"config": str(CONFIG.relative_to(ROOT)), "resumo": {k: v["estado"] for k, v in itens.items()}, "itens": itens}
 

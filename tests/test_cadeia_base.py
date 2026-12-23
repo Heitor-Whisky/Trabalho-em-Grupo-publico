@@ -546,3 +546,28 @@ def test_bare_so_conferir_trava_checks_the_decided_lock(monkeypatch):
     copiar.main(config.load(CONFIG), so_conferir_trava="")
     copiar.main(config.load(CONFIG), so_conferir_trava="outro.json")
     assert seen == [None, Path("outro.json")]
+
+
+def test_a_step_holds_the_heavy_work_lock_and_refuses_when_another_has_it(small, monkeypatch, tmp_path):
+    """B4 da fase F: a etapa segura o pesado.lock enquanto roda, sai com o código 3 se outro trabalho o tem, e o preflight não o pega."""
+    from marketdata.cadeia_base import cli
+    from marketdata.live import conferencia
+
+    monkeypatch.setenv(conferencia.TRAVA_ENV, str(tmp_path / "trava/pesado.lock"))
+    seen = []
+    step = lambda c, **k: seen.append((conferencia.dono_da_trava() or {}).get("oque"))
+    monkeypatch.setattr(cli, "load", lambda _: small)
+    monkeypatch.setattr(cli, "_etapas", lambda: {"comparar-formacao": step, "preflight": step})
+    args = type("A", (), {"config": CONFIG, "etapa": "comparar-formacao", "so_registrar": False, "retomar": False, "esperar": False})()
+    assert cli.executar(args) == 0
+    args.etapa = "preflight"
+    assert cli.executar(args) == 0
+    assert seen == [f"cadeia-base {small.BASE_LABEL} comparar-formacao", None]
+    assert not (tmp_path / "trava/pesado.lock").exists()
+
+    def busy(*a, **k):
+        raise conferencia.Ocupado("trabalho pesado em curso: rodada")
+
+    monkeypatch.setattr(conferencia, "uma_por_vez", busy)
+    args.etapa = "comparar-formacao"
+    assert cli.executar(args) == conferencia.OCUPADO and len(seen) == 2
