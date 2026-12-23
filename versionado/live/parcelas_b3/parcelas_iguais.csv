@@ -332,9 +332,9 @@ BR_CVM_004774,PN,DIVIDENDO,11/05/2009,"0,00976729166",1,11/05/2009,24,6.87,1,pen
 BR_CVM_004774,PN,RENDIMENTO,11/05/2009,"0,00291360087",1,11/05/2009,24,1.942,1,pendente,"",0.01268089253
 BR_CVM_004774,PN,DIVIDENDO,29/04/2010,"0,03025",1,28/04/2010,20,14.775,1,pendente,"",0.03045
 BR_CVM_004774,PN,RENDIMENTO,29/04/2010,"0,0002",1,28/04/2010,20,0.11,1,pendente,"",0.03045
-BR_CVM_005312,ON,JRS CAP PROPRIO,08/06/2007,"0,0086",1,08/06/2007,5,1.349,5,documento,"avisos das parcelas 01/05 e 02/05 (RAD 127186 e 130564), cinco parcelas; a primeira pagou R$ 0,008746 por ON com a correção",0.0431
+BR_CVM_005312,ON,JRS CAP PROPRIO,08/06/2007,"0,0086",1,08/06/2007,5,1.349,5,documento,"avisos das parcelas 01/05 e 02/05 (RAD 127186 e 130564), cinco parcelas de R$ 0,00818302 por ON sem a correção; a primeira pagou R$ 0,008746, e os R$ 0,0086 da B3 já trazem parte da correção",0.0431
 BR_CVM_005312,ON,RENDIMENTO,08/06/2007,"0,0001",1,08/06/2007,5,0.016,1,pendente,"",0.0431
-BR_CVM_005312,PN,JRS CAP PROPRIO,08/06/2007,"0,0094",1,08/06/2007,5,1.201,5,outra_classe,"ON: avisos das parcelas 01/05 e 02/05 (RAD 127186 e 130564), cinco parcelas; a primeira pagou R$ 0,008746 por ON com a correção",0.0471
+BR_CVM_005312,PN,JRS CAP PROPRIO,08/06/2007,"0,0094",1,08/06/2007,5,1.201,5,outra_classe,"ON: avisos das parcelas 01/05 e 02/05 (RAD 127186 e 130564), cinco parcelas de R$ 0,00818302 por ON sem a correção; a primeira pagou R$ 0,008746, e os R$ 0,0086 da B3 já trazem parte da correção",0.0471
 BR_CVM_005312,PN,RENDIMENTO,08/06/2007,"0,0001",1,08/06/2007,5,0.013,1,pendente,"",0.0471
 BR_CVM_005312,ON,JRS CAP PROPRIO,08/05/2008,"0,00696",1,08/05/2008,5,1.092,5,documento,"avisos das parcelas 01/05 e 02/05 (RAD 165710 e 168678), cinco parcelas de R$ 0,00818295 por ON sem a correção, a soma deste registro com o RENDIMENTO de 0,001223",0.040915
 BR_CVM_005312,ON,RENDIMENTO,08/05/2008,"0,001223",1,08/05/2008,5,0.192,5,documento,"avisos das parcelas 01/05 e 02/05 (RAD 165710 e 168678), cinco parcelas de R$ 0,00818295 por ON sem a correção, a soma deste registro com o JCP de 0,00696",0.040915
