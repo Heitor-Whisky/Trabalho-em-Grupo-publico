@@ -6,12 +6,13 @@ Trocam só os insumos que decorrem do painel:
 - lineage, scope_equivalence, row_flags: as camadas novas (aprovadas pela etapa 6);
 - documents e scale_panel: os do painel novo;
 - value_corrections: a decisão de 01/12/2026 (a correção da v17 vale só sobre o valor que ela corrigiu). Parte do CSV que a base anterior leu e retira
-  a correção cuja célula do painel mudou (painel/celulas_painel.csv), com a classe da célula, que tem de ser aceita;
+  a correção cuja célula do painel mudou (painel/celulas_painel.csv), com a classe da célula, que tem de ser aceita. Depois acrescenta as correções
+  documentadas da chave correcoes_novas da configuração, só sobre o valor errado que elas citam (add_corrections);
 - output.
 Todo outro insumo (universo, cadastro, mercado, capitalização, cenários) fica, com o sha256 que o manifest da base anterior registrou (comum.lookup lê
 as duas formas do caminho). A configuração cita caminho absoluto: o motor resolve caminho relativo contra a pasta da configuração (fora do projeto).
 Depois (etapa 8): python -m marketdata prepare-estimation <staging>/base/base.json
-Saída: base/configuracao.json, base/<nome_correcoes> e base/correcoes_valor_retiradas.csv.
+Saída: base/configuracao.json, base/<nome_correcoes>, base/correcoes_valor_retiradas.csv e base/correcoes_valor_acrescentadas.csv.
 """
 import json
 from pathlib import Path
@@ -20,7 +21,7 @@ import polars as pl
 
 from marketdata.cadeia_base.camadas import approved_layers
 from marketdata.cadeia_base.celulas_painel import IDENTITY as CELLS_IDENTITY
-from marketdata.cadeia_base.comum import (ACCEPTED, FORMATION_FILES, LAYER_FILES, NOISE, PK, REMOVED_CORRECTIONS, absolute, approved, assert_writable, guard_published,
+from marketdata.cadeia_base.comum import (ACCEPTED, ADDED_CORRECTIONS, FORMATION_FILES, LAYER_FILES, NOISE, PK, REMOVED_CORRECTIONS, absolute, approved, assert_writable, guard_published,
                                           identity, lookup, modules, previous_approval, read_json, real, rel, sha, strings, write_json)
 
 IDENTITY = ("comum", "config", "base")
@@ -32,6 +33,36 @@ def retire_corrections(corrections: pl.DataFrame, cells: pl.DataFrame) -> tuple:
     c = cells.filter(pl.col("classe") != NOISE).select(*PK, pl.col("coluna").alias("variable"), "classe").unique(subset=[*PK, "variable"])
     marked = corrections.join(c, on=[*PK, "variable"], how="left")
     return marked.filter(pl.col("classe").is_null()).drop("classe"), marked.filter(pl.col("classe").is_not_null())
+
+
+def add_corrections(kept: pl.DataFrame, new: pl.DataFrame, panel: pl.DataFrame) -> tuple:
+    """(correções, acrescentadas, dispensadas): cada correção nova entra só se o painel ainda traz, em toda linha daquele balanço, o valor errado que ela cita
+    (``valor_original``). Se o painel já traz o valor certo, ela é dispensada, com registro; se traz um terceiro valor, a cadeia para e o documento é lido de novo."""
+    missing = [k for k in (*PK, "variable", "action", "reason", "evidence", "valor_original", "new_value") if k not in new.columns]
+    if missing:
+        raise SystemExit(f"correções novas sem as colunas {missing}")
+    if new.select(pl.struct(*PK, "variable").is_duplicated().any()).item() or new.join(kept, on=[*PK, "variable"], how="semi").height:
+        raise SystemExit("correção nova repetida, ou de célula que a base anterior já corrige")
+    if new.filter(pl.col("action") != "documented_value").height:
+        raise SystemExit("correção nova só com action = documented_value")
+    panel = panel.with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+    same = lambda a, b: a is not None and abs(a - b) <= 1e-9 * max(1.0, abs(b))
+    status, bad = [], []
+    for r in new.iter_rows(named=True):
+        rows = panel.filter((pl.col("company_id") == r["company_id"]) & (pl.col("reference_date") == r["reference_date"]))
+        values = rows[r["variable"]].cast(pl.Float64).to_list() if r["variable"] in rows.columns else []
+        if values and all(same(v, float(r["valor_original"])) for v in values):
+            status.append("acrescentada")
+        elif values and all(same(v, float(r["new_value"])) for v in values):
+            status.append("dispensada")
+        else:
+            status.append("diferente")
+            bad.append((r["company_id"], r["reference_date"], r["variable"], values[:3]))
+    if bad:
+        raise SystemExit(f"o painel não traz o valor que a correção nova cita (nem o corrigido): leia o documento de novo: {bad[:10]}")
+    marked = new.with_columns(pl.Series("situacao", status, dtype=pl.String))
+    added, spared = (marked.filter(pl.col("situacao") == s).drop("situacao") for s in ("acrescentada", "dispensada"))
+    return pl.concat([kept, added], how="diagonal") if added.height else kept, added, spared
 
 
 def approved_base_config(c) -> dict:
@@ -76,7 +107,7 @@ def main(c):
     for k, p in replace.items():
         new["inputs"][k] = absolute(c, p)
     out.mkdir(parents=True, exist_ok=True)
-    for name in ("configuracao.json", c.CORRECTIONS_NAME, REMOVED_CORRECTIONS):
+    for name in ("configuracao.json", c.CORRECTIONS_NAME, REMOVED_CORRECTIONS, ADDED_CORRECTIONS):
         (out / name).unlink(missing_ok=True)
     if c.CORRECOES_V17 != "so_sobre_valor_corrigido":
         raise SystemExit(f"correcoes_v17 = {c.CORRECOES_V17!r}: esta cadeia só implementa a decisão de 01/12/2026")
@@ -89,6 +120,12 @@ def main(c):
     bad_removed = removed.filter(~pl.col("classe").is_in(list(ACCEPTED)))
     if bad_removed.height:
         raise SystemExit(f"correção da v17 retirada por célula do painel sem causa aceita: {bad_removed.head(10).rows()}")
+    inherited, novas = kept.height, None
+    if c.NEW_CORRECTIONS:
+        kept, added, spared = add_corrections(kept, pl.read_csv(c.NEW_CORRECTIONS, infer_schema_length=0), pl.read_parquet(c.FORMATION / "B/resultado" / FORMATION_FILES["panel"]))
+        added.write_csv(out / ADDED_CORRECTIONS)
+        novas = {"origem": rel(c, c.NEW_CORRECTIONS), "origem_sha256": sha(c.NEW_CORRECTIONS), "acrescentadas": added.height,
+                 "dispensadas": [list(r) for r in spared.select(*PK, "variable").rows()], "acrescentadas_sha256": sha(out / ADDED_CORRECTIONS)}
     kept_text = kept.write_csv()
     (out / c.CORRECTIONS_NAME).write_text(kept_text, encoding="utf8", newline="")
     removed.write_csv(out / REMOVED_CORRECTIONS)
@@ -124,9 +161,10 @@ def main(c):
     summary = {"tudo_ok": True, "origem": rel(c, old_path), "origem_sha256": sha(old_path), "configuracao": rel(c, c.RUN_BASE / "base.json"),
                "configuracao_sha256": sha(c.RUN_BASE / "base.json"), "trocados": swapped, "insumos": insumos,
                "correcoes_v17": {"modo": c.CORRECOES_V17, "origem": rel(c, original_path), "origem_sha256": sha(original_path), "linhas": original.height,
-                                 "mantidas": kept.height, "retiradas": removed.height, "retiradas_por_classe": dict(removed.group_by("classe").len().iter_rows()),
+                                 "mantidas": inherited, "retiradas": removed.height, "retiradas_por_classe": dict(removed.group_by("classe").len().iter_rows()),
                                  "sha256": sha(out / c.CORRECTIONS_NAME), "retiradas_sha256": sha(out / REMOVED_CORRECTIONS)},
-               "identidade": identity(c, *modules(*IDENTITY))}
+               "correcoes_novas": novas, "identidade": identity(c, *modules(*IDENTITY))}
     write_json(out / "configuracao.json", summary)
-    print(json.dumps({"configuracao": summary["configuracao"], "trocados": swapped, "correcoes_retiradas": removed.height}, ensure_ascii=False))
+    print(json.dumps({"configuracao": summary["configuracao"], "trocados": swapped, "correcoes_retiradas": removed.height,
+                      "correcoes_novas": novas["acrescentadas"] if novas else 0}, ensure_ascii=False))
 

@@ -53,6 +53,12 @@ def years_without_reading(notes, rows, lines):
     return sorted({(r["company_id"], r["DT_REFER"][:4]) for r in lines if inside(r)} - read)
 
 
+def denied_inside(notes, rows):
+    """[(company_id, data)] com leitura que nega dentro de um período: o ITR nega e a DFP do mesmo exercício confirma. Os documentos têm de ser lidos de novo."""
+    return sorted({(r["company_id"], r["data"]) for r in rows if r["confirma"] == "nao" for n in notes
+                   if n["company_id"] == r["company_id"] and n["start"] <= r["data"] <= n["end"]})
+
+
 def policy():
     return {"enabled": True, "version": VERSION, "source": SOURCE, "tolerance": TOLERANCE, "notes": periods(readings())}
 
@@ -78,6 +84,9 @@ if __name__ == "__main__":
     missing = years_without_reading(value["notes"], readings(), replaced_lines())
     if missing:
         raise SystemExit(f"anos com linha trocada e sem leitura que confirme: {missing}")
+    denied = denied_inside(value["notes"], readings())
+    if denied:
+        raise SystemExit(f"leitura que nega dentro de um período confirmado: {denied}")
     if "--gravar" in sys.argv[1:]:
         dictionary = json.loads(DICTIONARY.read_text("utf-8"))
         dictionary[KEY] = value

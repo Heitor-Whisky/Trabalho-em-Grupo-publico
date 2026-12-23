@@ -191,6 +191,7 @@
    "rodada_anterior": "C:/motor_execucoes/vivo_rodada5",
    "rotulo_rodada_anterior": "rodada5",
    "nome_correcoes": "correcoes_valor_rodada6.csv",
+   "correcoes_novas": "versionado/live/correcoes_valor/correcoes_notas_20261223.csv",
    "regra_da_trava": "regras_rodada6",
    "rotulos_da_trava": {"a": "viva_20261125_rodada5", "b": "viva_<último pregão>_rodada6"},
    "capitalizacao_nova": {"tabela": "C:/motor_execucoes/capitalizacao_rodada6/capitalizacao_documental_contemporanea.parquet",
