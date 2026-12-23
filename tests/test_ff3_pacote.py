@@ -2333,7 +2333,7 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
         assert not r["mudanca_possivel_desde"] or r["company_id"] == "BR_CVM_009989", r["caso"]      # só a mudança sem data provada: com ela preenchida, a linha de antes fica NA
-        assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] in ("Q_014524_580662_PN", "Q_004537_598798_ON", "Q_004537_598798_PN")}, r["caso"]
+        assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] in ("Q_014524_580662_PN", "Q_004537_598798_ON", "Q_004537_598798_PN")} | {a * 1000 for a in no_trecho if r["caso"] in ("Q_005983_300320_ON", "Q_005983_300320_PN")}, r["caso"]      # a 005983 escreve "4.500 mil"
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["caso"]
     m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
 
