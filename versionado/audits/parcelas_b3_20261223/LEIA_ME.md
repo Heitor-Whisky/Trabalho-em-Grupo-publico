@@ -6,7 +6,7 @@ Quando um dividendo ou JCP é pago em parcelas de mesmo valor, a B3 grava um reg
 
 ## Arquivos
 
-- `../../live/parcelas_b3/parcelas_iguais.csv`: a tabela que o motor lê. Um registro repetido por linha, com `n` (quantas vezes a B3 o grava), `conta` (quantas vezes vale), `prova` e `evidencia`. `total_data` é tudo o que a classe paga por ação na data com, já com essa contagem. `peso_pct` é o valor das repetições em % do fechamento anterior.
+- `../../live/parcelas_b3/parcelas_iguais.csv`: a tabela que o motor lê. Um registro repetido por linha, com `n` (quantas vezes a B3 o grava), `conta` (quantas vezes vale), `prova` e `evidencia`. `total_data` é tudo o que a classe paga por ação na data com, já com essa contagem e com o dinheiro dos eventos documentados (`../../live/eventos_documentados/`). `peso_pct` é o valor das repetições em % do fechamento anterior.
 - `classificar.py`: gera a tabela das duas coletas da B3 (02/10 e 26/11/2026) e das duas fotos do Yahoo.
 - `documentos.csv`: as leituras feitas à mão, com o protocolo do RAD. O documento manda sobre o Yahoo.
 - `medir_v17.py`: gera `janelas_v17.csv`, as janelas da v17 em que faltou parte do provento, e `pendentes_nos_sinais.csv`, a fila de leitura do beta e do momento.

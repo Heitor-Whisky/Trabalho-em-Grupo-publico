@@ -73,3 +73,17 @@ def test_os_eventos_documentados_novos_corrigem_a_cemig_e_a_eternit():
     vazio = cash_events(b3)
     s, _ = total_return(barras, vazio, stock_events(acoes + [bonus]), cash_formula="canonical")
     assert abs(s["adjusted_close"][1] / s["adjusted_close"][0] - 2.1 * 8.40 / 17.75) < 1e-9
+
+
+def test_a_trava_acusa_a_cemig_sem_as_parcelas_mesmo_com_o_complemento():
+    from marketdata.cadeia_base.retornos import missing_installments
+
+    t = pl.read_csv(TABELA, infer_schema=False)
+    barras = pl.DataFrame({"provider_symbol": ["CMIG3.B3"] * 2, "company_id": ["BR_CVM_002453"] * 2, "share_type": ["ON"] * 2, "isin": ["BRCMIGACNOR7"] * 2,
+                           "date": [date(2007, 4, 26), date(2007, 4, 27)], "close": [.07434, .04600]})
+    dinheiro, acoes = market.documented_records(ROOT / "versionado/live/eventos_documentados/eventos_documentados.csv", barras)
+    b3 = classificar().registros().filter((pl.col("company_id") == "BR_CVM_002453") & (pl.col("lastDatePriorEx") == "26/04/2007")).to_dicts()
+    faltam = lambda registros, tabela: missing_installments(total_return(barras, cash_events(registros, tabela), stock_events(acoes), cash_formula="canonical")[0], t).height
+    assert faltam(b3 + dinheiro, t) == 0
+    assert faltam(b3 + dinheiro, None) == 1  # o complemento sozinho não cobre as parcelas que faltam
+    assert faltam(b3, t) == 1  # nem as parcelas cobrem o complemento
