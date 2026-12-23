@@ -1,4 +1,6 @@
 """Gera janelas_v17.csv: as janelas de três meses da base v17 em que o retorno usado deixou de fora parte de um provento repetido pela B3.
+Gera também pendentes_nos_sinais.csv: as repetições ainda sem prova que caem nos 61 meses que o beta de alguma linha da base lê (``linhas_beta``) ou nos 13 do
+momento (``linhas_momento``), da mais pesada à mais leve: a fila de leitura.
 
     python versionado/audits/parcelas_b3_20261223/medir_v17.py
 
@@ -9,7 +11,7 @@ from pathlib import Path
 
 import polars as pl
 
-from classificar import MAX_DIAS, REPEAT_KEY, SAIDA, TOL, extract_share_class, grupos, localizar, passos
+from classificar import MAX_DIAS, REPEAT_KEY, REPEAT_UNREAD, SAIDA, TOL, _date, extract_share_class, grupos, localizar, passos
 
 BASE = "versionado/exports/mestrado_didatico_v17_20261030/base_principal.parquet"
 FONTES = {"yahoo_chart_adjusted_close": "yahoo", "b3_cotahist_total_return": "b3"}
@@ -34,8 +36,20 @@ def janelas() -> pl.DataFrame:
         "company_id", "ticker", "formation_date", "fonte", pl.col("com").alias("data_com"), pct("devido"), pct("usado"), pct("falta"), "prova")
 
 
+def pendentes() -> pl.DataFrame:
+    p = pl.read_csv(localizar(SAIDA), infer_schema_length=2000).filter(pl.col("prova").is_in(REPEAT_UNREAD)).with_columns(_date("lastDatePriorEx").alias("com"))
+    base = pl.read_parquet(localizar(BASE)).select("company_id", "ticker", pl.col("formation_date").cast(pl.String).str.slice(0, 10).str.to_date())
+    base = base.with_columns(pl.col("ticker").map_elements(extract_share_class, return_dtype=pl.String).alias("typeStock"))
+    j = p.join(base, on=["company_id", "typeStock"]).filter((pl.col("com") < pl.col("formation_date")) & (pl.col("com") >= pl.col("formation_date").dt.offset_by("-61mo")))
+    return j.group_by(REPEAT_KEY + ["n", "peso_pct", "prova"]).agg(pl.len().alias("linhas_beta"), (pl.col("com") >= pl.col("formation_date").dt.offset_by("-13mo")).sum().alias("linhas_momento")).sort(
+        "peso_pct", "company_id", "lastDatePriorEx", "typeStock", "valueCash", descending=[True] + [False] * 4, nulls_last=True)
+
+
 if __name__ == "__main__":
     t = janelas()
     t.write_csv(Path(__file__).with_name("janelas_v17.csv"))
     with pl.Config(tbl_rows=80, tbl_cols=12):
         print(t.group_by("fonte").agg(pl.len(), pl.col("falta_pct").max(), pl.col("falta_pct").median().alias("mediana")), t)
+        q = pendentes()
+        q.write_csv(Path(__file__).with_name("pendentes_nos_sinais.csv"))
+        print(q.drop("quotedPerShares", "dateApproval"))

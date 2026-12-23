@@ -8,7 +8,7 @@ vezes. Prova, nesta ordem:
 - ``yahoo``: o ajuste do Yahoo no dia ex é, dentro de ``TOL``, o do dia com o grupo contado ``n`` vezes, e não o de contá-lo uma vez;
 - ``yahoo_uma``: o contrário, o ajuste é o de um só pagamento. Conta uma vez, mas o aviso ainda tem de ser lido: o Yahoo costuma pôr só a primeira parcela
   (LEIA_ME.md, "O Yahoo que mostra um só pagamento");
-- ``outra_classe``: o Yahoo ou um documento provou, com a mesma contagem, o mesmo ato (companhia, tipo, data com, aprovação e ``n``) em outra classe, e nenhuma o nega (``yahoo_uma`` não passa a outra classe);
+- ``outra_classe``: o Yahoo ou um documento provou, com a mesma contagem, o mesmo ato (companhia, tipo, data com, aprovação e ``n``) em outra classe, e nenhuma outra prova dá outra contagem (``yahoo_uma`` não é prova: nem passa a outra classe, nem impede a soma);
 - ``pendente``: nenhum deles; conta uma vez, como antes, e vai à lista de leitura.
 O dia com vários grupos repetidos só é decidido quando uma única combinação de "todas" e "uma" fecha."""
 import argparse

@@ -32,10 +32,11 @@ def approved_world(tmp_path_factory):
         mundo.capitalization(root / CAP, CHANGE, against=root / OLD_CAP)
         mundo.b3_series(root / NEW / "precos.parquet", root / RET / "series_b3.parquet", cash={(A, "2024-03-05"): .2})  # provento grande na janela nova
         mundo.exit_registry(root / RET / "registro.csv")
+        mundo.installments(root / RET / "parcelas.csv")
         raw = json.loads((root / CONFIG).read_text("utf8"))
         raw["capitalizacao_nova"] = {"tabela": "data/research/cap_nova/capitalizacao_documental.parquet", "log_marca": "data/research/cap_nova/log_marca.csv"}
         raw["mercado_estendido"] = {"pasta": NEW, "fila_lida": f"{NEW}/fila_lida.csv", "outros": {"risk_free": f"{NEW}/cdi.parquet", "market_factors": f"{NEW}/nefin.csv"}}
-        raw["retornos_novos"] = {"registro": f"{RET}/registro.csv", "series_b3": [f"{RET}/series_b3.parquet"], "declaracao": f"{RET}/declaracao.json"}
+        raw["retornos_novos"] = {"registro": f"{RET}/registro.csv", "series_b3": [f"{RET}/series_b3.parquet"], "declaracao": f"{RET}/declaracao.json", "parcelas": f"{RET}/parcelas.csv"}
         mundo.write_json(root / CONFIG, raw)
         m.chdir(root)
         plan = cli.ordem(load(CONFIG), CONFIG)

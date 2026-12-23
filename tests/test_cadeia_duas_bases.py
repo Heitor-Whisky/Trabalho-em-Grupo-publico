@@ -33,7 +33,7 @@ def series(root, name, breaks):
 
 def steps(raw, table, series_name, declared):
     raw["capitalizacao_nova"] = {"tabela": table, "log_marca": str(Path(table).with_name("log_marca.csv").as_posix())}
-    raw["retornos_novos"] = {"registro": f"{RET}/registro.csv", "series_b3": [f"{RET}/{series_name}"], "declaracao": f"{RET}/{declared}"}
+    raw["retornos_novos"] = {"registro": f"{RET}/registro.csv", "series_b3": [f"{RET}/{series_name}"], "declaracao": f"{RET}/{declared}", "parcelas": f"{RET}/parcelas.csv"}
     return raw
 
 
@@ -77,6 +77,7 @@ def first_base(tmp_path_factory):
         mundo.capitalization(root / CAP, CHANGE, against=root / OLD_CAP)
         series(root, "series_b3.parquet", BREAK)
         mundo.exit_registry(root / RET / "registro.csv")
+        mundo.installments(root / RET / "parcelas.csv")
         mundo.write_json(root / RET / "declaracao.json", {"sem_comparacao": {"quebra_b3": 1}, "formula_antiga": {}, "simbolos_sem_serie": []})
         queue = pl.read_csv(root / MARKET / "fila_mercado.csv", infer_schema_length=0)
         queue.with_columns(pl.lit("lido").alias("leitura")).write_csv(root / MARKET / "fila_lida.csv")

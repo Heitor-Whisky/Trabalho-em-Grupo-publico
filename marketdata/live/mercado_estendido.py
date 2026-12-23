@@ -26,7 +26,7 @@ import polars as pl
 
 from marketdata.live import market
 from marketdata.live.market_sources import vintage_vista
-from marketdata.services.b3_total_return import CASH_ACT, STOCK_ACT, union_records
+from marketdata.services.b3_total_return import CASH_ACT, STOCK_ACT, fewer_records, union_records
 from marketdata.utils.code_identity import code_identity
 from marketdata.utils.files import compute_file_sha256
 from marketdata.utils.paths import localizar
@@ -115,6 +115,8 @@ def queue(report: dict, cut: date) -> pl.DataFrame:
             add("revisao_na_emenda", v["provider_symbol"], cut, f"{v['column']} era {v['frozen']} e a safra dá {v['recomputed']} ({name}); a barra congelada fica")
         for v in r.get("isin_changed", []):
             add("isin_trocado", v["provider_symbol"], v["desde"], f"{v['isin_congelado']} passou a {', '.join(v['isin_novo'])} ({name})")
+    for e in report.get("eventos_com_menos_registros", []):
+        add("evento_com_menos_registros", e["ato"], cut, f"a coleta nova da B3 traz {e['depois']} registros e a anterior trazia {e['antes']}: conferir se perdeu uma parcela")
     y = report["yahoo"]
     for s in y["without_capture"]:
         add("yahoo_sem_captura", s, cut, "a safra não tem o símbolo: o preço para no corte")
@@ -151,7 +153,7 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
     plan = recipes(inputs["signal_reference_series"], cfg["series"])
     vista = vintage_vista(root, find(cotahist / "manifest.json").parent)
     context = cut - timedelta(days=market.STALE_DAYS + 31)
-    report, outputs, swapped = {"corte": cut.isoformat(), "fim": end.isoformat(), "series_b3": {}}, {}, {}
+    report, outputs, swapped = {"corte": cut.isoformat(), "fim": end.isoformat(), "series_b3": {}, "eventos_com_menos_registros": []}, {}, {}
     sources = {k: path_of(inputs[k]) for k in ("prices", "liquidity_volumes", "supplementary_prices")}
 
     prices = last_day(pl.read_parquet(sources["prices"]), cut, "prices")
@@ -173,7 +175,9 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
     for name, act in (("eventos_dinheiro", CASH_ACT), ("eventos_acoes", STOCK_ACT)):
         paths = {(name if len(events) == 1 else f"{name} {e.name}"): find(e / f"{name}.parquet") for e in events}
         sources |= paths
-        raw[name] = union_records(*[pl.read_parquet(p) for p in paths.values()], act=act)
+        collections = [pl.read_parquet(p) for p in paths.values()]
+        raw[name] = union_records(*collections, act=act)
+        report["eventos_com_menos_registros"] += [{"ato": " ".join(str(v) for v in r[:-2]), "antes": r[-1], "depois": r[-2]} for r in fewer_records(*collections, act=act).rows()]
     cash_raw, stock_raw, installments = raw["eventos_dinheiro"], raw["eventos_acoes"], None
     if cfg["parcelas"]:
         sources["parcelas"] = find(cfg["parcelas"])

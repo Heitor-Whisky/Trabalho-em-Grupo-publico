@@ -75,6 +75,13 @@ def union_records(*collections, act=CASH_ACT):
     return out
 
 
+def fewer_records(*collections, act=CASH_ACT):
+    """The acts ``union_records`` reads from a collection that has fewer records of them than an older one: an installment may have been lost."""
+    counts = [c.group_by(act).len() for c in collections]
+    pairs = [new.join(old, on=act, nulls_equal=True, suffix="_before") for i, new in enumerate(counts) for old in counts[:i]]
+    return pl.concat([p.filter(pl.col("len") < pl.col("len_before")) for p in pairs]).unique(act).sort(act) if pairs else counts[0].clear()
+
+
 def cash_events(records, installments=None):
     """One row per distinct cash event: company_id, share_type, action, com_date,
     value_per_share; exact repeats in the source are counted, not added.
