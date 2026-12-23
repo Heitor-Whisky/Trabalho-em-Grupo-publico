@@ -2555,10 +2555,15 @@ def test_companhia_do_documento_pelo_indice(tmp_path, monkeypatch, ligada):
             z.writestr("ComposicaoCapitalSocialDemonstracaoFinanceiraNegocios.xml", "<C><CodigoEscalaQuantidade>1</CodigoEscalaQuantidade><QuantidadeAcaoOrdinariaCapitalIntegralizado>100"
                        "</QuantidadeAcaoOrdinariaCapitalIntegralizado><QuantidadeAcaoOrdinariaTesouraria>0</QuantidadeAcaoOrdinariaTesouraria></C>")
     monkeypatch.setattr(sys.modules["comum"], "DOCUMENTOS_EXTRA", [docs.parent])
-    indice = pl.DataFrame({"ID_DOC": ["49776"], "company_id": ["BR_CVM_027740"], "DT_RECEB": [date(2015, 8, 13)], "versao": [2]})
+    indice = pl.DataFrame({"ID_DOC": ["49776"], "company_id": ["BR_CVM_027740"], "DT_RECEB": [date(2015, 8, 13)], "versao": [2], "CD_CVM": ["023493"]})
     E = SimpleNamespace(ler_v2=lambda _: indice, ler_bytes=lambda p: Path(p).read_bytes())
-    linhas, _ = e02.itr_dfp_arquivados(E, set())
+    linhas, reg = e02.itr_dfp_arquivados(E, set())
+    assert ("codigo_cvm_xml" in reg.columns) is ligada
     assert dict(linhas.filter(pl.col("especie") == "ON").select("doc_id", "company_id").iter_rows()) == {"49776": "BR_CVM_027740" if ligada else "BR_CVM_023493", "1": "BR_CVM_023493"}
+    multilaser = {"75031": ("BR_CVM_026034", 902123)}
+    assert [e02._companhia_pelo_indice(x, "75031", multilaser) for x in ("902123", "090212", "026034")] == ["BR_CVM_026034"] * 3
+    with pytest.raises(SystemExit, match="023493"):         # companhia de fato diferente não é trocada calada
+        e02._companhia_pelo_indice("023493", "75031", multilaser)
 
 
 def _antecipado(tmp_path, monkeypatch, ligada):

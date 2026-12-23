@@ -6,17 +6,17 @@ Uso, na raiz do checkout:
 --destino recebe v2_25_pacote.json e insumos_v2_25.csv, os do checkout mais os balanços; os do checkout não mudam. Os arquivos são
 copiados para --copia, a pasta que a etapa e02 lê: ela lê a pasta inteira, e a vigia recusa arquivo não declarado. Com --primeiros, só os N primeiros da lista
 entram (o ensaio, com o download ainda andando). Cada arquivo é conferido contra o manifesto. Para se um documento do conjunto falta. Os divergentes ficam de fora
-e saem no resumo, salvo os que só trazem o registro anterior da mesma companhia (REGISTRO_ANTERIOR), que o e02 leva à companhia pelo índice da CVM."""
+e saem no resumo, salvo os que só diferem no código CVM (registro antigo da mesma companhia): esses entram, e o e02 confere o código contra o índice da CVM, onde
+para se for de outra companhia."""
 import argparse
 import csv
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 
 CONFIG = Path("config/ff3/v2_25_pacote.json")
-# mesmo CNPJ (08.926.302/0001-05) nos dois registros do cadastro da CVM: Dommo Energia, cancelado em 2023, e Prio Forte, de 19/12/2024
-REGISTRO_ANTERIOR = {"BR_CVM_027740": "BR_CVM_023493"}
 
 
 def escolher(lista, manifesto, primeiros=None):
@@ -26,7 +26,7 @@ def escolher(lista, manifesto, primeiros=None):
     if faltam := [d for d in pedidos if d not in prontos]:
         raise SystemExit(f"{len(faltam)} documentos ainda sem baixar, por exemplo {faltam[:5]}")
     registros = [prontos[d] for d in pedidos]
-    entra = [bool(r["arquivo"]) and (r["situacao"] != "divergente" or r["divergencia"] == f"company_id={REGISTRO_ANTERIOR.get(r['company_id'])}") for r in registros]
+    entra = [bool(r["arquivo"]) and (r["situacao"] != "divergente" or re.fullmatch(r"company_id=BR_CVM_[^;]+", r["divergencia"])) for r in registros]
     return [r for r, e in zip(registros, entra) if e], [r for r, e in zip(registros, entra) if not e]
 
 
@@ -72,7 +72,7 @@ def main():
     dados.update(saida=a.saida_ff3.as_posix(), insumos_declarados=declaracao.resolve().as_posix(),
                  documentos_extra=([pastas] if isinstance(pastas, str) else pastas) + [a.copia.as_posix()])
     (a.destino / CONFIG.name).write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
-    print(f"declarados {len(declarados)} + {len(novas)} | sem_composicao {sum(r['situacao'] == 'sem_composicao' for r in escolhidos)} | fora {[r['doc_id'] for r in fora]}")
+    print(f"declarados {len(declarados)} + {len(novas)} | sem_composicao {sum(r['situacao'] == 'sem_composicao' for r in escolhidos)} | código CVM diferente {[r['doc_id'] for r in escolhidos if r['situacao'] == 'divergente']} | fora {[r['doc_id'] for r in fora]}")
 
 
 if __name__ == "__main__":

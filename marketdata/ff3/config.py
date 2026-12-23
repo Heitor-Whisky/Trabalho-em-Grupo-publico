@@ -103,7 +103,7 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "CONVERSAO_PARCIAL_DESFEITA": bool,
           # fase E (E5av, 027626 02/2025), triagem do e02: o ITR/DFP reapresentado de uma data antiga não condena documento com referência posterior
           "REAPRESENTACAO_ANTIGA_NAO_CONDENA": bool,
-          # e02 (Dommo Energia, 023493 até 2023 e 027740 desde 2024): a companhia do ITR/DFP arquivado é a do índice da CVM, que liga os dois registros pelo CNPJ
+          # e02 (Dommo Energia, 023493 e 027740; Multilaser, 902123 e 026034): a companhia do ITR/DFP arquivado é a do índice da CVM, que liga os dois registros pelo CNPJ
           "COMPANHIA_PELO_INDICE": bool,
           # e02 (002437 10/2026): os dados abertos só guardam a última versão do FRE de cada ano; a divisão das classes de PN vem também das versões do RAD
           "CLASSES_DAS_VERSOES_DO_RAD": bool,

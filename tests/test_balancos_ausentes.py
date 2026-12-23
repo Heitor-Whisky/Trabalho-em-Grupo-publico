@@ -114,7 +114,7 @@ def test_montar_insumos_declara_so_o_que_o_manifesto_confirma(tmp_path, monkeypa
     (baixados / "divergentes").mkdir()
     (baixados / "divergentes/d.zip").write_bytes(b"d")
     (baixados / "manifesto.csv").write_text("doc_id,company_id,situacao,divergencia,arquivo,sha256_arquivo\n1,,falhou: URLError,,,\n"
-                                            f"1,,ok,,docs/a.zip,{sha(b'a')}\n2,BR_CVM_000001,divergente,company_id=BR_CVM_000002,divergentes/b.zip,{sha(b'b')}\n"
+                                            f"1,,ok,,docs/a.zip,{sha(b'a')}\n2,BR_CVM_000001,divergente,company_id=BR_CVM_000001;data_ref=2011-12-31,divergentes/b.zip,{sha(b'b')}\n"
                                             f"3,,ok,,docs/c.zip,{sha(b'c')}\n4,BR_CVM_027740,divergente,company_id=BR_CVM_023493,divergentes/d.zip,{sha(b'd')}\n", "utf8")
     (tmp_path / "lista.csv").write_text("doc_id\n1\n2\n3\n4\n5\n", "utf8")
     monkeypatch.chdir(ROOT)

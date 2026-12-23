@@ -1141,6 +1141,17 @@ def _capital_de_xml(blobs):
     return out
 
 
+def _companhia_pelo_indice(codigo_xml, doc_id, indice):
+    """marketdata (chave COMPANHIA_PELO_INDICE): a companhia do índice da CVM, quando o código do XML é o CD_CVM com que o índice registra aquele documento (o registro da
+    época); um código do XML que não é nem o da companhia nem esse para a rodada. O código provisório de seis dígitos (90212-3) aparece também sem o dígito final."""
+    x, (cid, cd) = int(codigo_xml), indice.get(doc_id, (None, None))
+    if cid is None or f"BR_CVM_{x:06d}" == cid:
+        return cid
+    if x == cd or (cd >= 900000 and x == cd // 10):
+        return cid
+    raise SystemExit(f"documento {doc_id}: o XML traz o código CVM {x:06d} e o índice da CVM, {cd:06d} ({cid})")
+
+
 def itr_dfp_arquivados(E, ja, ja_ref=None):
     """T2.1 (v2.11): ITR/DFP arquivados no acervo que os dados abertos da CVM não trazem.
     v2.12 (PLANO_V2_12.md, A3/Q1): (a) deduplicação por IDENTIDADE documental — ja = conjunto de ID_DOC (cada versão é um documento; os dados abertos guardam só a última
@@ -1150,7 +1161,9 @@ def itr_dfp_arquivados(E, ja, ja_ref=None):
     from comum import FONTES as _F
     iv = E.ler_v2("indice_versoes_cvm").select("ID_DOC", "DT_RECEB", "versao")
     ivd = {r["ID_DOC"]: (r["DT_RECEB"], r["versao"]) for r in iv.iter_rows(named=True)}
-    cid_idx = dict(E.ler_v2("indice_versoes_cvm").select("ID_DOC", "company_id").iter_rows()) if __import__("comum").COMPANHIA_PELO_INDICE else {}      # marketdata: ver config.py
+    cid_idx = None                                      # marketdata: ver _companhia_pelo_indice
+    if __import__("comum").COMPANHIA_PELO_INDICE:
+        cid_idx = {d_: (c_, int(k_)) for d_, c_, k_ in E.ler_v2("indice_versoes_cvm").select("ID_DOC", "company_id", "CD_CVM").iter_rows()}
     linhas, reg, vistos = [], [], set()
     fontes_docs = []
     _extra = __import__("comum").DOCUMENTOS_EXTRA      # fase E (E5u): pastas próprias de ITR/DFP baixados do RAD (chave "documentos_extra"), lidas como os zips arquivados
@@ -1188,7 +1201,7 @@ def itr_dfp_arquivados(E, ja, ja_ref=None):
         vistos.add(doc_id)
         x = _xml_capital(E, p)
         cid = f"BR_CVM_{int(x['codigo_cvm']):06d}" if x["codigo_cvm"] else None
-        cid = cid and (cid_idx.get(doc_id) or cid)
+        cid = (_companhia_pelo_indice(x["codigo_cvm"], doc_id, cid_idx) or cid) if cid and cid_idx else cid
         dr = __import__("datetime").date.fromisoformat(x["data_ref"]) if x["data_ref"] else None
         pub_idx, ver = ivd.get(doc_id, (None, None))
         pub = pub_idx or __import__("datetime").date.fromisoformat(data_nome)
@@ -1196,7 +1209,7 @@ def itr_dfp_arquivados(E, ja, ja_ref=None):
         base = {"arquivo": (str(p.relative_to(_F)) if p.is_relative_to(_F) else p.as_posix()).replace("\\", "/"), "origem_arquivo": (next((f"coleta_enet_{v_}" for v_ in ("v220", "v219", "v213") if f"recuperacoes_{v_}" in str(p)), "coleta_enet_v212") if p.is_dir() else "zip_arquivado"), "company_id": cid, "tipo_doc": tipo, "doc_id": doc_id, "data_ref": dr, "data_pub": pub,
                 "data_pub_fonte": "indice_versoes_cvm" if pub_idx else "nome_do_arquivo", "escala_declarada": x["escala_declarada"],
                 "on_xml": x.get("QuantidadeAcaoOrdinariaCapitalIntegralizado"), "pn_xml": x.get("QuantidadeAcaoPreferencialCapitalIntegralizado"),
-                "on_tes_xml": x.get("QuantidadeAcaoOrdinariaTesouraria"), "pn_tes_xml": x.get("QuantidadeAcaoPreferencialTesouraria")}
+                "on_tes_xml": x.get("QuantidadeAcaoOrdinariaTesouraria"), "pn_tes_xml": x.get("QuantidadeAcaoPreferencialTesouraria")} | ({} if cid_idx is None else {"codigo_cvm_xml": x["codigo_cvm"]})
         if cid is None or dr is None or base["on_xml"] is None:
             reg.append({**base, "decisao": "nao_usado_xml_sem_composicao"})
             continue
