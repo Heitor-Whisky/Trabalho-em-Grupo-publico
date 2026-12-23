@@ -168,6 +168,17 @@ def test_a_nota_de_um_exercicio_vale_para_os_trimestres_dele_e_o_nao_corta_o_per
     assert [(n["start"], n["end"]) for n in out] == [("2012-01-01", "2012-12-31")]
 
 
+def test_nenhum_periodo_do_caixa_contem_leitura_que_nega():
+    spec = importlib.util.spec_from_file_location("montar_notas", Path(__file__).resolve().parents[1] / "versionado/audits/caixa_divida_20261223/montar_notas.py")
+    notes = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(notes)
+    assert notes.denied_inside(notes.periods(notes.readings()), notes.readings()) == []
+    # o ITR nega e a DFP do mesmo exercício confirma: o início recua até antes do "nao", e o programa para
+    row = lambda data, tipo, confirma: {"company_id": "c", "data": data, "tipo": tipo, "confirma": confirma, "documento": tipo, "protocolo": data}
+    rows = [row("2012-03-31", "ITR", "nao"), row("2012-12-31", "DFP", "sim")]
+    assert notes.denied_inside(notes.periods(rows), rows) == [("c", "2012-03-31")]
+
+
 def test_a_regra_da_publicacao_do_caixa_cobre_tudo_o_que_leva_a_marca():
     root = Path(__file__).resolve().parents[1]
     key = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))["cash_from_cash_flow"]
