@@ -1,5 +1,5 @@
 {
- "version": "round10-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1-v10d-catalog-v2-ebitda-dfc-20261129-contas-20261130-juiz-ebitda-20261223",
+ "version": "round10-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1-v10d-catalog-v2-ebitda-dfc-20261129-contas-20261130-juiz-ebitda-20261223-divida-filhas-20261223",
  "accounts": [],
  "ratios": [],
  "components": {
@@ -21334,5 +21334,11 @@
    "conciliacao",
    "rotulo_sem_qualificador"
   ]
+ },
+ "debt_from_children": {
+  "enabled": true,
+  "version": "divida_pelas_filhas_20261223",
+  "source": "Decisão do pesquisador, 23/12/2026 18:27 UTC, cartão \"Somar se o passivo fechar\": a conta-mãe da dívida zerada vale a soma das contas abaixo dela quando o total do passivo do prazo só fecha com elas; medição em versionado/audits/caixa_divida_20261223",
+  "tolerance": "2000"
  }
 }

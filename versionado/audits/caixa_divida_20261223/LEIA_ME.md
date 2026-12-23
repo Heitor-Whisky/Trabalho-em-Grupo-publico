@@ -37,6 +37,11 @@ Casos que a regra não toca: CESP ITR 06/2022 (mãe preenchida, difere 0,02% do 
 
 ## A regra no motor
 
-`marketdata/analytics/balance_evidence.py`, com duas chaves do dicionário, desligadas até a decisão do pesquisador (cartões de 23/12/2026): `cash_from_cash_flow` e `debt_from_children`, cada uma `{"enabled", "version", "source", "tolerance": "2000"}`. Aplicado aos mesmos documentos da CVM, o código do motor acha as mesmas 604 linhas de 55 companhias no caixa e os mesmos dois documentos da base na dívida. O valor vem do mesmo documento e da mesma data, então nada posterior entra.
+`marketdata/analytics/balance_evidence.py`, com duas chaves do dicionário, cada uma `{"enabled", "version", "source", "tolerance": "2000"}`. Decisões do pesquisador (cartões de 23/12/2026):
+
+- **Dívida, "Somar se o passivo fechar":** `debt_from_children` ligada em `versionado/live/dicionario_rodada6.json`. Falta a prova no PC com a chave sozinha.
+- **Caixa, "Só onde a nota explicativa confirmar":** `cash_from_cash_flow` só troca com a nota lida da companhia no período (`notes`: `{company_id, start, end, source}`). Continua fora do dicionário até as notas das 55 companhias serem lidas.
+
+ Aplicado aos mesmos documentos da CVM, o código do motor acha as mesmas 604 linhas de 55 companhias no caixa e os mesmos dois documentos da base na dívida. O valor vem do mesmo documento e da mesma data, então nada posterior entra.
 
 `extrair_cvm.py` tira as contas de cada ZIP dos dados abertos. A comparação linha a linha está em `caixa_linhas.csv`.

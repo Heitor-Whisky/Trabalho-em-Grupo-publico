@@ -49,3 +49,7 @@ O preparo completo da rodada6 liga duas regras que a rodada5 (preparada por safr
 - `juiz_ebitda_divulgado_20261208.json`: o EBITDA divulgado como juiz entre DVA e DFC e como último recurso dentro do `ebitda_ttm` (cartões de 07/12, 08/12 e 13/12/2026). As marcas são os códigos do juiz, a fórmula da célula divulgada (`externally_disclosed_exact_period`) e as hipóteses que o juiz grava em `hypotheses_json` (`dda_source_DVA_selected_by_disclosed_EBITDA`, `dda_source_DFC_selected_by_disclosed_EBITDA`, `ebitda_taken_from_disclosed_without_DVA_DFC_match`), as únicas que chegam às células de EBITDA depois da integração; a D&A estimada entra nas variáveis (revisão de 19/12/2026, R1 e R2). O registro `ebitda_last_resort`, que toda célula de EBITDA leva, não é marca, porque cobriria células mudadas por outra causa. As derivadas são as de `ebitda_dfc_20261129.json`.
 
 A versão 1 do RAD (`versionado/live/versao1.json`) não tem arquivo: os documentos dela têm chave que a rodada anterior não tem, e a publicação os aceita como documento novo da companhia.
+
+## Dívida pela soma das contas de baixo (23/12/2026)
+
+- `divida_pelas_filhas_20261223.json`: a chave `debt_from_children` do dicionário da rodada (cartão de 23/12/2026, "Somar se o passivo fechar"). A marca é a versão da chave, que vai ao cálculo da célula e ao de tudo o que se lê dela. Medição em [caixa_divida_20261223](../../audits/caixa_divida_20261223/LEIA_ME.md): Viver 12/2021 e Mosaico 06/2021 na base.

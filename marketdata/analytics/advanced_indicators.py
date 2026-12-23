@@ -244,7 +244,7 @@ class AdvancedIndicators:
 
     def stocks(self,end):
         names=['debt_short','debt_long','lease_inside_short','lease_inside_long','cash','equity','loans_short','loans_long','debentures_short','debentures_long']
-        out=balance_evidence.apply(self.engine,self.dictionary,self.rules,{n:self.component(n,end) for n in names})
+        out=balance_evidence.apply(self.engine,self.dictionary,self.rules,{n:self.component(n,end) for n in names},end)
         out['lease_inside']=arithmetic([out['lease_inside_short'],out['lease_inside_long']],[1,1],'lease_in_financial_debt_parents')
         out['gross_debt_reported']=arithmetic([out['debt_short'],out['debt_long']],[1,1],'reported_financial_debt_parents')
         out['gross_debt_without_leases']=arithmetic([out['gross_debt_reported'],out['lease_inside']],[1,-1],'reported_debt_minus_identified_embedded_leases')
