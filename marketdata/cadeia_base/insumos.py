@@ -78,9 +78,13 @@ def _capturas(c) -> Path:
 
 
 def _capitalizacao_nova(c) -> list:
-    from marketdata.cadeia_base.capitalizacao import ligada
+    from marketdata.cadeia_base.capitalizacao import DIFFERENCES, RULES, ligada
     files = list(ligada(c).values())
-    return files + [files[0].parent / "manifest.json"] if files else []
+    if not files:
+        return []
+    manifest = files[0].parent / "manifest.json"
+    rules = ((read_json(manifest).get("regras") or {}).get(RULES) or {}).get("caminho") if manifest.exists() else None
+    return [*files, manifest, files[0].parent / DIFFERENCES, *([c.path(rules)] if rules else [])]
 
 
 def grupos(c) -> dict:

@@ -198,22 +198,33 @@ VALUE_FEATURES = [
 ]
 
 
-def capitalization(path: Path, change=None) -> Path:
-    """Uma tabela de capitalização mensal (e uma linha de dezembro, que a formação não lê), com o manifest e o log da marca ao lado. ``change``: {(companhia,
-    mês): valor novo, None = vazio}, as linhas que a curadoria mudou, que são também o log."""
+def capitalization(path: Path, change=None, base_line=None, against=None) -> Path:
+    """Uma tabela de capitalização mensal (e uma linha de dezembro, que a formação não lê), com o log da marca, a lista das diferenças contra ``against`` e o
+    manifest ao lado, como a base inteira os grava. ``change``: {(companhia, mês): valor novo, None = vazio}, as linhas que a curadoria mudou, que são também
+    o log; ``base_line``: o mesmo para o que muda na própria linha-base, sem correção."""
+    from marketdata.live.capitalizacao import diferencas_vigente, log_marca_base_inteira
+
+    change, base_line = change or {}, base_line or {}
     rows = []
     for n, c in enumerate(COMPANIES):
         for i, d in enumerate(quarter_ends(date(2020, 3, 31), date(2023, 12, 31))):
             month = f"{d:%Y-%m}"
-            value = 500.0 * (1 + n) * (1 + 0.02 * i)
-            rows.append(dict(company_id=c, ano_mes=month, d=d, finalidade="mensal", me_documental=(change or {}).get((c, month), value)))
+            value = base_line.get((c, month), 500.0 * (1 + n) * (1 + 0.02 * i))
+            corrected = (c, month) in change
+            rows.append(dict(company_id=c, ano_mes=month, d=d, finalidade="mensal", me_documental=change.get((c, month), value),
+                             me_documental_linha_base=value if corrected else None, correcao_base_inteira="erro_provado" if corrected else None))
         rows.append(dict(company_id=c, ano_mes="2022-12", d=date(2022, 12, 31), finalidade="dezembro_formacao", me_documental=1.0))
     path.parent.mkdir(parents=True, exist_ok=True)
-    pl.DataFrame(rows, schema_overrides={"me_documental": pl.Float64}).write_parquet(path)
-    log = path.parent / "log_marca.csv"
-    pl.DataFrame([dict(company_id=c, ano_mes=m, origem="base_inteira:erro_provado") for c, m in (change or {})],
-                 schema={"company_id": pl.String, "ano_mes": pl.String, "origem": pl.String}).write_csv(log)
-    write_json(path.parent / "manifest.json", {"saidas_sha256": {p.name: sha(p) for p in (path, log)}})
+    table = pl.DataFrame(rows, schema_overrides={"me_documental": pl.Float64, "me_documental_linha_base": pl.Float64, "correcao_base_inteira": pl.String},
+                         infer_schema_length=None)
+    table.write_parquet(path)
+    rules, log, differences = path.parent / "regras.json", path.parent / "log_marca.csv", path.parent / "diferencas_vigente.csv"
+    write_json(rules, {"TOLERANCIA_MARCA": 1e-12})
+    log_marca_base_inteira(table, {"TOLERANCIA_MARCA": 1e-12}).write_csv(log)
+    diferencas_vigente(table, pl.read_parquet(against or path)).write_csv(differences)
+    write_json(path.parent / "manifest.json", {"modo": "base_inteira", "insumos": {"comparar": {"sha256": sha(against or path)}},
+                                               "regras": {"regras.json": {"caminho": rules.as_posix(), "sha256": sha(rules)}},
+                                               "saidas_sha256": {p.name: sha(p) for p in (path, log, differences)}})
     return path
 
 

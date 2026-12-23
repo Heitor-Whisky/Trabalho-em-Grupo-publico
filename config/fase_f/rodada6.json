@@ -91,7 +91,7 @@
   "patrimonio": "rodada6",
   "_patrimonio": "Recomendação do roteiro: rodar a F3 antes da F2, para a parte C ler o patrimônio do painel novo (rodada6) e não o da rodada5. A F3 não depende da F1 nem da F2.",
   "cotahist": ["<COTAHIST diário de 2010 em diante, de liquidez_classe.ler_cotahist>", "versionado/research/cotahist_b3_2009_20261210/cotacoes.parquet"],
-  "comparar": "<tabela vigente da rodada5_base>"
+  "comparar": "<a capitalização que a formação da rodada5_base leu (inputs.market_capitalization)>"
  },
  "f3_motor": {
   "dicionario_de_origem": "versionado/audits/contas_20261130/current_dictionary_20261130.json",

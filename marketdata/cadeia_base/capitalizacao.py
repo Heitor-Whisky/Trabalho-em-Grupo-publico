@@ -8,7 +8,8 @@ com controle"), a troca é isolada: mesmo painel, mesmo mercado, mesma configura
 1. ``configurar-capitalizacao``: copia as configurações das formações A e B que a cadeia aprovou e troca só ``inputs.market_capitalization`` e a saída.
 2. ``formation`` (o motor), A e B.
 3. ``conferir-formacao-capitalizacao``: contra as formações da trava, só mudam as colunas do valor de mercado, e em toda linha elas são a célula da
-   tabela anterior (antes) e da nova (depois). Todo outro arquivo é igual byte a byte. Aprovada, refaz a marca ``capitalizacao_viva_corrigida`` e
+   tabela anterior (antes) e da nova (depois). Todo outro arquivo é igual byte a byte. Todo valor que muda tem de estar na lista das diferenças que a
+   base inteira gravou (diferencas_vigente.csv), com o mesmo antes e o mesmo depois, e leva daí a correção que o mudou. Aprovada, refaz a marca ``capitalizacao_viva_corrigida`` e
    grava a configuração da base: a que a trava aprovou, com a formação nova, a marca e a saída trocadas.
 4. ``prepare-estimation`` (o motor).
 5. ``conferir-capitalizacao``: contra a base da trava, nenhuma linha entra nem sai; uma coluna só muda se o mapa de colunas a liga ao valor de mercado,
@@ -21,8 +22,9 @@ econômicos, quantidade documental, v15.3, v17) dizem que correção a linha tev
 marcadas o valor mudou.
 
 A pasta <staging>/base_capitalizacao tem o formato do staging de uma cadeia (formacao/, camadas/, base/): a base seguinte a usa em
-``staging_anterior``. Liga-se com ``capitalizacao_nova`` na configuração da cadeia: {"tabela": <parquet>, "log_marca": <csv>}; o manifest.json da
-pasta da tabela tem de trazer o sha256 dos dois.
+``staging_anterior``. Liga-se com ``capitalizacao_nova`` na configuração da cadeia: {"tabela": <parquet>, "log_marca": <csv>}. A pasta tem de ser a saída
+de ``atualizar capitalizacao --base-inteira --comparar <a tabela que a formação da trava leu>``: a do mês novo tem os mesmos nomes de arquivo, mas o log
+dela só traz o mês novo e apagaria a marca das outras correções.
 """
 import json
 import shutil
@@ -42,6 +44,10 @@ MARK = "capitalizacao_viva_corrigida"
 OLD_MARKS = ("capitalizacao_unit", "capitalizacao_unit_alupar", "capitalizacao_direitos_economicos", "capitalizacao_quantidade_documental",
              "capitalizacao_corrigida", "capitalizacao_v17_corrigida")
 FIELDS = ("tabela", "log_marca")
+WHOLE_BASE = "base_inteira"
+DIFFERENCES = "diferencas_vigente.csv"  # capitalizacao.SAIDA_DIFERENCAS_VIGENTE
+RULES = "regras.json"
+BASE_LINE = "linha_base"  # a tabela nova mudou o valor sem correção do pacote: é a linha-base (FF3) que mudou
 TOLERANCE = 1e-9
 
 
@@ -63,14 +69,48 @@ def base_folder(c) -> Path:
     return folder(c) / "base"
 
 
+def table_manifest(c) -> dict:
+    """O manifest da pasta da tabela nova, só se ela é a saída da base inteira."""
+    path = ligada(c)["tabela"].parent / "manifest.json"
+    manifest = read_json(path)
+    if manifest.get("modo") != WHOLE_BASE:
+        raise SystemExit(f"capitalizacao_nova pede a saída da base inteira; {path} é do modo {manifest.get('modo')!r}")
+    return manifest
+
+
+def rules_file(c, manifest: dict) -> Path:
+    """O regras.json com que a tabela foi feita, ainda o mesmo."""
+    recorded = (manifest.get("regras") or {}).get(RULES) or {}
+    path = c.path(recorded["caminho"]) if recorded.get("caminho") else None
+    if path is None or not path.is_file() or sha(path) != recorded.get("sha256"):
+        raise SystemExit(f"o {RULES} com que a capitalização nova foi feita não está mais em {path}")
+    return path
+
+
+def check_log(c) -> None:
+    """O log da marca refeito da própria tabela: um log de outra saída, ou só de parte dos meses, deixaria a marca errada sem aviso."""
+    from marketdata.live.capitalizacao import log_marca_base_inteira
+
+    files = ligada(c)
+    table = pl.read_parquet(files["tabela"])
+    missing = {"me_documental_linha_base", "correcao_base_inteira"} - set(table.columns)
+    if missing:
+        raise SystemExit(f"a tabela da capitalização nova não tem {sorted(missing)}: não é a da base inteira")
+    expected = log_marca_base_inteira(table, read_json(rules_file(c, table_manifest(c)))).cast(pl.String)
+    if not expected.equals(pl.read_csv(files["log_marca"], infer_schema_length=0).cast(pl.String)):
+        raise SystemExit(f"{files['log_marca']} não é o log que a própria tabela dá (log_marca_base_inteira)")
+
+
 def checked_inputs(c) -> dict:
-    """O sha256 da tabela nova e do log, iguais aos que o manifest da pasta da tabela registrou (saidas_sha256)."""
+    """O sha256 da tabela nova, do log e da lista das diferenças, iguais aos que o manifest da base inteira registrou (saidas_sha256)."""
     files = ligada(c)
     if not files:
         raise SystemExit("a configuração da cadeia não tem capitalizacao_nova: o valor de mercado fica o da base anterior")
-    recorded = read_json(files["tabela"].parent / "manifest.json").get("saidas_sha256") or {}
+    recorded = table_manifest(c).get("saidas_sha256") or {}
     out = {}
-    for name, path in files.items():
+    for name, path in {**files, "diferencas": files["tabela"].parent / DIFFERENCES}.items():
+        if not path.is_file():
+            raise SystemExit(f"capitalizacao_nova.{name}: falta {path}" + (" (rode a base inteira com --comparar)" if name == "diferencas" else ""))
         out[name] = sha(path)
         if path.parent != files["tabela"].parent or recorded.get(path.name) != out[name]:
             raise SystemExit(f"capitalizacao_nova.{name}: {path} não é a saída que o manifest.json da tabela registrou")
@@ -99,6 +139,8 @@ def configurar(c) -> dict:
 
     guard_published(c)
     digests = checked_inputs(c)
+    check_log(c)
+    compared = ((table_manifest(c).get("insumos") or {}).get("comparar") or {}).get("sha256")
     approved_lock(c)
     out = folder(c)
     assert_writable(c, out)
@@ -117,6 +159,8 @@ def configurar(c) -> dict:
         recorded = read_json(source / "resultado/manifest.json")["inputs"]
         if lookup(c, recorded, old) != sha(old):
             raise SystemExit(f"a capitalização da formação {run} não é mais a que ela leu: {old}")
+        if compared != sha(old):
+            raise SystemExit(f"a base inteira listou as diferenças contra outra tabela, não contra a que a formação {run} leu ({old}): refaça-a com --comparar nela")
         new = json.loads(json.dumps(cfg))
         new["inputs"]["market_capitalization"] = absolute(c, ligada(c)["tabela"])
         new["output"] = absolute(c, out / "formacao" / run / "resultado")
@@ -176,6 +220,38 @@ def compare_values(old: pl.DataFrame, new: pl.DataFrame, table_old: pl.DataFrame
     return out, changed
 
 
+def explained(changed: pl.DataFrame, differences: pl.DataFrame) -> tuple:
+    """(resumo, linhas mudadas com a coluna ``correcao``): cada valor mudado tem de estar na lista das diferenças da base inteira, no mês da formação, com o
+    mesmo antes e o mesmo depois. A lista não traz diferença até a tolerância dela (capitalizacao.TOL): essa conta à parte, como arredondamento."""
+    from marketdata.live.capitalizacao import TOL
+
+    before, after = pl.col(f"{VALUE}_antes"), pl.col(f"{VALUE}_depois")
+    listed = (differences.filter(pl.col("finalidade") == "mensal")
+              .select("company_id", pl.col("ano_mes").cast(pl.String), pl.col("me_vigente").cast(pl.Float64), pl.col("me_base_inteira").cast(pl.Float64),
+                      pl.col("correcao_base_inteira").cast(pl.String).fill_null(BASE_LINE).alias("correcao"), pl.lit(True).alias("@listed")))
+    j = (changed.with_columns(pl.col("formation_date").str.slice(0, 7).alias("ano_mes"))
+         .join(listed, on=["company_id", "ano_mes"], how="left", maintain_order="left"))
+    same = before.eq_missing(pl.col("me_vigente")) & after.eq_missing(pl.col("me_base_inteira"))
+    rounding = ((after - before).abs() <= TOL * before.abs()).fill_null(False) & pl.col("@listed").is_null()
+    kind = (pl.when(pl.col("mudanca") == "so_data_ou_referencia").then(pl.lit(None, pl.String)).when(pl.col("@listed").fill_null(False) & same).then(pl.col("correcao"))
+            .when(rounding).then(pl.lit("arredondamento")).otherwise(pl.lit("@sem_explicacao")))
+    j = j.with_columns(kind.alias("correcao"))
+    loose = j.filter(pl.col("correcao") == "@sem_explicacao")
+    counts = {f"{k}|{m}": n for k, m, n in j.filter(pl.col("correcao").is_not_null()).group_by("correcao", "mudanca").len().sort("correcao", "mudanca").iter_rows()}
+    return ({"ok": not loose.height, "por_correcao_e_mudanca": counts, "sem_explicacao": [list(r) for r in loose.select(KEY).head(50).rows()], "linhas_sem_explicacao": loose.height},
+            j.select(*changed.columns, "correcao"))
+
+
+def unexplained_marks(changed: pl.DataFrame, marks: pl.DataFrame) -> pl.DataFrame:
+    """As linhas com marca de correção antiga e valor mudado que o log novo não cobre: a marca diz o que se corrigiu então, não de onde vem o valor de hoje."""
+    old = [n for n in OLD_MARKS if n in marks.columns]
+    if not old:
+        return changed.clear().with_columns(pl.lit(None, pl.String).alias("marcas_antigas"))
+    names = pl.concat_str([pl.when(pl.col(n) == "true").then(pl.lit(n)) for n in old], separator="|", ignore_nulls=True).alias("marcas_antigas")
+    moved = changed.filter(pl.col("mudanca") != "so_data_ou_referencia")
+    return moved.join(marks.filter(pl.col(MARK) != "true").select(*KEY, names).filter(pl.col("marcas_antigas") != ""), on=KEY, how="inner")
+
+
 def formation_manifest(c, old: dict, new: dict, before, after, filled: tuple) -> dict:
     """O manifest da formação: mudam a capitalização, a saída e a contagem de valores de mercado preenchidos, recontada nos dois painéis."""
     from marketdata.cadeia_base.formacao import flat
@@ -231,15 +307,21 @@ def conferir_formacao(c) -> dict:
         if p.exists():
             raise SystemExit(f"{p} já existe")
     result, rows = {}, {}
+    differences = pl.read_csv(ligada(c)["tabela"].parent / DIFFERENCES, infer_schema_length=0)
     for run in ("A", "B"):
         result[run], rows[run] = _compare_formation(c, run)
+        if result[run]["ok"]:
+            result[run]["explicacao"], rows[run] = explained(rows[run], differences)
+            result[run]["ok"] = result[run]["explicacao"]["ok"]
     ok = result["A"]["ok"] and result["B"]["ok"]
     receipt = {"tudo_ok": ok, **result, "capitalizacao": config["capitalizacao"], "identidade": identity(c, *modules(*IDENTITY))}
     if not ok:
         write_json(c.O / "capitalizacao/formacao.json", receipt)
-        raise SystemExit("a formação com a capitalização nova mudou além do valor de mercado: ver capitalizacao/formacao.json")
+        raise SystemExit("a formação com a capitalização nova mudou além do valor de mercado, ou um valor mudou fora da lista das diferenças: ver capitalizacao/formacao.json")
     changed, formation = rows["B"], out / "formacao/B/resultado"
     changed.sort(KEY).write_csv(c.O / "capitalizacao/linhas_mudadas.csv")
+    edges = changed.filter(pl.col("mudanca").is_in(["ganha", "perde"])).sort("mudanca", *KEY)
+    edges.write_csv(c.O / "capitalizacao/ganharam_e_perderam_valor.csv")
     log = pl.read_csv(ligada(c)["log_marca"], infer_schema_length=0)
     old_marks = pl.read_csv(c.LAYERS / "marcas.csv", infer_schema_length=0)
     marks = new_marks(old_marks, pl.read_parquet(formation / PANEL_TABLE, columns=[*KEY, "market_value_date"]), log)
@@ -248,6 +330,8 @@ def conferir_formacao(c) -> dict:
         if name != "marcas.csv":
             shutil.copy2(c.LAYERS / name, out / "camadas" / name)
     (out / "camadas/marcas.csv").write_text(marks.write_csv(), encoding="utf8", newline="")
+    stale = unexplained_marks(changed, marks).sort(KEY)
+    stale.write_csv(c.O / "capitalizacao/marcas_antigas_fora_do_log.csv")
     touched = old_marks.join(changed.select(KEY), on=KEY, how="semi")
     count = lambda f, n: int((f[n] == "true").sum())
     source = c.RUN_BASE / "base.json"
@@ -259,7 +343,9 @@ def conferir_formacao(c) -> dict:
     new["output"] = absolute(c, target / "resultado")
     write_json(target / "base.json", new)
     receipt |= {"marcas": {"antes": count(old_marks, MARK), "depois": count(marks, MARK), "linhas_do_log": log.height,
-                           "marcas_antigas_em_linha_com_valor_mudado": {n: count(touched, n) for n in OLD_MARKS if n in touched.columns}},
+                           "marcas_antigas_em_linha_com_valor_mudado": {n: count(touched, n) for n in OLD_MARKS if n in touched.columns},
+                           "marcas_antigas_com_valor_mudado_fora_do_log": stale.height},
+                "ganharam_e_perderam_valor": edges.height,
                 "origem": rel(c, source), "origem_sha256": sha(source), "configuracao_sha256": sha(target / "base.json"),
                 "trocados": {k: {"antes": cfg["inputs"][k], "depois": new["inputs"][k], "depois_sha256": sha(new["inputs"][k])} for k in swapped},
                 "linhas_mudadas_sha256": sha(c.O / "capitalizacao/linhas_mudadas.csv")}
@@ -280,8 +366,12 @@ def value_features(cfg: dict) -> dict:
     return {f["name"]: f for f in cfg["features"] if reads(f)}
 
 
-def recalculated(frame: pl.DataFrame, cfg: dict) -> dict:
-    """As variáveis que leem o valor de mercado, recalculadas dele: {nome: linhas fora}. Transformação que esta etapa não sabe recalcular reprova."""
+def recalculated(frame: pl.DataFrame, cfg: dict, before: pl.DataFrame) -> dict:
+    """As variáveis que leem o valor de mercado, recalculadas dele: {nome: linhas fora}. A variável que ficou vazia também reprova, se a base da trava
+    (``before``) a tinha na linha e as parcelas ainda dão um número. Transformação que esta etapa não sabe recalcular reprova."""
+    names = [n for n in value_features(cfg) if n in frame.columns and n in before.columns]
+    frame = _keyed(frame).join(_keyed(before).select(*KEY, *[(pl.col(n).is_not_null() & ~pl.col(n).cast(pl.Float64).is_nan()).alias("@had_" + n) for n in names]),
+                               on=KEY, how="left", maintain_order="left")
     out = {}
     for name, f in value_features(cfg).items():
         if name not in frame.columns:
@@ -297,8 +387,10 @@ def recalculated(frame: pl.DataFrame, cfg: dict) -> dict:
             out[name] = "transformação sem recálculo"
             continue
         got = pl.col(name).cast(pl.Float64)
-        filled = frame.filter(got.is_not_null() & ~got.is_nan())
-        bad = filled.filter(~((got - expected).abs() <= TOLERANCE * (1 + expected.abs())).fill_null(False)).height
+        filled = (got.is_not_null() & ~got.is_nan()).fill_null(False)
+        wrong = filled & ~((got - expected).abs() <= TOLERANCE * (1 + expected.abs())).fill_null(False)
+        emptied = ~filled & expected.is_finite().fill_null(False) & (pl.col("@had_" + name).fill_null(False) if name in names else pl.lit(False))
+        bad = frame.filter(wrong | emptied).height
         if bad:
             out[name] = bad
     return out
@@ -397,7 +489,7 @@ def compare(sides: dict, cfg: dict, changed: pl.DataFrame, marked: pl.DataFrame)
     main = tables["base_principal"]
     gretl = gretl_check(A, B, {"colunas_mudadas": main["colunas_mudadas"], "colunas_mudadas_fora_das_decisoes": main["fora"], "colunas_novas": [], "colunas_retiradas": [],
                                "colunas_retiradas_fora_das_decisoes": []}, cfg)
-    out = {"tabelas": tables, "variaveis_fora": {n: recalculated(B[n], cfg) for n in tables},
+    out = {"tabelas": tables, "variaveis_fora": {n: recalculated(B[n], cfg, A[n]) for n in tables},
            "winsorizacao": {"fora_dos_limites": winsor_check(_keyed(B["base_principal"]), B["limites"], by, bool(w.get("na_inadmissible"))),
                             "limites_mudados_sem_causa": _moved_limits(A["limites"], B["limites"], by, set(value_features(cfg)), dates)},
            "gretl": gretl, "sensibilidade": scenarios(A, B, cfg, audited.height)}
