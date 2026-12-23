@@ -1164,6 +1164,25 @@ def test_e02_distribuicao_quadro_adiantado_fica(tmp_path, monkeypatch):
         assert pac._distribuicao_confirmada(itr) == sai
 
 
+def test_e02_distribuicao_nao_tira_documento_com_leitura_curada(tmp_path, monkeypatch):
+    """Ensaio do PR 152 (014524 FRE 69050): o quadro traz só a emissão, e um balanço novo confirma a distribuição; com leitura ou descarte curado do documento, a
+    versão fica para a curadoria corrigir; o FRE de outra companhia com o mesmo número continua julgado."""
+    D, S = date.fromisoformat, pl.String
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"DISTRIBUICAO_NO_RAD": True})
+    itr = pl.DataFrame({"company_id": ["014524"], "tipo_doc": ["ITR"], "doc_id": ["73441"], "versao": [1], "data_ref": [D("2017-09-30")], "especie": ["ON"], "emitidas": [204011012.0]})
+    fre_rad = pl.DataFrame({"company_id": ["014524"], "especie": ["ON"], "doc_id": ["69050"], "versao": [1]}, schema={"company_id": S, "especie": S, "doc_id": S, "versao": pl.Int64})
+    ruim = {"company_id": "014524", "ano_fre": "2017", "ID_Documento": "69050", "Versao": "1", "entrega": D("2017-10-10"), "Quantidade_Total_Acoes": 15833674.0,
+            "total_implicito": 204011012.0, "dif_log_distribuicao": -2.56}
+    curado = tmp_path / "curado.csv"
+    pac._EV_D225 = {}
+    for chave, companhia, sai in ((None, None, True), ("LEITURAS_CURADAS", "014524", False), ("DESCARTES_CURADOS", "014524", False), ("LEITURAS_CURADAS", "000001", True)):
+        for k in ("LEITURAS_CURADAS", "DESCARTES_CURADOS"):
+            monkeypatch.setattr(sys.modules["comum"], k, curado if k == chave else None)
+        curado.write_text(f"company_id,doc_id\n{companhia},69050\n", "utf8")
+        pac._RAD_CACHE.update({"r": (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None), "dsd": [], "ruins": [dict(ruim)]})
+        assert pac._distribuicao_confirmada(itr) == ({("014524", "69050", 1)} if sai else set())
+
+
 def test_e02_versao_enet_com_17_3_da_ultima(tmp_path, monkeypatch):
     """Leitura da 012653 03/2014 (chave VERSOES_ENET_COM_17_3_DA_ULTIMA): a versão intermediária 34988 (entregue em 05/03/2014) recebe o 17.3 da última versão
     36049 com os eventos aprovados até a entrega; o evento aprovado depois não entra, e a versão que já tem 17.3 próprio não recebe outro."""

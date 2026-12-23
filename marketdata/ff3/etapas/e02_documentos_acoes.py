@@ -830,6 +830,18 @@ def _itr_completo(E):
     return _RAD_CACHE["itr"]
 
 
+def _documentos_curados():
+    """marketdata: {(company_id, doc_id)} das leituras e dos descartes curados."""
+    import csv as _csv
+    import comum as _cm_cur
+    out = set()
+    for arq in (_cm_cur.LEITURAS_CURADAS, _cm_cur.DESCARTES_CURADOS):
+        if arq is not None:
+            with open(arq, encoding="utf-8-sig", newline="") as f:
+                out |= {(r["company_id"], r["doc_id"]) for r in _csv.DictReader(f)}
+    return out
+
+
 def _distribuicao_confirmada(itr_docs):
     """marketdata (prova _r27a do PR 128 e revisão, chave DISTRIBUICAO_NO_RAD): a versão do FRE do RAD cujo total do quadro 17.1 difere do total implícito na
     distribuição de capital do próprio FRE (|ln| > 2) só sai quando um balanço da companhia confirma a distribuição. Os balanços são o ITR/DFP mais próximo
@@ -878,10 +890,16 @@ def _distribuicao_confirmada(itr_docs):
             if d_ or q_:
                 return d_, q_
         return False, False
-    sai, fica = set(), []
+    sai, fica, curados = set(), [], _documentos_curados()
     for c_ in cand:
         cid, en = c_["company_id"], c_["entrega"]
         tq = c_["Quantidade_Total_Acoes"]
+        # ensaio dos balanços de antes de 2020 (PR 152): o quadro com leitura ou descarte curado já foi lido no documento, e a curadoria decide; julgado pela
+        # quantidade crua, o FRE inteiro saía (014524 FRE 69050: o quadro traz só a emissão, corrigida de 9.193.408 para 118.497.924)
+        if (cid, str(c_["ID_Documento"])) in curados:
+            c_["causa_mantido"] = "leitura ou descarte curado"
+            fica.append(c_)
+            continue
         if any(abs(tq - t_) <= max(1000.0, 0.002 * tq) and ap_ <= en for t_, ap_ in exp173.get((cid, str(c_["ID_Documento"]), int(c_["Versao"])), [])):
             c_["causa_mantido"] = "quadro já depois de evento do próprio 17.3"
             fica.append(c_)
