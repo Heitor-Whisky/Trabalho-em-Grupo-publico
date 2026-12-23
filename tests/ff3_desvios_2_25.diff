@@ -894,8 +894,8 @@
 @@ -378,3 +1154,4 @@
      fontes_docs = []
 -    for p in sorted(_F.glob("recuperacoes_*/**/docs/*.zip")):
-+    _extra = __import__("comum").DOCUMENTOS_EXTRA      # fase E (E5u): pasta própria de ITR/DFP baixados do RAD (chave "documentos_extra"), lida como os zips arquivados
-+    for p in sorted(_F.glob("recuperacoes_*/**/docs/*.zip")) + (sorted(_extra.glob("docs/*.zip")) if _extra is not None else []):
++    _extra = __import__("comum").DOCUMENTOS_EXTRA      # fase E (E5u): pastas próprias de ITR/DFP baixados do RAD (chave "documentos_extra"), lidas como os zips arquivados
++    for p in sorted(_F.glob("recuperacoes_*/**/docs/*.zip")) + [p for e_ in _extra for p in sorted(e_.glob("docs/*.zip"))]:
          m = _re.match(r"^([A-Z0-9]+)_(\d{4}-\d{2}-\d{2})_(ITR|DFP)_(\d+)\.zip$", p.name)
 @@ -415,3 +1192,4 @@
          pub = pub_idx or __import__("datetime").date.fromisoformat(data_nome)
