@@ -6,7 +6,10 @@ O pacote da CVM (uns 6 MB) fica só na memória. Em <saida>/docs entra um zip pe
 ComposicaoCapital* e FormularioDemonstracaoFinanceira* (ou, no formato de um XML só, o XML inteiro). <saida>/manifesto.csv registra, por documento, o sha256 do
 pacote original, o do zip guardado e a situação. O documento em que a companhia, o tipo ou a data do XML não são os da lista fica como "divergente" em
 <saida>/divergentes, que a cadeia não lê. Pode ser interrompido e retomado: o que já está no manifesto como "ok" não é pedido de novo. Sai com erro enquanto
-restar documento sem baixar. Nada é apagado."""
+restar documento sem baixar. Nada é apagado.
+
+A identidade do documento é o sha256_arquivo. O sha256_pacote só registra o que veio naquele pedido: a CVM monta o pacote a cada vez, e ele muda alguns bytes sem
+que os XML mudem."""
 import argparse
 import csv
 import hashlib
@@ -47,7 +50,9 @@ def compactar(arquivos):
     memoria = io.BytesIO()
     with zipfile.ZipFile(memoria, "w", zipfile.ZIP_STORED) as z:
         for nome, conteudo in arquivos:
-            z.writestr(zipfile.ZipInfo(nome, (1980, 1, 1, 0, 0, 0)), conteudo, zipfile.ZIP_STORED)
+            info = zipfile.ZipInfo(nome, (1980, 1, 1, 0, 0, 0))
+            info.create_system = 0         # o padrão muda entre Windows (0) e Linux (3)
+            z.writestr(info, conteudo, zipfile.ZIP_STORED)
     return memoria.getvalue()
 
 

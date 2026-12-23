@@ -66,9 +66,14 @@ def test_documento_de_outra_companhia_fica_fora_da_pasta_lida(tmp_path):
     assert r["arquivo"] == "divergentes/006211_2015-03-10_DFP_44877.zip" and (tmp_path / r["arquivo"]).exists() and not list(docs.iterdir())
 
 
-def test_zip_guardado_nao_depende_da_zlib(tmp_path):
+def test_zip_guardado_e_o_mesmo_em_qualquer_maquina(monkeypatch):
     c = _coletor()
-    with zipfile.ZipFile(io.BytesIO(c.compactar(c.xmls(_pacote())))) as z:
+    guardados = set()
+    for sistema in ("win32", "linux"):
+        monkeypatch.setattr("sys.platform", sistema)
+        guardados.add(c.compactar(c.xmls(_pacote())))
+    assert len(guardados) == 1
+    with zipfile.ZipFile(io.BytesIO(guardados.pop())) as z:
         assert all(i.compress_type == zipfile.ZIP_STORED for i in z.infolist())
 
 
