@@ -1979,9 +1979,39 @@ def test_eventos_data_ex_da_2_25():
     assert "eventos_data_ex" not in v24
     for r in csv.DictReader((ROOT / v25["eventos_data_ex"]).read_text("utf8").splitlines()):
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"] and float(r["razao"]) > 0, r["company_id"]
-        assert r["data_aprovacao_fre"] <= r["data_ex"] and r["prova_da_data"] in ("literal", "sem_negociacao", "data_base"), r["company_id"]
+        assert r["data_aprovacao_fre"] <= r["data_ex"] and r["prova_da_data"] in ("literal", "sem_negociacao", "data_base", "aprovacao"), r["company_id"]
         # 025500: grupamento de antes da listagem (10/02/2021), sem negociação; o documento é o da oferta, de 09/02/2021
+        if r["prova_da_data"] == "aprovacao":       # evento de antes das linhas alcançadas, provado pelo 17.3; a data ex exata não muda nenhuma
+            assert r["data_ex"] == r["data_aprovacao_fre"] and "a posição usada" in r["observacao"], r["company_id"]
+            continue
         assert (date.fromisoformat(r["documento_data_entrega"]) - date.fromisoformat(r["data_ex"])).days <= {"BR_CVM_025500": 119}.get(r["company_id"], 1), r["company_id"]
+
+
+def test_eventos_fora_do_razao_que_alcancam_linha():
+    """O evento sem data ex alcança a linha cuja posição é de antes dele e cuja data é igual ou posterior; o lido sai; duplicata da B3 e evento no razão não entram."""
+    from marketdata.ff3 import eventos_fora_do_razao as efr
+    D = date.fromisoformat
+    ev = pl.DataFrame({"company_id": ["A", "A", "B"], "data_aprovacao": [D("2020-10-13"), D("2020-10-13"), D("2020-01-01")], "classe": ["ON", "PN", "ON"], "label": "GRUPAMENTO",
+                       "razao": [0.5, 0.5, 2.0], "status": ["ex_nao_localizado", "ex_nao_localizado", "ok"]})
+    desc = pl.DataFrame({"company_id": ["B", "C"], "data_aprovacao": [D("2020-01-01"), D("2020-01-01")], "classe": ["ON", "ON"], "label": "DESDOBRAMENTO", "razao": [1.13, 3.0],
+                         "motivo": ["razao_quebrada", "duplicata_de_evento_b3"]})
+    linha = {"finalidade": "mensal", "emitidas_PN": 0.0, "ref_PN": D("2020-09-30"), "doc_PN": "1", "tes_PN": None, "tes_ref_PN": None, "tes_doc_PN": None, "doc_ON": "1", "tes_doc_ON": "1"}
+    cap = pl.DataFrame([{**linha, "company_id": c, "ano_mes": d[:7], "d": D(d), "emitidas_ON": 100.0, "ref_ON": D(r), "tes_ON": 0.0, "tes_ref_ON": D(r)}
+                        for c, d, r in (("A", "2020-09-30", "2020-06-30"), ("A", "2020-10-13", "2020-09-30"), ("A", "2020-12-30", "2020-10-13"), ("B", "2020-02-28", "2019-12-31"), ("C", "2020-02-28", "2019-12-31"))],
+                       schema_overrides={"tes_PN": pl.Float64, "tes_ref_PN": pl.Date, "tes_doc_PN": pl.String})
+    fora = efr.fora_do_razao(ev, desc)
+    sem_data = ev.with_columns(pl.when(pl.col("company_id") == "A").then(None).otherwise(pl.col("data_aprovacao")).alias("data_aprovacao"))
+    assert efr.fora_do_razao(sem_data, desc).height == 1 and efr.sem_data_de_aprovacao(sem_data, desc) == 2 and efr.sem_data_de_aprovacao(ev, desc) == 0       # contados, não calados
+    x = efr.linhas_alcancadas(fora, cap)
+    assert fora.height == 3 and x.select("company_id", "ano_mes", "posicao", "valor_com_evento").rows() == [("A", "2020-10", "emitidas", 50.0), ("B", "2020-02", "emitidas", pytest.approx(113.0))]
+    razao = pl.DataFrame({"company_id": ["A", "A", "B"], "classe": ["ON", "PNA", "ON"], "data_ex": [D("2020-11-16"), D("2022-01-03"), D("2020-01-02")], "razao": [0.5, 0.5, 2.0]})
+    assert efr.sem_os_do_razao(fora, razao).select("company_id", "classe").sort("company_id").rows() == [("A", "PN"), ("B", "ON")]     # outra data e outra razão ficam
+    lidos = pl.DataFrame({"company_id": ["A", "B"], "data_aprovacao_fre": ["2020-10-13", "2020-01-01"], "razao": ["0.5", "2"]})
+    assert efr.nao_lidas(x, lidos)["company_id"].to_list() == ["B"]                            # outra razão na mesma data não vale como leitura
+    lista = list(csv.DictReader((ROOT / "versionado/insumos/ff3/eventos_fora_do_razao_lidos_2_25.csv").read_text("utf8").splitlines()))
+    assert lista and all(r["situacao"] in ("certa", "pendente") and r["causa"] for r in lista)
+    no_razao = {(r["company_id"], r["data_aprovacao_fre"]) for r in csv.DictReader((ROOT / "versionado/insumos/ff3/eventos_data_ex_2_25.csv").read_text("utf8").splitlines())}
+    assert not no_razao & {(r["company_id"], r["data_aprovacao_fre"]) for r in lista}
 
 
 def test_e04_aumento_repetido_na_homologacao(tmp_path, monkeypatch):
@@ -2129,7 +2159,7 @@ def test_leituras_curadas_da_2_25():
 
 
 def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
-    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 020710, a 021148, a 022799 e a 026069 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
+    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 020710, a 021148, a 022799, a 026069 e as lidas em 22/12/2026 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert "quantidades_curadas" not in v24
     linhas = list(csv.DictReader((ROOT / v25["quantidades_curadas"]).read_text("utf8").splitlines()))
@@ -2137,10 +2167,13 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
     especies = {}
     for r in linhas:
         especies.setdefault((r["company_id"], r["doc_id"]), []).append(r["especie"])
-    assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069") else ["ON", "PN"]) for (c, _), e in especies.items())
+    assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069", "BR_CVM_015423", "BR_CVM_020702",
+                                       "BR_CVM_006505", "BR_CVM_023310", "BR_CVM_025160", "BR_CVM_007811", "BR_CVM_003050", "BR_CVM_023485",
+                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067") else ["ON", "PN"]) for (c, _), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
+        assert not r["mudanca_possivel_desde"] or r["company_id"] == "BR_CVM_009989", r["caso"]      # só a mudança sem data provada: com ela preenchida, a linha de antes fica NA
         assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] == "Q_014524_580662_PN"}, r["caso"]
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["caso"]
     m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
@@ -2165,7 +2198,7 @@ def test_fluxos_curados_da_2_25():
     for r in linhas:
         # o FRE do modelo novo (2023 em diante) não traz o quadro 17.2: sem quantidade a comparar, só "substitui"
         q, fre = float(r["quantidade_documento_especie"]), abs(float(r["delta_fre"] or 0))
-        assert fre > 0 or (r["efeito"] == "substitui" and r["data_fluxo"] >= "2023-06-01") or r["efeito"] == "sucessao", r["company_id"]
+        assert fre > 0 or (r["efeito"] == "substitui" and (r["data_fluxo"] >= "2023-06-01" or (r["company_id"] == "BR_CVM_017892" and "sem fluxo do 17.2" in r["observacao"]))) or r["efeito"] == "sucessao", r["company_id"]
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"], r["company_id"]
         if r["efeito"] == "nao_ocorreu":
             assert q == 0 and fre > 0 and r["observacao"], r["company_id"]
@@ -2183,7 +2216,7 @@ def test_fluxos_curados_da_2_25():
         if r["data_das_acoes"]:
             # 003174: o FRE junta em 11/03/2011 a emissão de 08/02 e a de 11/03
             assert {"BR_CVM_003174": -31}.get(r["company_id"], 0) <= (date.fromisoformat(r["data_das_acoes"]) - date.fromisoformat(r["data_fluxo"])).days <= {"BR_CVM_016632": 91, "BR_CVM_020990": 62, "BR_CVM_022020": 62, "BR_CVM_027740": 80}.get(r["company_id"], 60), r["company_id"]    # crédito em 07/11/2011; entrega em 21/12/2017
-        assert r["efeito"] in ("confere", "substitui") and (fre > 0 and abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] == "BR_CVM_004146", r["company_id"]
+        assert r["efeito"] in ("confere", "substitui") and (fre > 0 and abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] in ("BR_CVM_004146", "BR_CVM_022306"), r["company_id"]     # 022306: 10 ações a menos no FRE; a ata prova o número
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["company_id"]
 
 
@@ -2192,7 +2225,7 @@ def test_cancelamentos_curados_da_2_25():
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert v25["cancelamentos_curados"] == "versionado/insumos/ff3/cancelamentos_curados_2_25.csv" and "cancelamentos_curados" not in v24
     linhas = list(csv.DictReader((ROOT / v25["cancelamentos_curados"]).read_text("utf8").splitlines()))
-    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 63
+    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 64
     for r in linhas:
         q = int(r["quantidade_cancelada"])
         assert q > 0 and r["especie"] in ("ON", "PN") and r["trecho_literal"], r["company_id"]
@@ -2211,7 +2244,7 @@ def test_cancelamentos_curados_da_2_25():
 def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fre():
     """Fase E (E5o): a cópia versionada de conversoes_curadas.csv (chave "conversoes_curadas" da 2.25) é o arquivo do FF3 com o comprovado_em da 017892 preenchido e
     as conversões PN->ON 1:1 da 014826 (2020) e da 002429 (2020), provadas pelos FRE (ON + PN antes = ON depois), mais as da 015458 (2017), 019100 (2016), provadas
-    pelo ato, a criação da PN da 006505 (2013), provada pela conta exata das quantidades, e a ON->PN da 021636 (2020), pelo comunicado do IPE; a 2.24 lê o original."""
+    pelo ato, a criação da PN da 006505 (2013), provada pela conta exata das quantidades, e a ON->PN da 021636 (2020) e a PNC->ON da 002437 (10/2026), pelos comunicados do IPE; a 2.24 lê o original."""
     orig = (FONTE / "fontes_cadeia/ff3_v2_24/fontes/reorganizacoes/conversoes_curadas.csv").read_text("utf8").splitlines()
     nova = (ROOT / "versionado/insumos/ff3/conversoes_curadas.csv").read_text("utf8").splitlines()
     assert hashlib.sha256((FONTE / "fontes_cadeia/ff3_v2_24/fontes/reorganizacoes/conversoes_curadas.csv").read_bytes()).hexdigest().startswith("f2132016")
@@ -2221,7 +2254,8 @@ def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fr
         ("BR_CVM_014826", "PN", "ON", "2020-02-29", "1.0", "2020-02-21"), ("BR_CVM_002429", "PN", "ON", "2020-12-12", "1.0", "2020-12-08"),
         ("BR_CVM_015458", "PN", "ON", "2017-07-03", "1.0", "2017-07-13"), ("BR_CVM_019100", "PN", "ON", "2016-04-21", "1.0", "2016-04-20"),
         ("BR_CVM_006505", "ON", "PN", "2013-11-28", "1.0", "2013-11-25"), ("BR_CVM_004723", "PN", "ON", "2022-06-03", "1.0", "2022-05-31"),
-        ("BR_CVM_021636", "ON", "PNA", "2020-03-24", "1.0", "2020-03-25")]
+        ("BR_CVM_021636", "ON", "PNA", "2020-03-24", "1.0", "2020-03-25"),
+        ("BR_CVM_002437", "PNC", "ON", "2026-10-29", "1.0", "2026-10-29")]
     assert (124040 + 248079) * 5 == 1860595
     assert 322687786 * 4 == 659164518 + 631586626
     v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
