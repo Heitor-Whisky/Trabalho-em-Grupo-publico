@@ -1,0 +1,191 @@
+"""Os retornos novos entram na base num passo com controle próprio (marketdata/cadeia_base/retornos.py): a cadeia inteira num mundo pequeno, com a
+capitalização nova antes e a cópia no fim, e os controles que têm de reprovar."""
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cadeia_sintetica as mundo  # noqa: E402
+from test_cadeia_capitalizacao import CAP, CHANGE, CONFIG, OLD_CAP, _environment, run, step  # noqa: E402
+
+from marketdata.cadeia_base import capitalizacao, cli, comum, decisoes, retornos  # noqa: E402
+from marketdata.cadeia_base.config import load  # noqa: E402
+
+A, B, C = mundo.COMPANIES[:3]
+GONE = mundo.COMPANIES[-1]
+NEW = "data/research/ret_novo"
+MOVED = [(B, "2021-06-30"), (GONE, "2022-06-30")]  # a janela que passa à B3 e a da saída da bolsa
+KEPT = (C, "2021-12-31")  # provento grande, mas a série da B3 quebra na janela
+
+
+@pytest.fixture(scope="module")
+def approved_world(tmp_path_factory):
+    """A cadeia até a base com os retornos novos preparada e ainda não conferida (as etapas lentas, uma vez só)."""
+    root = tmp_path_factory.mktemp("mundo")
+    with pytest.MonkeyPatch.context() as m:
+        _environment(m, root)
+        mundo.montar(root, capitalizacao=True, retornos=True)
+        mundo.capitalization(root / CAP, CHANGE, against=root / OLD_CAP)
+        mundo.b3_series(root / "data/research/mercado/precos.parquet", root / NEW / "series_b3.parquet", cash={(B, "2021-08-10"): .12, (C, "2022-02-10"): .2},
+                        breaks={(C, "2022-02-15")})
+        mundo.exit_registry(root / NEW / "registro.csv")
+        raw = json.loads((root / CONFIG).read_text("utf8"))
+        raw["capitalizacao_nova"] = {"tabela": "data/research/cap_nova/capitalizacao_documental.parquet", "log_marca": "data/research/cap_nova/log_marca.csv"}
+        raw["retornos_novos"] = {"registro": f"{NEW}/registro.csv", "series_b3": [f"{NEW}/series_b3.parquet"]}
+        mundo.write_json(root / CONFIG, raw)
+        m.chdir(root)
+        plan = cli.ordem(load(CONFIG), CONFIG)
+        run(plan[:plan.index(step("conferir-retornos"))])
+    return root
+
+
+@pytest.fixture
+def world(approved_world, monkeypatch):
+    _environment(monkeypatch, approved_world)
+    monkeypatch.chdir(approved_world)
+    return load(CONFIG)
+
+
+def sides(c):
+    return {"a": decisoes.read_side(retornos.origin(c)["base"] / "resultado"), "b": decisoes.read_side(retornos.base_folder(c) / "resultado")}
+
+
+def compare(c, s, delta=None, cells=None):
+    delta = pl.read_parquet(retornos.folder(c) / "formacao/B/correcoes_novas.parquet") if delta is None else delta
+    cells = pl.read_csv(c.O / "retornos/celulas_mudadas.csv", infer_schema_length=0) if cells is None else cells
+    return retornos.compare(s, json.loads((retornos.base_folder(c) / "base.json").read_text("utf8")), cells, delta)
+
+
+def panels(c):
+    return [pl.read_parquet(p / "B/resultado/painel_formacao.parquet") for p in (retornos.origin(c)["formacao"], retornos.folder(c) / "formacao")]
+
+
+def test_o_passo_parte_da_capitalizacao_nova_e_corrige_so_as_janelas_das_regras(world):
+    assert retornos.origin(world)["base"] == capitalizacao.base_folder(world)
+    receipt = json.loads((world.O / "retornos/configuracao.json").read_text("utf8"))
+    assert receipt["B"]["novas_por_tipo"] == {"b3_series": 1, "opa_cash_exit": 1} and receipt["B"]["ficam_no_yahoo"] == {"quebra_b3": 1}
+    _, new = panels(world)
+    rows = new.filter(pl.col("return_correction_type_3m").is_not_null()).select(pl.col("company_id"), pl.col("formation_date").cast(pl.String), "return_correction_type_3m").rows()
+    assert sorted(rows) == sorted([(A, "2021-03-31", "suspend"), (*MOVED[0], "b3_series"), (*MOVED[1], "opa_cash_exit")])  # a suspensão fora do registro fica
+    marks = pl.read_csv(retornos.folder(world) / "camadas/marcas.csv", infer_schema_length=0)
+    assert marks.filter(pl.col(retornos.MARK) == "true").select(comum.KEY).rows() == [KEPT]
+    assert (marks[capitalizacao.MARK] == "true").sum() == 3  # a marca da capitalização nova segue
+
+
+def test_o_controle_da_formacao_reprova_o_que_as_correcoes_nao_explicam(world):
+    old, new = panels(world)
+    delta = pl.read_parquet(retornos.folder(world) / "formacao/B/correcoes_novas.parquet")
+    out, _ = retornos.compare_formation(old, new, delta, {})
+    assert out["ok"], out
+    out, _ = retornos.compare_formation(old, new, delta.filter(pl.col("company_id") != B), {})
+    assert not out["ok"] and "return_yahoo_adj_3m" in out["fora"]
+    out, _ = retornos.compare_formation(old, new.with_columns(pl.col("assets") + 1), delta, {})
+    assert not out["ok"] and list(out["fora"]) == ["assets"]
+    out, _ = retornos.compare_formation(old, new, delta.with_columns(pl.col("exit_adjusted") * 1.01), {})
+    assert not out["ok"] and out["correcoes_sem_o_valor"] == [list(k) for k in MOVED]
+    # um sinal só pode mudar depois da janela corrigida, na companhia dela ou em quem a sucede
+    def signal(company, day):
+        hit = (pl.col("company_id") == company) & (pl.col("formation_date").cast(pl.String) == day)
+        return new.with_columns(pl.when(hit).then(9.0).otherwise(pl.col("beta_capm")).alias("beta_capm"))
+    assert retornos.compare_formation(old, signal(B, "2021-09-30"), delta, {})[0]["ok"]
+    assert not retornos.compare_formation(old, signal(B, "2021-06-30"), delta, {})[0]["ok"]
+    assert not retornos.compare_formation(old, signal(C, "2021-09-30"), delta, {})[0]["ok"]
+    links = retornos.linked_companies({"market_signals": {"signal_previous_selection_predecessors": [{"company_id": C, "predecessor": B}]}})
+    assert links == {B: {B, C}} and retornos.compare_formation(old, signal(C, "2021-09-30"), delta, links)[0]["ok"]
+
+
+def test_o_controle_da_base_aprova_e_reprova_o_que_as_correcoes_nao_explicam(world):
+    out = compare(world, sides(world))
+    assert out["tudo_ok"], out
+    assert out["elegibilidade"]["entram"] == 1 and out["tabelas"]["base_principal"]["linhas"]["entraram"] == 1
+
+    def spoiled(name, edit):
+        s = sides(world)
+        s["b"][name] = edit(s["b"][name])
+        return compare(world, s)
+    out = spoiled("base_principal", lambda f: f.with_columns(pl.col("roa_pct") + 1))
+    assert not out["tudo_ok"] and "roa_pct" in out["tabelas"]["base_principal"]["fora"]
+    out = spoiled("base_principal", lambda f: f.filter(pl.col("company_id") != A))
+    assert not out["tudo_ok"] and out["tabelas"]["base_principal"]["linhas"]["sem_prova"]
+    out = spoiled("base_principal", lambda f: f.with_columns(pl.col("return_future_pct_winsor") * 2))
+    assert not out["tudo_ok"] and "return_future_pct_winsor" in out["winsorizacao"]["fora_dos_limites"]
+    out = spoiled("limites", lambda t: t | {"_winsor": t["_winsor"].with_columns(pl.col("upper") + 1)})
+    assert not out["tudo_ok"] and out["winsorizacao"]["limites_mudados_sem_causa"]
+    out = spoiled("observacoes_auditadas", lambda f: f.with_columns(pl.when(pl.col("company_id") == B).then(pl.col("return_future_pct") + 1).otherwise(pl.col("return_future_pct"))
+                                                                     .alias("return_future_pct")))
+    assert not out["tudo_ok"] and out["retorno_fora_da_correcao"] == [list(MOVED[0])]
+    out = spoiled("sensibilidade", lambda f: f.with_columns(pl.col("observations") + 50))
+    assert not out["tudo_ok"] and "main" in out["sensibilidade"]["fora"]
+    # sem a correção da saída na lista, a linha que entrou fica sem prova
+    delta = pl.read_parquet(retornos.folder(world) / "formacao/B/correcoes_novas.parquet")
+    out = compare(world, sides(world), delta=delta.filter(pl.col("company_id") != GONE))
+    assert not out["tudo_ok"] and out["elegibilidade"]["sem_prova"] == [list(MOVED[1])]
+
+
+def test_a_copia_leva_a_base_com_os_retornos_novos_e_so_com_a_conferencia(world):
+    with pytest.raises(SystemExit, match="vigia|conferencia"):
+        run([step("copiar")])
+    plan = cli.ordem(world, CONFIG)
+    run(plan[plan.index(step("conferir-retornos")):])
+    base = pl.read_parquet(world.NEW_BASE / "base_principal.parquet")
+    before = pl.read_parquet(capitalizacao.base_folder(world) / "resultado/base_principal.parquet")
+    assert base.height == before.height + 1 and retornos.MARK in base.columns
+    assert (world.NEW_BASE / "marcas.csv").read_bytes() == (retornos.folder(world) / "camadas/marcas.csv").read_bytes()
+
+
+# --- as correções, sem a cadeia ---------------------------------------------------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def market(tmp_path_factory):
+    root = tmp_path_factory.mktemp("mercado")
+    return root, mundo.market(root)["prices"]
+
+
+def test_a_serie_da_b3_tem_de_estar_na_formula_do_dia_ex_decidida(market):
+    root, prices = market
+    cash = {(B, "2021-08-10"): .12}
+    assert retornos.load_bars([mundo.b3_series(prices, root / "canonica.parquet", cash)]).height
+    with pytest.raises(SystemExit, match="dia-ex"):
+        retornos.load_bars([mundo.b3_series(prices, root / "reinvestida.parquet", cash, formula="reinvest")])
+    with pytest.raises(SystemExit, match="duas séries"):
+        retornos.load_bars([root / "canonica.parquet", mundo.b3_series(prices, root / "outra.parquet")])
+
+
+def test_o_registro_substitui_a_suspensao_e_para_em_qualquer_outra_correcao(market):
+    root, prices = market
+    bars = retornos.load_bars([mundo.b3_series(prices, root / "serie.parquet")])
+    previous = pl.read_parquet(mundo.return_corrections(prices, root / "antigas.parquet"))
+    windows = previous.select("company_id", "formation_date", "provider_symbol", "entry", "exit", pl.lit(None, pl.Float64).alias("return_yahoo_adj"),
+                              pl.col("correction_type").alias("return_correction_type"))
+    registry = pl.read_csv(mundo.exit_registry(root / "registro.csv"), infer_schema_length=0)
+    out = retornos.build(windows, previous, registry, bars)
+    assert dict(out["tabela"].select("company_id", "correction_type").rows()) == {A: "suspend", GONE: "opa_cash_exit"} and out["delta"].height == 1
+    with pytest.raises(SystemExit, match="já tem correção"):
+        retornos.build(windows, previous.with_columns(pl.lit("documental").alias("correction_type")), registry, bars)
+    outside = pl.read_csv(mundo.exit_registry(root / "fora.csv", formation_date="2015-06-30"), infer_schema_length=0)
+    with pytest.raises(SystemExit, match="sem janela"):
+        retornos.build(windows, previous, outside, bars)
+    assert retornos.build(windows, previous, outside, bars, partial=True)["sem_janela"]["formation_date"].to_list() == [date(2015, 6, 30)]
+
+
+def test_o_cenario_do_ultimo_negocio_so_entra_com_saida_sem_valor_e_uma_vez():
+    cfg = {"extra_row_scenarios": {"delisting": {"returns_pct": [-30]}}}
+    assert retornos.with_scenario(cfg, False) == cfg
+    on = retornos.with_scenario(cfg, True)
+    assert on["extra_row_scenarios"]["delisting"] == {"returns_pct": [-30], "last_trade_returns_pct": [-100]}
+    for wrong in (on, {}):
+        with pytest.raises(SystemExit):
+            retornos.with_scenario(wrong, True)
+
+
+@pytest.mark.parametrize("raw", [{}, {"registro": "x"}, {"registro": "x", "series_b3": []}, {"registro": "x", "series_b3": "y"}, "x"])
+def test_a_chave_incompleta_para_a_cadeia(raw):
+    class Fake:
+        path = staticmethod(Path)
+    Fake.raw = {"retornos_novos": raw}
+    with pytest.raises(SystemExit, match="retornos_novos pede"):
+        retornos.ligada(Fake)

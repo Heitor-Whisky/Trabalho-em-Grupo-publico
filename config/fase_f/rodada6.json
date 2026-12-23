@@ -57,7 +57,7 @@
    {"id": "B4", "antes_de": "F4", "o_que": "A etapa camadas teve pico de 9,06 GB na prova do C1, acima do vigia: medir antes da rodada. A trava (pesado.lock) nas etapas pesadas está feita desde 23/12/2026."},
    {"id": "B5", "antes_de": "F3", "o_que": "Geradores por safra (M4 dos PRs 104 e 109): rodar os geradores do zero do comparativo e do comparativo copiado sobre a safra nova e levar as regras novas a regras_curadas.json antes do preparo."},
    {"id": "B6", "antes_de": "F3", "o_que": "Ids das contas documentais com local_file (313 chaves em current_config_v17.json, pendencias/ebitda_divulgado.md): não pede migração enquanto a rodada ler o mesmo catálogo da v17 (o id depende só do texto gravado nele); confirmar no PC com conferir_fase_f.py --pc."},
-   {"id": "B9", "antes_de": "F4", "o_que": "A cadeia-base só troca o painel. A capitalização da F2 entra pelo passo capitalizacao_nova (feito em 23/12/2026); os retornos (saída da bolsa, janelas Yahoo contra B3, dia-ex, mercado estendido) ainda não têm passo."},
+   {"id": "B9", "antes_de": "F4", "o_que": "A cadeia-base só troca o painel. A capitalização da F2 entra pelo passo capitalizacao_nova (feito em 23/12/2026); os retornos (saída da bolsa, janelas do Yahoo contra a B3, dia-ex) entram pelo passo retornos_novos (idem). Falta o mercado estendido, e as séries canônicas da B3 com as ações recebidas têm de ser construídas no PC."},
    {"id": "B7", "antes_de": "F4", "o_que": "Fila de curadoria do mercado, sobreposição e prova da extensão fora do pacote (fase D; scripts na tag arquivo-pre-c1)."},
    {"id": "B8", "antes_de": "F1", "o_que": "FF3 2.25: M1 (a camada v2_* não lê o RAD e diverge do documental onde o RAD corrige, 011975 e 011991) e M2 (causa das 33 linhas que viram NA), da revisão do PR 103."}
   ]
@@ -144,6 +144,7 @@
    "rotulos_da_trava": {"a": "viva_20261125_rodada5", "b": "viva_<último pregão>_rodada6"},
    "capitalizacao_nova": {"tabela": "C:/motor_execucoes/capitalizacao_rodada6/capitalizacao_documental_contemporanea.parquet",
                           "log_marca": "C:/motor_execucoes/capitalizacao_rodada6/log_marca.csv"},
+   "retornos_novos": {"registro": "versionado/live/deslistagem/registro_deslistagem.csv", "series_b3": ["<séries da B3 com cash_formula canonical, com as ações recebidas nas saídas da bolsa>"]},
    "decisoes_da_base": {"debt_without_leases": true, "fca_situation": true}
   },
   "_fontes_marcas": "Ficam os da rodada5_base: a etapa controle-marcas refaz as marcas dela. O log_marca.csv da base inteira entra por capitalizacao_nova.",

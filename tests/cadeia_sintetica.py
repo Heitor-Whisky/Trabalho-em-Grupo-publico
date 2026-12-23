@@ -246,6 +246,55 @@ def with_value(cfg: dict) -> dict:
     return cfg
 
 
+# --- os retornos (montar(..., retornos=True)): a formação lê correções de retorno, e a cadeia ganha o registro e as séries da B3 ----------------------
+
+SUSPENDED = {COMPANIES[0]: "2021-03-31", COMPANIES[-1]: "2022-06-30"}  # a segunda é a janela da saída da bolsa, que o registro resolve
+
+
+def return_corrections(prices: Path, path: Path) -> Path:
+    """As correções de retorno da base anterior: duas janelas suspensas."""
+    days = pl.read_parquet(prices).filter(pl.col("provider_symbol") == "^BVSP")["date"].sort().to_list()
+    rows = []
+    for company, formation in SUSPENDED.items():
+        d = date.fromisoformat(formation)
+        entry, exit_ = next(x for x in days if x > d), next(x for x in days if x >= formation_panel.quarter_end(d, 1))
+        rows.append(dict(company_id=company, formation_date=d, provider_symbol=TICKERS[company] + ".SA", entry=entry, exit=exit_, evidence="suspensa (sintética)",
+                         correction_type="suspend", entry_adjusted=None, exit_adjusted=None, entry_volume=None, exit_volume=None))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pl.DataFrame(rows, schema_overrides={k: pl.Float64 for k in ("entry_adjusted", "exit_adjusted", "entry_volume", "exit_volume")}).write_parquet(path)
+    return path
+
+
+def b3_series(prices: Path, path: Path, cash: dict = None, breaks: dict = None, formula: str = "canonical") -> Path:
+    """As séries da B3 das companhias, do fechamento do Yahoo sem ajuste. ``cash``: {(companhia, dia): fração do fechamento anterior paga em dinheiro};
+    ``breaks``: {(companhia, dia)} em que a série abre outro segmento."""
+    frames = []
+    for company, ticker in TICKERS.items():
+        x = pl.read_parquet(prices).filter(pl.col("provider_symbol") == ticker + ".SA").sort("date")
+        dates, close = x["date"].to_list(), x["close"].to_list()
+        paid = [0.0] + [close[i - 1] * (cash or {}).get((company, str(dates[i])), 0.0) for i in range(1, len(close))]
+        cut = [(company, str(d)) in (breaks or ()) for d in dates]
+        gross = [1.0] + [(close[i] + paid[i]) / close[i - 1] if formula == "canonical" else close[i] / (close[i - 1] - paid[i]) for i in range(1, len(close))]
+        f = pl.DataFrame(dict(provider_symbol=ticker + ".B3", date=dates, close=close, cash_per_share=paid, share_ratio=1.0, volume=1000.0,
+                              break_reason=["unrecorded_stock_event" if b else None for b in cut], adjustment_segment=np.cumsum(cut),
+                              _log=[0.0 if b else float(np.log(g)) for b, g in zip(cut, gross)]), schema_overrides={"break_reason": pl.String})
+        cum = pl.col("_log").cum_sum().over("adjustment_segment")
+        frames.append(f.with_columns(cum.alias("_c")).with_columns((pl.col("close").last().over("adjustment_segment") * (
+            pl.col("_c") - pl.col("_c").last().over("adjustment_segment")).exp()).alias("adjusted_close")).drop("_log", "_c"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pl.concat(frames).write_parquet(path)
+    return path
+
+
+def exit_registry(path: Path, **change) -> Path:
+    """O registro da saída da bolsa: a última companhia sai em dinheiro."""
+    row = dict(company_id=COMPANIES[-1], formation_date="2022-06-30", simbolo_b3=TICKERS[COMPANIES[-1]] + ".B3", tipo="dinheiro", valor_dinheiro="20", relacao_troca="",
+               simbolo_incorporadora="", documento="fato relevante sintético", sha256="ab" * 32, publicado_em="2022-09-01") | change
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pl.DataFrame([row]).write_csv(path)
+    return path
+
+
 # --- o mundo --------------------------------------------------------------------------------------------------------------------------------------
 
 def release(live: Path, label: str, previous: str, panel: pl.DataFrame, trail: pl.DataFrame, docs: pl.DataFrame) -> Path:
@@ -324,9 +373,10 @@ def layers_of(formation_b: Path, trail: Path, lineage: Path, documents: Path, ac
             "equivalencia_escopo_b3_teste.csv": tested, "marcas.csv": marks}
 
 
-def montar(raiz: Path, capitalizacao: bool = False) -> Path:
+def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False) -> Path:
     """Monta o mundo em ``raiz`` e devolve a configuração da cadeia (config/cadeia_base/sintetica.json, caminhos relativos à raiz e o motor em raiz/motor).
-    Com ``capitalizacao``, a formação lê o valor de mercado de uma tabela (data/research/cap_antiga)."""
+    Com ``capitalizacao``, a formação lê o valor de mercado de uma tabela (data/research/cap_antiga); com ``retornos``, ela lê correções de
+    retorno (data/research/ret_antigo)."""
     raiz = Path(raiz)
     live, motor = raiz / "data/live", raiz / "motor"
     panel, trail, docs, accounts = statements()
@@ -349,6 +399,8 @@ def montar(raiz: Path, capitalizacao: bool = False) -> Path:
         if capitalizacao:
             cfg["inputs"] |= value_inputs
             cfg["market_signals"] = {}
+        if retornos:
+            cfg["inputs"]["return_corrections"] = return_corrections(mkt["prices"], raiz / "data/research/ret_antigo/correcoes_retorno.parquet").as_posix()
         write_json(old_staging / f"formacao/{run}/formacao.json", cfg)
         formation_panel.execute(old_staging / f"formacao/{run}/formacao.json")
     formation_b = old_staging / "formacao/B/resultado/painel_formacao.parquet"

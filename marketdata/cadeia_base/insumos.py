@@ -51,13 +51,20 @@ ETAPAS = {
                                  "insumos_da_formacao_anterior", "capitalizacao_nova"],
     "conferir-formacao-capitalizacao": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova"],
     "conferir-capitalizacao": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova"],
-    "configurar-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "capitalizacao_nova"],
+    "configurar-retornos": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior",
+                            "insumos_da_formacao_anterior", "capitalizacao_nova", "retornos_novos"],
+    "conferir-formacao-retornos": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "retornos_novos"],
+    "conferir-retornos": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "retornos_novos"],
+    "configurar-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "capitalizacao_nova",
+                            "retornos_novos"],
     "conferir-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior",
-                          "capitalizacao_nova"],
-    "copiar": ["catalogo", "congelados", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "saida_da_copia", "capitalizacao_nova"],
+                          "capitalizacao_nova", "retornos_novos"],
+    "copiar": ["catalogo", "congelados", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "saida_da_copia", "capitalizacao_nova",
+               "retornos_novos"],
 }
-# as etapas que só rodam com a chave delas na configuração da cadeia (capitalizacao_nova, decisoes_da_base)
+# as etapas que só rodam com a chave delas na configuração da cadeia (capitalizacao_nova, retornos_novos, decisoes_da_base)
 ETAPAS_CAPITALIZACAO = ("configurar-capitalizacao", "conferir-formacao-capitalizacao", "conferir-capitalizacao")
+ETAPAS_RETORNOS = ("configurar-retornos", "conferir-formacao-retornos", "conferir-retornos")
 ETAPAS_DECISOES = ("configurar-decisoes", "conferir-decisoes")
 
 
@@ -85,6 +92,12 @@ def _capitalizacao_nova(c) -> list:
     manifest = files[0].parent / "manifest.json"
     rules = ((read_json(manifest).get("regras") or {}).get(RULES) or {}).get("caminho") if manifest.exists() else None
     return [*files, manifest, files[0].parent / DIFFERENCES, *([c.path(rules)] if rules else [])]
+
+
+def _retornos_novos(c) -> list:
+    from marketdata.cadeia_base.retornos import ligada
+    files = ligada(c)
+    return [files["registro"], *files["series_b3"]] if files else []
 
 
 def grupos(c) -> dict:
@@ -118,6 +131,7 @@ def grupos(c) -> dict:
         "insumos_da_base_nova": (cfg_inputs(c.RUN_BASE / "base.json"), []),
         "capturas": ([], [_capturas(c)]),
         "capitalizacao_nova": (_capitalizacao_nova(c), []),
+        "retornos_novos": (_retornos_novos(c), []),
     }
     pre = c.O / "preflight.json"
     frozen = list(read_json(pre).get("checagens", {}).get("congelados", {}).get("sha256", {})) if pre.exists() else []

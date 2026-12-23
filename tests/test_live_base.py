@@ -167,6 +167,17 @@ def test_a_new_market_does_not_inherit_the_base_of_the_previous_release(tmp_path
     assert out["versao"]["numero"] == "3.0" and not out["versao"]["completa"] and out["versao"]["motivo"] == ["codigo_do_mercado: desconhecida"]
 
 
+def test_no_exit_left_without_a_return_gives_no_rows():
+    """Quando toda saída da bolsa tem o retorno documentado (B1), não sobra companhia candidata; a tabela sai vazia, sem parar o preparo."""
+    import pandas as pd
+    from marketdata.services import quality_flags as qf
+
+    state = pd.DataFrame({"company_id": ["A", "A"], "formation_date": ["2021-03-31", "2021-06-30"], "included_main": [True, True], "accounting_usable": True,
+                          "security_eligible": True, "return_observed": True, "primary_exclusion": ["", ""]})
+    audit = pd.DataFrame({"company_id": ["A", "A"], "signal_date": ["2021-03-31", "2021-06-30"]})
+    assert qf.delisting_rows(state, audit).empty
+
+
 def test_a_window_whose_horizon_has_not_matured_is_never_a_delisting():
     import pandas as pd
     from marketdata.services.quality_flags import delisting_rows
