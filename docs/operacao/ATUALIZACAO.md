@@ -111,6 +111,8 @@ python -m marketdata atualizar publicar bloco7 --anterior v17                # d
 
 `comparar` confere a rodada contra a v17: valor, situação e origem da célula. Só dá igual quando as entradas são as da v17. `reescrita` é o gate `pit_no_rewrite`: uma célula antiga só pode mudar se o valor novo ficou disponível depois do corte anterior.
 
+`atribuir <rotulo> --a-partir <rotulo anterior>` compara duas rodadas inteiras, nas duas visões, e dá a causa de cada célula mudada (`marketdata/live/atribuicao.py`): a regra cuja marca apareceu na linhagem, o documento que entrou ou saiu, ou a célula que ela lê (`derivada`, com a `fonte`). Passe em `--regra` cada regra nova desde a rodada anterior, como em `publicar`. Grava `atribuicao_<anterior>/` na pasta da rodada, pega a trava de trabalho pesado e sai com código 1 quando sobra célula sem causa (`sem_causa.csv`, `sem_causa_por_rota.csv`). Uma marca que já estava na rodada anterior não é causa: fica como pista.
+
 O incremental para com erro quando algo compartilhado por todas as companhias muda, como regra, configuração ou código do motor. Aí o certo é a rodada completa, sem `--a-partir`.
 
 O mesmo vale para a convenção do TTM. Cada linha do painel guarda o `ttm_policy_sha256`, o hash do bloco `accepted_quarters` do contrato. Por isso o incremental compara esse hash, configuração por configuração, entre a rodada nova e a anterior, e recusa a rodada se ele mudou. A recusa vale para qualquer mudança nesse bloco, não só para a trava das quebras. No fim de um `rodar --a-partir`, a rodada confere que cada visão (PIT e reapresentada) saiu com um único `ttm_policy_sha256` no `analytical_long` reintegrado. Se houver dois, ela para com erro e pede a rodada inteira: não publique.

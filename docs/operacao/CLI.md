@@ -285,11 +285,11 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
-| `<acao>` | sim |  | Opções: `preparar`, `rodar`, `comparar`, `reescrita`, `publicar`, `mercado`, `base`, `capitalizacao`, `fre-capital`, `ebitda-divulgado`, `versao`. |
+| `<acao>` | sim |  | Opções: `preparar`, `rodar`, `comparar`, `reescrita`, `atribuir`, `publicar`, `mercado`, `base`, `capitalizacao`, `fre-capital`, `ebitda-divulgado`, `versao`. |
 | `<rotulo>` | sim |  | nome da rodada, como 20261116 |
-| `--a-partir` | não |  | rodada anterior: reaproveita as companhias sem mudança, e em reescrita é a rodada de referência |
+| `--a-partir` | não |  | rodada anterior: reaproveita as companhias sem mudança, e em reescrita e atribuir é a rodada de referência |
 | `--ate` | não |  | em preparar, tira os documentos entregues depois desta data |
-| `--regra` | não |  | em publicar, um arquivo de mudança de regra (marketdata/live/rules.py): aceita as mudanças que a regra cobre em todas as companhias; repita para mais de uma Pode repetir. |
+| `--regra` | não |  | em publicar, um arquivo de mudança de regra (marketdata/live/rules.py): aceita as mudanças que a regra cobre em todas as companhias; repita para mais de uma; em atribuir, cada regra nova desde a rodada anterior Pode repetir. |
 | `--dicionario` | não |  | em preparar, o dicionário da etapa current no lugar do v10d da v17; a rodada é inteira |
 | `--quebras-receita` | não |  | em preparar, põe nos contratos a trava das quebras de apresentação da receita (5a): o TTM somado que cruza uma quebra usa a rota do acumulado, marcada, ou fica vazio |
 | `--contratos-v17` | não |  | em preparar sem --quebras-receita, confirma os contratos da v17: as regras de contrato registradas em versionado/live (companhia-veículo, identidade do lucro, conflito de rotas) ficam desligadas; sem esta opção nem --quebras-receita, o preparo para |
@@ -310,7 +310,7 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--base-capitalizacao` | não |  | em capitalizacao, o parquet da capitalização sobre o qual A, B e C são aplicados (obrigatório) |
 | `--regras` | não |  | em capitalizacao, a pasta com regras.json e conferidos.json, como versionado/live/capitalizacao (obrigatório) |
 | `--esperado` | não |  | em capitalizacao, as contagens esperadas, como versionado/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório na reprodução; não se aplica com --anterior) |
-| `--saida` | não |  | em capitalizacao, a pasta das saídas; existente, só é aceita com saídas iguais (obrigatório); em fre-capital, a pasta nova dos pacotes do FRE (fora do projeto; existente, é recusada) |
+| `--saida` | não |  | em capitalizacao, a pasta das saídas; existente, só é aceita com saídas iguais (obrigatório); em fre-capital, a pasta nova dos pacotes do FRE (fora do projeto; existente, é recusada); em atribuir, a pasta das tabelas (padrão, atribuicao_<anterior> na pasta da rodada) |
 | `--revisao` | não |  | em capitalizacao, a revisão com os vereditos erro_provado da parte A; padrão, a de 03/12/2026 (revisao_36.csv) |
 | `--fre` | não |  | em capitalizacao, uma pasta com fre_capital_lido.csv e fre_capital_documentos.csv, na ordem da união; padrão, o lote do 7d e o complemento de 03/12/2026 Pode repetir. |
 | `--eventos` | não |  | em capitalizacao, a pasta com eventos_acoes.parquet e emissores.parquet da B3; padrão, a de 26/11/2026 |
