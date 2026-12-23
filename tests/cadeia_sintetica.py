@@ -11,6 +11,7 @@ Nada aqui lê data/ do repositório: tudo fica em ``raiz`` (o projeto) e ``raiz/
 """
 import json
 import shutil
+import zipfile
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -222,7 +223,7 @@ def capitalization(path: Path, change=None, base_line=None, against=None) -> Pat
     write_json(rules, {"TOLERANCIA_MARCA": 1e-12})
     log_marca_base_inteira(table, {"TOLERANCIA_MARCA": 1e-12}).write_csv(log)
     diferencas_vigente(table, pl.read_parquet(against or path)).write_csv(differences)
-    write_json(path.parent / "manifest.json", {"modo": "base_inteira", "insumos": {"comparar": {"sha256": sha(against or path)}},
+    write_json(path.parent / "manifest.json", {"modo": "base_inteira", "codigo": {"x.py": "1"}, "codigo_ff3": {"e04": {"codigo": "1", "regras": {}}}, "insumos": {"comparar": {"sha256": sha(against or path)}},
                                                "regras": {"regras.json": {"caminho": rules.as_posix(), "sha256": sha(rules)}},
                                                "saidas_sha256": {p.name: sha(p) for p in (path, log, differences)}})
     return path
@@ -314,9 +315,21 @@ def cut_market(mkt: dict, cut: date, target: Path, extra: Path = None) -> Path:
         rows.filter(pl.col("Date") <= str(cut)).write_csv(extra)
     pl.DataFrame({"tipo": ["sem_barra_nova"], "item": ["CO63.B3"], "data": [str(cut)], "achado": ["vivo no corte"]}).write_csv(target / "fila_mercado.csv")
     write_json(target / "insumos.json", {"prices": "precos.parquet", "signal_reference_series": []})
-    write_json(target / "manifest.json", {"corte": str(cut), "fim": str(full["date"].max()), "fontes": {"prices": {"sha256": sha(mkt["prices"])}},
+    write_json(target / "manifest.json", {"codigo": {"y.py": "1"}, "corte": str(cut), "fim": str(full["date"].max()), "fontes": {"prices": {"sha256": sha(mkt["prices"])}},
                                           "saidas": {n: {"sha256": sha(target / n)} for n in ("precos.parquet", "fila_mercado.csv")}})
     return target
+
+
+def fca_archive(path: Path) -> str:
+    """O FCA de 2019 de todas as companhias, no formato dos dados abertos."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    main = "ID_DOC;DT_RECEB\n" + "".join(f"{i};2019-01-10\n" for i in range(len(COMPANIES)))
+    general = "Data_Referencia;Versao;ID_Documento;Codigo_CVM;Setor_Atividade;Situacao_Registro_CVM;Situacao_Emissor;Nome_Empresarial\n" + "".join(
+        f"2019-01-01;1;{i};{c[-6:]};Alimentos;Ativo;Fase Operacional;Companhia {i}\n" for i, c in enumerate(COMPANIES))
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("fca_cia_aberta_2019.csv", main.encode("latin1"))
+        z.writestr("fca_cia_aberta_geral_2019.csv", general.encode("latin1"))
+    return path.as_posix()
 
 
 # --- o mundo --------------------------------------------------------------------------------------------------------------------------------------
@@ -397,10 +410,11 @@ def layers_of(formation_b: Path, trail: Path, lineage: Path, documents: Path, ac
             "equivalencia_escopo_b3_teste.csv": tested, "marcas.csv": marks}
 
 
-def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, corte: date = None) -> Path:
+def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, corte: date = None, fca: bool = False) -> Path:
     """Monta o mundo em ``raiz`` e devolve a configuração da cadeia (config/cadeia_base/sintetica.json, caminhos relativos à raiz e o motor em raiz/motor).
     Com ``capitalizacao``, a formação lê o valor de mercado de uma tabela (data/research/cap_antiga); com ``retornos``, ela lê correções de
-    retorno (data/research/ret_antigo); com ``corte``, o mercado da base anterior termina nele e data/research/mercado_novo traz a montagem."""
+    retorno (data/research/ret_antigo); com ``corte``, o mercado da base anterior termina nele e data/research/mercado_novo traz a montagem; com ``fca``,
+    a base anterior tem os FCAs de que a decisão fca_situation precisa."""
     raiz = Path(raiz)
     live, motor = raiz / "data/live", raiz / "motor"
     panel, trail, docs, accounts = statements()
@@ -449,7 +463,11 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, cort
               "scope_equivalence": old_staging / "camadas/equivalencia_escopo_b3.csv", "row_flags": old_staging / "camadas/marcas.csv",
               "documents": live / OLD / "documentos.parquet", "scale_panel": old_panel, "value_corrections": corrections, "universe": mkt["universe"], "registry": mkt["registry"],
               "comparability_alerts": mkt["comparability_alerts"]}
+    if fca:
+        inputs["fca_archives"] = [fca_archive(raiz / "data/research/fca/fca_cia_aberta_2019.zip")]
     cfg = base_config(inputs, old_staging / "base/resultado")
+    if fca:  # a conferência das decisões lê a variável da dívida; aqui, do caixa
+        cfg["features"] = cfg["features"] + [{**next(f for f in FEATURES if f["name"] == "cash_assets_pct"), "name": "debt_assets_pct"}]
     if corte:
         cfg["market_coverage_end"] = str(corte)
     write_json(old_staging / "base/base.json", with_value(cfg) if capitalizacao else cfg)

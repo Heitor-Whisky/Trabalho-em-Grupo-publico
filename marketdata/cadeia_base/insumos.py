@@ -64,7 +64,7 @@ ETAPAS = {
     "conferir-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior",
                           "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
     "copiar": ["catalogo", "congelados", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "saida_da_copia", "capitalizacao_nova",
-               "mercado_estendido", "retornos_novos", "metodo_dos_passos"],
+               "mercado_estendido", "retornos_novos"],
 }
 # as etapas que só rodam com a chave delas na configuração da cadeia (capitalizacao_nova, mercado_estendido, retornos_novos, decisoes_da_base)
 ETAPAS_CAPITALIZACAO = ("configurar-capitalizacao", "conferir-formacao-capitalizacao", "conferir-capitalizacao")
@@ -110,11 +110,6 @@ def _retornos_novos(c) -> list:
     return [files["registro"], files["declaracao"], *files["series_b3"]] if files else []
 
 
-def _metodo_dos_passos(c) -> list:
-    from marketdata.live.versao import ff3_rules
-    return ff3_rules()
-
-
 def grupos(c) -> dict:
     """{grupo: (arquivos, pastas)}: os caminhos de cada grupo, tirados da configuração da cadeia e dos documentos que ela já aprovou (o recibo do
     painel, as configurações da rodada, a configuração da formação e da base anteriores)."""
@@ -148,7 +143,6 @@ def grupos(c) -> dict:
         "capitalizacao_nova": (_capitalizacao_nova(c), []),
         "mercado_estendido": (_mercado_estendido(c), []),
         "retornos_novos": (_retornos_novos(c), []),
-        "metodo_dos_passos": (_metodo_dos_passos(c), []),
     }
     pre = c.O / "preflight.json"
     frozen = list(read_json(pre).get("checagens", {}).get("congelados", {}).get("sha256", {})) if pre.exists() else []

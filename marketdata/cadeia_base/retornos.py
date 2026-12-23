@@ -384,8 +384,8 @@ def compare_formation(old: pl.DataFrame, new: pl.DataFrame, delta: pl.DataFrame,
     return out, cells
 
 
-def _derived_files(old: Path, new: Path, delta: pl.DataFrame, panel: pl.DataFrame, free: frozenset = frozenset()) -> tuple:
-    """``free``: as colunas de retornos_formacao que mudam em qualquer linha. Devolve (o que está fora do esperado nas tabelas que a formação tira dos retornos, células mudadas de retornos_formacao)."""
+def _derived_files(old: Path, new: Path, delta: pl.DataFrame, panel: pl.DataFrame, free: frozenset = frozenset(), corrections: str = None) -> tuple:
+    """``corrections``: o arquivo de correções que a formação nova leu, a fonte de toda janela corrigida. ``free``: as colunas de retornos_formacao que mudam em qualquer linha. Devolve (o que está fora do esperado nas tabelas que a formação tira dos retornos, células mudadas de retornos_formacao)."""
     keys, bad = _keyed(delta).select(KEY), {}
     a, b = (_keyed(pl.read_parquet(p / FORMATION_FILES["returns"])) for p in (old, new))
     if a.columns != b.columns or not a.select(KEY).equals(b.select(KEY)):
@@ -396,6 +396,11 @@ def _derived_files(old: Path, new: Path, delta: pl.DataFrame, panel: pl.DataFram
     repointed = cells.filter(pl.col("coluna").is_in(sorted(mercado.PROVENANCE))).join(sourced, on=KEY, how="semi")
     if n := cells.filter(~pl.col("coluna").is_in(sorted(free))).join(keys, on=KEY, how="anti").join(repointed, on=[*KEY, "coluna"], how="anti").height:
         bad["retornos_formacao.parquet"] = n
+    if corrections is not None and "entry_snapshot" in b.columns:
+        source = {"snapshot": str(Path(corrections)), "chart_sha256": sha(corrections)}
+        right = pl.all_horizontal(pl.col(f"{end}_{k}").eq_missing(pl.lit(v)) for end in ("entry", "exit") for k, v in source.items())
+        if n := b.join(repointed.select(KEY).unique(), on=KEY, how="semi").filter(~right).height:
+            bad["procedencia"] = f"{n} janelas corrigidas não apontam {corrections}"
     a, b = (_keyed(pl.read_csv(p / "selecao_instrumentos.csv", infer_schema_length=0)) if (p / "selecao_instrumentos.csv").exists() else None for p in (old, new))
     if (a is None) != (b is None):
         bad["selecao_instrumentos.csv"] = "só de um lado"
@@ -436,7 +441,7 @@ def _compare_run(c, run: str) -> tuple:
     panel = pl.read_parquet(new / PANEL_TABLE)
     out["painel"], cells = compare_formation(pl.read_parquet(old / PANEL_TABLE), panel, delta, links,
                                                int((before.get("market_signals") or {}).get("beta_max_months", 60)))
-    out["derivados"], source_cells = _derived_files(old, new, delta, _keyed(panel))
+    out["derivados"], source_cells = _derived_files(old, new, delta, _keyed(panel), corrections=after["inputs"]["return_corrections"])
     out["manifest"] = _formation_manifest(c, read_json(old / "manifest.json"), read_json(new / "manifest.json"), before["inputs"]["return_corrections"],
                                           after["inputs"]["return_corrections"])
     out["ok"] = not (out["arquivos_so_num_lado"] or out["arquivos_diferentes"] or out["derivados"]) and out["painel"]["ok"] and out["manifest"]["ok"]

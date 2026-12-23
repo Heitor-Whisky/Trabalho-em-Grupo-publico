@@ -75,9 +75,9 @@ def test_the_panel_method_reads_the_shared_signature_without_the_cutoff_and_with
 
 
 def test_the_base_method_leaves_out_paths_and_reads_the_lineage_and_the_formations(tmp_path):
-    for name, folder in (("a", "x"), ("b", "y")):
+    for name, folder, end in (("a", "x", "2026-10-01"), ("b", "y", "2027-01-04")):
         (tmp_path / name).mkdir()
-        (tmp_path / name / "config_used.json").write_text(json.dumps({"inputs": {"panel": f"C:/{folder}/p.parquet"}, "output": folder, "horizon_months": 3,
+        (tmp_path / name / "config_used.json").write_text(json.dumps({"inputs": {"panel": f"C:/{folder}/p.parquet"}, "output": folder, "horizon_months": 3, "market_coverage_end": end,
                                                                        "ambiguous_references": [{"source": f"C:\\{folder}\\a.csv"}]}), encoding="utf8")
     assert versao.base_method(tmp_path / "a") == versao.base_method(tmp_path / "b")
     assert "marketdata.services.formation_panel" in versao.BASE_CODE and "marketdata.services.liquidity" in versao.BASE_CODE  # A2: the formation is method
@@ -92,6 +92,10 @@ def test_the_base_method_leaves_out_paths_and_reads_the_lineage_and_the_formatio
                                     "trava": {"so_elegibilidade": trava}, "fontes_marcas": {"fixed": f"{label}.csv"}}), encoding="utf8")
         return versao.base_method(tmp_path / "a", path, tmp_path)["cadeia"]
     first = chain("c1.json", "r9")
+    raw = json.loads((tmp_path / "c1.json").read_text("utf8"))
+    raw |= {"regra_da_trava": "regras_r10", "trava": raw["trava"] | {"_decisoes": "nota", "sufixo_da_pasta": "_r3", "pasta_dos_cenarios": "r10_cenarios"}}
+    (tmp_path / "c5.json").write_text(json.dumps(raw), encoding="utf8")
+    assert versao.base_method(tmp_path / "a", tmp_path / "c5.json", tmp_path)["cadeia"] == first  # os rótulos da rodada não são método
     assert first is not None and first == chain("c2.json", "r10", staging="s2")  # labels, staging folders and file names are not method
     assert chain("c3.json", "r10", trava="recusar") != first
     assert chain("c4.json", "r10", window=11) != first  # a formation that changes the liquidity window changes the method (A2)
@@ -101,16 +105,20 @@ def test_the_base_method_leaves_out_paths_and_reads_the_lineage_and_the_formatio
 
 
 def test_the_steps_of_the_chain_are_method_and_a_step_left_off_keeps_the_previous_one(tmp_path):
-    table = {"regras": {"regras.json": {"sha256": "1"}, "erro_provado.csv": {"sha256": "2"}}, "saidas_sha256": {"x": "3"}}
-    market = {"configuracao": {"formula_dia_ex": "canonical", "corte": "2026-10-01", "series": {"a.parquet": {"bdi": "v1"}}}}
+    table = {"codigo": {"c.py": "1"}, "codigo_ff3": {"e04": {"codigo": "1", "regras": {"Z": True}}}, "regras": {"regras.json": {"sha256": "1"}, "erro_provado.csv": {"sha256": "2"}}, "saidas_sha256": {"x": "3"}}
+    market = {"codigo": {"m.py": "1"}, "configuracao": {"formula_dia_ex": "canonical", "corte": "2026-10-01", "series": {"a.parquet": {"bdi": "v1"}}}}
     raw = {k: {} for k in versao.CHAIN_STEPS}
     first = versao.step_method(raw, None, table, market)
     assert set(first) == set(versao.CHAIN_STEPS) and versao.step_method({}, first) == first and versao.step_method({}) == {}
     data = table | {"regras": table["regras"] | {"erro_provado.csv": {"sha256": "9"}}, "saidas_sha256": {"x": "9"}}
-    later = {"configuracao": market["configuracao"] | {"corte": "2027-01-04", "series": {"a.parquet": {"bdi": "v1"}, "b.parquet": {"bdi": "v1"}}}}
+    later = {"codigo": market["codigo"], "configuracao": market["configuracao"] | {"corte": "2027-01-04", "series": {"a.parquet": {"bdi": "v1"}, "b.parquet": {"bdi": "v1"}}}}
     assert versao.step_method(raw, first, data, later) == first  # uma tabela, uma prova de linha e uma safra novas são dado
-    changed = versao.step_method(raw, first, table | {"regras": {"regras.json": {"sha256": "8"}}}, {"configuracao": market["configuracao"] | {"formula_dia_ex": "reinvest"}})
+    changed = versao.step_method(raw, first, table | {"regras": {"regras.json": {"sha256": "8"}}}, market | {"configuracao": market["configuracao"] | {"formula_dia_ex": "reinvest"}})
     assert changed["capitalizacao_nova"] != first["capitalizacao_nova"] and changed["mercado_estendido"] != first["mercado_estendido"]
+    for key in ("codigo", "codigo_ff3"):  # o código é o de quando a tabela foi feita; sem ele, não se sabe
+        assert versao.step_method(raw, first, table | {key: {"c.py": "2"}}, market)["capitalizacao_nova"] not in (None, first["capitalizacao_nova"])
+        assert versao.step_method(raw, first, table | {key: None}, market)["capitalizacao_nova"] is None
+    assert versao.step_method(raw, first, table, market | {"codigo": None})["mercado_estendido"] is None
 
     for run in ("A", "B"):
         (tmp_path / "s/formacao" / run).mkdir(parents=True)
@@ -126,7 +134,11 @@ def test_the_steps_of_the_chain_are_method_and_a_step_left_off_keeps_the_previou
         (tmp_path / "c.json").write_text(json.dumps({"staging": str(tmp_path / "s"), "configuracao_da_linhagem": str(tmp_path / "l.json"), "recibos": "recibos", **(steps or {})}), encoding="utf8")
         return versao.base_method(tmp_path / "base", tmp_path / "c.json", tmp_path)["cadeia"]
     plain = chain()
-    assert plain is not None and chain(receipt={}) == plain  # sem passo, o método gravado antes não muda
+    assert plain is not None and chain(receipt={}) == plain
+    assert chain(raw, first | {"mercado_estendido": None}) is None  # passo sem método conhecido
+    (tmp_path / "antes").mkdir()
+    (tmp_path / "antes/partida.json").write_text(json.dumps({"metodo_dos_passos": first}), encoding="utf8")
+    assert chain({"recibos_anterior": "antes"}) is None  # sem recibo próprio, mas a anterior deixou passos
     assert chain(raw) is None  # passo ligado sem o recibo da cópia: desconhecido
     assert chain(raw, first) not in (None, plain) and chain(receipt=first) == chain(raw, first) != chain(raw, changed)
 

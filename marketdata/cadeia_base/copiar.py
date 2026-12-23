@@ -7,7 +7,7 @@ de evidência aprovada, o sha256 atual de cada evidência (causas, capturas, pro
 atual; outro resumo da trava não serve. Os arquivos da base têm de ter o sha256 que essa trava registrou, e os arquivos congelados têm de estar como o preflight os viu. A cópia vai primeiro
 para uma pasta .partial, conferida pelo sha256, e só então ganha o nome final. Vão junto a configuração (base_rodada.json), o CSV de correções da v17
 que ela cita e as três camadas que ela lê do staging (metadados.parquet, equivalencia_escopo_b3.csv, marcas.csv), para a base publicada não depender
-de C:/motor_execucoes. A pasta de destino não pode existir. No fim grava partida.json, de onde a cadeia seguinte parte.
+de C:/motor_execucoes. A pasta de destino não pode existir. Antes do nome final grava partida.json, de onde a cadeia seguinte parte.
 """
 import json
 import os
@@ -123,6 +123,7 @@ def main(c, so_conferir_trava: str = None):
     bad = [str(b) for a, b in pairs if sha(a) != sha(b)]
     if bad:
         sys.exit(f"cópia diferente do original: {bad}")
+    write_json(c.O / START, beginning)  # antes do nome final: uma base publicada nunca fica sem a partida
     for i in range(10):  # o OneDrive pode segurar a pasta por alguns segundos
         try:
             os.replace(partial, c.NEW_BASE)
@@ -132,6 +133,5 @@ def main(c, so_conferir_trava: str = None):
     else:
         sys.exit(f"não consegui renomear {partial}: a cópia conferida ficou lá")
     approved_preflight(c)
-    write_json(c.O / START, beginning)
     print(json.dumps({"pasta": c.NEW_BASE.relative_to(c.ROOT).as_posix(), "arquivos": len(pairs), "base_principal.parquet": recorded.get("base_principal.parquet")},
                      ensure_ascii=False))

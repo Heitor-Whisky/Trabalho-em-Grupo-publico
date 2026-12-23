@@ -283,6 +283,8 @@ def carry_marks(c, marks: pl.DataFrame, old: pl.DataFrame) -> pl.DataFrame:
     names = [n for n in CARRIED_MARKS if n in old.columns]
     if not names:
         return marks
+    if c.raw.get("mercado_estendido") is not None and c.raw.get("retornos_novos") is None:  # a janela que fecha tem linha antiga, mas o retorno dela é novo
+        raise SystemExit(f"a base anterior já traz {names}: mercado_estendido fecha janelas que só o passo retornos_novos confere; ligue-o")
     fresh = marks.join(old, on=KEY, how="anti")
     if fresh.height and c.raw.get("retornos_novos") is None:
         raise SystemExit(f"{fresh.height} linhas novas sem {names}, que só o passo retornos_novos calcula: ligue-o ({fresh.select(KEY).head(5).rows()})")
