@@ -248,8 +248,10 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     # 9 pelo implícito (a IGTI11, cuja ON negocia); a RNEW11 não tem pregão no extrato e não é conferida aqui (no PC, desvio de 0,97%); com as
     # seis da conferência Q1 (11/12/2026: VVAR11, CPLE11, TAEE11, KROT11, ABRE11, STBP11, pelo FRE completo ou o estatuto do RAD) a unit fica em
     # 9 classes, 74 pelo preço por ação e 29 pelo implícito; KROT11 (poucos pregões), ABRE11 e STBP11 (sem série da PN) não se conferem pelos preços
-    assert liq["classes_por_origem"]["abaixo_do_limite_com_unit_mais_liquida"] == 9 and liq["classes_por_origem"]["abaixo_do_limite_sem_preco_de_referencia"] == 83
-    assert liq["classes_por_origem"][lq.POR_ACAO] == 74 and liq["classes_por_origem"][lq.IMPLICITO] == 29
+    # com o estatuto da Iguatemi de 19/10/2021 (23/12/2026) no lugar do FRE de 10/2022, 9 classes de 2022-01 a 2022-09
+    # passam ao preço implícito; 8 já tinham esse valor pela camada v12.3, e só 2022-09 muda (R$ 5,22 bi para 5,31 bi)
+    assert liq["classes_por_origem"]["abaixo_do_limite_com_unit_mais_liquida"] == 8 and liq["classes_por_origem"]["abaixo_do_limite_sem_preco_de_referencia"] == 83
+    assert liq["classes_por_origem"][lq.POR_ACAO] == 74 and liq["classes_por_origem"][lq.IMPLICITO] == 38
     assert [(u["unit"], u["conferida"]) for u in m["liquidez_classe"]["units"]] == [("KLBN11", True), ("SAPR11", True), ("TIET11", True), ("RNEW11", False),
                                                                                     ("ALUP11", True), ("ENGI11", True), ("IGTI11", True),
                                                                                     ("VVAR11", True), ("CPLE11", True), ("TAEE11", True), ("KROT11", False),
@@ -257,9 +259,9 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     # CTAX11 (E6c, 14/12/2026, pelo estatuto) sem pregão no extrato: não se confere aqui (no PC, desvio de 2,5%, dentro do desvio_aceito de 5%)
     assert lq.UNITS in m["regras"]
     assert liq["classes_com_preco_carregado_sem_marca"] == 2294
-    assert liq["linhas_mudadas"] == 2978 and liq["companhias_mudadas"] == 62
+    assert liq["linhas_mudadas"] == 2979 and liq["companhias_mudadas"] == 62
     assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 72, "liquidez_classe_linha_ja_decidida": 4, "liquidez_classe_queda_acima_do_limite": 74,
-                            "liquidez_classe_unit_e_o_papel_liquido": 9}
+                            "liquidez_classe_unit_e_o_papel_liquido": 8}
     tab, ref = pl.read_parquet(tmp_path / "s" / cap.SAIDA_TABELA), pl.read_parquet(tmp_path / "s2" / cap.SAIDA_TABELA)
     chave = ["company_id", "ano_mes", "finalidade"]
     j = tab.join(ref, on=chave, suffix="_sem")
@@ -269,7 +271,7 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     # o giro mínimo (11/12/2026), por último: no extrato, 108 linhas de 6 companhias viram NA (CASAN, CEG, JPSP, Celgpar, FCA, Ybyrá; com a classe
     # estimada sem preço próprio, cartão depois da P17); 9 abaixo do mínimo já estavam decididas
     na = difere.filter(pl.col("correcao_base_inteira") == lq.GIRO)
-    assert difere.height == 2978 + na.height and set(difere["correcao_base_inteira"]) == {lq.CORRECAO, lq.GIRO} and difere["correcao_base_inteira_sem"].null_count() == difere.height
+    assert difere.height == 2979 + na.height and set(difere["correcao_base_inteira"]) == {lq.CORRECAO, lq.GIRO} and difere["correcao_base_inteira_sem"].null_count() == difere.height
     assert na.height == 108 and na["me_documental"].null_count() == 108 and set(na["company_id"]) == {"BR_CVM_016616", "BR_CVM_016861", "BR_CVM_021393", "BR_CVM_012262", "BR_CVM_016705", "BR_CVM_015369"}
     assert liq["giro"] == GIRO_EXTRATO and (tmp_path / "s" / cap.SAIDA_LIQUIDEZ_GIRO).is_file()
     # com 2009, 14 linhas de 2010-07 a 2010-11 mudam (as 18 da conferência P1 com a COTAHIST inteira, menos as 4 da 004650, cuja série o extrato
@@ -280,7 +282,7 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     fora = [x for x in tab.columns if x not in ("me_documental", *cap.REGISTRO_BASE_INTEIRA)]
     assert tab.select(fora).equals(ref.select(fora))
     lista = pl.read_csv(tmp_path / "s" / cap.SAIDA_LIQUIDEZ, infer_schema_length=0)
-    assert lista.height == 3757 and set(lista["origem"]) == {"passa_a_preco_proprio", "passa_a_preco_da_mais_liquida", lq.POR_ACAO, lq.IMPLICITO}
+    assert lista.height == 3766 and set(lista["origem"]) == {"passa_a_preco_proprio", "passa_a_preco_da_mais_liquida", lq.POR_ACAO, lq.IMPLICITO}
     assert (tmp_path / "s" / cap.SAIDA_LIQUIDEZ_SERIES).is_file() and lq.REGRA in m["regras"] and "cotahist" in m["insumos"]
     casos = pl.read_csv(tmp_path / "s" / cap.SAIDA_CASOS, infer_schema_length=0)
     assert casos.filter(pl.col("caso") == "liquidez_classe_alta_acima_do_limite").height == 72
