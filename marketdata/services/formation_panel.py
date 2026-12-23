@@ -508,7 +508,8 @@ def _apply_b3_series(returns, corrections, source=None, strict=True):
     Runs on the output of ``build_returns`` (unsuffixed columns) and never changes the provider symbol.
     A correction must carry the window's own entry and exit dates, one B3 adjustment segment over the
     window, B3 volume at both ends, positive prices (and, when given, a ``return`` equal to their ratio)
-    and its evidence; the window must have an observed provider return to correct. The return, the
+    and its evidence; the window must have an observed provider return to correct. The provider of a ``.B3`` symbol is the supplementary
+    B3 series itself: its correction is the same window on the series rebuilt with the ex-day formula decided on 08/12/2026 (B4). The return, the
     adjusted entry and exit prices and both price sources (``b3_cotahist_total_return``) are replaced,
     and the excess returns over the benchmark and the risk-free rate recomputed. ``return_original``,
     ``entry_adjusted_original`` and ``exit_adjusted_original`` keep the provider values;
@@ -535,12 +536,13 @@ def _apply_b3_series(returns, corrections, source=None, strict=True):
         raise ValueError(f"Correção de retorno sem janela correspondente: {lost}")
     prices = [pl.col("_c_entry_adjusted"), pl.col("_c_exit_adjusted")]
     ratio = pl.col("_c_exit_adjusted") / pl.col("_c_entry_adjusted") - 1
+    own_source = pl.when(pl.col("provider_symbol").str.ends_with(".B3")).then(pl.lit(B3_SOURCE)).otherwise(pl.lit(PRIMARY_SOURCE))
     checks = {"datas de entrada e saída": (pl.col("_c_entry") == pl.col("entry")) & (pl.col("_c_exit") == pl.col("exit")),
               "segmento único da série B3": pl.col("_c_entry_segment") == pl.col("_c_exit_segment"),
               "volume B3 nos dois extremos": (pl.col("_c_entry_volume") > 0) & (pl.col("_c_exit_volume") > 0),
               "preços positivos": pl.all_horizontal([p.is_finite() & (p > 0) for p in prices]),
               "evidência": pl.col("_c_evidence").cast(pl.String).str.strip_chars().str.len_chars() > 0,
-              "retorno original do provedor": pl.col("technical_available") & (pl.col("entry_price_source") == PRIMARY_SOURCE)}
+              "retorno original do provedor": pl.col("technical_available") & (pl.col("entry_price_source") == own_source)}
     if "_c_return" in rows.columns:
         checks["retorno igual à razão dos preços"] = (pl.col("_c_return") - ratio).abs() <= 1e-9 * (1 + ratio.abs())
     for label, ok in checks.items():

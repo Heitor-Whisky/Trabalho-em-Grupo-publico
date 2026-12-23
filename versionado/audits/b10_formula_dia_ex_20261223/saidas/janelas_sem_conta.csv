@@ -1,0 +1,5 @@
+company_id,formation_date,provider_symbol,b3_symbol,entry,exit,return_yahoo_adj,return_b3,grupo,causa
+BR_CVM_003549,2011-12-31,SCLO4.B3,SCLO4.B3,2012-01-02,2012-04-02,0.13836477987421425,,preco_direto_b3,sem_conta_sem_extremo_b3
+BR_CVM_006815,2014-06-30,IGBR3.B3,IGBR3.B3,2014-07-01,2014-09-30,-0.2083333333333336,,preco_direto_b3,sem_conta_sem_extremo_b3
+BR_CVM_011207,2019-03-31,TCNO4.B3,TCNO4.B3,2019-04-01,2019-07-01,-0.3636363636363632,,preco_direto_b3,sem_conta_sem_extremo_b3
+BR_CVM_011207,2019-06-30,TCNO4.B3,TCNO4.B3,2019-07-01,2019-09-30,0.0,,preco_direto_b3,sem_conta_sem_extremo_b3
