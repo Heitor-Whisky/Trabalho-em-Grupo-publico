@@ -60,6 +60,21 @@ def test_falha_tenta_de_novo_e_quadro_ausente_fica_marcado(tmp_path):
     assert c.baixar(LINHA, tmp_path, 1, pedir=lambda _: _pacote(False))["situacao"] == "sem_composicao"
 
 
+def test_pacote_inteiro_vai_para_o_backup(tmp_path):
+    """O pacote é guardado como veio, conferível pelo sha256 do manifesto; se o backup não aceita a gravação, o documento conta como falha e volta na retomada."""
+    c, pacote = _coletor(), _pacote()
+    r = c.baixar(LINHA, tmp_path / "docs", 1, pedir=lambda _: pacote, pacotes=tmp_path / "drive")
+    copia = tmp_path / "drive/2015/006211_2015-03-10_DFP_44877.zip"
+    assert r["situacao"] == "ok" and hashlib.sha256(copia.read_bytes()).hexdigest() == r["sha256_pacote"]
+    assert [p.name for p in copia.parent.iterdir()] == [copia.name]
+    (tmp_path / "ocupado").write_bytes(b"")
+    r = c.baixar(LINHA, tmp_path / "docs2", 1, pedir=lambda _: pacote, pacotes=tmp_path / "ocupado")
+    assert r["situacao"].startswith("falhou: ") and not (tmp_path / "docs2").exists()
+    livres, esperas = [9 * 1024 ** 3, 9 * 1024 ** 3, 11 * 1024 ** 3], []
+    c.esperar_espaco(tmp_path, dormir=esperas.append, livre=lambda _: livres.pop(0))
+    assert len(esperas) == 2 and not livres
+
+
 def test_documento_de_outra_companhia_fica_fora_da_pasta_lida(tmp_path):
     docs = tmp_path / "docs"
     docs.mkdir()
