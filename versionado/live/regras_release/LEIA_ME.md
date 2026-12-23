@@ -53,3 +53,4 @@ A versão 1 do RAD (`versionado/live/versao1.json`) não tem arquivo: os documen
 ## Dívida pela soma das contas de baixo (23/12/2026)
 
 - `divida_pelas_filhas_20261223.json`: a chave `debt_from_children` do dicionário da rodada (cartão de 23/12/2026, "Somar se o passivo fechar"). A marca é a versão da chave, que vai ao cálculo da célula e ao de tudo o que se lê dela. Medição em [caixa_divida_20261223](../../audits/caixa_divida_20261223/LEIA_ME.md): Viver 12/2021 e Mosaico 06/2021 na base.
+- `caixa_pela_dfc_20261223.json`: a chave `cash_from_cash_flow` do dicionário da rodada (cartão de 23/12/2026, "Só onde a nota explicativa confirmar"), com as companhias e os períodos de [notas_caixa.csv](../../audits/caixa_divida_20261223/notas_caixa.csv). Mesma forma da regra da dívida: a marca é a versão da chave.

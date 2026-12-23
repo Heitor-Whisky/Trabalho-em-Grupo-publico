@@ -23,6 +23,23 @@ Linha a linha: `caixa_linhas.csv`.
 
 Conta de caixa restrito preenchida entre as linhas da prova recusa a troca. Nenhuma das 604 linhas tem esse nome hoje.
 
+## As notas explicativas das 55 companhias (23/12/2026)
+
+`notas_caixa.csv` tem 238 leituras: companhia, data, escopo, caixa do balanço, saldo da DFC, trecho lido, documento, protocolo e sha256 do arquivo da companhia. São 209 que confirmam a DFC e 29 que não. As notas que vieram sem texto no PDF do pacote (Minerva e Sinqia) foram lidas no PDF original, que está em base64 no `AnexoDocumento.xml` do `.dfp` ou `.itr`. Confirmar é a nota de caixa e equivalentes somar as aplicações ao total que a DFC mostra; o quadro do relatório da administração e a própria DFC não contam.
+
+`montar_notas.py` tira da tabela os períodos da chave: da primeira à última leitura que confirma, sem nenhuma que negue no meio; a nota de uma DFP vale para os trimestres do mesmo exercício e a de um ITR só para a data dele. São **45 períodos, um por companhia, que cobrem 524 das 604 linhas** (diferença acima de 1% do ativo em 441, acima de 5% em 333). Todo ano do período com linha trocada tem ao menos uma leitura que confirma; o programa para se faltar uma, e um teste cobra. As outras datas do ano entram por ela.
+
+Ficam com o caixa do balanço:
+
+- **A nota não confirma, em nenhuma data lida:** Marfrig, YDUQS, Dexxos, LPS, Anhanguera, SYN, Veste, Tecnosolo, Imbituba e Estrela. Mundial em 2012, Cogna em 12/2011 e Pomifrutas em 2011 e 2012 (aplicações à parte, na nota 4.2) também não; as três confirmam depois, e as datas antes da primeira confirmação ficam com o balanço.
+- **Fora do período lido ou sem nota legível:** Tec Toy 03/2017, Schulz 03/2026 e Azevedo & Travassos 09/2025 e 12/2025 (não lidos).
+
+Casos em que a confirmação vem mais da política do que do quadro: WEG 12/2011 (a política aceita aplicações com liquidez imediata até 365 dias), Springer 2012 (a nota 5 não dá valores), Grazziotin (a nota se chama "Disponibilidades", e o texto trata os certificados como "aplicações financeiras equivalentes de caixa"), Tec Toy 12/2013 (a nota inclui as aplicações, mas soma R$ 668 mil a menos que a DFC, diferença que já está no caixa do balanço) e Minerva de 2016 a 2018 (a nota 5 junta no título "títulos e valores mobiliários", e a política chama de equivalentes as aplicações de liquidez imediata).
+
+**A prova de cada leitura é o protocolo do RAD, a versão do documento e o trecho.** O RAD monta o pacote na hora do pedido, e o sha256 dele muda a cada vez; o que se repete é o do arquivo da companhia dentro dele (`.dfp`, `.itr` ou, desde 2023, o `.xml` com o código dela), na coluna `sha256_arquivo_interno`. Faltam 211 das 238 leituras: os pacotes tinham sido descartados, e o site da CVM passou a bloquear parte dos pedidos em 23/12/2026. A coluna se completa quando o pacote for baixado por outro motivo.
+
+Com a troca, a soma "caixa mais aplicações" parte do caixa do balanço, para não contar a aplicação duas vezes (`research_indicators.py`).
+
 ## Dívida: contas 2.01.04 e 2.02.01 contra a soma das contas abaixo delas
 
 Em 65.008 contas-mãe (documento, escopo e prazo) das companhias da base, a mãe veio zerada com valor nas contas abaixo em três documentos. Nos três, o passivo do prazo só fecha com a soma das contas de baixo, descendo até a primeira conta preenchida, e fecha exato:
@@ -40,7 +57,7 @@ Casos que a regra não toca: CESP ITR 06/2022 (mãe preenchida, difere 0,02% do 
 `marketdata/analytics/balance_evidence.py`, com duas chaves do dicionário, cada uma `{"enabled", "version", "source", "tolerance": "2000"}`. Decisões do pesquisador (cartões de 23/12/2026):
 
 - **Dívida, "Somar se o passivo fechar":** `debt_from_children` ligada em `versionado/live/dicionario_rodada6.json`. Falta a prova no PC com a chave sozinha.
-- **Caixa, "Só onde a nota explicativa confirmar":** `cash_from_cash_flow` só troca com a nota lida da companhia no período (`notes`: `{company_id, start, end, source}`). Continua fora do dicionário até as notas das 55 companhias serem lidas.
+- **Caixa, "Só onde a nota explicativa confirmar":** `cash_from_cash_flow` só troca com a nota lida da companhia no período (`notes`: `{company_id, start, end, source}`). Ligada em `versionado/live/dicionario_rodada6.json` com as notas lidas em 23/12/2026 (abaixo). Falta a prova no PC com a chave sozinha.
 
  Aplicado aos mesmos documentos da CVM, o código do motor acha as mesmas 604 linhas de 55 companhias no caixa e os mesmos dois documentos da base na dívida. O valor vem do mesmo documento e da mesma data, então nada posterior entra.
 

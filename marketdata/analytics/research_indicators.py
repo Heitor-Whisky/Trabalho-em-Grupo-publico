@@ -1,5 +1,6 @@
 """Explicit research conventions; no issuer-specific rules or tax-rate defaults."""
 from decimal import Decimal
+from marketdata.analytics import balance_evidence
 from marketdata.analytics.advanced_indicators import AdvancedIndicators,arithmetic,ratio,unavailable
 from marketdata.analytics.knowledge_quarters import Cell,quarter_end,quarter_start
 import json
@@ -443,7 +444,9 @@ class ResearchIndicators(AdvancedIndicators):
         if features.get('cash_with_investments'):
             # 5e (28/11/2026 plan): cash plus the short-term financial investments of the fixed BPA line 1.01.02; a missing line is not zero
             out['short_term_investments']=self.component('short_term_investments',end)
-            out['cash_and_investments']=arithmetic([out['eligible_cash'],out['short_term_investments']],[1,1],'eligible_cash_plus_short_term_investments')
+            # cash taken from the cash-flow statement already holds these investments: the sum starts from the balance-sheet line, or it counts them twice
+            cash=self.component('cash',end) if balance_evidence.from_cash_flow(out['eligible_cash']) else out['eligible_cash']
+            out['cash_and_investments']=arithmetic([cash,out['short_term_investments']],[1,1],'eligible_cash_plus_short_term_investments')
             out['net_debt_identified_with_investments']=arithmetic([out['financial_debt_identified'],out['cash_and_investments']],[1,-1],
                 'defined_financial_debt_parents_minus_cash_and_short_term_investments')
         for variant in ['with_leases','without_leases','identified']:

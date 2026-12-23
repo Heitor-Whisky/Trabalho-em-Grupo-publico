@@ -86,6 +86,11 @@ def cash_from_cash_flow(engine, cell, policy, end, restricted_words=()):
     return _with(cell, total["analytic_value"], [total, *parts[0]], CASH, policy, investment_lines=[r["account_code"] for r in parts[0]], note=note["source"])
 
 
+def from_cash_flow(cell):
+    """Whether ``cell`` is the cash that ``cash_from_cash_flow`` took from the cash-flow statement, investments included."""
+    return (cell.calculation or {}).get("method") == CASH
+
+
 def debt_from_children(engine, cell, code, policy):
     """``cell`` (account ``code`` of the financial debt), or the sum of the lines below it when the debt parent came zeroed and the section only closes with them."""
     if cell.value is None or cell.value != 0:
