@@ -86,6 +86,22 @@ def test_a_montagem_para_no_corte_errado_e_na_serie_sem_receita(world):
             me.validate(cfg | bad)
 
 
+def test_a_serie_congelada_tem_de_estar_na_formula_declarada():
+    from cadeia_sintetica import TICKERS, b3_series
+    from datetime import date
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        company, ticker = next(iter(TICKERS.items()))
+        days = [date(2021, 8, d) for d in (9, 10, 11)]
+        prices = Path(folder) / "precos.parquet"
+        pl.concat([pl.DataFrame({"provider_symbol": t + ".SA", "date": days, "close": [10.0, 9.5, 9.6]}) for t in TICKERS.values()]).write_parquet(prices)
+        series = {f: pl.read_parquet(b3_series(prices, Path(folder) / f"{f}.parquet", {(company, "2021-08-10"): .1}, formula=f)) for f in me.FORMULAS}
+    for formula, other in (me.FORMULAS, me.FORMULAS[::-1]):
+        assert me.ex_day_formula(series[formula], formula, "a") == []
+        with pytest.raises(SystemExit, match=f"está na fórmula {formula}"):
+            me.ex_day_formula(series[formula], other, "a")
+
+
 def test_a_fila_lista_o_que_a_emenda_nao_resolve():
     empty = {"without_new_bars": [], "frozen_disagrees": []}
     report = {"series_b3": {"a": empty | {"breaks": [{"provider_symbol": "A.B3", "date": "2026-07-01", "break_reason": "unrecorded_cash_event"}], "isin_changed": [],

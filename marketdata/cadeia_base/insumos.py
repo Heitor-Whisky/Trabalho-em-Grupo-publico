@@ -51,19 +51,24 @@ ETAPAS = {
                                  "insumos_da_formacao_anterior", "capitalizacao_nova"],
     "conferir-formacao-capitalizacao": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova"],
     "conferir-capitalizacao": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova"],
+    "configurar-mercado": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior",
+                           "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido"],
+    "conferir-formacao-mercado": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido"],
+    "conferir-mercado": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido"],
     "configurar-retornos": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior",
-                            "insumos_da_formacao_anterior", "capitalizacao_nova", "retornos_novos"],
-    "conferir-formacao-retornos": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "retornos_novos"],
-    "conferir-retornos": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "retornos_novos"],
+                            "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
+    "conferir-formacao-retornos": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
+    "conferir-retornos": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
     "configurar-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "capitalizacao_nova",
-                            "retornos_novos"],
+                            "mercado_estendido", "retornos_novos"],
     "conferir-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior",
-                          "capitalizacao_nova", "retornos_novos"],
+                          "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
     "copiar": ["catalogo", "congelados", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "saida_da_copia", "capitalizacao_nova",
-               "retornos_novos"],
+               "mercado_estendido", "retornos_novos"],
 }
-# as etapas que só rodam com a chave delas na configuração da cadeia (capitalizacao_nova, retornos_novos, decisoes_da_base)
+# as etapas que só rodam com a chave delas na configuração da cadeia (capitalizacao_nova, mercado_estendido, retornos_novos, decisoes_da_base)
 ETAPAS_CAPITALIZACAO = ("configurar-capitalizacao", "conferir-formacao-capitalizacao", "conferir-capitalizacao")
+ETAPAS_MERCADO = ("configurar-mercado", "conferir-formacao-mercado", "conferir-mercado")
 ETAPAS_RETORNOS = ("configurar-retornos", "conferir-formacao-retornos", "conferir-retornos")
 ETAPAS_DECISOES = ("configurar-decisoes", "conferir-decisoes")
 
@@ -92,6 +97,11 @@ def _capitalizacao_nova(c) -> list:
     manifest = files[0].parent / "manifest.json"
     rules = ((read_json(manifest).get("regras") or {}).get(RULES) or {}).get("caminho") if manifest.exists() else None
     return [*files, manifest, files[0].parent / DIFFERENCES, *([c.path(rules)] if rules else [])]
+
+
+def _mercado_estendido(c) -> list:
+    from marketdata.cadeia_base.mercado import declared_files
+    return declared_files(c)
 
 
 def _retornos_novos(c) -> list:
@@ -131,6 +141,7 @@ def grupos(c) -> dict:
         "insumos_da_base_nova": (cfg_inputs(c.RUN_BASE / "base.json"), []),
         "capturas": ([], [_capturas(c)]),
         "capitalizacao_nova": (_capitalizacao_nova(c), []),
+        "mercado_estendido": (_mercado_estendido(c), []),
         "retornos_novos": (_retornos_novos(c), []),
     }
     pre = c.O / "preflight.json"

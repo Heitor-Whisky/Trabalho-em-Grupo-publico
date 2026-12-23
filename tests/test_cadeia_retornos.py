@@ -19,7 +19,7 @@ A, B, C = mundo.COMPANIES[:3]
 GONE = mundo.COMPANIES[-1]
 NEW = "data/research/ret_novo"
 MOVED = [(B, "2021-06-30"), (GONE, "2022-06-30")]  # a janela que passa à B3 e a da saída da bolsa
-DECLARED = {"sem_comparacao": {"quebra_b3": 1}, "formula_antiga": {}}
+DECLARED = {"sem_comparacao": {"quebra_b3": 1}, "formula_antiga": {}, "simbolos_sem_serie": []}
 KEPT = (C, "2021-12-31")  # provento grande, mas a série da B3 quebra na janela
 
 
@@ -74,7 +74,7 @@ def test_o_passo_parte_da_capitalizacao_nova_e_corrige_so_as_janelas_das_regras(
     assert retornos.origin(world)["base"] == capitalizacao.base_folder(world)
     receipt = json.loads((world.O / "retornos/configuracao.json").read_text("utf8"))
     assert receipt["B"]["novas_por_tipo"] == {"b3_series": 1, "opa_cash_exit": 1} and receipt["B"]["ficam_no_yahoo"] == {"quebra_b3": 1}
-    assert {n: receipt["B"][n]["por_causa"] for n in DECLARED} == DECLARED
+    assert {n: receipt["B"][n]["por_causa"] for n in retornos.DECLARED_FIELDS} | {"simbolos_sem_serie": receipt["B"]["simbolos_sem_serie"]} == DECLARED
     listed = pl.read_csv(world.O / "retornos/janelas_sem_comparacao_B.csv", infer_schema_length=0)
     assert listed.select(*comum.KEY, "causa").rows() == [(*KEPT, "quebra_b3")]
     _, new = panels(world)
@@ -184,6 +184,22 @@ def test_o_registro_substitui_a_suspensao_e_para_em_qualquer_outra_correcao(mark
     assert retornos.build(windows, previous, outside, bars, partial=True)["sem_janela"]["formation_date"].to_list() == [date(2015, 6, 30)]
 
 
+def test_o_sinal_posterior_so_muda_dentro_do_que_o_motor_le():
+    delta = pl.DataFrame({"company_id": [A], "formation_date": ["2015-03-31"]})
+    rows = pl.DataFrame({"company_id": [A] * 4 + [B], "formation_date": ["2015-03-31", "2016-06-30", "2016-09-30", "2020-09-30", "2016-06-30"]})
+    late = lambda months, links={}: sorted(retornos.later_rows(rows, delta, links, months).rows())
+    assert late(15) == [(A, "2016-06-30")]
+    assert late(63) == [(A, "2016-06-30"), (A, "2016-09-30")]
+    assert late(15, {A: {A, B}}) == [(A, "2016-06-30"), (B, "2016-06-30")]
+
+
+def test_o_cenario_so_muda_pelas_janelas_corrigidas_e_pelas_variaveis_dele():
+    delta = pl.DataFrame({"company_id": [A], "formation_date": ["2021-03-31"]})
+    cells = pl.DataFrame({"company_id": [A, B, C], "formation_date": ["2021-06-30"] * 3, "coluna": ["beta_capm", "beta_capm", "mom_12_1"]})
+    cfg = {"features": [{"name": "x", "source": "assets"}], "sensitivity_scenarios": [["a", {}], ["b", {"features": [{"name": "beta", "source": "beta_capm"}]}]]}
+    assert retornos.scenario_limits(cfg, cells, delta) == {"a": 1, "b": 3}
+
+
 def test_as_janelas_que_as_regras_nao_alcancam_saem_contadas_com_a_causa(market):
     root, prices = market
     paid = {(A, "2021-08-10"): .3, (B, "2021-08-10"): .3}
@@ -211,13 +227,15 @@ def test_as_janelas_que_as_regras_nao_alcancam_saem_contadas_com_a_causa(market)
 
 
 def test_a_declaracao_pede_as_duas_contagens(tmp_path):
-    assert retornos.declaration(tmp_path / "nao_ha.json") == {"sem_comparacao": {}, "formula_antiga": {}}
+    assert retornos.declaration(tmp_path / "nao_ha.json") == {"sem_comparacao": {}, "formula_antiga": {}, "simbolos_sem_serie": []}
     path = tmp_path / "d.json"
-    for bad in ({}, {"sem_comparacao": {}}, {"sem_comparacao": {"quebra_b3": True}, "formula_antiga": {}}, {"sem_comparacao": 3, "formula_antiga": {}}):
+    for bad in ({}, {"sem_comparacao": {}, "formula_antiga": {}}, DECLARED | {"sem_comparacao": {"quebra_b3": True}}, DECLARED | {"sem_comparacao": 3}, DECLARED | {"simbolos_sem_serie": 1}):
         mundo.write_json(path, bad)
         with pytest.raises(SystemExit, match="pede exatamente"):
             retornos.declaration(path)
-    assert retornos.undeclared({"sem_comparacao": {"quebra_b3": 2}, "formula_antiga": {}}, DECLARED) == {"sem_comparacao": [{"quebra_b3": 2}, {"quebra_b3": 1}]}
+    assert retornos.undeclared(DECLARED | {"sem_comparacao": {"quebra_b3": 2}}, DECLARED) == {"sem_comparacao": [{"quebra_b3": 2}, {"quebra_b3": 1}]}
+    # um símbolo sai e outro entra com a mesma contagem
+    assert retornos.undeclared(DECLARED | {"simbolos_sem_serie": ["A"]}, DECLARED | {"simbolos_sem_serie": ["B"]}) == {"simbolos_sem_serie": [["A"], ["B"]]}
 
 
 def test_o_cenario_do_ultimo_negocio_so_entra_com_saida_sem_valor_e_uma_vez():
