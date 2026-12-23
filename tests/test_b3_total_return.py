@@ -5,7 +5,8 @@ import math
 import polars as pl
 import pytest
 
-from marketdata.services.b3_total_return import bind_events, cash_events, ex_marks, fill_calendar, stock_events, total_return
+from marketdata.services.b3_total_return import (REPEAT_KEY, STOCK_ACT, bind_events, cash_events, ex_marks, fill_calendar, stock_events, total_return,
+                                                    union_records)
 
 C = "BR_CVM_000001"
 
@@ -36,6 +37,40 @@ def test_cash_value_is_per_quoted_lot_and_exact_repeats_count_once():
               dict(valueCash="0,5", lastDatePriorEx="04/03/2020"), dict(valueCash="0,5", lastDatePriorEx="04/03/2020")])
     assert c["value_per_share"].to_list() == pytest.approx([1.2505, 0.5])
     assert c["source_repeats"].to_list() == [1, 2]
+
+
+def repeats(rows):
+    base = dict(company_id=C, typeStock="ON", corporateAction="DIVIDENDO", quotedPerShares="1", dateApproval="01/03/2020")
+    return pl.DataFrame([{**base, **r} for r in rows])
+
+
+def test_equal_installments_add_only_with_proof():
+    day = lambda d, n, **k: [dict(valueCash="0,5", lastDatePriorEx=f"0{d}/03/2020", **k)] * n
+    records = repeats(day(3, 2) + day(4, 2) + day(5, 2) + day(6, 3) + day(7, 1) + day(8, 2))
+    proof = [(3, 2, 2, "yahoo"), (4, 2, 1, "documento"), (5, 2, 1, "yahoo_uma"), (6, 2, 2, "yahoo")]
+    table = pl.DataFrame([{**repeats(day(d, 1)).row(0, named=True), "n": str(n), "conta": str(k), "prova": p} for d, n, k, p in proof])
+    c = cash_events(records, table.select(REPEAT_KEY + ["n", "conta", "prova"]))
+    # two installments; one payment proven; only Yahoo shows one, to be read; the source repeats it another number of times; a single record; a repeat the table does not have
+    assert c["value_per_share"].to_list() == pytest.approx([1.0, 0.5, 0.5, 0.5, 0.5, 0.5])
+    assert c["repeat_pending"].to_list() == [False, False, True, True, False, True]
+    assert cash_events(records)["value_per_share"].to_list() == [0.5] * 6
+    with pytest.raises(ValueError, match="outside"):
+        cash_events(records, table.with_columns(pl.lit("3").alias("conta")))
+
+
+def test_a_company_with_two_codes_does_not_repeat_its_events():
+    one = repeats([dict(valueCash="0,5", lastDatePriorEx="03/03/2020")] * 2)
+    both = pl.concat([one.with_columns(pl.lit(code).alias("code")) for code in ("AAAA", "BBBB")])
+    assert cash_events(both, one.head(1).with_columns(n=2, conta=2, prova=pl.lit("yahoo")).select(REPEAT_KEY + ["n", "conta", "prova"]))["value_per_share"].to_list() == [1.0]
+
+
+def test_the_newest_collection_wins_and_the_older_fills_what_it_lost():
+    rec = lambda d, v: dict(code="AAAA", valueCash=v, lastDatePriorEx=f"0{d}/03/2020")
+    old, new = repeats([rec(3, "0,5"), rec(4, "0,2"), rec(5, "0,7")]), repeats([rec(3, "0,5"), rec(3, "0,5"), rec(4, "0,21")])
+    u = union_records(old, new).sort("lastDatePriorEx", "valueCash")
+    assert u.select("lastDatePriorEx", "valueCash").rows() == [("03/03/2020", "0,5"), ("03/03/2020", "0,5"), ("04/03/2020", "0,21"), ("05/03/2020", "0,7")]
+    group = lambda isin: pl.DataFrame([dict(code="AAAA", isinCode=isin, label="GRUPAMENTO", factor="0,25", lastDatePrior="29/05/2024", approvedOn="29/04/2024", assetIssued=isin)])
+    assert union_records(group("X"), group("Y"), act=STOCK_ACT)["isinCode"].to_list() == ["Y", "X"]
 
 
 def test_unknown_cash_action_is_an_error():
