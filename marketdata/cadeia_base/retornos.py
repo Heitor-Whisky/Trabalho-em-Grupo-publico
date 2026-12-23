@@ -169,15 +169,20 @@ def ex_days_off_formula(bars: pl.DataFrame, formula: str = "canonical") -> pl.Da
     return x.filter(~((pl.col("adjusted_close") / pl.col("_a") - expected).abs() <= 1e-6 * expected).fill_null(False)).select("provider_symbol", "date")
 
 
-def redone(measured: pl.DataFrame, previous: pl.DataFrame) -> pl.DataFrame:
+def redone(measured: pl.DataFrame, previous: pl.DataFrame, bars: pl.DataFrame) -> pl.DataFrame:
     """As correções ``b3_series`` das janelas de ``measured`` (já na B3, medidas na série canônica) pela fórmula decidida em B4. O retorno que a janela tinha
-    e a evidência da correção que ela já levava ficam na evidência."""
+    e a evidência da correção que ela já levava ficam na evidência, com os dias-ex: é por eles que ``market_signals`` sabe se o evento cai no período do
+    momento. A data da decisão vai só com o mês, para não ser lida como dia-ex."""
     from marketdata.services.return_rules import CORRECTION_COLUMNS
 
-    text = pl.format("Decisão B4 de 08/12/2026: dia-ex por (P + D) / P anterior, série B3 {} completa na janela; retorno na fórmula antiga {}, na decidida {}",
-                     "b3_symbol", pl.col("return_yahoo_adj").round(6).cast(pl.String), pl.col("return_b3").round(6).cast(pl.String))
+    days = (measured.select(*KEY, "b3_symbol", "entry", "exit").join(bars.filter(pl.col("cash_per_share") > 0).select("provider_symbol", "date"),
+                                                                     left_on="b3_symbol", right_on="provider_symbol", how="inner")
+            .filter((pl.col("date") > pl.col("entry")) & (pl.col("date") <= pl.col("exit"))).sort("date")
+            .group_by(KEY, maintain_order=True).agg(pl.col("date").cast(pl.String).str.join(", ").alias("_dias")))
+    text = pl.format("Decisão B4 de dez/2026: dia-ex por (P + D) / P anterior, série B3 {} completa na janela; dias-ex {}; retorno anterior {}, refeito {}",
+                     "b3_symbol", pl.col("_dias").fill_null("nenhum"), pl.col("return_yahoo_adj").round(6).cast(pl.String), pl.col("return_b3").round(6).cast(pl.String))
     old = previous.select(*KEY, pl.col("evidence").cast(pl.String).alias("_antes"))
-    return (measured.join(old, on=KEY, how="left").with_columns(
+    return (measured.join(old, on=KEY, how="left").join(days, on=KEY, how="left").with_columns(
         pl.concat_str(text, pl.lit("; " + BEFORE), "_antes", ignore_nulls=False).fill_null(text).alias("evidence"),
         pl.col("return_b3").alias("return"), pl.lit("b3_series").alias("correction_type")).select(CORRECTION_COLUMNS).sort(KEY))
 
@@ -217,7 +222,7 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
     apart = ((pl.col("return_b3") - pl.col("return_yahoo_adj")).abs() > FORMULA_LIMIT).fill_null(False)
     read = pl.col("situacao_b3").is_null()
     on_b3 = measured(on_b3).join(on_b3.select(*KEY, "grupo"), on=KEY, how="left")
-    again = redone(on_b3.filter(read & apart), previous)
+    again = redone(on_b3.filter(read & apart), previous, bars)
     # without volume at an end the return is still read: the window is listed only when it differs, because the correction needs the volume
     old_formula = on_b3.filter(~read & ((pl.col("situacao_b3") != "sem_volume_b3") | apart)).with_columns(
         pl.concat_str(pl.lit("sem_conta_"), "situacao_b3").alias("causa"))

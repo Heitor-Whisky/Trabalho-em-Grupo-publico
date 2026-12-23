@@ -51,8 +51,9 @@ def parte1(rr, reg, arquivos):
         if x["tipo"] == "sem_documento":
             linhas.append({**base, "situacao": "NA com causa"})
             continue
-        # a janela da formação dura três meses: um pregão bem depois dela é de outra companhia no mesmo código (a JSL nova, JSLG3 desde 11/2020)
-        ate = pl.lit(x["formation_date"]).dt.offset_by("4mo")
+        # a janela sai no primeiro pregão a partir do fim do trimestre seguinte: um pregão depois disso já é de outra companhia no mesmo código (a JSL
+        # nova, JSLG3 desde 11/2020)
+        ate = pl.lit(x["formation_date"]).dt.offset_by("3mo").dt.month_end() + pl.duration(days=7)
         proprio = barras.filter((pl.col("provider_symbol") == x["simbolo_b3"]) & (pl.col("date") > x["formation_date"]) & (pl.col("date") <= ate)).sort("date")
         if not proprio.height:
             linhas.append({**base, "situacao": "sem pregão da companhia na COTAHIST depois da formação"})

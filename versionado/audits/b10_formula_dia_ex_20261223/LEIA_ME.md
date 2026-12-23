@@ -36,7 +36,9 @@ A mesma leitura foi feita nas 6 janelas do Yahoo sem pregão numa ponta (TASA3, 
 
 ## Sinais
 
-O preço mensal do momento e dos betas segue vindo da série antiga nos papéis de preço direto. A regra que já existe na formação (`event_corrections`) multiplica o momento pela razão entre os dois retornos e tira do beta os meses da janela quando essa razão passa de 1%. O controle do passo só aceita a mudança em formação posterior da mesma companhia, ou de quem a sucede.
+O preço mensal do momento e dos betas segue vindo da série antiga nos papéis de preço direto. A regra que já existe na formação (`event_corrections`) multiplica o momento pela razão entre os dois retornos e tira do beta os meses da janela quando essa razão passa de 1%. Seis janelas de preço direto passam desse limite (TCNO4 2015-03, BRPR3 2014-03 e 2023-06, TIMP3 2014-03, IGTA3 2019-03 e PTNT4 2023-09), e a revisão do PR 171 mediu 16 momentos que mudam. Quando a janela só cruza em parte o período do momento, a formação procura no texto da evidência o dia do evento; por isso a evidência traz os dias-ex. Sem eles, três momentos virariam NA sem motivo. Um vira NA de qualquer modo (BRPR3, formação 2014-06-30), porque tem um dia-ex de cada lado. Os betas perdem os três meses, e nenhum fica abaixo do mínimo. Na F4, leve ao relatório a lista dos momentos e betas que mudam.
+
+O controle do passo só aceita a mudança em formação posterior da mesma companhia, ou de quem a sucede.
 
 ## Arquivos
 

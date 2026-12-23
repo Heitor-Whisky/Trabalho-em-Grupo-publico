@@ -14,6 +14,8 @@ from test_cadeia_capitalizacao import CAP, CHANGE, CONFIG, OLD_CAP, _environment
 
 from marketdata.cadeia_base import capitalizacao, cli, comum, decisoes, retornos  # noqa: E402
 from marketdata.cadeia_base.config import load  # noqa: E402
+from marketdata.services import return_rules  # noqa: E402
+from marketdata.services.market_signals import event_dates  # noqa: E402
 
 A, B, C = mundo.COMPANIES[:3]
 GONE = mundo.COMPANIES[-1]
@@ -263,6 +265,9 @@ def test_as_janelas_que_as_regras_nao_alcancam_saem_contadas_com_a_causa(market)
     decided = {c: window(c, "", full)["return_yahoo_adj"] for c in (A, B)}
     assert all(abs(x - decided[c]) < 1e-12 for c, x in out["refeitas"].select("company_id", "return").rows())
     texts = dict(out["refeitas"].select("company_id", "evidence").rows())
+    # a formação acha o dia-ex no texto, e só ele: a data da decisão cairia dentro da janela aberta em dezembro de 2026
+    assert all(event_dates(t, entry, exit_, strict=True) == [date(2021, 8, 10)] for t in texts.values())
+    assert not any(event_dates(t, date(2026, 10, 1), date(2027, 1, 4), strict=True) for t in (*texts.values(), return_rules.RULE))
     assert texts[B].endswith(retornos.BEFORE + "série da B3") and retornos.BEFORE not in texts[A]
     # sem volume na ponta a correção não vale: a janela que difere fica listada, com a causa
     dry = retornos.build(windows, previous, registry, bars.with_columns(pl.when((pl.col("provider_symbol") == mundo.TICKERS[A] + ".B3") & (pl.col("date") == exit_))
