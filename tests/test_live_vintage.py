@@ -1,5 +1,6 @@
 """A vintage becomes the inputs of a run. The proof against v17 is versionado/audits/atualizacao_20261031/conferir_safra.py and conferir_safra_piloto.py."""
 import json
+from pathlib import Path
 from decimal import Decimal
 
 import polars as pl
@@ -287,6 +288,31 @@ def test_a_vintage_that_does_not_give_back_the_controls_stops(monkeypatch):
     rule = curated("N")
     with pytest.raises(RuntimeError, match="não devolvem"):
         vintage.refreshed_controls(controls_with([]), {KEY: document_rows((Decimal("5"), Decimal("8")))}, {"rules": [rule]}, [rule], None, {}, {})
+
+
+def old_with(step: dict):
+    """The controls of the earlier run with ``step`` merged into the timeline of r2, a row the new rule does not reach."""
+    changed = json.dumps([{"available_date": "2026-11-16", "applied_rule_ids": []} | step])
+    return controls_with([]).with_columns(pl.when(pl.col("canonical_id") == "r2").then(pl.lit(changed)).otherwise(pl.col("treatment_timeline")).alias("treatment_timeline"))
+
+
+def test_a_document_that_differs_only_in_a_warning_the_engine_does_not_read_is_done_again(monkeypatch):
+    monkeypatch.setattr(ingest, "accounting_controls", fake_controls)
+    rule = curated("N")
+    out, receipt = vintage.refreshed_controls(old_with({"control_warnings": ["aviso"]}), {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+    assert receipt["162721 v1"]["estado"] == "refeito"
+    assert receipt["162721 v1"]["so_aviso_diferente"] == [{"canonical_id": "r2", "antes": [["aviso"]], "refeito": [[]]}]
+    assert rule_ids(out, "r1") == {"N"} and "aviso" not in out.filter(pl.col("canonical_id") == "r2")["treatment_timeline"][0]
+    for step in ({"control_warnings": sorted(vintage.ENGINE_WARNINGS)}, {"analytic_value": "9"}, {"control_restrictions": ["x"]}, {"available_date": "2026-11-17"}):
+        with pytest.raises(RuntimeError, match="não devolvem"):  # what the engine reads must come back as it was
+            vintage.refreshed_controls(old_with(step), {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+
+
+def test_the_engine_reads_no_other_control_warning():
+    """ENGINE_WARNINGS holds every warning marketdata/analytics looks for; a new reader has to enter there."""
+    readers = [(p.name, line.strip()) for p in Path("marketdata/analytics").rglob("*.py") for line in p.read_text("utf8").splitlines() if "control_warnings" in line]
+    named = [line for _, line in readers if "'account_controls'" not in line]
+    assert named and all(any(w in line for w in vintage.ENGINE_WARNINGS) for line in named)
 
 
 def test_a_document_missing_from_the_vintage_stops_unless_its_rules_are_already_there(monkeypatch):

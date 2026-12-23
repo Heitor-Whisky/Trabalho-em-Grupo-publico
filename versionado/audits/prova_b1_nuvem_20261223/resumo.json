@@ -1,0 +1,98 @@
+{
+ "segundos": 330.4,
+ "estados": {
+  "refeito": 61
+ },
+ "regras_na_rodada": {
+  "regras_curadas": 7168,
+  "regras_na_rodada": 7121,
+  "documentos_na_rodada": 61,
+  "documentos_de_regra_fora_da_rodada": {
+   "162684 v1": 31,
+   "162721 v1": 16
+  }
+ },
+ "regras_nao_aplicadas": [],
+ "linhas": {
+  "antes": 1317635,
+  "depois": 1325502
+ },
+ "so_aviso_diferente": {
+  "110237 v1": [
+   {
+    "canonical_id": "ee5d531f4c1f7e4a4e217db10a4a36081d769370749df340de8a2126794ddef6",
+    "antes": [
+     [
+      "income_attribution_unresolved_total_supported_by_same_document_dre"
+     ]
+    ],
+    "refeito": [
+     []
+    ]
+   }
+  ]
+ },
+ "documentos": {
+  "10064 v1": "refeito",
+  "102044 v1": "refeito",
+  "103437 v1": "refeito",
+  "104437 v1": "refeito",
+  "105715 v2": "refeito",
+  "107503 v1": "refeito",
+  "107540 v2": "refeito",
+  "108674 v2": "refeito",
+  "110237 v1": "refeito",
+  "11093 v1": "refeito",
+  "111439 v3": "refeito",
+  "112292 v3": "refeito",
+  "114376 v1": "refeito",
+  "114754 v1": "refeito",
+  "11513 v3": "refeito",
+  "119130 v1": "refeito",
+  "121619 v1": "refeito",
+  "121831 v1": "refeito",
+  "12778 v1": "refeito",
+  "12924 v1": "refeito",
+  "14401 v1": "refeito",
+  "14402 v1": "refeito",
+  "146049 v1": "refeito",
+  "14617 v1": "refeito",
+  "14618 v1": "refeito",
+  "14734 v1": "refeito",
+  "148369 v2": "refeito",
+  "14881 v1": "refeito",
+  "151317 v1": "refeito",
+  "153389 v1": "refeito",
+  "155761 v1": "refeito",
+  "15740 v2": "refeito",
+  "15936 v3": "refeito",
+  "160289 v1": "refeito",
+  "20260 v1": "refeito",
+  "30582 v1": "refeito",
+  "30914 v1": "refeito",
+  "31173 v1": "refeito",
+  "36118 v1": "refeito",
+  "36120 v1": "refeito",
+  "40537 v1": "refeito",
+  "41346 v3": "refeito",
+  "42302 v1": "refeito",
+  "42611 v1": "refeito",
+  "49704 v2": "refeito",
+  "49868 v1": "refeito",
+  "60601 v1": "refeito",
+  "69496 v1": "refeito",
+  "74178 v1": "refeito",
+  "78942 v1": "refeito",
+  "78958 v2": "refeito",
+  "79115 v1": "refeito",
+  "79247 v1": "refeito",
+  "7932 v1": "refeito",
+  "82250 v1": "refeito",
+  "83445 v1": "refeito",
+  "8687 v2": "refeito",
+  "8744 v3": "refeito",
+  "89241 v1": "refeito",
+  "8958 v2": "refeito",
+  "98365 v1": "refeito"
+ }
+}
