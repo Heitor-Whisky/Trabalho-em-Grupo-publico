@@ -25,7 +25,7 @@ O que a regra não alcança para ``configurar-retornos`` até ser declarado (rev
 (``formula_antiga``). As listas ficam em retornos/janelas_{sem_comparacao,formula_antiga}_{A,B}.csv, gravadas antes da parada.
 
 Liga-se com ``retornos_novos`` na configuração da cadeia: {"registro": <csv>, "series_b3": [<parquet>, ...], "declaracao": <json>}. A declaração
-é um arquivo à parte, {"sem_comparacao": {<causa>: n}, "formula_antiga": {<causa>: n}} da formação B: a contagem só se conhece nesta etapa, e mudar a
+é um arquivo à parte, {"sem_comparacao": {<causa>: n}, "formula_antiga": {<causa>: n}, "simbolos_sem_serie": [<símbolo>, ...]} da formação B: a contagem só se conhece nesta etapa, e mudar a
 configuração da cadeia derrubaria os recibos das etapas anteriores. O arquivo pode faltar se não há o que declarar. A pasta <staging>/base_retornos tem o
 formato do staging de uma cadeia (formacao/, camadas/, base/).
 """
@@ -43,6 +43,7 @@ IDENTITY = ("comum", "config", "capitalizacao", "retornos")
 BASE_IDENTITY = (*IDENTITY, "decisoes", "mapa_colunas")
 FIELDS = ("registro", "series_b3", "declaracao")
 DECLARED_FIELDS = ("sem_comparacao", "formula_antiga")
+SYMBOLS = "simbolos_sem_serie"  # a contagem não vê um símbolo que sai e outro que entra
 FORMULA_LIMIT = 0.001  # 0,1 p.p.
 MARK = "retorno_yahoo_sem_serie_b3"
 CORRECTIONS_FILE = "correcoes_retorno.parquet"
@@ -61,6 +62,8 @@ RETURN_COLUMNS = frozenset(
 SIGNAL_COLUMNS = frozenset(["mom_12_1", "mom_start_date", "mom_end_date", "beta_capm", "beta_ff3_mkt", "beta_ff3_smb", "beta_ff3_hml", "beta_months", "mom_adjustment",
                             "beta_months_replaced", "beta_months_excluded", "signal_adjusted", "mom_12_1_compound", "mom_compound_mark", "ret_capm_3m", "ret_ff3_3m",
                             "factor_status_3m"])
+MOMENTUM_COLUMNS = frozenset(["mom_12_1", "mom_start_date", "mom_end_date", "mom_adjustment", "mom_12_1_compound", "mom_compound_mark"])
+MOMENTUM_MONTHS = 12
 DERIVED_FILES = (PANEL_TABLE, "retornos_formacao.parquet", "correcoes_retorno.csv", "por_data.csv", "selecao_instrumentos.csv", "manifest.json")
 MANIFEST_FIELDS = ("config.inputs.return_corrections", "config.output", "return_status", "selected_rows_by_price_source", "observed_returns_by_price_source",
                    "return_corrections_applied", "return_corrections_by_type", "market_signals.filled", "market_signals.factor_status_3m")
@@ -131,12 +134,14 @@ def load_bars(paths) -> pl.DataFrame:
     return out
 
 
-def ex_days_off_formula(bars: pl.DataFrame) -> pl.DataFrame:
-    """Os dias com provento, no mesmo segmento do pregão anterior, em que o retorno da série não é (P × razão + D) / P anterior."""
+def ex_days_off_formula(bars: pl.DataFrame, formula: str = "canonical") -> pl.DataFrame:
+    """Os dias com provento, no mesmo segmento do pregão anterior, em que o retorno da série não é o da fórmula (canônica: (P × razão + D) / P anterior)."""
+    from marketdata.services.b3_total_return import gross_return
+
     before = lambda n: pl.col(n).shift(1).over("provider_symbol")
     x = bars.sort("provider_symbol", "date").with_columns(before("close").alias("_p"), before("adjusted_close").alias("_a"), before("adjustment_segment").alias("_s"))
     x = x.filter((pl.col("cash_per_share") > 0) & (pl.col("_s") == pl.col("adjustment_segment")))
-    expected = (pl.col("close") * pl.col("share_ratio") + pl.col("cash_per_share")) / pl.col("_p")
+    expected = gross_return(pl.col("_p"), formula)
     return x.filter(~((pl.col("adjusted_close") / pl.col("_a") - expected).abs() <= 1e-6 * expected).fill_null(False)).select("provider_symbol", "date")
 
 
@@ -186,19 +191,21 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
 
 
 def declaration(path: Path) -> dict:
-    """{lista: {causa: n}} da declaração; vazia sem o arquivo."""
+    """{lista: {causa: n}} da declaração, com os símbolos sem série; vazia sem o arquivo."""
     if not path.exists():
-        return {n: {} for n in DECLARED_FIELDS}
+        return {**{n: {} for n in DECLARED_FIELDS}, SYMBOLS: []}
     counts = read_json(path)
-    if not (isinstance(counts, dict) and set(counts) == set(DECLARED_FIELDS)
-            and all(isinstance(v, dict) and all(type(n) is int and n > 0 for n in v.values()) for v in counts.values())):
-        raise SystemExit(f"{path} pede exatamente {list(DECLARED_FIELDS)}, cada um com {{causa: número de janelas}}")
+    if not (isinstance(counts, dict) and set(counts) == {*DECLARED_FIELDS, SYMBOLS} and isinstance(counts[SYMBOLS], list)
+            and all(isinstance(counts[k], dict) and all(type(n) is int and n > 0 for n in counts[k].values()) for k in DECLARED_FIELDS)):
+        raise SystemExit(f"{path} pede exatamente {list(DECLARED_FIELDS)}, cada um com {{causa: número de janelas}}, e a lista {SYMBOLS}")
     return counts
 
 
 def undeclared(found: dict, declared: dict) -> dict:
-    """{lista: [contagem por causa, a declarada]} do que diverge."""
-    return {n: [found[n], declared[n]] for n in DECLARED_FIELDS if found[n] != declared[n]}
+    """{lista: [contagem por causa, a declarada]} do que diverge; dos símbolos sem série, os que faltam na declaração e os que sobram nela."""
+    out = {n: [found[n], declared[n]] for n in DECLARED_FIELDS if found[n] != declared[n]}
+    a, b = set(found[SYMBOLS]), set(declared[SYMBOLS])
+    return out | ({SYMBOLS: [sorted(a - b), sorted(b - a)]} if a != b else {})
 
 
 # --- etapa 1 ----------------------------------------------------------------------------------------------------------------------------------------
@@ -252,9 +259,10 @@ def configurar(c) -> dict:
             path.parent.mkdir(parents=True, exist_ok=True)
             tables[run][name].write_csv(path)
             summary[run][name] = {"por_causa": kinds(tables[run][name], "causa"), "arquivo": rel(c, path), "sha256": sha(path)}
+        summary[run][SYMBOLS] = tables[run]["sem_comparacao"].filter(pl.col("causa") == "sem_serie_b3")["b3_symbol"].unique().sort().to_list()
         summary[run]["suspensoes_substituidas"] = tables[run]["substituidas"].with_columns(pl.col("formation_date").cast(pl.String)).to_dicts()
     # only the formation the base reads has to be declared; the counts of A stay in the receipt
-    loose = undeclared({n: summary["B"][n]["por_causa"] for n in DECLARED_FIELDS}, declaration(files["declaracao"]))
+    loose = undeclared({**{n: summary["B"][n]["por_causa"] for n in DECLARED_FIELDS}, SYMBOLS: summary["B"][SYMBOLS]}, declaration(files["declaracao"]))
     if loose:
         raise SystemExit(f"janelas que as regras do retorno não alcançam, sem declaração em {rel(c, files['declaracao'])} ([contadas, declaradas]): "
                          f"{json.dumps(loose, ensure_ascii=False)}; leia retornos/janelas_*_B.csv antes de declarar")
@@ -307,14 +315,13 @@ def linked_companies(cfg: dict, successions: pl.DataFrame = None) -> dict:
     return {a: reach(a) for a in after}
 
 
-def later_rows(rows: pl.DataFrame, delta: pl.DataFrame, links: dict) -> pl.DataFrame:
-    """As linhas da formação posteriores a uma janela corrigida da companhia, ou de uma antecessora dela."""
-    first = {}
-    for company, day in _keyed(delta.select(KEY)).iter_rows():
-        for reader in links.get(company, {company}):
-            first[reader] = min(first.get(reader, day), day)
-    f = pl.DataFrame({"company_id": list(first), "_primeira": list(first.values())}, schema={"company_id": pl.String, "_primeira": pl.String})
-    return rows.join(f, on="company_id", how="inner").filter(pl.col("formation_date") > pl.col("_primeira")).select(KEY)
+def later_rows(rows: pl.DataFrame, delta: pl.DataFrame, links: dict, months: int) -> pl.DataFrame:
+    """As linhas da formação posteriores, em até ``months`` meses, a uma janela corrigida da companhia, ou de uma antecessora dela."""
+    pairs = {(reader, day) for company, day in _keyed(delta.select(KEY)).iter_rows() for reader in links.get(company, {company})}
+    f = pl.DataFrame(sorted(pairs), schema={"company_id": pl.String, "_janela": pl.String}, orient="row")
+    month = lambda n: pl.col(n).str.slice(0, 4).cast(pl.Int32) * 12 + pl.col(n).str.slice(5, 2).cast(pl.Int32)
+    return (rows.join(f, on="company_id", how="inner").filter((pl.col("formation_date") > pl.col("_janela"))
+                                                             & (month("formation_date") - month("_janela") <= months)).select(KEY).unique())
 
 
 def changed_cells(old: pl.DataFrame, new: pl.DataFrame) -> pl.DataFrame:
@@ -324,16 +331,18 @@ def changed_cells(old: pl.DataFrame, new: pl.DataFrame) -> pl.DataFrame:
     return pl.concat(out) if out else pl.DataFrame(schema={k: pl.String for k in (*KEY, "coluna")})
 
 
-def compare_formation(old: pl.DataFrame, new: pl.DataFrame, delta: pl.DataFrame, links: dict) -> tuple:
+def compare_formation(old: pl.DataFrame, new: pl.DataFrame, delta: pl.DataFrame, links: dict, beta_months: int = 60) -> tuple:
     """(resumo, células mudadas) do painel da formação. Toda correção nova está na janela dela com o valor dela; fora disso, só os sinais das posteriores."""
     old, new, delta = _keyed(old), _keyed(new), _keyed(delta)
     out = {"colunas_iguais": old.columns == new.columns, "linhas_iguais": old.select(KEY).equals(new.select(KEY)), "fora": {}}
     if not out["colunas_iguais"] or not out["linhas_iguais"] or old.select(KEY).is_duplicated().any():
         return out | {"ok": False}, pl.DataFrame(schema={k: pl.String for k in (*KEY, "coluna")})
     cells = changed_cells(old, new)
-    later = later_rows(old.select(KEY), delta, links)
+    # a formação do mês m lê preços de m-12 a m-1 no momento e retornos de m-beta_months a m-1 no beta; a janela vai até 3 meses depois da data dela
+    rows = {n: later_rows(old.select(KEY), delta, links, months) for n, months in (("momento", MOMENTUM_MONTHS + 3), ("beta", beta_months + 3))}
     own = cells.filter(pl.col("coluna").is_in(sorted(RETURN_COLUMNS))).join(delta.select(KEY), on=KEY, how="semi")
-    signal = cells.filter(pl.col("coluna").is_in(sorted(SIGNAL_COLUMNS))).join(later, on=KEY, how="semi")
+    signal = pl.concat([cells.filter(pl.col("coluna").is_in(sorted(names))).join(rows[n], on=KEY, how="semi")
+                        for n, names in (("momento", MOMENTUM_COLUMNS), ("beta", SIGNAL_COLUMNS - MOMENTUM_COLUMNS))])
     loose = cells.join(pl.concat([own, signal]), on=[*KEY, "coluna"], how="anti")
     out["fora"] = dict(sorted(loose.group_by("coluna").len().iter_rows()))
     j = delta.select(*KEY, "correction_type", *[pl.col(n).alias("_" + n) for n in ("entry_adjusted", "exit_adjusted")]).join(new, on=KEY, how="left")
@@ -396,7 +405,8 @@ def _compare_run(c, run: str) -> tuple:
     path = before["inputs"].get("liquidity_successions")
     links = linked_companies(before, pl.read_csv(path, infer_schema_length=0) if path else None)
     panel = pl.read_parquet(new / PANEL_TABLE)
-    out["painel"], cells = compare_formation(pl.read_parquet(old / PANEL_TABLE), panel, delta, links)
+    out["painel"], cells = compare_formation(pl.read_parquet(old / PANEL_TABLE), panel, delta, links,
+                                               int((before.get("market_signals") or {}).get("beta_max_months", 60)))
     out["derivados"], source_cells = _derived_files(old, new, delta, _keyed(panel))
     out["manifest"] = _formation_manifest(c, read_json(old / "manifest.json"), read_json(new / "manifest.json"), before["inputs"]["return_corrections"],
                                           after["inputs"]["return_corrections"])
@@ -525,14 +535,25 @@ def limits_check(a: dict, b: dict, by: str, dates: set) -> list:
     return out
 
 
-def scenarios(A: dict, B: dict, limit: int) -> dict:
-    """O cenário principal com a altura da base; os outros mudam no máximo pelas linhas da formação com célula mudada; só o cenário do último negócio é novo;
+def scenario_limits(cfg: dict, cells: pl.DataFrame, delta: pl.DataFrame) -> dict:
+    """{cenário: quantas linhas ele pode ganhar ou perder}: as janelas corrigidas mais as linhas em que mudou uma coluna que as variáveis dele leem."""
+    corrected, out = _keyed(delta).select(KEY), {}
+    for name, patch in cfg.get("sensitivity_scenarios") or []:
+        features = patch.get("features") or cfg.get("features") or []
+        read = {n for f in features for n in (f.get("source"), f.get("denominator"), *(f.get("dependencies") or [])) if n}
+        out[name] = pl.concat([corrected, cells.filter(pl.col("coluna").is_in(sorted(read))).select(KEY)]).unique().height
+    return out
+
+
+def scenarios(A: dict, B: dict, limit: int, limits: dict) -> dict:
+    """O cenário principal com a altura da base; os outros mudam no máximo pelo limite deles (``scenario_limits``) ou, no que a configuração não descreve (o do
+    mínimo de linhas tira a companhia inteira), pelas linhas da formação com célula mudada; só o cenário do último negócio é novo;
     nos filtros de perdas, os passos antes dos de retorno iguais."""
     out = {"ok": True}
     if "sensibilidade" in A and "sensibilidade" in B:
         sa, sb = (dict(zip(t["scenario"].cast(pl.String).to_list(), t["observations"].cast(pl.Int64).to_list())) for t in (A["sensibilidade"], B["sensibilidade"]))
         new = {k for k in set(sb) - set(sa) if k.startswith("deslistagem_ultimo_negocio_")}
-        over = {k: [sa.get(k), sb.get(k)] for k in (set(sa) | set(sb)) - new if sa.get(k) is None or sb.get(k) is None or abs(sa[k] - sb[k]) > limit}
+        over = {k: [sa.get(k), sb.get(k)] for k in (set(sa) | set(sb)) - new if sa.get(k) is None or sb.get(k) is None or abs(sa[k] - sb[k]) > limits.get(k, limit)}
         out |= {"principal": [sb.get("main"), B["base_principal"].height], "novos": sorted(new), "fora": over}
         out["ok"] = sb.get("main") == B["base_principal"].height and not over
     if "filtros_perdas" in A or "filtros_perdas" in B:
@@ -567,9 +588,9 @@ def compare(sides: dict, cfg: dict, cells: pl.DataFrame, delta: pl.DataFrame) ->
     out = {"elegibilidade": {"mudou": moved.height, "entram": int(moved["entra"].sum()), "saem": int(moved["sai"].sum()),
                              "sem_prova": [list(r) for r in moved.filter(~pl.col("ok")).select(KEY).head(20).rows()]},
            "tabelas": tables, "retorno_fora_da_correcao": wrong_returns(b["observacoes_auditadas"], delta),
-           "winsorizacao": {"fora_dos_limites": winsor_check(b["base_principal"], B["limites"], by, bool(w.get("na_inadmissible"))),
+           "winsorizacao": {"fora_dos_limites": {k: v for n in names for k, v in winsor_check(b[n], B["limites"], by, bool(w.get("na_inadmissible"))).items()},
                             "limites_mudados_sem_causa": limits_check(A["limites"], B["limites"], by, day(touched))},
-           "gretl": gretl, "sensibilidade": scenarios(A, B, touched.height)}
+           "gretl": gretl, "sensibilidade": scenarios(A, B, touched.height, scenario_limits(cfg, cells, delta))}
     out["tudo_ok"] = (not out["elegibilidade"]["sem_prova"] and all(t["ok"] for t in tables.values()) and not out["retorno_fora_da_correcao"]
                       and not out["winsorizacao"]["fora_dos_limites"] and not out["winsorizacao"]["limites_mudados_sem_causa"] and gretl["ok"] and out["sensibilidade"]["ok"])
     return out

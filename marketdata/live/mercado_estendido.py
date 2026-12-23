@@ -66,6 +66,17 @@ def last_day(frame: pl.DataFrame, cut: date, name: str) -> pl.DataFrame:
     return frame
 
 
+def ex_day_formula(series: pl.DataFrame, formula: str, name: str) -> list:
+    """Os dias-ex da série congelada fora da fórmula declarada (vão à fila); para se a outra fórmula explica mais dias, porque a emenda misturaria as duas."""
+    from marketdata.cadeia_base.retornos import ex_days_off_formula
+
+    off = {f: ex_days_off_formula(series, f) for f in FORMULAS}
+    other = next(f for f in FORMULAS if f != formula)
+    if off[formula].height > off[other].height:
+        raise SystemExit(f"a série {name} está na fórmula {other}, não na {formula} da configuração: {off[formula].height} dias-ex fora dela, contra {off[other].height}")
+    return [{"provider_symbol": s, "date": d} for s, d in off[formula].iter_rows()]
+
+
 def queue(report: dict, cut: date) -> pl.DataFrame:
     """A fila de curadoria do mercado: cada ponto da emenda que pede leitura antes de o retorno das janelas novas valer."""
     rows = []
@@ -78,6 +89,8 @@ def queue(report: dict, cut: date) -> pl.DataFrame:
             add("quebra_de_segmento", b["provider_symbol"], b["date"], f"{b['break_reason']} ({name}); sem evento registrado, o retorno fica NA com causa")
         for d in r.get("frozen_disagrees", []):
             add("codigo_trocado_antes_do_corte", d["provider_symbol"], d["desde"], f"{', '.join(d['codigos'])} negocia desde {d['desde']} e o arquivo parou no código antigo ({name})")
+        for d in r.get("ex_days_off_formula", []):
+            add("dia_ex_fora_da_formula", d["provider_symbol"], d["date"], f"o retorno congelado não é o da fórmula declarada ({name}); a barra congelada fica")
         for s in r.get("without_new_bars", []):
             add("sem_barra_nova", s, cut, f"vivo no corte e sem pregão depois ({name}): conferir se saiu da bolsa")
         for v in r.get("splice_revisions", []):
@@ -148,11 +161,13 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
         series = pl.read_parquet(sources[f"serie {name}"])
         if series["date"].max() > cut:
             raise SystemExit(f"a série {name} vai além do corte {cut}")
+        off = ex_day_formula(series, cfg["formula_dia_ex"], name)
         quotes = market.vista_quotes(vista, market.lineage_tickers(market.live_symbols(series, cut)), BDI[spec["bdi"]], spec["alerta"],
                                      start=min(context, market.quotes_start(series, cut)), end=end)
         extra = market.documented_records(sources["documentados"], series) if spec["documentados"] else ((), ())
         cash, stock = market.b3_events(cash_raw, stock_raw, market.company_codes(series), *extra)
         tail, report["series_b3"][name] = market.extend_b3_series(series, quotes, cash, stock, cut, end, cash_formula=cfg["formula_dia_ex"])
+        report["series_b3"][name]["ex_days_off_formula"] = off
         target = f"series/{name.removesuffix('/series_b3.parquet').replace('/', '__')}.parquet"
         outputs[target] = market.splice(series, tail)
         swapped["signal_reference_series"].append(target)
