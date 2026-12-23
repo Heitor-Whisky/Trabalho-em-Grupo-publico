@@ -333,6 +333,8 @@ def main() -> None:
     p_estimation.add_argument('config', type=Path)
     p_formation = subparsers.add_parser('formation', help='Build the formation panel (common dates, instrument, liquidity, returns) from a configuration')
     p_formation.add_argument('config', type=Path)
+    for p_heavy in (p_estimation, p_formation):
+        p_heavy.add_argument('--esperar', action='store_true', help='Wait for the heavy-work lock of the PC instead of refusing')
     p_estimate = subparsers.add_parser('estimate', help='Estimate a frozen base (grid, same-sample comparison, analyses) from a configuration; run with MKL_THREADING_LAYER=sequential')
     p_estimate.add_argument('config', type=Path)
     p_estimate.add_argument('--output', type=Path, help='Output folder in place of the configuration output')
@@ -506,7 +508,12 @@ def main() -> None:
         return
     if args.command == 'formation':
         from marketdata.services.formation_panel import main as formation_main
-        formation_main([str(args.config)])
+        from marketdata.live import conferencia
+        try:
+            with conferencia.na_vez(f'formation {args.config}', esperar=args.esperar):
+                formation_main([str(args.config)])
+        except conferencia.Ocupado as e:
+            raise SystemExit(f'a formação não começou: {e}') from None
         return
     if args.command == 'reintegrate':
         from marketdata.services.reintegrate_panel import main as reintegrate_main
@@ -598,7 +605,12 @@ def main() -> None:
     if args.command == 'prepare-estimation':
         from marketdata.services.estimation_preparation import execute
         import json
-        print(json.dumps(execute(args.config)['summary'],ensure_ascii=False,default=str))
+        from marketdata.live import conferencia
+        try:
+            with conferencia.na_vez(f'prepare-estimation {args.config}', esperar=args.esperar):
+                print(json.dumps(execute(args.config)['summary'],ensure_ascii=False,default=str))
+        except conferencia.Ocupado as e:
+            raise SystemExit(f'o preparo da base não começou: {e}') from None
         return
     if args.command == "research":
         import json

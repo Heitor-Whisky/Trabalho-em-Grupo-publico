@@ -47,10 +47,18 @@ ETAPAS = {
     "recalcular-marcas": ["catalogo", "congelados", "paineis", "recibos_dos_paineis", "regras", "rodada", "rodada_publicacao", "rodada_anterior", "base_anterior",
                           "cadeia_anterior", "staging", "capturas"],
     "trava": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
-    "configurar-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
-    "conferir-decisoes": ["catalogo", "congelados", "staging"],
-    "copiar": ["catalogo", "congelados", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "saida_da_copia"],
+    "configurar-capitalizacao": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior",
+                                 "insumos_da_formacao_anterior", "capitalizacao_nova"],
+    "conferir-formacao-capitalizacao": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova"],
+    "conferir-capitalizacao": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova"],
+    "configurar-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "capitalizacao_nova"],
+    "conferir-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior",
+                          "capitalizacao_nova"],
+    "copiar": ["catalogo", "congelados", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "saida_da_copia", "capitalizacao_nova"],
 }
+# as etapas que só rodam com a chave delas na configuração da cadeia (capitalizacao_nova, decisoes_da_base)
+ETAPAS_CAPITALIZACAO = ("configurar-capitalizacao", "conferir-formacao-capitalizacao", "conferir-capitalizacao")
+ETAPAS_DECISOES = ("configurar-decisoes", "conferir-decisoes")
 
 
 def _paths(value):
@@ -67,6 +75,16 @@ def _paths(value):
 def _capturas(c) -> Path:
     from marketdata.cadeia_base.recalcular_marcas import capture_folder
     return capture_folder(c)
+
+
+def _capitalizacao_nova(c) -> list:
+    from marketdata.cadeia_base.capitalizacao import DIFFERENCES, RULES, ligada
+    files = list(ligada(c).values())
+    if not files:
+        return []
+    manifest = files[0].parent / "manifest.json"
+    rules = ((read_json(manifest).get("regras") or {}).get(RULES) or {}).get("caminho") if manifest.exists() else None
+    return [*files, manifest, files[0].parent / DIFFERENCES, *([c.path(rules)] if rules else [])]
 
 
 def grupos(c) -> dict:
@@ -99,6 +117,7 @@ def grupos(c) -> dict:
         "insumos_da_base_anterior": (cfg_inputs(c.OLD_BASE / "base_rodada.json"), []),
         "insumos_da_base_nova": (cfg_inputs(c.RUN_BASE / "base.json"), []),
         "capturas": ([], [_capturas(c)]),
+        "capitalizacao_nova": (_capitalizacao_nova(c), []),
     }
     pre = c.O / "preflight.json"
     frozen = list(read_json(pre).get("checagens", {}).get("congelados", {}).get("sha256", {})) if pre.exists() else []

@@ -17,9 +17,9 @@ import time
 from pathlib import Path
 
 from marketdata.cadeia_base.base import approved_base_config
-from marketdata.cadeia_base import decisoes as _decisoes, trava as _trava
+from marketdata.cadeia_base import capitalizacao as _capitalizacao, decisoes as _decisoes, trava as _trava
 from marketdata.cadeia_base.comum import approved_preflight, assert_writable, guard_published, identity, modules, read_json, sha
-from marketdata.cadeia_base.insumos import ETAPAS, registros, vigia_limpa
+from marketdata.cadeia_base.insumos import ETAPAS, ETAPAS_CAPITALIZACAO, ETAPAS_DECISOES, registros, vigia_limpa
 
 CARRIED = ("value_corrections", "lineage", "scope_equivalence", "row_flags")
 
@@ -68,7 +68,7 @@ def main(c, so_conferir_trava: str = None):
     if c.PROVA:
         raise SystemExit("configuração de prova: a cópia não roda (a base já está registrada)")
     summary = approved_lock(c)
-    skip = {"copiar"} | (set() if _decisoes.ligadas(c) else {"configurar-decisoes", "conferir-decisoes"})
+    skip = {"copiar"} | (set() if _decisoes.ligadas(c) else set(ETAPAS_DECISOES)) | (set() if _capitalizacao.ligada(c) else set(ETAPAS_CAPITALIZACAO))
     dirty = vigia_limpa(c, registros([e for e in ETAPAS if e not in skip]))
     if dirty:
         sys.exit(f"a vigia dos insumos não aprovou todas as etapas (aberturas/<etapa>.json): {dirty}")
@@ -81,6 +81,9 @@ def main(c, so_conferir_trava: str = None):
     if not names or any(sha(source / n) != recorded[n] for n in names) or sha(c.RUN_BASE / "base.json") != recorded.get("base.json"):
         sys.exit(f"a base em {c.RUN_BASE} não é a que a trava aprovou: rode a trava de novo")
     base_dir = c.RUN_BASE
+    if _capitalizacao.ligada(c):  # a base com a capitalização nova, só com a conferência dela aprovada
+        base_dir, recorded = _capitalizacao.current(c)
+        source = base_dir / "resultado"
     if _decisoes.ligadas(c):  # B3 da fase F (cartão de 19/12/2026, "Dois passos"): vai a base com as decisões, só com a conferência delas aprovada
         decided = _decisoes.approved_decisions(c)
         base_dir, source, recorded = _decisoes.folder(c), _decisoes.folder(c) / "resultado", decided["sha256"]

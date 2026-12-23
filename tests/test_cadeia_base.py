@@ -271,7 +271,8 @@ def test_watch_lets_a_step_reread_what_it_wrote(small):
 def test_every_step_has_a_declaration_and_every_group_exists(small):
     groups = insumos.grupos(small)
     assert set(insumos.ETAPAS) == {"preflight", "celulas-painel", "configurar-formacao", "comparar-formacao", "controle-marcas", "camadas", "configurar-base",
-                                   "recontar-cenarios", "recalcular-marcas", "trava", "configurar-decisoes", "conferir-decisoes", "copiar"}
+                                   "recontar-cenarios", "recalcular-marcas", "trava", "configurar-capitalizacao",
+                                   "conferir-formacao-capitalizacao", "conferir-capitalizacao", "configurar-decisoes", "conferir-decisoes", "copiar"}
     assert all(g in groups for names in insumos.ETAPAS.values() for g in names)
     assert os.path.basename(insumos.__file__) == "insumos.py"
 
@@ -546,3 +547,28 @@ def test_bare_so_conferir_trava_checks_the_decided_lock(monkeypatch):
     copiar.main(config.load(CONFIG), so_conferir_trava="")
     copiar.main(config.load(CONFIG), so_conferir_trava="outro.json")
     assert seen == [None, Path("outro.json")]
+
+
+def test_a_step_holds_the_heavy_work_lock_and_refuses_when_another_has_it(small, monkeypatch, tmp_path):
+    """B4 da fase F: a etapa segura o pesado.lock enquanto roda, sai com o código 3 se outro trabalho o tem, e o preflight não o pega."""
+    from marketdata.cadeia_base import cli
+    from marketdata.live import conferencia
+
+    monkeypatch.setenv(conferencia.TRAVA_ENV, str(tmp_path / "trava/pesado.lock"))
+    seen = []
+    step = lambda c, **k: seen.append((conferencia.dono_da_trava() or {}).get("oque"))
+    monkeypatch.setattr(cli, "load", lambda _: small)
+    monkeypatch.setattr(cli, "_etapas", lambda: {"comparar-formacao": step, "preflight": step})
+    args = type("A", (), {"config": CONFIG, "etapa": "comparar-formacao", "so_registrar": False, "retomar": False, "esperar": False})()
+    assert cli.executar(args) == 0
+    args.etapa = "preflight"
+    assert cli.executar(args) == 0
+    assert seen == [f"cadeia-base {small.BASE_LABEL} comparar-formacao", None]
+    assert not (tmp_path / "trava/pesado.lock").exists()
+
+    def busy(*a, **k):
+        raise conferencia.Ocupado("trabalho pesado em curso: rodada")
+
+    monkeypatch.setattr(conferencia, "uma_por_vez", busy)
+    args.etapa = "comparar-formacao"
+    assert cli.executar(args) == conferencia.OCUPADO and len(seen) == 2
