@@ -515,9 +515,9 @@ def eventos_do_preco(evd, negocios):
     return out, conflitos
 
 
-def defasagem_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, a, d):
+def defasagem_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, a, d, minimo=DELTA_MIN_SERIE):
     """fase E, E5ac: as emitidas da linha (q_linha, com os fluxos até d) contra as do próprio documento da tesouraria (ta), na base de d, só com os eventos de ações.
-    Devolve (diferença, tesouraria de ta em d, função que leva uma quantidade a d), ou None quando a diferença é de até 1% ou a linha não é julgada: mesmo documento,
+    Devolve (diferença, tesouraria de ta em d, função que leva uma quantidade a d), ou None quando a diferença é de até minimo (1%) ou a linha não é julgada: mesmo documento,
     documento de ta sem as próprias emitidas, evento ainda não comprovado em a ou conversão entre espécies no meio."""
     if anc["doc_id"] == ta["doc_id"] or anc.get("capa_liquida") or not q_linha or ta["q"] is None:
         return None
@@ -532,7 +532,7 @@ def defasagem_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, a, d):
     if None in (a_, p_, t_) or a_ != levar(anc["q"], anc["ref"], a) or t_ != levar(ta["q"], ta["ref"], a):
         return None
     dif_ = q_linha - p_
-    return None if abs(dif_) <= DELTA_MIN_SERIE * p_ else (dif_, t_, levar)
+    return None if abs(dif_) <= minimo * p_ else (dif_, t_, levar)
 
 
 def tesouraria_da_serie_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, tes_docs, a, d):
@@ -560,30 +560,37 @@ def tesouraria_da_serie_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, tes_d
 def tesouraria_sem_o_cancelado(em, esp, q_linha, anc, ta, emit_docs, curados, a, d):
     """fase E, E5ad (chave TESOURARIA_SEM_O_CANCELADO; cartão do pesquisador de 22/12/2026 01:08 UTC, "Corrigir com ato ou prova"): a companhia cancela ações em tesouraria
     e recompra outras antes da posição seguinte. As emitidas da linha já não têm as canceladas e a tesouraria de ta ainda tem: a linha as desconta duas vezes, e a
-    posição seguinte não prova nada, porque a recompra repõe parte do saldo. O cancelamento vem do ato ou do FRE lido (curados, por companhia e espécie, sobre a mesma
-    referência de ta), levado à base de d. Se é igual à queda das emitidas a 0,5%, a tesouraria perde a queda. Se é maior que ela, cabe na tesouraria e o ato já foi
-    entregue em a, a companhia também emitiu ações no meio (020931: cancelou 5.230.532, e as emitidas caem 2.601.154 no mês seguinte): perde a quantidade do ato. Se é
-    menor, não explica a queda. Soma de atos (documentos separados por ";") só vale igual à queda: na linha em que só o primeiro ato já saiu das emitidas, a soma tiraria
-    demais (revisão do PR 136, B1). A tesouraria nunca fica negativa.
-    curados: [{"ref": referência da tesouraria, "q": quantidade na base dessa referência, "doc", "entrega"}].
-    Devolve (tesouraria na base de ta, curado), (None, None) se não há o que corrigir, ou (None, "sem_ato") quando a queda cabe na tesouraria e nenhum curado a explica."""
-    def_ = defasagem_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, a, d)
+    posição seguinte não prova nada, porque a recompra repõe parte do saldo. O cancelamento vem do ato ou do FRE lido (curados, por companhia e espécie), levado à base de
+    d, e vale para a posição da referência curada e para as posteriores a ela e anteriores ao ato: todas ainda têm as canceladas (revisão do PR 152, M2; 022020 05/2016,
+    cuja tesouraria passou a vir do ITR de 31/03/2016). Se é igual à queda das emitidas a 0,5%, a tesouraria perde a queda, por menor que seja; se a queda passa da
+    tesouraria, a companhia comprou mais antes de cancelar tudo, e fica zero (023825 05/2025). Se o ato é maior que a queda, cabe na tesouraria e já foi entregue em a, a
+    companhia também emitiu ações no meio (020931: cancelou 5.230.532, e as emitidas caem 2.601.154 no mês seguinte): perde a quantidade do ato, com a queda acima de 1%.
+    Se é menor, não explica a queda. Soma de atos (documentos separados por ";") só vale igual à queda: na linha em que só o primeiro ato já saiu das emitidas, a soma
+    tiraria demais (revisão do PR 136, B1). A tesouraria nunca fica negativa.
+    curados: [{"ref": referência da tesouraria, "q": quantidade na base dessa referência, "doc", "entrega", "ate": data do ato ou None}].
+    Devolve (tesouraria na base de ta, curado), (None, None) se não há o que corrigir, ou (None, "sem_ato") quando a queda, acima de 1%, cabe na tesouraria e nenhum
+    curado a explica."""
+    def_ = defasagem_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, a, d, minimo=0.0)
     if def_ is None:
         return None, None
     dif_, t_, levar = def_
-    if dif_ >= 0 or t_ <= 0 or -dif_ > t_ * (1 + DELTA_MIN_SERIE):
+    if dif_ >= 0 or t_ <= 0:
         return None, None
+    julga_ = -dif_ > DELTA_MIN_SERIE * (q_linha - dif_) and -dif_ <= t_ * (1 + DELTA_MIN_SERIE)
     r0_, cand_ = ta.get("ref_sel", ta["ref"]), []
     for c_ in curados:
-        q_ = levar(c_["q"], ta["ref"]) if c_["ref"] == r0_ else None
+        if c_["ref"] == r0_:
+            q_ = levar(c_["q"], ta["ref"])
+        else:
+            q_ = levar(c_["q"], c_["ref"]) if c_.get("ate") is not None and c_["ref"] < r0_ < c_["ate"] else None
         if q_ is None:
             continue
         if abs(q_ / -dif_ - 1) <= FOLGA_CANCELADO:
             cand_.append((0, abs(q_ / -dif_ - 1), c_["entrega"], c_["doc"], -dif_, c_))
-        elif -dif_ < q_ <= t_ * (1 + DELTA_MIN_SERIE) and c_["entrega"] <= a and ";" not in c_["doc"]:
+        elif julga_ and -dif_ < q_ <= t_ * (1 + DELTA_MIN_SERIE) and c_["entrega"] <= a and ";" not in c_["doc"]:
             cand_.append((1, q_ / -dif_ - 1, c_["entrega"], c_["doc"], q_, c_))
     if not cand_:
-        return None, "sem_ato"
+        return None, "sem_ato" if julga_ else None
     q_c_, cur_ = min(cand_, key=lambda x: x[:4])[4:]
     return ta["q"] * max(0.0, 1 - q_c_ / t_), cur_
 
@@ -843,7 +850,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         if _cm.TESOURARIA_SEM_O_CANCELADO:
             for r in E.ler_csv(_cm.CANCELAMENTOS_CURADOS, infer_schema_length=0).iter_rows(named=True):
                 CANCELADOS.setdefault((r["company_id"], r["especie"]), []).append({"ref": date.fromisoformat(r["ref_tesouraria"]), "q": float(r["quantidade_cancelada"]),
-                                                                                   "doc": r["numProtocolo"], "entrega": date.fromisoformat(r["documento_data_entrega"])})
+                                                                                   "doc": r["numProtocolo"], "entrega": date.fromisoformat(r["documento_data_entrega"]),
+                                                                                   "ate": min((date.fromisoformat(x_) for x_ in (r["data_deliberacao"] or "").split(";") if x_), default=None)})
         if arq_fc.exists():
             # TLPP4 2011: o documento só traz o total após a incorporação; a quantidade anterior não consta de nenhum documento baixado -> conferência indireta, não usada como prova
             # (marketdata: a ata curada em "fluxos_curados", que traz o total por espécie, vale)

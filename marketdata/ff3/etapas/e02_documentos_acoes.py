@@ -1421,7 +1421,9 @@ def somar_tesouraria_do_liquido(itr, fre, ev):
     de baixo a tesouraria; descontada de novo, a tesouraria sai duas vezes. O último FRE da mesma companhia e espécie, já entregue na data do balanço, diz qual é o
     caso: quando as emitidas do balanço mais a tesouraria dele dão as emitidas do FRE (até uma unidade da escala do documento), o quadro é líquido e vale a soma. Fica
     como está o balanço com tesouraria de até duas unidades da escala (indistinguível do arredondamento), com evento de ações entre as duas datas, com FRE a mais de
-    JANELA_IMPOSSIVEL dias, ou cujo FRE seguinte repita as emitidas do balanço (a companhia cancelou parte da tesouraria, e a sobra é que coincidiu)."""
+    JANELA_IMPOSSIVEL dias, ou cuja tesouraria seja a metade da do balanço anterior (até duas unidades): a companhia cancelou metade da tesouraria, as emitidas já caíram e a
+    sobra é que coincide com a queda (revisão do PR 152, M1; 008087 03/2014), a não ser que o anterior também seja líquido. O anterior é o último com posição mais antiga e já entregue; se repete as mesmas emitidas e a
+    mesma tesouraria, vale o que vem antes dele. Sem balanço anterior, a soma vale, e tesouraria_anterior fica vazia no registro."""
     fr, evs = {}, {}
     ref_ = pl.coalesce("ref_base_fre", "data_ref") if "ref_base_fre" in fre.columns else pl.col("data_ref")
     for c, e, p, d, v, q, r in fre.filter(pl.col("emitidas") > 0).select("company_id", "especie", "data_pub", pl.col("doc_id").cast(pl.String), "versao", "emitidas", ref_.alias("_r")).iter_rows():
@@ -1430,6 +1432,11 @@ def somar_tesouraria_do_liquido(itr, fre, ev):
         l_.sort(key=lambda x: (x[0], x[2], x[1]))
     for c, e, d in ev.select("company_id", "especie", "data_ex").iter_rows():
         evs.setdefault((c, e), []).append(d)
+    bal = {}
+    for c, e, d, p, v, q_, t_ in itr.filter(pl.col("tipo_doc").is_in(["ITR", "DFP"])).select("company_id", "especie", "data_ref", "data_pub", "versao", "emitidas", "tesouraria").iter_rows():
+        bal.setdefault((c, e), []).append((d, p, v, q_, t_))
+    for l_ in bal.values():
+        l_.sort(key=lambda x: x[:3], reverse=True)
     q = itr["emitidas"].to_list()
     for i, r in enumerate(itr.select("company_id", "especie", "tipo_doc", pl.col("doc_id").cast(pl.String), "versao", "data_ref", "data_pub", "emitidas", "tesouraria").iter_rows(named=True)):
         e_, t_, k = r["emitidas"], r["tesouraria"], (r["company_id"], r["especie"])
@@ -1440,15 +1447,15 @@ def somar_tesouraria_do_liquido(itr, fre, ev):
         if t_ <= 2 * u or not antes:
             continue
         p, doc, _v, qf, rf = antes[-1]
-        depois = next((x for x in fr[k] if x[0] > r["data_pub"]), None)
+        e0, t0 = next(((x[3], x[4]) for x in bal[k] if x[0] < r["data_ref"] and x[1] <= r["data_pub"] and x[4] is not None and x[3] and (abs(x[3] - e_) > u or abs(x[4] - t_) > u)), (None, None))
         lo, hi = sorted((rf or p, r["data_ref"]))
         if (abs(e_ + t_ - qf) > u or abs((r["data_ref"] - (rf or p)).days) > JANELA_IMPOSSIVEL or any(lo < d <= hi for d in evs.get(k, ()))
-                or (depois is not None and abs(depois[3] - e_) <= u)):
+                or (t0 is not None and abs(t0 - 2 * t_) <= 2 * u and abs(e0 + t0 - qf) > u)):
             continue
         q[i] = e_ + t_
         if _CORTE_ATUAL is None:
             _LIQUIDOS.append({**{c_: r[c_] for c_ in ("company_id", "especie", "tipo_doc", "doc_id", "versao", "data_ref", "data_pub")}, "emitidas_no_balanco": e_, "tesouraria": t_,
-                              "emitidas": e_ + t_, "fre_doc_id": doc, "fre_data_pub": p, "fre_emitidas": qf})
+                              "emitidas": e_ + t_, "tesouraria_anterior": t0, "fre_doc_id": doc, "fre_data_pub": p, "fre_emitidas": qf})
     return itr.with_columns(pl.Series("emitidas", q, dtype=itr.schema["emitidas"]))
 
 
