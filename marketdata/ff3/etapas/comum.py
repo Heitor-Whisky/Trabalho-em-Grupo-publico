@@ -135,6 +135,8 @@ FLUXOS_CURADOS = Path(_CAM["fluxos_curados"]) if _CAM.get("fluxos_curados") else
 DESCARTES_CURADOS = Path(_CAM["descartes_curados"]) if _CAM.get("descartes_curados") else None
 # marketdata: leituras de documento corrigidas pela quantidade provada (milhares, espécies trocadas, bloco incompleto do 17.1); sem a chave "leituras_curadas", nenhuma
 LEITURAS_CURADAS = Path(_CAM["leituras_curadas"]) if _CAM.get("leituras_curadas") else None
+# marketdata: tesouraria do FRE que soma ON e PN na linha das ON, dividida entre as espécies pelo próprio documento; sem a chave "tesouraria_fre_curada", nenhuma
+TESOURARIA_FRE_CURADA = Path(_CAM["tesouraria_fre_curada"]) if _CAM.get("tesouraria_fre_curada") else None
 # marketdata: total de ações escrito em ata, proposta ou aviso da época (soma-se aos lotes documentais do FF3); sem a chave "quantidades_curadas", só os lotes
 QUANTIDADES_CURADAS = Path(_CAM["quantidades_curadas"]) if _CAM.get("quantidades_curadas") else None
 # marketdata: eventos do razão que mudam o preço ou a posição do acionista, mas não o total de ações da companhia (006173 07/2011); sem a chave, nenhum

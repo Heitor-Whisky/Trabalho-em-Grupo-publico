@@ -954,7 +954,7 @@
 +    if _QC is not None:
 +        partes.append(E.ler_csv(_QC, infer_schema_length=0))
      if not partes:
-@@ -468,7 +1282,55 @@
+@@ -468,7 +1282,89 @@
      sch = {"company_id": pl.String, "doc_id": pl.String, "especie": pl.String, "campos": pl.String, "evidencia_disponivel_desde": pl.Date}
 +    col = ["company_id", "doc_id", "especie", "campos", pl.col("evidencia_disponivel_desde").str.to_date()]
 +    from comum import DESCARTES_CURADOS as _DC           # marketdata: lote da 2.25, versionado no checkout (chave "descartes_curados"; sem ela, nenhum)
@@ -1011,8 +1011,42 @@
 +                    feitas.add(k)
 +                    break
 +    return df.with_columns(pl.Series("emitidas", q, dtype=df.schema["emitidas"]))
++
++
++def tesouraria_fre_curada(E):
++    """marketdata (chave "tesouraria_fre_curada"): a movimentação da tesouraria do FRE traz numa linha só, a das ON, a soma das ON e das PN, e o quadro dos valores
++    mantidos do mesmo documento traz cada espécie: {(company_id, doc_id, data_ref): (ON lida, ON certa, PN certa)}. Data sem a divisão no documento: certas None."""
++    from comum import TESOURARIA_FRE_CURADA as _TC
++    if _TC is None:
++        return {}
++    n = lambda v: float(v) if v else None
++    return {(r["company_id"], r["doc_id"], r["data_ref"]): (float(r["on_lida"]), n(r["on_certa"]), n(r["pn_certa"])) for r in E.ler_csv(_TC, infer_schema_length=0).iter_rows(named=True)}
++
++
++def dividir_tesouraria_fre(df, tc):
++    """Troca em df (posições de tesouraria do FRE por espécie) a linha das ON que soma as duas espécies por uma linha de cada espécie; a data cuja divisão o documento não
++    traz sai. A ON lida tem de ser a do arquivo e a PN não pode ter linha positiva própria; posição dividida que falte nos documentos interrompe a rodada."""
++    if not tc:
++        return df
++    linhas, feitas = [], set()
++    pn_ = {(r["company_id"], str(r["doc_id"]), str(r["data_ref"])) for r in df.iter_rows(named=True) if r["especie"] == "PN" and (r["tesouraria"] or 0) > 0}
++    for r in df.iter_rows(named=True):
++        k = (r["company_id"], str(r["doc_id"]), str(r["data_ref"]))
++        if k not in tc:
++            linhas.append(r)
++            continue
++        lida, on, pn = tc[k]
++        if k in pn_ or (r["especie"] == "ON" and r["tesouraria"] != lida):
++            raise SystemExit(f"tesouraria_fre_curada: {k} já não traz {lida:.0f} só nas ON; a rodada para.")
++        if r["especie"] == "ON":
++            feitas.add(k)
++            if on is not None:
++                linhas += [{**r, "tesouraria": on}, {**r, "especie": "PN", "tesouraria": pn}]
++    if sobra := sorted(k for k, v in tc.items() if v[1] is not None and k not in feitas):
++        raise SystemExit(f"tesouraria_fre_curada: posição sem a leitura correspondente nos documentos: {sobra}")
++    return pl.DataFrame(linhas, schema=df.schema)
  
-@@ -477,3 +1339,13 @@
+@@ -477,3 +1373,13 @@
      led = E.ler_dado("eventos_ledger")
 -    comp = E.ler_dado("eventos_composicao").with_columns(pl.when(pl.col("classe") == "ON").then(pl.lit("ON")).otherwise(pl.lit("PN")).alias("especie"))
 +    comp = _cm_b2.eventos_da_quantidade(E.ler_dado("eventos_composicao")).with_columns(pl.when(pl.col("classe") == "ON").then(pl.lit("ON")).otherwise(pl.lit("PN")).alias("especie"))
@@ -1027,7 +1061,7 @@
 +        if saem:
 +            comp = comp.join(pl.DataFrame(saem, schema={"company_id": pl.String, "data_ex": pl.Date, "classe": pl.String}, orient="row"), on=["company_id", "data_ex", "classe"], how="anti")
      # razão da ESPÉCIE na data: composta por classe; classes PN simultâneas (PNA, PNB) NÃO se multiplicam: usa-se a média das razões compostas das classes com evento na data
-@@ -583,3 +1455,32 @@
+@@ -583,3 +1489,32 @@
  
 -def triagem(emit, ev):
 +LIVRADO = {"livrado_do_documento": pl.String, "livrado_ln_razao": pl.Float64, "livrado_para_leitura": pl.String}
@@ -1061,7 +1095,7 @@
 +
 +def triagem(emit, ev, primeira=False):
      """Valor isolado incompatível com os vizinhos (> x5 de AMBOS, vizinhos concordantes em x2; ou > x50 do único vizinho) é erro de unidade/data da fonte e não é usado.
-@@ -602,3 +1503,9 @@
+@@ -602,3 +1537,9 @@
              rn_b2 = None
 -            if rn is not None and g["tipo_doc"][i] == "FRE":                      # v2.25 (b): B2
 +            if _QUADRO_DESATUALIZADO:          # marketdata (chave VIZINHO_COM_QUADRO_DESATUALIZADO): FRE com quadro 17.1 desatualizado não julga o vizinho
@@ -1072,7 +1106,7 @@
 +                    rn = None
 +            if _cm_b2.B2_REFERENCIA_ANTES_DA_APROVACAO and rn is not None and g["tipo_doc"][i] == "FRE":      # v2.25 (b): B2 (marketdata: com chave)
                  ap = g["data_autorizacao_17_1"][i]
-@@ -621,4 +1528,11 @@
+@@ -621,4 +1562,11 @@
                  flag, ev_tipo = False, "nenhuma"
 -            res.append((cid, esp, g["doc_id"][i], g["versao"][i], g["tipo_doc"][i], flag, ev_tipo, rp, rn))
 -    r = pl.DataFrame(res, schema=["company_id", "especie", "doc_id", "versao", "tipo_doc", "descartado_por_inconsistencia", "evidencia_exclusao", "ln_razao_anterior", "ln_razao_proximo"], orient="row")
@@ -1086,7 +1120,7 @@
 +                     + (list(LIVRADO) if _cm_b2.REAPRESENTACAO_ANTIGA_NAO_CONDENA else []), orient="row", schema_overrides=LIVRADO if _cm_b2.REAPRESENTACAO_ANTIGA_NAO_CONDENA else None,
 +                     infer_schema_length=None)
      out = emit.join(r, on=["company_id", "especie", "doc_id", "versao", "tipo_doc"], how="left").join(e.select("company_id", "especie", "doc_id", "versao", "tipo_doc", "q_normalizada"), on=["company_id", "especie", "doc_id", "versao", "tipo_doc"], how="left")
-@@ -822,2 +1736,18 @@
+@@ -822,2 +1770,18 @@
  
 +_APROV_D35 = {}      # marketdata (D35_QUADRO_DEPOIS_DA_APROVACAO): {(company_id, data_ex): data de aprovação do evento no razão}
 +
@@ -1105,7 +1139,7 @@
 +
 +
  def alinhar_base(emit, ev):
-@@ -863,2 +1793,7 @@
+@@ -863,2 +1827,7 @@
                          base, ref_ef, fator_base = "pos_evento_quadro_17_1_antecipado", dx - __import__("datetime").timedelta(days=1), rz
 +                        # marketdata (leitura da 012653 FRE 34021, chave C6_17_3_DO_RAD): outro evento da espécie com data ex entre a referência do FRE e a data
 +                        # ex deste (desdobramento 5:1 ex 25/03/2014 antes da bonificação ex 26/03) não está no número do FRE: a véspera da data ex o contaria como
@@ -1113,7 +1147,7 @@
 +                        if _cm_b2.C6_17_3_DO_RAD and any(x["data_ref"] < d2 < dx for (d2, r2) in exd.get(chave, []) if r2 and abs(math.log(r2)) > 0.005):
 +                            ref_ef = x["data_ref"]
                          break
-@@ -912,2 +1847,36 @@
+@@ -912,2 +1881,36 @@
                          base, ref_ef = "fre_quadro_17_1_base_anterior_reconciliada", melhor[1]
 +            # marketdata (decisão do pesquisador, cartão de 20/12/2026 02:31 UTC: "Não subtrair"; chave QUADRO_ANTES_DO_FLUXO): o FRE é datado pela entrega, mas o
 +            # quadro 17.1 pode ter sido aprovado antes de um aumento/redução registrado até a entrega. Se o quadro repete a quantidade do documento anterior (0,5%,
@@ -1150,17 +1184,17 @@
 +                            and abs(cum_em(chave, x["data_ref"]) - cum_em(chave, y["data_ref"])) <= 1e-12 and abs(x["emitidas"] / y["emitidas"] - 1) <= 0.005:
 +                        base, ref_ef = "pre_fluxo_quadro_17_1_desatualizado", min(dproj_) - __import__("datetime").timedelta(days=1)
              if x["tipo_doc"] in ("ITR", "DFP") and x["emitidas"] and x["emitidas"] > 0:
-@@ -920,3 +1889,3 @@
+@@ -920,3 +1923,3 @@
                          y = ant[-1]
 -                        d10_ = y.get("_base_v215") in ("fre_quadro_17_1_base_anterior_reconciliada", "pos_evento_quadro_17_1_antecipado_sem_17_3")
 +                        d10_ = y.get("_base_v215") in ("fre_quadro_17_1_base_anterior_reconciliada", "pos_evento_quadro_17_1_antecipado_sem_17_3", "pos_evento_antecipado_pela_quantidade")
                          yref = y["_ref_ef_v215"] if (d10_ or y.get("_base_v215") in ("pos_evento", "pos_fluxo_na_entrega")) else y["data_ref"]
-@@ -958,3 +1927,3 @@
+@@ -958,3 +1961,3 @@
                          # v2.15 (D10): documento anterior corrigido pela D10 entra na base corrigida (referência efetiva e quantidade na base anterior ao evento)
 -                        d10_ = y.get("_base_v215") in ("fre_quadro_17_1_base_anterior_reconciliada", "pos_evento_quadro_17_1_antecipado_sem_17_3")
 +                        d10_ = y.get("_base_v215") in ("fre_quadro_17_1_base_anterior_reconciliada", "pos_evento_quadro_17_1_antecipado_sem_17_3", "pos_evento_antecipado_pela_quantidade")
                          c_y = cum_em(chave, y["_ref_ef_v215"] if d10_ else y["data_ref"])
-@@ -983,5 +1952,32 @@
+@@ -983,5 +1986,32 @@
                      if len(evs_) == 1 and z_["data_ref"] > evs_[0][0] and abs(math.log(y_["emitidas"] / x["emitidas"])) < 0.002 \
 -                            and abs(math.log(z_["emitidas"] / x["emitidas"])) < 0.002 and all(_aut_ok_d41(d_, evs_[0][0]) for d_ in (x, y_, z_)):
 +                            and abs(math.log(z_["emitidas"] / x["emitidas"])) < 0.002 and all(_aut_ok_d41(d_, evs_[0][0]) for d_ in (x, y_, z_)) \
@@ -1194,7 +1228,7 @@
 +                            ln_post = math.log(x["emitidas"] / (y_v * rz))
 +                            break
              linhas.append((cid, esp, x["doc_id"], x["versao"], x["tipo_doc"], base, ref_ef, ln_pre, ln_post, fator_base))
-@@ -1014,2 +2010,240 @@
+@@ -1014,2 +2044,240 @@
  
 +def CHAVES_E5Z():
 +    """fase E, E5z: alguma das três regras da tesouraria conferida pelas vizinhas ligada (a coluna conferencia_tesouraria_vizinhos só existe com elas)."""
@@ -1435,14 +1469,14 @@
 +
 +
  def alinhar_base_tesouraria(tes, emit, ev):
-@@ -1024,4 +2258,4 @@
+@@ -1024,4 +2292,4 @@
          datas_ev[(cid, esp)] = sorted(g["data_ex"].to_list())
 -    base_emit = {(r["company_id"], r["especie"], r["doc_id"], r["versao"]): (r["base_do_documento"], r["data_ref_efetiva"]) for r in
 -                 emit.select("company_id", "especie", "doc_id", "versao", "base_do_documento", "data_ref_efetiva").iter_rows(named=True)}
 +    base_emit = {(r["company_id"], r["especie"], r["doc_id"], r["versao"]): (r["base_do_documento"], r["data_ref_efetiva"], r["fator_para_base_anterior"]) for r in
 +                 emit.select("company_id", "especie", "doc_id", "versao", "base_do_documento", "data_ref_efetiva", "fator_para_base_anterior").iter_rows(named=True)}
      linhas = []
-@@ -1031,7 +2265,26 @@
+@@ -1031,7 +2299,26 @@
          for i, x in enumerate(docs):
 -            base, origem, ref_ef, ln_pre, ln_pos = "sem_evento_no_intervalo", "n.a.", x["data_ref"], None, None
 +            base, origem, ref_ef, ln_pre, ln_pos, fator_tes = "sem_evento_no_intervalo", "n.a.", x["data_ref"], None, None, None
@@ -1471,7 +1505,7 @@
 +                    else:
 +                        base, origem = "pre_evento", "data_do_balanco_sem_prova_nas_emitidas"
                  else:
-@@ -1058,5 +2311,10 @@
+@@ -1058,5 +2345,10 @@
              x["_ref_ef"] = ref_ef
 -            linhas.append((cid, esp, x["doc_id"], x["versao"], x["tipo_doc"], x["data_ref"], base, origem, ref_ef, ln_pre, ln_pos))
 -    r = pl.DataFrame(linhas, schema={"company_id": pl.String, "especie": pl.String, "doc_id": pl.String, "versao": pl.Int64, "tipo_doc": pl.String, "data_ref": pl.Date, "base_tesouraria": pl.String, "origem_base_tesouraria": pl.String, "data_ref_efetiva": pl.Date, "ln_tes_base_pre": pl.Float64, "ln_tes_base_pos": pl.Float64}, orient="row")
@@ -1484,7 +1518,7 @@
 +        out = out.with_columns(pl.when(pl.col("fator_tes_base_anterior").is_not_null()).then(pl.col("tesouraria") / pl.col("fator_tes_base_anterior")).otherwise(pl.col("tesouraria")).alias("tesouraria"))
 +    out = out.drop("fator_tes_base_anterior")
      return out.with_columns(pl.concat_str([pl.when(pl.col("escala_corrigida_x1000")).then(pl.lit("escala_x1000;")).otherwise(pl.lit("")),
-@@ -1202,2 +2460,15 @@
+@@ -1202,2 +2494,15 @@
                         pl.col("Tipo_Classe_Acao_Preferencial").alias("classe_texto"))
 +    import comum as _cm
 +    if _cm.TESOURARIA_POSICAO_MAIS_RECENTE:
@@ -1500,7 +1534,7 @@
 +            tira += [r["_i"] for ix, r in enumerate(rs) if ix not in fica]
 +        t = t.filter(~pl.col("_i").is_in(tira)).drop("_i", "_ini")
      # v2.4: cada ENTREGA (FRE de cada ano) que reporta o exercício é um documento próprio, com sua data. A v2.3 guardava só o FRE mais recente que reportava o exercício
-@@ -1209,2 +2480,9 @@
+@@ -1209,2 +2514,9 @@
          .with_columns(pl.lit("FRE_tesouraria").alias("tipo_doc"))
 +    if _cm.TESOURARIA_POSICAO_MAIS_RECENTE:
 +        # fase E, E5h: a tesouraria de cada versão do FRE do RAD (a vigente na sua entrega), que os dados abertos não guardam; versão já nos dados abertos não repete
@@ -1510,7 +1544,7 @@
 +        E.gravar(rad.filter(pl.col("sem_data")).select("company_id", "especie", "doc_id", "versao", "data_ref", "data_pub"), "acoes_docs_tesouraria_fre_sem_data")
 +        esp = pl.concat([esp, rad.select(esp.columns).cast(esp.schema)], how="vertical_relaxed")
      return esp, por_classe
-@@ -1351,3 +2629,6 @@
+@@ -1351,3 +2663,6 @@
      a = a.sort("company_id", "especie", "delta_informado", "data").with_columns(((pl.col("data").diff().over("company_id", "especie", "delta_informado").dt.total_days().fill_null(9999)) > 400).cum_sum().over("company_id", "especie", "delta_informado").alias("_g"))
 -    a = a.group_by("company_id", "especie", "delta_informado", "_g").agg(pl.col("_delta_vp").first(), pl.col("data").min(), pl.col("entrega").min().alias("data_pub_primeira"), pl.col("quantidade_especie_limitada_pelo_total").any(),
 +    # marketdata (revisão do PR 117, M3; chave FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE): a data mais antiga e a entrega do FRE que a informa (002437: deliberação de
@@ -1518,7 +1552,7 @@
 +    ent_ = pl.col("entrega").sort_by("data", "entrega").first() if _cm_b2.FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE else pl.col("entrega").min()
 +    a = a.group_by("company_id", "especie", "delta_informado", "_g").agg(pl.col("_delta_vp").first(), pl.col("data").min(), ent_.alias("data_pub_primeira"), pl.col("quantidade_especie_limitada_pelo_total").any(),
                                                                          pl.col("ID_Documento").sort_by("entrega").first().alias("doc_id"), pl.col("conflito_entre_fre").any(),
-@@ -1363,2 +2644,9 @@
+@@ -1363,2 +2678,9 @@
          ((pl.col("d_ex") - pl.col("data")).dt.total_days().abs() <= 200), ((pl.col("razao_implicita") / pl.col("r_led")) - 1).abs() < 0.03)
 +    if _cm_b2.FLUXO_TOTAL_APOS_O_EVENTO:
 +        # marketdata (005380, FRE 75517): a bonificação informada no 17.2 com o total de ações depois dela (975.000 ON x 10 = 9.750.000) no lugar das ações novas; a
@@ -1528,7 +1562,7 @@
 +            (pl.col("d_ex") - pl.col("data")).dt.total_days().abs() <= 60, (pl.col("delta_informado") / (pl.col("emitidas") * pl.col("r_led")) - 1).abs() <= 0.005)
 +        m = pl.concat([m, t_.select(m.columns)], how="vertical_relaxed")
      dup = m.sort("_k", (pl.col("d_ex") - pl.col("data")).dt.total_days().abs()).unique("_k", keep="first").select("_k", pl.col("evento_id").alias("evento_duplicado"))
-@@ -1377,2 +2665,194 @@
+@@ -1377,2 +2699,194 @@
      return pl.concat([a.select(r.columns), r.select(r.columns)]).sort("company_id", "especie", "data")
 +
 +
@@ -1723,7 +1757,7 @@
 +    chaves = pl.DataFrame(fora, schema={k: emit.schema[k] for k in kd}) if fora else pl.DataFrame(schema={k: emit.schema[k] for k in kd})
 +    return emit.select(*kd, "especie").join(chaves, on=kd, how="inner").unique()
  
-@@ -1431,7 +2911,55 @@
+@@ -1431,7 +2945,55 @@
      emit0 = emit.join(pre0, on=kd + ["especie"], how="anti")
 -    if _cm_b2.REGRA_A_DUAS_PASSADAS:
 -        fre_fora = triagem(emit0, ev).filter(pl.col("tipo_doc") == "FRE", pl.col("descartado_por_inconsistencia")).select(*kd, "especie")
@@ -1782,28 +1816,28 @@
 +    else:
 +        des = fre_desmentidos(fd_in, kd, ev, itr.select(*kd, "especie", "tesouraria"))
      pre = pl.concat([emit.select(*kd, "especie").join(zt, on=kd, how="inner").with_columns(pl.lit("interna_composicao_total_zero").alias("_ev"), pl.lit(0).alias("_p")),
-@@ -1439,3 +2967,4 @@
+@@ -1439,3 +3001,4 @@
                       er_e.with_columns(pl.lit("posterior_reapresentacao_do_documento").alias("_ev"), pl.lit(2).alias("_p"))] + ([dd_e] if dd_e is not None else [])
 -                    + [imp.with_columns(pl.lit("interna_quantidade_impossivel_contra_fre").alias("_ev"), pl.lit(4).alias("_p"))], how="vertical_relaxed").sort(
 +                    + [imp.with_columns(pl.lit("interna_quantidade_impossivel_contra_fre").alias("_ev"), pl.lit(4).alias("_p")),
 +                       des.with_columns(pl.lit("posterior_fre_desmentido_pelo_itr_dfp_seguinte").alias("_ev"), pl.lit(5).alias("_p"))], how="vertical_relaxed").sort(
          *kd, "especie", "_p").unique(kd + ["especie"], keep="first", maintain_order=True).drop("_p").sort(*kd, "especie")
-@@ -1453,3 +2982,3 @@
+@@ -1453,3 +3016,3 @@
  
 -def cadeia_tesouraria(itr, tes_fre, emit, errata, zt, dup, ev, desc_doc=None):
 +def cadeia_tesouraria(itr, tes_fre, emit, errata, zt, dup, ev, desc_doc=None, corte=None):
      """tesouraria dos documentos recebidos: ITR/DFP (escala do próprio documento) e FRE, sem os documentos/espécies descartados antes da triagem (composição zero, PN duplicada,
-@@ -1463,2 +2992,4 @@
+@@ -1463,2 +3026,4 @@
               else pl.DataFrame(schema={"company_id": pl.String, "doc_id": pl.String, "especie": pl.String})), on=["company_id", "doc_id", "especie"], how="anti").with_columns(pl.when(pl.col("tesouraria") == 0).then(pl.lit("zero_documentado")).when(pl.col("tesouraria") > 0).then(pl.lit("positivo")).otherwise(pl.lit("negativo_inconsistente")).alias("estado_tesouraria")).sort(*ORDEM_DOCS)
 +    if CHAVES_E5Z():
 +        tes = _conferir_tesouraria_pelos_vizinhos(tes, emit, ev, corte)
      tes = alinhar_base_tesouraria(tes, emit, ev)
-@@ -1469,2 +3000,4 @@
+@@ -1469,2 +3034,4 @@
  CAMPOS_ESTADO_E = ["data_pub", "data_ref", "emitidas", "escala_corrigida_x1000", "escala_evidencia", "base_do_documento", "data_ref_efetiva", "descartado_por_inconsistencia", "evidencia_exclusao", "estado_emitidas"]
 +if _cm_b2.REAPRESENTACAO_ANTIGA_NAO_CONDENA:
 +    CAMPOS_ESTADO_E += list(LIVRADO)
  CAMPOS_ESTADO_T = ["data_pub", "tesouraria", "escala_corrigida_x1000", "base_tesouraria", "data_ref_efetiva", "estado_tesouraria"]
-@@ -1507,6 +3040,9 @@
+@@ -1507,6 +3074,9 @@
              continue
 -        dd_a = desc_doc.filter(pl.col("evidencia_disponivel_desde") <= a)
 +        dd_a = descartes_no_corte(desc_doc, a)
@@ -1815,18 +1849,18 @@
 -        ts = cadeia_tesouraria(it, tf_a, em, err, zt, dup, ev, dd_a)
 +        ts = cadeia_tesouraria(it, tf_a, em, err, zt, dup, ev, dd_a, corte=a)
          for r in em.select(CHAVE_E + CAMPOS_ESTADO_E).iter_rows():
-@@ -1545,2 +3081,4 @@
+@@ -1545,2 +3115,4 @@
          ev, led = eventos_especie(E)
 +        if _cm.SERIE_DE_REFERENCIA_PELO_RAZAO:
 +            E.gravar(ev, "eventos_especie")            # marketdata (E5aj): o v2_08 refaz a série de referência com estes eventos
          carregar_datas_fluxos(E)                       # v2.19 (D42)
-@@ -1548,3 +3086,4 @@
+@@ -1548,3 +3120,4 @@
          global _CONV_D225, _EV_D225, _VALOR_CAPITAL_D225
 -        cv = E.ler_dado("conversoes_classe").select("company_id", pl.coalesce("data_vigencia", "primeiro_pregao_novo").alias("d")).drop_nulls()
 +        cv = (E.ler_dado("conversoes_classe") if _cm.QUANTIDADE_IMPOSSIVEL_CONTRA_FRE      # marketdata: só com a regra (a) ligada
 +              else pl.DataFrame(schema={"company_id": pl.String, "data_vigencia": pl.Date, "primeiro_pregao_novo": pl.Date})).select("company_id", pl.coalesce("data_vigencia", "primeiro_pregao_novo").alias("d")).drop_nulls()
          _CONV_D225 = {}
-@@ -1555,11 +3094,17 @@
+@@ -1555,11 +3128,17 @@
              _EV_D225.setdefault((r_["company_id"], r_["especie"]), []).append((r_["data_ex"], r_["razao"]))
 +        global _APROV_D35
 +        _APROV_D35 = {}
@@ -1850,7 +1884,7 @@
 +            raise SystemExit(f"leituras_curadas: linha sem a leitura correspondente nos documentos: {sobra_}")
 +        _SO_A_EMISSAO.difference_update({x_ for x_ in _SO_A_EMISSAO if any(k_[:2] == x_[:2] for k_ in lc_)})   # a leitura corrigida já não é só a emissão nova (021636 FRE 11417)
          itr_bruto = itr
-@@ -1602,6 +3147,22 @@
+@@ -1602,6 +3181,22 @@
          itr, emit, errata, zt, dup, pre = cadeia(itr_bruto, fre, ev, led, reg_arq, qc, com_pn, itr_arb if adotar else None, desc_doc=desc_doc)
 +        if sobra_ := descartes_sem_documento(emit):
 +            raise SystemExit(f"descartes_curados: linha sem a leitura correspondente nos documentos: {sobra_}")
@@ -1876,7 +1910,10 @@
 +        if _cm.DISTRIBUICAO_NO_RAD:                                     # revisão do PR 128 (M1): versões do RAD tiradas pela distribuição, com a prova
 +            E.gravar(_tabela_distribuicao_rad(), "acoes_docs_fre_rad_distribuicao")
          print("v2.25 (a) quantidade impossível contra o FRE:", len(_IMPOSSIVEIS_D225), "| (d) versões do RAD:", _versoes_rad(E)[2]["decisao"].value_counts().to_dicts() if _versoes_rad(E)[2].height else 0)
-@@ -1639,2 +3200,15 @@
+@@ -1637,4 +3232,18 @@
+         tes_fre, tes_cls = tesouraria_fre(E)
++        tes_fre = dividir_tesouraria_fre(tes_fre, tesouraria_fre_curada(E))
+         prim_fre = ix_fre.select("company_id", "doc_id", "pub_primeira_fre", "dt_refer").unique(["company_id", "doc_id"])
          tes_fre = tes_fre.join(prim_fre, on=["company_id", "doc_id"], how="left")
 +        if _cm.TESOURARIA_POSICAO_MAIS_RECENTE:          # fase E, E5h: versão do RAD fora do índice dos dados abertos vale desde a própria entrega
 +            tes_fre = tes_fre.with_columns(pl.coalesce(pl.col("pub_primeira_fre").cast(pl.Date), pl.col("data_pub")).alias("pub_primeira_fre"))
@@ -1892,7 +1929,7 @@
 +            E.gravar(tes_leitura, "acoes_docs_tesouraria_fre_para_leitura")
 +            print("fase E (E5i): posições de tesouraria do FRE para leitura:", tes_leitura["causa_leitura"].value_counts().sort("causa_leitura").to_dicts() if tes_leitura.height else 0)
          tes = cadeia_tesouraria(itr, tes_fre, emit, errata, zt, dup, ev, desc_doc)
-@@ -1648,2 +3222,13 @@
+@@ -1648,2 +3257,13 @@
              est_e, est_t, tabela = estados_contemporaneos(itr_bruto, fre, tes_fre, ev, led, reg_arq, qc, com_pn, cortes, desc_doc)
 +            if _cm.FRE_DESMENTIDO_PELO_SEGUINTE:                         # revisão do PR 117 (N4): FRE que só a principal tira, por companhia refeita em cada corte
 +                E.gravar(pl.DataFrame(_SO_PRINCIPAL, schema={"company_id": pl.String, "corte": pl.Date, "doc_id": pl.String, "versao": pl.Int64}).sort(
@@ -1906,7 +1943,7 @@
 +                print("triagem: documentos livrados do balanço antigo reapresentado:", liv_.select("company_id", "especie", "doc_id", "versao").n_unique(), "| para leitura:",
 +                      liv_.filter(pl.col("livrado_para_leitura").is_not_null()).select("company_id", "especie", "doc_id", "versao").n_unique())
              # v2.14 (T4): entradas da cadeia, para o teste de truncamento recalcular com os documentos publicados até cada corte
-@@ -1663,6 +3248,38 @@
+@@ -1663,6 +3283,38 @@
          cl = E.ler_v2("fre_capital_classe")
 +        certos_ = {}
 +        if _cm.CLASSES_DO_CAPITAL_EMITIDO:

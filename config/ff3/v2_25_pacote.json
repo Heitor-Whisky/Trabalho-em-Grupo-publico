@@ -104,6 +104,7 @@
  "descartes_curados": "versionado/insumos/ff3/descartes_curados_2_25.csv",
  "quantidades_curadas": "versionado/insumos/ff3/quantidades_curadas_2_25.csv",
  "leituras_curadas": "versionado/insumos/ff3/leituras_curadas_2_25.csv",
+ "tesouraria_fre_curada": "versionado/insumos/ff3/tesouraria_fre_curada_2_25.csv",
  "eventos_sem_quantidade": "versionado/insumos/ff3/eventos_sem_quantidade_2_25.csv",
  "cancelamentos_curados": "versionado/insumos/ff3/cancelamentos_curados_2_25.csv",
  "documentos_extra": "C:/motor_execucoes/ff3_documentos_extra_20261220"

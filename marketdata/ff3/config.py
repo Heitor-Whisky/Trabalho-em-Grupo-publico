@@ -166,6 +166,8 @@ class Config:
             out["fluxos_curados"] = str(self.do_projeto(d["fluxos_curados"]))
         if d.get("descartes_curados"):     # leituras de documento provadamente erradas, com a data da prova: curado e versionado no checkout
             out["descartes_curados"] = str(self.do_projeto(d["descartes_curados"]))
+        if d.get("tesouraria_fre_curada"):   # tesouraria do FRE que soma ON e PN na linha das ON, dividida pelo próprio documento: curado e versionado no checkout
+            out["tesouraria_fre_curada"] = str(self.do_projeto(d["tesouraria_fre_curada"]))
         if d.get("leituras_curadas"):      # leituras de documento corrigidas pela quantidade provada, com a data da prova: curado e versionado no checkout
             out["leituras_curadas"] = str(self.do_projeto(d["leituras_curadas"]))
         if d.get("quantidades_curadas"):   # total de ações escrito em ata, proposta ou aviso, quando não há FRE nem ITR/DFP da época: curado e versionado no checkout

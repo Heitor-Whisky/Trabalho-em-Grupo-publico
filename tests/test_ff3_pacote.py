@@ -2249,6 +2249,28 @@ def test_leituras_curadas_da_2_25():
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["nota"])
 
 
+def test_tesouraria_fre_curada_da_2_25(tmp_path, monkeypatch):
+    """Tesouraria do FRE que soma ON e PN na linha das ON: a divisão do próprio documento fecha a soma e entra em cada espécie; a data sem divisão sai; a 2.24 não lê."""
+    v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
+    assert "tesouraria_fre_curada" not in v24
+    linhas = list(csv.DictReader((ROOT / v25["tesouraria_fre_curada"]).read_text("utf8").splitlines()))
+    assert len({r["caso"] for r in linhas}) == len({(r["doc_id"], r["data_ref"]) for r in linhas}) == len(linhas) == 18
+    for r in linhas:
+        assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and r["trecho_literal"] and r["nota"] and date.fromisoformat(r["data_ref"])
+        assert bool(r["on_certa"]) == bool(r["pn_certa"]) and (not r["on_certa"] or int(r["on_certa"]) + int(r["pn_certa"]) == int(r["on_lida"])), r["caso"]
+    m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
+    D = date
+    df = pl.DataFrame({"company_id": ["A", "A", "A", "B"], "doc_id": ["1", "1", "1", "1"], "especie": ["ON", "PN", "ON", "ON"],
+                       "data_ref": [D(2010, 12, 31), D(2010, 12, 31), D(2009, 12, 31), D(2010, 12, 31)], "tesouraria": [30.0, 0.0, 20.0, 30.0]})
+    assert m.dividir_tesouraria_fre(df, {}).equals(df)
+    tc = {("A", "1", "2010-12-31"): (30.0, 10.0, 20.0), ("A", "1", "2009-12-31"): (20.0, None, None)}
+    assert m.dividir_tesouraria_fre(df, tc).select("company_id", "especie", "tesouraria").rows() == [("A", "ON", 10.0), ("A", "PN", 20.0), ("B", "ON", 30.0)]
+    with pytest.raises(SystemExit, match="já não traz"):
+        m.dividir_tesouraria_fre(df, {("A", "1", "2010-12-31"): (31.0, 10.0, 21.0)})
+    with pytest.raises(SystemExit, match="sem a leitura"):
+        m.dividir_tesouraria_fre(df, {**tc, ("C", "9", "2010-12-31"): (3.0, 1.0, 2.0)})
+
+
 def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
     """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 020710, a 021148, a 022799, a 026069 e as lidas em 22/12/2026 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))

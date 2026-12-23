@@ -1335,6 +1335,40 @@ def corrigir_leituras(df, lc, feitas):
     return df.with_columns(pl.Series("emitidas", q, dtype=df.schema["emitidas"]))
 
 
+def tesouraria_fre_curada(E):
+    """marketdata (chave "tesouraria_fre_curada"): a movimentação da tesouraria do FRE traz numa linha só, a das ON, a soma das ON e das PN, e o quadro dos valores
+    mantidos do mesmo documento traz cada espécie: {(company_id, doc_id, data_ref): (ON lida, ON certa, PN certa)}. Data sem a divisão no documento: certas None."""
+    from comum import TESOURARIA_FRE_CURADA as _TC
+    if _TC is None:
+        return {}
+    n = lambda v: float(v) if v else None
+    return {(r["company_id"], r["doc_id"], r["data_ref"]): (float(r["on_lida"]), n(r["on_certa"]), n(r["pn_certa"])) for r in E.ler_csv(_TC, infer_schema_length=0).iter_rows(named=True)}
+
+
+def dividir_tesouraria_fre(df, tc):
+    """Troca em df (posições de tesouraria do FRE por espécie) a linha das ON que soma as duas espécies por uma linha de cada espécie; a data cuja divisão o documento não
+    traz sai. A ON lida tem de ser a do arquivo e a PN não pode ter linha positiva própria; posição dividida que falte nos documentos interrompe a rodada."""
+    if not tc:
+        return df
+    linhas, feitas = [], set()
+    pn_ = {(r["company_id"], str(r["doc_id"]), str(r["data_ref"])) for r in df.iter_rows(named=True) if r["especie"] == "PN" and (r["tesouraria"] or 0) > 0}
+    for r in df.iter_rows(named=True):
+        k = (r["company_id"], str(r["doc_id"]), str(r["data_ref"]))
+        if k not in tc:
+            linhas.append(r)
+            continue
+        lida, on, pn = tc[k]
+        if k in pn_ or (r["especie"] == "ON" and r["tesouraria"] != lida):
+            raise SystemExit(f"tesouraria_fre_curada: {k} já não traz {lida:.0f} só nas ON; a rodada para.")
+        if r["especie"] == "ON":
+            feitas.add(k)
+            if on is not None:
+                linhas += [{**r, "tesouraria": on}, {**r, "especie": "PN", "tesouraria": pn}]
+    if sobra := sorted(k for k, v in tc.items() if v[1] is not None and k not in feitas):
+        raise SystemExit(f"tesouraria_fre_curada: posição sem a leitura correspondente nos documentos: {sobra}")
+    return pl.DataFrame(linhas, schema=df.schema)
+
+
 def eventos_especie(E):
     led = E.ler_dado("eventos_ledger")
     comp = _cm_b2.eventos_da_quantidade(E.ler_dado("eventos_composicao")).with_columns(pl.when(pl.col("classe") == "ON").then(pl.lit("ON")).otherwise(pl.lit("PN")).alias("especie"))
@@ -3196,6 +3230,7 @@ def main():
         E.gravar(ipe, "ipe_divulgacoes_capital")
         print("índice do FRE:", ix_fre.height, "entregas;", ix_fre.select(pl.struct("company_id", "dt_refer").n_unique()).item(), "referências | IPE sobre capital:", ipe.height, "documentos")
         tes_fre, tes_cls = tesouraria_fre(E)
+        tes_fre = dividir_tesouraria_fre(tes_fre, tesouraria_fre_curada(E))
         prim_fre = ix_fre.select("company_id", "doc_id", "pub_primeira_fre", "dt_refer").unique(["company_id", "doc_id"])
         tes_fre = tes_fre.join(prim_fre, on=["company_id", "doc_id"], how="left")
         if _cm.TESOURARIA_POSICAO_MAIS_RECENTE:          # fase E, E5h: versão do RAD fora do índice dos dados abertos vale desde a própria entrega
