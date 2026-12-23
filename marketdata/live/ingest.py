@@ -131,9 +131,17 @@ def changed_components(old: dict, new: dict) -> dict:
     return {name: rule for name, rule in new["components"].items() if rule != old["components"].get(name) and rule.get("names")}
 
 
-def component_rows(paths: list, rules: dict) -> pl.DataFrame:
-    """Released rows that a component rule reads, with the filter of prepare() (no equity column of the DMPL), one per canonical_id: the same projection as
-    AdvancedResearch.prepare for these rules."""
+def changed_projection(old: dict, new: dict) -> list:
+    """The lines that the balance readings turned on by ``new`` (balance_evidence) need and ``old`` did not project: [(statements, prefix)]."""
+    from marketdata.analytics.balance_evidence import projection
+
+    before = projection(old)
+    return [p for p in projection(new) if p not in before]
+
+
+def component_rows(paths: list, rules: dict, lines=()) -> pl.DataFrame:
+    """Released rows that a component rule reads (and the ``lines`` of ``changed_projection``), with the filter of prepare() (no equity column of the DMPL), one per
+    canonical_id: the same projection as AdvancedResearch.prepare for these rules."""
     from marketdata.analytics.account_labels import enabled, normalized_label, normalized_label_expression
     from marketdata.services.quarterly_research import document_key_expr
 
@@ -148,6 +156,9 @@ def component_rows(paths: list, rules: dict) -> pl.DataFrame:
         if rule.get("prefix"):
             term &= pl.col("account_code").str.starts_with(rule["prefix"])
         predicate |= term
+    for statements, prefix in lines:
+        code = pl.col("account_code")
+        predicate |= pl.col("statement_type").is_in(list(statements)) & ((code == prefix) | code.str.starts_with(prefix + "."))
     parts = [pl.scan_parquet(p).filter(predicate & pl.col("equity_column").fill_null("").eq("")).with_columns(pl.col("document_id").cast(pl.String), document_key_expr()).collect() for p in paths]
     rows = pl.concat(parts, how="diagonal_relaxed")
     if rows.unique(["canonical_id", "analytic_value", "quality_status"]).height != rows["canonical_id"].n_unique():

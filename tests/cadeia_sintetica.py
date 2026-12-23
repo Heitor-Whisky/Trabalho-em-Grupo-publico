@@ -292,7 +292,7 @@ def b3_series(prices: Path, path: Path, cash: dict = None, breaks: dict = None, 
 def installments(path: Path = None, **change) -> pl.DataFrame:
     """A tabela das parcelas iguais da B3 (vazia sem ``change``), gravada em ``path``."""
     row = dict(company_id=COMPANIES[0], typeStock=extract_share_class(TICKERS[COMPANIES[0]]), corporateAction="DIVIDENDO", lastDatePriorEx="09/08/2021", valueCash="1",
-               quotedPerShares="1", dateApproval="01/08/2021", n="2", conta="2", prova="documento") | change
+               quotedPerShares="1", dateApproval="01/08/2021", n="2", conta="2", prova="documento", total_data="2") | change
     table = pl.DataFrame([row]) if change else pl.DataFrame([row]).clear()
     if path is not None:
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -170,24 +170,34 @@ def test_a_serie_sem_as_parcelas_iguais_para_a_etapa(market):
     series = mundo.b3_series(prices, root / "parcelas.parquet", {(B, "2021-08-10"): .12})
     paid = pl.read_parquet(series).filter(pl.col("cash_per_share") > 0)
     value, company = paid["cash_per_share"].item(), dict(company_id=B, typeStock=paid["share_type"].item(), lastDatePriorEx="09/08/2021")
-    half, whole = (f"{v:.10f}".replace(".", ",") for v in (value / 2 - 1e-9, value))
-    assert retornos.load_bars([series], mundo.installments(**company, valueCash=half)).height  # as duas parcelas estão somadas
+    table = lambda total, **change: mundo.installments(**company, total_data=repr(total), **change)
+    assert retornos.load_bars([series], table(value)).height  # tudo o que a data paga está na série
     for prova in ("pendente", "yahoo_uma"):
-        assert retornos.load_bars([series], mundo.installments(**company, valueCash=whole, prova=prova)).height
+        assert retornos.load_bars([series], table(2 * value, prova=prova)).height
+    # a parcela que falta vale menos que o outro provento do dia: só o total da data a vê
+    small = f"{value / 10:.10f}".replace(".", ",")
     with pytest.raises(SystemExit, match="parcelas iguais"):
-        retornos.load_bars([series], mundo.installments(**company, valueCash=whole))
+        retornos.load_bars([series], table(1.1 * value, valueCash=small))
 
 
 def test_as_linhas_do_cenario_das_saidas_saem_com_prova():
     rows = lambda *keys: pl.DataFrame([dict(scenario=s, company_id=k, formation_date=d) for k, d in keys for s in ("deslistagem_menos_30", "deslistagem_menos_100")]
                                       + [dict(scenario="e10_limite_inferior", company_id="X", formation_date="2020-03-31")])
+    delta = lambda *keys: pl.DataFrame(keys, schema={"company_id": pl.String, "formation_date": pl.String, "correction_type": pl.String}, orient="row")
     audited = pl.DataFrame({"company_id": [A, B, C], "formation_date": [date(2021, 3, 31)] * 3, "return_status_3m": ["adjustment_break_in_window", "ok", "adjusted_close_missing_at_endpoint"]})
-    none = pl.DataFrame({"company_id": [], "formation_date": []}, schema={"company_id": pl.String, "formation_date": pl.String})
-    out = retornos.exit_rows(rows((A, "2021-03-31"), (C, "2021-03-31")), rows((A, "2021-09-30"), (C, "2021-03-31")), audited, none)
+    out = retornos.exit_rows(rows((A, "2021-03-31"), (C, "2021-03-31")), rows((A, "2021-09-30"), (C, "2021-03-31")), audited, delta())
     assert out == {"saem": [[A, "2021-03-31"]], "entram": [[A, "2021-09-30"]], "sem_prova": []}
-    assert retornos.exit_rows(rows((C, "2021-03-31")), rows(), audited, none)["sem_prova"] == [[C, "2021-03-31"]]
-    assert retornos.exit_rows(rows(), rows((B, "2021-03-31")), audited, none)["sem_prova"] == [[B, "2021-03-31"]]
-    assert retornos.exit_rows(rows((C, "2021-03-31")), None, audited, pl.DataFrame({"company_id": [C], "formation_date": ["2021-03-31"]}))["sem_prova"] == []
+    unproven = lambda before, after, *keys: retornos.exit_rows(before, after, audited, delta(*keys))["sem_prova"]
+    gone, one = rows((C, "2021-03-31")), [[C, "2021-03-31"]]
+    # sai: só com retorno novo na própria janela ou numa posterior
+    assert unproven(gone, rows()) == unproven(gone, rows(), (C, "2014-03-31", "b3_series")) == unproven(gone, rows(), (C, "2021-06-30", "suspend")) == one
+    assert unproven(gone, rows(), (C, "2021-03-31", "b3_series")) == unproven(gone, rows(), (C, "2021-06-30", "b3_series")) == []
+    # entra: só com suspensão na própria janela ou numa anterior, ou depois de uma linha que saiu com prova
+    assert unproven(rows(), gone) == unproven(rows(), gone, (C, "2021-03-31", "b3_series")) == unproven(rows(), gone, (C, "2021-06-30", "suspend")) == one
+    assert unproven(rows(), gone, (C, "2020-12-31", "suspend")) == []
+    assert unproven(rows((A, "2021-03-31")), rows((A, "2020-12-31"))) == [[A, "2020-12-31"]]
+    with pytest.raises(SystemExit, match="linhas adicionais"):
+        retornos.exit_rows(gone, None, audited, delta())
 
 
 def test_o_registro_substitui_a_suspensao_e_para_em_qualquer_outra_correcao(market):

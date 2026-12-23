@@ -278,6 +278,17 @@ def test_a_changed_component_brings_its_released_rows_only_for_documents_the_can
     assert added["canonical_id"].to_list() == ["a"] and added["reference_date"].to_list() == ["2026-06-29"]  # document 2 is not in the candidates; their metadata wins
 
 
+def test_a_balance_reading_turned_on_brings_the_lines_of_its_proof(tmp_path):
+    policy = {"cash_from_cash_flow": {"enabled": True}}
+    lines = ingest.changed_projection({}, policy)
+    assert ingest.changed_projection(policy, policy) == [] == ingest.changed_projection({}, {"cash_from_cash_flow": {"enabled": False}})
+    rows = [("a", "DFC_MI", "6.05.02"), ("b", "BPA", "1.01.02.01"), ("c", "BPA", "1.01.03"), ("d", "DFC_MI", "6.05.01"), ("e", "BPP", "2.01")]
+    path = tmp_path / "released.parquet"
+    pl.DataFrame([{"canonical_id": i, "statement_type": s, "account_code": c, "account_name": "x", "document_id": "1", "company_id": "A", "document_type": "ITR", "reference_date": "2026-06-30",
+                   "filing_version": 1, "equity_column": None, "analytic_value": 1.0, "quality_status": "ok"} for i, s, c in rows], schema_overrides={"equity_column": pl.String}).write_parquet(path)
+    assert sorted(ingest.component_rows([path], {}, lines)["canonical_id"]) == ["a", "b"]
+
+
 def test_the_new_dictionary_differs_from_v10d_only_in_the_dfc_rule():
     root = Path(__file__).resolve().parents[1]
     old = json.loads((root / update.CURRENT_DICTIONARY).read_text("utf8"))

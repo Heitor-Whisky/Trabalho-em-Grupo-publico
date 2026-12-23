@@ -896,14 +896,15 @@ def _dictionary_rows(run: Run, table: dict, cut: list, inputs: Path, cut_inputs:
     projected with the v10d dictionary, so a line it did not read is not there; old rows stay first and unchanged (ingest.append)."""
     from marketdata.live import ingest
 
-    changed = ingest.changed_components(json.loads((run.root / CURRENT_DICTIONARY).read_text("utf8")), json.loads(dictionary.read_text("utf8")))
-    receipt = {"componentes": sorted(changed), "linhas": {}}
-    if not changed:
+    old, new = (json.loads(p.read_text("utf8")) for p in (run.root / CURRENT_DICTIONARY, dictionary))
+    changed, lines = ingest.changed_components(old, new), ingest.changed_projection(old, new)
+    receipt = {"componentes": sorted(changed), "linhas": {}} | ({"leituras_do_balanco": sorted({prefix for _, prefix in lines})} if lines else {})
+    if not changed and not lines:
         return receipt
     paths = released_paths(run.root)
     if len(paths) != RELEASED_FILES:
         raise ValueError(f"accounting_released: {len(paths)} arquivos, esperados {RELEASED_FILES}")
-    rows = ingest.component_rows(paths, changed)
+    rows = ingest.component_rows(paths, changed, lines)
     receipt["liberadas"] = rows.height
     for variant, suffix in VARIANTS.items():
         name = f"current_candidate_accounts_v17{suffix}.parquet"
