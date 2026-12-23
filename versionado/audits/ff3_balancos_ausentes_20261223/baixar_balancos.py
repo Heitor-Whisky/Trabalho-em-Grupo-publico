@@ -1,16 +1,19 @@
 """Baixa do RAD da CVM os ITR/DFP de uma lista fechada e guarda só o quadro da composição do capital de cada um (chave "documentos_extra" da FF3).
 
-    python -I baixar_balancos.py --lista baixar_todos_afetados.csv --sha256-lista <sha256> --saida C:/motor_execucoes/ff3_documentos_extra_20261223
+    python -I baixar_balancos.py --lista lista_7687.csv --sha256-lista <sha256> --saida C:/motor_execucoes/ff3_documentos_extra_20261223
 
 O pacote da CVM (uns 6 MB) fica só na memória. Em <saida>/docs entra um zip pequeno, <código>_<entrega>_<ITR|DFP>_<ID>.zip, com os XML que o e02 lê:
 ComposicaoCapital* e FormularioDemonstracaoFinanceira* (ou, no formato de um XML só, o XML inteiro). <saida>/manifesto.csv registra, por documento, o sha256 do
-pacote original, o do zip guardado e a situação. Pode ser interrompido e retomado: o que já está no manifesto como "ok" não é pedido de novo. Nada é apagado."""
+pacote original, o do zip guardado e a situação. O documento em que a companhia, o tipo ou a data do XML não são os da lista fica como "divergente" em
+<saida>/divergentes, que a cadeia não lê. Pode ser interrompido e retomado: o que já está no manifesto como "ok" não é pedido de novo. Sai com erro enquanto
+restar documento sem baixar. Nada é apagado."""
 import argparse
 import csv
 import hashlib
 import io
 import re
 import shutil
+import sys
 import threading
 import time
 import urllib.request
@@ -19,7 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 URL = "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={}"
-CAMPOS = ["doc_id", "company_id", "tipo_doc", "versao", "data_ref", "entrega", "situacao", "tentativas", "bytes_pacote", "sha256_pacote", "arquivo", "sha256_arquivo"]
+CAMPOS = ["doc_id", "company_id", "tipo_doc", "versao", "data_ref", "entrega", "situacao", "divergencia", "tentativas", "bytes_pacote", "sha256_pacote", "arquivo", "sha256_arquivo"]
 GUARDAR = re.compile(r"(ComposicaoCapital.*|FormularioDemonstracaoFinanceira.*|\d{6}(ITR|DFP)\d{2}-\d{2}-\d{4}v\d+)\.xml", re.IGNORECASE)
 LIVRE_MINIMO = 8 * 1024 ** 3
 LIMITE = 400 * 1024 ** 2
@@ -40,23 +43,39 @@ def xmls(conteudo, nivel=0):
 
 
 def compactar(arquivos):
-    """Zip com data fixa: os mesmos XML dão sempre o mesmo sha256."""
+    """Zip sem compressão e com data fixa: os mesmos XML dão o mesmo sha256 em qualquer máquina (o DEFLATE muda com a versão da zlib)."""
     memoria = io.BytesIO()
-    with zipfile.ZipFile(memoria, "w", zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(memoria, "w", zipfile.ZIP_STORED) as z:
         for nome, conteudo in arquivos:
-            z.writestr(zipfile.ZipInfo(nome, (1980, 1, 1, 0, 0, 0)), conteudo, zipfile.ZIP_DEFLATED)
+            z.writestr(zipfile.ZipInfo(nome, (1980, 1, 1, 0, 0, 0)), conteudo, zipfile.ZIP_STORED)
     return memoria.getvalue()
 
 
-def tem_quadro(arquivos):
+def abertos(arquivos):
+    """Os XML de arquivos, com os do .itr/.dfp de dentro."""
     for nome, conteudo in arquivos:
         if conteudo[:2] == b"PK":
             with zipfile.ZipFile(io.BytesIO(conteudo)) as z:
-                if tem_quadro([(n, z.read(n)) for n in z.namelist()]):
-                    return True
-        elif re.search(rb"<QuantidadeAcaoOrdinariaCapitalIntegralizado>|<CaptalIntegralizado>", conteudo):
-            return True
-    return False
+                yield from [(n, z.read(n)) for n in z.namelist()]
+        else:
+            yield nome, conteudo
+
+
+def tem_quadro(arquivos):
+    return any(re.search(rb"<QuantidadeAcaoOrdinariaCapitalIntegralizado>|<CaptalIntegralizado>", c) for _, c in abertos(arquivos))
+
+
+def divergencias(arquivos, linha):
+    """O que o formulário do pacote diz diferente da lista: companhia, tipo e data de referência. Campo que nenhum formulário traz também conta."""
+    lidos = {"company_id": set(), "tipo_doc": set(), "data_ref": set()}
+    for nome, conteudo in abertos(arquivos):
+        if m := re.fullmatch(r"FormularioDemonstracaoFinanceira(ITR|DFP)\.xml", nome):
+            lidos["tipo_doc"].add(m.group(1))
+            if c := re.search(rb"<CodigoCvm>([\d-]+)</CodigoCvm>", conteudo):
+                lidos["company_id"].add("BR_CVM_" + c.group(1).decode().replace("-", "").zfill(6))
+            if (d := re.search(rb"<DataReferenciaDocumento>(\d{4}-\d{2}-\d{2})", conteudo)) and not d.group(1).startswith(b"0001"):
+                lidos["data_ref"].add(d.group(1).decode())
+    return ";".join(f"{k}={'|'.join(sorted(v)) or 'ausente'}" for k, v in lidos.items() if v != {linha[k]})
 
 
 def pedir(doc_id):
@@ -77,14 +96,17 @@ def baixar(linha, docs, tentativas, pedir=pedir, dormir=time.sleep):
             if n < tentativas:
                 dormir(5 * n)
             continue
-        registro["situacao"] = "ok" if tem_quadro(arquivos) else "sem_composicao"
+        registro["divergencia"] = divergencias(arquivos, linha)
+        registro["situacao"] = "sem_composicao" if not tem_quadro(arquivos) else "divergente" if registro["divergencia"] else "ok"
         if arquivos:
             conteudo = compactar(arquivos)
             nome = f"{linha['company_id'][-6:]}_{linha['entrega']}_{linha['tipo_doc']}_{linha['doc_id']}.zip"
-            parcial = docs / (nome + ".parcial")
+            pasta = docs.parent / "divergentes" if registro["situacao"] == "divergente" else docs
+            pasta.mkdir(exist_ok=True)
+            parcial = pasta / (nome + ".parcial")
             parcial.write_bytes(conteudo)
-            parcial.replace(docs / nome)
-            registro.update(arquivo="docs/" + nome, sha256_arquivo=hashlib.sha256(conteudo).hexdigest())
+            parcial.replace(pasta / nome)
+            registro.update(arquivo=f"{pasta.name}/{nome}", sha256_arquivo=hashlib.sha256(conteudo).hexdigest())
         return registro
     return registro
 
@@ -116,7 +138,7 @@ def main():
     feitos = set()
     if manifesto.exists():
         with open(manifesto, encoding="utf-8", newline="") as f:
-            feitos = {r["doc_id"] for r in csv.DictReader(f) if r["situacao"] in ("ok", "sem_composicao")}
+            feitos = {r["doc_id"] for r in csv.DictReader(f) if r["situacao"] in ("ok", "sem_composicao", "divergente")}
     else:
         with open(manifesto, "w", encoding="utf-8", newline="") as f:
             csv.DictWriter(f, CAMPOS, lineterminator="\n").writeheader()
@@ -143,8 +165,10 @@ def main():
 
     with ThreadPoolExecutor(a.paralelo) as ex:
         list(ex.map(um, faltam))
-    print(f"fim: {conta}", flush=True)
+    restam = len(faltam) - sum(n for k, n in conta.items() if k != "falhou")
+    print(f"fim: {conta} | restam {restam}", flush=True)
+    return 1 if restam else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

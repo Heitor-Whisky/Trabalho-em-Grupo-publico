@@ -29,16 +29,19 @@ def _zip(arquivos):
     return b.getvalue()
 
 
-def _pacote(com_quadro=True):
+FORMULARIO = (b"<F><CodigoCvm>00621-1</CodigoCvm><DataReferenciaDocumento>2014-12-31T00:00:00</DataReferenciaDocumento></F>")
+
+
+def _pacote(com_quadro=True, formulario=FORMULARIO):
     dentro = [("InfoFinaDFin.xml", b"x" * 1000)] + ([("ComposicaoCapitalSocialDemonstracaoFinanceiraNegocios.xml", COMPOSICAO)] if com_quadro else [])
-    return _zip([("FormularioDemonstracaoFinanceiraDFP.xml", b"<F/>"), ("relatorio.pdf", b"%PDF"), ("006211.dfp", _zip(dentro))])
+    return _zip([("FormularioDemonstracaoFinanceiraDFP.xml", formulario), ("relatorio.pdf", b"%PDF"), ("006211.dfp", _zip(dentro))])
 
 
 def test_guarda_so_o_quadro_e_registra_o_pacote(tmp_path):
     c, pacote = _coletor(), _pacote()
-    r = c.baixar(LINHA, tmp_path, 1, pedir=lambda _: pacote)
+    r = c.baixar(LINHA, tmp_path / "docs", 1, pedir=lambda _: pacote)
     assert r["situacao"] == "ok" and r["sha256_pacote"] == hashlib.sha256(pacote).hexdigest() and r["arquivo"] == "docs/006211_2015-03-10_DFP_44877.zip"
-    guardado = (tmp_path / "006211_2015-03-10_DFP_44877.zip").read_bytes()
+    guardado = (tmp_path / "docs/006211_2015-03-10_DFP_44877.zip").read_bytes()
     assert hashlib.sha256(guardado).hexdigest() == r["sha256_arquivo"]
     with zipfile.ZipFile(io.BytesIO(guardado)) as z:
         assert z.namelist() == ["006211.dfp", "FormularioDemonstracaoFinanceiraDFP.xml"]
@@ -53,6 +56,20 @@ def test_falha_tenta_de_novo_e_quadro_ausente_fica_marcado(tmp_path):
     r = c.baixar(LINHA, tmp_path, 1, pedir=lambda _: b"nada")
     assert r["situacao"] == "falhou: BadZipFile" and not r["arquivo"]
     assert c.baixar(LINHA, tmp_path, 1, pedir=lambda _: _pacote(False))["situacao"] == "sem_composicao"
+
+
+def test_documento_de_outra_companhia_fica_fora_da_pasta_lida(tmp_path):
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    r = _coletor().baixar(LINHA, docs, 1, pedir=lambda _: _pacote(formulario=FORMULARIO.replace(b"00621-1", b"00622-0")))
+    assert (r["situacao"], r["divergencia"]) == ("divergente", "company_id=BR_CVM_006220")
+    assert r["arquivo"] == "divergentes/006211_2015-03-10_DFP_44877.zip" and (tmp_path / r["arquivo"]).exists() and not list(docs.iterdir())
+
+
+def test_zip_guardado_nao_depende_da_zlib(tmp_path):
+    c = _coletor()
+    with zipfile.ZipFile(io.BytesIO(c.compactar(c.xmls(_pacote())))) as z:
+        assert all(i.compress_type == zipfile.ZIP_STORED for i in z.infolist())
 
 
 def test_lista_autorizada():

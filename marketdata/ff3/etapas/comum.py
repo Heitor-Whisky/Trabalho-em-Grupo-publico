@@ -143,7 +143,10 @@ EVENTOS_SEM_QUANTIDADE = Path(_CAM["eventos_sem_quantidade"]) if _CAM.get("event
 CANCELAMENTOS_CURADOS = Path(_CAM["cancelamentos_curados"]) if _CAM.get("cancelamentos_curados") else None
 # fase E (E5t/E5u, cartão do pesquisador de 20/12/2026, "Só os 10 das linhas NA"): ITR/DFP baixados do RAD para posições de tesouraria sem composição nos dados abertos
 # (antes de 2020) ficam em pasta própria, fora das fontes do FF3; o e02 os lê como os zips arquivados de fontes/recuperacoes_*/**/docs. Pode haver mais de uma. Sem a chave, nenhuma
-DOCUMENTOS_EXTRA = [Path(p) for p in _CAM.get("documentos_extra") or []]
+_DX = _CAM.get("documentos_extra") or []
+if not isinstance(_DX, list):      # um texto viraria uma pasta por letra
+    raise TypeError("documentos_extra: esperada uma lista de pastas")
+DOCUMENTOS_EXTRA = [Path(p) for p in _DX]
 # marketdata: as regras da 2.25 ficam atrás de chaves com nome, todas explícitas na configuração ("regras"; ver marketdata/ff3/config.py). Com todas
 # desligadas, a cadeia é a da 2.24. No FF3 2.25, quatro delas vinham de variáveis de ambiente e as demais não tinham chave.
 _R = _CAM["regras"]
