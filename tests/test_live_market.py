@@ -158,3 +158,22 @@ def test_quotes_start_reaches_the_context_of_a_thin_share():
     frozen = pl.DataFrame({"provider_symbol": ["A.B3"] * 3 + ["B.B3"], "date": [date(2025, 1, 2), date(2025, 7, 18), date(2025, 11, 3), date(2026, 9, 30)]})
     assert market.quotes_start(frozen, date(2026, 10, 1)) == date(2025, 7, 18)
     assert market.quotes_start(frozen, date(2026, 10, 1), stale_days=31) == date(2026, 9, 30)
+
+
+def test_a_documented_stock_event_that_the_b3_also_returns_otherwise_stops_the_series():
+    def record(day, label, factor, isin="BRABCDACNOR1"):
+        return {"company_id": "C1", "isinCode": isin, "label": label, "factor": factor, "lastDatePrior": day, "approvedOn": day, "assetIssued": isin}
+
+    def run(documented, b3):
+        raw = pl.DataFrame([{**r, "code": "ABCD"} for r in b3]).drop("company_id")
+        cash = pl.DataFrame({"code": ["ABCD"], "typeStock": ["ON"], "corporateAction": ["DIVIDENDO"], "lastDatePriorEx": ["01/01/2000"], "valueCash": ["0,1"], "quotedPerShares": ["1"], "dateApproval": ["01/01/2000"]})
+        return market.b3_events(cash, raw, pl.DataFrame({"company_id": ["C1"], "code": ["ABCD"]}), (), [documented])[1]
+
+    split = record("01/07/2026", "DESDOBRAMENTO", "100")
+    assert run(split, [split]).height == 1  # a cópia exata conta uma vez
+    for other in (record("01/07/2026", "BONIFICACAO", "100"), record("01/07/2026", "DESDOBRAMENTO", "99,9"), record("14/07/2026", "DESDOBRAMENTO", "100"), record("01/07/2026", "GRUPAMENTO", "0,5", "BRABCDACNOR9")):
+        with pytest.raises(SystemExit, match="se multiplicariam"):
+            run(split, [other])
+    # outro evento de verdade: longe no tempo, de outra espécie, ou que não muda a quantidade
+    for other in (record("01/10/2026", "DESDOBRAMENTO", "100"), record("01/07/2026", "DESDOBRAMENTO", "50", "BRABCDACNPR8"), record("01/07/2026", "DESDOBRAMENTO", "0")):
+        assert run(split, [other]).height == 2
