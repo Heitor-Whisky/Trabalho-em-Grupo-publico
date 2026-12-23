@@ -1547,7 +1547,7 @@ def test_o_levantamento_b2_tem_documento_em_cada_linha_e_a_conta_fecha():
     for r in regras.iter_rows(named=True):
         assert [r[c] for c in ("documento", "entrega", "sha256")] == [est[r["company_id"]][c] for c in ("documento", "entrega", "sha256")]
     linhas = pl.read_csv(B2_PASTA / "linhas_para_o_registro.csv", infer_schema_length=0)
-    assert dict(linhas.group_by("destino").len().iter_rows()) == {"registro": 40, "registrada": 4, "regra": 4, "curadoria": 1}
+    assert dict(linhas.group_by("destino").len().iter_rows()) == {"registro": 40, "registrada": 4, "regra": 4, "fica_com_valor": 1}
     assert linhas["documento"].null_count() == 0
     indice = {r["documento"]: r for r in pl.read_csv(B2_PASTA / "indice_documentos.csv", infer_schema_length=0).iter_rows(named=True)}
     raw = pl.read_parquet(SAIDA_FF3_20261016).select("company_id", "ano_mes", "finalidade", "me_documental", "p_ON", "q_ON", "doc_ON")

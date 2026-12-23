@@ -41,10 +41,10 @@ Os documentos vieram das cópias que já estavam no PC, dos zips dos dados abert
 | `registro` | 40 | entrar em `erro_provado.csv` (as de dezembro, em `erro_provado_dezembro.csv`), com o `antes` da saída definitiva da FF3 2.25 |
 | `registrada` | 4 | nada: já estava no registro |
 | `regra` | 4 | nada: a regra da Schulz decide |
-| `curadoria` | 1 | decisão: a v12.3 anulou a BradSaúde (020125) de 06/2026, mas a quantidade está provada |
+| `fica_com_valor` | 1 | nada: a v12.3 anulou a BradSaúde (020125) de 06/2026, mas a quantidade está provada, e o pesquisador decidiu em 23/12/2026 devolver o valor (cartão "Devolver o valor provado"); a linha-base já o traz |
 
 - `depois_documental` é a quantidade do documento vezes o preço da linha; na Iguatemi, mais a PN pela unit. Difere do `depois` da v12.3, que só dividia por 10, na Rossi (menos 1,1%, porque a tesouraria não estava na escala errada), na CSN Mineração (mais 0,1%), no Azzas (menos 0,01%) e na Iguatemi (menos 0,001%).
 - Triunfo, Marisa e Infracommerce, que a v12.3 deixou vazias, passam a ter valor. A DFP da Triunfo traz as 176 milhões de ações de antes do grupamento de 4 para 1 de 2023. O ITR 2T17 da Marisa traz o capital em R$ mil no campo da quantidade. A linha da Infracommerce lia o ITR de 30/09/2025, e os FREs seguintes trazem o capital de 15/12/2025 e o de 19/02/2026.
 - `data_prova` é a entrega do último documento citado. Quando ela passa do mês da linha, a correção é marcada como prova posterior (decisão de 13/12/2026, "Corrige, com a data da prova").
 - O `antes` é o da saída de 16/10/2026 (2.24). A linha que a 2.25 já lê certo não entra no registro e troca o destino para `ja_na_2_25`.
-- `casos_para_curadoria.csv` traz a BradSaúde e a Track & Field de 10/2020, cuja linha lê o ITR de antes da oferta, só com ON: a fração de 1/10 daria um valor baixo demais.
+- `casos_para_curadoria.csv` traz a Track & Field de 10/2020, cuja linha lê o ITR de antes da oferta, só com ON: a fração de 1/10 daria um valor baixo demais.
