@@ -84,6 +84,7 @@ As decisões que valem na v17, por tema, com o motivo. "Pesquisador" indica deci
 | Símbolo datado por pregão; aberto nos últimos 90 dias dos dados | Fim do arquivo não prova saída |
 | Sob `as_of`, `gap` não separa quem nunca entrega de quem ainda vai entregar | Seria viés de sobrevivência |
 | Estudo não altera a estimação nem a base: copia e declara | Código congelado no fecho de imports; a declaração é travada por sha256 |
+| Provento que a B3 repete em registros idênticos soma só com confirmação do Yahoo ou de documento; sem ela, conta uma vez e vai à lista de leitura | [parcelas_b3_20261223](../../versionado/audits/parcelas_b3_20261223/LEIA_ME.md); pesquisador, 23/12/2026 |
 | Financeiras fora; atualização sob demanda; acesso por Python, interface, Excel e sessões do Claude | Pesquisador |
 
 ## O que foi tentado e não ficou

@@ -6,6 +6,9 @@ datas fixos: o arquivo que a formação anterior leu vem primeiro, sem mudança,
 A configuração (JSON) traz exatamente:
 - ``formacao``: a formacao.json cujos insumos se estendem; ``corte``: o último pregão deles (conferido);
 - ``cotahist``, ``eventos``, ``yahoo``: as pastas das safras; ``documentados``: o csv dos eventos documentados;
+- ``eventos`` pode ser uma lista de pastas, da mais antiga à mais nova: b3_total_return.union_records lê cada ato da mais nova que o tem;
+- ``parcelas``: a tabela dos registros iguais de provento (versionado/live/parcelas_b3/parcelas_iguais.csv; b3_total_return.cash_events), ou null para
+  contar cada repetição uma vez, a regra anterior a 23/12/2026;
 - ``formula_dia_ex``: a das séries que se estendem (``reinvest`` ou ``canonical``; b3_total_return.gross_return), a mesma das barras congeladas;
 - ``series``: para cada série de ``signal_reference_series``, pelo fim do caminho dela, a receita {"bdi": "v1" ou "v2", "alerta": [...],
   "documentados": true ou false}, ou null na série sem papel vivo, que fica como está. Série sem entrada para a montagem.
@@ -23,11 +26,12 @@ import polars as pl
 
 from marketdata.live import market
 from marketdata.live.market_sources import vintage_vista
+from marketdata.services.b3_total_return import CASH_ACT, STOCK_ACT, union_records
 from marketdata.utils.code_identity import code_identity
 from marketdata.utils.files import compute_file_sha256
 from marketdata.utils.paths import localizar
 
-KEYS = {"formacao", "corte", "cotahist", "eventos", "yahoo", "documentados", "formula_dia_ex", "series"}
+KEYS = {"formacao", "corte", "cotahist", "eventos", "yahoo", "documentados", "parcelas", "formula_dia_ex", "series"}
 RECIPE = {"bdi", "alerta", "documentados"}
 BDI = {"v1": market.BDI_V1, "v2": market.BDI_V2}
 FORMULAS = ("reinvest", "canonical")
@@ -39,6 +43,8 @@ def validate(cfg: dict) -> dict:
         raise SystemExit(f"a configuração do mercado estendido pede exatamente {sorted(KEYS)}")
     if cfg["formula_dia_ex"] not in FORMULAS:
         raise SystemExit(f"formula_dia_ex pede uma de {FORMULAS}")
+    if not (isinstance(cfg["eventos"], str) or (isinstance(cfg["eventos"], list) and cfg["eventos"] and all(isinstance(e, str) for e in cfg["eventos"]))):
+        raise SystemExit("eventos pede uma pasta ou uma lista de pastas, da mais antiga à mais nova")
     for name, spec in cfg["series"].items():
         if spec is not None and (set(spec) != RECIPE or spec["bdi"] not in BDI or not isinstance(spec["alerta"], list) or not isinstance(spec["documentados"], bool)):
             raise SystemExit(f"series.{name}: pede null ou exatamente {sorted(RECIPE)}, com bdi em {sorted(BDI)}")
@@ -78,6 +84,14 @@ def ex_day_formula(series: pl.DataFrame, formula: str, name: str) -> list:
     return [{"provider_symbol": s, "date": d} for s, d in off[formula].iter_rows()]
 
 
+def pending_repeats(cash: pl.DataFrame, tail: pl.DataFrame, cut: date, end: date) -> list:
+    """Os proventos novos que a B3 repete e nenhuma prova decide (contam uma vez), dos papéis estendidos: o aviso tem de ser lido."""
+    new = cash.filter(pl.col("repeat_pending") & (pl.col("com_date") >= cut) & (pl.col("com_date") < end)).select(
+        "company_id", "share_type", "com_date", "action", "value_per_share", "source_repeats")
+    return new.join(tail.select("company_id", "share_type", "provider_symbol").unique(), on=["company_id", "share_type"]).sort(
+        "provider_symbol", "com_date", "action", "value_per_share").to_dicts()
+
+
 def queue(report: dict, cut: date) -> pl.DataFrame:
     """A fila de curadoria do mercado: cada ponto da emenda que pede leitura antes de o retorno das janelas novas valer."""
     rows = []
@@ -92,6 +106,9 @@ def queue(report: dict, cut: date) -> pl.DataFrame:
             add("codigo_trocado_antes_do_corte", d["provider_symbol"], d["desde"], f"{', '.join(d['codigos'])} negocia desde {d['desde']} e o arquivo parou no código antigo ({name})")
         for d in r.get("ex_days_off_formula", []):
             add("dia_ex_fora_da_formula", d["provider_symbol"], d["date"], f"o retorno congelado não é o da fórmula declarada ({name}); a barra congelada fica")
+        for d in r.get("repeats_pending", []):
+            add("provento_repetido_sem_prova", d["provider_symbol"], d["com_date"], f"a B3 repete {d['source_repeats']} vezes {d['action']} de {d['value_per_share']} por ação, "
+                f"contado uma vez ({name}): ler o aviso e refazer a tabela das parcelas")
         for s in r.get("without_new_bars", []):
             add("sem_barra_nova", s, cut, f"vivo no corte e sem pregão depois ({name}): conferir se saiu da bolsa")
         for v in r.get("splice_revisions", []):
@@ -126,7 +143,8 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
     formation = find(cfg["formacao"])
     inputs = json.loads(formation.read_text("utf8"))["inputs"]
     path_of = lambda v: localizar(Path(os.path.normpath(os.path.join(str(formation.parent), v))), root)
-    cut, cotahist, events = date.fromisoformat(cfg["corte"]), Path(cfg["cotahist"]), Path(cfg["eventos"])
+    cut, cotahist = date.fromisoformat(cfg["corte"]), Path(cfg["cotahist"])
+    events = [Path(e) for e in ([cfg["eventos"]] if isinstance(cfg["eventos"], str) else cfg["eventos"])]
     end = date.fromisoformat(json.loads(find(cotahist / "manifest.json").read_text("utf8"))["vista"]["ultimo_pregao"])
     if end <= cut:
         raise SystemExit(f"a safra termina em {end}, no corte {cut} ou antes dele: não há o que estender")
@@ -151,8 +169,15 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
     tail, report["volumes"] = market.extend_volumes(volumes, quotes, cut, end)
     outputs["volumes_liquidez.parquet"], swapped["liquidity_volumes"] = market.splice(volumes, tail), "volumes_liquidez.parquet"
 
-    sources |= {n: find(events / f"{n}.parquet") for n in ("eventos_dinheiro", "eventos_acoes")} | {"documentados": find(cfg["documentados"])}
-    cash_raw, stock_raw = pl.read_parquet(sources["eventos_dinheiro"]), pl.read_parquet(sources["eventos_acoes"])
+    sources["documentados"], raw = find(cfg["documentados"]), {}
+    for name, act in (("eventos_dinheiro", CASH_ACT), ("eventos_acoes", STOCK_ACT)):
+        paths = {(name if len(events) == 1 else f"{name} {e.name}"): find(e / f"{name}.parquet") for e in events}
+        sources |= paths
+        raw[name] = union_records(*[pl.read_parquet(p) for p in paths.values()], act=act)
+    cash_raw, stock_raw, installments = raw["eventos_dinheiro"], raw["eventos_acoes"], None
+    if cfg["parcelas"]:
+        sources["parcelas"] = find(cfg["parcelas"])
+        installments = pl.read_csv(sources["parcelas"], infer_schema=False)
     tails, swapped["signal_reference_series"] = [], []
     for path, name, spec in plan:
         if spec is None:
@@ -166,9 +191,11 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
         quotes = market.vista_quotes(vista, market.lineage_tickers(market.live_symbols(series, cut)), BDI[spec["bdi"]], spec["alerta"],
                                      start=min(context, market.quotes_start(series, cut)), end=end)
         extra = market.documented_records(sources["documentados"], series) if spec["documentados"] else ((), ())
-        cash, stock = market.b3_events(cash_raw, stock_raw, market.company_codes(series), *extra)
+        cash, stock = market.b3_events(cash_raw, stock_raw, market.company_codes(series), *extra, installments=installments)
         tail, report["series_b3"][name] = market.extend_b3_series(series, quotes, cash, stock, cut, end, cash_formula=cfg["formula_dia_ex"])
         report["series_b3"][name]["ex_days_off_formula"] = off
+        if installments is not None:
+            report["series_b3"][name]["repeats_pending"] = pending_repeats(cash, tail, cut, end)
         target = f"series/{name.removesuffix('/series_b3.parquet').replace('/', '__')}.parquet"
         outputs[target] = market.splice(series, tail)
         swapped["signal_reference_series"].append(target)

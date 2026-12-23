@@ -44,7 +44,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(me, "vintage_vista", lambda root, vintage: [])
     monkeypatch.setattr(market, "vista_quotes", lambda paths, tickers, bdi, alert_bdi=(), start=None, end=None: q.filter(pl.col("ticker").is_in(tickers)))
     cfg = {"formacao": "mercado/formacao.json", "corte": CUT.isoformat(), "cotahist": "mercado/cotahist", "eventos": "mercado/eventos", "yahoo": "mercado/yahoo",
-           "documentados": "mercado/documentados.csv", "formula_dia_ex": "reinvest",
+           "documentados": "mercado/documentados.csv", "parcelas": None, "formula_dia_ex": "reinvest",
            "series": {"a/series_b3.parquet": {"bdi": "v1", "alerta": [], "documentados": False}, "b/series_b3.parquet": None}}
     return tmp_path, cfg
 
@@ -84,6 +84,25 @@ def test_a_montagem_para_no_corte_errado_e_na_serie_sem_receita(world):
     for bad in ({"formula_dia_ex": "outra"}, {"extra": 1}, {"series": {"a/series_b3.parquet": {"bdi": "v3", "alerta": [], "documentados": False}}}):
         with pytest.raises(SystemExit):
             me.validate(cfg | bad)
+
+
+def test_parcelas_iguais_somam_com_prova_e_a_repeticao_sem_prova_vai_a_fila(world):
+    root, cfg = world
+    record = lambda day, value: {"code": "ABCD", "typeStock": "ON", "corporateAction": "DIVIDENDO", "lastDatePriorEx": day.strftime("%d/%m/%Y"), "valueCash": value,
+                                 "quotedPerShares": "1", "dateApproval": "01/06/2026"}
+    (root / "mercado/eventos_novos").mkdir()
+    pl.read_parquet(root / "mercado/eventos/eventos_acoes.parquet").write_parquet(root / "mercado/eventos_novos/eventos_acoes.parquet")
+    pl.DataFrame([record(DAYS[6], "0,1")] * 2 + [record(DAYS[7], "0,2")] * 2).write_parquet(root / "mercado/eventos_novos/eventos_dinheiro.parquet")
+    company = pl.read_parquet(root / "mercado/a/series_b3.parquet")["company_id"][0]
+    proven = {"company_id": company, **{k: v for k, v in record(DAYS[6], "0,1").items() if k != "code"}, "n": 2, "conta": 2, "prova": "yahoo"}
+    pl.DataFrame([proven]).write_csv(root / "mercado/parcelas.csv")
+    me.build(cfg | {"eventos": ["mercado/eventos", "mercado/eventos_novos"], "parcelas": "mercado/parcelas.csv"}, root, root / "s")
+    paid = pl.read_parquet(root / "s/series/a.parquet").filter(pl.col("cash_per_share") > 0)
+    assert paid.select("date", "cash_per_share").rows() == [(DAYS[7], pytest.approx(.2)), (DAYS[8], pytest.approx(.2))]
+    line = pl.read_csv(root / "s/fila_mercado.csv").filter(pl.col("tipo") == "provento_repetido_sem_prova")
+    assert line.select("item", "data").rows() == [("ABCD3.B3", DAYS[7].isoformat())]
+    with pytest.raises(SystemExit, match="lista de pastas"):
+        me.validate(cfg | {"eventos": []})
 
 
 def test_a_serie_congelada_tem_de_estar_na_formula_declarada():

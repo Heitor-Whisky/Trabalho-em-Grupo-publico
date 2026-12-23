@@ -156,13 +156,18 @@ def _clip_by_date(rows: pd.DataFrame, bounds: list, by: str | None, names: list)
     return out
 
 
-def delisting_rows(state: pd.DataFrame, audit: pd.DataFrame) -> pd.DataFrame:
+def delisting_rows(state: pd.DataFrame, audit: pd.DataFrame, horizon: int | None = None) -> pd.DataFrame:
     """First window after the company's last row in the main sample without an observed return at the end of trading: the statement
     and the security pass every formation filter, the return is missing for lack of a price at an endpoint, and no later window of the
     company has a return (same rule as versionado/audits/melhorias_20261016/impacto/medir_impacto.py, measure H). A window whose horizon has not matured
     (``horizon_state`` horizon_not_matured: the last formation of a live base, whose return comes with the next market update) is never a delisting
     (Block 8, researcher's decision of 26/11/2026). The candidates come in date order, so such a window is always the last one of its company: dropping
-    it after the choice is dropping it before."""
+    it after the choice is dropping it before.
+
+    With ``horizon`` (the ``exclude_still_trading`` option of the scenario, 23/12/2026) a window whose share has a price at both ends but whose
+    adjustment breaks inside it (``return_status_{horizon}m`` adjustment_break_in_window) is not a delisting either: the share kept trading, and
+    what is missing is the adjustment. It is dropped before the choice, so a later window in which trading really ended is still found. Without
+    it, the rule of v17."""
     s = state.copy()
     s["formation_date"] = pd.to_datetime(s.formation_date)
     last = s.loc[s.included_main].groupby("company_id").formation_date.max().rename("ultima_principal")
@@ -170,6 +175,10 @@ def delisting_rows(state: pd.DataFrame, audit: pd.DataFrame) -> pd.DataFrame:
                  & s.primary_exclusion.isin(["endpoint_not_observed", "instrument_or_return_unavailable"])].join(last, on="company_id", how="inner")
     # an empty join keeps ``company_id`` as the index name too, which the next join refuses: every exit may have a documented return (B1)
     cand = cand.loc[cand.formation_date.gt(cand.ultima_principal)].reset_index(drop=True)
+    if horizon is not None:
+        broken = audit.loc[audit[f"return_status_{horizon}m"].eq("adjustment_break_in_window"), ["company_id", "signal_date"]]
+        broken = set(zip(broken.company_id, _day(broken.signal_date)))
+        cand = cand.loc[[k not in broken for k in zip(cand.company_id, _day(cand.formation_date))]].reset_index(drop=True)
     later = s.loc[s.return_observed].groupby("company_id").formation_date.max().rename("ultimo_retorno")
     cand = cand.join(later, on="company_id", how="left")
     cand = cand.loc[cand.ultimo_retorno.isna() | cand.formation_date.gt(cand.ultimo_retorno)]

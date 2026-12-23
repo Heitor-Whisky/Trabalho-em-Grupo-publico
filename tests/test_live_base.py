@@ -195,6 +195,24 @@ def test_a_window_whose_horizon_has_not_matured_is_never_a_delisting():
     assert len(delisting_rows(state, audit.drop(columns="horizon_state"))) == 2  # without the horizon, the rule of v17
 
 
+def test_a_window_with_prices_at_both_ends_and_a_broken_adjustment_is_not_a_delisting():
+    import pandas as pd
+    from marketdata.services.quality_flags import delisting_rows
+    days = pd.to_datetime(["2024-03-31", "2024-06-30", "2024-09-30"])
+    companies = [c for c in "ABC" for _ in days]
+    state = pd.DataFrame({"company_id": companies, "formation_date": list(days) * 3, "included_main": [True, False, False] * 3, "accounting_usable": True,
+                          "security_eligible": [True] * 5 + [False] + [True] * 3, "return_observed": [True, False, False] * 3,
+                          "primary_exclusion": ["included"] + ["instrument_or_return_unavailable"] * 2 + ["included"] + ["instrument_or_return_unavailable"] * 2
+                          + ["included"] + ["instrument_or_return_unavailable"] * 2})
+    broken, gone = "adjustment_break_in_window", "adjusted_close_missing_at_endpoint"
+    audit = pd.DataFrame({"company_id": companies, "signal_date": list(days) * 3,
+                          "return_status_3m": ["observed", broken, gone, "observed", broken, None, "observed", gone, gone]})
+    rows = lambda *h: [(c, str(d)[:10]) for c, d in zip(*(delisting_rows(state, audit, *h)[k] for k in ("company_id", "signal_date")))]
+    # A broke in one window and left in the next; B only broke and kept trading; C left
+    assert rows(3) == [("A", "2024-09-30"), ("C", "2024-06-30")]
+    assert rows() == [("A", "2024-06-30"), ("B", "2024-06-30"), ("C", "2024-06-30")]  # without the option, the rule of v17
+
+
 def test_a_comparative_presented_away_from_the_prior_year_report_marks_a_mixed_perimeter_ttm(tmp_path):
     v = lambda c, r, name, value: {"company_id": c, "reference_date": r, "variable": name, "value": value}
     trail = _trail(tmp_path / "t.parquet", [
