@@ -676,7 +676,8 @@ def run(base: Optional[Path] = None, panel: Optional[Path] = None, output: Optio
         tables.update({"painel_estresse_" + k: v for k, v in st.items()})
     if base is not None:
         checks, t = base_checks(Path(base), panel_frame, ff3_daily)
-        stress, st = stress_controls.base_checks(pl.read_parquet(Path(base) / "base_principal.parquet"), cause_list)
+        stress, st = stress_controls.base_checks(pl.read_parquet(Path(base) / "base_principal.parquet"), cause_list,
+                                                 stress_controls.read_extra_rows(base))
         result["checagens"]["base"] = checks + stress
         tables.update({"base_" + k: v for k, v in t.items()})
         tables.update({"base_estresse_" + k: v for k, v in st.items()})

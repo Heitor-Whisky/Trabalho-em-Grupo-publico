@@ -48,16 +48,10 @@ def _window_bars(w, bars):
             .filter((pl.col("date") >= pl.col("entry")) & (pl.col("date") <= pl.col("exit"))))
 
 
-def b3_window_corrections(windows, bars, agree=AGREE, cash_limit=CASH_LIMIT):
-    """``windows``: KEY, provider_symbol, entry, exit, return_yahoo_adj and optional correction_type (``return_crosscheck.windows``); only
-    uncorrected Yahoo windows (``.SA``) are read. ``bars``: B3 total-return series (``BAR_COLUMNS``). Returns (corrections, kept): the
-    ``b3_series`` corrections of the windows the rule moves to the B3, and the windows the rule would move but the B3 series cannot price
-    (``situacao_b3``: no series, no bar at an end, no B3 volume at an end, or a break or a second segment in the window)."""
-    w = windows
-    if "correction_type" in w.columns:
-        w = w.filter(pl.col("correction_type").is_null())
-    w = (w.filter(pl.col("provider_symbol").str.ends_with(".SA") & pl.col("return_yahoo_adj").is_not_null())
-         .select(KEY + ["provider_symbol", "entry", "exit", "return_yahoo_adj"]).with_columns(b3_symbol_expr().alias("b3_symbol")))
+def b3_window_states(w, bars):
+    """Every window of ``w`` (KEY, provider_symbol, entry, exit, return_yahoo_adj) measured on the B3 series of its symbol: ``b3_symbol``, ``return_b3``,
+    ``_cash_max`` (largest cash event over the previous close) and ``situacao_b3`` (null when the B3 series prices the window)."""
+    w = w.with_columns(pl.coalesce(b3_symbol_expr(), "provider_symbol").alias("b3_symbol"))
     if w.select(KEY).is_duplicated().any():
         raise ValueError("Janela repetida para a mesma companhia e data")
     inside = _window_bars(w, bars)
@@ -73,15 +67,28 @@ def b3_window_corrections(windows, bars, agree=AGREE, cash_limit=CASH_LIMIT):
     r = (w.join(entry, on=KEY, how="left").join(exit_, on=KEY, how="left").join(span, on=KEY, how="left")
          .with_columns(pl.col("b3_symbol").is_in(has_series["b3_symbol"].implode()).alias("_series"),
                        (pl.col("exit_adjusted") / pl.col("entry_adjusted") - 1).alias("return_b3")))
+    return r.with_columns(pl.when(~pl.col("_series")).then(pl.lit(B3_STATES[0]))
+                          .when(pl.col("entry_adjusted").is_null() | pl.col("exit_adjusted").is_null()).then(pl.lit(B3_STATES[1]))
+                          .when(~((pl.col("entry_volume") > 0) & (pl.col("exit_volume") > 0)).fill_null(True)).then(pl.lit(B3_STATES[2]))
+                          .when((pl.col("_breaks") > 0) | (pl.col("_segments") > 1) | (pl.col("entry_segment") != pl.col("exit_segment")))
+                          .then(pl.lit(B3_STATES[3])).alias("situacao_b3"))
+
+
+def b3_window_corrections(windows, bars, agree=AGREE, cash_limit=CASH_LIMIT):
+    """``windows``: KEY, provider_symbol, entry, exit, return_yahoo_adj and optional correction_type (``return_crosscheck.windows``); only
+    uncorrected Yahoo windows (``.SA``) are read. ``bars``: B3 total-return series (``BAR_COLUMNS``). Returns (corrections, kept): the
+    ``b3_series`` corrections of the windows the rule moves to the B3, and the windows the rule would move but the B3 series cannot price
+    (``situacao_b3``: no series, no bar at an end, no B3 volume at an end, or a break or a second segment in the window)."""
+    w = windows
+    if "correction_type" in w.columns:
+        w = w.filter(pl.col("correction_type").is_null())
+    w = (w.filter(pl.col("provider_symbol").str.ends_with(".SA") & pl.col("return_yahoo_adj").is_not_null())
+         .select(KEY + ["provider_symbol", "entry", "exit", "return_yahoo_adj"]))
+    r = b3_window_states(w, bars)
     diverges = ((pl.col("return_b3") - pl.col("return_yahoo_adj")).abs() > agree).fill_null(False)
     big_cash = (pl.col("_cash_max") > cash_limit).fill_null(False)
     r = r.with_columns(pl.concat_str([pl.when(diverges).then(pl.lit(REASONS[0])), pl.when(big_cash).then(pl.lit(REASONS[1]))],
-                                     separator="+", ignore_nulls=True).alias("motivo"),
-                       pl.when(~pl.col("_series")).then(pl.lit(B3_STATES[0]))
-                       .when(pl.col("entry_adjusted").is_null() | pl.col("exit_adjusted").is_null()).then(pl.lit(B3_STATES[1]))
-                       .when(~((pl.col("entry_volume") > 0) & (pl.col("exit_volume") > 0)).fill_null(True)).then(pl.lit(B3_STATES[2]))
-                       .when((pl.col("_breaks") > 0) | (pl.col("_segments") > 1) | (pl.col("entry_segment") != pl.col("exit_segment")))
-                       .then(pl.lit(B3_STATES[3])).alias("situacao_b3"))
+                                     separator="+", ignore_nulls=True).alias("motivo"))
     # Without a B3 return, divergence cannot be measured: such a window is listed only when a known large cash event is in it.
     r = r.filter(pl.col("motivo") != "")
     moved = r.filter(pl.col("situacao_b3").is_null())
@@ -97,7 +104,8 @@ REGISTRY_COLUMNS = ["company_id", "formation_date", "simbolo_b3", "tipo", "valor
 # Optional columns (decisions of 13/12/2026, E1): a second asset of an exchange and the currency of a cash value. Absent means empty.
 OPTIONAL_COLUMNS = ["relacao_troca_2", "simbolo_incorporadora_2", "moeda", "cambio_brl", "cambio_documento"] + [
     # an asset received that trades only on another exchange (decision C1 of 13/12/2026): its close there at the window exit
-    "relacao_externo", "ativo_externo", "preco_externo", "moeda_externo", "cambio_externo", "data_externo", "fonte_externo"]
+    "relacao_externo", "ativo_externo", "preco_externo", "moeda_externo", "cambio_externo", "data_externo", "fonte_externo"] + [
+    "ressalva"]  # what the documented value does not prove (23/12/2026); it goes to the evidence
 EXTERNAL_LAG_DAYS = 7  # the foreign close is the last one on or before the window exit, at most this many days before it
 EXIT_KINDS = {"dinheiro": "opa_cash_exit", "dinheiro_alternativo": "opa_cash_exit", "troca": "delisting_exchange",
               "sem_valor": "delisting_last_trade", "sem_documento": "suspend"}
@@ -313,7 +321,7 @@ def delisting_corrections(registry, windows, bars):
         if not (entry_value > 0 and exit_value > 0):
             raise ValueError(f"Valor de saída ou de entrada não positivo: {key}")
         out.append({**base, "entry_adjusted": entry_value, "exit_adjusted": exit_value, "entry_volume": first["volume"], "exit_volume": exit_volume,
-                    "return": exit_value / entry_value - 1, "evidence": f"{RULE}: {text}; {doc}"})
+                    "return": exit_value / entry_value - 1, "evidence": f"{RULE}: {text}; {doc}" + (f"; ressalva: {note}" if (note := str(x["ressalva"] or "").strip()) else "")})
     schema = {"company_id": pl.String, "formation_date": pl.Date, "provider_symbol": pl.String, "entry": pl.Date, "exit": pl.Date,
               "entry_adjusted": pl.Float64, "exit_adjusted": pl.Float64, "entry_volume": pl.Float64, "exit_volume": pl.Float64, "return": pl.Float64,
               "evidence": pl.String, "correction_type": pl.String}

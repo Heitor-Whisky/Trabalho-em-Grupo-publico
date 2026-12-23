@@ -11,6 +11,7 @@ Nada aqui lê data/ do repositório: tudo fica em ``raiz`` (o projeto) e ``raiz/
 """
 import json
 import shutil
+import zipfile
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -222,7 +223,7 @@ def capitalization(path: Path, change=None, base_line=None, against=None) -> Pat
     write_json(rules, {"TOLERANCIA_MARCA": 1e-12})
     log_marca_base_inteira(table, {"TOLERANCIA_MARCA": 1e-12}).write_csv(log)
     diferencas_vigente(table, pl.read_parquet(against or path)).write_csv(differences)
-    write_json(path.parent / "manifest.json", {"modo": "base_inteira", "insumos": {"comparar": {"sha256": sha(against or path)}},
+    write_json(path.parent / "manifest.json", {"modo": "base_inteira", "codigo": {"x.py": "1"}, "codigo_ff3": {"e04": {"codigo": "1", "regras": {}}}, "insumos": {"comparar": {"sha256": sha(against or path)}},
                                                "regras": {"regras.json": {"caminho": rules.as_posix(), "sha256": sha(rules)}},
                                                "saidas_sha256": {p.name: sha(p) for p in (path, log, differences)}})
     return path
@@ -244,6 +245,91 @@ def with_value(cfg: dict) -> dict:
     cfg["export_columns"] = [*cfg["export_columns"], "market_value", "market_value_date"]
     cfg["gretl_export"]["columns"] = {**cfg["gretl_export"]["columns"], "ln_me": "ln_me", "bm_winsor": "bm_w", "complete_mercado": "complete_market"}
     return cfg
+
+
+# --- os retornos (montar(..., retornos=True)): a formação lê correções de retorno, e a cadeia ganha o registro e as séries da B3 ----------------------
+
+SUSPENDED = {COMPANIES[0]: "2021-03-31", COMPANIES[-1]: "2022-06-30"}  # a segunda é a janela da saída da bolsa, que o registro resolve
+
+
+def return_corrections(prices: Path, path: Path) -> Path:
+    """As correções de retorno da base anterior: duas janelas suspensas."""
+    days = pl.read_parquet(prices).filter(pl.col("provider_symbol") == "^BVSP")["date"].sort().to_list()
+    rows = []
+    for company, formation in SUSPENDED.items():
+        d = date.fromisoformat(formation)
+        entry, exit_ = next(x for x in days if x > d), next(x for x in days if x >= formation_panel.quarter_end(d, 1))
+        rows.append(dict(company_id=company, formation_date=d, provider_symbol=TICKERS[company] + ".SA", entry=entry, exit=exit_, evidence="suspensa (sintética)",
+                         correction_type="suspend", entry_adjusted=None, exit_adjusted=None, entry_volume=None, exit_volume=None))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pl.DataFrame(rows, schema_overrides={k: pl.Float64 for k in ("entry_adjusted", "exit_adjusted", "entry_volume", "exit_volume")}).write_parquet(path)
+    return path
+
+
+def b3_series(prices: Path, path: Path, cash: dict = None, breaks: dict = None, formula: str = "canonical") -> Path:
+    """As séries da B3 das companhias, do fechamento do Yahoo sem ajuste. ``cash``: {(companhia, dia): fração do fechamento anterior paga em dinheiro};
+    ``breaks``: {(companhia, dia)} em que a série abre outro segmento."""
+    frames = []
+    for company, ticker in TICKERS.items():
+        x = pl.read_parquet(prices).filter(pl.col("provider_symbol") == ticker + ".SA").sort("date")
+        dates, close = x["date"].to_list(), x["close"].to_list()
+        paid = [0.0] + [close[i - 1] * (cash or {}).get((company, str(dates[i])), 0.0) for i in range(1, len(close))]
+        cut = [(company, str(d)) in (breaks or ()) for d in dates]
+        gross = [1.0] + [(close[i] + paid[i]) / close[i - 1] if formula == "canonical" else close[i] / (close[i - 1] - paid[i]) for i in range(1, len(close))]
+        f = pl.DataFrame(dict(provider_symbol=ticker + ".B3", date=dates, close=close, cash_per_share=paid, share_ratio=1.0, volume=1000.0,
+                              break_reason=["unrecorded_stock_event" if b else None for b in cut], adjustment_segment=np.cumsum(cut),
+                              _log=[0.0 if b else float(np.log(g)) for b, g in zip(cut, gross)]), schema_overrides={"break_reason": pl.String})
+        cum = pl.col("_log").cum_sum().over("adjustment_segment")
+        frames.append(f.with_columns(cum.alias("_c")).with_columns((pl.col("close").last().over("adjustment_segment") * (
+            pl.col("_c") - pl.col("_c").last().over("adjustment_segment")).exp()).alias("adjusted_close")).drop("_log", "_c"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pl.concat(frames).write_parquet(path)
+    return path
+
+
+def exit_registry(path: Path, **change) -> Path:
+    """O registro da saída da bolsa: a última companhia sai em dinheiro."""
+    row = dict(company_id=COMPANIES[-1], formation_date="2022-06-30", simbolo_b3=TICKERS[COMPANIES[-1]] + ".B3", tipo="dinheiro", valor_dinheiro="20", relacao_troca="",
+               simbolo_incorporadora="", documento="fato relevante sintético", sha256="ab" * 32, publicado_em="2022-09-01") | change
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pl.DataFrame([row]).write_csv(path)
+    return path
+
+
+# --- o mercado estendido (montar(..., corte=dia)): a base anterior lê o mercado até o corte, e a montagem traz o resto ---------------------------------
+
+def cut_market(mkt: dict, cut: date, target: Path, extra: Path = None) -> Path:
+    """Corta os arquivos do mercado em ``cut`` e grava em ``target`` a montagem que os estende até o fim, como live/mercado_estendido a grava (o arquivo
+    anterior primeiro), com o CDI e os fatores inteiros ao lado e a fila de curadoria com um ponto."""
+    target.mkdir(parents=True, exist_ok=True)
+    full = pl.read_parquet(mkt["prices"])
+    old, tail = full.filter(pl.col("date") <= cut), full.filter(pl.col("date") > cut)
+    old.write_parquet(mkt["prices"])
+    pl.concat([old, tail]).write_parquet(target / "precos.parquet")
+    cdi = pl.read_parquet(mkt["risk_free"])
+    cdi.write_parquet(target / "cdi.parquet")
+    cdi.filter(pl.col("date") <= cut).write_parquet(mkt["risk_free"])
+    if extra is not None:
+        rows = pl.read_csv(extra, infer_schema_length=0)
+        rows.write_csv(target / "nefin.csv")
+        rows.filter(pl.col("Date") <= str(cut)).write_csv(extra)
+    pl.DataFrame({"tipo": ["sem_barra_nova"], "item": ["CO63.B3"], "data": [str(cut)], "achado": ["vivo no corte"]}).write_csv(target / "fila_mercado.csv")
+    write_json(target / "insumos.json", {"prices": "precos.parquet", "signal_reference_series": []})
+    write_json(target / "manifest.json", {"codigo": {"y.py": "1"}, "corte": str(cut), "fim": str(full["date"].max()), "fontes": {"prices": {"sha256": sha(mkt["prices"])}},
+                                          "saidas": {n: {"sha256": sha(target / n)} for n in ("precos.parquet", "fila_mercado.csv")}})
+    return target
+
+
+def fca_archive(path: Path) -> str:
+    """O FCA de 2019 de todas as companhias, no formato dos dados abertos."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    main = "ID_DOC;DT_RECEB\n" + "".join(f"{i};2019-01-10\n" for i in range(len(COMPANIES)))
+    general = "Data_Referencia;Versao;ID_Documento;Codigo_CVM;Setor_Atividade;Situacao_Registro_CVM;Situacao_Emissor;Nome_Empresarial\n" + "".join(
+        f"2019-01-01;1;{i};{c[-6:]};Alimentos;Ativo;Fase Operacional;Companhia {i}\n" for i, c in enumerate(COMPANIES))
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("fca_cia_aberta_2019.csv", main.encode("latin1"))
+        z.writestr("fca_cia_aberta_geral_2019.csv", general.encode("latin1"))
+    return path.as_posix()
 
 
 # --- o mundo --------------------------------------------------------------------------------------------------------------------------------------
@@ -324,9 +410,11 @@ def layers_of(formation_b: Path, trail: Path, lineage: Path, documents: Path, ac
             "equivalencia_escopo_b3_teste.csv": tested, "marcas.csv": marks}
 
 
-def montar(raiz: Path, capitalizacao: bool = False) -> Path:
+def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, corte: date = None, fca: bool = False) -> Path:
     """Monta o mundo em ``raiz`` e devolve a configuração da cadeia (config/cadeia_base/sintetica.json, caminhos relativos à raiz e o motor em raiz/motor).
-    Com ``capitalizacao``, a formação lê o valor de mercado de uma tabela (data/research/cap_antiga)."""
+    Com ``capitalizacao``, a formação lê o valor de mercado de uma tabela (data/research/cap_antiga); com ``retornos``, ela lê correções de
+    retorno (data/research/ret_antigo); com ``corte``, o mercado da base anterior termina nele e data/research/mercado_novo traz a montagem; com ``fca``,
+    a base anterior tem os FCAs de que a decisão fca_situation precisa."""
     raiz = Path(raiz)
     live, motor = raiz / "data/live", raiz / "motor"
     panel, trail, docs, accounts = statements()
@@ -342,6 +430,8 @@ def montar(raiz: Path, capitalizacao: bool = False) -> Path:
     if capitalizacao:
         value_inputs = {"market_factors": factors(raiz / "data/research/mercado/nefin.csv").as_posix(),
                         "market_capitalization": capitalization(raiz / "data/research/cap_antiga/capitalizacao_documental.parquet").as_posix()}
+    if corte:
+        cut_market(mkt, corte, raiz / "data/research/mercado_novo", raiz / "data/research/mercado/nefin.csv" if capitalizacao else None)
     old_staging = motor / f"vivo_{OLD_BASE_LABEL}"
     old_panel = live / OLD_BASE_LABEL / "painel_fundamentos.parquet"
     for run in ("A", "B"):
@@ -349,6 +439,8 @@ def montar(raiz: Path, capitalizacao: bool = False) -> Path:
         if capitalizacao:
             cfg["inputs"] |= value_inputs
             cfg["market_signals"] = {}
+        if retornos:
+            cfg["inputs"]["return_corrections"] = return_corrections(mkt["prices"], raiz / "data/research/ret_antigo/correcoes_retorno.parquet").as_posix()
         write_json(old_staging / f"formacao/{run}/formacao.json", cfg)
         formation_panel.execute(old_staging / f"formacao/{run}/formacao.json")
     formation_b = old_staging / "formacao/B/resultado/painel_formacao.parquet"
@@ -371,7 +463,13 @@ def montar(raiz: Path, capitalizacao: bool = False) -> Path:
               "scope_equivalence": old_staging / "camadas/equivalencia_escopo_b3.csv", "row_flags": old_staging / "camadas/marcas.csv",
               "documents": live / OLD / "documentos.parquet", "scale_panel": old_panel, "value_corrections": corrections, "universe": mkt["universe"], "registry": mkt["registry"],
               "comparability_alerts": mkt["comparability_alerts"]}
+    if fca:
+        inputs["fca_archives"] = [fca_archive(raiz / "data/research/fca/fca_cia_aberta_2019.zip")]
     cfg = base_config(inputs, old_staging / "base/resultado")
+    if fca:  # a conferência das decisões lê a variável da dívida; aqui, do caixa
+        cfg["features"] = cfg["features"] + [{**next(f for f in FEATURES if f["name"] == "cash_assets_pct"), "name": "debt_assets_pct"}]
+    if corte:
+        cfg["market_coverage_end"] = str(corte)
     write_json(old_staging / "base/base.json", with_value(cfg) if capitalizacao else cfg)
     estimation_preparation.execute(old_staging / "base/base.json")
     shutil.copytree(old_staging / "base/resultado", old_base)

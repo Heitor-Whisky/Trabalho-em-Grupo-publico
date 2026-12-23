@@ -28,6 +28,9 @@ FORMATION_FILES = {"panel": PANEL_TABLE, "returns": "retornos_formacao.parquet",
 LAYER_FILES = {"lineage": "metadados.parquet", "scope_equivalence": "equivalencia_escopo_b3.csv", "row_flags": "marcas.csv"}
 LAYER_OUTPUTS = ("metadados.parquet", "revisoes_conhecidas_por_linha.csv", "equivalencia_escopo_b3.csv", "equivalencia_escopo_b3_teste.csv", "marcas.csv")
 REMOVED_CORRECTIONS = "correcoes_valor_retiradas.csv"
+# as marcas que um passo próprio acrescenta (retornos.MARK): não saem das fontes curadas, e a cadeia seguinte as leva da base anterior
+CARRIED_MARKS = ("retorno_yahoo_sem_serie_b3",)
+START = "partida.json"
 STAGES = ("basic", "legacy", "current")
 
 # Classes das células do painel (celulas_painel)
@@ -158,6 +161,30 @@ def approved(c, name: str, identity_files=()) -> dict:
         if recorded.get(code_rel(c, p)) != (code_sha(p) if Path(p).exists() else None):
             raise SystemExit(f"{code_rel(c, p)} mudou depois de {name}: rode de novo a etapa que grava {name}")
     return result
+
+
+def previous_approval(c) -> dict:
+    """O que a cadeia anterior aprovou e esta lê: {"base": {arquivo: sha256}, "formacao": {"A", "B"}, "camadas": {arquivo: sha256}, "fonte"}.
+
+    A cópia grava partida.json: a base copiada pode ser a de um passo próprio (capitalização, mercado, retornos, decisões), que a trava não viu, e a
+    formação dela é a do último passo com formação. Uma cadeia de antes dele (rodada4_base, rodada5_base) tem só os recibos das etapas: a trava é a de
+    ``trava_anterior`` na configuração (rodada5_base: trava_aceitar_com_motivos_proprios.json; por omissão, trava.json)."""
+    path = c.OLD_CHAIN / START
+    if path.exists():
+        start = read_json(path)
+        if not start.get("tudo_ok"):
+            raise SystemExit(f"{path} não aprovou a partida")
+        if absolute(c, start["staging"]) != absolute(c, c.OLD_STAGING) or absolute(c, start["base_nova"]) != absolute(c, c.OLD_BASE):
+            raise SystemExit(f"a cadeia anterior manda partir de {start['staging']} e {start['base_nova']}, e a configuração traz staging_anterior {c.OLD_STAGING} e "
+                             f"base_anterior {c.OLD_BASE}")
+        return {**{k: start[k] for k in ("base", "formacao", "camadas")}, "fonte": START}
+    lock = c.raw.get("trava_anterior", "trava.json")
+    found = {n: read_json(c.OLD_CHAIN / n) if (c.OLD_CHAIN / n).exists() else {} for n in (lock, "formacao/comparacao.json", "camadas/relatorio.json")}
+    refused = [n for n, r in found.items() if not r.get("tudo_ok")]
+    if refused:
+        raise SystemExit(f"recibos da cadeia anterior ausentes ou reprovados em {c.OLD_CHAIN}: {refused} (sem {START}, a trava que vale é a de trava_anterior)")
+    base, formation, layers = (r["sha256"] for r in found.values())
+    return {"base": base, "formacao": {r: formation[f"painel_{r}"] for r in ("A", "B")}, "camadas": {n: layers[n] for n in LAYER_OUTPUTS}, "fonte": lock}
 
 
 def guard_published(c) -> None:

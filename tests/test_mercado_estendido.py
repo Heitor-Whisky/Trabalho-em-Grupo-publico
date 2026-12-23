@@ -1,0 +1,123 @@
+"""A extensão do mercado de uma formação por uma safra nova (marketdata/live/mercado_estendido.py; fase F, B7)."""
+import json
+import sys
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_live_market import DAYS, build as series_of, chart, events, quotes  # noqa: E402
+
+from marketdata.live import market, mercado_estendido as me  # noqa: E402
+
+CUT = DAYS[5]
+CLOSES = [10.0, 10.2, 10.1, 10.4, 10.3, 10.6, 10.0, 10.1, 10.2, 10.3]
+
+
+@pytest.fixture
+def world(tmp_path, monkeypatch):
+    """Uma formação com um papel vivo até o corte e uma safra com mais quatro pregões."""
+    q = quotes(CLOSES)
+    data = tmp_path / "mercado"
+    for d in ("a", "b", "cotahist", "eventos", "yahoo/x"):
+        (data / d).mkdir(parents=True)
+    old = q.filter(pl.col("date") <= CUT)
+    series = series_of(old, *events())
+    series.write_parquet(data / "a/series_b3.parquet")
+    series.write_parquet(data / "b/series_b3.parquet")
+    series.write_parquet(data / "suplementares.parquet")
+    old.select(pl.lit("ABCD3.B3").alias("provider_symbol"), "date", "financial_volume", pl.col("volume").alias("quantity"), "trades",
+               pl.col("ticker").alias("source_ticker"), "bdi_code").write_parquet(data / "volumes.parquet")
+    n = len(CLOSES)
+    market.yahoo_capture(chart(tmp_path / "antiga.json", "ABCD3.SA", DAYS[:6], CLOSES[:6], CLOSES[:6]), "ABCD3.SA", DAYS[0], CUT, "BR1").write_parquet(data / "precos.parquet")
+    chart(data / "yahoo/x/chart.json", "ABCD3.SA", DAYS[:n], [c * .9 for c in CLOSES], CLOSES)
+    pl.DataFrame({"provider_symbol": ["ABCD3.SA", "NOVO3.SA"], "snapshot": ["mercado\\yahoo\\x"] * 2, "status": ["observed"] * 2}).write_csv(data / "yahoo/fontes.csv")
+    (data / "cotahist/manifest.json").write_text(json.dumps({"vista": {"ultimo_pregao": DAYS[n - 1].isoformat()}}), encoding="utf8")
+    pl.DataFrame({"code": ["ABCD"], "typeStock": ["ON"], "corporateAction": ["DIVIDENDO"], "lastDatePriorEx": ["01/01/2000"], "valueCash": ["0,1"], "quotedPerShares": ["1"],
+                  "dateApproval": ["01/01/2000"]}).write_parquet(data / "eventos/eventos_dinheiro.parquet")
+    pl.DataFrame({"code": ["ABCD"], "isinCode": ["X"], "label": ["GRUPAMENTO"], "factor": ["2"], "lastDatePrior": ["01/01/2000"], "approvedOn": ["01/01/2000"],
+                  "assetIssued": ["X"]}).write_parquet(data / "eventos/eventos_acoes.parquet")
+    (data / "documentados.csv").write_text("kind\n", encoding="utf8")
+    (data / "formacao.json").write_text(json.dumps({"inputs": {"prices": "precos.parquet", "liquidity_volumes": "volumes.parquet", "supplementary_prices": "suplementares.parquet",
+                                                               "signal_reference_series": ["a/series_b3.parquet", "b/series_b3.parquet"]}}), encoding="utf8")
+    monkeypatch.setattr(me, "vintage_vista", lambda root, vintage: [])
+    monkeypatch.setattr(market, "vista_quotes", lambda paths, tickers, bdi, alert_bdi=(), start=None, end=None: q.filter(pl.col("ticker").is_in(tickers)))
+    cfg = {"formacao": "mercado/formacao.json", "corte": CUT.isoformat(), "cotahist": "mercado/cotahist", "eventos": "mercado/eventos", "yahoo": "mercado/yahoo",
+           "documentados": "mercado/documentados.csv", "formula_dia_ex": "reinvest",
+           "series": {"a/series_b3.parquet": {"bdi": "v1", "alerta": [], "documentados": False}, "b/series_b3.parquet": None}}
+    return tmp_path, cfg
+
+
+def test_o_arquivo_anterior_vem_primeiro_sem_mudanca_e_a_safra_depois(world):
+    root, cfg = world
+    out = root / "saida"
+    manifest = me.build(cfg, root, out)
+    for new, old in (("precos.parquet", "precos.parquet"), ("volumes_liquidez.parquet", "volumes.parquet"), ("series/a.parquet", "a/series_b3.parquet"),
+                     ("series_b3_formacao.parquet", "suplementares.parquet")):
+        frame, frozen = pl.read_parquet(out / new), pl.read_parquet(root / "mercado" / old)
+        assert frame.head(frozen.height).equals(frozen) and frame["date"].to_list()[frozen.height:] == DAYS[6:10], new
+        assert manifest["saidas"][new]["linhas_depois_do_corte"] == 4
+    adjusted = pl.read_parquet(out / "precos.parquet")["adjusted_close"].to_list()
+    assert adjusted == pytest.approx(CLOSES)  # a captura em outro nível volta ao do arquivo congelado
+    swapped = json.loads((out / "insumos.json").read_text("utf8"))
+    assert swapped["signal_reference_series"] == ["series/a.parquet", {"sem_mudanca": "b/series_b3.parquet"}]
+    assert pl.read_csv(out / "fontes_extensao.csv")["provider_symbol"].to_list() == ["ABCD3.SA"]
+    assert all(me.against(manifest, me.build(cfg, root, root / "de_novo")).values())
+    changed = json.loads(json.dumps(manifest))
+    changed["saidas"]["precos.parquet"]["sha256"] = "outro"
+    assert [n for n, same in me.against(manifest, changed).items() if not same] == ["precos.parquet"]
+    with pytest.raises(SystemExit, match="pasta nova"):
+        me.build(cfg, root, out)
+
+
+def test_a_montagem_para_no_corte_errado_e_na_serie_sem_receita(world):
+    root, cfg = world
+    with pytest.raises(SystemExit, match="não no corte"):
+        me.build(cfg | {"corte": DAYS[4].isoformat()}, root, root / "s1")
+    with pytest.raises(SystemExit, match="no corte .* ou antes"):
+        me.build(cfg | {"corte": DAYS[9].isoformat()}, root, root / "s2")
+    with pytest.raises(SystemExit, match="tem 0 entradas"):
+        me.build(cfg | {"series": {"a/series_b3.parquet": None}}, root, root / "s3")
+    with pytest.raises(SystemExit, match="serve a duas|tem 1|não é série"):
+        me.build(cfg | {"series": cfg["series"] | {"c/series_b3.parquet": None}}, root, root / "s4")
+    for bad in ({"formula_dia_ex": "outra"}, {"extra": 1}, {"series": {"a/series_b3.parquet": {"bdi": "v3", "alerta": [], "documentados": False}}}):
+        with pytest.raises(SystemExit):
+            me.validate(cfg | bad)
+
+
+def test_a_serie_congelada_tem_de_estar_na_formula_declarada():
+    from cadeia_sintetica import TICKERS, b3_series
+    from datetime import date
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        company, ticker = next(iter(TICKERS.items()))
+        days = [date(2021, 8, d) for d in (9, 10, 11)]
+        prices = Path(folder) / "precos.parquet"
+        pl.concat([pl.DataFrame({"provider_symbol": t + ".SA", "date": days, "close": [10.0, 9.5, 9.6]}) for t in TICKERS.values()]).write_parquet(prices)
+        series = {f: pl.read_parquet(b3_series(prices, Path(folder) / f"{f}.parquet", {(company, "2021-08-10"): .1}, formula=f)) for f in me.FORMULAS}
+    for formula, other in (me.FORMULAS, me.FORMULAS[::-1]):
+        assert me.ex_day_formula(series[formula], formula, "a") == []
+        with pytest.raises(SystemExit, match=f"está na fórmula {formula}"):
+            me.ex_day_formula(series[formula], other, "a")
+
+
+def test_a_fila_lista_o_que_a_emenda_nao_resolve():
+    empty = {"without_new_bars": [], "frozen_disagrees": []}
+    report = {"series_b3": {"a": empty | {"breaks": [{"provider_symbol": "A.B3", "date": "2026-07-01", "break_reason": "unrecorded_cash_event"}], "isin_changed": [],
+                                          "splice_revisions": [{"provider_symbol": "B.B3", "column": "close", "frozen": 1.0, "recomputed": 2.0}]}},
+              "volumes": empty | {"without_new_bars": ["C.B3"]},
+              "yahoo": {"without_capture": ["D.SA"], "without_overlap": [], "frozen_disagrees": [], "close_differs": [{"provider_symbol": "E.SA", "frozen": 1.0, "capture": 10.0}]}}
+    assert dict(me.queue(report, CUT).select("tipo", "item").iter_rows()) == {
+        "quebra_de_segmento": "A.B3", "revisao_na_emenda": "B.B3", "sem_barra_nova": "C.B3", "yahoo_sem_captura": "D.SA", "yahoo_close_em_outra_escala": "E.SA"}
+
+
+def test_a_configuracao_da_prova_do_bloco8_cobre_as_series_da_v17():
+    root = Path(__file__).resolve().parents[1]
+    cfg = me.validate(json.loads((root / "config/mercado/bloco8_prova.json").read_text("utf8")))
+    inputs = json.loads((root / cfg["formacao"]).read_text("utf8"))["inputs"]
+    plan = me.recipes(inputs["signal_reference_series"], cfg["series"])
+    old = json.loads((root / "versionado/insumos/formacao/mercado_bloco8/manifest.json").read_text("utf8"))
+    expected = {n for n in old["saidas"] if n.startswith("series/")}
+    assert {f"series/{n.removesuffix('/series_b3.parquet').replace('/', '__')}.parquet" for _, n, spec in plan if spec} == expected
+    assert cfg["corte"] == old["corte"]

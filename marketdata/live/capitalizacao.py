@@ -67,6 +67,7 @@ from typing import Optional
 
 import polars as pl
 
+from marketdata.utils.code_identity import code_identity
 from marketdata.utils.files import compute_file_sha256
 from marketdata.utils.insumos import insumo
 from marketdata.utils.paths import localizar
@@ -2501,6 +2502,17 @@ class ErroProvadoDivergente(SystemExit):
                          f"sem a linha na base), por exemplo {divergentes.select('company_id', 'ano_mes', 'caso').head(5).rows()}; vão à curadoria")
 
 
+CODIGO_FF3 = "codigo_da_rodada.json"  # marketdata/ff3/executar.py grava na pasta de saída da rodada
+
+
+def codigo_da_ff3(linha_base: Path) -> Optional[dict]:
+    """O código e as regras com que cada etapa da FF3 fez a linha-base, do registro na pasta da rodada (a tabela está nela ou até duas pastas abaixo). None sem o
+    registro, ou com etapa sem ele: a versão da base não sabe o método (marketdata/live/versao.step_method)."""
+    achado = next((p / CODIGO_FF3 for p in list(Path(linha_base).parents)[:3] if (p / CODIGO_FF3).is_file()), None)
+    registro = json.loads(achado.read_text("utf8")) if achado else {}
+    return registro["etapas"] if registro.get("completa") else None
+
+
 def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertura=None, fre=None, eventos=None, fre_capital=None, patrimonio=None,
                           sem_teste_c=False, comparar=None, raiz: Optional[Path] = None, cotahist=None, sem_liquidez_classe=False) -> dict:
     """A base inteira (decisão de 07/12/2026): os passos 1 a 4 sobre a linha-base nova do FF3, todos os meses de uma vez. Insumos de B: os FREs
@@ -2623,6 +2635,7 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
     regras_arquivos += (ERRO_PROVADO_DATAS,)
     regras_arquivos += (liquidez_classe.UNITS,) if regra_liquidez is not None and (regras_pasta / liquidez_classe.UNITS).is_file() else ()
     manifest = {"rotulo": rotulo, "modo": "base_inteira", "linhas": tabela.height,
+                "codigo": code_identity("marketdata.live.capitalizacao"), "codigo_ff3": codigo_da_ff3(arquivos["base"]),
                 "liquidez_classe": ({"regra": regra_liquidez["version"], "cobertura": liq["cobertura"], "units": liq["units"].to_dicts()} | liq["contagens"]
                                     if liq is not None else
                                     {"nao_rodou": "sem_liquidez_classe dito por quem chamou" if regra_liquidez is not None else

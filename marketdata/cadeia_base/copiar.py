@@ -7,7 +7,7 @@ de evidência aprovada, o sha256 atual de cada evidência (causas, capturas, pro
 atual; outro resumo da trava não serve. Os arquivos da base têm de ter o sha256 que essa trava registrou, e os arquivos congelados têm de estar como o preflight os viu. A cópia vai primeiro
 para uma pasta .partial, conferida pelo sha256, e só então ganha o nome final. Vão junto a configuração (base_rodada.json), o CSV de correções da v17
 que ela cita e as três camadas que ela lê do staging (metadados.parquet, equivalencia_escopo_b3.csv, marcas.csv), para a base publicada não depender
-de C:/motor_execucoes. A pasta de destino não pode existir.
+de C:/motor_execucoes. A pasta de destino não pode existir. Antes do nome final grava partida.json, de onde a cadeia seguinte parte.
 """
 import json
 import os
@@ -17,9 +17,28 @@ import time
 from pathlib import Path
 
 from marketdata.cadeia_base.base import approved_base_config
-from marketdata.cadeia_base import capitalizacao as _capitalizacao, decisoes as _decisoes, trava as _trava
-from marketdata.cadeia_base.comum import approved_preflight, assert_writable, guard_published, identity, modules, read_json, sha
-from marketdata.cadeia_base.insumos import ETAPAS, ETAPAS_CAPITALIZACAO, ETAPAS_DECISOES, registros, vigia_limpa
+from marketdata.cadeia_base import capitalizacao as _capitalizacao, decisoes as _decisoes, mercado as _mercado, retornos as _retornos, trava as _trava
+from marketdata.cadeia_base.comum import LAYER_OUTPUTS, PANEL_TABLE, START, absolute, approved_preflight, assert_writable, guard_published, identity, lookup, modules, read_json, sha, write_json
+from marketdata.cadeia_base.insumos import ETAPAS, ETAPAS_CAPITALIZACAO, ETAPAS_DECISOES, ETAPAS_MERCADO, ETAPAS_RETORNOS, registros, vigia_limpa
+
+def start(c, source: Path, recorded: dict) -> dict:
+    """A partida da cadeia seguinte (comum.previous_approval): o sha256 da base copiada e da formação e das camadas do último passo com formação, que é a pasta que ela
+    põe em ``staging_anterior``, com o método dos passos próprios (versao.step_method). A formação B e as marcas têm de ser as que a base copiada leu."""
+    from marketdata.live.versao import step_method
+
+    before = read_json(c.OLD_CHAIN / START) if (c.OLD_CHAIN / START).exists() else {}
+    last = _retornos.folder(c) if _retornos.ligada(c) else None
+    where = {"formacao": last / "formacao", "camadas": last / "camadas"} if last else _mercado.result(c)
+    read = read_json(source / "manifest.json")["inputs"]
+    used = {where["formacao"] / "B/resultado" / PANEL_TABLE, where["camadas"] / "marcas.csv"}
+    wrong = [str(p) for p in used if lookup(c, read, p) != sha(p)]
+    if wrong:
+        sys.exit(f"a base a copiar não leu a formação ou as marcas do último passo: {wrong}")
+    return {"tudo_ok": True, "staging": absolute(c, where["formacao"].parent), "base_nova": absolute(c, c.NEW_BASE), "base": recorded,
+            "metodo_dos_passos": step_method(c.raw, before.get("metodo_dos_passos"), _capitalizacao.table_manifest(c) if _capitalizacao.ligada(c) else None,
+                                             _mercado.assembly(c) if _mercado.ligada(c) else None),
+            "formacao": {r: sha(where["formacao"] / r / "resultado" / PANEL_TABLE) for r in ("A", "B")}, "camadas": {n: sha(where["camadas"] / n) for n in LAYER_OUTPUTS}}
+
 
 CARRIED = ("value_corrections", "lineage", "scope_equivalence", "row_flags")
 
@@ -69,6 +88,7 @@ def main(c, so_conferir_trava: str = None):
         raise SystemExit("configuração de prova: a cópia não roda (a base já está registrada)")
     summary = approved_lock(c)
     skip = {"copiar"} | (set() if _decisoes.ligadas(c) else set(ETAPAS_DECISOES)) | (set() if _capitalizacao.ligada(c) else set(ETAPAS_CAPITALIZACAO))
+    skip |= (set() if _mercado.ligada(c) else set(ETAPAS_MERCADO)) | (set() if _retornos.ligada(c) else set(ETAPAS_RETORNOS))
     dirty = vigia_limpa(c, registros([e for e in ETAPAS if e not in skip]))
     if dirty:
         sys.exit(f"a vigia dos insumos não aprovou todas as etapas (aberturas/<etapa>.json): {dirty}")
@@ -81,13 +101,14 @@ def main(c, so_conferir_trava: str = None):
     if not names or any(sha(source / n) != recorded[n] for n in names) or sha(c.RUN_BASE / "base.json") != recorded.get("base.json"):
         sys.exit(f"a base em {c.RUN_BASE} não é a que a trava aprovou: rode a trava de novo")
     base_dir = c.RUN_BASE
-    if _capitalizacao.ligada(c):  # a base com a capitalização nova, só com a conferência dela aprovada
-        base_dir, recorded = _capitalizacao.current(c)
+    if _capitalizacao.ligada(c) or _mercado.ligada(c) or _retornos.ligada(c):  # a base do último passo próprio, só com a conferência dele aprovada
+        base_dir, recorded = _retornos.current(c)
         source = base_dir / "resultado"
     if _decisoes.ligadas(c):  # B3 da fase F (cartão de 19/12/2026, "Dois passos"): vai a base com as decisões, só com a conferência delas aprovada
         decided = _decisoes.approved_decisions(c)
         base_dir, source, recorded = _decisoes.folder(c), _decisoes.folder(c) / "resultado", decided["sha256"]
     used = read_json(base_dir / "base.json")["inputs"]
+    beginning = start(c, source, recorded)
     partial = c.NEW_BASE.with_name(c.NEW_BASE.name + ".partial")
     assert_writable(c, c.NEW_BASE, partial)
     if c.NEW_BASE.exists() or partial.exists():
@@ -102,6 +123,7 @@ def main(c, so_conferir_trava: str = None):
     bad = [str(b) for a, b in pairs if sha(a) != sha(b)]
     if bad:
         sys.exit(f"cópia diferente do original: {bad}")
+    write_json(c.O / START, beginning)  # antes do nome final: uma base publicada nunca fica sem a partida
     for i in range(10):  # o OneDrive pode segurar a pasta por alguns segundos
         try:
             os.replace(partial, c.NEW_BASE)

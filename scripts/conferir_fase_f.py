@@ -8,7 +8,7 @@ painel, base nem rodada, então pode rodar no contêiner e no PC fora de rodada 
     python scripts/conferir_fase_f.py --saida <arquivo.json>  # grava o relatório
 
 O relatório diz, por item, ``ok`` (pronto), ``pendente`` (falta trabalho conhecido, com a causa) ou ``fora`` (não dá para conferir nesta máquina).
-A rodada só começa com todos os itens da etapa em ``ok``; os bloqueios B1 a B8 de config/fase_f/rodada6.json ficam ``pendente`` até alguém fechar
+A rodada só começa com todos os itens da etapa em ``ok``; os bloqueios B1 a B10 de config/fase_f/rodada6.json ficam ``pendente`` até alguém fechar
 e trocar o teste aqui.
 """
 from __future__ import annotations
@@ -210,7 +210,8 @@ def capitalizacao_pre_v15_3() -> dict:
 
 def cadeia_base_opcoes(cfg: dict = None) -> dict:
     """B3: a cadeia-base sabe ligar a dívida sem arrendamento e a situação do FCA na data, e a configuração da cadeia da rodada6 liga as decisões que o
-    roteiro pede (``f4_base.decisoes_da_base``; revisão do PR 116, A5: a configuração da cadeia é que decide, e ela ainda é escrita no dia) e a capitalização da F2 (``f4_base.capitalizacao_nova``, 23/12/2026)."""
+    roteiro pede (``f4_base.decisoes_da_base``; revisão do PR 116, A5: a configuração da cadeia é que decide, e ela ainda é escrita no dia) e a capitalização da F2 e os
+    retornos novos (``f4_base.capitalizacao_nova``, ``mercado_estendido`` e ``retornos_novos``, 23/12/2026)."""
     texto = "\n".join(p.read_text("utf8") for p in sorted((ROOT / "marketdata/cadeia_base").glob("*.py")))
     tem = {"debt_without_leases": "debt_without_leases" in texto, "fca_situation": "fca_situation" in texto}
     f4 = (cfg or {}).get("f4_base") or {}
@@ -223,9 +224,9 @@ def cadeia_base_opcoes(cfg: dict = None) -> dict:
     else:
         escrito = json.loads(caminho.read_text("utf8"))
         gravado = escrito.get("decisoes_da_base")
-        capitalizacao = escrito.get("capitalizacao_nova") == pedidos.get("capitalizacao_nova")
-        cadeia = {"arquivo": f4["cadeia"], "decisoes_da_base": gravado, "esperado": esperado, "igual": gravado == esperado, "capitalizacao_nova_igual": capitalizacao}
-        estado = OK if gravado == esperado and esperado and capitalizacao else PENDENTE
+        passos = {f"{k}_igual": escrito.get(k) == pedidos.get(k) for k in ("capitalizacao_nova", "mercado_estendido", "retornos_novos")}
+        cadeia = {"arquivo": f4["cadeia"], "decisoes_da_base": gravado, "esperado": esperado, "igual": gravado == esperado, **passos}
+        estado = OK if gravado == esperado and esperado and all(passos.values()) else PENDENTE
     if not all(tem.values()):
         estado = PENDENTE
     return _item(estado, "B3: decisões da base na cadeia-base (arrendamento fora da dívida, situação do FCA) e ligadas na configuração da rodada6", cadeia=cadeia, **tem)

@@ -20,6 +20,7 @@ As de `REGISTRY_COLUMNS`, mais as opcionais de `OPTIONAL_COLUMNS`:
   - Os proventos dele dentro da janela não entram.
   - Uma troca em que nada do que se recebe negocia na B3 vira `opa_cash_exit`, porque são só valores documentados e o volume B3 é exigido só na entrada.
   - A Magnesita é esse caso: R$ 19,85 mais 0,1998 ação da RHI Magnesita N.V., em Londres.
+- `ressalva`: o que o valor não prova (23/12/2026), acrescentado à evidência da correção. A Somos (022551) entra a R$ 24,76, que é o teto: R$ 22,32 à vista mais até R$ 2,44 retidos e contingentes. O valor da IGB (006815) não inclui a parcela contingente da oferta.
 
 ## Como a regra avalia a troca
 

@@ -168,7 +168,8 @@ def delisting_rows(state: pd.DataFrame, audit: pd.DataFrame) -> pd.DataFrame:
     last = s.loc[s.included_main].groupby("company_id").formation_date.max().rename("ultima_principal")
     cand = s.loc[s.accounting_usable & s.security_eligible & ~s.return_observed
                  & s.primary_exclusion.isin(["endpoint_not_observed", "instrument_or_return_unavailable"])].join(last, on="company_id", how="inner")
-    cand = cand.loc[cand.formation_date.gt(cand.ultima_principal)]
+    # an empty join keeps ``company_id`` as the index name too, which the next join refuses: every exit may have a documented return (B1)
+    cand = cand.loc[cand.formation_date.gt(cand.ultima_principal)].reset_index(drop=True)
     later = s.loc[s.return_observed].groupby("company_id").formation_date.max().rename("ultimo_retorno")
     cand = cand.join(later, on="company_id", how="left")
     cand = cand.loc[cand.ultimo_retorno.isna() | cand.formation_date.gt(cand.ultimo_retorno)]
