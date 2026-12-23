@@ -1,0 +1,21 @@
+company_id,provider_symbol,ticker,share_type,com_date,date,ex_marks,before,close,cash_per_share,cause
+BR_CVM_002453,CMIG3.B3,CMIG3,ON,2013-12-26,2013-12-27,B,18.69,14.4,0.0,"documento lido: a ação recebe outro papel, não ações da própria espécie (ações preferenciais (PN, CMIG4))"
+BR_CVM_006173,TASA3.B3,FJTA3,ON,2011-07-06,2011-07-07,BG,3.7,3.18,0.0,"a v17 suspendeu a janela: a ação recebeu também outra espécie, e uma razão só não a descreve"
+BR_CVM_006173,TASA4.B3,FJTA4,PN,2011-07-06,2011-07-07,BG,3.39,3.16,0.0,"a v17 suspendeu a janela: a ação recebeu também outra espécie, e uma razão só não a descreve"
+BR_CVM_014133,TOYB4.B3,TOYB4,PN,2015-08-25,2015-08-26,G,0.00001,2.5,0.0,"razão documentada 1e-06, mas o preço de antes estava no mínimo da bolsa e não mede o retorno do dia"
+BR_CVM_014133,TOYB3.B3,TOYB3,ON,2015-08-26,2015-08-27,G,0.00001,2.7,0.0,"razão documentada 1e-06, mas o preço de antes estava no mínimo da bolsa e não mede o retorno do dia"
+BR_CVM_016101,GFSA3.B3,GFSA3,ON,2017-03-22,2017-03-23,GS,2.04,27.53,0.0,a razão das quantidades do FRE não é exata ou muda entre documentos: 0.0741673
+BR_CVM_016101,GFSA3.B3,GFSA3,ON,2022-09-22,2022-09-23,G,1.19,11.29,0.0,a razão das quantidades do FRE não é exata ou muda entre documentos: 0.112266
+BR_CVM_020125,SAUD3.B3,ODPV3,ON,2022-04-04,2022-04-05,X,12.4,11.04,0.079059408,a razão das quantidades do FRE não é exata ou muda entre documentos: 1.06996
+BR_CVM_020745,SLCE3.B3,SLCE3,ON,2023-05-08,2023-05-09,DB,39.49,35.92,0.0,a razão das quantidades do FRE não é exata ou muda entre documentos: 1.09991
+BR_CVM_020770,EZTC3.B3,EZTC3,ON,2016-04-29,2016-05-02,DB,16.7,15.53,0.989774546,a razão das quantidades do FRE não é exata ou muda entre documentos: 1.05058
+BR_CVM_020770,EZTC3.B3,EZTC3,ON,2019-04-26,2019-04-29,DB,26.62,21.78,0.140397896,a razão das quantidades do FRE não é exata ou muda entre documentos: 1.21211
+BR_CVM_021636,RNEW3.B3,RNEW3,ON,2018-11-21,2018-11-22,G,0.92,8.53,0.0,a razão das quantidades do FRE não é exata ou muda entre documentos: 0.0999991
+BR_CVM_021636,RNEW4.B3,RNEW4,PN,2018-11-21,2018-11-22,G,0.81,7.5,0.0,a razão das quantidades do FRE não é exata ou muda entre documentos: 0.100003
+BR_CVM_022330,RJCP3.B3,RJCP3,ON,2011-10-20,2011-10-21,BS,0.93,0.95,0.0,"documento lido: a ação recebe outro papel, não ações da própria espécie (direito de preferência para subscrever ações ON a R$ 0,56 por ação (aumento de capital em bens))"
+BR_CVM_022330,RJCP3.B3,RJCP3,ON,2012-12-28,2013-01-02,B,0.03,0.02,0.0,"documento lido: a ação recebe outro papel, não ações da própria espécie (bônus de subscrição (cada bônus dá direito a subscrever 5 ON a R$ 0,04 por ação, exercício de 07/01/2013 a 31/01/2013))"
+BR_CVM_023264,ABEV3.B3,AMBV3,ON,2010-12-17,2010-12-20,B,206.99,41.82,0.0,nenhum evento da espécie no quadro 17.3 do FRE de 120 dias antes a 3 depois
+BR_CVM_023264,AMBV4.B3,AMBV4,PN,2010-12-17,2010-12-20,B,244.98,49.25,0.0,nenhum evento da espécie no quadro 17.3 do FRE de 120 dias antes a 3 depois
+BR_CVM_025747,IFCM3.B3,IFCM3,ON,2025-11-11,2025-11-12,GS,2.55,2.35,0.0,"documento lido: a ação recebe outro papel, não ações da própria espécie (direito de preferência à subscrição de novas ações ON a R$ 3,00 por ação (aumento de capital privado por capitalização de créditos))"
+BR_CVM_027650,RVEE3.B3,RVEE3,ON,2025-08-13,2025-08-14,BS,30.0,17.01,0.0,"documento lido: a ação recebe outro papel, não ações da própria espécie (direito de preferência para subscrever ações ON a R$ 11,80 por ação (até 15,53650264 ON por ação na subscrição máxima))"
+BR_CVM_027740,DMMO3.B3,DMMO3,ON,2019-05-31,2019-06-03,G,0.39,3.59,0.0,nenhum evento da espécie no quadro 17.3 do FRE de 120 dias antes a 3 depois

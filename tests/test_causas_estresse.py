@@ -33,4 +33,4 @@ def test_the_proposed_causes_are_a_valid_registry(tmp_path):
     proposed = pl.read_csv(rc.PROPOSTAS, infer_schema=False)
     path = tmp_path / "r.json"
     path.write_text(json.dumps({"version": "t", "causas": proposed.select("controle", "company_id", "data", "causa", "documento").to_dicts()}), encoding="utf8")
-    assert len(load_causes(path)) == proposed.height == 267
+    assert len(load_causes(path)) == proposed.height == 373
