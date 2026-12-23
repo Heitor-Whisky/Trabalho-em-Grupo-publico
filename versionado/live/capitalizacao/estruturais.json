@@ -1,8 +1,8 @@
 {
- "id": "estruturais_20261214",
- "data": "2026-12-14",
+ "id": "estruturais_20261223",
+ "data": "2026-12-23",
  "decisao": "Correções de estrutura nos meses novos (decisão D3 da pendência 0o, opção i, aprovada pelo pesquisador em 07/12/2026): a regra vale nos meses novos enquanto o documento mais recente entregue até a data, o que a linha lê, mostrar a mesma estrutura; se ele contradisser, a execução para e o caso vai à curadoria. A companhia pendente fica NA com causa até a triagem.",
- "nota": "regras: classe_a_somar soma ao me_documental a quantidade da coluna_quantidade vezes o preço da coluna_preco; a estrutura é a mesma quando a coluna_quantidade tem quantidade e as colunas_fora_da_soma estão zeradas. escala_classe multiplica a classe pelo fator enquanto a quantidade lida for a quantidade_lida. Ficam fora, sem documento com sha256 ou por não valerem em mês novo: as 127 linhas da v15.3 (escala da classe em 11 companhias, cada uma com o fim no documento que já traz a escala certa; o CSV da v15.3 cita os documentos pelo número, sem sha256). direitos_economicos (GOL, 14/12/2026, cartão \"Fração do estatuto\": classe sem pregão próprio cujos direitos econômicos o estatuto fixa como fração de outra vale o preço da outra vezes a fração) entra com o estatuto de 23/03/2015; os meses de 2015-03 a 2016-03, com a quantidade de ON de antes do desdobramento, e de 2025-07 a 2025-10 ficam com o erro provado (camada conferencia_gol_20261214), que vence a estrutura.",
+ "nota": "regras: classe_a_somar soma ao me_documental a quantidade da coluna_quantidade vezes o preço da coluna_preco; a estrutura é a mesma quando a coluna_quantidade tem quantidade e as colunas_fora_da_soma estão zeradas. escala_classe multiplica a classe pelo fator enquanto a quantidade lida for a quantidade_lida. Ficam fora, sem documento com sha256 ou por não valerem em mês novo: as 127 linhas da v15.3 (escala da classe em 11 companhias, cada uma com o fim no documento que já traz a escala certa; o CSV da v15.3 cita os documentos pelo número, sem sha256). direitos_economicos (GOL, 14/12/2026, cartão \"Fração do estatuto\": classe sem pregão próprio cujos direitos econômicos o estatuto fixa como fração de outra vale o preço da outra vezes a fração) entra com o estatuto de 23/03/2015; os meses de 2015-03 a 2016-03, com a quantidade de ON de antes do desdobramento, e de 2025-07 a 2025-10 ficam com o erro provado (camada conferencia_gol_20261214), que vence a estrutura. Em 23/12/2026 entram as sete companhias das camadas v12.3 e v12.4 (Azul, Track & Field, Santos Brasil, Taesa, Alupar, Abril Educação e Iguatemi), cada uma com o documento que prova a estrutura; e a GOL ganha a vigencia 2015-03-23, a data da ata do desdobramento.",
  "regras": [
   {
    "company_id": "BR_CVM_014664",
@@ -26,6 +26,7 @@
   {
    "company_id": "BR_CVM_019569",
    "entrega": "2015-03-23",
+   "vigencia": "2015-03-23",
    "regra": {
     "tipo": "direitos_economicos",
     "classe": "ON",
@@ -36,6 +37,101 @@
    "documento": "Estatuto Social consolidado aprovado na AGE de 23/03/2015, art. 5º, §3º, alíneas (a) a (d), e §7º (IPE 460568, categoria Estatuto Social, entregue em 2015-03-23); https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=460568&numSequencia=3315&numVersao=1 | Ata da AGE de 23/03/2015: desdobramento das 143.858.204 ON em 35 para 1 (5.035.037.140 ON) e reforma do estatuto (IPE 460478, entregue em 2015-03-23); https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=460478&numSequencia=3225&numVersao=1 | Estatuto Social da AGE de 30/05/2025, art. 5º, §3º, alínea c (IPE 1385204): a mesma razão vigente em 2025; https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1385204&numSequencia=909916&numVersao=1",
    "sha256": "22321fce4898942188953df899236b01f54e7e0ea6f4d2d601bdb0e5a6d4cde9 | dc5673a06207839c22b32427ba7f3d764406fb978dfcb9a610cbdad95bc2e31d | 88a181acbc7e1baa8e7896350d07d095931b6677991221d328470cbd0b91be63",
    "motivo": "direitos_economicos (decisão do pesquisador de 14/12/2026, cartão \"Fração do estatuto\"): a ON da GOL não tem pregão próprio (nenhum negócio de GOLL3 no lote padrão nem no fracionário da COTAHIST de 2009 a 03/2026) e o estatuto fixa os direitos econômicos da PN em 35 vezes os da ON desde a AGE de 23/03/2015 (desdobramento das ON de 1 para 35: dividendos, reembolso, tag along e conversão 35 ON para 1 PN); a ON vale o preço da PN vezes 1/35. A regra já era a da camada correcao_v12_3 (122 linhas de 2016-04 a 2026-05, documento 55394); o estatuto de 30/05/2025 mantém a razão."
+  },
+  {
+   "company_id": "BR_CVM_008672",
+   "entrega": "2021-10-19",
+   "regra": {
+    "tipo": "classe_pela_unit",
+    "unit": "IGTI11",
+    "classe": "PN",
+    "composicao": {
+     "ON": 1,
+     "PN": 2
+    }
+   },
+   "documento": "Estatuto Social da Iguatemi S.A., art. 54, parágrafo primeiro (IPE 908391, categoria Estatuto Social, entregue em 2021-10-19), baixado do RAD em 23/12/2026; https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=908391&numSequencia=433125&numVersao=1 | Aviso aos Acionistas de 20/12/2021, o desdobramento mantém a composição (IPE 927613, entregue em 2021-12-20), baixado do RAD em 23/12/2026; https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=927613&numSequencia=452347&numVersao=1",
+   "sha256": "a4ccde508416dd53977e031346fd5bd69946a1d5719714884327d581ef8f73c1 | 8f5f80feee1a2d2b0124fbcce3bd683b2f4579b693a5a394737b1b43cfe82189",
+   "motivo": "classe_pela_unit (decisão do pesquisador de 08/12/2026, \"Regras no pacote, com documento\"; camada v12.3, 9 meses de 2021-12 a 2022-08): a PN da Iguatemi não negociou sozinha até 08/2022 e vale a unit IGTI11 (1 ON + 2 PN) menos a ON, dividida por 2. O estatuto é de antes do primeiro pregão da unit (22/11/2021), e a regra alcança também 2021-11. O documento é o mesmo de composicao_units.json."
+  },
+  {
+   "company_id": "BR_CVM_017892",
+   "entrega": "2010-08-05",
+   "fim": "2016-08-16",
+   "regra": {
+    "tipo": "classes_pela_unit",
+    "unit": "STBP11",
+    "acoes_por_unit": 5
+   },
+   "documento": "FRE ref 2010 v1 (RAD 1786, entregue 2010-08-05), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/1786.zip) | fim: Comunicado ao Mercado de 16/08/2016 (IPE 528372, entregue 2016-08-16), baixado do RAD em 11/12/2026",
+   "sha256": "74fed4a4be9371583d1be848b21a05b71f2cc13f5c804e670ddfbeb91f384a32 | 0511453c1b7e21afe36becb93acb9bdbcb2cb06c4c7c2abedd25376a8cdca22c",
+   "motivo": "classes_pela_unit (decisão do pesquisador de 08/12/2026, \"Regras no pacote, com documento\"; camada v12.4, 63 meses de 2011-05 a 2016-07): na Santos Brasil, só a unit STBP11 negocia e nenhuma classe tem preço próprio; a unit é 1 ON + 4 PN, e cada ação vale a unit dividida por 5. O documento é o mesmo de composicao_units.json."
+  },
+  {
+   "company_id": "BR_CVM_020257",
+   "entrega": "2012-05-28",
+   "regra": {
+    "tipo": "classes_pela_unit",
+    "unit": "TAEE11",
+    "acoes_por_unit": 3
+   },
+   "documento": "FRE ref 2012 v1 (RAD 18266, entregue 2012-05-28), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/18266.zip)",
+   "sha256": "25e083b605fb35ecc2e35ed63316ba38353ec4de1b0eb60f0193a72fed4beae8",
+   "motivo": "classes_pela_unit (decisão do pesquisador de 08/12/2026, \"Regras no pacote, com documento\"; camada v12.4, 60 meses de 2012-05 a 2017-04): na Taesa, só a unit TAEE11 negocia e nenhuma classe tem preço próprio; a unit é 1 ON + 2 PN, e cada ação vale a unit dividida por 3. O documento é o mesmo de composicao_units.json."
+  },
+  {
+   "company_id": "BR_CVM_021490",
+   "entrega": "2013-05-30",
+   "regra": {
+    "tipo": "classes_pela_unit",
+    "unit": "ALUP11",
+    "acoes_por_unit": 3
+   },
+   "documento": "FRE 28831 v8 ref 2013 recebido 2013-05-30, trecho 021490201301010208.fre__Documento.xml do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207)",
+   "sha256": "66b029bea65c8a5e0083697179db6f36bcae7391afc57c485d849e7ad771c16f",
+   "motivo": "classes_pela_unit (decisão do pesquisador de 08/12/2026, \"Regras no pacote, com documento\"; camada v12.4, 28 meses de 2014-05 a 2016-08): na Alupar, só a unit ALUP11 negocia e nenhuma classe tem preço próprio; a unit é 1 ON + 2 PN, e cada ação vale a unit dividida por 3. O documento é o mesmo de composicao_units.json."
+  },
+  {
+   "company_id": "BR_CVM_022551",
+   "entrega": "2011-07-25",
+   "fim": "2014-09-17",
+   "regra": {
+    "tipo": "classes_pela_unit",
+    "unit": "ABRE11",
+    "acoes_por_unit": 3
+   },
+   "documento": "FRE ref 2011 v1 (RAD 10293, entregue 2011-07-25), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/10293.zip) | fim: FRE ref 2014 v10 (RAD 41316, entregue 2014-09-17), baixado do RAD em 11/12/2026",
+   "sha256": "aa2f6a1b47a7a1c5f9c07a1cb9a358da9d8c7872c9815175735b380b45fefa6f | f46a14e11ec906b2465787b46d80a8300d15fc20f639345ad15e42829f2f12b6",
+   "motivo": "classes_pela_unit (decisão do pesquisador de 08/12/2026, \"Regras no pacote, com documento\"; camada v12.4, 28 meses de 2012-05 a 2014-08): na Abril Educação, só a unit ABRE11 negocia e nenhuma classe tem preço próprio; a unit é 1 ON + 2 PN, e cada ação vale a unit dividida por 3. O documento é o mesmo de composicao_units.json."
+  },
+  {
+   "company_id": "BR_CVM_024112",
+   "entrega": "2017-04-26",
+   "fim": "2026-01-13",
+   "regra": {
+    "tipo": "direitos_economicos",
+    "classe": "ON",
+    "classe_do_preco": "PN",
+    "numerador": 1,
+    "denominador": 75
+   },
+   "documento": "FRE 64444 v3 ref 2017, entregue em 26/04/2017, trecho 024112201701010803.fre__DireitoClasseEspecieAcao.xml do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207) | fim: Fato Relevante de 13/01/2026, conversão de todas as PN em ON (IPE 991388; o PDF está na evidência da v15, data/audits/v15_20261024/c2/evidencias)",
+   "sha256": "dbab4b1081ba3edcd98e4507e7d9412d3ef03bbdaf6b9fe4807e9cb30ebc0f49 | 941c93b974e4d2262a3f3f65516373abf6c86d6eb1b764009c13aa47f5e9688f",
+   "motivo": "direitos_economicos (decisão do pesquisador de 08/12/2026, \"Regras no pacote, com documento\"; camada v12.3, 92 meses de 2018-05 a 2025-12): a ON da Azul não tem pregão próprio e a PN recebe dividendo \"em valor equivalente a 75 vezes o dividendo atribuído aos titulares de ações ordinárias\"; a ON vale o preço da PN vezes 1/75. A estrutura acaba na conversão das PN em ON (eficaz em 12/01/2026)."
+  },
+  {
+   "company_id": "BR_CVM_025208",
+   "entrega": "2020-10-23",
+   "regra": {
+    "tipo": "direitos_economicos",
+    "classe": "ON",
+    "classe_do_preco": "PN",
+    "numerador": 1,
+    "denominador": 10
+   },
+   "documento": "FRE 97827 v2 ref 2020, entregue em 23/10/2020, trecho 025208202001010802.fre__DireitoClasseEspecieAcao.xml do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207)",
+   "sha256": "bc5d285f0d2740bc64c87c2fe013f90d96d829ee8d4f6b6887645c67b96881fe",
+   "motivo": "direitos_economicos (decisão do pesquisador de 08/12/2026, \"Regras no pacote, com documento\"; camada v12.3, 72 meses de 2020-11 a 2026-10): a ON da Track & Field não tem pregão próprio e a PN recebe \"dividendos iguais a 10 (dez) vezes o valor pago a cada ação ordinária\", com o mesmo múltiplo no reembolso; a ON vale o preço da PN vezes 1/10. O documento é de antes do fim de 10/2020, e a regra alcançaria também esse mês; a linha que ainda lê o ITR de antes da oferta, sem PN, vai à curadoria."
   }
  ],
  "pendentes": [

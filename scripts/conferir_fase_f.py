@@ -194,7 +194,17 @@ def capitalizacao_pre_v15_3() -> dict:
     texto = json.dumps(estruturais, ensure_ascii=False)
     out["estruturais_direitos_economicos"] = texto.count('"direitos_economicos"')
     out["estruturais_units"] = texto.count('"classes_pela_unit"') + texto.count('"classe_pela_unit"')
-    falta = any(v["com_documento"] < v["linhas"] for k, v in out.items() if k.endswith(".csv"))
+    # a linha de destino "registro" só fecha quando entra em erro_provado.csv (o antes é o da saída definitiva da FF3 2.25); a que a 2.25 já lê certo
+    # troca o destino para "ja_na_2_25". A de destino "curadoria" espera a decisão do pesquisador.
+    registro = set()
+    for nome, finalidade in (("erro_provado.csv", "mensal"), ("erro_provado_dezembro.csv", "dezembro_formacao")):
+        with open(LIVE / "capitalizacao" / nome, encoding="utf8") as f:
+            registro |= {(l["company_id"], l["ano_mes"], finalidade) for l in csv.DictReader(f)}
+    with open(CAPITALIZACAO_PRE_V15_3 / "linhas_para_o_registro.csv", encoding="utf8") as f:
+        linhas = list(csv.DictReader(f))
+    out["linhas_fora_do_registro"] = sum(1 for l in linhas if l["destino"] == "registro" and (l["company_id"], l["ano_mes"], l["finalidade"]) not in registro)
+    out["linhas_a_decidir"] = sum(1 for l in linhas if l["destino"] == "curadoria")
+    falta = out["linhas_fora_do_registro"] > 0 or out["linhas_a_decidir"] > 0 or any(v["com_documento"] < v["linhas"] for k, v in out.items() if k.endswith(".csv"))
     return _item(PENDENTE if falta else OK, "B2: correções anteriores à v15.3 com documento (capitalização da base inteira)", **out)
 
 
