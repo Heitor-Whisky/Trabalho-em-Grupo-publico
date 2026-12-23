@@ -335,6 +335,20 @@ def test_return_correction_checks_fail_loudly():
     assert skipped["return_correction"].null_count() == skipped.height
 
 
+def test_a_window_priced_on_the_b3_series_takes_the_correction_of_that_series():
+    # The provider of a .B3 symbol is the supplementary B3 series: the decided ex-day formula (B4) replaces its return in the same way.
+    returns, key = returns_with_benchmark(), (pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 3, 31))
+    symbol = correction_frame()["provider_symbol"][0].replace(".SA", ".B3") if "provider_symbol" in correction_frame().columns else "AAAA3.B3"
+    direct = returns.with_columns(pl.when(key).then(pl.lit(symbol)).otherwise(pl.col("provider_symbol")).alias("provider_symbol"),
+                                  *[pl.when(key).then(pl.lit("b3_cotahist_total_return")).otherwise(pl.col(c)).alias(c) for c in ("entry_price_source", "exit_price_source")])
+    frame = correction_frame().with_columns(pl.lit(symbol).alias("provider_symbol"))
+    row, plain = (apply_return_corrections(r, c).filter(key).row(0, named=True) for r, c in ((direct, frame), (returns, correction_frame())))
+    assert row["return_yahoo_adj"] == plain["return_yahoo_adj"] and row["return_original"] == returns.filter(key)["return_yahoo_adj"].item()
+    # a .B3 symbol priced by the provider, or the opposite, is a wrong frame
+    with pytest.raises(ValueError, match="retorno original do provedor"):
+        apply_return_corrections(direct.with_columns(pl.lit("yahoo_chart_adjusted_close").alias("entry_price_source")), frame)
+
+
 def test_corrected_window_takes_the_b3_endpoints_as_traded():
     # Provider prices at both ends but no provider volume at the exit: the B3 correction (volume at both ends) makes it observed.
     returns = returns_with_benchmark()

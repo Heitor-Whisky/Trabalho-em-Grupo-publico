@@ -52,7 +52,7 @@ A PARD3 já trazia o dela somado. Os três entram em `valor_dinheiro` e ficam de
 - 5 não têm pregão numa das pontas (SCLO4, IGBR3, TCNO4 duas vezes, JSLG3) e nenhum provento na janela: a fórmula não as muda.
 - 302 janelas do Yahoo a B3 não compara: 296 por quebra na série e 6 sem pregão numa ponta (`janelas_sem_comparacao.csv`).
 
-São poucas. Pelo roteiro, refazem-se: é aplicar a elas a fórmula que o pesquisador já decidiu em 08/12/2026 (B4). Fica para um PR próprio.
+São poucas. Pelo roteiro, refazem-se: é aplicar a elas a fórmula que o pesquisador já decidiu em 08/12/2026 (B4). Feito no mesmo dia, em `versionado/audits/b10_formula_dia_ex_20261223`: o passo refaz as 106 e, desde então, `contar_formula.py` só lista as quatro sem pregão na ponta (a quinta, JSLG3, era uma troca e foi ao registro). As saídas desta pasta são da contagem anterior a isso.
 
 ## O que falta
 
