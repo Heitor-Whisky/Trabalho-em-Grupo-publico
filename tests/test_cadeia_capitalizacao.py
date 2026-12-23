@@ -146,7 +146,7 @@ def test_a_copia_leva_a_base_com_a_capitalizacao_nova_e_so_com_a_conferencia(wor
     # as decisões da base partem da base com a capitalização nova, não da que a trava aprovou
     monkeypatch.setitem(world.raw, "decisoes_da_base", {"fca_situation": True})
     monkeypatch.setattr(decisoes, "apply", lambda cfg, _: cfg | {"quality_flags": cfg["quality_flags"] | {"fca_situation": True}})
-    assert decisoes.configurar(world)["origem"] == (capitalizacao.base_folder(world) / "base.json").as_posix()
+    assert Path(decisoes.configurar(world)["origem"]) == capitalizacao.base_folder(world) / "base.json"
     assert json.loads((decisoes.folder(world) / "base.json").read_text("utf8"))["inputs"]["row_flags"].endswith("base_capitalizacao/camadas/marcas.csv")
     monkeypatch.undo()
     _environment(monkeypatch, world.ROOT)
