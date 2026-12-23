@@ -10,7 +10,8 @@ vezes. Prova, nesta ordem:
   (LEIA_ME.md, "O Yahoo que mostra um só pagamento");
 - ``outra_classe``: o Yahoo ou um documento provou, com a mesma contagem, o mesmo ato (companhia, tipo, data com, aprovação e ``n``) em outra classe, e nenhuma outra prova dá outra contagem (``yahoo_uma`` não é prova: nem passa a outra classe, nem impede a soma);
 - ``pendente``: nenhum deles; conta uma vez, como antes, e vai à lista de leitura.
-``total_data`` é tudo o que a B3 paga por ação da classe naquela data com, já com a contagem desta tabela: é contra ele que ``cadeia_base/retornos.py`` confere a série.
+``total_data`` é tudo o que a classe paga por ação naquela data com: os registros da B3, já com a contagem desta tabela, mais o dinheiro dos eventos documentados (DOCUMENTADOS).
+É contra ele que ``cadeia_base/retornos.py`` confere a série. Sem o dinheiro documentado, o complemento da Cemig de 26/04/2007 cobriria a falta das parcelas do mesmo dia.
 O dia com vários grupos repetidos só é decidido quando uma única combinação de "todas" e "uma" fecha."""
 import argparse
 from itertools import product
@@ -26,6 +27,7 @@ R = "versionado/research/"
 COLETAS = [R + "eventos_b3_20261002", R + "eventos_b3_20261126"]
 YAHOO = [R + "precos_yahoo_v12_20261017/precos.parquet", R + "precos_yahoo_20261126/precos.parquet"]
 FORMACAO = "versionado/audits/formacao_v17_20261030/resultado/painel_formacao.parquet"
+DOCUMENTADOS = "versionado/live/eventos_documentados/eventos_documentados.csv"
 SAIDA = "versionado/live/parcelas_b3/parcelas_iguais.csv"
 TOL, MAX_DIAS, MAX_GRUPOS = 0.03, 5, 8
 
@@ -36,10 +38,17 @@ def registros() -> pl.DataFrame:
     return union_records(*[pl.read_parquet(localizar(p) / "eventos_dinheiro.parquet") for p in COLETAS]).join(emissores, on="code")
 
 
+def documentados() -> pl.DataFrame:
+    """O dinheiro por ação dos eventos documentados que as séries novas somam aos registros da B3: companhia, classe, data com e valor."""
+    d = pl.read_csv(localizar(DOCUMENTADOS), infer_schema=False).filter(pl.col("kind") == "cash")
+    return d.select("company_id", pl.col("share_type").alias("typeStock"), pl.col("com_date").str.to_date().dt.strftime("%d/%m/%Y").alias("lastDatePriorEx"),
+                    pl.col("value").cast(pl.Float64).alias("value_per_share"))
+
+
 def totais(tabela: pl.DataFrame) -> pl.DataFrame:
     """``tabela`` com ``total_data``: a soma por ação de todos os proventos da classe na data com."""
-    dia = (cash_events(registros(), tabela).group_by("company_id", pl.col("share_type").alias("typeStock"), pl.col("com_date").dt.strftime("%d/%m/%Y").alias("lastDatePriorEx"))
-           .agg(pl.col("value_per_share").sort().sum().round(12).alias("total_data")))
+    b3 = cash_events(registros(), tabela).select("company_id", pl.col("share_type").alias("typeStock"), pl.col("com_date").dt.strftime("%d/%m/%Y").alias("lastDatePriorEx"), "value_per_share")
+    dia = (pl.concat([b3, documentados()]).group_by("company_id", "typeStock", "lastDatePriorEx").agg(pl.col("value_per_share").sort().sum().round(12).alias("total_data")))
     return tabela.join(dia, on=["company_id", "typeStock", "lastDatePriorEx"], how="left", validate="m:1", maintain_order="left")
 
 
