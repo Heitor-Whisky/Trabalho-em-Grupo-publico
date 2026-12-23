@@ -3,12 +3,14 @@ import csv
 import hashlib
 import importlib.util
 import io
+import json
 import zipfile
 from pathlib import Path
 
 import pytest
 
-PASTA = Path(__file__).resolve().parents[1] / "versionado/audits/ff3_balancos_ausentes_20261223"
+ROOT = Path(__file__).resolve().parents[1]
+PASTA = ROOT / "versionado/audits/ff3_balancos_ausentes_20261223"
 COMPOSICAO = (b"<C><CodigoEscalaQuantidade>2</CodigoEscalaQuantidade><QuantidadeAcaoOrdinariaCapitalIntegralizado>124974</QuantidadeAcaoOrdinariaCapitalIntegralizado>"
               b"<QuantidadeAcaoOrdinariaTesouraria>3000</QuantidadeAcaoOrdinariaTesouraria></C>")
 LINHA = {"doc_id": "44877", "company_id": "BR_CVM_006211", "tipo_doc": "DFP", "versao": "1", "data_ref": "2014-12-31", "entrega": "2015-03-10"}
@@ -83,3 +85,35 @@ def test_lista_autorizada():
     assert len(linhas) == 7687 and len(list(csv.DictReader(io.StringIO(lista.read_text("utf8"))))) == 7687
     with pytest.raises(SystemExit):
         c.ler_lista(lista, "0" * 64)
+
+
+def test_montar_insumos_declara_so_o_que_o_manifesto_confirma(tmp_path, monkeypatch, capsys):
+    """O ensaio copia os primeiros da lista para pasta própria e declara cada um; arquivo alterado, documento que falta e divergente não passam calados."""
+    espec = importlib.util.spec_from_file_location("montar_insumos", PASTA / "montar_insumos.py")
+    m = importlib.util.module_from_spec(espec)
+    espec.loader.exec_module(m)
+    baixados, sha = tmp_path / "baixados", lambda b: hashlib.sha256(b).hexdigest()
+    (baixados / "docs").mkdir(parents=True)
+    (baixados / "docs/a.zip").write_bytes(b"a")
+    (baixados / "docs/c.zip").write_bytes(b"c")
+    (baixados / "manifesto.csv").write_text("doc_id,situacao,arquivo,sha256_arquivo\n1,falhou: URLError,,\n"
+                                            f"1,ok,docs/a.zip,{sha(b'a')}\n2,divergente,divergentes/b.zip,{sha(b'b')}\n3,ok,docs/c.zip,{sha(b'c')}\n", "utf8")
+    (tmp_path / "lista.csv").write_text("doc_id\n1\n2\n3\n4\n", "utf8")
+    monkeypatch.chdir(ROOT)
+    copia, destino = tmp_path / "copia", tmp_path / "config"
+    base = ["montar", "--lista", str(tmp_path / "lista.csv"), "--baixados", str(baixados), "--destino", str(destino), "--saida-ff3", "C:/saida"]
+    monkeypatch.setattr("sys.argv", base + ["--primeiros", "3", "--copia", str(copia)])
+    m.main()
+    assert "fora ['2']" in capsys.readouterr().out
+    novo = json.loads((destino / "v2_25_pacote.json").read_text("utf8"))
+    atual = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
+    assert {k for k in atual if atual[k] != novo[k]} == {"saida", "insumos_declarados", "documentos_extra"}
+    assert novo["documentos_extra"][-1] == copia.as_posix() and sorted(p.name for p in (copia / "docs").iterdir()) == ["a.zip", "c.zip"]
+    antes, depois = m.ler(ROOT / atual["insumos_declarados"]), m.ler(novo["insumos_declarados"])
+    assert depois[:len(antes)] == antes and [(r["sha256"], r["bytes"]) for r in depois[len(antes):]] == [(sha(b"a"), "1"), (sha(b"c"), "1")]
+    monkeypatch.setattr("sys.argv", base)
+    with pytest.raises(SystemExit, match="sem baixar"):
+        m.main()
+    (baixados / "docs/a.zip").write_bytes(b"x")
+    with pytest.raises(SystemExit, match="diferente do manifesto"):
+        m.conferir(m.escolher([{"doc_id": "1"}], m.ler(baixados / "manifesto.csv"))[0], baixados)
