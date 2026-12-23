@@ -16,3 +16,4 @@ BR_CVM_017973,2012-11-30,0.36854262121589026,certa,"em 30/11/2012 quantidade e p
 BR_CVM_019100,2010-01-18,200,pendente,"a razão do evento é 4 e está no razão: 676.880 = 4 x 169.220 (FRE 2284, 31/12/2009). O FRE 8138 repete 169.220 em 31/12/2010 e nenhum documento diz a base"
 BR_CVM_019100,2010-01-18,0.019999878734017793,pendente,"o grupamento do mesmo ato: desdobramento de 200 e grupamento de 50 dão a razão 4, que está no razão"
 BR_CVM_022470,2020-10-07,1.0610957595525126,certa,razão que não é evento: o desdobramento é de 4 para 1 (data ex 14/10/2020) e está no razão; emitidas e tesouraria já estão na base nova
+BR_CVM_006343,2013-02-13,1.005606033092378,certa,"razão que não é evento: a AGE de 08/02/2013 (IPE 365884) converteu as PN em ON e desdobrou a ON em duas, e o desdobramento está no razão; (56.820 + 319) mil x 2 = 114.278 mil, e as emitidas da DFP 24343 e do FRE 25225 já estão na base nova"
