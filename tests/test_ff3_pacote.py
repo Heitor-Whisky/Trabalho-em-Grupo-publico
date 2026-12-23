@@ -737,37 +737,52 @@ def test_classes_das_versoes_do_rad(tmp_path, monkeypatch):
         + "</InformacoesCapitalSocial>"
     c = m._capital_fre_trecho([("InformacoesCapitalSocial_1", novo.encode())])
     assert c["classes"] == {"PNC": 319660074.0, "PNS": 1.0} and c["PN"] == 319660075.0
-    abertos = [("E", "156737", D("2026-05-06"), "PNA", 100.0), ("E", "156737", D("2026-05-06"), "PNB", 200.0), ("T", "1", D("2020-01-01"), "PNA", 50.0), ("T", "1", D("2020-01-01"), "PNB", 70.0)]
+    assert c["quadros"] == [(319660075.0, {"PNC": 319660074.0, "PNS": 1.0}), (7.0, {"PNA": 7.0})]
+    # leitura curada: o quadro cuja soma é o total certo; sem nenhum, o escolhido contra o total certo
+    assert m.quadro_das_classes(c["quadros"]) == c["quadros"][0] and m.quadro_das_classes(c["quadros"], 7.0) == c["quadros"][1]
+    assert m.quadro_das_classes(c["quadros"], 50.0) == (50.0, c["quadros"][0][1])
+    abertos = [("E", "156737", 5, D("2026-05-06"), 300.0, {"PNA": 100.0, "PNB": 200.0}), ("T", "1", 1, D("2020-01-01"), 120.0, {"PNA": 50.0, "PNB": 70.0}),
+               ("T", "2", 1, D("2020-02-01"), 9000.0, {"PNA": 50.0}), ("T", "3", 1, D("2020-03-01"), 120.0, {"PNA": 50.0, "PNB": 70.0}), ("U", "4", 1, D("2020-03-01"), 9.0, {"PNA": 5.0})]
     rad = [("E", "161886", 17, D("2026-10-28"), 300.0, {"PNC": 299.0, "PNS": 1.0}), ("E", "156737", 5, D("2026-05-06"), 300.0, {"PNA": 100.0, "PNB": 200.0}),
            ("E", "7", 6, D("2026-05-06"), 10.0, {"PNC": 10.0}), ("E", "8", 16, D("2026-10-28"), 300.0, {"PNC": 300.0}), ("E", "9", 9, D("2026-07-01"), 300.0, {"PNC": 150.0}),
-           ("E", "10", 10, D("2026-07-02"), 300.0, {}), ("E", "11", 11, D("2026-07-03"), 5.0, {"PNC": 5.0}), ("T", "12", 2, D("2020-06-01"), 120.0, {"PNA": 70.0, "PNB": 50.0}),
-           ("T", "13", 3, D("2020-07-01"), 120.0, {"PNA": 50.0, "PNB": 70.0})]
-    ac, r, tr = m.classes_das_versoes_do_rad(abertos, rad, {"11"})
-    assert tr == set() and [x for x in ac if x[0] == "E"] == [("E", "161886", 17, D("2026-10-28"), "PNC", 299.0), ("E", "161886", 17, D("2026-10-28"), "PNS", 1.0)]
-    assert {x[1]: x[4] for x in r} == {"161886": "incluido", "156737": "ja_nos_dados_abertos", "7": "outra_versao_do_mesmo_dia", "8": "outra_versao_do_mesmo_dia",
-                                       "9": "soma_das_classes_difere_do_total", "10": "quadro_sem_classes", "11": "quadro_provado_errado", "12": "letras_trocadas_entre_as_classes", "13": "incluido"}
-    # letras trocadas: a maioria decide, também contra os dados abertos; a troca de letra de verdade, o empate e as classes de mesma quantidade não saem
+           ("E", "10", 10, D("2026-07-02"), 300.0, {}), ("E", "11", 11, D("2026-07-03"), 5.0, {"PNC": 5.0}), ("E", "14", 12, D("2026-07-04"), 50.0, {"PNC": 5.0}),
+           ("T", "12", 2, D("2020-06-01"), 120.0, {"PNA": 70.0, "PNB": 50.0}), ("T", "13", 3, D("2020-07-01"), 120.0, {"PNA": 50.0, "PNB": 70.0}),
+           ("V", "15", 1, D("2020-07-01"), 3.0, {"PNA": 1.0, "PNB": 2.0})]
+    ac, r, saem = m.classes_das_versoes_do_rad(abertos, rad, {("E", "11"), ("T", "3")}, {("E", "14")})
+    assert saem == {("T", "2"), ("T", "3")} and [x for x in ac if x[0] == "E"] == [("E", "161886", 17, D("2026-10-28"), "PNC", 299.0), ("E", "161886", 17, D("2026-10-28"), "PNS", 1.0)]
+    assert {x[1]: x[5] for x in r if x[4] == "rad"} == {
+        "161886": "incluido", "156737": "ja_nos_dados_abertos", "7": "outra_versao_do_mesmo_dia", "8": "outra_versao_do_mesmo_dia", "9": "soma_das_classes_difere_do_total",
+        "10": "quadro_sem_classes", "11": "quadro_provado_errado", "14": "quadro_provado_errado", "12": "incluido", "13": "incluido", "15": "incluido"}      # 15: classes só no RAD
+    assert {x[1]: x[5] for x in r if x[4] == "dados_abertos"} == {"156737": "incluido", "1": "incluido", "2": "soma_das_classes_difere_do_total", "3": "quadro_provado_errado"}   # 4: uma classe só
+    # letras trocadas: decide a maioria do que já foi entregue, também contra os dados abertos; a troca de letra de verdade, o empate e as classes de mesma quantidade não saem
     lt = m.documentos_de_letra_trocada
-    ab = lambda doc, a, b: [("X", doc, "PNA", a), ("X", doc, "PNB", b)]
+    ab = lambda doc, a, b: [("X", doc, int(doc), "PNA", a), ("X", doc, int(doc), "PNB", b)]
     assert lt(ab("1", 5.0, 9.0) + ab("2", 5.0, 9.0) + ab("3", 9.0, 5.0)) == {("X", "3")} and lt(ab("1", 5.0, 9.0) + ab("3", 9.0, 5.0)) == set()
-    assert lt([("X", "1", "PND", 7.0), ("X", "2", "PND", 7.0), ("X", "3", "PNA", 7.0)]) == set() and lt(ab("1", 8.0, 8.0) + ab("2", 8.0, 8.0)) == set()
+    assert lt(ab("1", 9.0, 5.0) + ab("2", 5.0, 9.0) + ab("3", 5.0, 9.0)) == set()          # no dia da primeira, nada a desmentia
+    assert lt([("X", "1", 1, "PND", 7.0), ("X", "2", 2, "PND", 7.0), ("X", "3", 3, "PNA", 7.0)]) == set() and lt(ab("1", 8.0, 8.0) + ab("2", 8.0, 8.0)) == set()
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8"))["regras"] for v in ("25", "24"))
     assert v25["CLASSES_DAS_VERSOES_DO_RAD"] is True and v24["CLASSES_DAS_VERSOES_DO_RAD"] is False
 
 
 def test_classes_do_capital_emitido(tmp_path, monkeypatch):
-    """Chave CLASSES_DO_CAPITAL_EMITIDO (004782): um quadro só por documento, nunca o autorizado; o integralizado sem classe cede ao emitido; só no autorizado, sai."""
+    """Chave CLASSES_DO_CAPITAL_EMITIDO (004782): um quadro só por documento, nunca o autorizado; vale a autorização mais recente e, na mesma data, o integralizado; sem
+    classe com quantidade, cede ao seguinte; só no autorizado, sai."""
     m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
     cap = pl.DataFrame([("A", "1", "10", "Capital Autorizado", "2012-01-01"), ("A", "1", "11", "Capital Integralizado", "2010-01-01"), ("A", "1", "12", "Capital Integralizado", "2011-01-01"),
-                        ("A", "1", "13", "Capital Emitido", "2011-06-01"), ("B", "2", "20", "Capital Integralizado", "2011-01-01"), ("B", "2", "21", "Capital Emitido", "2011-01-01"),
+                        ("A", "1", "13", "Capital Emitido", "2011-01-01"), ("D", "4", "40", "Capital Integralizado", "2014-01-01"), ("D", "4", "41", "Capital Subscrito", "2020-01-01"), ("B", "2", "20", "Capital Integralizado", "2011-01-01"), ("B", "2", "21", "Capital Emitido", "2011-01-01"),
                         ("C", "3", "30", "Capital Autorizado", "2011-01-01")],
-                       orient="row", schema=["company_id", "ID_Documento", "ID_Capital_Social", "Tipo_Capital", "Data_Autorizacao_Aprovacao"])
+                       orient="row", schema=["company_id", "ID_Documento", "ID_Capital_Social", "Tipo_Capital", "Data_Autorizacao_Aprovacao"]) \
+        .with_columns(pl.lit("20").alias("Quantidade_Acoes_Preferenciais"))
     pna, pnb = "Preferencial Classe A", "Preferencial Classe B"
     cls = pl.DataFrame([("A", "1", "10", pna, "2579644"), ("A", "1", "10", pnb, "20871668"), ("A", "1", "11", pna, "7"), ("A", "1", "12", pna, "1534888"), ("A", "1", "12", pnb, "1797735"),
-                        ("A", "1", "13", pna, "9"), ("B", "2", "20", pna, "0"), ("B", "2", "21", pna, "5"), ("C", "3", "30", pna, "5")],
+                        ("A", "1", "13", pna, "9"), ("D", "4", "40", pna, "3"), ("D", "4", "41", pna, "4"), ("B", "2", "20", pna, "0"), ("B", "2", "21", pna, "5"), ("C", "3", "30", pna, "5")],
                        orient="row", schema=["company_id", "ID_Documento", "ID_Capital_Social", "Tipo_Classe_Acao_Preferencial", "Quantidade_Acoes"])
     out = m.classes_do_capital_emitido(cls, cap)
-    assert sorted(out.select("company_id", "ID_Capital_Social", "Quantidade_Acoes").rows()) == [("A", "12", "1534888"), ("A", "12", "1797735"), ("B", "21", "5")]
+    assert sorted(out.select("company_id", "ID_Capital_Social", "Quantidade_Acoes").rows()) == [("A", "12", "1534888"), ("A", "12", "1797735"), ("B", "21", "5"), ("D", "41", "4")]
+    assert out["pn_total"].unique().to_list() == [20.0]
+    # leitura curada: vale o quadro cuja soma das classes é o total certo; se nenhum fecha, o de sempre
+    out = m.classes_do_capital_emitido(cls, cap, {("A", "1"): 9, ("B", "2"): 70})
+    assert sorted(out.select("company_id", "ID_Capital_Social", "pn_total").rows()) == [("A", "13", 9.0), ("B", "21", 70.0), ("D", "41", 20.0)]
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8"))["regras"] for v in ("25", "24"))
     assert v25["CLASSES_DO_CAPITAL_EMITIDO"] is True and v24["CLASSES_DO_CAPITAL_EMITIDO"] is False
 
