@@ -163,9 +163,9 @@ def test_versioned_registry_is_complete():
     reg = pl.read_csv(localizar(REGISTRY), infer_schema=False)
     assert reg.height == 60 and reg["sha256"].str.len_chars().eq(64).all()
     assert registry_pending(reg).height == 0
-    # what the value of an offer the v17 suspended does not prove (23/12/2026)
+    # what the value of an offer the v17 suspended does not prove, and the default option of an exit with a choice (23/12/2026)
     noted = reg.filter(pl.col("ressalva").is_not_null() & (pl.col("ressalva") != ""))
-    assert sorted(noted["company_id"]) == ["BR_CVM_006815", "BR_CVM_022551"]
+    assert sorted(noted["company_id"]) == ["BR_CVM_006815", "BR_CVM_022551", "BR_CVM_025640"]
 
 
 def test_share_still_trading_at_the_window_exit_is_refused():
