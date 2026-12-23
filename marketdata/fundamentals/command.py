@@ -48,11 +48,11 @@ def study_arguments(parser):
 
 
 def update_arguments(parser):
-    parser.add_argument("acao", choices=("preparar", "rodar", "comparar", "reescrita", "publicar", "mercado", "base", "capitalizacao", "fre-capital", "ebitda-divulgado", "versao"))
+    parser.add_argument("acao", choices=("preparar", "rodar", "comparar", "reescrita", "atribuir", "publicar", "mercado", "base", "capitalizacao", "fre-capital", "ebitda-divulgado", "versao"))
     parser.add_argument("rotulo", help="nome da rodada, como 20261116")
-    parser.add_argument("--a-partir", dest="a_partir", help="rodada anterior: reaproveita as companhias sem mudança, e em reescrita é a rodada de referência")
+    parser.add_argument("--a-partir", dest="a_partir", help="rodada anterior: reaproveita as companhias sem mudança, e em reescrita e atribuir é a rodada de referência")
     parser.add_argument("--ate", help="em preparar, tira os documentos entregues depois desta data")
-    parser.add_argument("--regra", type=Path, action="append", help="em publicar, um arquivo de mudança de regra (marketdata/live/rules.py): aceita as mudanças que a regra cobre em todas as companhias; repita para mais de uma")
+    parser.add_argument("--regra", type=Path, action="append", help="em publicar, um arquivo de mudança de regra (marketdata/live/rules.py): aceita as mudanças que a regra cobre em todas as companhias; repita para mais de uma; em atribuir, cada regra nova desde a rodada anterior")
     parser.add_argument("--dicionario", type=Path, help="em preparar, o dicionário da etapa current no lugar do v10d da v17; a rodada é inteira")
     parser.add_argument("--quebras-receita", dest="quebras_receita", action="store_true", help="em preparar, põe nos contratos a trava das quebras de apresentação da receita (5a): o TTM somado que cruza uma quebra usa a rota do acumulado, marcada, ou fica vazio")
     parser.add_argument("--contratos-v17", dest="contratos_v17", action="store_true", help="em preparar sem --quebras-receita, confirma os contratos da v17: as regras de contrato registradas em versionado/live (companhia-veículo, identidade do lucro, conflito de rotas) ficam desligadas; sem esta opção nem --quebras-receita, o preparo para")
@@ -81,7 +81,7 @@ def update_arguments(parser):
     parser.add_argument("--esperado", type=Path, help=cap + "as contagens esperadas, como versionado/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório na reprodução; "
                         "não se aplica com --anterior)")
     parser.add_argument("--saida", type=Path, help=cap + "a pasta das saídas; existente, só é aceita com saídas iguais (obrigatório); em fre-capital, a pasta nova "
-                        "dos pacotes do FRE (fora do projeto; existente, é recusada)")
+                        "dos pacotes do FRE (fora do projeto; existente, é recusada); em atribuir, a pasta das tabelas (padrão, atribuicao_<anterior> na pasta da rodada)")
     parser.add_argument("--revisao", type=Path, help=cap + "a revisão com os vereditos erro_provado da parte A; padrão, a de 03/12/2026 (revisao_36.csv)")
     parser.add_argument("--fre", type=Path, action="append", help=cap + "uma pasta com fre_capital_lido.csv e fre_capital_documentos.csv, na ordem da união; padrão, o lote do 7d e o complemento de 03/12/2026")
     parser.add_argument("--eventos", type=Path, help=cap + "a pasta com eventos_acoes.parquet e emissores.parquet da B3; padrão, a de 26/11/2026")

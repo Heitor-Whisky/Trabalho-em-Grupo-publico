@@ -35,16 +35,21 @@ Base (one row per company and formation):
   exit registry (E1) only the exits without a document should remain, each with its cause.
 - ``janela_yahoo_sem_b3`` (23/12/2026, B3 of the stress): a window kept on Yahoo although it diverges from B3 by more than 1 p.p. or
   has a large cash event, because the B3 series could not price it (the mark ``retorno_yahoo_sem_serie_b3`` of the returns step).
+- ``provento_fora_da_janela`` (23/12/2026, ex date of the stress): a window kept on Yahoo whose cash events are not the ones B3 records with the
+  ex date in (entry, exit]. It needs two inputs the base does not carry, the B3 cash events and the Yahoo closes (``dividend_windows``).
 
 A column a check needs and the frame lacks gives the check with ``executada`` false (alerta): it did not run, it did not pass.
 """
 from __future__ import annotations
 
 import json
+from itertools import combinations
 from pathlib import Path
 from typing import Optional
 
 import polars as pl
+
+from marketdata.utils.identifiers import extract_share_class
 
 OK, ALERT = "ok", "alerta"
 TOL_UNITS, TOL_RELATIVE = 1000.0, 1e-6
@@ -53,6 +58,11 @@ SCALE_FLOOR = 1e5
 ZERO_SHARE = 0.02
 FALL_PCT = -50.0
 LATE_DAYS, ITR_DAYS, DFP_MONTHS = 15, 45, 3
+# Ex-date control. The cut is half of the 1 p.p. two sources may differ (return_rules.AGREE); in the v17 no missing event lies between 0.40% and 0.58%
+# of the price, so any cut in that gap gives the same cases. Yahoo keeps bars on holidays and moves the adjustment by up to 3 days; the next distance is 34.
+DIVIDEND_CUT, PAIR_DAYS = 0.005, 5
+STEP_FLOOR, PART_TOL = 0.0005, 0.02
+YAHOO_SOURCE = "yahoo_chart_adjusted_close"
 DEBT_COMPONENTS = ("loans_short", "loans_long", "debentures_short", "debentures_long", "lease_inside")
 REGISTRY = "versionado/live/causas_controles_estresse.json"
 REGISTRY_FIELDS = ("controle", "company_id", "data", "causa", "documento")
@@ -72,10 +82,13 @@ BASE_CONTROLS = {"queda_extrema": f"Retorno futuro abaixo de {FALL_PCT:g}%",
                                    f"(ITR {ITR_DAYS} dias, DFP {DFP_MONTHS} meses)"),
                  "conhecido_antes_do_periodo": "Dados do modelo conhecidos na data de referência do próprio documento ou antes dela",
                  "saida_sem_retorno": "Última janela da companhia, a do fim da negociação, fora da base por falta de retorno documentado",
-                 "janela_yahoo_sem_b3": "Janela mantida no Yahoo com divergência da B3 ou provento grande, sem série da B3 que a precifique"}
+                 "janela_yahoo_sem_b3": "Janela mantida no Yahoo com divergência da B3 ou provento grande, sem série da B3 que a precifique",
+                 "provento_fora_da_janela": (f"Provento de {DIVIDEND_CUT:.1%} do preço ou mais que a B3 registra na janela e o ajuste do Yahoo não tem nela, "
+                                             "ou o contrário")}
 EXTRA_ROWS = "cenarios_linhas_adicionais.csv"  # the base's file the exit control reads, next to base_principal.parquet
 EXIT_SCENARIOS = r"^deslistagem_(menos_)?\d+$"
 FROM_EXTRA_ROWS = ("saida_sem_retorno",)
+FROM_DIVIDENDS = ("provento_fora_da_janela",)
 ISSUER_ENDED = ("falên", "falen", "liquida")
 NEEDS = {
     "componentes_acima_da_divida": ("gross_debt_reported",) + DEBT_COMPONENTS,
@@ -91,6 +104,7 @@ NEEDS = {
     "conhecido_antes_do_periodo": ("formation_date", "reference_date", "model_available_from"),
     "saida_sem_retorno": ("scenario", "company_id", "formation_date"),
     "janela_yahoo_sem_b3": ("formation_date", "retorno_yahoo_sem_serie_b3"),
+    "provento_fora_da_janela": ("formation_date", "price_source", "provider_symbol", "ticker", "entry_date", "exit_date", "motivo"),
 }
 
 
@@ -183,7 +197,83 @@ def base_cases(base: pl.DataFrame, control: str) -> pl.DataFrame:
         marked = pl.col("retorno_yahoo_sem_serie_b3").cast(pl.String).str.to_lowercase().is_in(["true", "1"])
         return base.filter(marked).select("company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10).alias("reference_date"),
                                           *([pl.col("return_future_pct").cast(pl.Float64).alias("valor")] if "return_future_pct" in base.columns else []), *extra)
+    if control == "provento_fora_da_janela":  # ``base`` here is the output of ``dividend_windows``
+        return base.filter(pl.col("motivo").is_not_null()).select(
+            "company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10).alias("reference_date"), "valor", "motivo", "proventos", "ticker")
     raise ValueError(f"Controle de base desconhecido: {control}")
+
+
+def _b3_days(cash: pl.DataFrame, issuers: pl.DataFrame) -> pl.DataFrame:
+    """B3 cash events per company, share type and last com date: ``partes``, the share of the previous close of each record. An exact repeat counts
+    once, the rule of ``b3_total_return.cash_events`` (not imported: it would enter the import closure of the panel release)."""
+    number = lambda c: pl.col(c).str.replace_all(".", "", literal=True).str.replace(",", ".", literal=True).cast(pl.Float64, strict=False)
+    record = ["company_id", "typeStock", "corporateAction", "lastDatePriorEx", "valueCash", "quotedPerShares", "dateApproval"]
+    e = cash.join(issuers.select("code", "company_id").unique(), on="code", how="inner").unique(record, keep="first", maintain_order=True)
+    return (e.select("company_id", pl.col("typeStock").alias("classe"), pl.col("lastDatePriorEx").str.to_date("%d/%m/%Y", strict=False).alias("com"),
+                     (number("valueCash") / number("closingPricePriorExDate")).alias("parte"))
+            .filter(pl.col("com").is_not_null() & (pl.col("parte") > 0)).group_by("company_id", "classe", "com").agg(pl.col("parte").sort().alias("partes"))
+            .with_columns(pl.col("partes").list.sum().alias("b3")))
+
+
+def _missing_part(parts: list, step: float) -> float:
+    """What the Yahoo step leaves out of the records of one ex day: zero unless the step is the sum of some of them (or none), within ``PART_TOL``. A
+    step that is no such sum has every event with another value, which is the subject of the comparison of returns, not of this control."""
+    total = sum(parts)
+    if step >= total * (1 - PART_TOL):
+        return 0.0
+    sums = [sum(s) for n in range(len(parts)) for s in combinations(parts, n)]
+    nearest = min(sums, key=lambda x: abs(x - step))
+    return total - nearest if abs(nearest - step) <= PART_TOL * total else 0.0
+
+
+def dividend_windows(base: pl.DataFrame, cash: pl.DataFrame, issuers: pl.DataFrame, yahoo: pl.DataFrame) -> pl.DataFrame:
+    """The base windows priced by Yahoo with ``motivo`` (null: no case), ``valor`` (largest event, % of the price) and ``proventos``.
+
+    ``cash`` and ``issuers``: eventos_dinheiro.parquet and emissores.parquet of a B3 collection; ``yahoo``: the daily closes of the formation
+    (precos.parquet). A Yahoo event is a day on which adjusted / close steps; its size is a share of the previous close, as B3 publishes it. A B3 day
+    and a step pair when each is the other's nearest within ``PAIR_DAYS`` days. ``motivo``: ``falta_no_yahoo`` (B3 day without a step, or records of
+    the day the step leaves out), ``falta_na_b3`` (step without a B3 day), ``janela_vizinha`` (paired, but in different windows; both windows are
+    cases), ``sem_serie_yahoo`` (no Yahoo bar at an end of the window: nothing compared). An event paired with another value is not a case."""
+    if any(c not in base.columns for c in NEEDS["provento_fora_da_janela"][:-1]):
+        return base
+    day = lambda c: pl.col(c).cast(pl.String).str.slice(0, 10).str.to_date(strict=False).alias(c)
+    w = base.filter(pl.col("price_source") == YAHOO_SOURCE).select("company_id", "ticker", "provider_symbol", "price_source", day("formation_date"), day("entry_date"), day("exit_date"))
+    y = yahoo.filter((pl.col("close") > 0) & (pl.col("adjusted_close") > 0)).select("provider_symbol", "date", (pl.col("adjusted_close") / pl.col("close")).alias("f")).sort("provider_symbol", "date")
+    bars = y.select("provider_symbol", "date")
+    steps = y.with_columns(pl.col("date").shift(1).over("provider_symbol").alias("antes"), (1 - pl.col("f").shift(1).over("provider_symbol") / pl.col("f")).alias("yahoo")).filter(
+        pl.col("yahoo") > STEP_FLOOR).drop("f").with_row_index("passo")
+    symbols = w.select("company_id", "provider_symbol", "ticker").unique().with_columns(pl.col("ticker").map_elements(extract_share_class, return_dtype=pl.String).alias("classe"))
+    span = bars.group_by("provider_symbol").agg(pl.col("date").min().alias("inicio"), pl.col("date").max().alias("fim"))
+    b3 = (symbols.join(_b3_days(cash, issuers), on=["company_id", "classe"]).join(span, on="provider_symbol")
+          .filter((pl.col("com") >= pl.col("inicio")) & (pl.col("com") < pl.col("fim"))).select("provider_symbol", "com", "partes", "b3").unique(["provider_symbol", "com"])
+          .sort("provider_symbol", "com").with_row_index("dia"))
+    distance = (pl.when(pl.col("antes") > pl.col("com")).then((pl.col("antes") - pl.col("com")).dt.total_days())
+                .when(pl.col("date") <= pl.col("com")).then((pl.col("com") - pl.col("date")).dt.total_days() + 1).otherwise(0))
+    near = b3.join(steps, on="provider_symbol").with_columns(distance.alias("dist")).filter(pl.col("dist") <= PAIR_DAYS).sort("dist", "com", "date")
+    pairs = near.unique("dia", keep="first", maintain_order=True).unique("passo", keep="first", maintain_order=True).select("dia", "passo")
+    days = b3.join(pairs, on="dia", how="left").join(steps.select("passo", "date", "yahoo"), on="passo", how="left").with_columns(
+        pl.struct("partes", "yahoo").map_elements(lambda r: _missing_part(r["partes"], r["yahoo"] or 0.0), return_dtype=pl.Float64).alias("falta"))
+    alone = steps.join(pairs, on="passo", how="anti").select("provider_symbol", "date", "yahoo", pl.lit(None, pl.Date).alias("com"), pl.lit(None, pl.Float64).alias("b3"),
+                                                              pl.lit(0.0).alias("falta"))
+    events = pl.concat([days.select(alone.columns), alone])
+    inside = w.join(events, on="provider_symbol").with_columns(
+        ((pl.col("com") >= pl.col("entry_date")) & (pl.col("com") < pl.col("exit_date"))).fill_null(False).alias("na_b3"),  # ex date = the session after the com date
+        ((pl.col("date") > pl.col("entry_date")) & (pl.col("date") <= pl.col("exit_date"))).fill_null(False).alias("no_yahoo"))
+    paired = pl.col("com").is_not_null() & pl.col("date").is_not_null()
+    size = pl.max_horizontal("b3", "yahoo")
+    inside = inside.with_columns(pl.when(paired & (pl.col("na_b3") != pl.col("no_yahoo")) & (size >= DIVIDEND_CUT)).then(pl.lit("janela_vizinha"))
+                                 .when(pl.col("na_b3") & (pl.col("falta") >= DIVIDEND_CUT)).then(pl.lit("falta_no_yahoo"))
+                                 .when(pl.col("no_yahoo") & pl.col("com").is_null() & (pl.col("yahoo") >= DIVIDEND_CUT)).then(pl.lit("falta_na_b3")).alias("motivo"),
+                                 pl.when(pl.col("falta") > 0).then("falta").otherwise(size).alias("valor")).filter(pl.col("motivo").is_not_null())
+    side = lambda name, date, value: pl.format(name + " {} {}%", pl.col(date).cast(pl.String).fill_null("-"), (100 * pl.col(value).fill_null(0.0)).round(2))
+    key = ["company_id", "formation_date"]
+    cases = inside.sort(*key, "com", "date").group_by(key, maintain_order=True).agg(
+        pl.col("motivo").unique(maintain_order=True).str.join("+"), (100 * pl.col("valor").max()).alias("valor"),
+        pl.concat_str([side("B3 com", "com", "b3"), side("Yahoo ex", "date", "yahoo")], separator=", ").str.join("; ").alias("proventos"))
+    ends = pl.concat([w.select(*key, "provider_symbol", pl.col(c).alias("date")) for c in ("entry_date", "exit_date")])
+    blind = ends.join(bars, on=["provider_symbol", "date"], how="anti").select(key).unique().with_columns(
+        pl.lit("sem_serie_yahoo").alias("motivo"), pl.lit(None, pl.Float64).alias("valor"), pl.lit(None, pl.String).alias("proventos"))
+    return w.join(pl.concat([cases.join(blind, on=key, how="anti"), blind]), on=key, how="left")
 
 
 def load_causes(path: Optional[Path]) -> list:
@@ -241,13 +331,16 @@ def panel_checks(panel: pl.DataFrame, causes: list) -> tuple[list, dict]:
     return _run(panel, PANEL_CONTROLS, panel_cases, causes)
 
 
-def base_checks(base: pl.DataFrame, causes: list, extra_rows: Optional[pl.DataFrame] = None) -> tuple[list, dict]:
-    """The base controls; ``extra_rows``: the base's ``cenarios_linhas_adicionais.csv``. Without it the exit control says it did not run."""
-    own = {k: v for k, v in BASE_CONTROLS.items() if k not in FROM_EXTRA_ROWS}
+def base_checks(base: pl.DataFrame, causes: list, extra_rows: Optional[pl.DataFrame] = None, dividends: Optional[pl.DataFrame] = None) -> tuple[list, dict]:
+    """The base controls; ``extra_rows``: the base's ``cenarios_linhas_adicionais.csv``; ``dividends``: ``dividend_windows`` of the base. A control
+    without its input says it did not run."""
+    inputs = ((FROM_EXTRA_ROWS, extra_rows), (FROM_DIVIDENDS, dividends))
+    own = {k: v for k, v in BASE_CONTROLS.items() if not any(k in names for names, _ in inputs)}
     checks, tables = _run(base, own, base_cases, causes)
-    rows = extra_rows if extra_rows is not None else pl.DataFrame()
-    more, cases = _run(rows, {k: BASE_CONTROLS[k] for k in FROM_EXTRA_ROWS}, base_cases, causes)
-    return checks + more, tables | cases
+    for names, frame in inputs:
+        more, cases = _run(frame if frame is not None else pl.DataFrame(), {k: BASE_CONTROLS[k] for k in names}, base_cases, causes)
+        checks, tables = checks + more, tables | cases
+    return checks, tables
 
 
 def read_extra_rows(folder) -> Optional[pl.DataFrame]:
