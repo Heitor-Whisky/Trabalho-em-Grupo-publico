@@ -6,8 +6,8 @@ Confere:
 - git: o commit de agora, sem mudança local no motor (marketdata, com esta cadeia) nem nas regras;
 - catálogo: o latest é o rótulo do painel, com o anterior da configuração, e o rótulo da base está livre;
 - painéis: o novo e o anterior com o sha256 que os recibos gravaram;
-- a base anterior com o sha256 que a trava dela aprovou (recibos_anterior/trava.json);
-- a formação e as camadas da base anterior no staging dela com o sha256 que a cadeia dela aprovou (comparacao.json, relatorio.json);
+- a base anterior com o sha256 que a cadeia dela aprovou (recibos_anterior/partida.json ou, sem ele, a trava dela: comum.previous_approval);
+- a formação e as camadas da base anterior no staging dela com o sha256 que a cadeia dela aprovou (idem);
 - os insumos de que a cadeia depende existem: a trilha da rodada, as contas candidatas, as fontes curadas das marcas;
 - disco: 10 GB livres; nenhuma trava pesado.lock; as variáveis de ambiente do CLAUDE.md;
 - o staging e a base nova não existem (com --retomar, o staging pode existir; a base nova, nunca).
@@ -28,6 +28,7 @@ from marketdata.cadeia_base.comum import (
     identity,
     local_changes,
     preflight_identity,
+    previous_approval,
     read_json,
     rel,
     same_checkout,
@@ -56,19 +57,14 @@ def main(c, retomar: bool = False):
     old_receipt = read_json(c.LIVE / c.PREVIOUS / "release.json")
     panel_ok = sha(c.PANEL) == receipt["sha256"]["painel_fundamentos.parquet"] and sha(c.OLD_PANEL) == old_receipt["sha256"]["painel_fundamentos.parquet"]
     checks.update([check("paineis", panel_ok, **{c.LABEL: sha(c.PANEL), c.PREVIOUS: sha(c.OLD_PANEL)})])
-    trava = read_json(c.OLD_CHAIN / "trava.json")
-    base_files = {n: sha(c.OLD_BASE / n) for n in trava["sha256"] if n != "base.json"}
-    base_ok = (trava["tudo_ok"] and base_files == {n: v for n, v in trava["sha256"].items() if n != "base.json"}
-               and sha(c.OLD_BASE / "base_rodada.json") == trava["sha256"]["base.json"])
-    checks.update([check(f"base_{c.PREVIOUS}", base_ok, arquivos=base_files)])
-    comparison = read_json(c.OLD_CHAIN / "formacao/comparacao.json")
+    before = previous_approval(c)
+    base_files = {n: sha(c.OLD_BASE / n) for n in before["base"] if n != "base.json"}
+    base_ok = base_files | {"base.json": sha(c.OLD_BASE / "base_rodada.json")} == before["base"]
+    checks.update([check(f"base_{c.PREVIOUS}", base_ok, fonte=before["fonte"], arquivos=base_files)])
     formation = {r: sha(c.OLD_FORMATION / r / "resultado/painel_formacao.parquet") for r in ("A", "B")}
-    form_ok = comparison["tudo_ok"] and all(formation[r] == comparison["sha256"][f"painel_{r}"] for r in ("A", "B"))
-    checks.update([check(f"formacao_{c.PREVIOUS}", form_ok, painel=formation)])
-    layers = read_json(c.OLD_CHAIN / "camadas/relatorio.json")
+    checks.update([check(f"formacao_{c.PREVIOUS}", formation == before["formacao"], painel=formation)])
     layer_now = {n: sha(c.OLD_LAYERS / n) for n in LAYER_OUTPUTS}
-    layer_ok = layers["tudo_ok"] and all(layer_now[n] == layers["sha256"][n] for n in LAYER_OUTPUTS)
-    checks.update([check(f"camadas_{c.PREVIOUS}", layer_ok, sha256=layer_now)])
+    checks.update([check(f"camadas_{c.PREVIOUS}", layer_now == before["camadas"], sha256=layer_now)])
     stages = {s["name"]: s["accounts"] for s in read_json(c.RUN_PIT)["stages"]}
     needed = [c.TRAIL, c.RUN_PIT, c.RUN_RESTATED, c.path(read_json(c.RUN_RESTATED)["documents"]), c.LINEAGE_CONFIG, *c.curated_files(), c.CHANGES, c.DOCUMENTS,
               c.LINEAGE, c.PUBLICATION / "fontes_mudadas.parquet", *[c.path(stages[s]) for s in STAGES if s in stages]]

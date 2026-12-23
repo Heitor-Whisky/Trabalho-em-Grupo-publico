@@ -238,12 +238,13 @@ def test_a_declaracao_pede_as_duas_contagens(tmp_path):
     assert retornos.undeclared(DECLARED | {"simbolos_sem_serie": ["A"]}, DECLARED | {"simbolos_sem_serie": ["B"]}) == {"simbolos_sem_serie": [["A"], ["B"]]}
 
 
-def test_o_cenario_do_ultimo_negocio_so_entra_com_saida_sem_valor_e_uma_vez():
+def test_o_cenario_do_ultimo_negocio_so_entra_com_saida_sem_valor():
     cfg = {"extra_row_scenarios": {"delisting": {"returns_pct": [-30]}}}
     assert retornos.with_scenario(cfg, False) == cfg
     on = retornos.with_scenario(cfg, True)
     assert on["extra_row_scenarios"]["delisting"] == {"returns_pct": [-30], "last_trade_returns_pct": [-100]}
-    for wrong in (on, {}):
+    assert retornos.with_scenario(on, True) == on  # a base anterior já o trazia
+    for wrong in ({"extra_row_scenarios": {"delisting": {"last_trade_returns_pct": [-50]}}}, {}):
         with pytest.raises(SystemExit):
             retornos.with_scenario(wrong, True)
 

@@ -21,7 +21,7 @@ import polars as pl
 from marketdata.cadeia_base.camadas import approved_layers
 from marketdata.cadeia_base.celulas_painel import IDENTITY as CELLS_IDENTITY
 from marketdata.cadeia_base.comum import (ACCEPTED, FORMATION_FILES, LAYER_FILES, NOISE, PK, REMOVED_CORRECTIONS, absolute, approved, assert_writable, guard_published,
-                                          identity, lookup, modules, read_json, real, rel, sha, strings, write_json)
+                                          identity, lookup, modules, previous_approval, read_json, real, rel, sha, strings, write_json)
 
 IDENTITY = ("comum", "config", "base")
 
@@ -62,8 +62,8 @@ def main(c):
     if c.RUN_BASE.exists():
         raise SystemExit(f"{c.RUN_BASE} já existe")
     old_path = c.OLD_BASE / "base_rodada.json"
-    if sha(old_path) != read_json(c.OLD_CHAIN / "trava.json")["sha256"]["base.json"]:
-        raise SystemExit(f"base_rodada.json da {c.OLD_BASE.name} difere do base.json que a trava da {c.PREVIOUS} aprovou")
+    if sha(old_path) != previous_approval(c)["base"]["base.json"]:
+        raise SystemExit(f"base_rodada.json da {c.OLD_BASE.name} difere do base.json que a cadeia da {c.PREVIOUS} aprovou")
     cfg = read_json(old_path)
     recorded = read_json(c.OLD_BASE / "manifest.json")["inputs"]
     inputs, new = cfg["inputs"], json.loads(json.dumps(cfg))

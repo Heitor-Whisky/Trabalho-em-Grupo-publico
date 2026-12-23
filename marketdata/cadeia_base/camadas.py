@@ -29,7 +29,7 @@ from pathlib import Path
 import polars as pl
 
 from marketdata.cadeia_base.celulas_painel import IDENTITY as CELLS_IDENTITY
-from marketdata.cadeia_base.comum import (CELL, KEY, LAYER_ACCEPTED, LAYER_INHERITED, LAYER_META, LAYER_NEW_DOCS, LAYER_ORDER, LAYER_OUTPUTS, LAYER_RULE, NO_CAUSE,
+from marketdata.cadeia_base.comum import (CARRIED_MARKS, CELL, KEY, LAYER_ACCEPTED, LAYER_INHERITED, LAYER_META, LAYER_NEW_DOCS, LAYER_ORDER, LAYER_OUTPUTS, LAYER_RULE, NO_CAUSE,
                                           PK, STAGES, TTM_MARKS, approved, approved_preflight, assert_writable, field_diff, guard_published, identity, is_order_only,
                                           modules, read_json, rel, sha, write_json)
 from marketdata.cadeia_base.formacao import approved_formation
@@ -234,6 +234,7 @@ def main(c):
     references = pl.read_parquet(formation_b, columns=[*KEY, "reference_date"]).select(
         "company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10), pl.col("reference_date").cast(pl.String).str.slice(0, 10))
     old_marks = read_csv(c.OLD_LAYERS / "marcas.csv")
+    marks = carry_marks(c, marks, old_marks)
     new_marks = pl.read_csv(marks.write_csv().encode(), infer_schema_length=0)
     marks_cls = classify_marks(field_diff(old_marks, new_marks, KEY), references, statements,
                                rev_cls.filter(pl.col("classe").is_in(list(LAYER_ACCEPTED))).select(KEY), new_docs)
@@ -276,6 +277,18 @@ def main(c):
         sys.exit("camada com diferença inesperada ou chaves curadas diferentes (camadas/relatorio.json e diferencas_camadas.csv)")
 
 
+def carry_marks(c, marks: pl.DataFrame, old: pl.DataFrame) -> pl.DataFrame:
+    """``marks`` com as marcas de passo próprio da base anterior (CARRIED_MARKS), por linha. Elas dependem do retorno da janela, que o painel novo não muda. Uma
+    linha que a base anterior não tinha ainda não passou pela regra: só com o passo dos retornos ligado, que a refaz."""
+    names = [n for n in CARRIED_MARKS if n in old.columns]
+    if not names:
+        return marks
+    fresh = marks.join(old, on=KEY, how="anti")
+    if fresh.height and c.raw.get("retornos_novos") is None:
+        raise SystemExit(f"{fresh.height} linhas novas sem {names}, que só o passo retornos_novos calcula: ligue-o ({fresh.select(KEY).head(5).rows()})")
+    return marks.join(old.select(*KEY, *names), on=KEY, how="left", maintain_order="left").with_columns(pl.col(names).fill_null("false"))
+
+
 def controle(c):
     guard_published(c)
     approved_preflight(c)
@@ -291,9 +304,11 @@ def controle(c):
     del lineage
     marks, report = base.row_flags(formation_b, trail, revisions, c.flag_sources(documents), base.ttm_conflicts(trail))
     old = pl.read_csv(c.OLD_LAYERS / "marcas.csv", infer_schema_length=0)
-    same = pl.read_csv(marks.write_csv().encode(), infer_schema_length=0).equals(old)
+    carried = [n for n in CARRIED_MARKS if n in old.columns]
+    same = pl.read_csv(marks.write_csv().encode(), infer_schema_length=0).equals(old.drop(carried))
     result = {"tudo_ok": bool(same), f"marcas_iguais_as_da_{c.PREVIOUS}": bool(same), "relatorio": json.loads(json.dumps(report, default=str)),
               "fontes": {"trilha": trail.as_posix(), "formacao_B": formation_b.as_posix(), "marcas_antigas_sha256": sha(c.OLD_LAYERS / "marcas.csv")},
+              "marcas_de_passo_proprio": carried,
               "identidade": identity(c, *modules(*CONTROL_IDENTITY))}
     write_json(out / "controle.json", result)
     print(json.dumps({"tudo_ok": result["tudo_ok"]}))

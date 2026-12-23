@@ -100,6 +100,37 @@ def test_the_base_method_leaves_out_paths_and_reads_the_lineage_and_the_formatio
     assert versao.base_method(tmp_path / "a")["cadeia"] is None
 
 
+def test_the_steps_of_the_chain_are_method_and_a_step_left_off_keeps_the_previous_one(tmp_path):
+    table = {"regras": {"regras.json": {"sha256": "1"}, "erro_provado.csv": {"sha256": "2"}}, "saidas_sha256": {"x": "3"}}
+    market = {"configuracao": {"formula_dia_ex": "canonical", "corte": "2026-10-01", "series": {"a.parquet": {"bdi": "v1"}}}}
+    raw = {k: {} for k in versao.CHAIN_STEPS}
+    first = versao.step_method(raw, None, table, market)
+    assert set(first) == set(versao.CHAIN_STEPS) and versao.step_method({}, first) == first and versao.step_method({}) == {}
+    data = table | {"regras": table["regras"] | {"erro_provado.csv": {"sha256": "9"}}, "saidas_sha256": {"x": "9"}}
+    later = {"configuracao": market["configuracao"] | {"corte": "2027-01-04", "series": {"a.parquet": {"bdi": "v1"}, "b.parquet": {"bdi": "v1"}}}}
+    assert versao.step_method(raw, first, data, later) == first  # uma tabela, uma prova de linha e uma safra novas são dado
+    changed = versao.step_method(raw, first, table | {"regras": {"regras.json": {"sha256": "8"}}}, {"configuracao": market["configuracao"] | {"formula_dia_ex": "reinvest"}})
+    assert changed["capitalizacao_nova"] != first["capitalizacao_nova"] and changed["mercado_estendido"] != first["mercado_estendido"]
+
+    for run in ("A", "B"):
+        (tmp_path / "s/formacao" / run).mkdir(parents=True)
+        (tmp_path / "s/formacao" / run / "formacao.json").write_text("{}", encoding="utf8")
+    (tmp_path / "l.json").write_text("{}", encoding="utf8")
+    (tmp_path / "base").mkdir()
+
+    def chain(steps=None, receipt=None):
+        (tmp_path / "recibos").mkdir(exist_ok=True)
+        (tmp_path / "recibos/partida.json").unlink(missing_ok=True)
+        if receipt is not None:
+            (tmp_path / "recibos/partida.json").write_text(json.dumps({"metodo_dos_passos": receipt}), encoding="utf8")
+        (tmp_path / "c.json").write_text(json.dumps({"staging": str(tmp_path / "s"), "configuracao_da_linhagem": str(tmp_path / "l.json"), "recibos": "recibos", **(steps or {})}), encoding="utf8")
+        return versao.base_method(tmp_path / "base", tmp_path / "c.json", tmp_path)["cadeia"]
+    plain = chain()
+    assert plain is not None and chain(receipt={}) == plain  # sem passo, o método gravado antes não muda
+    assert chain(raw) is None  # passo ligado sem o recibo da cópia: desconhecido
+    assert chain(raw, first) not in (None, plain) and chain(receipt=first) == chain(raw, first) != chain(raw, changed)
+
+
 def test_the_contract_rules_are_in_the_panel_method(tmp_path):
     """A1: the contract rules go to contracts in the run folder, which the shared signature does not read; their content and versions are method."""
     work = tmp_path / "vivo_r"

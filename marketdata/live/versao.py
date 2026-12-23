@@ -13,7 +13,8 @@ O mecanismo, em português simples. Cada release guarda a impressão digital do 
 - da base (``base``): a configuração da base sem os caminhos (as fórmulas, filtros, winsorização), o código do prepare-estimation e da formação
   (``BASE_CODE``; a formação roda por ``python -m marketdata formation``, fora do fecho da cadeia: A2) e, quando a cadeia é dada (``--cadeia``),
   as escolhas de método da configuração da cadeia (a trava decidida, as fontes de marcas, a regra das correções), o conteúdo sem caminhos da
-  configuração da linhagem e das formações A e B do staging, e o código do pacote cadeia_base;
+  configuração da linhagem e das formações A e B do staging, o código do pacote cadeia_base e o método dos passos próprios (``step_method``: a
+  capitalização, o mercado e os retornos novos), que a cópia grava em partida.json e a cadeia seguinte herda no que não refaz;
 - do mercado (``mercado``): o código que monta os símbolos (``MARKET_CODE``).
 Ficam fora de propósito, porque são prova de linha ou dado (sobem só o Y): ``quebras_excecoes.json``, ``versoes_fora.json``,
 ``politica_controles_provas.json``, ``curadoria_decisoes.json``, o registro da capitalização e as correções que as fontes de marcas listam.
@@ -60,6 +61,10 @@ RULE_FILES = ("versionado/live/veiculo.json", "versionado/live/identidade_lucro.
 PATH_LIKE = re.compile(r"(^([A-Za-z]:)?[/\\])|\\|\.(parquet|csv|json|txt|zip|xlsx|inp|log)$", re.IGNORECASE)
 # na configuração da cadeia, o que é método; o resto (rótulos, pastas, contagens esperadas) muda a cada rodada sem mudar o cálculo
 CHAIN_METHOD_KEYS = ("trava", "regra_da_trava", "correcoes_v17", "colunas_retiradas_da_formacao", "configuracao_da_linhagem")
+# os passos próprios da cadeia; dos arquivos de regra da capitalização, os que são método (os outros são prova de linha)
+CHAIN_STEPS = ("capitalizacao_nova", "mercado_estendido", "retornos_novos")
+CAPITALIZATION_RULES = ("regras.json", "liquidez_classe.json")
+FF3_CONFIGS = "config/ff3"
 NUMBER = re.compile(r"^(\d+)\.(\d+)$")
 CODE_ROOT = Path(__file__).resolve().parents[2]
 
@@ -157,6 +162,38 @@ def _json_or_none(path) -> Optional[dict]:
     return json.loads(Path(path).read_text("utf8")) if path is not None and Path(path).is_file() else None
 
 
+def ff3_rules() -> list:
+    """As configurações das versões da FF3 no checkout do código: as chaves de regra delas são método da linha-base da capitalização."""
+    return sorted((CODE_ROOT / FF3_CONFIGS).glob("*.json"))
+
+
+def step_method(raw: dict, previous: Optional[dict] = None, table: Optional[dict] = None, market: Optional[dict] = None) -> dict:
+    """{passo: método} dos passos próprios de uma cadeia (``raw``: a configuração dela), sobre o que a cadeia anterior deixou (``previous``): um passo desligado
+    não muda o que a base já traz. ``table``: o manifest da tabela da capitalização; ``market``: o da montagem do mercado. As tabelas, a safra, o registro
+    da saída da bolsa e os documentos são dado, e ficam fora."""
+    out = dict(previous or {})
+    if raw.get("capitalizacao_nova") is not None:
+        rules = (table or {}).get("regras") or {}
+        ff3 = {p.relative_to(CODE_ROOT).as_posix(): p.read_text("utf8") for p in sorted((CODE_ROOT / "marketdata/ff3").rglob("*.py"))}
+        out["capitalizacao_nova"] = digest({"regras": {n: (rules.get(n) or {}).get("sha256") for n in CAPITALIZATION_RULES}, "codigo": code_identity("marketdata.live.capitalizacao"),
+                                            "ff3": ff3, "regras_ff3": {p.name: json.loads(p.read_text("utf8")).get("regras") for p in ff3_rules()}})
+    if raw.get("mercado_estendido") is not None:
+        cfg = (market or {}).get("configuracao") or {}
+        recipes = sorted({json.dumps(v, sort_keys=True) for v in (cfg.get("series") or {}).values()})
+        out["mercado_estendido"] = digest({"formula_dia_ex": cfg.get("formula_dia_ex"), "receitas": recipes, "codigo": code_identity("marketdata.live.mercado_estendido")})
+    if raw.get("retornos_novos") is not None:  # as regras são o código: a cadeia e BASE_CODE (return_rules)
+        out["retornos_novos"] = "ligado"
+    return out
+
+
+def _step_part(raw: dict, root: Path) -> tuple:
+    """(conhecido, método dos passos) da cadeia, do partida.json que a cópia gravou. Uma cadeia sem ele e sem passo ligado não tem passo; com passo ligado, não se sabe."""
+    receipt = _json_or_none(Path(root) / raw["recibos"] / "partida.json") if raw.get("recibos") else None
+    if receipt is None:
+        return not any(raw.get(k) is not None for k in CHAIN_STEPS), {}
+    return True, receipt.get("metodo_dos_passos") or {}
+
+
 def base_method(base: Path, chain: Optional[Path] = None, root: Optional[Path] = None) -> dict:
     """As partes do método de uma base viva (pasta ``base`` com config_used.json) e, se dada, da configuração da cadeia que a montou."""
     config_path = Path(base) / "config_used.json"
@@ -174,8 +211,11 @@ def base_method(base: Path, chain: Optional[Path] = None, root: Optional[Path] =
         parts = {"config": without_paths({k: raw.get(k) for k in CHAIN_METHOD_KEYS}), "fontes_marcas": sorted((raw.get("fontes_marcas") or {})),
                  "linhagem": without_paths(lineage), "formacoes": {k: without_paths(v) for k, v in formations.items()},
                  "codigo": _package_identity("marketdata.cadeia_base")}
-        # uma parte que não se lê (linhagem ou formação ausente) deixa a cadeia desconhecida: na dúvida, sobe o X
-        chain_part = None if lineage is None or None in formations.values() else digest(parts)
+        known, steps = _step_part(raw, root)
+        if steps:  # só com passo próprio: o método já gravado das bases sem eles não muda
+            parts["passos"] = steps
+        # uma parte que não se lê (linhagem ou formação ausente, passo sem o recibo da cópia) deixa a cadeia desconhecida: na dúvida, sobe o X
+        chain_part = None if not known or lineage is None or None in formations.values() else digest(parts)
     return {"configuracao_da_base": digest(method), "codigo_da_base": digest({m: code_identity(m) for m in BASE_CODE}), "cadeia": chain_part}
 
 
