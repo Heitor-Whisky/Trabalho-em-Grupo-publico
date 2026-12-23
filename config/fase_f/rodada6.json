@@ -138,6 +138,7 @@
    "base_nova": "data/live/bases/viva_<último pregão>_rodada6",
    "staging_anterior": "C:/motor_execucoes/vivo_rodada5_base",
    "recibos_anterior": "data/audits/rodada5_base_20261212",
+   "trava_anterior": "trava_aceitar_com_motivos_proprios.json",
    "rodada_anterior": "C:/motor_execucoes/vivo_rodada5",
    "rotulo_rodada_anterior": "rodada5",
    "nome_correcoes": "correcoes_valor_rodada6.csv",

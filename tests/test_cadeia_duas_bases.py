@@ -1,0 +1,204 @@
+"""Duas bases seguidas (a 4.1 sobre a 4.0): a segunda cadeia parte da base que a primeira copiou, com a capitalização, o mercado e os retornos novos, e da pasta do
+último passo com formação (base_retornos). Prova que os recibos, as marcas e as correções da primeira servem à segunda."""
+import json
+import shutil
+import sys
+from datetime import date
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cadeia_sintetica as mundo  # noqa: E402
+import test_cadeia_capitalizacao as cadeia  # noqa: E402
+from test_cadeia_capitalizacao import CAP, CHANGE, CONFIG, OLD_CAP, _environment  # noqa: E402
+
+from marketdata.cadeia_base import camadas, cli, comum, retornos  # noqa: E402
+from marketdata.cadeia_base.config import load  # noqa: E402
+from marketdata.live import versao  # noqa: E402
+
+A, B, C = mundo.COMPANIES[:3]
+MARKET, RET, CAP2 = "data/research/mercado_novo", "data/research/ret_novo", "data/research/cap_nova_2/capitalizacao_documental.parquet"
+KEPT = (C, "2021-12-31")  # provento grande, e a série da B3 quebra na janela: fica no Yahoo com a marca
+CONFIG2 = Path("config/cadeia_base/sintetica_2.json")
+NEW_VALUE = {(A, "2022-09"): 8000.0}
+BREAK = {(C, "2022-02-15")}
+CASH = {(B, "2021-08-10"): .12, (C, "2022-02-10"): .2}
+
+
+def series(root, name, breaks):
+    return mundo.b3_series(root / MARKET / "precos.parquet", root / RET / name, cash=CASH, breaks=breaks)
+
+
+def steps(raw, table, series_name, declared):
+    raw["capitalizacao_nova"] = {"tabela": table, "log_marca": str(Path(table).with_name("log_marca.csv").as_posix())}
+    raw["retornos_novos"] = {"registro": f"{RET}/registro.csv", "series_b3": [f"{RET}/{series_name}"], "declaracao": f"{RET}/{declared}"}
+    return raw
+
+
+def second_config(root: Path) -> dict:
+    """A configuração da segunda cadeia, como o roteiro manda: tudo do que a primeira deixou, o staging do último passo com formação e só o log da base inteira."""
+    raw = json.loads((root / CONFIG).read_text("utf8"))
+    live, motor = root / "data/live", root / "motor"
+    for a, b, previous in (("r2", "r2_base", "r2"), ("r2", "r3", "r2_base")):  # a release da base (o mesmo painel) e a do painel novo
+        shutil.copytree(live / a, live / b)
+        receipt = comum.read_json(live / b / "release.json")
+        mundo.write_json(live / b / "release.json", receipt | {"nome": b, "anterior": previous})
+    shutil.copy2(next((live / "r2").glob("mudancas_vs_*.parquet")), live / "r3/mudancas_vs_r2_base.parquet")
+    shutil.copytree(motor / "vivo_r2", motor / "vivo_r3")
+    for name in ("run_pit", "run_restated"):
+        path = motor / f"vivo_r3/configs/{name}.json"
+        path.write_text(path.read_text("utf8").replace("vivo_r2/", "vivo_r3/"), encoding="utf8")
+    catalog = comum.read_json(live / "catalogo_live.json")
+    catalog["releases"] |= {"r2_base": {}, "r3": {"panel": "data/live/r3/painel_fundamentos.parquet"}}
+    mundo.write_json(live / "catalogo_live.json", catalog | {"latest": "r3"})
+    main = pl.read_parquet(root / raw["base_nova"] / "base_principal.parquet")
+    log = "data/research/cap_nova/log_marca.csv"
+    raw.pop("mercado_estendido")
+    raw.pop("decisoes_da_base")
+    raw |= {"rotulo": "r3", "anterior": "r2_base", "rotulo_base": "r3_base", "rodada": (motor / "vivo_r3").as_posix(), "staging": (motor / "vivo_r3_base").as_posix(),
+            "recibos": "data/audits/r3_base", "base_anterior": raw["base_nova"], "base_nova": "data/live/bases/viva_r3",
+            "staging_anterior": (motor / "vivo_r2_base/base_retornos").as_posix(), "recibos_anterior": raw["recibos"], "rodada_anterior": raw["rodada"],
+            "rotulo_rodada_anterior": "r2", "fontes_marcas": raw["fontes_marcas"] | {"live_capitalization": []}, "log_auditoria": log, "log_marca": log,
+            "nome_correcoes": "correcoes_valor_r3.csv", "amostra_principal_esperada": {"linhas": main.height, "companhias": main["company_id"].n_unique()},
+            "regra_da_trava": "regras_r3", "rotulos_da_trava": {"a": "viva_r2", "b": "viva_r3"}, "trava": raw["trava"] | {"pasta_dos_cenarios": "r3_base_cenarios"},
+            "cadeia_antiga": ["data/live/r1/", "vivo_r1_base/"]}
+    return steps(raw, CAP2, "series_b3_2.parquet", "declaracao_2.json")
+
+
+@pytest.fixture(scope="module")
+def first_base(tmp_path_factory):
+    """A primeira cadeia inteira, copiada, e a segunda configurada."""
+    root = tmp_path_factory.mktemp("mundo")
+    with pytest.MonkeyPatch.context() as m:
+        _environment(m, root)
+        mundo.montar(root, capitalizacao=True, retornos=True, corte=date(2024, 2, 15), fca=True)
+        mundo.capitalization(root / CAP, CHANGE, against=root / OLD_CAP)
+        series(root, "series_b3.parquet", BREAK)
+        mundo.exit_registry(root / RET / "registro.csv")
+        mundo.write_json(root / RET / "declaracao.json", {"sem_comparacao": {"quebra_b3": 1}, "formula_antiga": {}, "simbolos_sem_serie": []})
+        queue = pl.read_csv(root / MARKET / "fila_mercado.csv", infer_schema_length=0)
+        queue.with_columns(pl.lit("lido").alias("leitura")).write_csv(root / MARKET / "fila_lida.csv")
+        raw = steps(json.loads((root / CONFIG).read_text("utf8")), CAP, "series_b3.parquet", "declaracao.json")
+        raw["mercado_estendido"] = {"pasta": MARKET, "fila_lida": f"{MARKET}/fila_lida.csv", "outros": {"risk_free": f"{MARKET}/cdi.parquet", "market_factors": f"{MARKET}/nefin.csv"}}
+        raw["decisoes_da_base"] = {"fca_situation": True}  # como a 4.0; a segunda a herda pela configuração
+        mundo.write_json(root / CONFIG, raw)
+        m.chdir(root)
+        cadeia.run(cli.ordem(load(CONFIG), CONFIG))
+        mundo.write_json(root / CONFIG2, second_config(root))
+        mundo.capitalization(root / CAP2, CHANGE | NEW_VALUE, against=root / CAP)
+        series(root, "series_b3_2.parquet", None)  # a série de C agora está completa
+        second = load(CONFIG2)
+        plan = cli.ordem(second, CONFIG2)
+        cadeia.run(plan[:-1])
+    return root
+
+
+@pytest.fixture
+def world(first_base, monkeypatch):
+    _environment(monkeypatch, first_base)
+    monkeypatch.chdir(first_base)
+    return first_base
+
+
+def marks(folder) -> list:
+    return pl.read_csv(Path(folder) / "marcas.csv", infer_schema_length=0).filter(pl.col(retornos.MARK) == "true").select(comum.KEY).rows()
+
+
+def test_o_painel_igual_devolve_a_primeira_base_na_trava(world):
+    """Sem dado novo no painel, a base da trava da segunda cadeia é a base copiada da primeira, com a marca do passo dos retornos."""
+    c = load(CONFIG2)
+    old, new = (pl.read_parquet(p / "base_principal.parquet") for p in (c.OLD_BASE, c.RUN_BASE / "resultado"))
+    assert new.height and new.equals(old)
+    assert KEPT in marks(c.LAYERS) and marks(c.LAYERS) == marks(c.OLD_BASE)
+    assert comum.read_json(c.O / "camadas/controle.json")["marcas_de_passo_proprio"] == [retornos.MARK]
+    assert comum.previous_approval(c)["fonte"] == comum.START
+
+
+def test_so_o_que_e_novo_entra_nos_passos_da_segunda(world):
+    """A saída da bolsa e a janela da B3 que a primeira corrigiu não entram de novo; a janela que ficou no Yahoo vai para a série completa e perde a marca."""
+    c = load(CONFIG2)
+    delta = pl.read_parquet(retornos.folder(c) / "formacao/B/correcoes_novas.parquet")
+    assert delta.select("company_id", pl.col("formation_date").cast(pl.String), "correction_type").rows() == [(*KEPT, "b3_series")]
+    assert marks(retornos.folder(c) / "camadas") == [k for k in marks(c.OLD_BASE) if k != KEPT]
+    moved = pl.read_csv(c.O / "capitalizacao/linhas_mudadas.csv", infer_schema_length=0)
+    assert moved.select(comum.KEY).rows() == [(A, "2022-09-30")]
+    cadeia.run([cli.ordem(c, CONFIG2)[-1]])
+    old, new = (pl.read_parquet(p / "base_principal.parquet").with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10)) for p in (c.OLD_BASE, c.NEW_BASE))
+    j = old.join(new, on=comum.KEY, suffix="_b").filter(pl.col("return_future_pct").ne_missing(pl.col("return_future_pct_b")))
+    assert j.select(comum.KEY).rows() == [KEPT]
+    start = comum.read_json(c.O / comum.START)
+    assert start["staging"].endswith("vivo_r3_base/base_retornos") and start["base"]["base_principal.parquet"] == comum.sha(c.NEW_BASE / "base_principal.parquet")
+    assert "nome_fca_na_data" in new.columns
+    first, second = (versao.base_method(b, world / p, world) for b, p in ((c.OLD_BASE, CONFIG), (c.NEW_BASE, CONFIG2)))
+    assert first == second and None not in first.values()  # o método inteiro, e não só o dos passos
+    before = comum.read_json(c.OLD_CHAIN / comum.START)["metodo_dos_passos"]
+    assert set(before) == {"capitalizacao_nova", "mercado_estendido", "retornos_novos"} and start["metodo_dos_passos"] == before  # só dado novo: o método é o mesmo
+
+
+def test_a_janela_ja_corrigida_aponta_o_arquivo_novo_das_correcoes(world):
+    c = load(CONFIG2)
+    old, new = (f / "formacao/B" for f in (retornos.origin(c)["base"].parent, retornos.folder(c)))
+    delta, panel = pl.read_parquet(new / "correcoes_novas.parquet"), retornos._keyed(pl.read_parquet(new / "resultado" / comum.PANEL_TABLE))
+    read = comum.read_json(new / "formacao.json")["inputs"]["return_corrections"]
+    check = lambda path: retornos._derived_files(old / "resultado", new / "resultado", delta, panel, corrections=path)[0]
+    assert check(read) == {} and list(check(comum.read_json(old / "formacao.json")["inputs"]["return_corrections"])) == ["procedencia"]
+
+
+def test_a_partida_errada_para(world):
+    c = load(CONFIG2)
+    right = c.OLD_STAGING
+    c.OLD_STAGING = right.parent  # a pasta da trava, e não a do último passo com formação
+    with pytest.raises(SystemExit, match="manda partir de"):
+        comum.previous_approval(c)
+
+
+def test_sem_a_partida_vale_a_trava_que_a_configuracao_diz(tmp_path):
+    """A cadeia de antes da partida.json (rodada5_base): a trava aprovada tem o nome da variante, e o trava.json dela é o da regra antiga."""
+    class Fake:
+        OLD_CHAIN, raw = tmp_path, {}
+    mundo.write_json(tmp_path / "trava.json", {"tudo_ok": False, "sha256": {}})
+    mundo.write_json(tmp_path / "trava_x.json", {"tudo_ok": True, "sha256": {"base.json": "1"}})
+    mundo.write_json(tmp_path / "formacao/comparacao.json", {"tudo_ok": True, "sha256": {"painel_A": "a", "painel_B": "b"}})
+    mundo.write_json(tmp_path / "camadas/relatorio.json", {"tudo_ok": True, "sha256": dict.fromkeys(comum.LAYER_OUTPUTS, "c")})
+    with pytest.raises(SystemExit, match="reprovados.*trava.json"):
+        comum.previous_approval(Fake)
+    Fake.raw = {"trava_anterior": "trava_x.json"}
+    assert comum.previous_approval(Fake)["base"] == {"base.json": "1"} and comum.previous_approval(Fake)["formacao"] == {"A": "a", "B": "b"}
+
+
+def test_a_marca_so_sai_de_janela_corrigida_e_a_linha_nova_pede_o_passo():
+    keys = lambda *k: pl.DataFrame({"company_id": list(k), "formation_date": ["2021-12-31"] * len(k)})
+    table = keys("1", "2").with_columns(pl.Series(retornos.MARK, ["true", "false"]))
+    out, moved = retornos.remark(table, keys("2"), keys("1"))
+    assert out[retornos.MARK].to_list() == ["false", "true"] and sorted(moved["company_id"]) == ["1", "2"]
+    with pytest.raises(SystemExit, match="sem correção neste passo"):
+        retornos.remark(table, keys("2"), keys("3"))
+
+    class Fake:
+        raw = {}
+    with pytest.raises(SystemExit, match="linhas novas"):
+        camadas.carry_marks(Fake, keys("1", "9"), table)
+    Fake.raw = {"retornos_novos": {}}
+    Fake.raw["mercado_estendido"] = {}
+    assert camadas.carry_marks(Fake, keys("1", "9"), table)[retornos.MARK].to_list() == ["true", "false"]
+
+
+def test_a_saida_ja_aplicada_nao_entra_de_novo_e_com_outro_valor_para():
+    row = {"company_id": "1", "formation_date": date(2022, 6, 30), "entry": date(2022, 7, 1), "exit": date(2022, 9, 30), "entry_adjusted": 10.0, "exit_adjusted": 20.0,
+           "correction_type": "opa_cash_exit", "evidence": "x"}
+    a = pl.DataFrame([row])
+    assert retornos.applied(a, a.with_columns(pl.lit("x; outra").alias("evidence"))).height == 1  # o valor decide, não o texto
+    assert retornos.applied(a, a.with_columns(pl.lit(21.0).alias("exit_adjusted"))).height == 0
+
+
+def test_o_mercado_novo_pede_os_retornos_quando_a_base_anterior_ja_traz_a_marca():
+    """A janela que estava aberta fecha com o retorno do Yahoo numa linha que já existia: sem o passo, sairia com a marca "false" sem ter passado pela regra."""
+    table = pl.DataFrame({"company_id": ["1"], "formation_date": ["2021-12-31"]})
+
+    class Fake:
+        raw = {"mercado_estendido": {}}
+    with pytest.raises(SystemExit, match="mercado_estendido fecha janelas"):
+        camadas.carry_marks(Fake, table, table.with_columns(pl.lit("false").alias(retornos.MARK)))
+    assert camadas.carry_marks(Fake, table, table) is table  # a base anterior nunca passou pela regra: nada a levar

@@ -37,7 +37,7 @@ from pathlib import Path
 import polars as pl
 
 from marketdata.cadeia_base import capitalizacao, mercado
-from marketdata.cadeia_base.comum import (FORMATION_FILES, KEY, LAYER_OUTPUTS, PANEL_TABLE, absolute, approved, assert_writable, exact_differs, guard_published,
+from marketdata.cadeia_base.comum import (CARRIED_MARKS, FORMATION_FILES, KEY, LAYER_OUTPUTS, PANEL_TABLE, absolute, approved, assert_writable, exact_differs, guard_published,
                                           identity, key, lookup, modules, read_json, rel, sha, write_json)
 
 IDENTITY = ("comum", "config", "capitalizacao", "mercado", "retornos")
@@ -46,7 +46,7 @@ FIELDS = ("registro", "series_b3", "declaracao")
 DECLARED_FIELDS = ("sem_comparacao", "formula_antiga")
 SYMBOLS = "simbolos_sem_serie"  # a contagem não vê um símbolo que sai e outro que entra
 FORMULA_LIMIT = 0.001  # 0,1 p.p.
-MARK = "retorno_yahoo_sem_serie_b3"
+(MARK,) = CARRIED_MARKS  # retorno_yahoo_sem_serie_b3
 CORRECTIONS_FILE = "correcoes_retorno.parquet"
 REPLACED = "a base anterior suspendia esta janela: "
 LAST_TRADE_PCT = [-100]  # o cenário da saída sem valor documentado (B1)
@@ -156,10 +156,12 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
     if lost.height and not partial:
         raise SystemExit(f"saída do registro sem janela na formação: {lost.select(KEY).head(5).rows()}")
     registry = registry.join(lost.select(KEY), on=KEY, how="anti")
-    clash = previous.join(registry.select(KEY), on=KEY, how="semi").filter(pl.col("correction_type") != "suspend")
-    if clash.height:
-        raise SystemExit(f"saída do registro numa janela que já tem correção com valor: {clash.select(*KEY, 'correction_type').rows()}")
     exits = delisting_corrections(registry, w, bars)
+    done = applied(exits, previous)  # a base anterior já leva esta saída, com o mesmo valor (a cadeia seguinte lê o mesmo registro)
+    exits = exits.join(done, on=KEY, how="anti")
+    clash = previous.join(exits.select(KEY), on=KEY, how="semi").filter(pl.col("correction_type") != "suspend")
+    if clash.height:
+        raise SystemExit(f"saída do registro numa janela que já tem correção com outro valor: {clash.select(*KEY, 'correction_type').rows()}")
     # the reason of the suspension the registry replaces stays in the evidence: whoever leaves these windows out can still find them
     replaced = (exits.join(previous.select(*KEY, pl.col("evidence").alias("motivo_antigo")), on=KEY, how="inner").filter(pl.col("correction_type") != "suspend")
                 .select(*KEY, "correction_type", "return", "motivo_antigo").sort(KEY))
@@ -186,6 +188,32 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
     stays = previous.join(exits.select(KEY), on=KEY, how="anti")
     return {"tabela": pl.concat([stays, delta], how="diagonal_relaxed").sort(KEY), "delta": delta, "yahoo": kept, "sem_janela": lost, "substituidas": replaced,
             "sem_comparacao": unmatched.select(*listed, "causa").sort(KEY), "formula_antiga": old_formula.select(*listed, "grupo", "causa").sort(KEY)}
+
+
+def applied(exits: pl.DataFrame, previous: pl.DataFrame) -> pl.DataFrame:
+    """As janelas (KEY) em que a correção do registro já é a da tabela anterior: mesmo tipo, mesmas pontas e mesmos valores; na suspensão, a mesma evidência."""
+    if exits.is_empty():
+        return exits.select(KEY)
+    j = exits.join(previous, on=KEY, how="inner", suffix="_b")
+    close = lambda n: ((pl.col(n) - pl.col(n + "_b")).abs() <= TOLERANCE * pl.col(n).abs()).fill_null(False)
+    value = pl.when(pl.col("correction_type") == "suspend").then(pl.col("evidence").eq_missing(pl.col("evidence_b"))).otherwise(close("entry_adjusted") & close("exit_adjusted"))
+    return j.filter((pl.col("correction_type") == pl.col("correction_type_b")) & (pl.col("entry") == pl.col("entry_b")) & (pl.col("exit") == pl.col("exit_b")) & value).select(KEY)
+
+
+def remark(marks: pl.DataFrame, kept: pl.DataFrame, corrected: pl.DataFrame) -> tuple:
+    """(marcas com MARK só nas janelas ``kept``, as linhas em que ela mudou). A marca que a base anterior já trazia só sai de janela que este passo corrigiu:
+    de outra, seria uma janela que a regra deixou de ver."""
+    old = marks.filter(pl.col(MARK) == "true").select(KEY) if MARK in marks.columns else None
+    out = marks.drop(MARK, strict=False).join(kept.select(*KEY, pl.lit("true").alias(MARK)), on=KEY, how="left", maintain_order="left").with_columns(pl.col(MARK).fill_null("false"))
+    if (marked := out.filter(pl.col(MARK) == "true").height) != kept.height:
+        raise SystemExit(f"{kept.height} janelas ficam no Yahoo, mas a tabela de marcas só tem {marked} delas")
+    if old is None:
+        return out, marks.select(KEY).clear()  # a coluna é nova: a conferência a aceita inteira
+    gone, came = old.join(kept, on=KEY, how="anti"), kept.select(KEY).join(old, on=KEY, how="anti")
+    lost = gone.join(corrected, on=KEY, how="anti")
+    if lost.height:
+        raise SystemExit(f"{lost.height} janelas perdem {MARK} sem correção neste passo: {lost.head(5).rows()}")
+    return out, pl.concat([gone, came])
 
 
 def declaration(path: Path) -> dict:
@@ -356,15 +384,23 @@ def compare_formation(old: pl.DataFrame, new: pl.DataFrame, delta: pl.DataFrame,
     return out, cells
 
 
-def _derived_files(old: Path, new: Path, delta: pl.DataFrame, panel: pl.DataFrame, free: frozenset = frozenset()) -> tuple:
-    """``free``: as colunas de retornos_formacao que mudam em qualquer linha. Devolve (o que está fora do esperado nas tabelas que a formação tira dos retornos, células mudadas de retornos_formacao)."""
+def _derived_files(old: Path, new: Path, delta: pl.DataFrame, panel: pl.DataFrame, free: frozenset = frozenset(), corrections: str = None) -> tuple:
+    """``corrections``: o arquivo de correções que a formação nova leu, a fonte de toda janela corrigida. ``free``: as colunas de retornos_formacao que mudam em qualquer linha. Devolve (o que está fora do esperado nas tabelas que a formação tira dos retornos, células mudadas de retornos_formacao)."""
     keys, bad = _keyed(delta).select(KEY), {}
     a, b = (_keyed(pl.read_parquet(p / FORMATION_FILES["returns"])) for p in (old, new))
     if a.columns != b.columns or not a.select(KEY).equals(b.select(KEY)):
         return {"retornos_formacao.parquet": "linhas ou colunas diferentes"}, None
     cells = changed_cells(a, b)
-    if n := cells.filter(~pl.col("coluna").is_in(sorted(free))).join(keys, on=KEY, how="anti").height:
+    # a janela já corrigida aponta como fonte o arquivo das correções (formation_panel.execute, correction_source), que é outro a cada tabela nova
+    sourced = b.filter(pl.col("return_correction_type").is_not_null() & (pl.col("return_correction_type") != "suspend")).select(KEY)
+    repointed = cells.filter(pl.col("coluna").is_in(sorted(mercado.PROVENANCE))).join(sourced, on=KEY, how="semi")
+    if n := cells.filter(~pl.col("coluna").is_in(sorted(free))).join(keys, on=KEY, how="anti").join(repointed, on=[*KEY, "coluna"], how="anti").height:
         bad["retornos_formacao.parquet"] = n
+    if corrections is not None and "entry_snapshot" in b.columns:
+        source = {"snapshot": str(Path(corrections)), "chart_sha256": sha(corrections)}
+        right = pl.all_horizontal(pl.col(f"{end}_{k}").eq_missing(pl.lit(v)) for end in ("entry", "exit") for k, v in source.items())
+        if n := b.join(repointed.select(KEY).unique(), on=KEY, how="semi").filter(~right).height:
+            bad["procedencia"] = f"{n} janelas corrigidas não apontam {corrections}"
     a, b = (_keyed(pl.read_csv(p / "selecao_instrumentos.csv", infer_schema_length=0)) if (p / "selecao_instrumentos.csv").exists() else None for p in (old, new))
     if (a is None) != (b is None):
         bad["selecao_instrumentos.csv"] = "só de um lado"
@@ -405,7 +441,7 @@ def _compare_run(c, run: str) -> tuple:
     panel = pl.read_parquet(new / PANEL_TABLE)
     out["painel"], cells = compare_formation(pl.read_parquet(old / PANEL_TABLE), panel, delta, links,
                                                int((before.get("market_signals") or {}).get("beta_max_months", 60)))
-    out["derivados"], source_cells = _derived_files(old, new, delta, _keyed(panel))
+    out["derivados"], source_cells = _derived_files(old, new, delta, _keyed(panel), corrections=after["inputs"]["return_corrections"])
     out["manifest"] = _formation_manifest(c, read_json(old / "manifest.json"), read_json(new / "manifest.json"), before["inputs"]["return_corrections"],
                                           after["inputs"]["return_corrections"])
     out["ok"] = not (out["arquivos_so_num_lado"] or out["arquivos_diferentes"] or out["derivados"]) and out["painel"]["ok"] and out["manifest"]["ok"]
@@ -420,8 +456,8 @@ def with_scenario(cfg: dict, last_trade: bool) -> dict:
         if not spec:
             raise SystemExit("a base não tem extra_row_scenarios.delisting: a saída sem valor documentado pede o cenário (B1)")
         spec = spec if isinstance(spec, dict) else {}
-        if spec.get("last_trade_returns_pct"):
-            raise SystemExit("o cenário do último negócio já está ligado na base de origem: a regra não entra de novo")
+        if spec.get("last_trade_returns_pct", LAST_TRADE_PCT) != LAST_TRADE_PCT:
+            raise SystemExit(f"o cenário do último negócio da base de origem é outro: {spec['last_trade_returns_pct']}")
         out["extra_row_scenarios"]["delisting"] = {**spec, "last_trade_returns_pct": LAST_TRADE_PCT}
     return out
 
@@ -442,21 +478,16 @@ def conferir_formacao(c) -> dict:
         raise SystemExit("a formação com os retornos novos mudou além das janelas corrigidas: ver retornos/formacao.json")
     formation = out / "formacao/B"
     cells = c.O / "retornos/celulas_mudadas.csv"
-    runs["B"][1].sort(*KEY, "coluna").write_csv(cells)
-    marks = pl.read_csv(source["camadas"] / "marcas.csv", infer_schema_length=0)
-    if MARK in marks.columns:
-        raise SystemExit(f"a tabela de marcas já tem {MARK}: a regra não entra de novo")
-    kept = _keyed(pl.read_parquet(formation / "janelas_no_yahoo.parquet")).select(*KEY, pl.lit("true").alias(MARK))
-    marks = marks.join(kept, on=KEY, how="left", maintain_order="left").with_columns(pl.col(MARK).fill_null("false"))
-    if (marked := marks.filter(pl.col(MARK) == "true").height) != kept.height:
-        raise SystemExit(f"{kept.height} janelas ficam no Yahoo, mas a tabela de marcas só tem {marked} delas")
+    delta = pl.read_parquet(formation / "correcoes_novas.parquet")
+    kept = _keyed(pl.read_parquet(formation / "janelas_no_yahoo.parquet")).select(KEY)
+    marks, remarked = remark(pl.read_csv(source["camadas"] / "marcas.csv", infer_schema_length=0), kept, _keyed(delta).select(KEY))
+    pl.concat([runs["B"][1], remarked.with_columns(pl.lit(MARK).alias("coluna"))]).sort(*KEY, "coluna").write_csv(cells)
     (out / "camadas").mkdir(parents=True)
     for name in LAYER_OUTPUTS:
         if name != "marcas.csv":
             shutil.copy2(source["camadas"] / name, out / "camadas" / name)
     (out / "camadas/marcas.csv").write_text(marks.write_csv(), encoding="utf8", newline="")
     cfg = read_json(source["base"] / "base.json")
-    delta = pl.read_parquet(formation / "correcoes_novas.parquet")
     new = with_scenario(cfg, delta.filter(pl.col("correction_type") == "delisting_last_trade").height > 0)
     swapped = {**{k: formation / "resultado" / f for k, f in FORMATION_FILES.items() if k in cfg["inputs"]}, "row_flags": out / "camadas/marcas.csv"}
     for k, p in swapped.items():
@@ -576,7 +607,7 @@ def compare(sides: dict, cfg: dict, cells: pl.DataFrame, delta: pl.DataFrame, ma
     by = w.get("by")
     moved = moved_rows(a["observacoes_auditadas"], b["observacoes_auditadas"], delta)
     sample = moved.filter(pl.col("entra") | pl.col("sai"))
-    touched = pl.concat([sample.select(KEY), cells.filter(~pl.col("coluna").is_in(sorted(untouched))).select(KEY)]).unique()
+    touched = pl.concat([sample.select(KEY), cells.filter(~pl.col("coluna").is_in(sorted({*untouched, MARK}))).select(KEY)]).unique()
     day = lambda keys: set(b["observacoes_auditadas"].join(keys, on=KEY, how="semi").select(pl.col(by).cast(pl.String).str.slice(0, 10)).to_series().to_list()) if by else {"todas"} if keys.height else set()
     winsorized = {v + s for s, t in B["limites"].items() for v in t["variable"].unique().to_list()}
     known = set(sample["formation_date"].to_list())
@@ -618,7 +649,8 @@ def conferir(c) -> dict:
     sides = {"a": read_side(origin(c)["base"] / "resultado"), "b": read_side(result)}
     if sides["b"]["manifest"].get("configuration_sha256") != compute_text_sha256(target):
         raise SystemExit("a base com os retornos novos foi preparada com outra configuração (configuration_sha256 do manifest)")
-    out = compare(sides, read_json(target), pl.read_csv(cells, infer_schema_length=0), pl.read_parquet(folder(c) / "formacao/B/correcoes_novas.parquet"))
+    out = compare(sides, read_json(target), pl.read_csv(cells, infer_schema_length=0), pl.read_parquet(folder(c) / "formacao/B/correcoes_novas.parquet"),
+                  untouched=mercado.PROVENANCE)
     out["manifest"] = capitalizacao.base_manifest(c, sides["a"]["manifest"], sides["b"]["manifest"], formation["trocados"])
     ok = out["tudo_ok"] and out["manifest"]["ok"]
     files = {p.relative_to(result).as_posix(): sha(p) for p in sorted(result.rglob("*")) if p.is_file()}

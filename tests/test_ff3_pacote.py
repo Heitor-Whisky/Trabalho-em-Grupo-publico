@@ -180,6 +180,20 @@ def test_e05_pela_cadeia(tmp_path):
     assert sorted(p.name for p in (tmp_path / "raiz" / "ff3" / "ff3_v2_24").iterdir()) == ["fontes", "insumos"]  # a pasta da versão só foi lida
 
 
+def test_a_rodada_grava_o_codigo_e_as_regras_de_cada_etapa(tmp_path):
+    from marketdata.live.capitalizacao import codigo_da_ff3
+    c = load(_mundo(tmp_path))
+    assert executar.rodar(c, ["e05_sucessoes"]) == 0
+    tabela, arquivo = c.saida / "dados" / "capitalizacao_documental.parquet", c.saida / "codigo_da_rodada.json"
+    assert codigo_da_ff3(tabela) is None  # faltam etapas: a origem da linha-base não é conhecida inteira
+    for etapa in executar.NOMES:
+        executar.registrar_codigo(c, etapa)
+    etapas = codigo_da_ff3(tabela)
+    assert set(etapas) == set(executar.NOMES) and etapas["e05_sucessoes"]["regras"] == REGRAS_2_24 and len({e["codigo"] for e in etapas.values()}) == 1
+    arquivo.unlink()
+    assert codigo_da_ff3(tabela) is None
+
+
 def test_vigia_para_insumo_nao_declarado(tmp_path):
     c = load(_mundo(tmp_path, declarar_v22=False))
     assert executar.rodar(c, ["e05_sucessoes"]) != 0

@@ -23,6 +23,7 @@ import polars as pl
 
 from marketdata.live import market
 from marketdata.live.market_sources import vintage_vista
+from marketdata.utils.code_identity import code_identity
 from marketdata.utils.files import compute_file_sha256
 from marketdata.utils.paths import localizar
 
@@ -184,7 +185,7 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
         frame.write_parquet(out / name, compression="zstd") if name.endswith(".parquet") else frame.write_csv(out / name)
     sources |= {"formacao": formation, **{f"cotahist {p.name}": p for p in vista}, **{f"yahoo {s}": p for s, p in captures.items() if p.exists()}}
     relative = lambda p: p.relative_to(root).as_posix() if p.is_relative_to(root) else p.as_posix()
-    manifest = {"configuracao": cfg, "corte": cut.isoformat(), "fim": end.isoformat(),
+    manifest = {"configuracao": cfg, "codigo": code_identity("marketdata.live.mercado_estendido"), "corte": cut.isoformat(), "fim": end.isoformat(),
                 "fontes": {k: {"arquivo": relative(p), "sha256": compute_file_sha256(p)} for k, p in sources.items()},
                 "saidas": {n: {"linhas": f.height, "linhas_depois_do_corte": f.filter(pl.col("date") > cut).height if "date" in f.columns else None,
                                "sha256": compute_file_sha256(out / n)} for n, f in outputs.items()}}
