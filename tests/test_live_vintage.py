@@ -309,8 +309,9 @@ def test_a_document_that_differs_only_in_a_warning_the_engine_does_not_read_is_d
 
 
 def test_the_engine_reads_no_other_control_warning():
-    """ENGINE_WARNINGS holds every warning marketdata/analytics looks for; a new reader has to enter there."""
-    readers = [(p.name, line.strip()) for p in Path("marketdata/analytics").rglob("*.py") for line in p.read_text("utf8").splitlines() if "control_warnings" in line]
+    """ENGINE_WARNINGS holds every warning the package looks for; a new reader has to enter there. The three files left out write or compare the warnings."""
+    writers = {"accounting_controls.py", "ingest.py", "vintage.py"}
+    readers = [(p.name, line.strip()) for p in Path("marketdata").rglob("*.py") if p.name not in writers for line in p.read_text("utf8").splitlines() if "control_warnings" in line]
     named = [line for _, line in readers if "'account_controls'" not in line]
     assert named and all(any(w in line for w in vintage.ENGINE_WARNINGS) for line in named)
 

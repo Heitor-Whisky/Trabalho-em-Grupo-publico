@@ -10,7 +10,9 @@ O preparo da rodada inteira refaz os controles dos documentos que as regras cura
 | Regras na rodada | 7.121 | 7.121 |
 | Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
 | Documentos fora da rodada | 162684 v1 e 162721 v1 | os mesmos (47 regras, que chegam com a safra) |
-| Documentos que devolvem a v17 | 61 | 60 |
+| Documentos sem diferença da v17 | 61 | 60: 38 devolvem as linhas gravadas e 22 não têm linha no arquivo da v17 |
+
+Nos 22 sem linha, a prova só mostra que as regras antigas não tocariam nada, como a v17 já dizia; `provar_b1.py` os lista em `sem_linha_na_v17`.
 
 A prova levou 5 minutos, com pico de 1,7 GB.
 
