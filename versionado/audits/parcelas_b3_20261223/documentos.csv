@@ -42,3 +42,8 @@ BR_CVM_009342,ON,JRS CAP PROPRIO,21/12/2015,"0,651668827",1,21/12/2015,3,"aviso 
 BR_CVM_021431,ON,JRS CAP PROPRIO,01/02/2024,"0,09725",1,29/01/2024,1,"aviso e relatório de proventos (RAD 1187277 e 1187993), R$ 0,09725 por ação à vista"
 BR_CVM_025089,ON,DIVIDENDO,26/04/2022,"0,00469805303",1,26/04/2022,2,"aviso de 26/04/2022 (RAD 970598), cerca de R$ 0,0094 por ação em duas parcelas"
 BR_CVM_002461,PN,DIVIDENDO,30/04/2024,"0,0168632885",1,30/04/2024,2,"aviso e relatório de proventos (RAD 1231675 e 1229842), R$ 0,033726577 por PN em duas parcelas"
+BR_CVM_002453,ON,DIVIDENDO,29/04/2011,"0,876728126",1,29/04/2011,2,"avisos de 27/04/2011 e do pagamento da primeira parcela (RAD 287308 e 293923), R$ 1,753456252 por ação, 50% em cada parcela"
+BR_CVM_014664,PN,DIVIDENDO,02/04/2013,"0,0991325",1,02/04/2013,2,"ata da AGO de 02/04/2013 (RAD 373373), R$ 0,198265 por PN e R$ 0,180241 por ON, metade em cada data"
+BR_CVM_005312,ON,JRS CAP PROPRIO,27/05/2011,"0,00714666666",1,27/05/2011,6,"proposta para a AGO/E de 27/05/2011 e aviso da parcela 01/06 (RAD 291864 e 295710), seis parcelas de R$ 0,007146 por ação ON ou PN"
+BR_CVM_005380,PN,DIVIDENDO,02/05/2018,"0,947041",1,26/04/2018,3,"proposta para a AGO/E de 26/04/2018 (RAD 605883), R$ 2,8412 por PN em três parcelas iguais"
+BR_CVM_009342,ON,JRS CAP PROPRIO,20/12/2013,"0,724643348",1,20/12/2013,2,"ata do conselho e aviso de 20/12/2013 (RAD 405524 e 405525), R$ 1,449286696 por ON e R$ 1,594215366 por PN em duas parcelas"

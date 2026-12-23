@@ -147,7 +147,8 @@
    "capitalizacao_nova": {"tabela": "C:/motor_execucoes/capitalizacao_rodada6/capitalizacao_documental_contemporanea.parquet",
                           "log_marca": "C:/motor_execucoes/capitalizacao_rodada6/log_marca.csv"},
    "mercado_estendido": {"pasta": "C:/motor_execucoes/mercado_rodada6", "fila_lida": "<fila_mercado.csv com a coluna leitura preenchida>", "outros": {"risk_free": "<CDI até o último pregão da montagem>", "market_factors": "<fatores até o último pregão da montagem>"}},
-   "retornos_novos": {"registro": "versionado/live/deslistagem/registro_deslistagem.csv", "series_b3": ["<séries da B3 com cash_formula canonical, com as ações recebidas nas saídas da bolsa>"], "declaracao": "config/cadeia_base/rodada6_retornos_declaracao.json"},
+   "retornos_novos": {"registro": "versionado/live/deslistagem/registro_deslistagem.csv", "series_b3": ["<séries da B3 com cash_formula canonical, com as ações recebidas nas saídas da bolsa>"], "declaracao": "config/cadeia_base/rodada6_retornos_declaracao.json",
+     "parcelas": "versionado/live/parcelas_b3/parcelas_iguais.csv"},
    "decisoes_da_base": {"debt_without_leases": true, "fca_situation": true}
   },
   "_fontes_marcas": "Ficam os da rodada5_base: a etapa controle-marcas refaz as marcas dela. O log_marca.csv da base inteira entra por capitalizacao_nova.",

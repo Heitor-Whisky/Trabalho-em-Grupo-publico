@@ -6,7 +6,7 @@ import polars as pl
 import pytest
 
 from marketdata.services.b3_total_return import (REPEAT_KEY, STOCK_ACT, bind_events, cash_events, ex_marks, fill_calendar, stock_events, total_return,
-                                                    union_records)
+                                                    fewer_records, union_records)
 
 C = "BR_CVM_000001"
 
@@ -69,6 +69,7 @@ def test_the_newest_collection_wins_and_the_older_fills_what_it_lost():
     old, new = repeats([rec(3, "0,5"), rec(4, "0,2"), rec(5, "0,7")]), repeats([rec(3, "0,5"), rec(3, "0,5"), rec(4, "0,21")])
     u = union_records(old, new).sort("lastDatePriorEx", "valueCash")
     assert u.select("lastDatePriorEx", "valueCash").rows() == [("03/03/2020", "0,5"), ("03/03/2020", "0,5"), ("04/03/2020", "0,21"), ("05/03/2020", "0,7")]
+    assert fewer_records(old, new).is_empty() and fewer_records(new, old).select("lastDatePriorEx", "len", "len_before").rows() == [("03/03/2020", 1, 2)]
     group = lambda isin: pl.DataFrame([dict(code="AAAA", isinCode=isin, label="GRUPAMENTO", factor="0,25", lastDatePrior="29/05/2024", approvedOn="29/04/2024", assetIssued=isin)])
     assert union_records(group("X"), group("Y"), act=STOCK_ACT)["isinCode"].to_list() == ["Y", "X"]
 
