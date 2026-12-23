@@ -155,13 +155,13 @@ def test_asset_without_a_series_at_the_exit_is_refused():
 
 
 def test_versioned_registry_is_complete():
-    """The registry of the 65 windows (E1, 13/12/2026): 58 rows, none pending. The fills done on the PC on 13/12/2026: Biosev's PTAX (BCB,
+    """The registry of the 65 windows (E1, 13/12/2026), 58 rows, and the two exits the queue missed (Petz and AES Brasil, 23/12/2026): none pending. The fills done on the PC on 13/12/2026: Biosev's PTAX (BCB,
     14/05/2021, date by convention), the code of Mosaico's subscription warrant (BPAN12) and Magnesita's asset abroad (C1): the London
     close of RHI Magnesita on 01/04/2019, the window exit, 4650 GBp (Yahoo), and the GBP PTAX of that day (BCB, 5.0847)."""
     from marketdata.services.return_rules import REGISTRY, registry_pending
     from marketdata.utils.paths import localizar
     reg = pl.read_csv(localizar(REGISTRY), infer_schema=False)
-    assert reg.height == 58 and reg["sha256"].str.len_chars().eq(64).all()
+    assert reg.height == 60 and reg["sha256"].str.len_chars().eq(64).all()
     assert registry_pending(reg).height == 0
     # what the value of an offer the v17 suspended does not prove (23/12/2026)
     noted = reg.filter(pl.col("ressalva").is_not_null() & (pl.col("ressalva") != ""))
