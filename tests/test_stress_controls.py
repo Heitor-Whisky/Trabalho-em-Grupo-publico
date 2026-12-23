@@ -1,6 +1,7 @@
 """Controls of the stress batteries (E4 of the plan of 12/12/2026): each control finds its synthetic case, leaves the clean rows alone,
 and a case leaves the alert only with a written cause and document in the registry."""
 import json
+from datetime import date
 
 import polars as pl
 import pytest
@@ -157,3 +158,65 @@ def test_a_window_kept_on_yahoo_without_a_b3_series_is_a_case():
     for values in ([True, False, None], ["true", "false", None]):
         base = pl.DataFrame({"company_id": ["A", "B", "C"], "formation_date": ["2020-09-30"] * 3, "return_future_pct": [4.0, 5.0, 6.0], "retorno_yahoo_sem_serie_b3": values})
         assert sc.base_cases(base, "janela_yahoo_sem_b3").select("company_id", "valor").rows() == [("A", 4.0)]
+
+
+def _dividend_inputs(events, steps, bars=None):
+    """One share, ABCD3 (company A), with a window from 02/01 to 31/03 and another from 01/04 to 30/06/2020. ``events``: last com date -> records in
+    reais on a close of 10; ``steps``: Yahoo ex date -> share of the previous close taken by the adjustment."""
+    base = pl.DataFrame({"company_id": ["A", "A"], "ticker": ["ABCD3"] * 2, "provider_symbol": ["ABCD3.SA"] * 2, "price_source": [sc.YAHOO_SOURCE] * 2,
+                         "formation_date": ["2019-12-31", "2020-03-31"], "entry_date": ["2020-01-02", "2020-04-01"], "exit_date": ["2020-03-31", "2020-06-30"]})
+    rows = [{"code": "ABCD", "typeStock": "ON", "corporateAction": "DIVIDENDO", "lastDatePriorEx": f"{d[8:]}/{d[5:7]}/{d[:4]}", "valueCash": str(v).replace(".", ","),
+             "quotedPerShares": "1", "dateApproval": "01/01/2020", "closingPricePriorExDate": "10,00"} for d, values in events.items() for v in values]
+    schema = ["code", "typeStock", "corporateAction", "lastDatePriorEx", "valueCash", "quotedPerShares", "dateApproval", "closingPricePriorExDate"]
+    dates = pl.date_range(date(2019, 12, 2), date(2020, 7, 31), "1d", eager=True).to_list() if bars is None else bars
+    factor, adjusted = 1.0, []
+    for d in reversed(dates):
+        adjusted.append(10 * factor)
+        factor *= 1 - steps.get(str(d), 0.0)
+    yahoo = pl.DataFrame({"provider_symbol": ["ABCD3.SA"] * len(dates), "date": dates, "close": [10.0] * len(dates), "adjusted_close": adjusted[::-1]})
+    return base, pl.DataFrame(rows, schema={c: pl.String for c in schema}), pl.DataFrame({"code": ["ABCD"], "company_id": ["A"]}), yahoo
+
+
+def _dividend_cases(events, steps, bars=None):
+    found = sc.base_cases(sc.dividend_windows(*_dividend_inputs(events, steps, bars)), "provento_fora_da_janela")
+    return dict(found.sort("reference_date").select("reference_date", "motivo").iter_rows())
+
+
+def test_the_same_cash_events_in_the_same_window_are_not_a_case():
+    assert _dividend_cases({"2020-02-10": [0.3]}, {"2020-02-11": 0.03}) == {}
+    assert _dividend_cases({"2020-02-10": [0.3]}, {"2020-02-13": 0.03}) == {}  # the adjustment moved by a holiday bar, same window
+    assert _dividend_cases({"2020-02-10": [0.3]}, {"2020-02-11": 0.022}) == {}  # another value: the comparison of returns, not this control
+    assert _dividend_cases({"2020-02-10": [0.04]}, {}) == {}  # 0.4% of the price
+    assert _dividend_cases({"2020-02-10": [0.3, 0.3]}, {"2020-02-11": 0.03}) == {}  # an exact repeat counts once
+    assert _dividend_cases({"2020-03-31": [0.3]}, {"2020-04-01": 0.03}) == {}  # ex date on the entry of the next window: in neither
+
+
+def test_a_cash_event_missing_on_one_side_or_in_the_next_window_is_a_case():
+    assert _dividend_cases({"2020-02-10": [0.3]}, {}) == {"2019-12-31": "falta_no_yahoo"}
+    assert _dividend_cases({"2020-02-10": [0.1, 0.2]}, {"2020-02-11": 0.01}) == {"2019-12-31": "falta_no_yahoo"}  # one of the two records of the day
+    assert _dividend_cases({}, {"2020-05-11": 0.03}) == {"2020-03-31": "falta_na_b3"}
+    assert _dividend_cases({"2020-03-30": [0.3]}, {"2020-04-02": 0.03}) == {"2019-12-31": "janela_vizinha", "2020-03-31": "janela_vizinha"}
+    # a missing event is not paired with the step of another one a month later
+    assert _dividend_cases({"2020-03-20": [0.3], "2020-04-20": [0.2]}, {"2020-04-21": 0.02}) == {"2019-12-31": "falta_no_yahoo"}
+
+
+def test_the_ex_date_control_without_its_inputs_did_not_run():
+    base, cash, issuers, yahoo = _dividend_inputs({"2020-02-10": [0.3]}, {})
+    check = lambda frame: next(c for c in sc.base_checks(base, [], None, frame)[0] if c["checagem"] == "provento_fora_da_janela")
+    assert check(None)["executada"] is False
+    assert check(sc.dividend_windows(base.drop("entry_date"), cash, issuers, yahoo))["colunas_ausentes"] == ["entry_date", "motivo"]
+    assert (check(sc.dividend_windows(base, cash, issuers, yahoo))["situacao"], check(sc.dividend_windows(base, cash, issuers, yahoo))["casos"]) == ("alerta", 1)
+    # a window without a Yahoo bar at an end was not compared, and says so
+    assert _dividend_cases({}, {}, [date(2020, 3, 2), date(2020, 3, 31), date(2020, 4, 1), date(2020, 6, 30)]) == {"2019-12-31": "sem_serie_yahoo"}
+
+
+def test_the_ex_date_cases_of_the_published_base():
+    """The windows of the battery of 08/12/2026: OIBR3 is a case; NATU3 2015-06-30 and LIGT3 2012-03-31 have the event with another value."""
+    from marketdata.utils.paths import localizar
+    events = localizar("versionado/research/eventos_b3_20261126")
+    base = pl.read_parquet(localizar("versionado/exports/mestrado_didatico_v17_20261030/base_principal.parquet"))
+    cases = sc.base_cases(sc.dividend_windows(base, pl.read_parquet(events / "eventos_dinheiro.parquet"), pl.read_parquet(events / "emissores.parquet"),
+                                              pl.read_parquet(localizar("versionado/research/precos_yahoo_v12_20261017/precos.parquet"))), "provento_fora_da_janela")
+    assert dict(cases["motivo"].value_counts().iter_rows()) == {"falta_no_yahoo": 7, "falta_na_b3": 27, "falta_na_b3+falta_no_yahoo": 1}
+    found = set(cases.select("ticker", "reference_date").iter_rows())
+    assert ("OIBR3", "2012-06-30") in found and not found & {("NATU3", "2015-06-30"), ("LIGT3", "2012-03-31")}

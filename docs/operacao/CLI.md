@@ -196,6 +196,8 @@ Só confere; nenhum dado muda. Grava `qualidade.json` e as tabelas dos casos em 
 | `--lacunas` | não |  | Gap cells of the panel (celulas.parquet) |
 | `--ff3` | não |  | Daily returns of the Fama-French project (third source of the returns) |
 | `--causas` | não |  | Causes registry of the stress controls (default: versionado/live/causas_controles_estresse.json) |
+| `--eventos-b3` | não |  | Folder of a B3 events collection (eventos_dinheiro.parquet, emissores.parquet), for the ex-date control |
+| `--precos-yahoo` | não |  | Daily Yahoo closes the formation read (precos.parquet), for the ex-date control |
 | `--exigir` | não |  | Exit with an error when a check fails |
 
 ### `estimate`

@@ -186,9 +186,9 @@ As duas baterias de 08/12/2026 eram scripts soltos sobre a v17. Na F5 elas rodam
 | B2, arrendamento dentro e fora da dívida | regra B2 na base (B3 do portão); não pede controle |
 | Conhecimento cedo demais | controle `conhecido_antes_do_periodo` (base, 19/12/2026): dado conhecido na data de referência do próprio documento ou antes. Na v17, nenhum caso |
 | Setor do FCA na data | já decidido ([DECISOES](../conhecimento/DECISOES.md)): o setor datável é o do FCA vigente na formação (`setor_fca_na_data`, `macrossetor_fca_na_data`, chave `quality_flags.fca_sector`). O `sector` do cadastro atual difere dele em 971 linhas da v17; não pede controle caso a caso, mas a auditoria confere que o modelo lê a coluna datável |
-| Data-ex Yahoo e B3, provento na janela errada | **Falta controle** (pedem a série de proventos da formação, que a base não carrega) |
+| Data-ex Yahoo e B3, provento na janela errada | controle `provento_fora_da_janela` (base, 23/12/2026): na janela que ficou no Yahoo, provento de 0,5% do preço ou mais que a B3 registra com data ex em (entrada, saída] e o ajuste do Yahoo não tem nela, ou o contrário. Pede dois insumos que a base não carrega: `--eventos-b3` (pasta com `eventos_dinheiro.parquet` e `emissores.parquet`) e `--precos-yahoo` (o `precos.parquet` que a formação leu); sem eles, `executada` falso. Na v17 são 35 janelas: 7 em que falta no Yahoo, 27 em que falta na B3 (24 da FRAS3, cuja lista na B3 para em 2002) e 1 com os dois. Provento presente com valor diferente não é caso: é a divergência de retorno da regra B3 |
 
-Os controles só alertam e nunca mudam valor. Falta o da data-ex; o passo dos retornos já confere a fórmula de cada dia-ex das séries da B3 que lê.
+Os controles só alertam e nunca mudam valor. O passo dos retornos já confere a fórmula de cada dia-ex das séries da B3 que lê.
 
 ## Checklist da auditoria independente (F6)
 
