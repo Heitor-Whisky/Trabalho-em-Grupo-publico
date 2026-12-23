@@ -63,7 +63,8 @@ def panels(c):
 
 
 def bars(c):
-    return mercado.bars_of(comum.read_json(mercado.folder(c) / "formacao/B/formacao.json"))
+    root = mercado.folder(c) / "formacao/B"
+    return mercado.bars_of(comum.read_json(root / "formacao.json"), pl.read_parquet(root / "resultado/calendario.parquet"))
 
 
 def test_so_a_janela_aberta_no_corte_ganha_retorno(world):
@@ -81,7 +82,7 @@ def test_so_a_janela_aberta_no_corte_ganha_retorno(world):
 
 def test_o_controle_da_formacao_reprova_o_que_a_janela_aberta_nao_explica(world):
     old, new = panels(world)
-    check = lambda frame, b=None: mercado.compare_formation(old, frame, str(CUT), bars(world) if b is None else b)[0]
+    check = lambda frame, b=None: mercado.compare_formation(old, frame, bars(world) if b is None else b)[0]
     assert check(new)["ok"]
     day = lambda d: pl.col("formation_date").cast(pl.String) == d
     out = check(new.with_columns(pl.when(day("2023-06-30")).then(0.5).otherwise(pl.col("return_yahoo_adj_3m")).alias("return_yahoo_adj_3m")))
@@ -92,7 +93,7 @@ def test_o_controle_da_formacao_reprova_o_que_a_janela_aberta_nao_explica(world)
     assert not out["ok"] and list(out["fora"]) == ["occurrence_end"]  # o último pregão do papel só avança
     out = check(new, bars(world).with_columns(pl.col("adjusted_close") * pl.when(pl.col("date") > str(CUT)).then(1.01).otherwise(1.0)))
     assert not out["ok"] and out["retornos_fora_dos_precos"]
-    assert not mercado.compare_formation(new, old, str(CUT), bars(world))[0]["ok"]  # um retorno não pode sumir
+    assert not mercado.compare_formation(new, old, bars(world))[0]["ok"]  # um retorno não pode sumir
 
 
 def test_o_controle_da_base_aprova_e_reprova(world):
@@ -135,6 +136,37 @@ def test_a_montagem_que_nao_partiu_do_arquivo_da_formacao_ou_mudou_uma_barra_par
         mercado.assembly(c)
 
 
+def test_a_extensao_que_nao_fecha_a_janela_para_a_menos_que_se_declare(world):
+    old, new = panels(world)
+    out = mercado.compare_formation(old, old, bars(world))[0]
+    assert not out["ok"] and out["datas_ainda_abertas"]["no_painel"] == [OPEN] and out["janelas_abertas"]["com_retorno_agora"] == 0
+    assert mercado.compare_formation(old, old, bars(world), [OPEN])[0]["ok"]
+    assert not mercado.compare_formation(old, new, bars(world), [OPEN])[0]["ok"]  # a declaração que não vale mais também para
+    assert mercado.compare_formation(old, new, bars(world))[0]["janelas_abertas"]["por_estado"]["observed"] > 0
+
+
+def test_a_janela_que_ja_tinha_saida_no_corte_nao_pode_mudar():
+    """A ponta só rola para trás: com pregão de saída no painel antigo, a janela está fechada, mesmo a poucos dias do corte."""
+    old = pl.DataFrame({"company_id": ["1", "1"], "formation_date": ["2023-09-30", "2023-12-31"], "exit_3m": ["2024-01-02", None]})
+    assert mercado.open_windows(old).rows() == [("1", "2023-12-31")]
+
+
+def test_a_serie_da_b3_e_lida_com_o_preenchimento_do_motor(tmp_path):
+    days = [date(2024, 1, d) for d in (2, 3, 4, 5)]
+    pl.DataFrame({"provider_symbol": ["B.SA"], "date": [days[0]], "adjusted_close": [1.0]}).write_parquet(tmp_path / "p.parquet")
+    pl.DataFrame({"provider_symbol": ["A.B3"] * 2, "date": [days[0], days[3]], "close": [10.0, 12.0], "adjusted_close": [9.0, 12.0], "volume": [5, 5],
+                  "price_source": ["b3"] * 2, "adjustment_segment": [0, 0]}).write_parquet(tmp_path / "s.parquet")
+    cfg = {"inputs": {"prices": str(tmp_path / "p.parquet"), "supplementary_prices": str(tmp_path / "s.parquet")}}
+    out = mercado.bars_of(cfg, pl.DataFrame({"date": days})).filter(pl.col("provider_symbol") == "A.B3").sort("date")
+    assert out["adjusted_close"].to_list() == [9.0, 9.0, 9.0, 12.0]  # sem negócio, o último fechamento
+
+
+def test_a_leitura_da_fila_vale_para_o_achado_lido():
+    queue = pl.DataFrame({"tipo": ["t"], "item": ["A"], "data": ["2024-01-02"], "achado": ["novo"]})
+    read = queue.with_columns(pl.lit("lido").alias("leitura"))
+    assert mercado.unread(queue, read) == [] and len(mercado.unread(queue, read.with_columns(pl.lit("velho").alias("achado")))) == 1
+
+
 def test_a_procedencia_so_muda_nos_simbolos_da_b3():
     old = pl.DataFrame({"company_id": ["1", "2"], "formation_date": ["2020-03-31"] * 2, "provider_symbol": ["A.B3", "B.SA"], "entry_snapshot": ["velho", "y"]})
     new = old.with_columns(pl.Series("entry_snapshot", ["novo", "y"]))
@@ -153,7 +185,8 @@ def test_os_retornos_novos_partem_do_mercado_estendido_e_a_copia_leva_os_dois(wo
     assert comum.read_json(world.NEW_BASE / "base_rodada.json")["market_coverage_end"] == "2024-04-30"
 
 
-@pytest.mark.parametrize("raw", [{}, {"pasta": "x"}, {"pasta": "x", "fila_lida": "y", "outros": {"cdi": "z"}}, {"pasta": "", "fila_lida": "y", "outros": {}}, "x"])
+@pytest.mark.parametrize("raw", [{}, {"pasta": "x"}, {"pasta": "x", "fila_lida": "y", "outros": {"cdi": "z"}}, {"pasta": "", "fila_lida": "y", "outros": {}},
+                                 {"pasta": "x", "fila_lida": "y", "outros": {}, "sem_fechar": "2026-09-30"}, "x"])
 def test_a_chave_incompleta_para_a_cadeia(raw):
     class Fake:
         path = staticmethod(Path)

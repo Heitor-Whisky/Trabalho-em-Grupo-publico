@@ -16,15 +16,19 @@ ela entra na formação, e o controle confere a consequência: só muda a janela
 5. ``conferir-mercado``: contra a base de que o passo partiu, com os controles dos retornos novos (``retornos.compare``): uma linha só entra ou sai pela
    janela que estava aberta.
 
+A janela sai no primeiro pregão a partir da data seguinte de formação: a de 30/09/2026 só fecha em 04/01/2027. Se uma data aberta no corte continua sem saída, o
+passo para, porque a base diria uma cobertura maior sem retorno novo. Quem quer estender sem fechar escreve em ``sem_fechar`` (opcional) a lista exata dessas datas.
+
 As datas de formação não mudam: uma data nova pede painel, capitalização e candidatos dela, e é outra base.
 Liga-se com ``mercado_estendido`` na configuração da cadeia: {"pasta": <a saída da montagem>, "fila_lida": <csv>, "outros": {"risk_free": <parquet>,
-"market_factors": <csv>}}. ``fila_lida`` é a fila_mercado.csv com a coluna ``leitura`` preenchida em toda linha; ``outros`` traz o CDI e os fatores até o
+"market_factors": <csv>}}. ``fila_lida`` é a fila_mercado.csv com a coluna ``leitura`` preenchida em toda linha (a leitura vale para aquele achado: se a montagem refeita
+muda o achado do ponto, ele volta à fila); ``outros`` traz o CDI e os fatores até o
 último pregão novo, que não vêm da montagem: sem eles o retorno em excesso da janela nova ficaria vazio. A pasta <staging>/base_mercado tem o formato do
 staging de uma cadeia (formacao/, camadas/, base/).
 """
 import json
 import shutil
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 import polars as pl
@@ -36,16 +40,16 @@ from marketdata.cadeia_base.comum import (FORMATION_FILES, KEY, LAYER_OUTPUTS, P
 IDENTITY = ("comum", "config", "capitalizacao", "mercado", "retornos")
 BASE_IDENTITY = (*IDENTITY, "decisoes", "mapa_colunas")
 FIELDS = ("pasta", "fila_lida", "outros")
+OPTIONAL = "sem_fechar"  # as datas de formação que continuam abertas depois da extensão
 OTHERS = ("risk_free", "market_factors")
 TABLES = ("prices", "liquidity_volumes", "supplementary_prices")
 SERIES = "signal_reference_series"
-QUEUE_KEY = ["tipo", "item", "data"]
+QUEUE_KEY = ["tipo", "item", "data", "achado"]
 WINDOW = "_3m"
 # a procedência dos símbolos da B3 é o arquivo da série (formation_panel.execute): muda com ele em toda linha
 PROVENANCE = frozenset(["entry_snapshot", "exit_snapshot", "entry_chart_sha256", "exit_chart_sha256"])
 # o último pregão do papel no arquivo: avança com ele em toda linha de papel vivo, e nunca recua
 LAST_BAR = frozenset(["yahoo_last_bar", "occurrence_end"])
-ROLL_DAYS = 7  # a ponta da janela pode rolar alguns pregões depois da data (endpoint_roll_sessions)
 CANDIDATES = "candidatos_liquidez.parquet"
 MANIFEST_FIELDS = (*(f"config.inputs.{n}" for n in (*TABLES, SERIES, *OTHERS)), "config.output", "return_status", "observed_returns_by_price_source", "calendar_days",
                    "calendar_last", "benchmark_missing_windows", "market_signals.filled", "market_signals.factor_status_3m")
@@ -53,15 +57,17 @@ TOLERANCE = 1e-9
 
 
 def ligada(c) -> dict:
-    """{"pasta", "fila_lida", "outros"} como caminhos, ou {} sem ``mercado_estendido`` na configuração da cadeia."""
+    """{"pasta", "fila_lida", "outros"} como caminhos e a lista ``sem_fechar``, ou {} sem ``mercado_estendido`` na configuração da cadeia."""
     raw = c.raw.get("mercado_estendido")
     if raw is None:
         return {}
     text = lambda v: isinstance(v, str) and bool(v)
-    if not (isinstance(raw, dict) and set(raw) == set(FIELDS) and text(raw["pasta"]) and text(raw["fila_lida"]) and isinstance(raw["outros"], dict)
-            and set(raw["outros"]) <= set(OTHERS) and all(text(v) for v in raw["outros"].values())):
-        raise SystemExit(f"mercado_estendido pede exatamente {list(FIELDS)}, com o caminho de cada um; em outros, só {list(OTHERS)}")
-    return {"pasta": c.path(raw["pasta"]), "fila_lida": c.path(raw["fila_lida"]), "outros": {k: c.path(v) for k, v in raw["outros"].items()}}
+    if not (isinstance(raw, dict) and set(raw) - {OPTIONAL} == set(FIELDS) and text(raw["pasta"]) and text(raw["fila_lida"]) and isinstance(raw["outros"], dict)
+            and set(raw["outros"]) <= set(OTHERS) and all(text(v) for v in raw["outros"].values())
+            and isinstance(raw.get(OPTIONAL, []), list) and all(text(v) for v in raw.get(OPTIONAL, []))):
+        raise SystemExit(f"mercado_estendido pede exatamente {list(FIELDS)}, com o caminho de cada um; em outros, só {list(OTHERS)}; {OPTIONAL} é opcional, uma lista de datas")
+    return {"pasta": c.path(raw["pasta"]), "fila_lida": c.path(raw["fila_lida"]), "outros": {k: c.path(v) for k, v in raw["outros"].items()},
+            OPTIONAL: sorted(raw.get(OPTIONAL, []))}
 
 
 def folder(c) -> Path:
@@ -223,31 +229,35 @@ def _approved_config(c) -> dict:
 
 # --- etapa 3 ----------------------------------------------------------------------------------------------------------------------------------------
 
-def open_windows(panel: pl.DataFrame, cut: str) -> pl.DataFrame:
-    """As linhas da formação cuja janela não tinha terminado no corte: a data seguinte de formação, com a folga da ponta que rola, passa dele."""
-    from marketdata.services.formation_panel import quarter_end
-
-    last = date.fromisoformat(cut)
-    dates = [d for d in panel["formation_date"].unique().to_list() if quarter_end(date.fromisoformat(d), 1) + timedelta(days=ROLL_DAYS) > last]
-    return panel.filter(pl.col("formation_date").is_in(sorted(dates))).select(KEY)
+def open_windows(panel: pl.DataFrame) -> pl.DataFrame:
+    """As linhas do painel cuja janela não terminou no calendário dele: sem pregão de saída (``exit_3m`` nulo). Dado o painel de origem, são as que estavam
+    abertas no corte; uma janela que já tinha saída está fechada, porque a ponta só rola para trás."""
+    return panel.filter(pl.col("exit" + WINDOW).is_null()).select(KEY)
 
 
-def bars_of(cfg: dict) -> pl.DataFrame:
-    """(provider_symbol, date, adjusted_close) dos preços que a formação lê, com as séries da B3."""
-    paths = [cfg["inputs"][n] for n in ("prices", "supplementary_prices") if n in cfg["inputs"]]
-    frames = [pl.read_parquet(p, columns=["provider_symbol", "date", "adjusted_close"]) for p in paths]
+def bars_of(cfg: dict, calendar: pl.DataFrame) -> pl.DataFrame:
+    """(provider_symbol, date, adjusted_close) dos preços que a formação lê. As séries da B3 são preenchidas no calendário da formação, como o motor faz
+    (``formation_panel.with_supplementary``): num dia sem negócio vale o último fechamento."""
+    from marketdata.services.b3_total_return import fill_calendar
+    from marketdata.services.formation_panel import SUPPLEMENTARY
+
+    columns = ["provider_symbol", "date", "adjusted_close"]
+    frames = [pl.read_parquet(cfg["inputs"]["prices"], columns=columns)]
+    if "supplementary_prices" in cfg["inputs"]:
+        frames.append(fill_calendar(pl.read_parquet(cfg["inputs"]["supplementary_prices"], columns=SUPPLEMENTARY), calendar, outside="drop").select(columns))
     return pl.concat(frames, how="vertical_relaxed").with_columns(pl.col("date").cast(pl.String).str.slice(0, 10))
 
 
-def compare_formation(old: pl.DataFrame, new: pl.DataFrame, cut: str, bars: pl.DataFrame) -> tuple:
-    """(resumo, células mudadas) do painel da formação: só a janela aberta no corte muda, e o retorno novo é o dos preços do arquivo novo."""
+def compare_formation(old: pl.DataFrame, new: pl.DataFrame, bars: pl.DataFrame, declared: list = ()) -> tuple:
+    """(resumo, células mudadas) do painel da formação: só a janela aberta no corte muda, e o retorno novo é o dos preços do arquivo novo.
+    ``declared``: as datas que a configuração diz que continuam abertas; têm de ser exatamente as que continuam."""
     from marketdata.cadeia_base.retornos import _keyed, changed_cells
 
     old, new = _keyed(old), _keyed(new)
     out = {"colunas_iguais": old.columns == new.columns, "linhas_iguais": old.select(KEY).equals(new.select(KEY)), "fora": {}}
     if not out["colunas_iguais"] or not out["linhas_iguais"] or old.select(KEY).is_duplicated().any():
         return out | {"ok": False}, pl.DataFrame(schema={k: pl.String for k in (*KEY, "coluna")})
-    cells, still_open = changed_cells(old, new), open_windows(old, cut)
+    cells, still_open = changed_cells(old, new), open_windows(old)
     inside = cells.filter(pl.col("coluna").str.ends_with(WINDOW)).join(still_open, on=KEY, how="semi")
     loose = cells.join(inside, on=[*KEY, "coluna"], how="anti")
     out["fora"] = dict(sorted(loose.filter(~pl.col("coluna").is_in(sorted(LAST_BAR))).group_by("coluna").len().iter_rows())) | backwards(old, new)
@@ -264,9 +274,14 @@ def compare_formation(old: pl.DataFrame, new: pl.DataFrame, cut: str, bars: pl.D
     lost = old.join(still_open, on=KEY, how="semi").filter(pl.col("return_yahoo_adj_3m").is_not_null()).join(
         new.filter(pl.col("return_yahoo_adj_3m").is_not_null()), on=KEY, how="anti")
     out["retornos_perdidos"] = [list(r) for r in lost.select(KEY).head(20).rows()]
-    out["janelas_abertas"] = {"linhas": still_open.height, "com_retorno_agora": new.join(still_open, on=KEY, how="semi")["return_yahoo_adj_3m"].is_not_null().sum(),
+    now = new.join(still_open, on=KEY, how="semi")
+    out["janelas_abertas"] = {"linhas": still_open.height, "com_retorno_agora": now["return_yahoo_adj_3m"].is_not_null().sum(),
                               "datas": still_open["formation_date"].unique().sort().to_list()}
-    out["ok"] = not out["fora"] and not out["retornos_fora_dos_precos"] and not out["retornos_perdidos"]
+    if "return_status_3m" in now.columns:  # a janela que continua sem retorno aparece com a causa dela
+        out["janelas_abertas"]["por_estado"] = {str(k): n for k, n in now.group_by("return_status_3m").len().sort("return_status_3m").iter_rows()}
+    unclosed = open_windows(new)["formation_date"].unique().sort().to_list()
+    out["datas_ainda_abertas"] = {"no_painel": unclosed, "declaradas": sorted(declared), "ok": unclosed == sorted(declared)}
+    out["ok"] = out["datas_ainda_abertas"]["ok"] and not out["fora"] and not out["retornos_fora_dos_precos"] and not out["retornos_perdidos"]
     return out, cells
 
 
@@ -326,7 +341,7 @@ def _formation_manifest(c, old: dict, new: dict, before: dict, after: dict) -> d
     return {"campos_mudados": changed, "fora_do_esperado": loose, "insumos_ok": ok and ia == ib, "ok": not loose and ok and ia == ib}
 
 
-def _compare_run(c, run: str, cut: str) -> tuple:
+def _compare_run(c, run: str) -> tuple:
     from marketdata.cadeia_base.retornos import DERIVED_FILES, _derived_files, _keyed
 
     source, target = origin(c)["formacao"] / run, folder(c) / "formacao" / run
@@ -337,9 +352,9 @@ def _compare_run(c, run: str, cut: str) -> tuple:
     out = {"arquivos_so_num_lado": sorted(names[0] ^ names[1]),
            "arquivos_diferentes": sorted(n for n in names[0] & names[1] if n not in derived and sha(old / n) != sha(new / n)),
            "candidatos_fora": candidates_check(old / CANDIDATES, new / CANDIDATES), "calendario_so_cresce": begins_with(new / "calendario.parquet", old / "calendario.parquet")}
-    panel = pl.read_parquet(new / PANEL_TABLE)
-    out["painel"], cells = compare_formation(pl.read_parquet(old / PANEL_TABLE), panel, cut, bars_of(after))
-    out["derivados"], source_cells = _derived_files(old, new, open_windows(_keyed(panel), cut), _keyed(panel), PROVENANCE)
+    origin_panel, panel = (pl.read_parquet(d / PANEL_TABLE) for d in (old, new))
+    out["painel"], cells = compare_formation(origin_panel, panel, bars_of(after, pl.read_parquet(new / "calendario.parquet")), ligada(c)[OPTIONAL])
+    out["derivados"], source_cells = _derived_files(old, new, open_windows(_keyed(origin_panel)), _keyed(panel), PROVENANCE)
     loose = provenance_check(*(_keyed(pl.read_parquet(p / FORMATION_FILES["returns"])) for p in (old, new)))
     if loose:
         out["derivados"]["procedencia_fora_das_series_b3"] = loose
@@ -360,14 +375,18 @@ def conferir_formacao(c) -> dict:
     for p in (out / "camadas", target):
         if p.exists():
             raise SystemExit(f"{p} já existe")
-    runs = {run: _compare_run(c, run, config["corte"]) for run in ("A", "B")}
+    runs = {run: _compare_run(c, run) for run in ("A", "B")}
     receipt = {"tudo_ok": all(r[0]["ok"] for r in runs.values()), **{k: r[0] for k, r in runs.items()}, "mercado": config["mercado"], "identidade": identity(c, *modules(*IDENTITY))}
     if not receipt["tudo_ok"]:
         write_json(c.O / "mercado/formacao.json", receipt)
+        unclosed = runs["B"][0]["painel"].get("datas_ainda_abertas", {"ok": True})
+        if not unclosed["ok"]:
+            raise SystemExit(f"continuam sem pregão de saída as datas {unclosed['no_painel']}, e mercado_estendido.{OPTIONAL} declara {unclosed['declaradas']}: "
+                             "estenda o mercado (e o CDI e os fatores) até o primeiro pregão a partir da data seguinte de formação, ou declare as datas")
         raise SystemExit("a formação com o mercado estendido mudou além das janelas abertas no corte: ver mercado/formacao.json")
     formation = out / "formacao/B/resultado"
     panel = _keyed(pl.read_parquet(formation / PANEL_TABLE))
-    still_open = open_windows(panel, config["corte"])
+    still_open = open_windows(_keyed(pl.read_parquet(source["formacao"] / "B/resultado" / PANEL_TABLE)))
     window_values(panel, still_open).sort(KEY).write_parquet(out / "formacao/B/janelas_do_passo.parquet", compression="zstd")
     # o preparo tira o estado do horizonte da cobertura do mercado, que muda: toda janela aberta conta como mudada
     cells = pl.concat([runs["B"][1], still_open.with_columns(pl.lit("return_yahoo_adj_3m").alias("coluna"))]).unique().sort(*KEY, "coluna")
