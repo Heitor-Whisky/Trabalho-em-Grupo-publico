@@ -2544,7 +2544,6 @@ def test_documentos_extra_da_2_25_sao_as_10_dfp_declaradas():
 @pytest.mark.parametrize("ligada", [False, True])
 def test_companhia_do_documento_pelo_indice(tmp_path, monkeypatch, ligada):
     """Chave COMPANHIA_PELO_INDICE: o ITR da Dommo Energia traz o registro antigo (023493) e o índice da CVM o liga, pelo CNPJ, à 027740; fora do índice, vale o XML."""
-    import io
     import zipfile
     from types import SimpleNamespace
     e02 = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"COMPANHIA_PELO_INDICE": ligada})
