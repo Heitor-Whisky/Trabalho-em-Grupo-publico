@@ -2342,7 +2342,7 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
         especies.setdefault((r["company_id"], r["doc_id"]), []).append(r["especie"])
     assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069", "BR_CVM_015423", "BR_CVM_020702",
                                        "BR_CVM_006505", "BR_CVM_023310", "BR_CVM_025160", "BR_CVM_007811", "BR_CVM_003050", "BR_CVM_023485",
-                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990", "BR_CVM_020044") else ["ON", "PN"]) for (c, _), e in especies.items())
+                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990", "BR_CVM_020044", "BR_CVM_022020") else ["ON", "PN"]) for (c, _), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
@@ -2418,7 +2418,7 @@ def test_cancelamentos_curados_da_2_25():
 
 def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fre():
     """Fase E (E5o): a cópia versionada de conversoes_curadas.csv (chave "conversoes_curadas" da 2.25) é o arquivo do FF3 com o comprovado_em da 017892 preenchido e
-    as conversões PN->ON 1:1 da 014826 (2020) e da 002429 (2020), provadas pelos FRE (ON + PN antes = ON depois), mais as da 015458 (2017 e 2018), 019100 (2016), provadas
+    as conversões PN->ON 1:1 da 014826 (2020) e da 002429 (2020), provadas pelos FRE (ON + PN antes = ON depois), mais as da 015458 (2017 e 2018), 008672 (2018), 019100 (2016), provadas
     pelo ato, a criação da PN da 006505 (2013), provada pela conta exata das quantidades, e a ON->PN da 021636 (2020) e a PNC->ON da 002437 (10/2026), pelos comunicados do IPE; a 2.24 lê o original."""
     orig = (FONTE / "fontes_cadeia/ff3_v2_24/fontes/reorganizacoes/conversoes_curadas.csv").read_text("utf8").splitlines()
     nova = (ROOT / "versionado/insumos/ff3/conversoes_curadas.csv").read_text("utf8").splitlines()
@@ -2431,7 +2431,7 @@ def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fr
         ("BR_CVM_006505", "ON", "PN", "2013-11-28", "1.0", "2013-11-25"), ("BR_CVM_004723", "PN", "ON", "2022-06-03", "1.0", "2022-05-31"),
         ("BR_CVM_021636", "ON", "PNA", "2020-03-24", "1.0", "2020-03-25"),
         ("BR_CVM_002437", "PNC", "ON", "2026-10-29", "1.0", "2026-10-29"),
-        ("BR_CVM_015458", "PN", "ON", "2018-12-12", "1.0", "2018-12-06")]
+        ("BR_CVM_015458", "PN", "ON", "2018-12-12", "1.0", "2018-12-06"), ("BR_CVM_008672", "PN", "ON", "2018-03-01", "0.9", "2018-02-22")]
     assert (124040 + 248079) * 5 == 1860595
     assert 322687786 * 4 == 659164518 + 631586626
     v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
