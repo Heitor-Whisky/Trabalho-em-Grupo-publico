@@ -1,0 +1,162 @@
+"""O mercado estendido entra na base num passo com controle próprio (marketdata/cadeia_base/mercado.py): a cadeia num mundo em que a base anterior lê o mercado
+até um corte que deixa a última janela aberta, com os retornos novos depois e a cópia no fim, e os controles que têm de reprovar."""
+import json
+import shutil
+import sys
+from datetime import date
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cadeia_sintetica as mundo  # noqa: E402
+from test_cadeia_capitalizacao import CAP, CHANGE, CONFIG, OLD_CAP, _environment, run, step  # noqa: E402
+
+from marketdata.cadeia_base import capitalizacao, cli, comum, decisoes, mercado, retornos  # noqa: E402
+from marketdata.cadeia_base.config import load  # noqa: E402
+
+A = mundo.COMPANIES[0]
+CUT = date(2024, 2, 15)
+OPEN = "2023-12-31"  # a janela que termina depois do corte
+NEW, RET = "data/research/mercado_novo", "data/research/ret_novo"
+
+
+@pytest.fixture(scope="module")
+def approved_world(tmp_path_factory):
+    """A cadeia até a base com o mercado estendido preparada e ainda não conferida."""
+    root = tmp_path_factory.mktemp("mundo")
+    with pytest.MonkeyPatch.context() as m:
+        _environment(m, root)
+        mundo.montar(root, capitalizacao=True, retornos=True, corte=CUT)
+        mundo.capitalization(root / CAP, CHANGE, against=root / OLD_CAP)
+        mundo.b3_series(root / NEW / "precos.parquet", root / RET / "series_b3.parquet", cash={(A, "2024-03-05"): .2})  # provento grande na janela nova
+        mundo.exit_registry(root / RET / "registro.csv")
+        raw = json.loads((root / CONFIG).read_text("utf8"))
+        raw["capitalizacao_nova"] = {"tabela": "data/research/cap_nova/capitalizacao_documental.parquet", "log_marca": "data/research/cap_nova/log_marca.csv"}
+        raw["mercado_estendido"] = {"pasta": NEW, "fila_lida": f"{NEW}/fila_lida.csv", "outros": {"risk_free": f"{NEW}/cdi.parquet", "market_factors": f"{NEW}/nefin.csv"}}
+        raw["retornos_novos"] = {"registro": f"{RET}/registro.csv", "series_b3": [f"{RET}/series_b3.parquet"], "declaracao": f"{RET}/declaracao.json"}
+        mundo.write_json(root / CONFIG, raw)
+        m.chdir(root)
+        plan = cli.ordem(load(CONFIG), CONFIG)
+        first = plan.index(step("configurar-mercado"))
+        assert plan.index(step("conferir-capitalizacao")) < first < plan.index(step("configurar-retornos"))
+        run(plan[:first])
+        queue = pl.read_csv(root / NEW / "fila_mercado.csv", infer_schema_length=0)
+        queue.with_columns(pl.lit(" ").alias("leitura")).write_csv(root / NEW / "fila_lida.csv")
+        with pytest.raises(SystemExit, match="1 pontos da fila"):  # a fila sem leitura não deixa o passo começar
+            run([plan[first]])
+        queue.with_columns(pl.lit("saiu da bolsa em 2022").alias("leitura")).write_csv(root / NEW / "fila_lida.csv")
+        run(plan[first:plan.index(step("conferir-mercado"))])
+    return root
+
+
+@pytest.fixture
+def world(approved_world, monkeypatch):
+    _environment(monkeypatch, approved_world)
+    monkeypatch.chdir(approved_world)
+    return load(CONFIG)
+
+
+def panels(c):
+    return [pl.read_parquet(p / "B/resultado/painel_formacao.parquet") for p in (mercado.origin(c)["formacao"], mercado.folder(c) / "formacao")]
+
+
+def bars(c):
+    return mercado.bars_of(comum.read_json(mercado.folder(c) / "formacao/B/formacao.json"))
+
+
+def test_so_a_janela_aberta_no_corte_ganha_retorno(world):
+    assert mercado.origin(world)["base"] == capitalizacao.base_folder(world) and retornos.origin(world)["base"] == mercado.base_folder(world)
+    old, new = panels(world)
+    day = pl.col("formation_date").cast(pl.String) == OPEN
+    assert old.filter(day)["return_yahoo_adj_3m"].is_null().all() and new.filter(day)["return_yahoo_adj_3m"].is_not_null().any()
+    assert new.filter(day & pl.col("return_yahoo_adj_3m").is_not_null())["excess_rf_return_3m"].is_not_null().all()
+    last = sorted(mercado.LAST_BAR)
+    assert old.filter(~day).drop(last).equals(new.filter(~day).drop(last))
+    receipt = comum.read_json(world.O / "mercado/formacao.json")
+    assert receipt["B"]["painel"]["janelas_abertas"]["datas"] == [OPEN]
+    assert receipt["datas_da_configuracao"]["market_coverage_end"] == ["2024-02-15", "2024-04-30"]
+
+
+def test_o_controle_da_formacao_reprova_o_que_a_janela_aberta_nao_explica(world):
+    old, new = panels(world)
+    check = lambda frame, b=None: mercado.compare_formation(old, frame, str(CUT), bars(world) if b is None else b)[0]
+    assert check(new)["ok"]
+    day = lambda d: pl.col("formation_date").cast(pl.String) == d
+    out = check(new.with_columns(pl.when(day("2023-06-30")).then(0.5).otherwise(pl.col("return_yahoo_adj_3m")).alias("return_yahoo_adj_3m")))
+    assert not out["ok"] and list(out["fora"]) == ["return_yahoo_adj_3m"]
+    out = check(new.with_columns(pl.when(day(OPEN)).then(0.5).otherwise(pl.col("presence")).alias("presence")))
+    assert not out["ok"] and list(out["fora"]) == ["presence"]  # a janela aberta só muda nas colunas da janela
+    out = check(new.with_columns(pl.lit("2020-01-02").alias("occurrence_end")))
+    assert not out["ok"] and list(out["fora"]) == ["occurrence_end"]  # o último pregão do papel só avança
+    out = check(new, bars(world).with_columns(pl.col("adjusted_close") * pl.when(pl.col("date") > str(CUT)).then(1.01).otherwise(1.0)))
+    assert not out["ok"] and out["retornos_fora_dos_precos"]
+    assert not mercado.compare_formation(new, old, str(CUT), bars(world))[0]["ok"]  # um retorno não pode sumir
+
+
+def test_o_controle_da_base_aprova_e_reprova(world):
+    sides = lambda: {"a": decisoes.read_side(mercado.origin(world)["base"] / "resultado"), "b": decisoes.read_side(mercado.base_folder(world) / "resultado")}
+    cells = pl.read_csv(world.O / "mercado/celulas_mudadas.csv", infer_schema_length=0)
+    windows = pl.read_parquet(mercado.folder(world) / "formacao/B/janelas_do_passo.parquet")
+    cfg = comum.read_json(mercado.base_folder(world) / "base.json")
+    compare = lambda s: retornos.compare(s, cfg, cells, windows, marks=frozenset(), untouched=mercado.PROVENANCE | mercado.LAST_BAR)
+    out = compare(sides())
+    assert out["tudo_ok"], out
+    assert out["elegibilidade"]["entram"] > 0 and out["elegibilidade"]["saem"] == 0
+    s = sides()
+    s["b"]["base_principal"] = s["b"]["base_principal"].filter(pl.col("formation_date").cast(pl.String).str.slice(0, 10) != "2022-06-30")
+    assert not compare(s)["tudo_ok"]
+    s = sides()
+    s["b"]["base_principal"] = s["b"]["base_principal"].with_columns(pl.lit("x").alias(retornos.MARK))
+    assert not compare(s)["tudo_ok"]  # este passo não traz marca
+
+
+def test_a_montagem_que_nao_partiu_do_arquivo_da_formacao_ou_mudou_uma_barra_para(world, tmp_path):
+    c = world
+    source = mercado.origin(c)["formacao"] / "B"
+    cfg, recorded = comum.read_json(source / "formacao.json"), comum.read_json(source / "resultado/manifest.json")["inputs"]
+    manifest, swaps = mercado.assembly(c), comum.read_json(mercado.ligada(c)["pasta"] / "insumos.json")
+    assert set(mercado.swapped_inputs(c, cfg, recorded, manifest, swaps)) == {"prices", "risk_free", "market_factors"}
+    with pytest.raises(SystemExit, match="não partiu"):
+        mercado.swapped_inputs(c, cfg, recorded, manifest | {"fontes": {}}, swaps)
+    with pytest.raises(SystemExit, match="antes do último pregão"):
+        mercado.swapped_inputs(c, cfg, recorded, manifest | {"fim": "2025-01-31"}, swaps)
+    with pytest.raises(SystemExit, match="séries de sinal"):
+        mercado.swapped_inputs(c, cfg, recorded, manifest, swaps | {"signal_reference_series": ["x"]})
+    changed = pl.read_parquet(cfg["inputs"]["prices"])
+    changed.with_columns(pl.col("close") * 2).write_parquet(tmp_path / "outro.parquet")
+    assert not mercado.begins_with(tmp_path / "outro.parquet", cfg["inputs"]["prices"])
+    folder = tmp_path / "pasta"
+    shutil.copytree(mercado.ligada(c)["pasta"], folder)
+    (folder / "precos.parquet").write_bytes(b"x")
+    c.raw = c.raw | {"mercado_estendido": c.raw["mercado_estendido"] | {"pasta": folder.as_posix()}}
+    with pytest.raises(SystemExit, match="não é a que o manifest"):
+        mercado.assembly(c)
+
+
+def test_a_procedencia_so_muda_nos_simbolos_da_b3():
+    old = pl.DataFrame({"company_id": ["1", "2"], "formation_date": ["2020-03-31"] * 2, "provider_symbol": ["A.B3", "B.SA"], "entry_snapshot": ["velho", "y"]})
+    new = old.with_columns(pl.Series("entry_snapshot", ["novo", "y"]))
+    assert mercado.provenance_check(old, new) == 0
+    assert mercado.provenance_check(old, new.with_columns(pl.Series("entry_snapshot", ["novo", "z"]))) == 1
+
+
+def test_os_retornos_novos_partem_do_mercado_estendido_e_a_copia_leva_os_dois(world):
+    """A janela que fechou agora também passa pelas regras do retorno: com provento grande, vai para a série da B3."""
+    plan = cli.ordem(world, CONFIG)
+    run(plan[plan.index(step("conferir-mercado")):])
+    table = pl.read_parquet(retornos.folder(world) / "formacao/B/correcoes_novas.parquet")
+    assert (A, OPEN, "b3_series") in table.select("company_id", pl.col("formation_date").cast(pl.String), "correction_type").rows()
+    base = pl.read_parquet(world.NEW_BASE / "base_principal.parquet")
+    assert base.filter(pl.col("formation_date").cast(pl.String).str.slice(0, 10) == OPEN).height
+    assert comum.read_json(world.NEW_BASE / "base_rodada.json")["market_coverage_end"] == "2024-04-30"
+
+
+@pytest.mark.parametrize("raw", [{}, {"pasta": "x"}, {"pasta": "x", "fila_lida": "y", "outros": {"cdi": "z"}}, {"pasta": "", "fila_lida": "y", "outros": {}}, "x"])
+def test_a_chave_incompleta_para_a_cadeia(raw):
+    class Fake:
+        path = staticmethod(Path)
+    Fake.raw = {"mercado_estendido": raw}
+    with pytest.raises(SystemExit, match="mercado_estendido pede"):
+        mercado.ligada(Fake)

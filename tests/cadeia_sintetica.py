@@ -295,6 +295,30 @@ def exit_registry(path: Path, **change) -> Path:
     return path
 
 
+# --- o mercado estendido (montar(..., corte=dia)): a base anterior lê o mercado até o corte, e a montagem traz o resto ---------------------------------
+
+def cut_market(mkt: dict, cut: date, target: Path, extra: Path = None) -> Path:
+    """Corta os arquivos do mercado em ``cut`` e grava em ``target`` a montagem que os estende até o fim, como live/mercado_estendido a grava (o arquivo
+    anterior primeiro), com o CDI e os fatores inteiros ao lado e a fila de curadoria com um ponto."""
+    target.mkdir(parents=True, exist_ok=True)
+    full = pl.read_parquet(mkt["prices"])
+    old, tail = full.filter(pl.col("date") <= cut), full.filter(pl.col("date") > cut)
+    old.write_parquet(mkt["prices"])
+    pl.concat([old, tail]).write_parquet(target / "precos.parquet")
+    cdi = pl.read_parquet(mkt["risk_free"])
+    cdi.write_parquet(target / "cdi.parquet")
+    cdi.filter(pl.col("date") <= cut).write_parquet(mkt["risk_free"])
+    if extra is not None:
+        rows = pl.read_csv(extra, infer_schema_length=0)
+        rows.write_csv(target / "nefin.csv")
+        rows.filter(pl.col("Date") <= str(cut)).write_csv(extra)
+    pl.DataFrame({"tipo": ["sem_barra_nova"], "item": ["CO63.B3"], "data": [str(cut)], "achado": ["vivo no corte"]}).write_csv(target / "fila_mercado.csv")
+    write_json(target / "insumos.json", {"prices": "precos.parquet", "signal_reference_series": []})
+    write_json(target / "manifest.json", {"corte": str(cut), "fim": str(full["date"].max()), "fontes": {"prices": {"sha256": sha(mkt["prices"])}},
+                                          "saidas": {n: {"sha256": sha(target / n)} for n in ("precos.parquet", "fila_mercado.csv")}})
+    return target
+
+
 # --- o mundo --------------------------------------------------------------------------------------------------------------------------------------
 
 def release(live: Path, label: str, previous: str, panel: pl.DataFrame, trail: pl.DataFrame, docs: pl.DataFrame) -> Path:
@@ -373,10 +397,10 @@ def layers_of(formation_b: Path, trail: Path, lineage: Path, documents: Path, ac
             "equivalencia_escopo_b3_teste.csv": tested, "marcas.csv": marks}
 
 
-def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False) -> Path:
+def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, corte: date = None) -> Path:
     """Monta o mundo em ``raiz`` e devolve a configuração da cadeia (config/cadeia_base/sintetica.json, caminhos relativos à raiz e o motor em raiz/motor).
     Com ``capitalizacao``, a formação lê o valor de mercado de uma tabela (data/research/cap_antiga); com ``retornos``, ela lê correções de
-    retorno (data/research/ret_antigo)."""
+    retorno (data/research/ret_antigo); com ``corte``, o mercado da base anterior termina nele e data/research/mercado_novo traz a montagem."""
     raiz = Path(raiz)
     live, motor = raiz / "data/live", raiz / "motor"
     panel, trail, docs, accounts = statements()
@@ -392,6 +416,8 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False) -> P
     if capitalizacao:
         value_inputs = {"market_factors": factors(raiz / "data/research/mercado/nefin.csv").as_posix(),
                         "market_capitalization": capitalization(raiz / "data/research/cap_antiga/capitalizacao_documental.parquet").as_posix()}
+    if corte:
+        cut_market(mkt, corte, raiz / "data/research/mercado_novo", raiz / "data/research/mercado/nefin.csv" if capitalizacao else None)
     old_staging = motor / f"vivo_{OLD_BASE_LABEL}"
     old_panel = live / OLD_BASE_LABEL / "painel_fundamentos.parquet"
     for run in ("A", "B"):
@@ -424,6 +450,8 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False) -> P
               "documents": live / OLD / "documentos.parquet", "scale_panel": old_panel, "value_corrections": corrections, "universe": mkt["universe"], "registry": mkt["registry"],
               "comparability_alerts": mkt["comparability_alerts"]}
     cfg = base_config(inputs, old_staging / "base/resultado")
+    if corte:
+        cfg["market_coverage_end"] = str(corte)
     write_json(old_staging / "base/base.json", with_value(cfg) if capitalizacao else cfg)
     estimation_preparation.execute(old_staging / "base/base.json")
     shutil.copytree(old_staging / "base/resultado", old_base)

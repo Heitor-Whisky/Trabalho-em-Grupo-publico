@@ -19,7 +19,8 @@ As séries da B3 têm de estar na fórmula do dia-ex decidida em B4, (P + D) / P
    retorno; uma célula só muda se a célula da formação de que ela vem mudou; a winsorização é recalculada pelos limites gravados, e um limite só muda em
    data com linha que entrou, saiu ou mudou.
 
-O mercado estendido e as séries refeitas (preços, volumes, ``supplementary_prices`` e ``signal_reference_series``) não entram aqui: mudam por outra causa.
+O mercado estendido entra antes, em passo próprio (``mercado``). As séries refeitas (``supplementary_prices`` e ``signal_reference_series`` na fórmula nova)
+não entram aqui: mudam por outra causa.
 O que a regra não alcança para ``configurar-retornos`` até ser declarado (revisão do PR 155): a janela livre do Yahoo que a B3 não compara, com a causa
 (``sem_comparacao``), e a janela já corrigida pela série da B3, ou com preço direto da B3, cujo retorno difere mais de 0,1 p.p. do que a série canônica dá
 (``formula_antiga``). As listas ficam em retornos/janelas_{sem_comparacao,formula_antiga}_{A,B}.csv, gravadas antes da parada.
@@ -35,11 +36,11 @@ from pathlib import Path
 
 import polars as pl
 
-from marketdata.cadeia_base import capitalizacao
+from marketdata.cadeia_base import capitalizacao, mercado
 from marketdata.cadeia_base.comum import (FORMATION_FILES, KEY, LAYER_OUTPUTS, PANEL_TABLE, absolute, approved, assert_writable, exact_differs, guard_published,
                                           identity, key, lookup, modules, read_json, rel, sha, write_json)
 
-IDENTITY = ("comum", "config", "capitalizacao", "retornos")
+IDENTITY = ("comum", "config", "capitalizacao", "mercado", "retornos")
 BASE_IDENTITY = (*IDENTITY, "decisoes", "mapa_colunas")
 FIELDS = ("registro", "series_b3", "declaracao")
 DECLARED_FIELDS = ("sem_comparacao", "formula_antiga")
@@ -96,11 +97,8 @@ def base_folder(c) -> Path:
 
 
 def origin(c) -> dict:
-    """De onde o passo parte: a capitalização nova conferida ou, sem ela, a cadeia que a trava aprovou."""
-    if capitalizacao.ligada(c):
-        root = capitalizacao.folder(c)
-        return {"formacao": root / "formacao", "camadas": root / "camadas", "base": capitalizacao.base_folder(c)}
-    return {"formacao": c.FORMATION, "camadas": c.LAYERS, "base": c.RUN_BASE}
+    """De onde o passo parte: o mercado estendido, a capitalização nova ou a cadeia que a trava aprovou, o último ligado e conferido."""
+    return mercado.result(c)
 
 
 def _keyed(frame: pl.DataFrame) -> pl.DataFrame:
@@ -225,7 +223,7 @@ def configurar(c) -> dict:
 
     guard_published(c)
     digests, files = _digests(c), ligada(c)
-    capitalizacao.current(c)  # a base de que o passo parte está aprovada
+    mercado.current(c)  # a base de que o passo parte está aprovada
     source, out = origin(c), folder(c)
     assert_writable(c, out)
     if out.exists():
@@ -358,14 +356,14 @@ def compare_formation(old: pl.DataFrame, new: pl.DataFrame, delta: pl.DataFrame,
     return out, cells
 
 
-def _derived_files(old: Path, new: Path, delta: pl.DataFrame, panel: pl.DataFrame) -> tuple:
-    """(o que está fora do esperado nas tabelas que a formação tira dos retornos, células mudadas de retornos_formacao)."""
+def _derived_files(old: Path, new: Path, delta: pl.DataFrame, panel: pl.DataFrame, free: frozenset = frozenset()) -> tuple:
+    """``free``: as colunas de retornos_formacao que mudam em qualquer linha. Devolve (o que está fora do esperado nas tabelas que a formação tira dos retornos, células mudadas de retornos_formacao)."""
     keys, bad = _keyed(delta).select(KEY), {}
     a, b = (_keyed(pl.read_parquet(p / FORMATION_FILES["returns"])) for p in (old, new))
     if a.columns != b.columns or not a.select(KEY).equals(b.select(KEY)):
         return {"retornos_formacao.parquet": "linhas ou colunas diferentes"}, None
     cells = changed_cells(a, b)
-    if n := cells.join(keys, on=KEY, how="anti").height:
+    if n := cells.filter(~pl.col("coluna").is_in(sorted(free))).join(keys, on=KEY, how="anti").height:
         bad["retornos_formacao.parquet"] = n
     a, b = (_keyed(pl.read_csv(p / "selecao_instrumentos.csv", infer_schema_length=0)) if (p / "selecao_instrumentos.csv").exists() else None for p in (old, new))
     if (a is None) != (b is None):
@@ -489,7 +487,8 @@ def moved_rows(a: pl.DataFrame, b: pl.DataFrame, delta: pl.DataFrame) -> pl.Data
     return pl.DataFrame(rows, schema={"company_id": pl.String, "formation_date": pl.String, "entra": pl.Boolean, "sai": pl.Boolean, "ok": pl.Boolean}, orient="row")
 
 
-def table_check(a: pl.DataFrame, b: pl.DataFrame, cfg: dict, cells: pl.DataFrame, moved: pl.DataFrame, winsorized: set, dates: set) -> dict:
+def table_check(a: pl.DataFrame, b: pl.DataFrame, cfg: dict, cells: pl.DataFrame, moved: pl.DataFrame, winsorized: set, dates: set,
+                marks: frozenset = frozenset([MARK])) -> dict:
     """Uma tabela da base contra a de origem: só entra ou sai linha com a elegibilidade provada; uma célula só muda se a da formação de que ela vem mudou
     (mapa_colunas), ou por contagem da companhia com linha que entrou ou saiu, ou pela data conhecida dos limites numa data com linha que entrou ou saiu."""
     from marketdata.cadeia_base.mapa_colunas import column_map
@@ -520,7 +519,7 @@ def table_check(a: pl.DataFrame, b: pl.DataFrame, cfg: dict, cells: pl.DataFrame
             outside = rows.join(cells.filter(pl.col("coluna").is_in(origins.get(n) or [n])), on=KEY, how="anti")
         if outside.height:
             out["fora"][n] = outside.height
-    out["ok"] = not loose.height and not out["fora"] and not out["colunas_retiradas"] and set(new_columns) <= {MARK}
+    out["ok"] = not loose.height and not out["fora"] and not out["colunas_retiradas"] and set(new_columns) <= marks
     return out
 
 
@@ -565,9 +564,9 @@ def scenarios(A: dict, B: dict, limit: int, limits: dict) -> dict:
     return out
 
 
-def compare(sides: dict, cfg: dict, cells: pl.DataFrame, delta: pl.DataFrame) -> dict:
+def compare(sides: dict, cfg: dict, cells: pl.DataFrame, delta: pl.DataFrame, marks: frozenset = frozenset([MARK]), untouched: frozenset = frozenset()) -> dict:
     """A base com os retornos novos contra a de origem. ``sides`` como em decisoes.compare; ``cells``: as células da formação que mudaram; ``delta``: as
-    correções novas."""
+    correções novas; ``marks``: as colunas que podem entrar; ``untouched``: as que não dizem que o valor da linha mudou (a procedência)."""
     from marketdata.cadeia_base.decisoes import gretl_check, winsor_check
 
     A, B = sides["a"], sides["b"]
@@ -577,11 +576,11 @@ def compare(sides: dict, cfg: dict, cells: pl.DataFrame, delta: pl.DataFrame) ->
     by = w.get("by")
     moved = moved_rows(a["observacoes_auditadas"], b["observacoes_auditadas"], delta)
     sample = moved.filter(pl.col("entra") | pl.col("sai"))
-    touched = pl.concat([sample.select(KEY), cells.select(KEY)]).unique()
+    touched = pl.concat([sample.select(KEY), cells.filter(~pl.col("coluna").is_in(sorted(untouched))).select(KEY)]).unique()
     day = lambda keys: set(b["observacoes_auditadas"].join(keys, on=KEY, how="semi").select(pl.col(by).cast(pl.String).str.slice(0, 10)).to_series().to_list()) if by else {"todas"} if keys.height else set()
     winsorized = {v + s for s, t in B["limites"].items() for v in t["variable"].unique().to_list()}
     known = set(sample["formation_date"].to_list())
-    tables = {n: table_check(a[n], b[n], cfg, cells, moved, winsorized, known) for n in names}
+    tables = {n: table_check(a[n], b[n], cfg, cells, moved, winsorized, known, marks) for n in names}
     main = tables["base_principal"]
     gretl = gretl_check(A, B, {"colunas_mudadas": main["colunas_mudadas"], "colunas_mudadas_fora_das_decisoes": main["fora"], "colunas_novas": main["colunas_novas"],
                                "colunas_retiradas": [], "colunas_retiradas_fora_das_decisoes": []}, cfg)
@@ -642,6 +641,6 @@ def approved_returns(c) -> dict:
 
 
 def current(c) -> tuple:
-    """(pasta, sha256 dos arquivos) da base de que as decisões e a cópia partem: a dos retornos novos ou, sem eles, a da capitalização ou a da trava."""
-    before = capitalizacao.current(c)
+    """(pasta, sha256 dos arquivos) da base de que as decisões e a cópia partem: a do último passo próprio ligado, ou a da trava."""
+    before = mercado.current(c)
     return (base_folder(c), approved_returns(c)["sha256"]) if ligada(c) else before
