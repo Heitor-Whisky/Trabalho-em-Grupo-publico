@@ -334,6 +334,8 @@ python -m marketdata fontes nefin   # fatores do NEFIN; sem pasta nova quando o 
 
 ### Formação viva
 
+> **Desde 23/12/2026 (fase F, B7):** a montagem dos insumos estendidos e a fila de curadoria do mercado saem do pacote, para qualquer safra: `python -m marketdata conferir --esperar --teto 4 scripts/montar_mercado_estendido.py <configuração> <saída>` (`marketdata/live/mercado_estendido.py`). A configuração diz a formação de partida, o corte (conferido contra os arquivos), as safras, a fórmula do dia-ex e a receita de cada série. Com o `manifest.json` de uma montagem anterior no fim do comando, confere que os bytes são os mesmos; a prova contra o Bloco 8 usa `config/mercado/bloco8_prova.json` e `versionado/insumos/formacao/mercado_bloco8/manifest.json` e ainda tem de rodar no PC.
+
 > **Desde 13/12/2026 (tarefa C1 do plano):** os scripts de `versionado/audits/bloco8_20261126` citados abaixo saíram do master e ficam na tag `arquivo-pre-c1` (`git checkout arquivo-pre-c1 -- versionado/audits/bloco8_20261126`). A parte da base e da formação é feita pelo comando `python -m marketdata cadeia-base` ([cadeia da base](../../versionado/audits/cadeia_base_20261212/LEIA_ME.md)); a fila de curadoria do mercado (`formacao/fila.py`) e a sobreposição ainda não estão no pacote e entram na fase D do plano, antes da rodada inteira nova. Os insumos que esses scripts liam estão em `versionado/insumos/`, e o caminho antigo continua valendo pela leitura.
 
 ```powershell
