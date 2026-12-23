@@ -3152,7 +3152,7 @@
 +                if duv_h:
 +                    row["quantidade_comprovada_completa"] = False
              # v2.16 (D18): fluxo de incorporação aplicado pela vigência e publicado depois da data de informação -> não comprovado na data
-@@ -1092,2 +2045,46 @@
+@@ -1092,2 +2045,51 @@
                  row["quantidade_comprovada_completa"] = False
 +            if CONTEMP and _cm0.MOVIMENTO_SEM_DOCUMENTO_NA:
 +                # aumento ou redução com data até d que só um FRE entregue depois de a registra, sem documento da época: acima do limite a linha fica sem valor, com a causa
@@ -3198,13 +3198,18 @@
 +                        row["movimento_sem_documento_valor_retirado"], row["causa_sem_valor"] = row["me_documental"], (
 +                            "quantidade_desmentida_so_por_fre_posterior" if row["quantidade_desmentida_prova"] == "so_fre" else "quantidade_desmentida_por_documento_posterior")
 +                        row["me_documental"], conhecido = None, False
++            if CONTEMP and _cm0.MOVIMENTO_SEM_DOCUMENTO_NA and row["me_documental"] is None and row.get("causa_sem_valor") is None:
++                # linha sem valor porque a tesouraria de uma espécie não tem documento que a prove: a causa da espécie vira a causa da linha (só preenche a coluna)
++                ct_ = [row[f"tesouraria_para_leitura_{e_}"] for e_ in ("ON", "PN") if row.get(f"estado_{e_}") == "indeterminado" and row.get(f"tesouraria_para_leitura_{e_}")]
++                if ct_:
++                    row["causa_sem_valor"] = ct_[0] if ct_[0].startswith("tesouraria_") else f"tesouraria_{ct_[0]}"
              row["classe_sem_preco_valida"] = sem_preco
-@@ -1095,2 +2092,4 @@
+@@ -1095,2 +2097,4 @@
              row["mktcap_serie_v2"] = mcd.get((cid, am))
 +            if mcd_sem is not None:
 +                row["mktcap_serie_sem_curados"] = mcd_sem.get((cid, am))
              row["idade_doc_max_dias"] = max([row[k] for k in ("idade_ON", "idade_PN") if row.get(k) is not None], default=None)
-@@ -1133,2 +2132,26 @@
+@@ -1133,2 +2137,26 @@
              row.pop("circ_classes_PN", None)
 +            if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
 +                # revisão do PR 117 (N4): a marca vale só na linha em que o FRE seria o documento usado, e não em toda a janela da companhia entre a entrega e a
@@ -3231,7 +3236,7 @@
 +            if DIST_HIT:
 +                row["fre_rad_distribuicao_data_prova"], row["fre_rad_distribuicao_prova_posterior"] = max(DIST_HIT), True
              linhas.append(row)
-@@ -1137,2 +2160,7 @@
+@@ -1137,2 +2165,7 @@
              E.gravar(out, "capitalizacao_documental")
 +            if _cm.TESOURARIA_SEM_O_CANCELADO:                # revisão do PR 152 (M3): o ato curado que não age em nenhuma linha (n_linhas = 0) fica à vista
 +                E.gravar(pl.DataFrame([{"company_id": k_[0], "especie": k_[1], "documento": c_["doc"], "ref_tesouraria": c_["ref"], "quantidade": c_["q"],

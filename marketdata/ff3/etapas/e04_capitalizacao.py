@@ -2087,6 +2087,11 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         row["movimento_sem_documento_valor_retirado"], row["causa_sem_valor"] = row["me_documental"], (
                             "quantidade_desmentida_so_por_fre_posterior" if row["quantidade_desmentida_prova"] == "so_fre" else "quantidade_desmentida_por_documento_posterior")
                         row["me_documental"], conhecido = None, False
+            if CONTEMP and _cm0.MOVIMENTO_SEM_DOCUMENTO_NA and row["me_documental"] is None and row.get("causa_sem_valor") is None:
+                # linha sem valor porque a tesouraria de uma espécie não tem documento que a prove: a causa da espécie vira a causa da linha (só preenche a coluna)
+                ct_ = [row[f"tesouraria_para_leitura_{e_}"] for e_ in ("ON", "PN") if row.get(f"estado_{e_}") == "indeterminado" and row.get(f"tesouraria_para_leitura_{e_}")]
+                if ct_:
+                    row["causa_sem_valor"] = ct_[0] if ct_[0].startswith("tesouraria_") else f"tesouraria_{ct_[0]}"
             row["classe_sem_preco_valida"] = sem_preco
             row["tem_documento"] = bool(conhecido and (row.get("q_ON") or 0) + (row.get("q_PN_total") or 0) > 0)
             row["mktcap_serie_v2"] = mcd.get((cid, am))

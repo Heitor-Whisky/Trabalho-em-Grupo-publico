@@ -2345,10 +2345,12 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
         especies.setdefault((r["company_id"], r["doc_id"]), []).append(r["especie"])
     assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069", "BR_CVM_015423", "BR_CVM_020702",
                                        "BR_CVM_006505", "BR_CVM_023310", "BR_CVM_025160", "BR_CVM_007811", "BR_CVM_003050", "BR_CVM_023485",
-                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990", "BR_CVM_020044", "BR_CVM_022020") else ["ON", "PN"]) for (c, _), e in especies.items())
+                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990", "BR_CVM_020044", "BR_CVM_022020", "BR_CVM_024228", "BR_CVM_020141") else ["ON", "PN"]) for (c, _), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
+        if r["doc_id"] in ("462773", "339220"):           # o ato traz só a mudança da tesouraria; o total de emitidas é o do FRE que a observação cita
+            no_trecho |= {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["observacao"])}
         assert not r["mudanca_possivel_desde"] or r["company_id"] == "BR_CVM_009989", r["caso"]      # só a mudança sem data provada: com ela preenchida, a linha de antes fica NA
         assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] in ("Q_014524_580662_PN", "Q_004537_598798_ON", "Q_004537_598798_PN")} | {a * 1000 for a in no_trecho if r["caso"] in ("Q_005983_300320_ON", "Q_005983_300320_PN")}, r["caso"]      # a 005983 escreve "4.500 mil"
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["caso"]
@@ -2401,7 +2403,7 @@ def test_cancelamentos_curados_da_2_25():
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert v25["cancelamentos_curados"] == "versionado/insumos/ff3/cancelamentos_curados_2_25.csv" and "cancelamentos_curados" not in v24
     linhas = list(csv.DictReader((ROOT / v25["cancelamentos_curados"]).read_text("utf8").splitlines()))
-    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 93
+    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 95
     for r in linhas:
         q = int(r["quantidade_cancelada"])
         assert q > 0 and r["especie"] in ("ON", "PN") and r["trecho_literal"], r["company_id"]
@@ -2628,9 +2630,9 @@ def test_item_15_1_curado_e_a_leitura_da_e5a():
         (int(r["cd_cvm"]), r["classe"], r["id"], r["entregue"][:10], r["quantidade"], r["sha256"]) for r in orig}
     w = {(r["especie"], float(r["quantidade"])) for r in cur if r["company_id"] == "BR_CVM_011991" and r["data_entrega"] >= "2019"}
     assert w == {("ON", 107.0), ("PN", 217.0)}
-    for r in cur:                                      # o próprio item prova a escala: quantidade / total da classe = percentual do XML (até 0,001 ponto)
+    for r in cur:                                      # o próprio item prova a escala: quantidade / total da classe = percentual do XML (até 0,001 ponto; 0,005 quando a companhia o escreve com duas casas)
         if float(r["capital_classe"] or 0) > 0:
-            assert abs(100 * float(r["quantidade"]) / float(r["capital_classe"]) - float(r["percentual_xml"])) <= 0.001, r
+            assert abs(100 * float(r["quantidade"]) / float(r["capital_classe"]) - float(r["percentual_xml"])) <= (0.005 if r["percentual_xml"].endswith("0000") else 0.001), r
 
 
 def test_documentos_extra_da_2_25_sao_as_10_dfp_declaradas():
