@@ -1,6 +1,8 @@
 # Registro da saída da bolsa (B1, decisões E1 de 13/12/2026)
 
-`registro_deslistagem.csv` é o registro que `marketdata.services.return_rules.delisting_corrections` lê (`return_rules.REGISTRY`). São 58 linhas das 65 janelas da [fila de 08/12/2026](../../audits/deslistagem_20261208/LEIA_ME.md). As outras 7 janelas não são saída: ATOM3 mudou de código para FICT3, e seis `confirmar_saida` continuam negociando. Os documentos foram levantados no PC em 13/12/2026 (`versionado/audits/fase_e_20261213/pc/parte_e1` no branch `claude/fase-e-medicoes-20261213`, PDFs em `C:/motor_execucoes/deslistagem_docs_20261213`). `decisoes_e1.csv` traz, por janela, o trecho do documento, as alternativas e as datas. Esse arquivo foi escrito antes das decisões de 13/12. Por isso, as observações de Magnesita, Biosev e GOL ainda dizem `sem_documento`, e as das trocas mistas dizem que o dinheiro "fica de fora". O que vale é o registro.
+`registro_deslistagem.csv` é o registro que `marketdata.services.return_rules.delisting_corrections` lê (`return_rules.REGISTRY`). São 60 linhas: 58 das 65 janelas da [fila de 08/12/2026](../../audits/deslistagem_20261208/LEIA_ME.md) e duas de 23/12/2026 que a fila não tinha (Petz, formação 2025-12-31, e AES Brasil, formação 2024-09-30). As outras 7 janelas não são saída: ATOM3 mudou de código para FICT3, e seis `confirmar_saida` continuam negociando. Os documentos foram levantados no PC em 13/12/2026 (`versionado/audits/fase_e_20261213/pc/parte_e1` no branch `claude/fase-e-medicoes-20261213`, PDFs em `C:/motor_execucoes/deslistagem_docs_20261213`). `decisoes_e1.csv` traz, por janela, o trecho do documento, as alternativas e as datas. Esse arquivo foi escrito antes das decisões de 13/12. Por isso, as observações de Magnesita, Biosev e GOL ainda dizem `sem_documento`, e as das trocas mistas dizem que o dinheiro "fica de fora". O que vale é o registro.
+
+`candidatas_20261223.csv` traz sete janelas com documento lido que ainda não estão no registro: falta a regra precificar cada uma com a série da B3 do ativo recebido.
 
 ## Colunas
 
@@ -20,7 +22,7 @@ As de `REGISTRY_COLUMNS`, mais as opcionais de `OPTIONAL_COLUMNS`:
   - Os proventos dele dentro da janela não entram.
   - Uma troca em que nada do que se recebe negocia na B3 vira `opa_cash_exit`, porque são só valores documentados e o volume B3 é exigido só na entrada.
   - A Magnesita é esse caso: R$ 19,85 mais 0,1998 ação da RHI Magnesita N.V., em Londres.
-- `ressalva`: o que o valor não prova (23/12/2026), acrescentado à evidência da correção. A Somos (022551) entra a R$ 24,76, que é o teto: R$ 22,32 à vista mais até R$ 2,44 retidos e contingentes. O valor da IGB (006815) não inclui a parcela contingente da oferta.
+- `ressalva`: o que o valor não prova (23/12/2026), acrescentado à evidência da correção. A Somos (022551) entra a R$ 24,76, que é o teto: R$ 22,32 à vista mais até R$ 2,44 retidos e contingentes. O valor da IGB (006815) não inclui a parcela contingente da oferta. A AES Brasil (025640) entra pela opção padrão da troca, e a opção em dinheiro daria outro retorno.
 
 ## Como a regra avalia a troca
 

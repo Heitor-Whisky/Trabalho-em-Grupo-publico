@@ -7,7 +7,8 @@ A cadeia da base só troca o painel. As decisões do pesquisador sobre o retorno
   correção já existente na janela para a etapa.
 - B3 e B4 de 08/12/2026: a janela do Yahoo que diverge da B3 em mais de 1 p.p., ou que tem provento acima de 5% do preço, passa ao retorno da B3 quando a
   série está completa (``return_rules.b3_window_corrections``); a que a B3 não precifica fica no Yahoo com a marca ``retorno_yahoo_sem_serie_b3``.
-As séries da B3 têm de estar na fórmula do dia-ex decidida em B4, (P + D) / P anterior: a etapa confere cada dia-ex.
+As séries da B3 têm de estar na fórmula do dia-ex decidida em B4, (P + D) / P anterior: a etapa confere cada dia-ex. Também têm de trazer as parcelas iguais
+que a tabela ``parcelas`` manda somar (cartão de 23/12/2026): a série montada sem ela para a etapa.
 
 1. ``configurar-retornos``: monta as correções das formações A e B (as que a configuração aprovada já lia mais as das regras) e as configurações, em que só
    mudam ``inputs.return_corrections`` e a saída.
@@ -25,7 +26,8 @@ O que a regra não alcança para ``configurar-retornos`` até ser declarado (rev
 (``sem_comparacao``), e a janela já corrigida pela série da B3, ou com preço direto da B3, cujo retorno difere mais de 0,1 p.p. do que a série canônica dá
 (``formula_antiga``). As listas ficam em retornos/janelas_{sem_comparacao,formula_antiga}_{A,B}.csv, gravadas antes da parada.
 
-Liga-se com ``retornos_novos`` na configuração da cadeia: {"registro": <csv>, "series_b3": [<parquet>, ...], "declaracao": <json>}. A declaração
+Liga-se com ``retornos_novos`` na configuração da cadeia: {"registro": <csv>, "series_b3": [<parquet>, ...], "declaracao": <json>,
+"parcelas": <versionado/live/parcelas_b3/parcelas_iguais.csv>}. A declaração
 é um arquivo à parte, {"sem_comparacao": {<causa>: n}, "formula_antiga": {<causa>: n}, "simbolos_sem_serie": [<símbolo>, ...]} da formação B: a contagem só se conhece nesta etapa, e mudar a
 configuração da cadeia derrubaria os recibos das etapas anteriores. O arquivo pode faltar se não há o que declarar. A pasta <staging>/base_retornos tem o
 formato do staging de uma cadeia (formacao/, camadas/, base/).
@@ -42,7 +44,7 @@ from marketdata.cadeia_base.comum import (CARRIED_MARKS, FORMATION_FILES, KEY, L
 
 IDENTITY = ("comum", "config", "capitalizacao", "mercado", "retornos")
 BASE_IDENTITY = (*IDENTITY, "decisoes", "mapa_colunas")
-FIELDS = ("registro", "series_b3", "declaracao")
+FIELDS = ("registro", "series_b3", "declaracao", "parcelas")
 DECLARED_FIELDS = ("sem_comparacao", "formula_antiga")
 SYMBOLS = "simbolos_sem_serie"  # a contagem não vê um símbolo que sai e outro que entra
 FORMULA_LIMIT = 0.001  # 0,1 p.p.
@@ -77,15 +79,16 @@ COMPANY_COUNTS = ("company_rows_main", "company_rows_common")
 
 
 def ligada(c) -> dict:
-    """{"registro": caminho, "series_b3": [caminhos]}, ou {} sem ``retornos_novos`` na configuração da cadeia."""
+    """{"registro": caminho, "series_b3": [caminhos], "declaracao": caminho, "parcelas": caminho}, ou {} sem ``retornos_novos`` na configuração da cadeia."""
     raw = c.raw.get("retornos_novos")
     if raw is None:
         return {}
-    ok = isinstance(raw, dict) and set(raw) == set(FIELDS) and all(isinstance(raw[k], str) and raw[k] for k in ("registro", "declaracao"))
+    ok = isinstance(raw, dict) and set(raw) == set(FIELDS) and all(isinstance(raw[k], str) and raw[k] for k in ("registro", "declaracao", "parcelas"))
     series = raw.get("series_b3") if ok else None
     if not isinstance(series, list) or not series or not all(isinstance(p, str) and p for p in series):
-        raise SystemExit(f"retornos_novos pede exatamente {list(FIELDS)}: o registro e a declaração (caminhos) e a lista das séries da B3")
-    return {"registro": c.path(raw["registro"]), "series_b3": [c.path(p) for p in series], "declaracao": c.path(raw["declaracao"])}
+        raise SystemExit(f"retornos_novos pede exatamente {list(FIELDS)}: o registro, a declaração e a tabela das parcelas (caminhos) e a lista das séries da B3")
+    return {"registro": c.path(raw["registro"]), "series_b3": [c.path(p) for p in series], "declaracao": c.path(raw["declaracao"]),
+            "parcelas": c.path(raw["parcelas"])}
 
 
 def folder(c) -> Path:
@@ -107,11 +110,12 @@ def _keyed(frame: pl.DataFrame) -> pl.DataFrame:
 
 # --- as correções -----------------------------------------------------------------------------------------------------------------------------------
 
-def load_bars(paths) -> pl.DataFrame:
-    """As séries da B3 numa tabela só; um símbolo vem de um arquivo só, e todo dia com provento está na fórmula decidida em B4."""
+def load_bars(paths, installments: pl.DataFrame) -> pl.DataFrame:
+    """As séries da B3 numa tabela só; um símbolo vem de um arquivo só, todo dia com provento está na fórmula decidida em B4, e as parcelas iguais que a tabela
+    ``installments`` manda somar estão somadas."""
     from marketdata.services.return_rules import BAR_COLUMNS
 
-    need, frames, owner = [*BAR_COLUMNS, "share_ratio"], [], {}
+    need, frames, owner = [*BAR_COLUMNS, "share_ratio", "company_id", "share_type"], [], {}
     for path in paths:
         missing = sorted(set(need) - set(pl.read_parquet_schema(path)))
         if missing:
@@ -129,7 +133,27 @@ def load_bars(paths) -> pl.DataFrame:
     bad = ex_days_off_formula(out)
     if bad.height:
         raise SystemExit(f"séries da B3 fora da fórmula do dia-ex (P + D) / P anterior (B4): {bad.height} dias, {bad.head(3).rows()}")
+    short = missing_installments(out, installments)
+    if short.height:
+        raise SystemExit(f"séries da B3 sem as parcelas iguais que a tabela manda somar: {short.height} dias, {short.head(3).rows()}: montar com b3_events(..., installments=)")
     return out
+
+
+def missing_installments(bars: pl.DataFrame, installments: pl.DataFrame) -> pl.DataFrame:
+    """Os dias em que a série paga por ação menos do que as parcelas iguais somadas (``conta`` maior que 1, com prova) da data com: o provento foi contado uma vez."""
+    from marketdata.services.b3_total_return import REPEAT_UNREAD, _date, _number
+
+    due = (installments.filter((pl.col("conta").cast(pl.Int64) > 1) & ~pl.col("prova").is_in(REPEAT_UNREAD))
+           .select("company_id", pl.col("typeStock").alias("share_type"), _date("lastDatePriorEx").alias("com_date"),
+                   (_number("valueCash") / pl.col("quotedPerShares").cast(pl.Float64) * pl.col("conta").cast(pl.Int64)).alias("devido"))
+           .group_by("company_id", "share_type", "com_date").agg(pl.col("devido").sum()).with_columns((pl.col("com_date") + pl.duration(days=1)).alias("_after")).sort("_after"))
+    b = bars.sort("provider_symbol", "date").with_columns(pl.int_range(pl.len()).over("provider_symbol").alias("_bar"))
+    keys = b.select("provider_symbol", "company_id", "share_type").unique()
+    # the event falls on the first bar after the com date, never on the first bar of the symbol (b3_total_return.bind_events)
+    j = keys.join(due, on=["company_id", "share_type"]).sort("_after").join_asof(
+        b.select("provider_symbol", "date", "_bar", "cash_per_share").sort("date"), left_on="_after", right_on="date", by="provider_symbol", strategy="forward")
+    return (j.filter(pl.col("_bar") > 0).group_by("provider_symbol", "date").agg(pl.col("devido").sum(), pl.col("cash_per_share").first().alias("pago"))
+            .filter(~(pl.col("pago") >= pl.col("devido") * (1 - 1e-9)).fill_null(False)).select("provider_symbol", "date", "devido", "pago").sort("provider_symbol", "date"))
 
 
 def ex_days_off_formula(bars: pl.DataFrame, formula: str = "canonical") -> pl.DataFrame:
@@ -240,7 +264,7 @@ def _digests(c) -> dict:
     files = ligada(c)
     if not files:
         raise SystemExit("a configuração da cadeia não tem retornos_novos: os retornos ficam os da base anterior")
-    out = {rel(c, p): sha(p) for p in (files["registro"], *files["series_b3"])}
+    out = {rel(c, p): sha(p) for p in (files["registro"], files["parcelas"], *files["series_b3"])}
     return out | {rel(c, files["declaracao"]): sha(files["declaracao"]) if files["declaracao"].exists() else None}
 
 
@@ -260,7 +284,7 @@ def configurar(c) -> dict:
     pending = registry_pending(registry)
     if pending.height:
         raise SystemExit(f"registro da saída da bolsa com pendência: {pending.rows()[:5]}")
-    bars = load_bars(files["series_b3"])
+    bars = load_bars(files["series_b3"], pl.read_csv(files["parcelas"], infer_schema=False))
     base_inputs = read_json(source["base"] / "resultado/manifest.json")["inputs"]
     configs, tables, summary = {}, {}, {}
     for run in ("A", "B"):
@@ -449,8 +473,11 @@ def _compare_run(c, run: str) -> tuple:
 
 
 def with_scenario(cfg: dict, last_trade: bool) -> dict:
-    """A configuração da base com o cenário de B1: com saída sem valor documentado, o retorno do último negócio também é medido a −100%."""
+    """A configuração da base com o cenário de B1: com saída sem valor documentado, o retorno do último negócio também é medido a −100%; e a janela em que
+    a ação seguiu negociando e só o ajuste quebrou deixa de contar como saída da bolsa (``exclude_still_trading``, 23/12/2026)."""
     out = json.loads(json.dumps(cfg))
+    if on := (out.get("extra_row_scenarios") or {}).get("delisting"):
+        out["extra_row_scenarios"]["delisting"] = {**(on if isinstance(on, dict) else {}), "exclude_still_trading": True}
     if last_trade:
         spec = (out.get("extra_row_scenarios") or {}).get("delisting")
         if not spec:
@@ -575,6 +602,21 @@ def scenario_limits(cfg: dict, cells: pl.DataFrame, delta: pl.DataFrame) -> dict
     return out
 
 
+def exit_rows(before, after, audited: pl.DataFrame, delta: pl.DataFrame) -> dict:
+    """As linhas que saem e as que entram no cenário das saídas da bolsa (``deslistagem_*``), com prova: sai a janela em que só o ajuste quebrou
+    (adjustment_break_in_window) ou a da companhia que este passo corrigiu; entra outra janela dessa companhia ou de uma que perdeu linha."""
+    empty = pl.DataFrame(schema={k: pl.String for k in KEY})
+    keys = lambda t: empty if t is None else _keyed(t.filter(pl.col("scenario").str.starts_with("deslistagem_") & ~pl.col("scenario").str.starts_with("deslistagem_ultimo_negocio_"))).select(KEY).unique()
+    a, b = keys(before), keys(after)
+    left, entered = a.join(b, on=KEY, how="anti").sort(KEY), b.join(a, on=KEY, how="anti").sort(KEY)
+    status = "return_status_3m"
+    broken = _keyed(audited).filter(pl.col(status) == "adjustment_break_in_window").select(KEY) if status in audited.columns else empty
+    corrected = _keyed(delta)["company_id"].unique().to_list()
+    unproven = [left.join(broken, on=KEY, how="anti").filter(~pl.col("company_id").is_in(corrected)),
+                entered.filter(~pl.col("company_id").is_in([*corrected, *left["company_id"].to_list()]))]
+    return {"saem": [list(r) for r in left.rows()], "entram": [list(r) for r in entered.rows()], "sem_prova": [list(r) for f in unproven for r in f.rows()]}
+
+
 def scenarios(A: dict, B: dict, limit: int, limits: dict) -> dict:
     """O cenário principal com a altura da base; os outros mudam no máximo pelo limite deles (``scenario_limits``) ou, no que a configuração não descreve (o do
     mínimo de linhas tira a companhia inteira), pelas linhas da formação com célula mudada; só o cenário do último negócio é novo;
@@ -639,6 +681,7 @@ def conferir(c) -> dict:
     """Etapa 5: a base com os retornos novos contra a de origem."""
     from marketdata.cadeia_base.decisoes import read_side
     from marketdata.utils.files import compute_text_sha256
+    from marketdata.validation.stress_controls import read_extra_rows
 
     guard_published(c)
     _approved_config(c)
@@ -652,7 +695,9 @@ def conferir(c) -> dict:
     out = compare(sides, read_json(target), pl.read_csv(cells, infer_schema_length=0), pl.read_parquet(folder(c) / "formacao/B/correcoes_novas.parquet"),
                   untouched=mercado.PROVENANCE)
     out["manifest"] = capitalizacao.base_manifest(c, sides["a"]["manifest"], sides["b"]["manifest"], formation["trocados"])
-    ok = out["tudo_ok"] and out["manifest"]["ok"]
+    out["saidas_da_bolsa"] = exit_rows(*(read_extra_rows(s / "resultado") for s in (origin(c)["base"], base_folder(c))), sides["b"]["observacoes_auditadas"],
+                                       pl.read_parquet(folder(c) / "formacao/B/correcoes_novas.parquet"))
+    ok = out["tudo_ok"] and out["manifest"]["ok"] and not out["saidas_da_bolsa"]["sem_prova"]
     files = {p.relative_to(result).as_posix(): sha(p) for p in sorted(result.rglob("*")) if p.is_file()}
     summary = {"tudo_ok": ok, "conferencia": out, "sha256": files | {"base.json": sha(target)}, "identidade": identity(c, *modules(*BASE_IDENTITY))}
     write_json(c.O / "retornos/conferencia.json", summary)

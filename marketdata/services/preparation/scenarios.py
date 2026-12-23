@@ -112,7 +112,8 @@ def extra_row_scenarios(spec,audit,sample,state,bounds,cfg,inputs,groups=None):
     last_trade=[]
     if spec.get('delisting'):
         if state is None:raise ValueError('extra_row_scenarios.delisting requer company_coverage')
-        rows=qf.delisting_rows(state,audit)
+        still=isinstance(spec['delisting'],dict) and spec['delisting'].get('exclude_still_trading',False)
+        rows=qf.delisting_rows(state,audit,cfg['horizon_months']) if still else qf.delisting_rows(state,audit)
         for r in (spec['delisting'] if isinstance(spec['delisting'],dict) else {}).get('returns_pct',[-30,-100]):
             add(f"deslistagem_{'menos_' if r<0 else ''}{abs(int(r))}",rows,[float(r)]*len(rows),f'retorno de {r:g}% atribuído à janela do fim da negociação')
         # B1 of 08/12/2026: a main-sample window priced at the last trade (no documented terminal value) takes the assumed returns too.

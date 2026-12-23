@@ -21,6 +21,7 @@ import polars as pl
 from marketdata.live import base as live_base
 from marketdata.services import estimation_preparation, formation_panel
 from marketdata.utils.files import compute_file_sha256
+from marketdata.utils.identifiers import extract_share_class
 
 COMPANIES = [f"BR_CVM_00010{i}" for i in range(1, 7)]
 TICKERS = {c: f"CO{i}3" for i, c in enumerate(COMPANIES, 1)}
@@ -276,7 +277,8 @@ def b3_series(prices: Path, path: Path, cash: dict = None, breaks: dict = None, 
         paid = [0.0] + [close[i - 1] * (cash or {}).get((company, str(dates[i])), 0.0) for i in range(1, len(close))]
         cut = [(company, str(d)) in (breaks or ()) for d in dates]
         gross = [1.0] + [(close[i] + paid[i]) / close[i - 1] if formula == "canonical" else close[i] / (close[i - 1] - paid[i]) for i in range(1, len(close))]
-        f = pl.DataFrame(dict(provider_symbol=ticker + ".B3", date=dates, close=close, cash_per_share=paid, share_ratio=1.0, volume=1000.0,
+        f = pl.DataFrame(dict(provider_symbol=ticker + ".B3", company_id=company, share_type=extract_share_class(ticker), date=dates, close=close,
+                              cash_per_share=paid, share_ratio=1.0, volume=1000.0,
                               break_reason=["unrecorded_stock_event" if b else None for b in cut], adjustment_segment=np.cumsum(cut),
                               _log=[0.0 if b else float(np.log(g)) for b, g in zip(cut, gross)]), schema_overrides={"break_reason": pl.String})
         cum = pl.col("_log").cum_sum().over("adjustment_segment")
@@ -285,6 +287,17 @@ def b3_series(prices: Path, path: Path, cash: dict = None, breaks: dict = None, 
     path.parent.mkdir(parents=True, exist_ok=True)
     pl.concat(frames).write_parquet(path)
     return path
+
+
+def installments(path: Path = None, **change) -> pl.DataFrame:
+    """A tabela das parcelas iguais da B3 (vazia sem ``change``), gravada em ``path``."""
+    row = dict(company_id=COMPANIES[0], typeStock=extract_share_class(TICKERS[COMPANIES[0]]), corporateAction="DIVIDENDO", lastDatePriorEx="09/08/2021", valueCash="1",
+               quotedPerShares="1", dateApproval="01/08/2021", n="2", conta="2", prova="documento") | change
+    table = pl.DataFrame([row]) if change else pl.DataFrame([row]).clear()
+    if path is not None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        table.write_csv(path)
+    return table
 
 
 def exit_registry(path: Path, **change) -> Path:

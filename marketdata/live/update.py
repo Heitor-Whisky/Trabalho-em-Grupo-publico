@@ -7,6 +7,7 @@
     python -m marketdata atualizar comparar <rotulo> [--piloto]
     python -m marketdata atualizar rodar <rotulo> --a-partir <rotulo_anterior>
     python -m marketdata atualizar reescrita <rotulo> --a-partir <rotulo_anterior>
+    python -m marketdata atualizar atribuir <rotulo> --a-partir <rotulo_anterior> [--regra <arquivo.json> ...] [--saida <pasta>]
     python -m marketdata atualizar publicar <rotulo> [--anterior <release>] [--so-montar]
     python -m marketdata atualizar mercado <rotulo> --mercado <pasta> [--anterior <release>] [--so-montar]
     python -m marketdata atualizar base <rotulo> --base <pasta> [--anterior <release>] [--so-montar]
@@ -46,6 +47,8 @@ gives the vintages whose archives hold stored versions filed after v17, read onl
 
 --a-partir is the incremental run: companies whose inputs did not change take their partitions from the earlier run (marketdata/live/incremental.py). A change shared by all companies refuses it, and the
 full run stays the path that needs nothing else. A moved restated cutoff refuses reuse only in the restated steps. reescrita is the gate pit_no_rewrite: a cell of the earlier run can only change if it was empty or became available after the earlier run's last document.
+atribuir compares the final cells of two whole runs, both views, and gives each changed cell its cause: a rule by its marks, a document, or the cell it is derived from
+(marketdata/live/atribuicao.py). It exits with an error when a cell stays without a cause.
 
 capitalizacao applies parts A, B and C of the single capitalization (marketdata/live/capitalizacao.py) with the rules of versionado/live/capitalizacao and stops on a
 count other than the expected one; it reproduces versionado/research/ff3_capitalizacao_unica_20261203 byte for byte. With --anterior (the current table) it runs the
@@ -1462,6 +1465,21 @@ def disclosed_ebitda(args) -> dict:
                                      nao_civil=args.exercicio_nao_civil)
 
 
+def attribute(args) -> dict:
+    """atualizar atribuir (marketdata/live/atribuicao.py), under the heavy-work lock: the cells that changed between two runs, each with its cause."""
+    from marketdata.live import atribuicao, conferencia
+
+    if not args.a_partir:
+        raise SystemExit("atribuir pede --a-partir (a rodada anterior)")
+    outras = [flag for name, flag in CAPITALIZATION_FLAGS.items() if name != "saida" and getattr(args, name, None) is not None]
+    if outras:
+        raise SystemExit(f"{', '.join(outras)} não vale em atribuir")
+    if conferencia.trava_minha():
+        return atribuicao.executar(args.rotulo, args.a_partir, args.regra or (), args.saida)
+    with conferencia.uma_por_vez(f"atualizar atribuir {args.rotulo}"):
+        return atribuicao.executar(args.rotulo, args.a_partir, args.regra or (), args.saida)
+
+
 def _live_code() -> str:
     """The identity of the code that prepares and publishes (marketdata/live), recorded at preparation: the version compares it with the code at publication
     (marketdata/live/versao.py)."""
@@ -1534,8 +1552,8 @@ def run(args) -> None:
         raise SystemExit("--reclassificar e --marcar só valem em versao")
     if getattr(args, "cadeia", None) is not None and args.acao != "base":
         raise SystemExit("--cadeia só vale em base")
-    if getattr(args, "regra", None) and args.acao != "publicar":
-        raise SystemExit("--regra só vale em publicar")
+    if getattr(args, "regra", None) and args.acao not in ("publicar", "atribuir"):
+        raise SystemExit("--regra só vale em publicar e atribuir")
     misplaced = [flag for name, flag in EBITDA_FLAGS.items() if getattr(args, name, None) is not None and args.acao != "ebitda-divulgado"]
     if misplaced:
         raise SystemExit(f"{', '.join(misplaced)} só vale em ebitda-divulgado")
@@ -1544,6 +1562,11 @@ def run(args) -> None:
         return
     if args.acao == "fre-capital":
         print(json.dumps(fre_capital(args), ensure_ascii=False, indent=1, default=str))
+        return
+    if args.acao == "atribuir":
+        print(json.dumps(receipt := attribute(args), ensure_ascii=False, indent=1, default=str))
+        if not receipt["ok"]:
+            raise SystemExit(1)
         return
     misplaced = [flag for name, flag in CAPITALIZATION_FLAGS.items() if getattr(args, name, None) is not None and args.acao != "capitalizacao"]
     if misplaced:

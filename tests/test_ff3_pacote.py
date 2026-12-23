@@ -190,6 +190,9 @@ def test_a_rodada_grava_o_codigo_e_as_regras_de_cada_etapa(tmp_path):
         executar.registrar_codigo(c, etapa)
     etapas = codigo_da_ff3(tabela)
     assert set(etapas) == set(executar.NOMES) and etapas["e05_sucessoes"]["regras"] == REGRAS_2_24 and len({e["codigo"] for e in etapas.values()}) == 1
+    (c.saida / "dados" / "instrumentos.parquet").unlink()
+    assert executar.rodar(c, ["e05_sucessoes"]) != 0
+    assert codigo_da_ff3(tabela) is None  # a etapa refeita que falha perde o registro da vez anterior
     arquivo.unlink()
     assert codigo_da_ff3(tabela) is None
 

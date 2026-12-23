@@ -107,12 +107,13 @@ def company_codes(*series: pl.DataFrame) -> pl.DataFrame:
             .unique().sort("company_id", "code"))
 
 
-def b3_events(cash_raw: pl.DataFrame, stock_raw: pl.DataFrame, codes: pl.DataFrame, extra_cash=(), extra_stock=()):
+def b3_events(cash_raw: pl.DataFrame, stock_raw: pl.DataFrame, codes: pl.DataFrame, extra_cash=(), extra_stock=(), installments=None):
     """Cash and stock events of the B3 responses (eventos_dinheiro / eventos_acoes) of the companies in ``codes``, plus records already
-    in the response format (documented events), through ``cash_events`` and ``stock_events``."""
+    in the response format (documented events), through ``cash_events`` and ``stock_events``. ``installments``: the table of equal
+    installments (``cash_events``)."""
     cash = cash_raw.join(codes, on="code", how="inner").to_dicts() + list(extra_cash)
     stock = stock_raw.join(codes, on="code", how="inner").to_dicts() + list(extra_stock)
-    return cash_events(cash), stock_events(stock)
+    return cash_events(cash, installments), stock_events(stock)
 
 
 def documented_records(events_csv: Path, series: pl.DataFrame):

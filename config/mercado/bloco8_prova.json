@@ -5,6 +5,7 @@
  "eventos": "data/research/eventos_b3_20261126",
  "yahoo": "data/research/precos_yahoo_20261126",
  "documentados": "data/research/eventos_documentados_v15_20261024/eventos_documentados.csv",
+ "parcelas": null,
  "formula_dia_ex": "reinvest",
  "series": {
   "serie_b3_v15_20261024/serie_b3_20261002/series_b3.parquet": {

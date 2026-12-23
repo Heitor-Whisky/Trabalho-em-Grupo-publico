@@ -34,9 +34,10 @@ def approved_world(tmp_path_factory):
         mundo.b3_series(root / "data/research/mercado/precos.parquet", root / NEW / "series_b3.parquet", cash={(B, "2021-08-10"): .12, (C, "2022-02-10"): .2},
                         breaks={(C, "2022-02-15")})
         mundo.exit_registry(root / NEW / "registro.csv")
+        mundo.installments(root / NEW / "parcelas.csv")
         raw = json.loads((root / CONFIG).read_text("utf8"))
         raw["capitalizacao_nova"] = {"tabela": "data/research/cap_nova/capitalizacao_documental.parquet", "log_marca": "data/research/cap_nova/log_marca.csv"}
-        raw["retornos_novos"] = {"registro": f"{NEW}/registro.csv", "series_b3": [f"{NEW}/series_b3.parquet"], "declaracao": f"{NEW}/declaracao.json"}
+        raw["retornos_novos"] = {"registro": f"{NEW}/registro.csv", "series_b3": [f"{NEW}/series_b3.parquet"], "declaracao": f"{NEW}/declaracao.json", "parcelas": f"{NEW}/parcelas.csv"}
         mundo.write_json(root / CONFIG, raw)
         m.chdir(root)
         plan = cli.ordem(load(CONFIG), CONFIG)
@@ -157,16 +158,41 @@ def market(tmp_path_factory):
 def test_a_serie_da_b3_tem_de_estar_na_formula_do_dia_ex_decidida(market):
     root, prices = market
     cash = {(B, "2021-08-10"): .12}
-    assert retornos.load_bars([mundo.b3_series(prices, root / "canonica.parquet", cash)]).height
+    assert retornos.load_bars([mundo.b3_series(prices, root / "canonica.parquet", cash)], mundo.installments()).height
     with pytest.raises(SystemExit, match="dia-ex"):
-        retornos.load_bars([mundo.b3_series(prices, root / "reinvestida.parquet", cash, formula="reinvest")])
+        retornos.load_bars([mundo.b3_series(prices, root / "reinvestida.parquet", cash, formula="reinvest")], mundo.installments())
     with pytest.raises(SystemExit, match="duas séries"):
-        retornos.load_bars([root / "canonica.parquet", mundo.b3_series(prices, root / "outra.parquet")])
+        retornos.load_bars([root / "canonica.parquet", mundo.b3_series(prices, root / "outra.parquet")], mundo.installments())
+
+
+def test_a_serie_sem_as_parcelas_iguais_para_a_etapa(market):
+    root, prices = market
+    series = mundo.b3_series(prices, root / "parcelas.parquet", {(B, "2021-08-10"): .12})
+    paid = pl.read_parquet(series).filter(pl.col("cash_per_share") > 0)
+    value, company = paid["cash_per_share"].item(), dict(company_id=B, typeStock=paid["share_type"].item(), lastDatePriorEx="09/08/2021")
+    half, whole = (f"{v:.10f}".replace(".", ",") for v in (value / 2 - 1e-9, value))
+    assert retornos.load_bars([series], mundo.installments(**company, valueCash=half)).height  # as duas parcelas estão somadas
+    for prova in ("pendente", "yahoo_uma"):
+        assert retornos.load_bars([series], mundo.installments(**company, valueCash=whole, prova=prova)).height
+    with pytest.raises(SystemExit, match="parcelas iguais"):
+        retornos.load_bars([series], mundo.installments(**company, valueCash=whole))
+
+
+def test_as_linhas_do_cenario_das_saidas_saem_com_prova():
+    rows = lambda *keys: pl.DataFrame([dict(scenario=s, company_id=k, formation_date=d) for k, d in keys for s in ("deslistagem_menos_30", "deslistagem_menos_100")]
+                                      + [dict(scenario="e10_limite_inferior", company_id="X", formation_date="2020-03-31")])
+    audited = pl.DataFrame({"company_id": [A, B, C], "formation_date": [date(2021, 3, 31)] * 3, "return_status_3m": ["adjustment_break_in_window", "ok", "adjusted_close_missing_at_endpoint"]})
+    none = pl.DataFrame({"company_id": [], "formation_date": []}, schema={"company_id": pl.String, "formation_date": pl.String})
+    out = retornos.exit_rows(rows((A, "2021-03-31"), (C, "2021-03-31")), rows((A, "2021-09-30"), (C, "2021-03-31")), audited, none)
+    assert out == {"saem": [[A, "2021-03-31"]], "entram": [[A, "2021-09-30"]], "sem_prova": []}
+    assert retornos.exit_rows(rows((C, "2021-03-31")), rows(), audited, none)["sem_prova"] == [[C, "2021-03-31"]]
+    assert retornos.exit_rows(rows(), rows((B, "2021-03-31")), audited, none)["sem_prova"] == [[B, "2021-03-31"]]
+    assert retornos.exit_rows(rows((C, "2021-03-31")), None, audited, pl.DataFrame({"company_id": [C], "formation_date": ["2021-03-31"]}))["sem_prova"] == []
 
 
 def test_o_registro_substitui_a_suspensao_e_para_em_qualquer_outra_correcao(market):
     root, prices = market
-    bars = retornos.load_bars([mundo.b3_series(prices, root / "serie.parquet")])
+    bars = retornos.load_bars([mundo.b3_series(prices, root / "serie.parquet")], mundo.installments())
     previous = pl.read_parquet(mundo.return_corrections(prices, root / "antigas.parquet"))
     windows = previous.select("company_id", "formation_date", "provider_symbol", "entry", "exit", pl.lit(None, pl.Float64).alias("return_yahoo_adj"),
                               pl.col("correction_type").alias("return_correction_type"))
@@ -203,7 +229,7 @@ def test_o_cenario_so_muda_pelas_janelas_corrigidas_e_pelas_variaveis_dele():
 def test_as_janelas_que_as_regras_nao_alcancam_saem_contadas_com_a_causa(market):
     root, prices = market
     paid = {(A, "2021-08-10"): .3, (B, "2021-08-10"): .3}
-    full = retornos.load_bars([mundo.b3_series(prices, root / "nova.parquet", paid)])
+    full = retornos.load_bars([mundo.b3_series(prices, root / "nova.parquet", paid)], mundo.installments())
     mundo.b3_series(prices, root / "velha.parquet", paid, formula="reinvest")
     old = pl.read_parquet(root / "velha.parquet")
     gone = mundo.TICKERS[C] + ".B3"
@@ -240,17 +266,19 @@ def test_a_declaracao_pede_as_duas_contagens(tmp_path):
 
 def test_o_cenario_do_ultimo_negocio_so_entra_com_saida_sem_valor():
     cfg = {"extra_row_scenarios": {"delisting": {"returns_pct": [-30]}}}
-    assert retornos.with_scenario(cfg, False) == cfg
+    assert retornos.with_scenario({}, False) == {}
+    assert retornos.with_scenario(cfg, False)["extra_row_scenarios"]["delisting"] == {"returns_pct": [-30], "exclude_still_trading": True}
     on = retornos.with_scenario(cfg, True)
-    assert on["extra_row_scenarios"]["delisting"] == {"returns_pct": [-30], "last_trade_returns_pct": [-100]}
+    assert on["extra_row_scenarios"]["delisting"] == {"returns_pct": [-30], "exclude_still_trading": True, "last_trade_returns_pct": [-100]}
     assert retornos.with_scenario(on, True) == on  # a base anterior já o trazia
     for wrong in ({"extra_row_scenarios": {"delisting": {"last_trade_returns_pct": [-50]}}}, {}):
         with pytest.raises(SystemExit):
             retornos.with_scenario(wrong, True)
 
 
-@pytest.mark.parametrize("raw", [{}, {"registro": "x"}, {"registro": "x", "series_b3": ["y"]}, {"registro": "x", "series_b3": [], "declaracao": "z"},
-                                 {"registro": "x", "series_b3": "y", "declaracao": "z"}, "x"])
+@pytest.mark.parametrize("raw", [{}, {"registro": "x"}, {"registro": "x", "series_b3": ["y"]}, {"registro": "x", "series_b3": [], "declaracao": "z", "parcelas": "w"},
+                                 {"registro": "x", "series_b3": "y", "declaracao": "z", "parcelas": "w"},
+                                 {"registro": "x", "series_b3": ["y"], "declaracao": "z"}, "x"])
 def test_a_chave_incompleta_para_a_cadeia(raw):
     class Fake:
         path = staticmethod(Path)

@@ -116,15 +116,17 @@ def declarar(c) -> dict:
     return {"arquivo": str(out), "insumos": len(linhas)}
 
 
-def registrar_codigo(c, etapa: str) -> None:
+def registrar_codigo(c, etapa: str, feita: bool = True) -> None:
     """``<saída>/codigo_da_rodada.json``: o código do pacote e as regras com que cada etapa rodou, lidos por ``live/capitalizacao``. ``completa`` diz que toda etapa
-    da cadeia tem registro."""
+    da cadeia tem registro. ``feita`` falso retira o registro: antes de a etapa rodar, para a que falha não ficar com o da vez anterior."""
     arquivo = c.saida / "codigo_da_rodada.json"
     etapas = json.loads(arquivo.read_text("utf8"))["etapas"] if arquivo.is_file() else {}
+    etapas.pop(etapa, None)
     h = hashlib.sha256()
     for p in sorted(PASTA.rglob("*.py"), key=lambda p: p.relative_to(PASTA).as_posix()):
         h.update(p.relative_to(PASTA).as_posix().encode() + b"\0" + p.read_bytes().replace(b"\r\n", b"\n") + b"\0")
-    etapas[etapa] = {"codigo": h.hexdigest(), "regras": c.dados["regras"], "criterio": c.dados["criterio"]}
+    if feita:
+        etapas[etapa] = {"codigo": h.hexdigest(), "regras": c.dados["regras"], "criterio": c.dados["criterio"]}
     arquivo.write_text(json.dumps({"completa": set(etapas) >= set(NOMES), "etapas": etapas}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
 
 
@@ -135,6 +137,7 @@ def rodar(c, etapas: list, exigir: bool = True) -> int:
     logs.mkdir(parents=True, exist_ok=True)
     for pasta, etapa in [(p, e) for p, e in ORDEM if e in etapas]:
         t = time.time()
+        registrar_codigo(c, etapa, feita=False)
         r = subprocess.run([py, str(PASTA / "lancar.py"), str(script(pasta, etapa))], cwd=PASTA / pasta, env=ambiente(c, etapa, exigir),
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         (logs / f"{etapa}.log").write_text(r.stdout + "\n--- stderr ---\n" + r.stderr, "utf8")

@@ -45,7 +45,11 @@ import polars as pl
 CASH_ACTIONS = ("DIVIDENDO", "JRS CAP PROPRIO", "RENDIMENTO", "REST CAP DIN")
 SHARE_RATIO = {"DESDOBRAMENTO": "one_plus_percent", "BONIFICACAO": "one_plus_percent", "GRUPAMENTO": "factor"}
 CASH_FIELDS = ["typeStock", "corporateAction", "lastDatePriorEx", "valueCash", "quotedPerShares", "dateApproval"]
+REPEAT_KEY = ["company_id"] + CASH_FIELDS
+REPEAT_UNREAD = ("pendente", "yahoo_uma")  # count once and wait for the notice to be read
+CASH_ACT = ["code", "typeStock", "corporateAction", "lastDatePriorEx", "dateApproval"]
 STOCK_FIELDS = ["isinCode", "label", "factor", "lastDatePrior", "approvedOn", "assetIssued"]
+STOCK_ACT = ["code", "isinCode", "label", "lastDatePrior", "approvedOn"]
 RATIO_MARKS, BREAK_MARKS = "BG", "CS"
 BREAK_REASONS = ("recorded_event_without_ratio", "cash_not_below_previous_close", "unrecorded_stock_event", "spinoff_or_subscription",
                  "lineage_exchange", "unrecorded_cash_event")
@@ -61,10 +65,36 @@ def _date(column):
     return pl.col(column).str.to_date("%d/%m/%Y", strict=False)
 
 
-def cash_events(records):
+def union_records(*collections, act=CASH_ACT):
+    """Several B3 collections of one kind as one, oldest first. An act (``act``: CASH_ACT or STOCK_ACT) is read whole from the newest collection
+    that has it, with its repeats and its revised value; an older collection only supplies the acts the newer ones lost. A plain concatenation
+    would turn every shared record into a repeat, and a revised value into a second payment."""
+    out = collections[-1]
+    for older in reversed(collections[:-1]):
+        out = pl.concat([out, older.join(out.select(act).unique(), on=act, how="anti", nulls_equal=True)], how="diagonal_relaxed")
+    return out
+
+
+def fewer_records(*collections, act=CASH_ACT):
+    """The acts ``union_records`` reads from a collection that has fewer records of them than an older one: an installment may have been lost."""
+    counts = [c.group_by(act).len() for c in collections]
+    pairs = [new.join(old, on=act, nulls_equal=True, suffix="_before") for i, new in enumerate(counts) for old in counts[:i]]
+    return pl.concat([p.filter(pl.col("len") < pl.col("len_before")) for p in pairs]).unique(act).sort(act) if pairs else counts[0].clear()
+
+
+def cash_events(records, installments=None):
     """One row per distinct cash event: company_id, share_type, action, com_date,
-    value_per_share; exact repeats in the source are counted, not added."""
-    raw = pl.DataFrame(records, infer_schema_length=None).select(["company_id"] + CASH_FIELDS)
+    value_per_share; exact repeats in the source are counted, not added.
+
+    ``installments`` (decision of 23/12/2026): B3 writes a distribution paid in two equal installments as two identical records. The table
+    (versionado/live/parcelas_b3/parcelas_iguais.csv: ``REPEAT_KEY``, ``n``, ``conta``, ``prova``) says how many times each repeated record
+    counts, proven by a document or by Yahoo's adjustment; ``value_per_share`` is then the sum. A repeat the table does not decide
+    (``prova`` pendente or yahoo_uma, absent, or repeated a different number of times) counts once and has ``repeat_pending`` true, to be read."""
+    raw = pl.DataFrame(records, infer_schema_length=None)
+    if installments is not None and "code" in raw.columns:
+        # B3 answers with the same list under each code of a company that changed ticker: a repeat is one inside the same code
+        raw = raw.with_columns(pl.int_range(pl.len()).over(["code"] + REPEAT_KEY).alias("_time")).unique(REPEAT_KEY + ["_time"], maintain_order=True)
+    raw = raw.select(REPEAT_KEY)
     unknown = sorted(set(raw["corporateAction"].unique().to_list()) - set(CASH_ACTIONS))
     if unknown:
         raise ValueError("Unknown cash action: " + ", ".join(map(str, unknown)))
@@ -75,8 +105,18 @@ def cash_events(records):
         (_number("valueCash") / pl.col("quotedPerShares").cast(pl.Float64)).alias("value_per_share"))
     if events["com_date"].null_count():
         raise ValueError("Cash event without a last com date")
-    return events.select("company_id", "share_type", "action", "com_date", "approved_on", "value_per_share", "quoted_per_shares",
-                         "source_repeats").sort("company_id", "share_type", "com_date", "action", "value_per_share")
+    columns = ["company_id", "share_type", "action", "com_date", "approved_on", "value_per_share", "quoted_per_shares", "source_repeats"]
+    if installments is not None:
+        table = installments.select(REPEAT_KEY + [pl.col("n").cast(pl.Int64), pl.col("conta").cast(pl.Int64), "prova"])
+        if table.filter(~pl.col("conta").is_between(1, pl.col("n"))).height:
+            raise ValueError("Installment count outside 1..n")
+        events = events.join(table, on=REPEAT_KEY, how="left", validate="m:1", nulls_equal=True)
+        decided = (pl.col("n") == pl.col("source_repeats")).fill_null(False) & (~pl.col("prova").is_in(REPEAT_UNREAD)).fill_null(False)
+        events = events.with_columns(pl.when(decided).then(pl.col("conta")).otherwise(1).alias("counted"),
+                                     ((pl.col("source_repeats") > 1) & ~decided).alias("repeat_pending"))
+        events = events.with_columns(pl.col("value_per_share") * pl.col("counted"))
+        columns += ["counted", "repeat_pending"]
+    return events.select(columns).sort("company_id", "share_type", "com_date", "action", "value_per_share")
 
 
 def stock_events(records):

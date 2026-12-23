@@ -655,11 +655,14 @@ def _causes_registry(causes: Optional[Path]) -> Optional[Path]:
 
 
 def run(base: Optional[Path] = None, panel: Optional[Path] = None, output: Optional[Path] = None, accounts: Optional[Path] = None,
-        controls: Optional[Path] = None, gaps: Optional[Path] = None, ff3_daily: Optional[Path] = None, causes: Optional[Path] = None) -> dict:
+        controls: Optional[Path] = None, gaps: Optional[Path] = None, ff3_daily: Optional[Path] = None, causes: Optional[Path] = None,
+        b3_events: Optional[Path] = None, yahoo_prices: Optional[Path] = None) -> dict:
     """Checks of a base and/or a panel delivery; with ``output``, writes qualidade.json and the case tables there.
 
     Also the controls of the stress batteries (``stress_controls``), with the causes of ``causes`` (by default the project's registry,
-    versionado/live/causas_controles_estresse.json, when it exists); qualidade.json records which registry was read and its sha256."""
+    versionado/live/causas_controles_estresse.json, when it exists); qualidade.json records which registry was read and its sha256.
+    ``b3_events`` (folder of a B3 events collection) and ``yahoo_prices`` (the ``prices`` of the formation) feed the ex-date control of the
+    base; without both it says it did not run."""
     if base is None and panel is None:
         raise ValueError("Informe a base, o painel ou os dois")
     result, tables = {"base": str(base) if base else None, "painel": str(panel) if panel else None, "checagens": {}}, {}
@@ -676,8 +679,12 @@ def run(base: Optional[Path] = None, panel: Optional[Path] = None, output: Optio
         tables.update({"painel_estresse_" + k: v for k, v in st.items()})
     if base is not None:
         checks, t = base_checks(Path(base), panel_frame, ff3_daily)
-        stress, st = stress_controls.base_checks(pl.read_parquet(Path(base) / "base_principal.parquet"), cause_list,
-                                                 stress_controls.read_extra_rows(base))
+        frame, dividends = pl.read_parquet(Path(base) / "base_principal.parquet"), None
+        if b3_events is not None and yahoo_prices is not None:
+            files = [Path(b3_events) / "eventos_dinheiro.parquet", Path(b3_events) / "emissores.parquet", Path(yahoo_prices)]
+            dividends = stress_controls.dividend_windows(frame, *(pl.read_parquet(p) for p in files))
+            result["insumos_proventos"] = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+        stress, st = stress_controls.base_checks(frame, cause_list, stress_controls.read_extra_rows(base), dividends)
         result["checagens"]["base"] = checks + stress
         tables.update({"base_" + k: v for k, v in t.items()})
         tables.update({"base_estresse_" + k: v for k, v in st.items()})
