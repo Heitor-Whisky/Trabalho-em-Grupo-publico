@@ -1143,6 +1143,34 @@ def test_e02_balanco_antigo_reapresentado_nao_condena_documento_novo(tmp_path, m
     assert triar(True, [itr, ("ITR", 1, "2024-09-30", "2024-11-14", 2e6), velho, ("ITR", 1, "2025-03-31", "2025-05-10", 5e8)])[1] == ok
 
 
+def test_e02_balanco_liquido_da_tesouraria(tmp_path, monkeypatch):
+    """Ensaio do PR 152 (chave BALANCO_LIQUIDO_DA_TESOURARIA; 006211 03/2015): as emitidas do balanço já vêm sem a tesouraria, e a soma dá as do último FRE entregue."""
+    D, S = date.fromisoformat, pl.String
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"BALANCO_LIQUIDO_DA_TESOURARIA": True})
+    sem_ev = pl.DataFrame(schema={"company_id": S, "especie": S, "data_ex": pl.Date, "razao": pl.Float64})
+
+    def corrigir(emitidas, tesouraria, fres=(("2015-04-23", 124973750.0),), ev=sem_ev, pub="2015-05-14"):
+        itr = pl.DataFrame({"company_id": ["006211"], "especie": ["ON"], "tipo_doc": ["ITR"], "doc_id": ["46925"], "versao": [1], "data_ref": [D("2015-03-31")], "data_pub": [D(pub)],
+                            "emitidas": [emitidas], "tesouraria": [tesouraria]})
+        fre = pl.DataFrame([{"company_id": "006211", "especie": "ON", "doc_id": str(i), "versao": 1, "data_ref": D(p), "data_pub": D(p), "emitidas": q} for i, (p, q) in enumerate(fres)])
+        pac._LIQUIDOS.clear()
+        r = pac.somar_tesouraria_do_liquido(itr, fre, ev)
+        assert r.drop("emitidas").equals(itr.drop("emitidas")) and len(pac._LIQUIDOS) == (r["emitidas"][0] != emitidas)
+        return r["emitidas"][0]
+
+    assert corrigir(121974000.0, 3000000.0) == 124974000.0
+    assert corrigir(124974000.0, 3000000.0) == 124974000.0                       # já traz as emitidas
+    assert corrigir(121970000.0, 3000000.0) == 121970000.0                       # a soma não fecha com o FRE
+    assert corrigir(124972000.0, 2000.0) == 124972000.0                          # tesouraria do tamanho do arredondamento
+    assert corrigir(124973339.0, 411.0) == 124973750.0 and corrigir(124973340.0, 412.0) == 124973340.0   # em unidades, a tolerância é de uma ação
+    assert corrigir(121974000.0, 3000000.0, pub="2015-04-22") == 121974000.0     # FRE ainda não entregue
+    assert corrigir(121974000.0, 3000000.0, fres=(("2014-01-02", 124973750.0),)) == 121974000.0          # FRE distante
+    assert corrigir(121974000.0, 3000000.0, fres=(("2015-04-23", 124973750.0), ("2015-06-01", 121973750.0))) == 121974000.0  # metade cancelada, metade mantida
+    assert corrigir(121974000.0, 3000000.0, fres=(("2015-04-23", 124973750.0), ("2015-06-01", 217566343.0))) == 124974000.0
+    ev = pl.DataFrame({"company_id": ["006211"], "especie": ["ON"], "data_ex": [D("2015-04-10")], "razao": [2.0]})
+    assert corrigir(121974000.0, 3000000.0, ev=ev) == 121974000.0
+
+
 def test_e02_distribuicao_quadro_adiantado_fica(tmp_path, monkeypatch):
     """Revisão do PR 128 (B2; 010960 FRE 57136): o quadro (2.529.419) já está na base do grupamento 0,02 com data ex em 01/06/2016, um dia depois da
     entrega, e a distribuição é a de antes (126,5 mi); o balanço levado até depois da data ex bate com o quadro, e a versão fica."""

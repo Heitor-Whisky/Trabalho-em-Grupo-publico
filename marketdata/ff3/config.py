@@ -105,6 +105,8 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "REAPRESENTACAO_ANTIGA_NAO_CONDENA": bool,
           # e02 (Dommo Energia, 023493 e 027740; Multilaser, 902123 e 026034): a companhia do ITR/DFP arquivado é a do índice da CVM, que liga os dois registros pelo CNPJ
           "COMPANHIA_PELO_INDICE": bool,
+          # e02 (006211, 010880, 021016 e outras): ITR/DFP com as emitidas já sem a tesouraria, provado pela soma igual à do último FRE: a tesouraria não sai duas vezes
+          "BALANCO_LIQUIDO_DA_TESOURARIA": bool,
           # e02 (002437 10/2026): os dados abertos só guardam a última versão do FRE de cada ano; a divisão das classes de PN vem também das versões do RAD
           "CLASSES_DAS_VERSOES_DO_RAD": bool,
           # e02 (004782): a divisão das classes sai de um quadro só do FRE (integralizado, emitido ou subscrito), sem o capital autorizado

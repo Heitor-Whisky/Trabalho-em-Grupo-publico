@@ -1413,6 +1413,45 @@ def escala(itr, fre, ev):
     return a.with_columns(pl.col("emitidas") * m, pl.col("tesouraria") * m).drop("_i", "_cum_a", "milhares_retro", "milhares_contemp", "pub_fre_retro").select(itr.columns + ["escala_corrigida_x1000", "escala_evidencia", "escala_decisoes_divergem"])
 
 
+_LIQUIDOS = []                       # registro dos balanços corrigidos por somar_tesouraria_do_liquido, na cadeia principal (acoes_docs_balanco_liquido)
+
+
+def somar_tesouraria_do_liquido(itr, fre, ev):
+    """marketdata (chave BALANCO_LIQUIDO_DA_TESOURARIA): há companhia que escreve no quadro do ITR/DFP, no lugar das ações emitidas, só as em circulação, e na linha
+    de baixo a tesouraria; descontada de novo, a tesouraria sai duas vezes. O último FRE da mesma companhia e espécie, já entregue na data do balanço, diz qual é o
+    caso: quando as emitidas do balanço mais a tesouraria dele dão as emitidas do FRE (até uma unidade da escala do documento), o quadro é líquido e vale a soma. Fica
+    como está o balanço com tesouraria de até duas unidades da escala (indistinguível do arredondamento), com evento de ações entre as duas datas, com FRE a mais de
+    JANELA_IMPOSSIVEL dias, ou cujo FRE seguinte repita as emitidas do balanço (a companhia cancelou parte da tesouraria, e a sobra é que coincidiu)."""
+    fr, evs = {}, {}
+    ref_ = pl.coalesce("ref_base_fre", "data_ref") if "ref_base_fre" in fre.columns else pl.col("data_ref")
+    for c, e, p, d, v, q, r in fre.filter(pl.col("emitidas") > 0).select("company_id", "especie", "data_pub", pl.col("doc_id").cast(pl.String), "versao", "emitidas", ref_.alias("_r")).iter_rows():
+        fr.setdefault((c, e), []).append((p, d, v, q, r))
+    for l_ in fr.values():
+        l_.sort(key=lambda x: (x[0], x[2], x[1]))
+    for c, e, d in ev.select("company_id", "especie", "data_ex").iter_rows():
+        evs.setdefault((c, e), []).append(d)
+    q = itr["emitidas"].to_list()
+    for i, r in enumerate(itr.select("company_id", "especie", "tipo_doc", pl.col("doc_id").cast(pl.String), "versao", "data_ref", "data_pub", "emitidas", "tesouraria").iter_rows(named=True)):
+        e_, t_, k = r["emitidas"], r["tesouraria"], (r["company_id"], r["especie"])
+        if r["tipo_doc"] not in ("ITR", "DFP") or not e_ or not t_ or e_ < 0 or t_ < 0 or k not in fr:
+            continue
+        u = 1000.0 if e_ % 1000 == 0 and t_ % 1000 == 0 else 1.0
+        antes = [x for x in fr[k] if x[0] <= r["data_pub"]]
+        if t_ <= 2 * u or not antes:
+            continue
+        p, doc, _v, qf, rf = antes[-1]
+        depois = next((x for x in fr[k] if x[0] > r["data_pub"]), None)
+        lo, hi = sorted((rf or p, r["data_ref"]))
+        if (abs(e_ + t_ - qf) > u or abs((r["data_ref"] - (rf or p)).days) > JANELA_IMPOSSIVEL or any(lo < d <= hi for d in evs.get(k, ()))
+                or (depois is not None and abs(depois[3] - e_) <= u)):
+            continue
+        q[i] = e_ + t_
+        if _CORTE_ATUAL is None:
+            _LIQUIDOS.append({**{c_: r[c_] for c_ in ("company_id", "especie", "tipo_doc", "doc_id", "versao", "data_ref", "data_pub")}, "emitidas_no_balanco": e_, "tesouraria": t_,
+                              "emitidas": e_ + t_, "fre_doc_id": doc, "fre_data_pub": p, "fre_emitidas": qf})
+    return itr.with_columns(pl.Series("emitidas", q, dtype=itr.schema["emitidas"]))
+
+
 def casos_escala(E, reg_arq, itr):
     """v2.13 (PLANO_V2_13.md, V2): casos da arbitragem de escala — (a) XML incluído cuja escala aplicada (regra contra o FRE) discorda da escala declarada no documento;
     (b) todo ITR/DFP de empresa com FRE de quantidade implausível (quantidades_implausiveis da versão anterior, mais as empresas nomeadas no plano: CEG e AMCE)."""
@@ -2909,6 +2948,8 @@ def cadeia(itr, fre, ev, led, reg_arq, qc, com_pn, itr_arb=None, desc_doc=None):
                                pl.when(sem).then(pl.lit("escala_declarada_no_documento")).otherwise(pl.col("escala_evidencia")).alias("escala_evidencia"))
     if itr_arb is not None:
         itr = itr_arb
+    if _cm_b2.BALANCO_LIQUIDO_DA_TESOURARIA:
+        itr = somar_tesouraria_do_liquido(itr, fre, ev)
     qc_ = qc.cast({k: itr.schema[k] for k in qc.columns}).with_columns(pl.lit(False).alias("escala_corrigida_x1000"), pl.lit("n.a. (documento em unidades)").alias("escala_evidencia"),
                                                                    pl.lit(False).alias("escala_decisoes_divergem"))
     itr = pl.concat([itr, qc_.select(itr.columns)], how="vertical_relaxed")
@@ -3199,6 +3240,10 @@ def main():
                 global _DES_PRINCIPAL
                 _DES_PRINCIPAL = (pl.DataFrame([{k: r_[k] for k in ("company_id", "tipo_doc", "doc_id", "versao")} for r_ in _DESMENTIDOS_D225]).unique()
                                   if _DESMENTIDOS_D225 else pl.DataFrame(schema={"company_id": pl.String, "tipo_doc": pl.String, "doc_id": pl.String, "versao": pl.Int64}))
+        if _cm.BALANCO_LIQUIDO_DA_TESOURARIA:                            # marketdata: balanços com as emitidas já sem a tesouraria
+            E.gravar(pl.DataFrame(_LIQUIDOS, infer_schema_length=None).sort("company_id", "doc_id", "versao", "especie") if _LIQUIDOS
+                     else pl.DataFrame(schema={"company_id": pl.String, "doc_id": pl.String, "especie": pl.String}), "acoes_docs_balanco_liquido")
+            print("balanços com as emitidas líquidas da tesouraria:", len(_LIQUIDOS), "linhas de documento e espécie")
         if _cm.VERSOES_RAD:
             E.gravar(_versoes_rad(E)[2], "acoes_docs_versoes_rad")
         if _cm.DISTRIBUICAO_NO_RAD:                                     # revisão do PR 128 (M1): versões do RAD tiradas pela distribuição, com a prova
