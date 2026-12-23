@@ -226,23 +226,29 @@ def _classes_do_bloco(bloco):
     return out
 
 
-def classes_do_capital_emitido(classes, capital, certos=None):
+def classes_do_capital_emitido(classes, capital, certos=None, autorizados=()):
     """marketdata (chave CLASSES_DO_CAPITAL_EMITIDO; 004782): o FRE repete as classes de PN em cada quadro do 17.1, e o e02 juntava todos e ficava com a maior quantidade de
     cada classe, muitas vezes a do capital autorizado (PNA 2.579.644 e PNB 20.871.668, contra 1.534.888 e 1.797.735 emitidas). Fica um quadro só por documento, o primeiro que
     traz classe de PN com quantidade: o da autorização mais recente e, na mesma data, integralizado, emitido, subscrito (009415: o subscrito de 2020, e não o integralizado de
     2014, que os FRE seguintes repetem). O documento que só as traz no autorizado sai. certos: {(companhia, doc_id): total de PN da leitura curada}; nesses, vem antes o quadro
-    cuja soma das classes é o total certo. Junta a coluna pn_total: o total certo, ou o do próprio quadro."""
+    cuja soma das classes é o total certo. autorizados: {(companhia, doc_id)} dos FRE só com o capital autorizado que outro documento confirmou como ações emitidas
+    (_confirmar_autorizados, cartão de 14/12/2026; 005991 FRE 4007): neles, e só neles, vale o quadro do autorizado, depois dos outros.
+    Junta a coluna pn_total: o total certo, ou o do próprio quadro."""
     ch = ["company_id", "ID_Documento", "ID_Capital_Social"]
     certos = pl.DataFrame([(c_, d_, float(q_)) for (c_, d_), q_ in sorted((certos or {}).items())], orient="row",
                           schema={"company_id": pl.String, "ID_Documento": pl.String, "_certo": pl.Float64})
+    aut = pl.DataFrame(sorted((c_, str(d_)) for c_, d_ in autorizados), orient="row", schema={"company_id": pl.String, "ID_Documento": pl.String})
+    prior = {**PRIOR, "Capital Autorizado": 3}
+    capital = pl.concat([capital.filter(pl.col("Tipo_Capital").is_in(list(PRIOR))),
+                         capital.filter(pl.col("Tipo_Capital") == "Capital Autorizado").join(aut, on=["company_id", "ID_Documento"], how="semi")])
     com_q = (classes.filter(pl.col("Tipo_Classe_Acao_Preferencial").str.starts_with("Preferencial"))
              .with_columns(pl.col("Quantidade_Acoes").cast(pl.Float64, strict=False).alias("_q")).filter(pl.col("_q") > 0)
              .group_by(*ch, "Tipo_Classe_Acao_Preferencial").agg(pl.col("_q").max()).group_by(ch).agg(pl.col("_q").sort().sum().alias("_soma")))
-    qd = (capital.filter(pl.col("Tipo_Capital").is_in(list(PRIOR))).join(com_q, on=ch, how="inner").join(certos, on=["company_id", "ID_Documento"], how="left")
-          .with_columns(pl.col("Tipo_Capital").replace_strict(PRIOR).alias("_p"), pl.col("Data_Autorizacao_Aprovacao").str.to_date(strict=False).alias("_a"),
-                        ((pl.col("_soma") / pl.col("_certo") - 1).abs() <= 0.005).fill_null(False).alias("_fecha"),
+    qd = (capital.join(com_q, on=ch, how="inner").join(certos, on=["company_id", "ID_Documento"], how="left")
+          .with_columns(pl.col("Tipo_Capital").replace_strict(prior).alias("_p"), pl.col("Data_Autorizacao_Aprovacao").str.to_date(strict=False).alias("_a"),
+                        (pl.col("Tipo_Capital") == "Capital Autorizado").alias("_aut"), ((pl.col("_soma") / pl.col("_certo") - 1).abs() <= 0.005).fill_null(False).alias("_fecha"),
                         pl.coalesce("_certo", pl.col("Quantidade_Acoes_Preferenciais").cast(pl.Float64, strict=False)).alias("pn_total"))
-          .sort("company_id", "ID_Documento", "_fecha", "_a", "_p", "ID_Capital_Social", descending=[False, False, True, True, False, False], nulls_last=True)
+          .sort("company_id", "ID_Documento", "_fecha", "_aut", "_a", "_p", "ID_Capital_Social", descending=[False, False, True, False, True, False, False], nulls_last=True)
           .unique(["company_id", "ID_Documento"], keep="first", maintain_order=True))
     return classes.join(qd.select(*ch, "pn_total"), on=ch, how="inner", maintain_order="left")
 
@@ -749,6 +755,7 @@ def _versoes_rad(E):
                 ca = _capital_fre_trecho(blobs, autorizado=True)
                 if ca is not None and ca["ON"] is not None:
                     autorizados.append((r, entrega, ca))
+                    cls_rad.append((r["company_id"], str(r["id_rad"]), int(r["versao"]), entrega, ca["quadros"], True))
                     continue
             if c is None or c["ON"] is None:
                 # v2.25 (revisão, item 3): só fica fora se conferido à mão (sem_quadro_conferidos.csv); senão a rodada para com a lista
@@ -772,7 +779,7 @@ def _versoes_rad(E):
                     ruins_rad.append({"company_id": r["company_id"], "ano_fre": r["ano_fre"], "ID_Documento": r["id_rad"], "Versao": str(r["versao"]), "entrega": entrega,
                                       "Quantidade_Total_Acoes": tot, "total_implicito": ti, "dif_log_distribuicao": math.log(tot / ti),
                                       "ON": c["ON"], "PN": c["PN"]})
-            cls_rad.append((r["company_id"], str(r["id_rad"]), int(r["versao"]), entrega, c["quadros"]))
+            cls_rad.append((r["company_id"], str(r["id_rad"]), int(r["versao"]), entrega, c["quadros"], False))
             for esp in ("ON", "PN"):
                 rf.append({"company_id": r["company_id"], "especie": esp, "tipo_doc": "FRE", "doc_id": r["id_rad"], "versao": int(r["versao"]), "data_ref": entrega,
                            "data_pub": entrega, "emitidas": c[esp], "tipo_capital": c["tipo_capital"], "ano_fre": int(r["ano_fre"]) if r["ano_fre"] else None,
@@ -3211,8 +3218,10 @@ def main():
             if _cm.LEITURAS_CURADAS is not None:                         # o total de PN que a cadeia adota no lugar do quadro lido
                 certos_ = {(r_["company_id"], str(r_["doc_id"])): float(r_["quantidade_certa"]) for r_ in E.ler_csv(_cm.LEITURAS_CURADAS, infer_schema_length=0).iter_rows(named=True)
                            if r_["especie"] == "PN" and float(r_["quantidade_certa"]) > 0}
+            # os FRE só com o autorizado que a cadeia usa, porque outro documento traz a mesma quantidade como emitida (tipo gravado por _confirmar_autorizados)
+            aut_ = {(c_, str(d_)) for c_, d_ in _versoes_rad(E)[0].filter(pl.col("tipo_capital") == "Capital Autorizado (confirmado)").select("company_id", "doc_id").iter_rows()}
             antes_ = cl.select("company_id", "ID_Documento").n_unique()
-            cl = classes_do_capital_emitido(cl, E.ler_v2("fre_capital"), certos_)
+            cl = classes_do_capital_emitido(cl, E.ler_v2("fre_capital"), certos_, aut_)
             print("classes de PN: documentos dos dados abertos com quadro de capital emitido:", cl.select("company_id", "ID_Documento").n_unique(), "de", antes_)
         cl = cl.with_columns(pl.col("data_entrega").str.to_date(strict=False).alias("data_pub"), pl.col("Quantidade_Acoes").cast(pl.Float64, strict=False).alias("q"), pl.col("Tipo_Classe_Acao_Preferencial").str.extract(r"Classe (\w+)").alias("letra"))
         cl = cl.filter(pl.col("Tipo_Classe_Acao_Preferencial").str.starts_with("Preferencial"), pl.col("q") > 0).with_columns((pl.lit("PN") + pl.col("letra")).alias("classe"))
@@ -3230,7 +3239,8 @@ def main():
                 ab_.setdefault((c_, str(d_), int(v_), p_), {})[k_] = q_
             ac_, reg_cl, saem_ = classes_das_versoes_do_rad(
                 [(*k_, totais_.get(k_[:2]), cls_) for k_, cls_ in ab_.items()],
-                [(c_, d_, v_, p_, *quadro_das_classes(qs_, certos_.get((c_, d_)))) for (c_, d_, v_, p_, qs_) in _RAD_CACHE.get("classes") or []], fora_, set(certos_))
+                [(c_, d_, v_, p_, *quadro_das_classes(qs_, certos_.get((c_, d_)))) for (c_, d_, v_, p_, qs_, so_aut_) in _RAD_CACHE.get("classes") or []
+                 if not so_aut_ or (c_, d_) in aut_], fora_, set(certos_))
             cl = cl.filter(~pl.struct("company_id", "doc_id").map_elements(lambda x_: (x_["company_id"], str(x_["doc_id"])) in saem_, return_dtype=pl.Boolean))
             n_ab = cl.height
             cl = pl.concat([cl, pl.DataFrame(ac_, orient="row", schema={"company_id": pl.String, "doc_id": pl.String, "versao": pl.Int64, "data_pub": pl.Date, "classe": pl.String,

@@ -783,6 +783,9 @@ def test_classes_do_capital_emitido(tmp_path, monkeypatch):
     # leitura curada: vale o quadro cuja soma das classes é o total certo; se nenhum fecha, o de sempre
     out = m.classes_do_capital_emitido(cls, cap, {("A", "1"): 9, ("B", "2"): 70})
     assert sorted(out.select("company_id", "ID_Capital_Social", "pn_total").rows()) == [("A", "13", 9.0), ("B", "21", 70.0), ("D", "41", 20.0)]
+    # o autorizado que outro documento confirmou como emitido (005991 FRE 4007) vale, mas só no FRE sem outro quadro com classe
+    out = m.classes_do_capital_emitido(cls, cap, None, {("C", "3"), ("A", "1")})
+    assert sorted(out.select("company_id", "ID_Capital_Social").unique().rows()) == [("A", "12"), ("B", "21"), ("C", "30"), ("D", "41")]
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8"))["regras"] for v in ("25", "24"))
     assert v25["CLASSES_DO_CAPITAL_EMITIDO"] is True and v24["CLASSES_DO_CAPITAL_EMITIDO"] is False
 
