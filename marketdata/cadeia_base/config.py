@@ -77,6 +77,8 @@ class Cadeia:
         self.LIVE_CAPITALIZATION = (*(path(p) for p in fs["live_capitalization"]), self.AUDIT_LOG, self.CAP_LOG)
         self.CORRECTIONS_NAME = r.get("nome_correcoes", f"correcoes_valor_{self.LABEL}.csv")
         self.CORRECOES_V17 = r.get("correcoes_v17", "so_sobre_valor_corrigido")
+        # as correções documentadas que esta base acrescenta às que herda (versionado/live/correcoes_valor); sem a chave, só as herdadas
+        self.NEW_CORRECTIONS = path(r["correcoes_novas"]) if r.get("correcoes_novas") else None
         self.NEW_DOCS_CAUSE = f"{self.LABEL}: documentos novos ou reapresentados da companhia"
         self.EXPECTED_SAMPLE = dict(r["amostra_principal_esperada"])
         self.RULE_ID = r["regra_da_trava"]

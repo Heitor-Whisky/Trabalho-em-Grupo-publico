@@ -24,9 +24,9 @@ O programa só aceita a causa quando controle, companhia, data e valor batem. O 
 - **`valores_a_corrigir.csv` (14).** Treze são erro sem regra que os corrija, e um (Iochpe, 2020-12) ficou sem prova.
   - Caixa só com o dinheiro em banco (5): a companhia lançou fundos e CDB de liquidez imediata em 1.01.02. A Sinqia de 2020-12 está na base com R$ 998 mil, e o certo é R$ 321.063 mil.
   - Conta-mãe da dívida zerada ou menor que as filhas (4), na CESP e na Mosaico.
-  - Dívida só na nota (3, por curadoria): Pomifrutas, Tecblu e Blue Tech. A Blue Tech está na base.
+  - Dívida só na nota (3, por curadoria): Pomifrutas, Tecblu e Blue Tech. A Blue Tech está na base. **Corrigidas para a próxima base**, com a Auren, em [versionado/live/correcoes_valor](../../live/correcoes_valor/LEIA_ME.md).
   - Componente de longo prazo repetido, na Auren (1).
 - **`proventos_errados_no_yahoo.csv` (11).** Em sete falta um provento no Yahoo, em três há provento a mais, e na POMO3 de 2014-09 as duas coisas. A maior é a OIBR3 de 2012-06, com 3,1% do preço.
-- **`quedas_sem_conferencia.csv` (109).** 107 não têm cotação no repositório: a COTAHIST à vista completa está só no computador. As outras duas são a BHIA3 de 2023-06, em que a base diz −66,97% e a B3 −71,10%, e a BRPR3 de 2023-09, saída por OPA.
+- **`quedas_sem_conferencia.csv` (109).** 107 não têm cotação no repositório: a COTAHIST à vista completa está só no computador. As outras duas são a BHIA3 de 2023-06, em que a base diz −66,97% e a B3 −71,10% (**o certo é −71,10%:** o Yahoo multiplica os preços até 01/09/2023 por 21,873 e os seguintes por 25, um corte de 12,5% sem evento na B3; a regra "B3 quando a série for completa" corrige a janela na base nova), e a BRPR3 de 2023-09, saída por OPA.
 
 A leitura foi feita na nuvem em 23/12/2026, com 30 documentos do RAD, a COTAHIST versionada, o `precos_yahoo_v12_20261017` (com o instantâneo de 26/11, o controle de proventos soma 107 casos `sem_serie_yahoo`) e as coletas de eventos da B3 de 02/10 e de 26/11/2026.

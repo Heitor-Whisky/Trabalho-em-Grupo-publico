@@ -3,6 +3,7 @@ rodadas do painel, a base anterior feita pelo motor. Confere as ligações entre
 rodada no PC exercitava (decisão do pesquisador de 12/12/2026: a cadeia numa amostra pequena no CI). As particularidades dos dados reais ficam com a
 prova por sha256 no PC (versionado/audits/cadeia_base_20261212)."""
 import argparse
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -13,7 +14,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cadeia_sintetica as mundo  # noqa: E402
 
-from marketdata.cadeia_base import cli, comum, insumos, preflight  # noqa: E402
+from marketdata.cadeia_base import base, cli, comum, insumos, preflight  # noqa: E402
 from marketdata.cadeia_base.config import load  # noqa: E402
 from marketdata.services import estimation_preparation, formation_panel  # noqa: E402
 
@@ -117,3 +118,69 @@ def test_a_stage_that_reads_an_undeclared_file_stops(world, monkeypatch):
     with pytest.raises(SystemExit, match="fora dos insumos declarados"):
         run(STEPS[1:2])
     assert [b.split(":")[0] for b in insumos.vigia_limpa(c, ["celulas-painel"])] == ["celulas-painel"]
+
+
+def new_corrections(root, rows) -> None:
+    """A tabela das correções novas (as colunas de versionado/live/correcoes_valor) e a chave na configuração da cadeia."""
+    path = root / "data/research/correcoes/novas.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pl.DataFrame([dict(company_id=c, reference_date=d, variable=v, action="documented_value", reason="valor da nota explicativa", evidence="ITR sintético, nota 1",
+                       valor_original=old, new_value=new) for c, d, v, old, new in rows]).write_csv(path)
+    raw = json.loads((root / CONFIG).read_text("utf8"))
+    mundo.write_json(root / CONFIG, raw | {"correcoes_novas": path.relative_to(root).as_posix()})
+
+
+def test_a_documented_correction_enters_the_base_with_its_own_cause(world):
+    """A correção nova muda só a célula dela na base (e a razão que a usa), com causa na trava; a que o painel já traz certa é dispensada."""
+    old = pl.read_parquet(load(CONFIG).OLD_BASE / "base_principal.parquet")
+    panel = pl.read_parquet(load(CONFIG).PANEL).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+    row = old.row(old.height // 2, named=True)
+    company, day = row["company_id"], str(row["reference_date"])[:10]
+    cell = panel.filter((pl.col("company_id") == company) & (pl.col("reference_date") == day))
+    cash, assets = cell["cash"][0], cell["assets"][0]
+    new_corrections(world, [(company, day, "cash", cash, cash * 1.5), (company, day, "assets", assets * 2, assets)])
+    assert run(STEPS) == 0
+    c = load(CONFIG)
+    summary = json.loads((c.O / "base/configuracao.json").read_text("utf8"))["correcoes_novas"]
+    assert summary["acrescentadas"] == 1 and summary["dispensadas"] == [[company, day, "assets"]]
+    new = pl.read_parquet(c.NEW_BASE / "base_principal.parquet")
+    j = old.join(new, on=comum.KEY, suffix="_b")
+    changed = j.filter(pl.col("cash_assets_pct").ne_missing(pl.col("cash_assets_pct_b")))
+    assert changed.select("company_id").rows() == [(company,)] and changed["cash_assets_pct_b"][0] == pytest.approx(cash * 150 / assets)
+    lock = json.loads((c.O / "trava_aceitar_com_motivos_proprios.json").read_text("utf8"))
+    assert lock["tudo_ok"] and "correcoes_novas" in lock["celulas_por_causa"]
+
+
+def test_a_correction_over_another_value_stops_the_chain(world):
+    """O painel com um terceiro valor (nem o errado citado, nem o certo) para a cadeia: o documento tem de ser lido de novo."""
+    row = pl.read_parquet(load(CONFIG).OLD_BASE / "base_principal.parquet").row(0, named=True)
+    new_corrections(world, [(row["company_id"], str(row["reference_date"])[:10], "cash", -1.0, -2.0)])
+    with pytest.raises(SystemExit, match="não traz o valor que a correção nova cita"):
+        run(STEPS, until="configurar-base")
+
+
+def test_new_corrections_never_repeat_an_inherited_one():
+    panel = pl.DataFrame({"company_id": ["A"], "reference_date": ["2020-03-31"], "cash": [0.0]})
+    new = pl.DataFrame({"company_id": ["A"], "reference_date": ["2020-03-31"], "variable": ["cash"], "action": ["documented_value"], "reason": ["r"], "evidence": ["e"],
+                        "valor_original": ["0"], "new_value": ["5"]})
+    kept, added, spared = base.add_corrections(new.head(0), new, panel)
+    assert added.height == kept.height == 1 and not spared.height
+    for inherited, table in ((new, new), (new.head(0), pl.concat([new, new]))):
+        with pytest.raises(SystemExit, match="repetida, ou de célula que a base anterior já corrige"):
+            base.add_corrections(inherited, table, panel)
+    with pytest.raises(SystemExit, match="só com action"):
+        base.add_corrections(new.head(0), new.with_columns(pl.lit("na").alias("action")), panel)
+
+
+def test_the_documented_table_comes_from_the_v17_panel():
+    """A tabela versionada é a que o programa monta do painel da formação da v17, e cada linha ainda acha lá o valor errado."""
+    folder = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("montar_correcoes_notas", folder / "versionado/audits/causas_estresse_20261223/montar_correcoes_notas.py")
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    panel = pl.read_parquet(folder / script.PANEL)
+    text = (folder / script.OUT).read_text("utf8")
+    assert script.table(panel).write_csv() == text
+    table = pl.read_csv(folder / script.OUT, infer_schema_length=0)
+    kept, added, spared = base.add_corrections(table.head(0), table, panel)
+    assert added.height == 50 and not spared.height

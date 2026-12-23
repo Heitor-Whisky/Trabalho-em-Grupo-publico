@@ -28,6 +28,7 @@ FORMATION_FILES = {"panel": PANEL_TABLE, "returns": "retornos_formacao.parquet",
 LAYER_FILES = {"lineage": "metadados.parquet", "scope_equivalence": "equivalencia_escopo_b3.csv", "row_flags": "marcas.csv"}
 LAYER_OUTPUTS = ("metadados.parquet", "revisoes_conhecidas_por_linha.csv", "equivalencia_escopo_b3.csv", "equivalencia_escopo_b3_teste.csv", "marcas.csv")
 REMOVED_CORRECTIONS = "correcoes_valor_retiradas.csv"
+ADDED_CORRECTIONS = "correcoes_valor_acrescentadas.csv"
 # as marcas que um passo próprio acrescenta (retornos.MARK): não saem das fontes curadas, e a cadeia seguinte as leva da base anterior
 CARRIED_MARKS = ("retorno_yahoo_sem_serie_b3",)
 START = "partida.json"
