@@ -1,0 +1,90 @@
+"""Caixa pela DFC e dívida pela soma das contas, com prova do próprio documento (marketdata/analytics/balance_evidence.py)."""
+from decimal import Decimal
+
+import pytest
+
+from marketdata.analytics import balance_evidence
+from marketdata.analytics.advanced_indicators import AdvancedIndicators
+from marketdata.analytics.knowledge_quarters import KnowledgeQuarters
+from marketdata.services.advanced_research import balance_evidence as projected
+from test_knowledge_quarters import docs, row
+
+END = "2023-12-31"
+POLICY = {"enabled": True, "version": "t", "source": "t", "tolerance": "2000"}
+
+
+def line(statement, code, value, name="x", **kw):
+    return row(END, "2023-01-01" if statement.startswith("DFC") else None, value, statement_type=statement, account_code=code, account_name=name, canonical_id=f"{statement}|{code}|{kw.get('document_key', '')}", **kw)
+
+
+def stocks(lines, **policies):
+    rows = [line("BPA", "1.01.01", 1_000_000, "caixa"), line("BPP", "2.01.04", 0, "emprestimos"), line("BPP", "2.02.01", 0, "emprestimos")]
+    codes = {r["account_code"] for r in lines}
+    rows = [r for r in rows if r["account_code"] not in codes] + lines
+    component = lambda statement, code, name: dict(kind="stock", statements=[statement], names=[name], code=code, source="s", nonnegative=True)
+    names = {"cash": ("BPA", "1.01.01", "caixa"), "debt_short": ("BPP", "2.01.04", "emprestimos"), "debt_long": ("BPP", "2.02.01", "emprestimos"),
+             "lease_inside_short": ("BPP", "2.01.04.03", "arrendamento"), "lease_inside_long": ("BPP", "2.02.01.03", "arrendamento"), "equity": ("BPP", "2.03", "pl"),
+             "loans_short": ("BPP", "2.01.04.01", "e"), "loans_long": ("BPP", "2.02.01.01", "e"), "debentures_short": ("BPP", "2.01.04.02", "d"),
+             "debentures_long": ("BPP", "2.02.01.02", "d"), "lease_outside": ("BPP", "2.02.02.09", "a")}
+    dictionary = dict(components={k: component(*v) for k, v in names.items()}, principal_debt_variant="without_leases", restricted_cash_words=["restrito"], **policies)
+    return AdvancedIndicators(KnowledgeQuarters(rows, docs(rows), docs(rows)[0]), dictionary).stocks(END)
+
+
+def cash(lines, on=True):
+    return stocks(lines, **({"cash_from_cash_flow": POLICY} if on else {}))["cash"]
+
+
+def test_o_caixa_da_dfc_entra_so_quando_as_aplicacoes_explicam_a_diferenca():
+    whole = [line("DFC_MI", "6.05.02", 321_000_000), line("BPA", "1.01.02", 320_000_000)]
+    out = cash(whole)
+    assert out.value == 321_000_000 and out.formula == balance_evidence.CASH and out.calculation["balance_value"] == "1000000"
+    assert {"DFC_MI|6.05.02|", "BPA|1.01.02|", "BPA|1.01.01|"} == out.origins
+    assert cash(whole, on=False).value == 1_000_000  # desligada, a leitura de antes
+    parts = [line("DFC_MD", "6.05.02", 6_000_000), line("BPA", "1.01.02", 9_000_000), line("BPA", "1.01.02.01", 5_000_000), line("BPA", "1.01.02.02", 4_000_000)]
+    assert cash(parts).calculation["investment_lines"] == ["1.01.02.01"]
+
+
+@pytest.mark.parametrize("final, investments", [
+    (8_000_000, 5_000_000),  # não cabe: caixa restrito ou de operação à venda
+    (4_000_000, 5_000_000),  # cabe e não fecha
+    (400_000, 5_000_000),  # menor: conta garantida
+    (1_001_000, 1_000),  # arredondamento
+])
+def test_sem_prova_fica_o_caixa_do_balanco(final, investments):
+    assert cash([line("DFC_MI", "6.05.02", final), line("BPA", "1.01.02", investments)]).value == 1_000_000
+
+
+def test_a_conta_e_a_filha_dela_nao_se_somam_e_dois_saldos_da_dfc_nao_provam():
+    nested = [line("DFC_MI", "6.05.02", 7_000_000), line("BPA", "1.01.02", 9_000_000), line("BPA", "1.01.02.01", 3_000_000), line("BPA", "1.01.02.01.01", 3_000_000)]
+    assert cash(nested).value == 1_000_000
+    two = [line("DFC_MI", "6.05.02", 6_000_000), line("DFC_MD", "6.05.02", 7_000_000), line("BPA", "1.01.02", 5_000_000)]
+    assert cash(two).value == 1_000_000
+
+
+def debt(lines):
+    return stocks(lines, debt_from_children=POLICY)
+
+
+def test_a_mae_zerada_le_as_contas_de_baixo_quando_o_passivo_so_fecha_com_elas():
+    lines = [line("BPP", "2.02", 9_000_000), line("BPP", "2.02.01.01", 0, "e"), line("BPP", "2.02.01.01.01", 1_000_000), line("BPP", "2.02.01.02", 4_000_000, "d"),
+             line("BPP", "2.02.01.03", 0, "arrendamento"), line("BPP", "2.02.01.03.01", 2_000_000), line("BPP", "2.02.02", 0), line("BPP", "2.02.02.01", 2_000_000)]
+    out = debt(lines)
+    assert [out[k].value for k in ("debt_long", "loans_long", "debentures_long", "lease_inside_long")] == [7_000_000, 1_000_000, 4_000_000, 2_000_000]
+    assert out["debt_short"].value == 0  # sem conta de baixo, o zero fica
+    assert stocks(lines)["debt_long"].value == 0
+    open_section = [r if r["account_code"] != "2.02" else line("BPP", "2.02", 9_500_000) for r in lines]
+    assert debt(open_section)["debt_long"].value == 0  # o passivo não fecha
+    without = [r if r["account_code"] != "2.02" else line("BPP", "2.02", 2_000_000) for r in lines]
+    assert debt(without)["debt_long"].value == 0  # fecha sem elas: o zero é de verdade
+
+
+def test_a_mae_preenchida_vale_mesmo_com_filha_diferente():
+    lines = [line("BPP", "2.02", 5_000_000), line("BPP", "2.02.01", 5_000_000, "emprestimos"), line("BPP", "2.02.01.01", 5_000_000, "e"), line("BPP", "2.02.01.02", 3_000_000, "d")]
+    assert debt(lines)["debt_long"].value == 5_000_000
+
+
+def test_o_cache_leva_as_contas_da_prova_so_com_a_chave():
+    assert projected is balance_evidence and balance_evidence.projection({}) == []
+    both = {"cash_from_cash_flow": POLICY, "debt_from_children": POLICY}
+    assert {p for _, p in balance_evidence.projection(both)} == {"6.05.02", "1.01.02", "2.01", "2.02"}
+    assert Decimal(POLICY["tolerance"]) == 2000

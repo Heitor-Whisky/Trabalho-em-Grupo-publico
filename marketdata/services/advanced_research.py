@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import polars as pl
+from marketdata.analytics import balance_evidence
 from marketdata.analytics.account_labels import normalized_label, normalized_label_expression, enabled, scope_account_names
 from marketdata.analytics.advanced_indicators import AdvancedIndicators
 from marketdata.analytics.knowledge_quarters import KnowledgeQuarters
@@ -72,6 +73,10 @@ class AdvancedResearch(QuarterlyResearch):
                 for probe in absence_probes(self.dictionary):
                     predicate |= (pl.col('statement_type').is_in(probe['statements']) & pl.col('account_code').str.starts_with(probe['prefix'])
                         & normalized_label_expression(pl.col('account_name'),'nfd_lower_accent_whitespace_v2').str.contains(probe['pattern']))
+                # Opt-in balance readings (balance_evidence) prove themselves on other lines of the same document.
+                for statements,prefix in balance_evidence.projection(self.dictionary):
+                    code=pl.col('account_code')
+                    predicate |= pl.col('statement_type').is_in(list(statements)) & ((code==prefix) | code.str.starts_with(prefix+'.'))
                 pieces.append(s.filter(predicate & pl.col('equity_column').fill_null('').eq('')).with_columns(document_key_expr()).collect())
                 print('Componentes',path.name,flush=True)
             save_table(cache,pl.concat(pieces).unique('canonical_id'))

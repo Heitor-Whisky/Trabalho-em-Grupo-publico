@@ -1,0 +1,110 @@
+"""Duas leituras do balanço corrigidas por prova do próprio documento, cada uma por uma chave do dicionário e desligada sem ela.
+
+- ``cash_from_cash_flow``: o caixa 1.01.01 passa ao saldo final da DFC (6.05.02) quando este é maior e a diferença é a linha de aplicações 1.01.02 inteira ou
+  até três subcontas dela: são equivalentes de caixa que a companhia lançou em outra linha. Fora disso (caixa restrito, operação à venda, conta garantida) fica
+  o do balanço.
+- ``debt_from_children``: a conta-mãe da dívida (2.01.04 ou 2.02.01) que vem zerada passa à soma das contas abaixo dela, descendo até a primeira preenchida,
+  quando o total do passivo do prazo (2.01 ou 2.02) só fecha com ela. As parcelas da dívida (empréstimos, debêntures, arrendamento) seguem a mesma leitura.
+
+Tudo sai do documento e da data que deram a célula: nada posterior entra. Medição: versionado/audits/caixa_divida_20261223.
+"""
+from decimal import Decimal
+from itertools import combinations
+
+CASH, DEBT = "cash_from_cash_flow", "debt_from_children"
+CASH_FLOW, FINAL_BALANCE, INVESTMENTS = ("DFC_MD", "DFC_MI"), "6.05.02", "1.01.02"
+MAX_LINES, MAX_SUM = 24, 3
+DEBT_PARTS = ("debt", "loans", "debentures", "lease_inside")
+
+
+def enabled(dictionary, key):
+    return bool((dictionary.get(key) or {}).get("enabled"))
+
+
+def projection(dictionary):
+    """[(statements, prefix)] of the lines the enabled readings need, for the cache of candidate accounts."""
+    out = [(CASH_FLOW, FINAL_BALANCE), (("BPA",), INVESTMENTS)] if enabled(dictionary, CASH) else []
+    return out + ([(("BPP",), "2.01"), (("BPP",), "2.02")] if enabled(dictionary, DEBT) else [])
+
+
+def document_lines(engine, cell, statements, prefix):
+    """{account code: row} of the document and end date that supply ``cell``; None when they are not one, or when a code has two values."""
+    history = getattr(engine, "history_by_origin", None) or {r["canonical_id"]: r for r in engine.rows}
+    if not cell.origins or any(o not in history for o in cell.origins):
+        return None
+    source = {(history[o]["document_key"], history[o]["end_date"]) for o in cell.origins}
+    if len(source) != 1:
+        return None
+    lines = {}
+    for r in history.values():
+        code = r["account_code"]
+        if (r["document_key"], r["end_date"]) in source and r["statement_type"] in statements and (code == prefix or code.startswith(prefix + ".")) and r["analytic_value"] is not None:
+            if code in lines and lines[code]["analytic_value"] != r["analytic_value"]:
+                return None
+            lines[code] = r
+    return lines
+
+
+def _with(cell, value, rows, formula, policy, **evidence):
+    from marketdata.analytics.knowledge_quarters import Cell
+
+    return Cell(value, set(), cell.origins | {r["canonical_id"] for r in rows}, set(cell.signatures), formula,
+                {"method": formula, "version": policy["version"], "source": policy["source"], "balance_value": str(cell.value), "inputs": [cell.calculation], **evidence})
+
+
+def cash_from_cash_flow(engine, cell, policy):
+    """``cell`` (1.01.01), or the final balance of the cash-flow statement when the short-term investments of the balance sheet explain the difference."""
+    if cell.value is None:
+        return cell
+    final, investments = document_lines(engine, cell, CASH_FLOW, FINAL_BALANCE), document_lines(engine, cell, ("BPA",), INVESTMENTS)
+    if not final or FINAL_BALANCE not in final or not investments:
+        return cell
+    total, limit = final[FINAL_BALANCE], Decimal(str(policy["tolerance"]))
+    difference = total["analytic_value"] - cell.value
+    if difference <= limit:
+        return cell
+    whole = investments.get(INVESTMENTS)
+    parts = [(whole,)] if whole and abs(whole["analytic_value"] - difference) <= limit else []
+    lines = [r for code, r in sorted(investments.items()) if code != INVESTMENTS and r["analytic_value"] > 0]
+    if not parts and len(lines) <= MAX_LINES:
+        disjoint = lambda rows: not any(b["account_code"].startswith(a["account_code"] + ".") for a in rows for b in rows)
+        parts = [rows for n in range(1, MAX_SUM + 1) for rows in combinations(lines, n) if abs(sum(r["analytic_value"] for r in rows) - difference) <= limit and disjoint(rows)]
+    if not parts:
+        return cell
+    return _with(cell, total["analytic_value"], [total, *parts[0]], CASH, policy, investment_lines=[r["account_code"] for r in parts[0]])
+
+
+def debt_from_children(engine, cell, code, policy):
+    """``cell`` (account ``code`` of the financial debt), or the sum of the lines below it when the debt parent came zeroed and the section only closes with them."""
+    if cell.value is None or cell.value != 0:
+        return cell
+    parent, section = ".".join(code.split(".")[:3]), code[:4]
+    lines = document_lines(engine, cell, ("BPP",), section)
+    if not lines or parent not in lines or section not in lines or lines[parent]["analytic_value"] != 0:
+        return cell
+
+    def filled(key):
+        """(value, rows): the line itself, or the sum of its children when it is zero."""
+        own = lines[key]
+        if own["analytic_value"] != 0:
+            return own["analytic_value"], [own]
+        below = [filled(c) for c in lines if c.startswith(key + ".") and c.count(".") == key.count(".") + 1]
+        return sum((v for v, _ in below), Decimal(0)), [r for _, rows in below for r in rows]
+
+    limit, total = Decimal(str(policy["tolerance"])), lines[section]["analytic_value"]
+    accounts = sum((filled(c)[0] for c in lines if c.count(".") == 2), Decimal(0))
+    missing, (value, rows) = filled(parent)[0], filled(code) if code in lines else (Decimal(0), [])
+    if value <= 0 or abs(accounts - total) > limit or abs(accounts - missing - total) <= limit:
+        return cell
+    return _with(cell, value, rows, DEBT, policy, children=[r["account_code"] for r in rows], section_total=str(total))
+
+
+def apply(engine, dictionary, rules, cells):
+    """The balance cells of ``AdvancedIndicators.stocks`` with the readings the dictionary turns on."""
+    if enabled(dictionary, CASH):
+        cells["cash"] = cash_from_cash_flow(engine, cells["cash"], dictionary[CASH])
+    if enabled(dictionary, DEBT):
+        for name in [f"{part}_{term}" for part in DEBT_PARTS for term in ("short", "long")]:
+            if name in cells:
+                cells[name] = debt_from_children(engine, cells[name], rules[name]["code"], dictionary[DEBT])
+    return cells
