@@ -1,0 +1,50 @@
+company_id,ticker,data_com,razao,provento_por_acao,peso_pontos,base,evidencia
+BR_CVM_000094,PATI3,2012-05-28,1.01160031,0.308088,0.03,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_002453,CMIG3,2010-04-29,1.1,1.500859536,0.61,antiga,"FRE 8283, quadro 3.5: R$ 406791000.00 pagos em 2010-06-29 e 2010-06-30, ou 271038688 ações; 271154243 antes do evento e 298269668 depois"
+BR_CVM_002453,CMIG3,2012-04-27,1.25,1.897076838,1.12,antiga,"FRE 27076, quadro 3.5: R$ 565884000.00 pagos em 2012-06-30 e 2012-12-30, ou 298292609 ações; 298269668 antes do evento e 372837085 depois"
+BR_CVM_002453,CMIG3,2013-04-30,1.12854843,1.428605476,0.73,antiga,"FRE 38458, quadro 3.5: R$ 532410034.00 pagos em 2013-06-30 e 2013-12-30, ou 372678142 ações; 372837085 antes do evento e 420764708 depois"
+BR_CVM_002453,CMIG3,2020-07-31,1.04113103,0.2497483385,0.08,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_002453,CMIG3,2021-04-30,1.114969,0.61169613494,0.42,antiga,"FRE 115710, quadro 3.5: R$ 310544000.00 pagos em 2021-06-30 e 2021-12-31, ou 507676904 ações; 507670289 antes do evento e 566036634 depois"
+BR_CVM_002453,CMIG3,2022-04-29,1.3,0.59741792736,0.94,antiga,"FRE 125990, quadro 3.5: R$ 328801000.00 pagos em 2022-06-30, ou 550370160 ações; 566036634 antes do evento e 735847624 depois"
+BR_CVM_002453,CMIG4,2010-04-29,1.1,1.500859536,0.48,antiga,"FRE 8283, quadro 3.5: R$ 523911000.00 pagos em 2010-06-29 e 2010-12-30, ou 349073972 ações; 349222649 antes do evento e 384144914 depois"
+BR_CVM_002453,CMIG4,2012-04-27,1.25,1.897076838,0.98,antiga,"FRE 27076, quadro 3.5: R$ 728157000.00 pagos em 2012-06-30 e 2012-12-31, ou 383831053 ações; 384144914 antes do evento e 480181142 depois"
+BR_CVM_002453,CMIG4,2013-04-30,1.12854843,1.428605476,0.72,sem prova,montantes que servem às duas bases
+BR_CVM_002453,CMIG4,2020-07-31,1.04113103,0.2497483385,0.09,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_002453,CMIG4,2021-04-30,1.114969,0.61169613494,0.51,antiga,"FRE 115710, quadro 3.5: R$ 618114000.00 pagos em 2021-06-30 e 2021-12-31, ou 1010491917 ações; 1011082312 antes do evento e 1127325434 depois"
+BR_CVM_002453,CMIG4,2022-04-29,1.3,0.59741792736,1.22,antiga,"FRE 125990, quadro 3.5: R$ 654467000.00 pagos em 2022-06-30, ou 1095492736 ações; 1127325434 antes do evento e 1465523064 depois"
+BR_CVM_004057,CRUZ3,2011-03-18,5.0,2.505683,11.39,antiga,"FRE 35484, quadro 3.5: R$ 749137609.42 pagos em 2011-03-29, ou 298975413 ações; 305690100 antes do evento e 1528450500 depois"
+BR_CVM_004669,RIAA3,2019-04-30,8.0,0.3312,1.61,antiga,"FRE 94423, quadro 3.5: R$ 20663760.00 pagos em 2019-05-10, ou 62390580 ações; 62400000 antes do evento e 499200000 depois"
+BR_CVM_005312,MNDL3,2011-05-27,6.0,0.043198333289999995,6.55,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_005312,MNDL4,2011-05-27,6.0,0.043198333289999995,5.4,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_006173,TASA3,2010-05-05,1.2,0.002,0.01,antiga,"FRE 18439, quadro 3.5: R$ 71000.00 pagos em 2010-05-07, ou 35500000 ações; 35620600 antes do evento e 42744720 depois"
+BR_CVM_006173,TASA3,2011-04-29,1.1,0.002,0.0,antiga,"FRE 18439, quadro 3.5: R$ 85489.00 pagos em 2011-05-13, ou 42744500 ações; 42744720 antes do evento e 47019192 depois"
+BR_CVM_006173,TASA4,2010-04-30,1.2,0.002,0.01,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_006173,TASA4,2011-04-29,1.1,0.002,0.0,antiga,"FRE 18439, quadro 3.5: R$ 170979.00 pagos em 2011-05-13, ou 85489500 ações; 85489440 antes do evento e 94038384 depois"
+BR_CVM_008192,LUXM3,2015-04-29,2.0,3.1511899999999997,6.56,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_008192,LUXM4,2015-05-04,2.0,1.29821,6.88,antiga,"FRE 64944, quadro 3.5: R$ 1254074.46 pagos em 2015-12-15, ou 966003 ações; 966000 antes do evento e 1932000 depois"
+BR_CVM_008192,LUXM4,2023-04-27,4.0,0.59453,2.23,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_010960,SPRI5,2011-04-29,10.0,0.493808,49.94,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_011070,SGAS3,2015-09-28,5.0,4.72213,41.97,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_011231,TKNO4,2011-04-29,1.022,2.7,0.07,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_011231,TKNO4,2012-05-07,1.028,5.7905,0.18,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_011231,TKNO4,2014-05-08,1.0316764,1.4,0.05,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_011592,UNIP3,2022-04-20,1.1,2.4865168079,0.26,antiga,"FRE 125570, quadro 3.5: R$ 82074872.20 pagos em 2022-05-04, ou 33007970 ações; 33007970 antes do evento e 36308767 depois"
+BR_CVM_011592,UNIP5,2022-04-22,1.1,2.73516848869,0.27,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_011592,UNIP6,2022-04-20,1.1,2.73516848869,0.26,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_014109,RAPT3,2010-04-08,1.5,0.07531556,0.29,antiga,"FRE 7787, quadro 3.5: R$ 4112000.00 pagos em 2010-04-23, ou 54596952 ações; 54592196 antes do evento e 81888294 depois"
+BR_CVM_014109,RAPT4,2010-04-08,1.5,0.07531556,0.26,antiga,"FRE 7787, quadro 3.5: R$ 7991000.00 pagos em 2010-04-23, ou 106100253 ações; 107931439 antes do evento e 161897158 depois"
+BR_CVM_015423,ATOM3,2022-04-29,1.13904516,0.06897999492,0.32,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_019100,CTAX3,2013-04-29,5.0,0.8051820965,11.93,antiga,"FRE 47716, quadro 3.5: R$ 23416530.37 pagos em 2013-12-31, ou 29082279 ações; 29434075 antes do evento e 147170375 depois"
+BR_CVM_019100,CTAX4,2013-04-29,5.0,0.8051820965,11.93,antiga,"FRE 55349, quadro 3.5: R$ 31981429.47 pagos em 2013-07-17, ou 39719499 ações; 39719499 antes do evento e 198597495 depois"
+BR_CVM_019763,ENBR3,2012-04-10,3.0,1.5092209,7.15,antiga,"FRE 37104, quadro 3.5: R$ 239249000.00 pagos em 2012-06-05, ou 158524839 ações; 158805204 antes do evento e 476415612 depois"
+BR_CVM_019771,ARTR3,2012-04-25,5.0,1.74622096164,8.53,antiga,"FRE 27092, quadro 3.5: R$ 120295220.25 pagos em 2012-05-14, ou 68888888 ações; 68888888 antes do evento e 344444440 depois"
+BR_CVM_020125,SAUD3,2012-04-02,3.0,0.40825994,2.63,antiga,"FRE 26299, quadro 3.5: R$ 72000000.00 pagos em 2012-04-25, ou 176358229 ações; 177098264 antes do evento e 531294792 depois"
+BR_CVM_020745,SLCE3,2019-04-30,2.0,1.894109,4.61,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_020770,EZTC3,2015-04-30,1.07043386,1.108556557,0.41,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_021490,ALUP11,2016-04-20,1.065,0.84,0.36,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_021490,ALUP11,2023-04-17,1.04,1.44,0.2,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_021490,ALUP11,2024-04-19,1.04,0.78,0.1,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_021490,ALUP3,2023-04-17,1.04,0.48,0.19,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_021490,ALUP3,2024-04-19,1.04,0.26,0.1,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_021490,ALUP4,2023-04-17,1.04,0.48,0.2,sem prova,nenhum montante do FRE casa com o provento
+BR_CVM_021490,ALUP4,2024-04-19,1.04,0.26,0.11,sem prova,nenhum montante do FRE casa com o provento

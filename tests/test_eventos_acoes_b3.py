@@ -1,0 +1,120 @@
+"""Eventos em ações que a B3 não devolve mais: a razão vem de documento e o dia ex, da marca da COTAHIST."""
+import importlib.util
+from datetime import date
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+from marketdata.live import market
+from marketdata.services.b3_total_return import cash_events, stock_events, total_return
+
+ROOT = Path(__file__).resolve().parents[1]
+FOLDER = ROOT / "versionado/audits/eventos_acoes_b3_20261223"
+spec = importlib.util.spec_from_file_location("montar_eventos_acoes", FOLDER / "montar.py")
+montar = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(montar)
+
+READ_COLUMNS = ["ticker", "data_marca_cotahist", "tipo_evento", "razao_novas_por_antiga", "data_aprovacao", "ativo_distribuido", "documento_tipo", "documento_titulo", "documento_data_entrega", "url", "sha256"]
+FRE_SCHEMA = {"company_id": pl.String, "share": pl.String, "approved_on": pl.Date, "kind": pl.String, "document": pl.String, "received": pl.String, "shares_before": pl.Float64, "shares_after": pl.Float64}
+NO_DECISION = pl.DataFrame(schema={"company_id": pl.String, "data_barra": pl.String, "decisao": pl.String})
+
+
+def _series(before=10.0, after=5.0, share_type="ON"):
+    return pl.DataFrame({"company_id": ["C"] * 2, "provider_symbol": ["AAAA3.B3"] * 2, "source_ticker": ["AAAA3"] * 2, "share_type": [share_type] * 2, "isin": ["I"] * 2,
+                         "date": [date(2020, 5, 4), date(2020, 5, 5)], "close": [float(before), float(after)], "ex_marks": ["", "B"], "cash_per_share": [0.0, 0.0],
+                         "break_reason": [None, "unrecorded_stock_event"]})
+
+
+def _fre(*rows):
+    return pl.DataFrame([("C", "ON", *r) for r in rows], schema=FRE_SCHEMA, orient="row").with_columns((pl.col("shares_after") / pl.col("shares_before")).alias("ratio"))
+
+
+def _read(**values):
+    base = dict.fromkeys(READ_COLUMNS) | {"ticker": "AAAA3", "data_marca_cotahist": "2020-05-05", "documento_tipo": "IPE", "documento_data_entrega": "2020-04-30",
+                                         "url": "https://x?numProtocolo=123&y=1", "sha256": "ab"}
+    return pl.DataFrame([base | values], schema=dict.fromkeys(READ_COLUMNS, pl.String)).head(1 if values else 0)
+
+
+def test_the_ratio_of_the_fre_enters_when_the_price_agrees():
+    found, missing = montar.events(_series(), _fre((date(2020, 4, 30), "Desdobramento", "1", "2020-06-01", 100e6, 200e6)), _read(), NO_DECISION)
+    assert missing.is_empty() and found.select("action", "value", "com_date", "ex", "source_id").rows() == [("DESDOBRAMENTO", "100", "2020-05-04", "2020-05-05", "fre1")]
+
+
+@pytest.mark.parametrize("rows, cause", [
+    ([], "nenhum evento"),
+    ([(date(2019, 4, 30), "Desdobramento", "1", "2020-06-01", 100e6, 200e6)], "nenhum evento"),  # aprovado mais de 120 dias antes
+    ([(date(2020, 4, 30), "Desdobramento", "1", "2020-06-01", 100e6, 1000e6)], "não explica o preço"),
+    ([(date(2020, 4, 30), "Desdobramento", "1", "2020-06-01", 100e6, 197.3e6)], "não é exata"),  # a quantidade mudou também por outro motivo
+    ([(date(2020, 4, 30), "Bonificação", "1", "2020-06-01", 100e6, 199.99e6)], "não é exata"),  # quase redonda: bonificação com cancelamento
+    ([(date(2020, 4, 30), "Bonificação", "1", "2020-06-01", 100e6, 197.3e6), (date(2020, 4, 30), "Bonificação", "2", "2020-07-01", 100e6, 199.1e6)], "muda entre documentos"),
+])
+def test_without_a_clear_document_the_series_stays_broken(rows, cause):
+    found, missing = montar.events(_series(), _fre(*rows), _read(), NO_DECISION)
+    assert found.is_empty() and cause in missing["cause"][0]
+
+
+def test_the_most_recent_approval_is_the_one_of_the_day():
+    rows = [(date(2020, 2, 10), "Grupamento", "1", "2020-06-01", 100e6, 40e6), (date(2020, 5, 4), "Grupamento", "1", "2020-06-01", 30e6, 10e6)]
+    found, _ = montar.events(_series(1.0, 2.9), _fre(*rows), _read(), NO_DECISION)
+    assert found["action"][0] == "GRUPAMENTO" and float(found["value"][0]) == pytest.approx(1 / 3)
+
+
+def test_the_read_document_wins_over_the_fre_and_a_leftover_mark_changes_nothing():
+    fre = _fre((date(2020, 4, 30), "Desdobramento", "1", "2020-06-01", 100e6, 200e6))
+    found, _ = montar.events(_series(), fre, _read(tipo_evento="bonificacao", razao_novas_por_antiga="1.9"), NO_DECISION)
+    assert found.select("action", "source_id").row(0) == ("BONIFICACAO", "p123") and float(found["value"][0]) == pytest.approx(90)
+    found, _ = montar.events(_series(10, 9.9), fre, _read(tipo_evento="outro", razao_novas_por_antiga="1"), NO_DECISION)
+    assert found.select("action", "value").rows() == [("DESDOBRAMENTO", "0")]
+
+
+def test_another_security_is_not_a_ratio_and_a_redeemed_share_is_cash():
+    fre = _fre((date(2020, 4, 30), "Desdobramento", "1", "2020-06-01", 100e6, 200e6))
+    found, missing = montar.events(_series(), fre, _read(tipo_evento="bonificacao", razao_novas_por_antiga="1", ativo_distribuido="ações preferenciais (PN)"), NO_DECISION)
+    assert found.is_empty() and "outro papel" in missing["cause"][0]
+    found, _ = montar.events(_series(10, 9), fre, _read(tipo_evento="bonificacao", razao_novas_por_antiga="1", data_aprovacao="2020-04-30",
+                                                        ativo_distribuido="ação preferencial resgatável, resgatada de imediato por R$ 0,75 cada"), NO_DECISION)
+    assert found.select("kind", "action", "value").rows() == [("stock", "DESDOBRAMENTO", "0"), ("cash", "REST CAP DIN", "0.75")]
+    suspended = pl.DataFrame([("C", "2020-05-05", "suspender")], schema=NO_DECISION.schema, orient="row")
+    assert "suspendeu" in montar.events(_series(), fre, _read(), suspended)[1]["cause"][0]
+
+
+def test_the_engine_reads_the_new_rows():
+    """Teka, grupamento de 100 para 1 de 28/01/2016, e Oi, ação resgatável de 20/08/2012: a série deixa de quebrar e o retorno do dia usa a razão e o dinheiro."""
+    table = ROOT / "versionado/live/eventos_documentados/eventos_documentados.csv"
+    empty_cash = [{"company_id": "X", "typeStock": "ON", "corporateAction": "DIVIDENDO", "lastDatePriorEx": "01/01/2020", "valueCash": "1", "quotedPerShares": "1", "dateApproval": "01/01/2020"}]
+
+    def day(symbol, company, share_type, days, prices, marks, cash_b3=()):
+        ticker = symbol.removesuffix(".B3")
+        bars = pl.DataFrame({"provider_symbol": [symbol] * 2, "company_id": [company] * 2, "share_type": [share_type] * 2, "isin": ["I"] * 2, "date": days, "close": prices,
+                             "source_ticker": [ticker] * 2, "dist_number": [1, 2], "share_spec": [share_type, f"{share_type} E{marks}"]})
+        cash, stock = market.documented_records(table, bars)
+        s, _ = total_return(bars, cash_events(empty_cash + cash + list(cash_b3)), stock_events(stock), marker_breaks=True, cash_formula="canonical")
+        assert s["break_reason"][1] is None
+        return s["adjusted_close"][1] / s["adjusted_close"][0]
+
+    assert day("TEKA4.B3", "BR_CVM_011223", "PN", [date(2016, 1, 27), date(2016, 1, 28)], [.06, 5.0], "G") == pytest.approx(.05 / .06)
+    dividend = {"company_id": "BR_CVM_011312", "typeStock": "ON", "corporateAction": "DIVIDENDO", "lastDatePriorEx": "17/08/2012", "valueCash": "0,30957747396",
+                "quotedPerShares": "1", "dateApproval": "10/08/2012"}
+    assert day("OIBR3.B3", "BR_CVM_011312", "ON", [date(2012, 8, 17), date(2012, 8, 20)], [9.97, 9.04], "DB", [dividend]) == pytest.approx((9.04 + .30957747396 + .300168346034) / 9.97)
+
+
+def test_the_saved_tables_agree():
+    new = pl.read_csv(FOLDER / "eventos.csv", infer_schema=False)
+    assert new.select("kind", "provider_symbol", "com_date").is_unique().all()
+    assert new.filter(pl.col("value").cast(pl.Float64) < 0).is_empty() and new.filter((pl.col("action") == "GRUPAMENTO") & (pl.col("value").cast(pl.Float64) >= 1)).is_empty()
+    windows = pl.read_csv(FOLDER / "janelas.csv")
+    assert windows.filter(pl.col("difference").abs() > 1).select("ticker", "formation_date").sort("ticker", "formation_date").rows() == [
+        ("CMIG3", "2012-03-31"), ("OIBR3", "2012-06-30"), ("OIBR3", "2012-12-31"), ("TEKA4", "2015-12-31")]
+
+
+def test_the_amount_paid_tells_whether_the_dividend_is_per_old_share():
+    monkey = importlib.util.spec_from_file_location("proventos_no_dia", FOLDER / "proventos.py")
+    proventos = importlib.util.module_from_spec(monkey)
+    monkey.loader.exec_module(proventos)
+    assert proventos.basis(98.0, 1.0, 100.0, 2.0) == "antiga" and proventos.basis(196.0, 1.0, 100.0, 2.0) == "nova"
+    assert proventos.basis(150.0, 1.0, 100.0, 2.0) is None and proventos.basis(99.0, 1.0, 100.0, 1.03) is None  # as duas servem
+    halves = [{"amount": 50.0, "paid_on": date(2020, 6, 30), "document": 1}, {"amount": 50.0, "paid_on": date(2020, 12, 30), "document": 1}, {"amount": 7.0, "paid_on": date(2020, 8, 1), "document": 1}]
+    assert [a for a, _, _ in proventos.payments(halves)] == [50.0, 50.0, 7.0, 100.0]
+    table = pl.read_csv(FOLDER / "proventos_no_dia.csv")
+    assert dict(table["base"].value_counts().iter_rows()) == {"antiga": 23, "sem prova": 26}
