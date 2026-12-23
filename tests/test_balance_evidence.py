@@ -1,6 +1,7 @@
 """Caixa pela DFC e dívida pela soma das contas, com prova do próprio documento (marketdata/analytics/balance_evidence.py)."""
 import importlib.util
 import json
+import re
 from decimal import Decimal
 from pathlib import Path
 
@@ -137,7 +138,21 @@ def test_o_caixa_da_rodada6_sai_da_tabela_das_notas_lidas():
     covered = lambda r: any(n["company_id"] == r["company_id"] and n["start"] <= r["data"] <= n["end"] for n in key["notes"])
     readings = notes.readings()
     assert all(covered(r) for r in readings if r["confirma"] == "sim") and not any(covered(r) for r in readings if r["confirma"] == "nao")
-    assert all(r["leitura"] and r["escopo"] and len(r["sha256_pacote"]) == 64 for r in readings)
+    # a prova de cada leitura é o protocolo, a versão do documento e o trecho; o sha256 é do arquivo da companhia dentro do pacote (o pacote muda a cada pedido)
+    assert all(r["leitura"].strip() and r["escopo"] in ("consolidado", "individual") and r["protocolo"].isdigit() for r in readings)
+    assert all(re.fullmatch(r"(DFP|ITR) \d{4}-\d{2}-\d{2} v\d+", r["documento"]) for r in readings)
+    assert all(re.fullmatch(r"[0-9a-f]{64}", r["sha256_arquivo_interno"]) for r in readings if r["sha256_arquivo_interno"])
+
+
+def test_cada_ano_com_linha_trocada_tem_uma_leitura_que_confirma():
+    spec = importlib.util.spec_from_file_location("montar_notas", Path(__file__).resolve().parents[1] / "versionado/audits/caixa_divida_20261223/montar_notas.py")
+    notes = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(notes)
+    readings, lines = notes.readings(), notes.replaced_lines()
+    periods = notes.periods(readings)
+    assert lines and notes.years_without_reading(periods, readings, lines) == []
+    # Inepar 2019: sem a leitura do meio, o ano aparece
+    assert notes.years_without_reading(periods, [r for r in readings if (r["company_id"], r["data"][:4]) != ("BR_CVM_007595", "2019")], lines) == [("BR_CVM_007595", "2019")]
 
 
 def test_a_nota_de_um_exercicio_vale_para_os_trimestres_dele_e_o_nao_corta_o_periodo():
@@ -148,6 +163,9 @@ def test_a_nota_de_um_exercicio_vale_para_os_trimestres_dele_e_o_nao_corta_o_per
     out = notes.periods([row("2012-12-31", "DFP", "sim"), row("2013-12-31", "DFP", "ilegivel"), row("2014-12-31", "DFP", "sim"), row("2015-12-31", "DFP", "nao"),
                          row("2016-03-31", "ITR", "sim")])
     assert [(n["start"], n["end"]) for n in out] == [("2012-01-01", "2014-12-31"), ("2016-03-31", "2016-03-31")]
+    # o ITR lido antes não encurta o exercício que a DFP confirma
+    out = notes.periods([row("2012-03-31", "ITR", "sim"), row("2012-12-31", "DFP", "sim")])
+    assert [(n["start"], n["end"]) for n in out] == [("2012-01-01", "2012-12-31")]
 
 
 def test_a_regra_da_publicacao_do_caixa_cobre_tudo_o_que_leva_a_marca():

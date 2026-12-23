@@ -3,7 +3,7 @@
     python versionado/audits/caixa_divida_20261223/montar_notas.py [--gravar]
 
 Um período vai da primeira à última leitura que confirma, sem nenhuma que negue no meio. A nota de uma DFP vale para os trimestres do mesmo exercício; a de um
-ITR, só para a data dele. Data antes da primeira leitura ou depois da última fica sem período, e nela vale o caixa do balanço. Sem ``--gravar``, só mostra."""
+ITR, só para a data dele. Cada ano do período que tenha linha trocada (caixa_linhas.csv) precisa de ao menos uma leitura que confirme. Data antes da primeira leitura ou depois da última fica sem período, e nela vale o caixa do balanço. Sem ``--gravar``, só mostra."""
 import csv
 import json
 import re
@@ -34,9 +34,23 @@ def periods(rows):
                 run = list(run)
                 first, last = run[0], run[-1]
                 documents = list(dict.fromkeys(r["documento"] + " " + r["protocolo"] for r in (first, last)))
-                out.append({"company_id": company, "start": first["data"][:4] + "-01-01" if first["tipo"] == "DFP" else first["data"], "end": last["data"],
+                start = min(r["data"][:4] + "-01-01" if r["tipo"] == "DFP" else r["data"] for r in run)
+                out.append({"company_id": company, "start": start, "end": last["data"],
                             "source": "notas_caixa.csv: " + " a ".join(documents)})
     return out
+
+
+def replaced_lines():
+    """As linhas da base em que a troca vale (caixa_linhas.csv): a diferença entre a DFC e o balanço é a conta de aplicações, inteira ou por subconta."""
+    with open(HERE / "caixa_linhas.csv", encoding="utf-8", newline="") as f:
+        return [r for r in csv.DictReader(f) if r["classe"] in ("linha inteira", "subconta")]
+
+
+def years_without_reading(notes, rows, lines):
+    """[(company_id, ano)] com linha trocada dentro de um período e nenhuma leitura que confirme naquele ano: a primeira e a última leitura não bastam."""
+    read = {(r["company_id"], r["data"][:4]) for r in rows if r["confirma"] == "sim"}
+    inside = lambda r: any(n["company_id"] == r["company_id"] and n["start"] <= r["DT_REFER"] <= n["end"] for n in notes)
+    return sorted({(r["company_id"], r["DT_REFER"][:4]) for r in lines if inside(r)} - read)
 
 
 def policy():
@@ -61,6 +75,9 @@ def write_config(value):
 if __name__ == "__main__":
     value = policy()
     print(len(value["notes"]), "períodos,", len({n["company_id"] for n in value["notes"]}), "companhias")
+    missing = years_without_reading(value["notes"], readings(), replaced_lines())
+    if missing:
+        raise SystemExit(f"anos com linha trocada e sem leitura que confirme: {missing}")
     if "--gravar" in sys.argv[1:]:
         dictionary = json.loads(DICTIONARY.read_text("utf-8"))
         dictionary[KEY] = value
