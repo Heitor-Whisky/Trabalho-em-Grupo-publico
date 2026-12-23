@@ -487,6 +487,7 @@ def quantidade_desmentida_depois(docs, anc, q_linha, d, a, levar, isentos=None):
 
 DELTA_MIN_SERIE, FOLGA_SERIE, DIAS_SEGUINTE_SERIE = 0.01, 0.10, 400      # chave TESOURARIA_DA_SERIE_DAS_EMITIDAS
 FOLGA_CANCELADO = 0.005                                                  # chave TESOURARIA_SEM_O_CANCELADO
+SEM_ATO_ATE = 1.25                       # queda das emitidas de até 1,25 vez a tesouraria, sem ato lido: marca tesouraria_queda_sem_ato (revisão do PR 152, M4)
 
 
 def eventos_do_preco(evd, negocios):
@@ -564,19 +565,20 @@ def tesouraria_sem_o_cancelado(em, esp, q_linha, anc, ta, emit_docs, curados, a,
     d, e vale para a posição da referência curada e para as posteriores a ela e anteriores ao ato: todas ainda têm as canceladas (revisão do PR 152, M2; 022020 05/2016,
     cuja tesouraria passou a vir do ITR de 31/03/2016). Se é igual à queda das emitidas a 0,5%, a tesouraria perde a queda, por menor que seja; se a queda passa da
     tesouraria, a companhia comprou mais antes de cancelar tudo, e fica zero (023825 05/2025). Se o ato é maior que a queda, cabe na tesouraria e já foi entregue em a, a
-    companhia também emitiu ações no meio (020931: cancelou 5.230.532, e as emitidas caem 2.601.154 no mês seguinte): perde a quantidade do ato, com a queda acima de 1%.
+    companhia também emitiu ações no meio (020931: cancelou 5.230.532, e as emitidas caem 2.601.154 no mês seguinte): perde a quantidade do ato, com a queda acima de 1% ou
+    de pelo menos metade do ato (020990 12/2022: a queda de 0,8% é 87% do ato; o arredondamento não chega a isso).
     Se é menor, não explica a queda. Soma de atos (documentos separados por ";") só vale igual à queda: na linha em que só o primeiro ato já saiu das emitidas, a soma
     tiraria demais (revisão do PR 136, B1). A tesouraria nunca fica negativa.
     curados: [{"ref": referência da tesouraria, "q": quantidade na base dessa referência, "doc", "entrega", "ate": data do ato ou None}].
-    Devolve (tesouraria na base de ta, curado), (None, None) se não há o que corrigir, ou (None, "sem_ato") quando a queda, acima de 1%, cabe na tesouraria e nenhum
-    curado a explica."""
+    Devolve (tesouraria na base de ta, curado), (None, None) se não há o que corrigir, ou (None, "sem_ato") quando a queda, acima de 1%, é de até SEM_ATO_ATE vezes a
+    tesouraria (a companhia compra mais antes de cancelar; revisão do PR 152, M4) e nenhum curado a explica."""
     def_ = defasagem_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, a, d, minimo=0.0)
     if def_ is None:
         return None, None
     dif_, t_, levar = def_
     if dif_ >= 0 or t_ <= 0:
         return None, None
-    julga_ = -dif_ > DELTA_MIN_SERIE * (q_linha - dif_) and -dif_ <= t_ * (1 + DELTA_MIN_SERIE)
+    acima_ = -dif_ > DELTA_MIN_SERIE * (q_linha - dif_)
     r0_, cand_ = ta.get("ref_sel", ta["ref"]), []
     for c_ in curados:
         if c_["ref"] == r0_:
@@ -587,10 +589,10 @@ def tesouraria_sem_o_cancelado(em, esp, q_linha, anc, ta, emit_docs, curados, a,
             continue
         if abs(q_ / -dif_ - 1) <= FOLGA_CANCELADO:
             cand_.append((0, abs(q_ / -dif_ - 1), c_["entrega"], c_["doc"], -dif_, c_))
-        elif julga_ and -dif_ < q_ <= t_ * (1 + DELTA_MIN_SERIE) and c_["entrega"] <= a and ";" not in c_["doc"]:
+        elif (acima_ or -dif_ >= q_ / 2) and -dif_ < q_ <= t_ * (1 + DELTA_MIN_SERIE) and c_["entrega"] <= a and ";" not in c_["doc"]:
             cand_.append((1, q_ / -dif_ - 1, c_["entrega"], c_["doc"], q_, c_))
     if not cand_:
-        return None, "sem_ato" if julga_ else None
+        return None, "sem_ato" if acima_ and -dif_ <= SEM_ATO_ATE * t_ else None
     q_c_, cur_ = min(cand_, key=lambda x: x[:4])[4:]
     return ta["q"] * max(0.0, 1 - q_c_ / t_), cur_
 
@@ -846,7 +848,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 else:
                     fc_sub.append((*ch_, float(r["quantidade_documento_especie"]), ent_, date.fromisoformat(r["data_das_acoes"]) if r.get("data_das_acoes") else max(ch_[2], ent_)))
         # marketdata ("cancelamentos_curados" na configuração; fase E, E5ad): atos e FRE lidos que provam o cancelamento de ações em tesouraria seguido de recompra
-        CANCELADOS = {}
+        CANCELADOS, CANCELADOS_USO = {}, {}
         if _cm.TESOURARIA_SEM_O_CANCELADO:
             for r in E.ler_csv(_cm.CANCELAMENTOS_CURADOS, infer_schema_length=0).iter_rows(named=True):
                 CANCELADOS.setdefault((r["company_id"], r["especie"]), []).append({"ref": date.fromisoformat(r["ref_tesouraria"]), "q": float(r["quantidade_cancelada"]),
@@ -1829,6 +1831,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                             row[f"tesouraria_queda_sem_ato_{esp}"] = cur_ == "sem_ato"
                             if q_tc_ is not None:
                                 row[f"tesouraria_sem_o_cancelado_{esp}"] = True
+                                CANCELADOS_USO[(ent, esp, cur_["doc"], cur_["ref"])] = CANCELADOS_USO.get((ent, esp, cur_["doc"], cur_["ref"]), 0) + 1
                                 row[f"tesouraria_cancelamento_doc_{esp}"], row[f"tesouraria_antes_do_cancelamento_{esp}"] = cur_["doc"], ta["q"]
                                 dp_ = max(x_ for x_ in (cur_["entrega"], row.get(f"tesouraria_data_prova_{esp}")) if x_ is not None)
                                 row[f"tesouraria_data_prova_{esp}"], row[f"tesouraria_prova_posterior_{esp}"] = dp_, a < dp_
@@ -2155,6 +2158,11 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         out = pl.DataFrame(linhas, infer_schema_length=None).sort("company_id", "d", "finalidade")
         if gravar:
             E.gravar(out, "capitalizacao_documental")
+            if _cm.TESOURARIA_SEM_O_CANCELADO:                # revisão do PR 152 (M3): o ato curado que não age em nenhuma linha (n_linhas = 0) fica à vista
+                E.gravar(pl.DataFrame([{"company_id": k_[0], "especie": k_[1], "documento": c_["doc"], "ref_tesouraria": c_["ref"], "quantidade": c_["q"],
+                                        "n_linhas": CANCELADOS_USO.get((*k_, c_["doc"], c_["ref"]), 0)} for k_, v_ in sorted(CANCELADOS.items()) for c_ in v_],
+                                      schema={"company_id": pl.String, "especie": pl.String, "documento": pl.String, "ref_tesouraria": pl.Date, "quantidade": pl.Float64, "n_linhas": pl.Int64}),
+                         "cancelamentos_curados_uso")
         if not gravar:
             return out
         print("requisições:", out.height, "| com documento:", int(out["tem_documento"].sum()), "| estados ON:", out["estado_ON"].value_counts().to_dicts(), "| estados PN:", out["estado_PN"].value_counts().to_dicts())

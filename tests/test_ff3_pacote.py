@@ -1560,12 +1560,15 @@ def test_e04_tesouraria_sem_o_cancelado(tmp_path, monkeypatch):
     assert regra(960e6, 50e6, [ato(15e6, doc_="so_o_primeiro"), ato(40e6, doc_="os_dois"), ato(45e6, doc_="maior")]) == (10e6, "os_dois")
     # queda um pouco acima da tesouraria (arredondamento) não a deixa negativa; sem ato, a queda que não cabe nela, o aumento e a diferença de até 1% não levam marca
     assert regra(960e6, 39.9e6, [ato(40e6)]) == (0, "ato")
-    assert regra(960e6, 30e6, []) == regra(1040e6, 50e6, [ato(40e6)]) == regra(992e6, 50e6, []) == regra(992e6, 50e6, [ato(9e6)]) == (None, None)
+    assert regra(960e6, 30e6, []) == regra(1040e6, 50e6, [ato(40e6)]) == regra(992e6, 50e6, []) == (None, None)
     # revisão do PR 152 (M2): o ato igual à queda vale abaixo de 1% e também quando a companhia comprou mais antes de cancelar tudo (023825 05/2025)
     assert regra(992e6, 50e6, [ato(8e6)]) == (42e6, "ato") and regra(960e6, 30e6, [ato(40e6)]) == (0, "ato")
     # e vale para a tesouraria de posição posterior à curada e anterior ao ato (022020 05/2016), nunca para a de depois dele nem para a anterior à curada
     assert regra(960e6, 50e6, [ato(40e6, ref="2020-12-31", ate="2021-05-10")]) == (10e6, "ato")
     assert regra(960e6, 50e6, [ato(40e6, ref="2020-12-31", ate="2021-03-31")]) == regra(960e6, 50e6, [ato(40e6, ref="2021-04-30", ate="2021-05-10")]) == (None, "sem_ato")
+    # M3 e M4: ato maior que a queda vale abaixo de 1% se a queda é pelo menos metade dele (020990 12/2022); a marca alcança a queda de até 1,25 vez a tesouraria (022020 08/2015)
+    assert regra(992e6, 50e6, [ato(9e6)]) == (41e6, "ato") and regra(992e6, 50e6, [ato(17e6)]) == (None, None)
+    assert regra(960e6, 35e6, []) == regra(960e6, 32e6, []) == (None, "sem_ato") and regra(960e6, 31.9e6, []) == (None, None)
     # desdobramento de 2 para 1 entre a tesouraria e a linha: o curado está na base da referência da tesouraria, e a posição devolvida também
     assert regra(1920e6, 50e6, [ato(40e6)], [(D("2021-04-15"), "ON", 2.0, D("2021-04-10"))]) == (10e6, "ato")
 
@@ -2325,12 +2328,12 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
         especies.setdefault((r["company_id"], r["doc_id"]), []).append(r["especie"])
     assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069", "BR_CVM_015423", "BR_CVM_020702",
                                        "BR_CVM_006505", "BR_CVM_023310", "BR_CVM_025160", "BR_CVM_007811", "BR_CVM_003050", "BR_CVM_023485",
-                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990") else ["ON", "PN"]) for (c, _), e in especies.items())
+                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990", "BR_CVM_020044") else ["ON", "PN"]) for (c, _), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
         assert not r["mudanca_possivel_desde"] or r["company_id"] == "BR_CVM_009989", r["caso"]      # só a mudança sem data provada: com ela preenchida, a linha de antes fica NA
-        assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] == "Q_014524_580662_PN"}, r["caso"]
+        assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] in ("Q_014524_580662_PN", "Q_004537_598798_ON", "Q_004537_598798_PN")}, r["caso"]
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["caso"]
     m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
 
@@ -2381,7 +2384,7 @@ def test_cancelamentos_curados_da_2_25():
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert v25["cancelamentos_curados"] == "versionado/insumos/ff3/cancelamentos_curados_2_25.csv" and "cancelamentos_curados" not in v24
     linhas = list(csv.DictReader((ROOT / v25["cancelamentos_curados"]).read_text("utf8").splitlines()))
-    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 90
+    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 93
     for r in linhas:
         q = int(r["quantidade_cancelada"])
         assert q > 0 and r["especie"] in ("ON", "PN") and r["trecho_literal"], r["company_id"]
