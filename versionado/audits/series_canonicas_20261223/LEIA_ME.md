@@ -1,0 +1,48 @@
+# Séries canônicas da B3 e registro da saída da bolsa medido com elas (23/12/2026)
+
+Feito na nuvem, com cópia só de leitura das cotações e das séries do PC. Fecha a construção das séries que `retornos_novos` lê (bloqueio B11), a condição da revisão do PR 159 (medir o registro inteiro com as séries) e a contagem do B10.
+
+## O que foi montado
+
+`scripts/montar_series_canonicas.py config/fase_f/series_canonicas.json <pasta nova>` refaz inteiras as séries que a v17 leu: 639 símbolos, 1.224.520 pregões de 04/01/2010 a 25/11/2026, em cerca de 10 segundos e 2,1 GB. O parquet não vai ao git: a pasta de saída fica em `data/research/`, e `saidas/manifest.json` traz os sha256 das fontes e das saídas.
+
+- **Mesmos preços.** Os 1.210.624 pregões das oito séries da v17 foram lidos de novo na COTAHIST. Fechamento, volume, ISIN e número de distribuição são iguais em todos; a montagem para se um não for.
+- **O que muda, e por quê.** 8.373 dias mudam pela fórmula do dia-ex (mediana de 0,018%) e 287 por provento (parcelas iguais somadas e registros que faltavam). Nenhum dia muda sem causa. Uma quebra sai, a do desdobramento da Kroton, e nenhuma entra.
+- **Prova com as regras antigas.** Com a fórmula antiga e sem somar parcelas, as séries da v17 saem iguais, salvo a quebra da Kroton e um dia da PNVL3 (25/09/2026, valor que a B3 revisou, diferença de um milionésimo).
+- **Seis papéis a mais**, que as saídas da bolsa pedem e nenhuma série tinha: AUAU3, BPAN4, BPAN12, EVTC31, JBSS32 e RUMO3.
+
+### Eventos
+
+As duas coletas da B3 não bastam. Entram também as de 04/10 e 17/10/2026, copiadas byte a byte para `versionado/research/eventos_b3_v11_20261004` e `eventos_b3_v12_20261017`: sem a primeira, a IFCM3 perde o grupamento de 20 para 1. Em `eventos_documentados.csv` entram 15 proventos da Smiles S.A. (os da v11.2) e o desdobramento de 1 para 4 da Kroton, de 11/09/2014, que a B3 não devolve.
+
+### A fila (`saidas/fila_series.csv`)
+
+- 156 proventos repetidos sem prova, contados uma vez, como manda a decisão de 23/12/2026.
+- 2 códigos trocados antes do fim das séries da v17 (GUAR3 para RIAA3 e ODPV3 para SAUD3): a série para no código antigo, e cinco janelas de 2026 ficam sem comparação com a B3.
+- 35 saltos depois de 01/10/2026, medidos contra a mediana do dia. Nenhum tem evento registrado; 18 são de 26/10/2026, dia de queda geral. **Ainda não lidos um a um.**
+
+## O registro da saída da bolsa
+
+A primeira medição recusou 7 das 60 linhas. Uma linha recusada derruba o registro inteiro. Depois dos acertos, as 59 que ficaram passam (`saidas/medicao_janelas_rodada.csv`).
+
+| Linha | Por que foi recusada | O que foi feito |
+|---|---|---|
+| AMBV3, RUMO3 | a série da sucessora (ABEV3, RAIL3) começa no código antigo, e a regra lia o último pregão dele como o primeiro da ação nova | a regra pula os pregões da própria ação que saiu |
+| SMLS3 | a GOLL4 está em duas séries, a dela e o começo da GOLL54 | vale a série com o nome do ativo recebido |
+| AEDU3 | a KROT3 quebrava no desdobramento de 2014 | desdobramento documentado. Lendo o caso, apareceu outro erro: as ações novas da Kroton não receberam o dividendo de R$ 1,80 com ex em 04/07/2014 (fato relevante, RAD 431280). O registro ganhou `ativo_desde`, e o retorno passa de 8,0% para 4,9% |
+| LAME3, LCAM3 | AMER3 e RENT3 deram direito de subscrição dentro da janela | o direito entra pela relação do aviso vezes o último fechamento dele até a saída, a mesma conta das outras janelas da base (E10). Pesa 0,4% e 0,1% da ação recebida |
+| BISA3 | a ação negociou até o próprio dia da saída da janela (02/01/2015) | saiu do registro: não é saída dentro da janela, como as outras seis de 13/12/2026. A janela segue sem retorno, como na v17, porque a série quebra no direito de subscrição de 05/12/2014. Pode entrar pela conta do E10 |
+
+## A contagem do B10
+
+`contar_formula.py` roda a conta de `configurar-retornos` sobre a v17 (`saidas/contagem.json`, `janelas_formula_antiga.csv`). Das 2.518 janelas que já estão na B3 pela fórmula antiga:
+
+- **106 mudam mais de 0,1 ponto percentual**, todas com provento na janela; 21 mudam mais de 0,5 e 10 mais de 1. As duas maiores são TCNO4 2015-03 (8,7, porque o dividendo eram oito parcelas) e BRPR3 2023-06 (5,9, restituição de capital junto com grupamento).
+- 5 não têm pregão numa das pontas (SCLO4, IGBR3, TCNO4 duas vezes, JSLG3) e nenhum provento na janela: a fórmula não as muda.
+- 307 janelas do Yahoo a B3 não compara: 296 por quebra na série e 11 sem pregão numa ponta (`janelas_sem_comparacao.csv`).
+
+São poucas. Pelo roteiro, refazem-se: é aplicar a elas a fórmula que o pesquisador já decidiu em 08/12/2026 (B4). Fica para um PR próprio.
+
+## O que falta
+
+Refazer com a safra da rodada, que vai até 04/01/2027, com a tabela das parcelas gerada de novo se houver coleta nova da B3. A trava da cadeia tem de rodar no PC com elas.

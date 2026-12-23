@@ -1,0 +1,60 @@
+{
+ "corte_das_series": "2026-10-01",
+ "fim": "2026-11-25",
+ "simbolos": 639,
+ "barras": 1224520,
+ "acrescentados": [
+  "AUAU3.B3",
+  "BPAN12.B3",
+  "BPAN4.B3",
+  "EVTC31.B3",
+  "JBSS32.B3",
+  "RUMO3.B3"
+ ],
+ "quebras": {
+  "lineage_exchange": 7,
+  "recorded_event_without_ratio": 29,
+  "spinoff_or_subscription": 678,
+  "unrecorded_cash_event": 124,
+  "unrecorded_stock_event": 293
+ },
+ "quebras_que_mudam": {
+  "sai": 1
+ },
+ "dias_que_mudam": {
+  "formula": 8373,
+  "provento": 287
+ },
+ "codigos_conferidos": 275,
+ "codigo_trocado_antes_do_corte": [
+  {
+   "provider_symbol": "RIAA3.B3",
+   "ultima_congelada": "2026-02-04",
+   "codigos": [
+    "RIAA3"
+   ],
+   "isin": [
+    "BRRIAAACNOR2"
+   ],
+   "pregoes_antes_do_corte": 164,
+   "desde": "2026-02-05"
+  },
+  {
+   "provider_symbol": "SAUD3.B3",
+   "ultima_congelada": "2026-05-04",
+   "codigos": [
+    "SAUD3"
+   ],
+   "isin": [
+    "BRSAUDACNOR9"
+   ],
+   "pregoes_antes_do_corte": 106,
+   "desde": "2026-05-05"
+  }
+ ],
+ "fila": {
+  "codigo_trocado_antes_do_corte": 2,
+  "provento_repetido_sem_prova": 156,
+  "salto_sem_evento": 35
+ }
+}
