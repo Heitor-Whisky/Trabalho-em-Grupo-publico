@@ -27,3 +27,24 @@ Em 08/12/2026, o pesquisador decidiu ("Regras no pacote, com documento") como as
 `tests/test_live_capitalizacao.py::test_as_regras_de_unit_e_de_direitos_economicos_reproduzem_as_camadas_v12_3_e_v12_4` aplica as 8 regras à saída do FF3 de 16/10/2026. Cada regra vale a partir do primeiro mês da sua camada. O teste reproduz o valor da v15 nas 472 linhas, com erro relativo abaixo de 1e-9. As 2 linhas da Iguatemi que também têm escala ficam com o registro.
 
 Os preços das units vêm de `data/research/cotahist_b3_20261002/cotacoes.parquet`: COTAHIST sem ajuste, com o sha256 do arquivo da B3 em cada linha. A fonte termina em 01/10/2026, e nenhuma unit das regras é usada depois disso.
+
+## Levantamento de 23/12/2026 (B2 da fase F)
+
+Os documentos vieram das cópias que já estavam no PC e dos zips dos dados abertos; nada foi baixado. A lista, com a entrega e o sha256, está em `indice_documentos.csv`. O sha256 dos dados abertos é o do zip anual; o do RAD é o do pacote do documento.
+
+**Regras (8).** Sete têm documento entregue até o fim do primeiro mês da regra e estão em `estruturais.json`: GOL (com a `vigencia` 2015-03-23), Azul (fim em 13/01/2026, o fato relevante da conversão das PN), Track & Field, Santos Brasil, Taesa, Alupar e Abril Educação. Sobre a saída do FF3 de 16/10/2026, elas dão nas mensais os mesmos valores da v15, e um mês a mais: a Track & Field de 10/2020, cujo documento é de 23/10/2020. A Iguatemi só tem documento de 03/10/2022, depois dos seus meses, e as 11 linhas dela vão para `casos_para_curadoria.csv`.
+
+**Linhas (45).** São as 41 da lista antiga e 4 com o mesmo documento e o mesmo erro da vizinha (camada `b2_20261223`: 019330 2024-04, 2025-04 e dezembro de 2024; 022055 2017-08). A coluna `destino`:
+
+| destino | linhas | o que falta |
+|---|---|---|
+| `registro` | 32 | entrar em `erro_provado.csv` (a de dezembro, em `erro_provado_dezembro.csv`), com o `antes` da saída definitiva da FF3 2.25 |
+| `registrada` | 4 | nada: já estava no registro |
+| `regra` | 4 | nada: a regra da Schulz decide |
+| `curadoria` | 3 | decisão: a v12.3 anulou a linha, mas a quantidade está provada (020125 2026-06; 025747 2025-12 e 2026-03) |
+| `aguarda_documento` | 2 | a composição da unit da Iguatemi com documento de 2021 (008672 2021-12 e 2022-01) |
+
+- `depois_documental` é a quantidade do documento vezes o preço da linha. Difere do `depois` da v12.3, que só dividia por 10, na Rossi (menos 1,1%, porque a tesouraria não estava na escala errada), na CSN Mineração (mais 0,1%) e no Azzas (menos 0,01%).
+- Triunfo e Marisa, que a v12.3 deixou vazias, passam a ter valor: a DFP da Triunfo traz as 176 milhões de ações de antes do grupamento de 4 para 1 de 2023, e o ITR 2T17 da Marisa traz o capital em R$ mil no campo da quantidade.
+- `data_prova` é a entrega do último documento citado. Quando ela passa do mês da linha, a correção é marcada como prova posterior (decisão de 13/12/2026, "Corrige, com a data da prova").
+- O `antes` é o da saída de 16/10/2026 (2.24). A 2.25 pode já ler certo parte dessas linhas; a linha que ela já corrige não entra no registro.

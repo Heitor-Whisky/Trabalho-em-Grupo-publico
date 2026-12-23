@@ -1,0 +1,15 @@
+company_id,ano_mes,finalidade,caso,me_documental,motivo
+BR_CVM_008672,2021-12,mensal,pn_pela_unit_sem_documento_de_2021,30741051159.0,"a quantidade está provada (DFP 113814, 764.687.130 ON e 361.358.700 PN, dez vezes menos que o FRE 110904), mas o valor da PN pede a composição da unit IGTI11 com documento de 2021"
+BR_CVM_008672,2022-01,mensal,pn_pela_unit_sem_documento_de_2021,37947744471.0,"a quantidade está provada (DFP 113814, 764.687.130 ON e 361.358.700 PN, dez vezes menos que o FRE 110904), mas o valor da PN pede a composição da unit IGTI11 com documento de 2021"
+BR_CVM_020125,2026-06,mensal,anulada_na_v12_3_com_quantidade_provada,42039464533.78,"a quantidade da linha está provada; a camada v12.3 a anulou porque os fundamentos ainda eram de antes da incorporação, e só neste mês (05, 07 e 08/2026 ficaram com valor)"
+BR_CVM_025747,2025-12,mensal,anulada_na_v12_3_com_quantidade_provada,132093395.49,"a camada v12.3 anulou a linha por falta do grupamento de 20 para 1; o FF3 já o aplica (2.238.871.110 / 20), e os meses vizinhos têm valor"
+BR_CVM_025747,2026-03,mensal,anulada_na_v12_3_com_quantidade_provada,98510328.84,"a camada v12.3 anulou a linha por falta do grupamento de 20 para 1; o FF3 já o aplica (2.238.871.110 / 20), e os meses vizinhos têm valor"
+BR_CVM_008672,2021-11,mensal,estrutura_antes_da_prova,3259043177.1500006,a PN fica ao preço da ON até um documento de 2021 provar a composição da unit IGTI11
+BR_CVM_008672,2022-02,mensal,estrutura_antes_da_prova,3011459478.8,a PN fica ao preço da ON até um documento de 2021 provar a composição da unit IGTI11
+BR_CVM_008672,2022-03,mensal,estrutura_antes_da_prova,2966468234.4,a PN fica ao preço da ON até um documento de 2021 provar a composição da unit IGTI11
+BR_CVM_008672,2022-04,mensal,estrutura_antes_da_prova,2977704856.5,a PN fica ao preço da ON até um documento de 2021 provar a composição da unit IGTI11
+BR_CVM_008672,2022-05,mensal,estrutura_antes_da_prova,2841808741.8599997,a PN fica ao preço da ON até um documento de 2021 provar a composição da unit IGTI11
+BR_CVM_008672,2022-06,mensal,estrutura_antes_da_prova,2594694938.2200003,a PN fica ao preço da ON até um documento de 2021 provar a composição da unit IGTI11
+BR_CVM_008672,2022-07,mensal,estrutura_antes_da_prova,2886738524.3399997,a PN fica ao preço da ON até um documento de 2021 provar a composição da unit IGTI11
+BR_CVM_008672,2022-08,mensal,estrutura_antes_da_prova,2818668380.2200003,a PN fica ao preço da ON até um documento de 2021 provar a composição da unit IGTI11
+BR_CVM_008672,2021-12,dezembro_formacao,estrutura_antes_da_prova,3074059524.9,a PN fica ao preço da ON até um documento de 2021 provar a composição da unit IGTI11

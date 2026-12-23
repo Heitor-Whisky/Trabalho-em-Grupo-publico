@@ -1285,6 +1285,7 @@ TIPOS_COM_UNIT = ("classes_pela_unit", "classe_pela_unit")
 # com a = 30/06/2015, ainda traz a ON de antes).
 TIPOS_COM_ESTRUTURA_NA_LINHA = ("classe_a_somar", "escala_classe")
 DEZEMBRO = "dezembro_formacao"
+FIM_ENTRE_D_E_A = "estrutura_terminou_entre_dezembro_e_junho"  # o caso da linha dezembro_formacao que não mostra mais a estrutura
 COTACOES_UNIT = insumo("cotahist_b3_cotacoes")  # COTAHIST sem ajuste, com o sha256 do arquivo da B3 por linha
 
 
@@ -1396,7 +1397,8 @@ def _estrutura_unit(r: dict, e: dict, precos: Optional[dict]):
 def _estrutura(r: dict, e: dict, precos: Optional[dict] = None):
     """(depois, causa) de uma linha (mensal ou dezembro_formacao) pela regra de estrutura e, ou para (SystemExit) se o documento lido na linha contradiz a estrutura que
     o documento da regra provou. A linha sem documento de quantidade e sem valor fica como está (None, None). Fica NA com causa: a linha sem valor-base
-    (linha_sem_valor) e a classe sem preço, com preço não positivo ou estimado (classe_sem_preco), nos dois tipos."""
+    (linha_sem_valor) e a classe sem preço, com preço não positivo ou estimado (classe_sem_preco), nos dois tipos. A linha dezembro_formacao com o fim
+    da estrutura entre d e a que não a mostra mais fica como está, com a causa FIM_ENTRE_D_E_A: quem chama a manda à curadoria."""
     regra, cid, me = e["regra"], e["company_id"], _num(r["me_documental"])
     if "fim" in e and r["a"] >= date.fromisoformat(e["fim"]):
         if r.get("finalidade") != DEZEMBRO or r["d"] >= date.fromisoformat(e["fim"]):
@@ -1406,7 +1408,9 @@ def _estrutura(r: dict, e: dict, precos: Optional[dict] = None):
             try:
                 return _estrutura(r, {k: v for k, v in e.items() if k != "fim"}, precos)
             except SystemExit:
-                return None, None
+                return None, None if me is None else FIM_ENTRE_D_E_A
+        if regra["tipo"] == "direitos_economicos" and _num(r.get("q_" + regra["classe"])) and not _num(r.get("q_" + regra["classe_do_preco"])):
+            return None, FIM_ENTRE_D_E_A  # a quantidade já é a de depois da conversão: a fração dividiria também as ações convertidas
     if regra["tipo"] in TIPOS_COM_UNIT:
         return _estrutura_unit(r, e, precos)
     if regra["tipo"] == "direitos_economicos":
@@ -2297,7 +2301,8 @@ def estruturais_base_inteira(tabela: pl.DataFrame, estruturais: dict, decididas:
     """As correções de estrutura e as pendentes (passo 2) em todos os meses, nas linhas mensais e nas dezembro_formacao: cada entrada só vale nas
     linhas com a >= entrega (o documento que a prova já estava entregue); a estrutura tem ainda de estar em vigor em d, quando a linha não a
     mostra ou a entrada diz a vigencia (_vigencia). decididas: as chaves KEY (com a finalidade) que o erro provado já decidiu. Devolve (fix, antes_da_prova): as decisões e as linhas de companhia com regra anteriores à entrega cuja linha
-    já mostra a estrutura (a classe fora do conjunto com quantidade, na classe_a_somar; a quantidade lida, na escala_classe), que vão à curadoria."""
+    já mostra a estrutura (a classe fora do conjunto com quantidade, na classe_a_somar; a quantidade lida, na escala_classe), que vão à curadoria, com as de dezembro que não mostram mais a estrutura terminada até a
+    (FIM_ENTRE_D_E_A)."""
     rows, antes = [], []
     linhas = tabela.filter(pl.col("finalidade").is_in(["mensal", DEZEMBRO]))
     for lista in ("regras", "pendentes"):
@@ -2325,6 +2330,9 @@ def estruturais_base_inteira(tabela: pl.DataFrame, estruturais: dict, decididas:
                     continue
                 if lista == "regras":
                     depois, causa = _estrutura(r, e, precos)
+                    if causa == FIM_ENTRE_D_E_A:
+                        antes.append({k: r[k] for k in KEY} | {"me_documental": r["me_documental"], "caso": causa, "entrega_da_prova": entrega})
+                        continue
                     doc = f"{e['documento']} | sha256 {e['sha256']} | lido {r.get('tipo_doc_PN')} {r.get('doc_PN')}"
                 else:
                     depois, causa = None, "estrutural:NA:" + e["causa"]

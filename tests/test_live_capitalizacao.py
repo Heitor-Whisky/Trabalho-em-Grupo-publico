@@ -4,6 +4,7 @@ import argparse
 import copy
 import io
 import json
+import re
 import shutil
 from datetime import date
 from pathlib import Path
@@ -746,7 +747,8 @@ def test_o_registro_recusa_valor_sem_documento():
 
 def test_estruturais_exigem_documento_sha256_e_motivo():
     est = cap.ler_estruturais(REGRAS)
-    assert [e["company_id"] for e in est["regras"]] == ["BR_CVM_014664", "BR_CVM_019569"] and [e["company_id"] for e in est["pendentes"]] == ["BR_CVM_021148"]
+    assert [e["company_id"] for e in est["regras"]] == [f"BR_CVM_{c}" for c in ("014664", "019569", "008672", "017892", "020257", "021490", "022551", "024112", "025208")]
+    assert [e["company_id"] for e in est["pendentes"]] == ["BR_CVM_021148"]
     with pytest.raises(SystemExit, match="sem documento, sha256 ou motivo"):
         cap.validar_estruturais(est | {"regras": [SCHULZ | {"sha256": "x"}]})
     with pytest.raises(SystemExit, match="mais de uma entrada"):
@@ -1381,7 +1383,10 @@ def test_base_inteira_reproduz_a_tabela_de_03_12_menos_as_regras_que_passam_a_va
     herdadas = {"A:dezembro_formacao:herdado_da_mensal:erro_provado:correcao_v15_3": 4, "A:dezembro_formacao:herdado_da_mensal:erro_provado:correcao_v17": 12,
                 "A:dezembro_formacao:herdado_da_mensal:erro_provado:unica_A": 6}
     # 110 mensais e, desde 22/12/2026, as 5 dezembro_formacao da Schulz que diferem do antes da mensal e por isso não herdam a prova dela
-    assert por_causa == {"estrutural:classe_a_somar": 115, "estrutural:NA:pendente_triagem": 2, "sem_C_aqui": 6} | herdadas
+    # e, desde 23/12/2026 (B2), as 17 dezembro_formacao das quatro companhias que só negociavam pela unit, que estavam sem valor
+    assert por_causa == {"estrutural:classe_a_somar": 115, "estrutural:classes_pela_unit": 17, "estrutural:NA:pendente_triagem": 2, "sem_C_aqui": 6} | herdadas
+    pela_unit = dif.filter(pl.col("correcao_base_inteira") == "estrutural:classes_pela_unit")
+    assert set(pela_unit["finalidade"]) == {cap.DEZEMBRO} and set(pela_unit["company_id"]) == {"BR_CVM_017892", "BR_CVM_020257", "BR_CVM_021490", "BR_CVM_022551"}
     assert set(dif.filter(pl.col("correcao_base_inteira").str.contains("herdado_da_mensal"))["finalidade"]) == {"dezembro_formacao"}
     assert set(dif.filter(pl.col("correcao_base_inteira") == "estrutural:classe_a_somar")["company_id"]) == {"BR_CVM_014664"}
     soma = dif.filter(pl.col("correcao_base_inteira") == "estrutural:classe_a_somar")
@@ -1389,7 +1394,7 @@ def test_base_inteira_reproduz_a_tabela_de_03_12_menos_as_regras_que_passam_a_va
     assert soma.filter(pl.col("finalidade") == cap.DEZEMBRO)["ano_mes"].to_list() == ["2012-12", "2014-12", "2015-12", "2017-12", "2022-12"]
     assert set(dif.filter(pl.col("correcao_base_inteira").is_null())["company_id"]) == {"BR_CVM_015369"}
     casos = pl.read_csv(pasta / "saida" / cap.SAIDA_CASOS, infer_schema_length=0)
-    antes = casos.filter(pl.col("caso") == "estrutura_antes_da_prova")
+    antes = casos.filter((pl.col("caso") == "estrutura_antes_da_prova") & (pl.col("company_id") == "BR_CVM_014664"))
     mensais = antes.filter(pl.col("finalidade") == "mensal")
     assert mensais.height == 23 and mensais["ano_mes"].min() == "2011-05" and mensais["ano_mes"].max() == "2013-03"
     assert antes.filter(pl.col("finalidade") == cap.DEZEMBRO)["ano_mes"].to_list() == ["2010-12", "2011-12"]
@@ -1407,7 +1412,7 @@ def test_base_inteira_com_c_poe_na_as_linhas_de_escala_errada_em_qualquer_mes(tm
     with _sem_controle_tesouraria():
         m = cap.executar_base_inteira("bi_c", LINHA_BASE_V15_3, regras_copiadas, tmp_path / "s", meses_cobertura=["2026-09"], fre_capital=fre,
                                       patrimonio=painel, comparar=VIGENTE, raiz=ROOT, sem_liquidez_classe=True)
-    assert m["teste_c"]["por_teste_e_hit"]["testada|True"] == 6 and m["diferencas_vigente_por_tipo"] == {"valor_diferente": 139}  # 112 + 22 dezembro herdadas + 5 dezembro pela estrutura
+    assert m["teste_c"]["por_teste_e_hit"]["testada|True"] == 6 and m["diferencas_vigente_por_tipo"] == {"valor_diferente": 156}  # 112 + 22 dezembro herdadas + 5 dezembro da Schulz + 17 dezembro pela unit
     c = pl.read_csv(tmp_path / "s" / cap.SAIDA_CORRECOES_BASE_INTEIRA, infer_schema_length=0)
     hit = c.filter(pl.col("correcao") == "C:NA:escala_contradiz_capital")
     assert hit["ano_mes"].to_list() == ["2016-05", "2016-06", "2016-07", "2016-08", "2016-09", "2016-10"]  # as mesmas de 03/12
@@ -1502,19 +1507,75 @@ def test_as_regras_de_unit_e_de_direitos_economicos_reproduzem_as_camadas_v12_3_
     assert set(fix.join(feitas.select(k), on=k, how="anti")["@correcao"]) <= {"estrutural:NA:unit_sem_preco"}
 
 
+B2_PASTA = ROOT / "versionado/audits/capitalizacao_base_inteira_20261208"
+
+
+def test_as_regras_das_sete_companhias_no_registro_reproduzem_a_v15_so_com_documento():
+    """B2 da fase F (23/12/2026): as entradas de estruturais.json, com a entrega do documento que prova a estrutura, dão nas mensais os mesmos valores
+    da v15, e um mês a mais (Track & Field 2020-10, cujo documento é de 23/10/2020). A Iguatemi só tem documento de 10/2022, depois dos seus meses:
+    nenhuma linha muda e as que a regra mudaria vão à curadoria."""
+    k = ["company_id", "ano_mes"]
+    est = cap.ler_estruturais(REGRAS)
+    sete = [e for e in est["regras"] if e["company_id"] in REGRAS_V12 and e["company_id"] != "BR_CVM_019569"]
+    assert {e["company_id"]: e["regra"] for e in sete} == {c: r for c, r in REGRAS_V12.items() if c != "BR_CVM_019569"}
+    regras = {"regras": sete, "pendentes": []}
+    fix, casos = cap.estruturais_base_inteira(pl.read_parquet(SAIDA_FF3_20261016), regras, set(), cap.ler_cotacoes_unit(ROOT / cap.COTACOES_UNIT, regras))
+    assert fix.filter(pl.col("@depois").is_null()).height == 0
+    m, dez = (fix.filter(pl.col("finalidade") == f) for f in ("mensal", cap.DEZEMBRO))
+    assert dict(m.group_by("company_id").len().iter_rows()) == {"BR_CVM_017892": 63, "BR_CVM_020257": 60, "BR_CVM_021490": 28, "BR_CVM_022551": 28,
+                                                                "BR_CVM_024112": 92, "BR_CVM_025208": 73}
+    assert dict(dez.group_by("company_id").len().iter_rows()) == {"BR_CVM_017892": 6, "BR_CVM_020257": 5, "BR_CVM_021490": 3, "BR_CVM_022551": 3,
+                                                                  "BR_CVM_024112": 9, "BR_CVM_025208": 6}
+    v15 = pl.read_parquet(TABELA_V15).filter(pl.col("finalidade") == "mensal").select(*k, pl.col("me_documental").alias("v15"))
+    j = m.join(v15, on=k).filter(((pl.col("@depois") - pl.col("v15")).abs() > 1e-9 * pl.col("v15").abs()) | pl.col("v15").is_null())
+    assert j.select(k).rows() == [("BR_CVM_025208", "2020-10")]
+    assert set(casos["company_id"]) == {"BR_CVM_008672"} and set(casos["caso"]) == {"estrutura_antes_da_prova"} and casos.height == 11
+    # as units dizem o mesmo que composicao_units.json: o mesmo documento, entrega e fim, e as ações do pacote
+    units = {u["company_id"]: u for u in json.loads((REGRAS / "composicao_units.json").read_text("utf8"))["units"]}
+    for e in sete:
+        if e["regra"]["tipo"] in cap.TIPOS_COM_UNIT:
+            u = units[e["company_id"]]
+            assert [e.get(c) for c in ("documento", "sha256", "entrega", "fim")] == [u.get(c) for c in ("documento", "sha256", "entrega", "fim")]
+            assert e["regra"]["unit"] == u["unit"] and e["regra"].get("acoes_por_unit", 3) == sum(u["composicao"].values())
+
+
+def test_o_levantamento_b2_tem_documento_em_cada_linha_e_a_conta_fecha():
+    regras = pl.read_csv(B2_PASTA / "regras_a_documentar.csv", infer_schema_length=0)
+    est = {e["company_id"]: e for e in cap.ler_estruturais(REGRAS)["regras"]}
+    for r in regras.iter_rows(named=True):
+        assert [r[c] for c in ("documento", "entrega", "sha256")] == [est[r["company_id"]][c] for c in ("documento", "entrega", "sha256")]
+    linhas = pl.read_csv(B2_PASTA / "linhas_para_o_registro.csv", infer_schema_length=0)
+    assert dict(linhas.group_by("destino").len().iter_rows()) == {"registro": 32, "registrada": 4, "regra": 4, "curadoria": 3, "aguarda_documento": 2}
+    assert linhas.filter(pl.col("documento").is_null())["destino"].unique().to_list() == ["aguarda_documento"]
+    indice = {r["documento"]: r for r in pl.read_csv(B2_PASTA / "indice_documentos.csv", infer_schema_length=0).iter_rows(named=True)}
+    raw = pl.read_parquet(SAIDA_FF3_20261016).select("company_id", "ano_mes", "finalidade", "me_documental", "p_ON")
+    j = linhas.filter(pl.col("destino") == "registro").join(raw, on=["company_id", "ano_mes", "finalidade"], how="left")
+    assert j.height == 32
+    for r in j.iter_rows(named=True):
+        ids = re.findall(r"(?:^| \| )(?:FRE|ITR|DFP|IPE) (\d+)", r["documento"])
+        assert ids and r["sha256"].split(" | ") == [indice[i]["sha256"] for i in ids] and all(cap.SHA.fullmatch(s) for s in r["sha256"].split(" | "))
+        assert r["data_prova"] == max(indice[i]["entrega"] for i in ids)
+        assert (r["antes"] is None) == (r["me_documental"] is None)
+        if r["antes"] is not None:
+            assert float(r["antes"]) == pytest.approx(r["me_documental"], rel=1e-9)
+        if r["quantidade_ON"] is not None:
+            assert float(r["depois_documental"]) == pytest.approx(float(r["quantidade_ON"]) * r["p_ON"], rel=1e-9)
+
+
 def test_a_regra_da_gol_no_registro_reproduz_a_v12_3_sobre_a_saida_bruta_e_o_erro_provado_cobre_o_resto():
     """GOL (14/12/2026, cartão "Fração do estatuto"): a ON sem pregão próprio vale PN/35 desde o estatuto de 23/03/2015. Sobre a saída bruta do FF3 de
     16/10, com as 17 linhas do erro provado da GOL fora (13 de 2015-03 a 2016-03, com a ON de antes do desdobramento na linha, e 4 de 2025-07 a 2025-10), a regra
     muda só 2016-04 a 2026-05, igual à v15 (que tem a camada v12.3) em todos os meses."""
     est = cap.ler_estruturais(REGRAS)
     gol = [e for e in est["regras"] if e["company_id"] == "BR_CVM_019569"]
-    assert len(gol) == 1 and gol[0]["regra"] == REGRAS_V12["BR_CVM_019569"] and gol[0]["entrega"] == "2015-03-23"
+    assert len(gol) == 1 and gol[0]["regra"] == REGRAS_V12["BR_CVM_019569"] and gol[0]["entrega"] == gol[0]["vigencia"] == "2015-03-23"
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0).filter(pl.col("company_id") == "BR_CVM_019569")
     assert dict(reg.group_by("camada").len().iter_rows()) == {CONFERENCIA_GOL: 4, CONFERENCIA_E6E: 13}
     # 2015-03 a 2016-03: ON e PN em circulação do documento (E6f), com as PN novas desde a homologação de 04/09/2015 (+23% a partir de 2015-09)
     e6e = reg.filter(pl.col("camada") == CONFERENCIA_E6E).with_columns((pl.col("depois").cast(pl.Float64) / pl.col("antes").cast(pl.Float64) - 1).alias("v"))
     assert (e6e["ano_mes"].min(), e6e["ano_mes"].max()) == ("2015-03", "2016-03") and e6e.filter(pl.col("ano_mes") >= "2015-09")["v"].min() > 0.22
-    fix, _ = cap.estruturais_base_inteira(pl.read_parquet(SAIDA_FF3_20261016), {"regras": gol, "pendentes": []}, {(*x, "mensal") for x in reg.select("company_id", "ano_mes").iter_rows()})
+    fix, casos = cap.estruturais_base_inteira(pl.read_parquet(SAIDA_FF3_20261016), {"regras": gol, "pendentes": []}, {(*x, "mensal") for x in reg.select("company_id", "ano_mes").iter_rows()})
+    assert casos.height == 0  # a ata de 23/03/2015 é a vigencia: a linha de 12/2014 é de antes do desdobramento e não vai à curadoria
     dez, fix = (fix.filter(pl.col("finalidade") == f) for f in (cap.DEZEMBRO, "mensal"))
     # a dezembro_formacao (22/12/2026): de 2015 a 2025, com a ON a 1/35 da PN; 2014-12 (a = 30/06/2015) é de antes do desdobramento e não muda
     assert dez["ano_mes"].to_list() == [f"{y}-12" for y in range(2015, 2026)]
@@ -1559,7 +1620,13 @@ def test_a_estrutura_vale_na_dezembro_formacao_pela_data_que_a_linha_prova():
     fix, _ = cap.estruturais_base_inteira(_mt(dez(2019, 100.0, **soma)), com_fim, set())
     assert fix["@depois"].to_list() == [500.0]
     certo = soma | dict(classe_pn_fora_do_conjunto=None, q_PN=200.0)
-    assert cap.estruturais_base_inteira(_mt(dez(2019, 500.0, **certo)), com_fim, set())[0].height == 0
+    fix, antes = cap.estruturais_base_inteira(_mt(dez(2019, 500.0, **certo)), com_fim, set())
+    assert fix.height == 0 and antes.select("ano_mes", "caso", "me_documental").rows() == [("2019-12", cap.FIM_ENTRE_D_E_A, 500.0)]  # não fica calada
+    # nos direitos econômicos, a linha cuja quantidade já é a de depois da conversão (sem a classe do preço) não leva a fração
+    convertida = dict(q_ON=45.0, q_PN=0.0, p_PN=35.0, estimada_ON=True, me_ON=45.0, me_PN=0.0)
+    t = pl.DataFrame([dez(2021, 45.0, **convertida)])
+    fix, antes = cap.estruturais_base_inteira(t, {"regras": [e], "pendentes": []}, set())
+    assert fix.height == 0 and antes["caso"].to_list() == [cap.FIM_ENTRE_D_E_A]
 
 
 def test_direitos_economicos_param_se_a_classe_ganha_preco_proprio_e_terminam_no_fim():
