@@ -1,0 +1,25 @@
+{
+ "correcoes_novas": {
+  "b3_series": 359,
+  "delisting_exchange": 32,
+  "delisting_last_trade": 6,
+  "opa_cash_exit": 21
+ },
+ "ficam_no_yahoo_com_marca": 204,
+ "suspensoes_substituidas": 6,
+ "sem_comparacao": {
+  "quebra_b3": 296,
+  "sem_extremo_b3": 6
+ },
+ "formula_antiga": {
+  "b3_series / provento_na_janela": 29,
+  "preco_direto_b3 / provento_na_janela": 77,
+  "preco_direto_b3 / sem_conta_sem_extremo_b3": 5
+ },
+ "formula_antiga_acima_de": {
+  "0.001": 106,
+  "0.005": 21,
+  "0.01": 10,
+  "0.05": 2
+ }
+}

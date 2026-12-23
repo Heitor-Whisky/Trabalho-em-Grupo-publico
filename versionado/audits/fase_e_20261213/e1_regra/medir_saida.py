@@ -40,6 +40,8 @@ def barras_cotahist(arquivos, tickers, de, ate):
 
 def parte1(rr, reg, arquivos):
     reg = rr._load(reg)
+    # o direito de subscrição do ativo recebido e o dia em que ele passa a valer vêm depois do dia medido aqui: só a parte 2 os lê
+    reg = reg.with_columns(pl.lit(None, pl.String).alias(c) for c in reg.columns if c.startswith(("direito_", "ativo_desde")))
     simbolos = set(reg["simbolo_b3"]) | set(reg["simbolo_incorporadora"].drop_nulls()) | set(reg["simbolo_incorporadora_2"].drop_nulls())
     tickers = sorted(s.removesuffix(".B3") for s in simbolos if s)
     barras = barras_cotahist(arquivos, tickers, date(2008, 1, 1), date(2100, 1, 1))
