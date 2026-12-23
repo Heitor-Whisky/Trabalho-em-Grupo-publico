@@ -212,6 +212,135 @@ def _num_br(t):
         return None
 
 
+def _classes_do_bloco(bloco):
+    """marketdata (chave CLASSES_DAS_VERSOES_DO_RAD): {classe de PN: quantidade} de um bloco do 17.1 do RAD. O código da classe é a posição da letra no alfabeto (1 = A,
+    2 = B, 19 = S, a ação especial da 002437); de 101 em diante são classes de ON, fora daqui."""
+    import re as _re
+    pares = _re.findall(rb"<CodigoClasseAprf>(\d+)</CodigoClasseAprf>\s*<QuantidadeAcoes>([\d.,]+)</QuantidadeAcoes>", bloco) \
+        + _re.findall(rb"<ClasseAcaoPreferencial>(\d+)</ClasseAcaoPreferencial>\s*<QtdAcao>([\d.,]+)</QtdAcao>", bloco)
+    out = {}
+    for c, q in pares:
+        q = _num_br(q.decode())
+        if 1 <= int(c) <= 26 and q:
+            out["PN" + chr(64 + int(c))] = out.get("PN" + chr(64 + int(c)), 0.0) + q
+    return out
+
+
+def classes_do_capital_emitido(classes, capital, certos=None, autorizados=()):
+    """marketdata (chave CLASSES_DO_CAPITAL_EMITIDO; 004782): o FRE repete as classes de PN em cada quadro do 17.1, e o e02 juntava todos e ficava com a maior quantidade de
+    cada classe, muitas vezes a do capital autorizado (PNA 2.579.644 e PNB 20.871.668, contra 1.534.888 e 1.797.735 emitidas). Fica um quadro só por documento, o primeiro que
+    traz classe de PN com quantidade: o da autorização mais recente e, na mesma data, integralizado, emitido, subscrito (009415: o subscrito de 2020, e não o integralizado de
+    2014, que os FRE seguintes repetem). O documento que só as traz no autorizado sai. certos: {(companhia, doc_id): total de PN da leitura curada}; nesses, vem antes o quadro
+    cuja soma das classes é o total certo. autorizados: {(companhia, doc_id)} dos FRE só com o capital autorizado que outro documento confirmou como ações emitidas
+    (_confirmar_autorizados, cartão de 14/12/2026; 005991 FRE 4007): neles, e só neles, vale o quadro do autorizado, depois dos outros.
+    Junta a coluna pn_total: o total certo, ou o do próprio quadro."""
+    ch = ["company_id", "ID_Documento", "ID_Capital_Social"]
+    certos = pl.DataFrame([(c_, d_, float(q_)) for (c_, d_), q_ in sorted((certos or {}).items())], orient="row",
+                          schema={"company_id": pl.String, "ID_Documento": pl.String, "_certo": pl.Float64})
+    aut = pl.DataFrame(sorted((c_, str(d_)) for c_, d_ in autorizados), orient="row", schema={"company_id": pl.String, "ID_Documento": pl.String})
+    prior = {**PRIOR, "Capital Autorizado": 3}
+    capital = pl.concat([capital.filter(pl.col("Tipo_Capital").is_in(list(PRIOR))),
+                         capital.filter(pl.col("Tipo_Capital") == "Capital Autorizado").join(aut, on=["company_id", "ID_Documento"], how="semi")])
+    com_q = (classes.filter(pl.col("Tipo_Classe_Acao_Preferencial").str.starts_with("Preferencial"))
+             .with_columns(pl.col("Quantidade_Acoes").cast(pl.Float64, strict=False).alias("_q")).filter(pl.col("_q") > 0)
+             .group_by(*ch, "Tipo_Classe_Acao_Preferencial").agg(pl.col("_q").max()).group_by(ch).agg(pl.col("_q").sort().sum().alias("_soma")))
+    qd = (capital.join(com_q, on=ch, how="inner").join(certos, on=["company_id", "ID_Documento"], how="left")
+          .with_columns(pl.col("Tipo_Capital").replace_strict(prior).alias("_p"), pl.col("Data_Autorizacao_Aprovacao").str.to_date(strict=False).alias("_a"),
+                        (pl.col("Tipo_Capital") == "Capital Autorizado").alias("_aut"), ((pl.col("_soma") / pl.col("_certo") - 1).abs() <= 0.005).fill_null(False).alias("_fecha"),
+                        pl.coalesce("_certo", pl.col("Quantidade_Acoes_Preferenciais").cast(pl.Float64, strict=False)).alias("pn_total"))
+          .sort("company_id", "ID_Documento", "_fecha", "_aut", "_a", "_p", "ID_Capital_Social", descending=[False, False, True, False, True, False, False], nulls_last=True)
+          .unique(["company_id", "ID_Documento"], keep="first", maintain_order=True))
+    return classes.join(qd.select(*ch, "pn_total"), on=ch, how="inner", maintain_order="left")
+
+
+def documentos_de_letra_trocada(linhas):
+    """marketdata (chave CLASSES_DAS_VERSOES_DO_RAD; 018139 e 016608): versões do FRE que escrevem as quantidades das classes de PN com as letras trocadas entre si (a da B na A e
+    vice-versa), nos dados abertos ou no RAD. Para cada quantidade da companhia vista com duas letras, vale a letra da maioria dos documentos entregues até a entrega do
+    documento julgado, ele incluído (nenhum documento posterior decide); sai o documento que a traz com outra e também tem a classe da maioria, com outra quantidade. A mudança
+    de letra de verdade não sai: a classe antiga não está mais no documento (004081, PND para PNA). Empate não decide, nem a quantidade igual em duas classes do mesmo
+    documento (010880). linhas: [(companhia, doc_id, entrega, classe, quantidade)]. Devolve {(companhia, doc_id)}."""
+    docs = {}
+    for (cid, doc, pub, cl, q) in linhas:
+        if q and q > 1:
+            docs.setdefault((cid, str(doc)), (pub, {}))[1][cl] = q
+    votos = {}
+    for (cid, _doc), (pub, cls) in docs.items():
+        for cl, q in cls.items():
+            if list(cls.values()).count(q) == 1:
+                votos.setdefault((cid, q), []).append((pub, cl))
+
+    def certa(cid, q, ate):
+        n = {}
+        for pub, cl in votos.get((cid, q), []):
+            if pub <= ate:
+                n[cl] = n.get(cl, 0) + 1
+        ordem = sorted(n.values(), reverse=True)
+        return max(n, key=n.get) if len(ordem) > 1 and ordem[0] > ordem[1] else None
+
+    out = set()
+    for (cid, doc), (pub, cls) in docs.items():
+        for cl, q in cls.items():
+            c = certa(cid, q, pub)
+            if c is not None and c != cl and cls.get(c, q) != q:
+                out.add((cid, doc))
+    return out
+
+
+def quadro_das_classes(quadros, certo=None):
+    """marketdata (chave CLASSES_DAS_VERSOES_DO_RAD): (total de PN, {classe: quantidade}) de uma versão do RAD. É o primeiro de quadros, na ordem de
+    classes_do_capital_emitido; com leitura curada (certo), o primeiro cuja soma das classes é o total certo. Sem nenhum, o primeiro, contra o total certo: não fecha e sai."""
+    if certo is None:
+        return quadros[0]
+    return certo, next((cls for (_tot, cls) in quadros if cls and abs(sum(cls.values()) / certo - 1) <= 0.005), quadros[0][1])
+
+
+def classes_das_versoes_do_rad(abertos, rad, fora=(), certos=()):
+    """marketdata (chave CLASSES_DAS_VERSOES_DO_RAD; 002437 06 a 10/2026): os dados abertos da CVM guardam só a última versão do FRE de cada ano, e a divisão da PN em classes
+    das versões anteriores ficava de fora: a linha usava a de um documento mais velho. Só para a companhia com mais de uma classe de PN nas duas fontes juntas; nas outras não
+    há o que dividir. Nas duas fontes, a divisão vale quando a soma das classes é o total de PN do quadro (0,5%; o da leitura curada, se houver).
+    Fica fora, com a causa: a soma que não fecha; o quadro provadamente errado (fora: {(companhia, doc_id)}, ou leitura curada, certos, que nenhum quadro fecha); as letras
+    trocadas (documentos_de_letra_trocada); e a versão do RAD que já está nos dados abertos ou foi entregue no mesmo dia que outra (vale a dos dados abertos, depois a maior versão).
+    abertos e rad: [(companhia, doc_id, versao, entrega, total de PN, {classe: quantidade})].
+    Devolve (linhas aceitas do RAD, registro [(companhia, doc_id, versao, entrega, fonte, decisao)], {(companhia, doc_id)} dos dados abertos que saem)."""
+    k = lambda x: (x[0], str(x[1]))
+    fecha = lambda x: bool(x[4] and x[5]) and abs(sum(x[5].values()) / x[4] - 1) <= 0.005
+    letras = {}
+    for x in [*abertos, *(y for y in rad if fecha(y))]:
+        letras.setdefault(x[0], set()).update(x[5])
+    multi = {cid for cid, cl in letras.items() if len(cl) > 1}
+    abertos, rad = ([x for x in fonte if x[0] in multi] for fonte in (abertos, rad))
+    vale = lambda x: fecha(x) and k(x) not in fora
+    docs = {k(x) for x in abertos if vale(x)}
+    trocados = documentos_de_letra_trocada([(x[0], x[1], x[3], cl, q) for x in [*(y for y in abertos if vale(y)), *(y for y in rad if vale(y) and k(y) not in docs)]
+                                            for cl, q in x[5].items()])
+
+    def causa(x):
+        if not x[5]:
+            return "quadro_sem_classes"
+        if k(x) in fora or (k(x) in certos and not fecha(x)):
+            return "quadro_provado_errado"
+        if not fecha(x):
+            return "soma_das_classes_difere_do_total"
+        return "letras_trocadas_entre_as_classes" if k(x) in trocados else None
+
+    ordem = lambda x: (x[0], x[3], -x[2], str(x[1]))
+    aceitas, reg, saem, dias = [], [], set(), set()
+    for x in sorted(abertos, key=ordem):
+        dec = causa(x)
+        if dec is None:
+            dias.add((x[0], x[3]))
+        else:
+            saem.add(k(x))
+        reg.append((x[0], str(x[1]), x[2], x[3], "dados_abertos", dec or "incluido"))
+    for x in sorted(rad, key=ordem):
+        dec = "ja_nos_dados_abertos" if k(x) in docs else causa(x) or ("outra_versao_do_mesmo_dia" if (x[0], x[3]) in dias else None)
+        if dec is None:
+            dias.add((x[0], x[3]))
+            aceitas += [(x[0], str(x[1]), x[2], x[3], cl, q) for cl, q in sorted(x[5].items())]
+        reg.append((x[0], str(x[1]), x[2], x[3], "rad", dec or "incluido"))
+    return aceitas, reg, saem
+
+
 def _capital_fre_trecho(blobs, autorizado=False):
     """quadro 17.1 de um FRE do RAD (trechos): mesma escolha de fre_emitidas — prioridade integralizado > emitido > subscrito, depois a autorização mais recente.
     Formato antigo (até 2022, CapitalSocial.xml): CodigoTipoCapital 3 = integralizado, 1 = emitido, 2 = subscrito (4 = autorizado, fora). Formato novo:
@@ -230,7 +359,7 @@ def _capital_fre_trecho(blobs, autorizado=False):
                 c = g(b"CodigoTipoCapital").strip()
                 if c in cod:
                     dt = g(b"DataAutorizacaoCapital")[:10]
-                    lin.append((cod[c][1], dt, cod[c][0], _num_br(g(b"QuantidadeAcoesOrdinarias")), _num_br(g(b"QuantidadeAcoesPreferenciais")), _num_br(g(b"ValorCapitalSocial")), True))
+                    lin.append((cod[c][1], dt, cod[c][0], _num_br(g(b"QuantidadeAcoesOrdinarias")), _num_br(g(b"QuantidadeAcoesPreferenciais")), _num_br(g(b"ValorCapitalSocial")), True, _classes_do_bloco(m.group(1))))
         for bl in _re.finditer(rb"<InformacoesCapitalSocial>(.*?)</InformacoesCapitalSocial>", b, _re.S):
             corpo = bl.group(1)
             ini = [m.start() for m in _re.finditer(rb"<TipoCapital>", corpo)] + [len(corpo)]
@@ -242,19 +371,19 @@ def _capital_fre_trecho(blobs, autorizado=False):
                 if t in prior:
                     d = g(b"DataAutorizacao") or ""
                     iso = f"{d[6:10]}-{d[3:5]}-{d[0:2]}" if len(d) == 10 else ""
-                    lin.append((prior[t], iso, t, _num_br(g(b"QtdAcoesOrdinarias")), _num_br(g(b"QtdAcoesPreferenciais")), _num_br(g(b"ValorCapital")), False))
+                    lin.append((prior[t], iso, t, _num_br(g(b"QtdAcoesOrdinarias")), _num_br(g(b"QtdAcoesPreferenciais")), _num_br(g(b"ValorCapital")), False, _classes_do_bloco(reg_)))
     if not lin:
         return None
     # formato antigo (CapitalSocial.xml): autorização mais recente, depois o tipo (integralizado > emitido > subscrito): a ordem validada na amostra do RAD
     # (ler_amostra_rad.py, 07/12/2026). Formato novo: tipo, depois a autorização mais recente (a mesma de fre_emitidas nos dados abertos). Data vazia por último.
     desc = lambda s: "".join(chr(0x10FFFF - ord(ch)) for ch in s) if s else "\U0010FFFF"
     lin.sort(key=lambda x: (desc(x[1]), x[0]) if x[6] else (x[0], desc(x[1])))
-    p, dt, t, on, pn, vc, _ant = lin[0]
+    p, dt, t, on, pn, vc, _ant, cls = lin[0]
     try:
         aprov = _d.fromisoformat(dt) if dt and not dt.startswith("0001") else None
     except ValueError:
         aprov = None
-    return {"tipo_capital": t, "aprov": aprov, "ON": on, "PN": pn, "valor_capital": vc}
+    return {"tipo_capital": t, "aprov": aprov, "ON": on, "PN": pn, "valor_capital": vc, "classes": cls, "quadros": [(x[4], x[7]) for x in sorted(lin, key=lambda x: (desc(x[1]), x[0])) if x[7]] or [(pn, {})]}
 
 
 _SO_A_EMISSAO = set()                # marketdata (chave FRE_SO_O_AUMENTO_PELO_17_1): (company_id, doc_id, versao) dos FRE cujo próprio quadro mostra que o 17.1 lido é só a emissão
@@ -564,7 +693,7 @@ def _versoes_rad(E):
         # marketdata: chave VERSOES_RAD desligada = 2.24 (sem as versões do RAD)
         # v2.25 (revisão, item 1): RAD_NA_PRINCIPAL = False: as versões do RAD só entram na contemporânea até a decisão do pesquisador
         _RAD_CACHE["r"] = vazio
-        _RAD_CACHE["autorizados"] = []
+        _RAD_CACHE["autorizados"], _RAD_CACHE["classes"] = [], []
         _RAD_CACHE["dsd"], _RAD_CACHE["com_173"], _RAD_CACHE["ruins"] = [], set(), []
         return vazio
     import io as _io
@@ -605,7 +734,7 @@ def _versoes_rad(E):
         raise SystemExit(f"v2.25 (d): {falta.height} de {lista.height} documentos da lista do RAD sem trecho conferido; lista em {destino}. A rodada para (não usa o comportamento antigo).")
     sha = {r["id_rad"]: _j.loads(r["trechos_sha256"]) for r in ok.iter_rows(named=True)}
     rf, ri, reg, parar, autorizados, rt = [], [], [], [], [], []
-    dsd_rad, com_173, ruins_rad = [], set(), []
+    dsd_rad, com_173, ruins_rad, cls_rad = [], set(), [], []
     reg += [{"id_rad": i, "decisao": "documento_quebrado_no_rad (conferido em sem_quadro_conferidos.csv): fica fora"} for i in sorted(fora_quebrados["id_rad"].to_list())]
     for r in lista.join(fora_quebrados.select("id_rad"), on="id_rad", how="anti").sort("tipo_doc", "company_id", "data_entrega", "id_rad").iter_rows(named=True):
         d = _cm.RAD_VERSOES / "trechos" / r["id_rad"]
@@ -626,6 +755,7 @@ def _versoes_rad(E):
                 ca = _capital_fre_trecho(blobs, autorizado=True)
                 if ca is not None and ca["ON"] is not None:
                     autorizados.append((r, entrega, ca))
+                    cls_rad.append((r["company_id"], str(r["id_rad"]), int(r["versao"]), entrega, ca["quadros"], True))
                     continue
             if c is None or c["ON"] is None:
                 # v2.25 (revisão, item 3): só fica fora se conferido à mão (sem_quadro_conferidos.csv); senão a rodada para com a lista
@@ -649,6 +779,7 @@ def _versoes_rad(E):
                     ruins_rad.append({"company_id": r["company_id"], "ano_fre": r["ano_fre"], "ID_Documento": r["id_rad"], "Versao": str(r["versao"]), "entrega": entrega,
                                       "Quantidade_Total_Acoes": tot, "total_implicito": ti, "dif_log_distribuicao": math.log(tot / ti),
                                       "ON": c["ON"], "PN": c["PN"]})
+            cls_rad.append((r["company_id"], str(r["id_rad"]), int(r["versao"]), entrega, c["quadros"], False))
             for esp in ("ON", "PN"):
                 rf.append({"company_id": r["company_id"], "especie": esp, "tipo_doc": "FRE", "doc_id": r["id_rad"], "versao": int(r["versao"]), "data_ref": entrega,
                            "data_pub": entrega, "emitidas": c[esp], "tipo_capital": c["tipo_capital"], "ano_fre": int(r["ano_fre"]) if r["ano_fre"] else None,
@@ -682,6 +813,7 @@ def _versoes_rad(E):
     out = (pl.DataFrame(rf, schema=sch_f), pl.DataFrame(ri, schema=sch_i), pl.DataFrame(reg, schema=sch_r), pl.DataFrame(rt, schema=sch_t))
     _RAD_CACHE["r"] = out
     _RAD_CACHE["dsd"], _RAD_CACHE["com_173"], _RAD_CACHE["ruins"] = dsd_rad, com_173, ruins_rad
+    _RAD_CACHE["classes"] = cls_rad
     _RAD_CACHE["autorizados"] = autorizados      # decididos em _confirmar_autorizados, contra os documentos que a cadeia usa
     return out
 
@@ -3081,10 +3213,42 @@ def main():
             print("contemporânea: cortes", len(cortes), "| estados de emitidas", te.height, "em", te.select(CHAVE_E).n_unique(), "documentos | estados de tesouraria", tt.height)
         E.gravar(tes_cls, "acoes_docs_tesouraria_fre_classe")
         cl = E.ler_v2("fre_capital_classe")
+        certos_ = {}
+        if _cm.CLASSES_DO_CAPITAL_EMITIDO:
+            if _cm.LEITURAS_CURADAS is not None:                         # o total de PN que a cadeia adota no lugar do quadro lido
+                certos_ = {(r_["company_id"], str(r_["doc_id"])): float(r_["quantidade_certa"]) for r_ in E.ler_csv(_cm.LEITURAS_CURADAS, infer_schema_length=0).iter_rows(named=True)
+                           if r_["especie"] == "PN" and float(r_["quantidade_certa"]) > 0}
+            # os FRE só com o autorizado que a cadeia usa, porque outro documento traz a mesma quantidade como emitida (tipo gravado por _confirmar_autorizados)
+            aut_ = {(c_, str(d_)) for c_, d_ in _versoes_rad(E)[0].filter(pl.col("tipo_capital") == "Capital Autorizado (confirmado)").select("company_id", "doc_id").iter_rows()}
+            antes_ = cl.select("company_id", "ID_Documento").n_unique()
+            cl = classes_do_capital_emitido(cl, E.ler_v2("fre_capital"), certos_, aut_)
+            print("classes de PN: documentos dos dados abertos com quadro de capital emitido:", cl.select("company_id", "ID_Documento").n_unique(), "de", antes_)
         cl = cl.with_columns(pl.col("data_entrega").str.to_date(strict=False).alias("data_pub"), pl.col("Quantidade_Acoes").cast(pl.Float64, strict=False).alias("q"), pl.col("Tipo_Classe_Acao_Preferencial").str.extract(r"Classe (\w+)").alias("letra"))
         cl = cl.filter(pl.col("Tipo_Classe_Acao_Preferencial").str.starts_with("Preferencial"), pl.col("q") > 0).with_columns((pl.lit("PN") + pl.col("letra")).alias("classe"))
+        totais_ = {(c_, str(d_)): q_ for c_, d_, q_ in cl.select("company_id", "ID_Documento", "pn_total").iter_rows()} if _cm.CLASSES_DO_CAPITAL_EMITIDO else {}
         cl = cl.group_by("company_id", "ID_Documento", "Versao", "data_pub", "classe").agg(pl.col("q").max()).with_columns((pl.col("q") / pl.col("q").sort().sum().over("company_id", "ID_Documento", "Versao")).alias("proporcao")) \
             .rename({"ID_Documento": "doc_id", "Versao": "versao"}).sort("company_id", "data_pub")
+        if _cm.CLASSES_DAS_VERSOES_DO_RAD:                               # marketdata (002437 10/2026): e a das versões do RAD
+            _versoes_rad(E)
+            fora_ = {(c_, str(d_)) for (c_, d_, _v) in _SO_A_EMISSAO} - set(certos_)
+            if _cm.DESCARTES_CURADOS is not None:
+                fora_ |= {(r_["company_id"], str(r_["doc_id"])) for r_ in E.ler_csv(_cm.DESCARTES_CURADOS, infer_schema_length=0).iter_rows(named=True)
+                          if r_["especie"] == "PN" and r_.get("campos") != "tesouraria"}
+            ab_ = {}
+            for c_, d_, v_, p_, k_, q_ in cl.select("company_id", "doc_id", "versao", "data_pub", "classe", "q").iter_rows():
+                ab_.setdefault((c_, str(d_), int(v_), p_), {})[k_] = q_
+            ac_, reg_cl, saem_ = classes_das_versoes_do_rad(
+                [(*k_, totais_.get(k_[:2]), cls_) for k_, cls_ in ab_.items()],
+                [(c_, d_, v_, p_, *quadro_das_classes(qs_, certos_.get((c_, d_)))) for (c_, d_, v_, p_, qs_, so_aut_) in _RAD_CACHE.get("classes") or []
+                 if not so_aut_ or (c_, d_) in aut_], fora_, set(certos_))
+            cl = cl.filter(~pl.struct("company_id", "doc_id").map_elements(lambda x_: (x_["company_id"], str(x_["doc_id"])) in saem_, return_dtype=pl.Boolean))
+            n_ab = cl.height
+            cl = pl.concat([cl, pl.DataFrame(ac_, orient="row", schema={"company_id": pl.String, "doc_id": pl.String, "versao": pl.Int64, "data_pub": pl.Date, "classe": pl.String,
+                                                                        "q": pl.Float64}).with_columns(
+                (pl.col("q") / pl.col("q").sum().over("company_id", "doc_id", "versao")).alias("proporcao")).select(cl.columns).cast(cl.schema)]).sort("company_id", "data_pub", "doc_id", "classe")
+            reg_cl = pl.DataFrame(reg_cl, orient="row", schema={"company_id": pl.String, "doc_id": pl.String, "versao": pl.Int64, "data_pub": pl.Date, "fonte": pl.String, "decisao": pl.String})
+            E.gravar(reg_cl, "acoes_docs_classes_rad")
+            print("classes de PN das versões do RAD: linhas", cl.height - n_ab, "| decisões:", reg_cl.group_by("fonte", "decisao").len().sort("fonte", "decisao").to_dicts())
         E.gravar(cl, "acoes_docs_classes")
         fl = fluxos(E, led, emit)
         fl = comprovar_fluxos(fl, emit, ix_fre, ipe)

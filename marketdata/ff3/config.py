@@ -102,7 +102,11 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           # fase E (revisão do PR 144, 021636 12/2019), motor do e04: a projeção para trás desfaz a conversão parcial que tem quantidade e razão em documento
           "CONVERSAO_PARCIAL_DESFEITA": bool,
           # fase E (E5av, 027626 02/2025), triagem do e02: o ITR/DFP reapresentado de uma data antiga não condena documento com referência posterior
-          "REAPRESENTACAO_ANTIGA_NAO_CONDENA": bool}
+          "REAPRESENTACAO_ANTIGA_NAO_CONDENA": bool,
+          # e02 (002437 10/2026): os dados abertos só guardam a última versão do FRE de cada ano; a divisão das classes de PN vem também das versões do RAD
+          "CLASSES_DAS_VERSOES_DO_RAD": bool,
+          # e02 (004782): a divisão das classes sai de um quadro só do FRE (integralizado, emitido ou subscrito), sem o capital autorizado
+          "CLASSES_DO_CAPITAL_EMITIDO": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")
@@ -215,7 +219,7 @@ def load(arquivo) -> Config:
     # uma regra que depende de outra desligada não roda: ligada, o manifesto diria "ligada" para uma regra que não rodou (revisão de 13/12/2026, M3)
     dependem = {"REGRA_A_DUAS_PASSADAS": "QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_POTENCIA_BRUTA": "QUANTIDADE_IMPOSSIVEL_CONTRA_FRE",
                 "B2_VIZINHO_CONCORDANTE": "B2_REFERENCIA_ANTES_DA_APROVACAO", "RAD_NA_PRINCIPAL": "VERSOES_RAD", "REINICIO_COM_TESTES": "ZERO_E_PASSO",
-                "TESOURARIA_POSICAO_MAIS_RECENTE": "VERSOES_RAD",
+                "TESOURARIA_POSICAO_MAIS_RECENTE": "VERSOES_RAD", "CLASSES_DAS_VERSOES_DO_RAD": "CLASSES_DO_CAPITAL_EMITIDO",
                 "PORTAO_FRE_CONFIRMADO": "FRE_TODA_HISTORIA"}
     sem_efeito = [f"{k} (pede {m})" for k, m in dependem.items() if regras[k] and not regras[m]]
     if regras["ZERO_REGRA"] != "atual" and not regras["ZERO_E_PASSO"]:
