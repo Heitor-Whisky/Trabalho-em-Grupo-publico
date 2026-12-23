@@ -19,7 +19,7 @@ As duas coletas da B3 não bastam. Entram também as de 04/10 e 17/10/2026, copi
 ### A fila (`saidas/fila_series.csv`)
 
 - 156 proventos repetidos sem prova, contados uma vez, como manda a decisão de 23/12/2026.
-- 35 saltos depois de 01/10/2026, medidos contra a mediana do dia. Nenhum tem evento registrado; 18 são de 26/10/2026, em que o Ibovespa caiu 13,88% segundo a imprensa (conferido na revisão do PR 170). **Os outros 17 ainda não foram lidos.**
+- 35 saltos depois de 01/10/2026, medidos contra a mediana do dia. Nenhum tem evento registrado; 18 são de 26/10/2026, em que o Ibovespa caiu 13,88% segundo a imprensa (conferido na revisão do PR 170). Os outros 17 (14 papéis) foram lidos em seguida: o índice de documentos da CVM (IPE de 2026, entregas até 18/12) não traz, de 25 dias antes a 12 dias depois de cada um, grupamento, desdobramento ou bonificação que a série não tenha. Os grupamentos da Sequoia (03/11) e da Contax (31/07) já estão nela, e a PDG homologou um aumento de capital em 05/10, dias antes da queda. Seis são de papel que quase não negocia (CEDO3, GPAR3, TXRX3, ESTR4, CEGR3, GSHP3). Ficam como preço de mercado, sem correção. A leitura foi pelos assuntos do índice, não pelo texto de cada documento.
 
 ## O registro da saída da bolsa
 
