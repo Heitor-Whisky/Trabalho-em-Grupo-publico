@@ -1,0 +1,230 @@
+"""A capitalização nova entra na base num passo com controle próprio (marketdata/cadeia_base/capitalizacao.py): a cadeia inteira num mundo pequeno, da
+preflight à cópia, com a tabela trocada depois da trava, e os controles que têm de reprovar."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cadeia_sintetica as mundo  # noqa: E402
+
+from marketdata.cadeia_base import capitalizacao, cli, comum, decisoes, insumos, preflight  # noqa: E402
+from marketdata.cadeia_base.config import load  # noqa: E402
+from marketdata.services import estimation_preparation, formation_panel  # noqa: E402
+
+CONFIG = Path("config/cadeia_base/sintetica.json")
+A, B, C = mundo.COMPANIES[:3]
+CAP, OLD_CAP = (f"data/research/{n}/capitalizacao_documental.parquet" for n in ("cap_nova", "cap_antiga"))
+BASE_LINE = {(B, "2021-12"): 4321.0}  # a linha-base mudou, sem correção do pacote
+CHANGE = {(A, "2021-06"): 9000.0, (B, "2021-06"): None, (C, "2022-03"): 777.0, (C, "2020-05"): 1.0}  # troca, perde, troca e um mês que a formação não lê
+
+
+@pytest.fixture(scope="module")
+def approved_world(tmp_path_factory):
+    """O mundo com a cadeia rodada até a trava e a base com a capitalização nova preparada e ainda não conferida (as etapas lentas, uma vez só)."""
+    root = tmp_path_factory.mktemp("mundo")
+    with pytest.MonkeyPatch.context() as m:
+        _environment(m, root)
+        mundo.montar(root, capitalizacao=True)
+        mundo.capitalization(root / CAP, CHANGE, BASE_LINE, root / OLD_CAP)
+        raw = json.loads((root / CONFIG).read_text("utf8"))
+        raw["capitalizacao_nova"] = {"tabela": "data/research/cap_nova/capitalizacao_documental.parquet", "log_marca": "data/research/cap_nova/log_marca.csv"}
+        mundo.write_json(root / CONFIG, raw)
+        m.chdir(root)
+        plan = cli.ordem(load(CONFIG), CONFIG)
+        run(plan[:plan.index(step("conferir-capitalizacao"))])
+    return root
+
+
+def _environment(m, root):
+    for k, v in {"MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1"}.items():
+        m.setenv(k, v)
+    m.setattr(comum, "local_changes", lambda c: [])
+    m.setattr(preflight, "local_changes", lambda c: [])
+
+
+@pytest.fixture
+def world(approved_world, monkeypatch):
+    _environment(monkeypatch, approved_world)
+    monkeypatch.chdir(approved_world)
+    return load(CONFIG)
+
+
+def step(name: str) -> str:
+    return f"python -m marketdata cadeia-base {CONFIG.as_posix()} {name}"
+
+
+def run(commands) -> None:
+    """Os comandos que ``plano`` imprime, no mesmo processo."""
+    parser = argparse.ArgumentParser()
+    cli.adicionar_argumentos(parser)
+    for command in commands:
+        words = command.split()[3:]
+        if words[0] == "formation":
+            formation_panel.execute(Path(words[1]))
+        elif words[0] == "prepare-estimation":
+            estimation_preparation.execute(Path(words[1]))
+        else:
+            assert cli.executar(parser.parse_args(words[1:])) == 0, command
+
+
+def sides(c):
+    return {"a": decisoes.read_side(c.RUN_BASE / "resultado"), "b": decisoes.read_side(capitalizacao.base_folder(c) / "resultado")}
+
+
+def compare(c, s, changed=None):
+    rows = pl.read_csv(c.O / "capitalizacao/linhas_mudadas.csv", infer_schema_length=0) if changed is None else changed
+    old, new = (pl.read_csv(p / "marcas.csv", infer_schema_length=0) for p in (c.LAYERS, capitalizacao.folder(c) / "camadas"))
+    marked = old.join(new, on=comum.KEY, suffix="_b").filter(pl.col(capitalizacao.MARK) != pl.col(capitalizacao.MARK + "_b"))
+    return capitalizacao.compare(s, json.loads((capitalizacao.base_folder(c) / "base.json").read_text("utf8")), rows, marked)
+
+
+def test_a_formacao_muda_so_o_valor_de_mercado_e_a_marca_segue_o_log(world):
+    receipt = json.loads((world.O / "capitalizacao/formacao.json").read_text("utf8"))
+    assert receipt["tudo_ok"] and receipt["B"]["painel"]["mudancas"] == {"perde": 1, "troca": 3} and receipt["B"]["manifest"]["preenchidos_ok"]
+    marks = pl.read_csv(capitalizacao.folder(world) / "camadas/marcas.csv", infer_schema_length=0).filter(pl.col(capitalizacao.MARK) == "true")
+    assert sorted(marks.select(comum.KEY).rows()) == [(A, "2021-06-30"), (B, "2021-06-30"), (C, "2022-03-31")]
+    assert receipt["B"]["explicacao"]["por_correcao_e_mudanca"] == {"erro_provado|perde": 1, "erro_provado|troca": 2, "linha_base|troca": 1}
+    edges = pl.read_csv(world.O / "capitalizacao/ganharam_e_perderam_valor.csv", infer_schema_length=0)
+    assert edges.select(*comum.KEY, "mudanca", "correcao").rows() == [(B, "2021-06-30", "perde", "erro_provado")]
+
+
+def test_o_controle_aprova_e_reprova_o_que_a_tabela_nao_explica(world):
+    out = compare(world, sides(world))
+    assert out["tudo_ok"], out
+    moved = out["tabelas"]["observacoes_auditadas"]["colunas_mudadas"]
+    assert {"market_value", "ln_me", "bm", capitalizacao.MARK} <= set(moved) and moved["market_value"] == 4
+    # uma linha a menos na lista das mudadas: a mudança dela fica sem causa
+    rows = pl.read_csv(world.O / "capitalizacao/linhas_mudadas.csv", infer_schema_length=0)
+    assert "ln_me" in compare(world, sides(world), rows.filter(pl.col("company_id") != C))["tabelas"]["observacoes_auditadas"]["fora"]
+
+    def spoiled(name, edit):
+        s = sides(world)
+        s["b"][name] = edit(s["b"][name])
+        return compare(world, s)
+    out = spoiled("base_principal", lambda f: f.with_columns(pl.col("roa_pct") + 1))
+    assert not out["tudo_ok"] and "roa_pct" in out["tabelas"]["base_principal"]["fora"]
+    out = spoiled("base_principal", lambda f: f.head(f.height - 1))
+    assert not out["tudo_ok"] and out["tabelas"]["base_principal"]["linhas"]["so_num_lado"] == 1
+    out = spoiled("observacoes_auditadas", lambda f: f.with_columns(pl.when(pl.col("company_id") == A).then(pl.col("ln_me") + 1).otherwise(pl.col("ln_me")).alias("ln_me")))
+    assert not out["tudo_ok"] and out["variaveis_fora"]["observacoes_auditadas"]["ln_me"] > 1
+    # a variável apagada onde o valor de mercado ainda a dá; onde o próprio valor ficou vazio (B 2021-06), ela pode ficar
+    out = spoiled("observacoes_auditadas", lambda f: f.with_columns(pl.when(pl.col("company_id") == C).then(None).otherwise(pl.col("ln_me")).alias("ln_me")))
+    assert not out["tudo_ok"] and out["variaveis_fora"]["observacoes_auditadas"]["ln_me"] > 1
+    out = spoiled("base_principal", lambda f: f.with_columns(pl.col("bm_winsor") * 2))
+    assert not out["tudo_ok"] and "bm_winsor" in out["winsorizacao"]["fora_dos_limites"]
+    out = spoiled("limites", lambda t: t | {"_winsor": t["_winsor"].with_columns(pl.col("upper") + 1)})
+    assert not out["tudo_ok"] and out["winsorizacao"]["limites_mudados_sem_causa"]
+    out = spoiled("sensibilidade", lambda f: f.with_columns(pl.col("observations") + 1))
+    assert not out["tudo_ok"] and "main" in out["sensibilidade"]["fora"]
+
+
+def test_o_valor_lido_tem_de_ser_o_da_tabela_em_toda_linha(world):
+    paths = [f / "B/resultado/painel_formacao.parquet" for f in (world.FORMATION, capitalizacao.folder(world) / "formacao")]
+    old, new = (pl.read_parquet(p) for p in paths)
+    values = ["market_value", "market_value_date"]
+    tables = [capitalizacao.monthly(f"data/research/{n}/capitalizacao_documental.parquet", values) for n in ("cap_antiga", "cap_nova")]
+    out, changed = capitalizacao.compare_values(old, new, *tables)
+    assert out["ok"] and changed.height == 4
+    wrong = new.with_columns(pl.when((pl.col("company_id") == A) & pl.col("market_value").is_not_null()).then(pl.col("market_value") * 2).otherwise(pl.col("market_value"))
+                             .alias("market_value"))
+    out, _ = capitalizacao.compare_values(old, wrong, *tables)
+    assert not out["ok"] and list(out["fora_da_tabela"]) == ["depois:market_value"]
+    out, _ = capitalizacao.compare_values(old, new.with_columns(pl.col("assets") + 1), *tables)
+    assert not out["ok"] and out["colunas_fora"] == ["assets"]
+
+
+def test_a_copia_leva_a_base_com_a_capitalizacao_nova_e_so_com_a_conferencia(world, monkeypatch):
+    """O fim da cadeia: sem a conferência nada é copiado; com ela, a base copiada é a nova, com a marca nova, e a vigia passou limpa em toda etapa."""
+    with pytest.raises(SystemExit, match="vigia|conferencia"):
+        run([step("copiar")])
+    plan = cli.ordem(world, CONFIG)
+    run([step("conferir-capitalizacao")])
+    # as decisões da base partem da base com a capitalização nova, não da que a trava aprovou
+    monkeypatch.setitem(world.raw, "decisoes_da_base", {"fca_situation": True})
+    monkeypatch.setattr(decisoes, "apply", lambda cfg, _: cfg | {"quality_flags": cfg["quality_flags"] | {"fca_situation": True}})
+    assert Path(decisoes.configurar(world)["origem"]) == capitalizacao.base_folder(world) / "base.json"
+    assert json.loads((decisoes.folder(world) / "base.json").read_text("utf8"))["inputs"]["row_flags"].endswith("base_capitalizacao/camadas/marcas.csv")
+    monkeypatch.undo()
+    _environment(monkeypatch, world.ROOT)
+    monkeypatch.chdir(world.ROOT)
+    run(plan[plan.index(step("conferir-capitalizacao")) + 1:])
+    base = pl.read_parquet(world.NEW_BASE / "base_principal.parquet")
+    old = pl.read_parquet(world.RUN_BASE / "resultado/base_principal.parquet")
+    assert base.height == old.height and not base["market_value"].equals(old["market_value"])
+    assert (world.NEW_BASE / "marcas.csv").read_bytes() == (capitalizacao.folder(world) / "camadas/marcas.csv").read_bytes()
+    ran = [e for e in insumos.ETAPAS if e not in insumos.ETAPAS_DECISOES]
+    assert insumos.vigia_limpa(world, insumos.registros(ran)) == []
+
+
+def test_a_configuracao_pede_a_tabela_e_o_log_do_mesmo_manifest(world):
+    class Fake:
+        path = staticmethod(world.path)
+        raw = {"capitalizacao_nova": {"tabela": "x"}}
+    with pytest.raises(SystemExit, match="pede exatamente"):
+        capitalizacao.ligada(Fake())
+    Fake.raw = {}
+    assert capitalizacao.ligada(Fake()) == {}
+    Fake.raw = {"capitalizacao_nova": {"tabela": "data/research/cap_nova/capitalizacao_documental.parquet", "log_marca": "data/research/marcas/log_marca.csv"}}
+    with pytest.raises(SystemExit, match="não é a saída que o manifest.json da tabela registrou"):
+        capitalizacao.checked_inputs(Fake())
+
+
+def test_so_a_saida_da_base_inteira_com_o_proprio_log_entra(world):
+    """A saída do mês novo tem os mesmos arquivos, mas o log só do mês novo: apagaria a marca das outras correções."""
+    folder = world.path(CAP).parent
+    manifest, log = folder / "manifest.json", folder / "log_marca.csv"
+    original, rows = manifest.read_bytes(), log.read_bytes()
+    raw = json.loads(original)
+    try:
+        mundo.write_json(manifest, raw | {"modo": "mes_novo"})
+        with pytest.raises(SystemExit, match="pede a saída da base inteira"):
+            capitalizacao.checked_inputs(world)
+        mundo.write_json(manifest, raw)
+        capitalizacao.check_log(world)
+        log.write_bytes(rows[:rows.rstrip().rfind(b"\n") + 1])
+        with pytest.raises(SystemExit, match="não é o log que a própria tabela dá"):
+            capitalizacao.check_log(world)
+        log.write_bytes(rows)
+        mundo.write_json(manifest, raw | {"saidas_sha256": {n: h for n, h in raw["saidas_sha256"].items() if n != capitalizacao.DIFFERENCES}})
+        with pytest.raises(SystemExit, match="capitalizacao_nova.diferencas"):
+            capitalizacao.checked_inputs(world)
+    finally:
+        manifest.write_bytes(original)
+        log.write_bytes(rows)
+
+
+def test_a_lista_das_diferencas_tem_de_ser_contra_a_tabela_que_a_formacao_leu(world, monkeypatch, tmp_path):
+    raw = json.loads((world.path(CAP).parent / "manifest.json").read_text("utf8"))
+    monkeypatch.setattr(capitalizacao, "table_manifest", lambda c: raw | {"insumos": {"comparar": {"sha256": "outra"}}})
+    monkeypatch.setattr(capitalizacao, "folder", lambda c: c.BASE_STAGING / "base_capitalizacao_outra")
+    monkeypatch.setattr(capitalizacao, "guard_published", lambda c: None)  # outro teste do módulo já copiou a base
+    with pytest.raises(SystemExit, match="contra outra tabela"):
+        capitalizacao.configurar(world)
+
+
+def test_todo_valor_mudado_tem_de_estar_na_lista_com_o_mesmo_antes_e_depois(world):
+    differences = pl.read_csv(world.path(CAP).parent / capitalizacao.DIFFERENCES, infer_schema_length=0)
+    changed = pl.read_csv(world.O / "capitalizacao/linhas_mudadas.csv", infer_schema_length=0).drop("correcao").with_columns(
+        pl.col("market_value_antes", "market_value_depois").cast(pl.Float64))
+    assert capitalizacao.explained(changed, differences)[0]["ok"]
+    out, _ = capitalizacao.explained(changed, differences.filter(pl.col("company_id") != A))
+    assert not out["ok"] and out["sem_explicacao"] == [[A, "2021-06-30"]]
+    for column in ("me_vigente", "me_base_inteira"):
+        out, _ = capitalizacao.explained(changed, differences.with_columns(pl.when(pl.col("company_id") == C).then(pl.lit("5.0")).otherwise(pl.col(column)).alias(column)))
+        assert not out["ok"] and out["sem_explicacao"] == [[C, "2022-03-31"]]
+    # a lista não traz diferença de arredondamento (tolerância dela); some só o que está dentro
+    tiny = changed.filter(pl.col("company_id") == A).with_columns((pl.col("market_value_antes") * (1 + 1e-9)).alias("market_value_depois"))
+    out, _ = capitalizacao.explained(tiny, differences.clear())
+    assert out["ok"] and out["por_correcao_e_mudanca"] == {"arredondamento|troca": 1}
+
+
+def test_a_marca_antiga_de_valor_mudado_fora_do_log_vai_para_a_lista():
+    changed = pl.DataFrame({"company_id": ["X", "Y", "Z", "W"], "formation_date": ["2021-06-30"] * 4, "mudanca": ["troca", "troca", "troca", "so_data_ou_referencia"]})
+    marks = pl.DataFrame({"company_id": ["X", "Y", "Z", "W"], "formation_date": ["2021-06-30"] * 4, capitalizacao.MARK: ["false", "true", "false", "false"],
+                          "capitalizacao_unit": ["true", "true", "false", "true"], "capitalizacao_corrigida": ["true", "false", "false", "false"]})
+    out = capitalizacao.unexplained_marks(changed, marks)
+    assert out.select("company_id", "marcas_antigas").rows() == [("X", "capitalizacao_unit|capitalizacao_corrigida")]
