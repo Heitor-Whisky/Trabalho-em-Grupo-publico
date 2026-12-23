@@ -1,4 +1,5 @@
 """Caixa pela DFC e dívida pela soma das contas, com prova do próprio documento (marketdata/analytics/balance_evidence.py)."""
+import importlib.util
 import json
 from decimal import Decimal
 from pathlib import Path
@@ -124,3 +125,36 @@ def test_a_chave_da_rodada6_e_a_regra_da_publicacao_tem_a_mesma_marca():
     out = stocks(lines, debt_from_children=key)
     marked = {name for name, cell in out.items() if key["version"] in str(cell.calculation)}
     assert {"debt_long", "gross_debt_reported", "net_debt", "invested_capital"} <= marked <= set(rule["variaveis"])
+
+
+def test_o_caixa_da_rodada6_sai_da_tabela_das_notas_lidas():
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("montar_notas", root / "versionado/audits/caixa_divida_20261223/montar_notas.py")
+    notes = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(notes)
+    key = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))["cash_from_cash_flow"]
+    assert key == notes.policy() and key["enabled"]
+    covered = lambda r: any(n["company_id"] == r["company_id"] and n["start"] <= r["data"] <= n["end"] for n in key["notes"])
+    readings = notes.readings()
+    assert all(covered(r) for r in readings if r["confirma"] == "sim") and not any(covered(r) for r in readings if r["confirma"] == "nao")
+    assert all(r["leitura"] and r["escopo"] and len(r["sha256_pacote"]) == 64 for r in readings)
+
+
+def test_a_nota_de_um_exercicio_vale_para_os_trimestres_dele_e_o_nao_corta_o_periodo():
+    spec = importlib.util.spec_from_file_location("montar_notas", Path(__file__).resolve().parents[1] / "versionado/audits/caixa_divida_20261223/montar_notas.py")
+    notes = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(notes)
+    row = lambda data, tipo, confirma: {"company_id": "c", "data": data, "tipo": tipo, "confirma": confirma, "documento": tipo, "protocolo": data}
+    out = notes.periods([row("2012-12-31", "DFP", "sim"), row("2013-12-31", "DFP", "ilegivel"), row("2014-12-31", "DFP", "sim"), row("2015-12-31", "DFP", "nao"),
+                         row("2016-03-31", "ITR", "sim")])
+    assert [(n["start"], n["end"]) for n in out] == [("2012-01-01", "2014-12-31"), ("2016-03-31", "2016-03-31")]
+
+
+def test_a_regra_da_publicacao_do_caixa_cobre_tudo_o_que_leva_a_marca():
+    root = Path(__file__).resolve().parents[1]
+    key = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))["cash_from_cash_flow"]
+    rule = json.loads((root / "versionado/live/regras_release/caixa_pela_dfc_20261223.json").read_text("utf8"))
+    assert rule["marcas"] == [key["version"]]
+    out = stocks([line("BPA", "1.01.02", 9_000_000), line("DFC_MI", "6.05.02", 10_000_000)], cash_from_cash_flow={**key, "notes": [NOTE]})
+    marked = {name for name, cell in out.items() if key["version"] in str(cell.calculation)}
+    assert {"cash", "eligible_cash", "net_debt", "invested_capital"} <= marked <= set(rule["variaveis"])

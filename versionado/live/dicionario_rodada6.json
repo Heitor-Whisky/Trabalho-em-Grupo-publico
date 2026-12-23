@@ -1,5 +1,5 @@
 {
- "version": "round10-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1-v10d-catalog-v2-ebitda-dfc-20261129-contas-20261130-juiz-ebitda-20261223-divida-filhas-20261223",
+ "version": "round10-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1-v10d-catalog-v2-ebitda-dfc-20261129-contas-20261130-juiz-ebitda-20261223-divida-filhas-20261223-caixa-dfc-20261223",
  "accounts": [],
  "ratios": [],
  "components": {
@@ -21340,5 +21340,283 @@
   "version": "divida_pelas_filhas_20261223",
   "source": "Decisão do pesquisador, 23/12/2026 18:27 UTC, cartão \"Somar se o passivo fechar\": a conta-mãe da dívida zerada vale a soma das contas abaixo dela quando o total do passivo do prazo só fecha com elas; medição em versionado/audits/caixa_divida_20261223",
   "tolerance": "2000"
+ },
+ "cash_from_cash_flow": {
+  "enabled": true,
+  "version": "caixa_pela_dfc_com_nota_20261223",
+  "source": "Decisão do pesquisador, 23/12/2026 18:27 UTC, cartão \"Só onde a nota explicativa confirmar\": o caixa passa ao saldo final da DFC quando a diferença são as aplicações do balanço e a nota as chama de equivalentes de caixa; leituras em versionado/audits/caixa_divida_20261223/notas_caixa.csv",
+  "tolerance": "2000",
+  "notes": [
+   {
+    "company_id": "BR_CVM_002100",
+    "start": "2020-01-01",
+    "end": "2026-03-31",
+    "source": "notas_caixa.csv: DFP 2021-12-31 v1 112057 a ITR 2026-03-31 v1 156658"
+   },
+   {
+    "company_id": "BR_CVM_002577",
+    "start": "2011-01-01",
+    "end": "2020-12-31",
+    "source": "notas_caixa.csv: DFP 2012-12-31 v1 25195 a DFP 2020-12-31 v4 102348"
+   },
+   {
+    "company_id": "BR_CVM_004537",
+    "start": "2012-01-01",
+    "end": "2021-12-31",
+    "source": "notas_caixa.csv: DFP 2013-12-31 v1 34909 a DFP 2021-12-31 v1 112717"
+   },
+   {
+    "company_id": "BR_CVM_005312",
+    "start": "2013-03-31",
+    "end": "2013-06-30",
+    "source": "notas_caixa.csv: ITR 2013-03-31 v1 27811 a ITR 2013-06-30 v1 30810"
+   },
+   {
+    "company_id": "BR_CVM_005410",
+    "start": "2011-01-01",
+    "end": "2011-12-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 14329"
+   },
+   {
+    "company_id": "BR_CVM_005762",
+    "start": "2019-01-01",
+    "end": "2026-03-31",
+    "source": "notas_caixa.csv: DFP 2019-12-31 v1 91829 a ITR 2026-03-31 v1 157210"
+   },
+   {
+    "company_id": "BR_CVM_006173",
+    "start": "2011-01-01",
+    "end": "2011-12-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 15473"
+   },
+   {
+    "company_id": "BR_CVM_006343",
+    "start": "2012-01-01",
+    "end": "2013-03-31",
+    "source": "notas_caixa.csv: DFP 2012-12-31 v4 25225 a ITR 2013-03-31 v2 27928"
+   },
+   {
+    "company_id": "BR_CVM_007595",
+    "start": "2012-03-31",
+    "end": "2025-09-30",
+    "source": "notas_caixa.csv: ITR 2012-03-31 v2 18029 a ITR 2025-09-30 v1 154770"
+   },
+   {
+    "company_id": "BR_CVM_008575",
+    "start": "2011-01-01",
+    "end": "2011-12-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 14879"
+   },
+   {
+    "company_id": "BR_CVM_008605",
+    "start": "2011-01-01",
+    "end": "2014-09-30",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 15279 a ITR 2014-09-30 v2 42278"
+   },
+   {
+    "company_id": "BR_CVM_009342",
+    "start": "2014-01-01",
+    "end": "2015-12-31",
+    "source": "notas_caixa.csv: DFP 2015-12-31 v1 54591"
+   },
+   {
+    "company_id": "BR_CVM_010960",
+    "start": "2012-01-01",
+    "end": "2012-12-31",
+    "source": "notas_caixa.csv: DFP 2012-12-31 v1 25449"
+   },
+   {
+    "company_id": "BR_CVM_011258",
+    "start": "2014-01-01",
+    "end": "2015-12-31",
+    "source": "notas_caixa.csv: DFP 2015-12-31 v1 54306"
+   },
+   {
+    "company_id": "BR_CVM_011398",
+    "start": "2017-01-01",
+    "end": "2018-09-30",
+    "source": "notas_caixa.csv: DFP 2017-12-31 v1 72669 a ITR 2018-09-30 v1 78793"
+   },
+   {
+    "company_id": "BR_CVM_013366",
+    "start": "2011-01-01",
+    "end": "2026-03-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 15042 a ITR 2026-03-31 v1 157261"
+   },
+   {
+    "company_id": "BR_CVM_013765",
+    "start": "2025-09-30",
+    "end": "2025-09-30",
+    "source": "notas_caixa.csv: ITR 2025-09-30 v1 153425"
+   },
+   {
+    "company_id": "BR_CVM_014133",
+    "start": "2012-01-01",
+    "end": "2014-12-31",
+    "source": "notas_caixa.csv: DFP 2012-12-31 v1 25346 a DFP 2014-12-31 v1 45554"
+   },
+   {
+    "company_id": "BR_CVM_014664",
+    "start": "2013-01-01",
+    "end": "2025-12-31",
+    "source": "notas_caixa.csv: DFP 2014-12-31 v1 44983 a DFP 2025-12-31 v1 155500"
+   },
+   {
+    "company_id": "BR_CVM_015636",
+    "start": "2011-01-01",
+    "end": "2012-09-30",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v2 14446 a ITR 2012-09-30 v1 21985"
+   },
+   {
+    "company_id": "BR_CVM_017973",
+    "start": "2013-01-01",
+    "end": "2014-09-30",
+    "source": "notas_caixa.csv: DFP 2013-12-31 v1 35262 a ITR 2014-09-30 v1 42471"
+   },
+   {
+    "company_id": "BR_CVM_018279",
+    "start": "2011-01-01",
+    "end": "2011-12-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 15228"
+   },
+   {
+    "company_id": "BR_CVM_018414",
+    "start": "2020-09-30",
+    "end": "2020-09-30",
+    "source": "notas_caixa.csv: ITR 2020-09-30 v3 98902"
+   },
+   {
+    "company_id": "BR_CVM_018821",
+    "start": "2011-01-01",
+    "end": "2011-12-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 14776"
+   },
+   {
+    "company_id": "BR_CVM_019550",
+    "start": "2011-01-01",
+    "end": "2012-03-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 14348 a ITR 2012-03-31 v1 16439"
+   },
+   {
+    "company_id": "BR_CVM_019658",
+    "start": "2011-01-01",
+    "end": "2014-09-30",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 15063 a ITR 2014-09-30 v1 42326"
+   },
+   {
+    "company_id": "BR_CVM_020141",
+    "start": "2011-01-01",
+    "end": "2012-03-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 14979 a ITR 2012-03-31 v1 16655"
+   },
+   {
+    "company_id": "BR_CVM_020575",
+    "start": "2011-01-01",
+    "end": "2021-03-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 15222 a ITR 2021-03-31 v1 103914"
+   },
+   {
+    "company_id": "BR_CVM_020621",
+    "start": "2011-01-01",
+    "end": "2013-09-30",
+    "source": "notas_caixa.csv: DFP 2012-12-31 v2 24794 a ITR 2013-09-30 v1 32430"
+   },
+   {
+    "company_id": "BR_CVM_020630",
+    "start": "2011-01-01",
+    "end": "2017-12-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 15565 a DFP 2017-12-31 v1 72613"
+   },
+   {
+    "company_id": "BR_CVM_020710",
+    "start": "2011-01-01",
+    "end": "2017-09-30",
+    "source": "notas_caixa.csv: DFP 2012-12-31 v1 25048 a ITR 2017-09-30 v1 69636"
+   },
+   {
+    "company_id": "BR_CVM_020907",
+    "start": "2011-01-01",
+    "end": "2013-03-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v2 15234 a ITR 2013-03-31 v1 26990"
+   },
+   {
+    "company_id": "BR_CVM_020915",
+    "start": "2020-06-30",
+    "end": "2020-06-30",
+    "source": "notas_caixa.csv: ITR 2020-06-30 v2 96171"
+   },
+   {
+    "company_id": "BR_CVM_020931",
+    "start": "2012-01-01",
+    "end": "2026-03-31",
+    "source": "notas_caixa.csv: DFP 2013-12-31 v1 35116 a ITR 2026-03-31 v1 156739"
+   },
+   {
+    "company_id": "BR_CVM_020974",
+    "start": "2011-01-01",
+    "end": "2015-03-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 14557 a ITR 2015-03-31 v1 47164"
+   },
+   {
+    "company_id": "BR_CVM_021431",
+    "start": "2018-01-01",
+    "end": "2019-03-31",
+    "source": "notas_caixa.csv: DFP 2018-12-31 v1 80822 a ITR 2019-03-31 v1 82439"
+   },
+   {
+    "company_id": "BR_CVM_022055",
+    "start": "2013-01-01",
+    "end": "2019-12-31",
+    "source": "notas_caixa.csv: DFP 2013-12-31 v2 35260 a DFP 2019-12-31 v2 91807"
+   },
+   {
+    "company_id": "BR_CVM_022381",
+    "start": "2012-03-31",
+    "end": "2013-09-30",
+    "source": "notas_caixa.csv: ITR 2012-03-31 v1 16423 a ITR 2013-09-30 v1 32137"
+   },
+   {
+    "company_id": "BR_CVM_022772",
+    "start": "2013-03-31",
+    "end": "2013-03-31",
+    "source": "notas_caixa.csv: ITR 2013-03-31 v1 27447"
+   },
+   {
+    "company_id": "BR_CVM_022799",
+    "start": "2016-01-01",
+    "end": "2021-09-30",
+    "source": "notas_caixa.csv: DFP 2017-12-31 v1 71890 a ITR 2021-09-30 v1 110098"
+   },
+   {
+    "company_id": "BR_CVM_023272",
+    "start": "2025-01-01",
+    "end": "2026-03-31",
+    "source": "notas_caixa.csv: DFP 2025-12-31 v1 154714 a ITR 2026-03-31 v1 156564"
+   },
+   {
+    "company_id": "BR_CVM_024694",
+    "start": "2025-03-31",
+    "end": "2025-03-31",
+    "source": "notas_caixa.csv: ITR 2025-03-31 v2 148795"
+   },
+   {
+    "company_id": "BR_CVM_024805",
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "source": "notas_caixa.csv: DFP 2025-12-31 v1 155474"
+   },
+   {
+    "company_id": "BR_CVM_025569",
+    "start": "2022-01-01",
+    "end": "2024-12-31",
+    "source": "notas_caixa.csv: DFP 2022-12-31 v2 124594 a DFP 2024-12-31 v1 145925"
+   },
+   {
+    "company_id": "BR_CVM_027626",
+    "start": "2026-03-31",
+    "end": "2026-03-31",
+    "source": "notas_caixa.csv: ITR 2026-03-31 v1 157623"
+   }
+  ]
  }
 }
