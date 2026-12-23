@@ -148,3 +148,52 @@ def test_comando_conferir(tmp_path):
                        env=conferencia._ambiente(), capture_output=True, text=True)
     assert r.returncode == 7, r.stdout + r.stderr
     assert json.loads((tmp_path / "l.jsonl").read_text(encoding="utf8"))["teto_gb"] == 2.0
+
+
+def test_na_vez_segura_a_trava_e_reconhece_a_de_um_ancestral(trava, tmp_path, monkeypatch):
+    with conferencia.na_vez("formation x"):
+        assert conferencia.dono_da_trava()["oque"] == "formation x"
+        # dentro do mesmo processo, ou num processo filho (um script do conferir que chama o comando), o trabalho já está na vez
+        with conferencia.na_vez("prepare-estimation y") as outra:
+            assert outra is None and conferencia.dono_da_trava()["oque"] == "formation x"
+        filho = "from marketdata.live import conferencia as c\nwith c.na_vez('filho') as meu:\n    print(meu)"
+        assert subprocess.run([sys.executable, "-c", filho], capture_output=True, text=True).stdout.strip() == "None"
+    assert not trava.exists()
+    # a trava de outro processo vivo recusa
+    outro = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+    try:
+        from marketdata.utils.files import process_started_at
+        trava.write_text(json.dumps({"pid": outro.pid, "started_at": process_started_at(outro.pid), "oque": "rodada"}), encoding="utf8")
+        with pytest.raises(conferencia.Ocupado, match="rodada"):
+            with conferencia.na_vez("formation x"):
+                pass
+    finally:
+        outro.kill()
+        outro.wait()
+    # fora do PC (sem a pasta das execuções e sem a variável) não há trava
+    monkeypatch.delenv(conferencia.TRAVA_ENV)
+    monkeypatch.setattr(conferencia, "ENGINE_ROOT", tmp_path / "nao_existe")
+    with conferencia.na_vez("formation x") as meu:
+        assert meu is None
+    assert not (tmp_path / "nao_existe").exists()
+
+
+@pytest.mark.parametrize("comando", ["formation", "prepare-estimation"])
+def test_os_comandos_do_motor_nao_comecam_com_a_trava_de_outro(trava, tmp_path, monkeypatch, comando):
+    from marketdata import cli
+    from marketdata.services import estimation_preparation, formation_panel
+
+    vistos = []
+    monkeypatch.setattr(formation_panel, "main", lambda argv: vistos.append(conferencia.dono_da_trava()["oque"]))
+    monkeypatch.setattr(estimation_preparation, "execute", lambda config: vistos.append(conferencia.dono_da_trava()["oque"]) or {"summary": {}})
+    monkeypatch.setattr(sys, "argv", ["marketdata", comando, "x.json"])
+    cli.main()
+    assert vistos == [f"{comando} x.json"] and not trava.exists()
+
+    def ocupada(*a, **k):
+        raise conferencia.Ocupado("trabalho pesado em curso: rodada")
+
+    monkeypatch.setattr(conferencia, "uma_por_vez", ocupada)
+    with pytest.raises(SystemExit, match="não começou"):
+        cli.main()
+    assert len(vistos) == 1

@@ -3,8 +3,13 @@
 Cada etapa roda num processo próprio, na ordem de ``ORDEM`` (``plano`` imprime os comandos): as etapas pesadas do motor (formação e preparo) são os
 comandos de sempre, ``formation`` e ``prepare-estimation``, sobre as configurações que a cadeia gravou. Uma etapa reprovada para com código
 diferente de zero; a seguinte confere o recibo da anterior e não anda sem ele.
+
+Toda etapa menos o preflight (só leitura, que reprova se a trava existe) segura a trava de trabalho pesado do PC (``pesado.lock`` na pasta das
+execuções, a mesma de ``atualizar rodar`` e ``conferir``) enquanto roda; os dois comandos do motor também. Com a trava de outro, a etapa não começa
+(código 3), ou espera a vez com ``--esperar``. Entre duas etapas a trava fica livre: outro trabalho pesado pode entrar, nunca ao mesmo tempo.
 """
 import argparse
+import os
 from pathlib import Path
 
 from marketdata.cadeia_base.config import load
@@ -39,6 +44,7 @@ def adicionar_argumentos(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("config", type=Path, help="a configuração da cadeia (config/cadeia_base/<rótulo>.json)")
     parser.add_argument("etapa", choices=[*ETAPAS, "plano"], help="a etapa a rodar; 'plano' imprime a ordem dos comandos")
     parser.add_argument("--retomar", action="store_true", help="preflight: o staging pode existir (retomada)")
+    parser.add_argument("--esperar", action="store_true", help="espera a trava de trabalho pesado do PC em vez de recusar")
     parser.add_argument("--so-registrar", action="store_true", help="a vigia registra as aberturas fora da declaração sem parar a etapa")
     parser.add_argument("--lado", choices=["a", "b"], help="recontar-cenarios: o lado (a = base anterior, b = base nova)")
     parser.add_argument("--variante", choices=["aceitar", "recusar"], help="trava: variante de controle da linha que só muda de elegibilidade")
@@ -48,10 +54,24 @@ def adicionar_argumentos(parser: argparse.ArgumentParser) -> None:
 
 
 def executar(args) -> int:
+    from marketdata.live import conferencia
+
     c = load(args.config)
     if args.etapa == "plano":
         print("\n".join(ordem(c, args.config)))
         return 0
+    if args.etapa == "preflight":
+        return _etapa(c, args)
+    caminho = Path(os.environ.get(conferencia.TRAVA_ENV) or c.ENGINE / conferencia.TRAVA)
+    try:
+        with conferencia.na_vez(f"cadeia-base {c.BASE_LABEL} {args.etapa}", esperar=getattr(args, "esperar", False), caminho=caminho):
+            return _etapa(c, args)
+    except conferencia.Ocupado as e:
+        print(f"a etapa {args.etapa} não começou: {e}")
+        return conferencia.OCUPADO
+
+
+def _etapa(c, args) -> int:
     fn = _etapas()[args.etapa]
     registro = None
     if args.etapa == "recontar-cenarios":
