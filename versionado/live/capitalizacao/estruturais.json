@@ -40,7 +40,7 @@
   },
   {
    "company_id": "BR_CVM_008672",
-   "entrega": "2022-10-03",
+   "entrega": "2021-10-19",
    "regra": {
     "tipo": "classe_pela_unit",
     "unit": "IGTI11",
@@ -50,9 +50,9 @@
      "PN": 2
     }
    },
-   "documento": "FRE 120823 v6 ref 2022 recebido 2022-10-03, trecho 008672202201010806.fre__AumentoCapitalEmissor.xml do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207)",
-   "sha256": "204bae4f41966297b35818116130a27f782b2b14ce71ca71ad5efb9ab44eb511",
-   "motivo": "classe_pela_unit (decisão do pesquisador de 08/12/2026, \"Regras no pacote, com documento\"; camada v12.3, 2021-12 a 2022-08): a PN da Iguatemi não negociou sozinha até 08/2022 e vale a unit IGTI11 (1 ON + 2 PN) menos a ON, dividida por 2. O primeiro documento achado que diz a composição é o FRE 120823, de 03/10/2022, depois dos meses da regra: eles ficam com o valor do FF3 e vão à curadoria (estrutura_antes_da_prova) até um documento de 11 ou 12/2021 provar a composição."
+   "documento": "Estatuto Social da Iguatemi S.A., art. 54, parágrafo primeiro (IPE 908391, categoria Estatuto Social, entregue em 2021-10-19), baixado do RAD em 23/12/2026; https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=908391&numSequencia=433125&numVersao=1 | Aviso aos Acionistas de 20/12/2021, o desdobramento mantém a composição (IPE 927613, entregue em 2021-12-20), baixado do RAD em 23/12/2026; https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=927613&numSequencia=452347&numVersao=1",
+   "sha256": "a4ccde508416dd53977e031346fd5bd69946a1d5719714884327d581ef8f73c1 | 8f5f80feee1a2d2b0124fbcce3bd683b2f4579b693a5a394737b1b43cfe82189",
+   "motivo": "classe_pela_unit (decisão do pesquisador de 08/12/2026, \"Regras no pacote, com documento\"; camada v12.3, 9 meses de 2021-12 a 2022-08): a PN da Iguatemi não negociou sozinha até 08/2022 e vale a unit IGTI11 (1 ON + 2 PN) menos a ON, dividida por 2. O estatuto é de antes do primeiro pregão da unit (22/11/2021), e a regra alcança também 2021-11. O documento é o mesmo de composicao_units.json."
   },
   {
    "company_id": "BR_CVM_017892",
@@ -131,7 +131,7 @@
    },
    "documento": "FRE 97827 v2 ref 2020, entregue em 23/10/2020, trecho 025208202001010802.fre__DireitoClasseEspecieAcao.xml do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207)",
    "sha256": "bc5d285f0d2740bc64c87c2fe013f90d96d829ee8d4f6b6887645c67b96881fe",
-   "motivo": "direitos_economicos (decisão do pesquisador de 08/12/2026, \"Regras no pacote, com documento\"; camada v12.3, 72 meses de 2020-11 a 2026-10): a ON da Track & Field não tem pregão próprio e a PN recebe \"dividendos iguais a 10 (dez) vezes o valor pago a cada ação ordinária\", com o mesmo múltiplo no reembolso; a ON vale o preço da PN vezes 1/10. O documento é de antes do fim de 10/2020, e a regra alcança também esse mês, o primeiro com pregão."
+   "motivo": "direitos_economicos (decisão do pesquisador de 08/12/2026, \"Regras no pacote, com documento\"; camada v12.3, 72 meses de 2020-11 a 2026-10): a ON da Track & Field não tem pregão próprio e a PN recebe \"dividendos iguais a 10 (dez) vezes o valor pago a cada ação ordinária\", com o mesmo múltiplo no reembolso; a ON vale o preço da PN vezes 1/10. O documento é de antes do fim de 10/2020, e a regra alcançaria também esse mês; a linha que ainda lê o ITR de antes da oferta, sem PN, vai à curadoria."
   }
  ],
  "pendentes": [

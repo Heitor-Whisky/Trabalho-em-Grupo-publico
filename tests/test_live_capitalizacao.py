@@ -1383,8 +1383,9 @@ def test_base_inteira_reproduz_a_tabela_de_03_12_menos_as_regras_que_passam_a_va
     herdadas = {"A:dezembro_formacao:herdado_da_mensal:erro_provado:correcao_v15_3": 4, "A:dezembro_formacao:herdado_da_mensal:erro_provado:correcao_v17": 12,
                 "A:dezembro_formacao:herdado_da_mensal:erro_provado:unica_A": 6}
     # 110 mensais e, desde 22/12/2026, as 5 dezembro_formacao da Schulz que diferem do antes da mensal e por isso não herdam a prova dela
-    # e, desde 23/12/2026 (B2), as 17 dezembro_formacao das quatro companhias que só negociavam pela unit, que estavam sem valor
-    assert por_causa == {"estrutural:classe_a_somar": 115, "estrutural:classes_pela_unit": 17, "estrutural:NA:pendente_triagem": 2, "sem_C_aqui": 6} | herdadas
+    # e, desde 23/12/2026 (B2), as 17 dezembro_formacao das quatro companhias que só negociavam pela unit, que estavam sem valor,
+    # e 2 da Iguatemi (2021-11 e a dezembro_formacao de 2021), com a PN pela unit desde o estatuto de 19/10/2021
+    assert por_causa == {"estrutural:classe_a_somar": 115, "estrutural:classes_pela_unit": 17, "estrutural:classe_pela_unit": 2, "estrutural:NA:pendente_triagem": 2, "sem_C_aqui": 6} | herdadas
     pela_unit = dif.filter(pl.col("correcao_base_inteira") == "estrutural:classes_pela_unit")
     assert set(pela_unit["finalidade"]) == {cap.DEZEMBRO} and set(pela_unit["company_id"]) == {"BR_CVM_017892", "BR_CVM_020257", "BR_CVM_021490", "BR_CVM_022551"}
     assert set(dif.filter(pl.col("correcao_base_inteira").str.contains("herdado_da_mensal"))["finalidade"]) == {"dezembro_formacao"}
@@ -1412,7 +1413,7 @@ def test_base_inteira_com_c_poe_na_as_linhas_de_escala_errada_em_qualquer_mes(tm
     with _sem_controle_tesouraria():
         m = cap.executar_base_inteira("bi_c", LINHA_BASE_V15_3, regras_copiadas, tmp_path / "s", meses_cobertura=["2026-09"], fre_capital=fre,
                                       patrimonio=painel, comparar=VIGENTE, raiz=ROOT, sem_liquidez_classe=True)
-    assert m["teste_c"]["por_teste_e_hit"]["testada|True"] == 6 and m["diferencas_vigente_por_tipo"] == {"valor_diferente": 156}  # 112 + 22 dezembro herdadas + 5 dezembro da Schulz + 17 dezembro pela unit
+    assert m["teste_c"]["por_teste_e_hit"]["testada|True"] == 6 and m["diferencas_vigente_por_tipo"] == {"valor_diferente": 158}  # 112 + 22 dezembro herdadas + 5 dezembro da Schulz + 17 dezembro pela unit + 2 da Iguatemi
     c = pl.read_csv(tmp_path / "s" / cap.SAIDA_CORRECOES_BASE_INTEIRA, infer_schema_length=0)
     hit = c.filter(pl.col("correcao") == "C:NA:escala_contradiz_capital")
     assert hit["ano_mes"].to_list() == ["2016-05", "2016-06", "2016-07", "2016-08", "2016-09", "2016-10"]  # as mesmas de 03/12
@@ -1512,24 +1513,25 @@ B2_PASTA = ROOT / "versionado/audits/capitalizacao_base_inteira_20261208"
 
 def test_as_regras_das_sete_companhias_no_registro_reproduzem_a_v15_so_com_documento():
     """B2 da fase F (23/12/2026): as entradas de estruturais.json, com a entrega do documento que prova a estrutura, dão nas mensais os mesmos valores
-    da v15, e um mês a mais (Track & Field 2020-10, cujo documento é de 23/10/2020). A Iguatemi só tem documento de 10/2022, depois dos seus meses:
-    nenhuma linha muda e as que a regra mudaria vão à curadoria."""
+    da v15, e um mês a mais (Iguatemi 2021-11, o primeiro com a unit em pregão). A Track & Field de 2020-10 lê o ITR de antes da oferta, sem PN: a
+    linha não mostra a estrutura e vai à curadoria. As duas linhas da Iguatemi com a quantidade dez vezes maior vão ao registro, não à regra."""
     k = ["company_id", "ano_mes"]
     est = cap.ler_estruturais(REGRAS)
     sete = [e for e in est["regras"] if e["company_id"] in REGRAS_V12 and e["company_id"] != "BR_CVM_019569"]
     assert {e["company_id"]: e["regra"] for e in sete} == {c: r for c, r in REGRAS_V12.items() if c != "BR_CVM_019569"}
     regras = {"regras": sete, "pendentes": []}
-    fix, casos = cap.estruturais_base_inteira(pl.read_parquet(SAIDA_FF3_20261016), regras, set(), cap.ler_cotacoes_unit(ROOT / cap.COTACOES_UNIT, regras))
+    fix, casos = cap.estruturais_base_inteira(pl.read_parquet(SAIDA_FF3_20261016), regras, {("BR_CVM_008672", m, "mensal") for m in ("2021-12", "2022-01")},
+                                              cap.ler_cotacoes_unit(ROOT / cap.COTACOES_UNIT, regras))
     assert fix.filter(pl.col("@depois").is_null()).height == 0
     m, dez = (fix.filter(pl.col("finalidade") == f) for f in ("mensal", cap.DEZEMBRO))
     assert dict(m.group_by("company_id").len().iter_rows()) == {"BR_CVM_017892": 63, "BR_CVM_020257": 60, "BR_CVM_021490": 28, "BR_CVM_022551": 28,
-                                                                "BR_CVM_024112": 92, "BR_CVM_025208": 73}
+                                                                "BR_CVM_024112": 92, "BR_CVM_025208": 72, "BR_CVM_008672": 8}
     assert dict(dez.group_by("company_id").len().iter_rows()) == {"BR_CVM_017892": 6, "BR_CVM_020257": 5, "BR_CVM_021490": 3, "BR_CVM_022551": 3,
-                                                                  "BR_CVM_024112": 9, "BR_CVM_025208": 6}
+                                                                  "BR_CVM_024112": 9, "BR_CVM_025208": 6, "BR_CVM_008672": 1}
     v15 = pl.read_parquet(TABELA_V15).filter(pl.col("finalidade") == "mensal").select(*k, pl.col("me_documental").alias("v15"))
     j = m.join(v15, on=k).filter(((pl.col("@depois") - pl.col("v15")).abs() > 1e-9 * pl.col("v15").abs()) | pl.col("v15").is_null())
-    assert j.select(k).rows() == [("BR_CVM_025208", "2020-10")]
-    assert set(casos["company_id"]) == {"BR_CVM_008672"} and set(casos["caso"]) == {"estrutura_antes_da_prova"} and casos.height == 11
+    assert j.select(k).rows() == [("BR_CVM_008672", "2021-11")]
+    assert casos.select("company_id", "ano_mes", "caso").rows() == [("BR_CVM_025208", "2020-10", cap.SEM_CLASSE_DO_PRECO)]
     # as units dizem o mesmo que composicao_units.json: o mesmo documento, entrega e fim, e as ações do pacote
     units = {u["company_id"]: u for u in json.loads((REGRAS / "composicao_units.json").read_text("utf8"))["units"]}
     for e in sete:
@@ -1545,20 +1547,24 @@ def test_o_levantamento_b2_tem_documento_em_cada_linha_e_a_conta_fecha():
     for r in regras.iter_rows(named=True):
         assert [r[c] for c in ("documento", "entrega", "sha256")] == [est[r["company_id"]][c] for c in ("documento", "entrega", "sha256")]
     linhas = pl.read_csv(B2_PASTA / "linhas_para_o_registro.csv", infer_schema_length=0)
-    assert dict(linhas.group_by("destino").len().iter_rows()) == {"registro": 32, "registrada": 4, "regra": 4, "curadoria": 3, "aguarda_documento": 2}
-    assert linhas.filter(pl.col("documento").is_null())["destino"].unique().to_list() == ["aguarda_documento"]
+    assert dict(linhas.group_by("destino").len().iter_rows()) == {"registro": 40, "registrada": 4, "regra": 4, "curadoria": 1}
+    assert linhas["documento"].null_count() == 0
     indice = {r["documento"]: r for r in pl.read_csv(B2_PASTA / "indice_documentos.csv", infer_schema_length=0).iter_rows(named=True)}
-    raw = pl.read_parquet(SAIDA_FF3_20261016).select("company_id", "ano_mes", "finalidade", "me_documental", "p_ON")
+    raw = pl.read_parquet(SAIDA_FF3_20261016).select("company_id", "ano_mes", "finalidade", "me_documental", "p_ON", "q_ON", "doc_ON")
     j = linhas.filter(pl.col("destino") == "registro").join(raw, on=["company_id", "ano_mes", "finalidade"], how="left")
-    assert j.height == 32
+    assert j.height == 40
+    # nenhuma outra linha lê a mesma quantidade errada do mesmo documento, mensal ou de dezembro (na 025747 o documento está certo, só ficou velho)
+    lidas = j.filter(pl.col("doc_ON").is_not_null() & (pl.col("company_id") != "BR_CVM_025747")).select("company_id", "doc_ON", "q_ON").unique()
+    iguais = raw.join(lidas, on=["company_id", "doc_ON", "q_ON"], how="semi").select("company_id", "ano_mes", "finalidade")
+    assert iguais.join(linhas, on=["company_id", "ano_mes", "finalidade"], how="anti").rows() == []
     for r in j.iter_rows(named=True):
-        ids = re.findall(r"(?:^| \| )(?:FRE|ITR|DFP|IPE) (\d+)", r["documento"])
-        assert ids and r["sha256"].split(" | ") == [indice[i]["sha256"] for i in ids] and all(cap.SHA.fullmatch(s) for s in r["sha256"].split(" | "))
+        ids, shas = re.findall(r"(?:^| \| )(?:FRE|ITR|DFP|IPE) (\d+)", r["documento"]), r["sha256"].split(" | ")
+        assert ids and shas[:len(ids)] == [indice[i]["sha256"] for i in ids] and len(shas) == r["documento"].count(" | ") + 1 and all(cap.SHA.fullmatch(s) for s in r["sha256"].split(" | "))
         assert r["data_prova"] == max(indice[i]["entrega"] for i in ids)
         assert (r["antes"] is None) == (r["me_documental"] is None)
         if r["antes"] is not None:
             assert float(r["antes"]) == pytest.approx(r["me_documental"], rel=1e-9)
-        if r["quantidade_ON"] is not None:
+        if r["quantidade_ON"] is not None and r["company_id"] != "BR_CVM_008672":  # a Iguatemi soma a PN pela unit
             assert float(r["depois_documental"]) == pytest.approx(float(r["quantidade_ON"]) * r["p_ON"], rel=1e-9)
 
 
@@ -1627,6 +1633,10 @@ def test_a_estrutura_vale_na_dezembro_formacao_pela_data_que_a_linha_prova():
     t = pl.DataFrame([dez(2021, 45.0, **convertida)])
     fix, antes = cap.estruturais_base_inteira(t, {"regras": [e], "pendentes": []}, set())
     assert fix.height == 0 and antes["caso"].to_list() == [cap.FIM_ENTRE_D_E_A]
+    # sem fim por perto, a linha sem ação da classe do preço também não mostra a estrutura (a Track & Field de 2020-10): caso, e no mês novo a execução para
+    t = pl.DataFrame([_mn("2020-12", date(2020, 12, 30), 45.0, **convertida)])
+    fix, antes = cap.estruturais_base_inteira(t, {"regras": [e], "pendentes": []}, set())
+    assert fix.height == 0 and antes.select("caso", "me_documental").rows() == [(cap.SEM_CLASSE_DO_PRECO, 45.0)]
 
 
 def test_direitos_economicos_param_se_a_classe_ganha_preco_proprio_e_terminam_no_fim():

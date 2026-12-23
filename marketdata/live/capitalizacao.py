@@ -1286,6 +1286,8 @@ TIPOS_COM_UNIT = ("classes_pela_unit", "classe_pela_unit")
 TIPOS_COM_ESTRUTURA_NA_LINHA = ("classe_a_somar", "escala_classe")
 DEZEMBRO = "dezembro_formacao"
 FIM_ENTRE_D_E_A = "estrutura_terminou_entre_dezembro_e_junho"  # o caso da linha dezembro_formacao que não mostra mais a estrutura
+SEM_CLASSE_DO_PRECO = "estrutura_nao_mostrada_na_linha"  # direitos econômicos: a linha tem a classe, mas nenhuma ação da classe que dá o preço
+CASOS_DA_LINHA = (FIM_ENTRE_D_E_A, SEM_CLASSE_DO_PRECO)
 COTACOES_UNIT = insumo("cotahist_b3_cotacoes")  # COTAHIST sem ajuste, com o sha256 do arquivo da B3 por linha
 
 
@@ -1398,7 +1400,8 @@ def _estrutura(r: dict, e: dict, precos: Optional[dict] = None):
     """(depois, causa) de uma linha (mensal ou dezembro_formacao) pela regra de estrutura e, ou para (SystemExit) se o documento lido na linha contradiz a estrutura que
     o documento da regra provou. A linha sem documento de quantidade e sem valor fica como está (None, None). Fica NA com causa: a linha sem valor-base
     (linha_sem_valor) e a classe sem preço, com preço não positivo ou estimado (classe_sem_preco), nos dois tipos. A linha dezembro_formacao com o fim
-    da estrutura entre d e a que não a mostra mais fica como está, com a causa FIM_ENTRE_D_E_A: quem chama a manda à curadoria."""
+    da estrutura entre d e a que não a mostra mais fica como está, com a causa FIM_ENTRE_D_E_A; a dos direitos econômicos sem ação da classe do preço,
+    com SEM_CLASSE_DO_PRECO: quem chama manda as duas à curadoria (CASOS_DA_LINHA)."""
     regra, cid, me = e["regra"], e["company_id"], _num(r["me_documental"])
     if "fim" in e and r["a"] >= date.fromisoformat(e["fim"]):
         if r.get("finalidade") != DEZEMBRO or r["d"] >= date.fromisoformat(e["fim"]):
@@ -1425,6 +1428,8 @@ def _estrutura(r: dict, e: dict, precos: Optional[dict] = None):
             return None, None
         if me is None:
             return None, "estrutural:NA:linha_sem_valor"
+        if not _num(r.get("q_" + base)):
+            return None, SEM_CLASSE_DO_PRECO  # a quantidade lida é de antes de existir a classe do preço (ou de depois de ela acabar)
         p = _num(r.get("p_" + base))
         if p is None or p <= 0 or r.get("estimada_" + base):
             return None, "estrutural:NA:classe_sem_preco"
@@ -1512,6 +1517,8 @@ def decisoes_mes_novo(tabela: pl.DataFrame, ultimo_mes_congelado: str, erro_prov
             if (r["company_id"], r["ano_mes"]) in decididas:
                 continue
             depois, causa = _estrutura(r, e)
+            if causa in CASOS_DA_LINHA:  # no mês novo não há lista de casos: como na estrutura contradita, a execução para
+                raise SystemExit(f"{causa}: {r['company_id']} {r['ano_mes']}: a quantidade lida não mostra a estrutura da regra de {ESTRUTURAIS}; o caso vai à curadoria")
             if causa:
                 rows.append({k: r[k] for k in KEY} | {"@antes": r["me_documental"], "@depois": depois, "@correcao": causa,
                                                       "@documento": f"{e['documento']} | sha256 {e['sha256']} | lido {r.get('tipo_doc_PN')} {r.get('doc_PN')}"})
@@ -2302,7 +2309,7 @@ def estruturais_base_inteira(tabela: pl.DataFrame, estruturais: dict, decididas:
     linhas com a >= entrega (o documento que a prova já estava entregue); a estrutura tem ainda de estar em vigor em d, quando a linha não a
     mostra ou a entrada diz a vigencia (_vigencia). decididas: as chaves KEY (com a finalidade) que o erro provado já decidiu. Devolve (fix, antes_da_prova): as decisões e as linhas de companhia com regra anteriores à entrega cuja linha
     já mostra a estrutura (a classe fora do conjunto com quantidade, na classe_a_somar; a quantidade lida, na escala_classe), que vão à curadoria, com as de dezembro que não mostram mais a estrutura terminada até a
-    (FIM_ENTRE_D_E_A)."""
+    (FIM_ENTRE_D_E_A) e as dos direitos econômicos sem a classe do preço (SEM_CLASSE_DO_PRECO)."""
     rows, antes = [], []
     linhas = tabela.filter(pl.col("finalidade").is_in(["mensal", DEZEMBRO]))
     for lista in ("regras", "pendentes"):
@@ -2330,7 +2337,7 @@ def estruturais_base_inteira(tabela: pl.DataFrame, estruturais: dict, decididas:
                     continue
                 if lista == "regras":
                     depois, causa = _estrutura(r, e, precos)
-                    if causa == FIM_ENTRE_D_E_A:
+                    if causa in CASOS_DA_LINHA:
                         antes.append({k: r[k] for k in KEY} | {"me_documental": r["me_documental"], "caso": causa, "entrega_da_prova": entrega})
                         continue
                     doc = f"{e['documento']} | sha256 {e['sha256']} | lido {r.get('tipo_doc_PN')} {r.get('doc_PN')}"
