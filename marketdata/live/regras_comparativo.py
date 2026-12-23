@@ -1,0 +1,129 @@
+"""As regras curadas do comparativo (zero desmentido pelo próprio período e saldo copiado de data posterior), geradas também para a safra nova.
+
+As duas regras são do pesquisador (14/12/2026): versionado/live/zero_comparativo.json (``zero_comparativo``) e versionado/live/comparativo_copiado.json
+(``comparativo_copiado``). Os geradores E9h e E9n liam só as linhas liberadas da v17; um documento novo da safra ficava sem regra, e um documento da
+v17 desmentido por outro que só chegou na safra também (fase F, bloqueio B5; M4 das revisões dos PRs 104 e 109). Aqui a leitura junta as duas fontes:
+- as tabelas liberadas da v17 (``update.released_paths``);
+- as linhas de cada safra dada, tratadas como a preparação as trata (``vintage.archives`` e ``ingest.treat``), sem os documentos que a curadoria retirou.
+A mesma linha (canonical_id) nas duas fica a da v17; com valor ou situação diferente entre as duas, vai para ``linhas_divergentes.csv`` e é contada.
+
+Nada aqui escreve em regras_curadas.json: a pasta de saída traz as linhas, as regras propostas (só as que ainda não existem) e o resumo, para ler antes.
+Pela memória, as linhas passam por lotes de companhias; a regra só compara linhas da mesma companhia, e o corte não muda o resultado.
+"""
+import json
+from pathlib import Path
+
+import polars as pl
+
+from marketdata.live import comparativo_copiado, ingest, vintage, zero_comparativo
+from marketdata.utils.files import atomic_write_parquet
+
+BUCKETS = 64  # 16 passaram de 4 GB na E9n
+COLUMNS = list(zero_comparativo.COLUMNS)
+KINDS = {"zero_comparativo": zero_comparativo, "comparativo_copiado": comparativo_copiado}
+
+
+def vintage_rows(root: Path, folder: Path, target: Path, statements: list) -> list:
+    """As linhas liberadas de uma safra, um parquet por arquivo dela, só com as colunas e as demonstrações das regras."""
+    root = Path(root)
+    targets = set(pl.read_parquet(root / ingest.SELECTION)["company_id"].to_list())
+    reference = ingest.load_reference(root, targets)
+    paths = []
+    for kind, year, path in vintage.archives(folder):
+        frame = ingest.treat(path, kind, year, reference, f"{year}-01-01", f"{year}-12-31")
+        if frame is None:
+            continue
+        frame = frame.filter(pl.col("statement_type").is_in(statements) & ~pl.col("document_id").cast(pl.String).is_in(list(ingest.CURATED_OUT)))
+        if frame.height:
+            target.mkdir(parents=True, exist_ok=True)
+            paths.append(target / f"{Path(folder).name}_{kind}_{year}.parquet")
+            atomic_write_parquet(paths[-1], frame.select(COLUMNS))
+    return paths
+
+
+def _bucket(path: Path, statements: list, bucket: int, buckets: int) -> pl.DataFrame:
+    return (pl.scan_parquet(path).filter(pl.col("statement_type").is_in(statements) & (pl.col("company_id").hash(7) % buckets == bucket)).select(COLUMNS)
+            .with_columns(pl.col("document_id").cast(pl.String), pl.col("filing_version").cast(pl.Int64)).collect())
+
+
+def _joined(paths: list, statements: list, bucket: int, buckets: int):
+    parts = [f for p in paths if (f := _bucket(p, statements, bucket, buckets)).height]
+    return pl.concat(parts, how="vertical_relaxed").unique("canonical_id", keep="first", maintain_order=True) if parts else None
+
+
+def divergent(old: pl.DataFrame, new: pl.DataFrame) -> pl.DataFrame:
+    """As linhas que as duas fontes têm com valor ou situação diferente."""
+    keep = ["analytic_value", "quality_status"]
+    j = old.select("canonical_id", "company_id", "document_id", *keep).join(new.select("canonical_id", *keep), on="canonical_id", how="inner", suffix="_safra")
+    return j.filter(pl.any_horizontal(pl.col(c).ne_missing(pl.col(c + "_safra")) for c in keep))
+
+
+def generate(root: Path, released: list, fresh: list, out: Path, buckets: int = BUCKETS) -> dict:
+    """Lê as linhas da v17 (``released``) e as das safras (``fresh``) e grava em ``out``, por regra, <regra>_linhas.csv e <regra>_regras_propostas.json; mais
+    linhas_divergentes.csv e resumo.json."""
+    root, out = Path(root), Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    settings = {name: module.settings(root) for name, module in KINDS.items()}
+    absent = [str(KINDS[n].RULE) for n, rule in settings.items() if rule is None]
+    if absent:
+        raise SystemExit(f"falta {absent}")
+    for path in [*released, *fresh]:
+        missing = sorted(set(COLUMNS) - set(pl.scan_parquet(path).collect_schema().names()))
+        if missing:
+            raise SystemExit(f"{path}: faltam {missing}")
+    statements = sorted({s for rule in settings.values() for s in rule["statements"]})
+    found, clashes, read, old_ids = {name: [] for name in KINDS}, [], 0, set()
+    for bucket in range(buckets):
+        old, new = (_joined(paths, statements, bucket, buckets) for paths in (released, fresh))
+        both = [f for f in (old, new) if f is not None]
+        if not both:
+            continue
+        if len(both) == 2:
+            clashes.append(divergent(old, new))
+        rows = pl.concat(both, how="vertical_relaxed").unique("canonical_id", keep="first", maintain_order=True)
+        read += rows.height
+        for name, module in KINDS.items():
+            mine = rows.filter(pl.col("statement_type").is_in(settings[name]["statements"]))
+            hits = (module.contradicted if name == "zero_comparativo" else module.copied)(mine, settings[name])
+            if hits.height:
+                found[name].append(hits)
+                if old is not None:
+                    old_ids |= set(hits.join(old.select("canonical_id"), on="canonical_id", how="semi")["canonical_id"].to_list())
+        print(f"lote {bucket + 1}/{buckets}: {rows.height} linhas", flush=True)
+    clash = pl.concat(clashes) if clashes else pl.DataFrame({"canonical_id": []}, schema={"canonical_id": pl.String})
+    clash.write_csv(out / "linhas_divergentes.csv")
+    ruled = {r["match"].get("canonical_id") for r in vintage.release_catalog(root)["rules"]}
+    summary = {"arquivos_v17": len(released), "arquivos_safra": len(fresh), "linhas_lidas": read, "linhas_divergentes": clash.height, "regras": {}}
+    for name, module in KINDS.items():
+        rule, version = settings[name], settings[name]["version"]
+        hits = pl.concat(found[name], how="vertical_relaxed") if found[name] else None
+        review = f"{version[-8:-4]}-{version[-4:-2]}-{version[-2:]}"  # a data da regra, não a do dia (revisão do PR 104, B3)
+        proposed = module.rules(hits, rule, review, ruled) if hits is not None else []
+        if hits is not None:
+            hits.drop([c for c in hits.columns if hits[c].dtype == pl.List]).write_csv(out / f"{name}_linhas.csv")
+        (out / f"{name}_regras_propostas.json").write_text(json.dumps({"version": version, "rules": proposed}, ensure_ascii=False, indent=1), encoding="utf8")
+        fresh_rules = [r for r in proposed if r["match"]["canonical_id"] not in old_ids]
+        summary["regras"][name] = {"linhas": 0 if hits is None else hits.height, "companhias": 0 if hits is None else hits["company_id"].n_unique(),
+                                   "linhas_ja_com_regra": 0 if hits is None else hits.filter(pl.col("canonical_id").is_in(list(ruled))).height,
+                                   "regras_novas": len(proposed), "regras_novas_em_documento_da_safra": len(fresh_rules),
+                                   "regras_novas_em_documento_da_v17": len(proposed) - len(fresh_rules)}
+    (out / "resumo.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf8")
+    return summary
+
+
+def run(root: Path, vintages: list, out: Path, buckets: int = BUCKETS) -> dict:
+    from marketdata.live.update import RELEASED_FILES, released_paths
+
+    root, out = Path(root), Path(out)
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit(f"{out} já tem arquivos: use uma pasta nova")
+    released = released_paths(root)
+    if len(released) != RELEASED_FILES:
+        raise SystemExit(f"accounting_released: {len(released)} arquivos, esperados {RELEASED_FILES}")
+    statements = sorted({s for module in KINDS.values() for s in (module.settings(root) or {"statements": []})["statements"]})
+    fresh = [p for folder in vintages for p in vintage_rows(root, Path(folder), out / "safra", statements)]
+    if vintages and not fresh:
+        raise SystemExit("as safras dadas não trazem linha das companhias selecionadas")
+    summary = generate(root, released, fresh, out, buckets)
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
+    return summary
