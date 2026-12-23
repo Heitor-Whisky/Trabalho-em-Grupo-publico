@@ -9,7 +9,8 @@ No PC, sempre pelo comando de conferência (uma por vez, teto de 4 GB, nunca dur
 
 Pronto quando: os 61 documentos saem "refeito" (ou "em_dia"), nenhum canonical_id repetido com conteúdo diferente (o preparo para), regras_na_rodada
 diz 61 documentos e 7.121 regras, regras_nao_aplicadas vazia (vintage.unapplied no arquivo escrito), e documentos_de_regra_fora_da_rodada lista só 162684 v1 e 162721 v1 (47 regras, que chegam com a safra). O pico de
-memória fica em C:/motor_execucoes/conferencias.jsonl. Se algum documento não devolver o arquivo da v17, o preparo para com o documento: o caso vai
+memória fica em C:/motor_execucoes/conferencias.jsonl. Documento que só difere num aviso que o motor não lê é refeito e
+sai em so_aviso_diferente (vintage.warnings_only, 23/12/2026); com qualquer outra diferença, o preparo para com o documento: o caso vai
 ao pesquisador como decisão de método, com o mecanismo explicado, e não se contorna no código.
 """
 import json
@@ -40,8 +41,10 @@ def main(saida: str) -> int:
         for doc in receipt["controles_refeitos"].values():
             states[doc["estado"]] = states.get(doc["estado"], 0) + 1
         summary["estados"] = states
+        summary["so_aviso_diferente"] = {name: doc["so_aviso_diferente"] for name, doc in receipt["controles_refeitos"].items() if doc.get("so_aviso_diferente")}
+        summary["sem_linha_na_v17"] = sorted(name for name, doc in receipt["controles_refeitos"].items() if (doc.get("linhas") or {}).get("antes") == 0)
     (out / "prova_b1.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf8")
-    print(json.dumps({k: summary.get(k) for k in ("segundos", "estados")} | {"regras_na_rodada": (receipt or {}).get("regras_na_rodada")}, ensure_ascii=False, indent=1))
+    print(json.dumps({k: summary.get(k) for k in ("segundos", "estados", "so_aviso_diferente", "sem_linha_na_v17")} | {"regras_na_rodada": (receipt or {}).get("regras_na_rodada")}, ensure_ascii=False, indent=1))
     return 0
 
 
