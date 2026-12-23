@@ -8,7 +8,7 @@ painel, base nem rodada, então pode rodar no contêiner e no PC fora de rodada 
     python scripts/conferir_fase_f.py --saida <arquivo.json>  # grava o relatório
 
 O relatório diz, por item, ``ok`` (pronto), ``pendente`` (falta trabalho conhecido, com a causa) ou ``fora`` (não dá para conferir nesta máquina).
-A rodada só começa com todos os itens da etapa em ``ok``; os bloqueios B1 a B8 de config/fase_f/rodada6.json ficam ``pendente`` até alguém fechar
+A rodada só começa com todos os itens da etapa em ``ok``; os bloqueios B1 a B10 de config/fase_f/rodada6.json ficam ``pendente`` até alguém fechar
 e trocar o teste aqui.
 """
 from __future__ import annotations

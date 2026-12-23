@@ -163,6 +163,9 @@ def test_versioned_registry_is_complete():
     reg = pl.read_csv(localizar(REGISTRY), infer_schema=False)
     assert reg.height == 58 and reg["sha256"].str.len_chars().eq(64).all()
     assert registry_pending(reg).height == 0
+    # what the value of an offer the v17 suspended does not prove (23/12/2026)
+    noted = reg.filter(pl.col("ressalva").is_not_null() & (pl.col("ressalva") != ""))
+    assert sorted(noted["company_id"]) == ["BR_CVM_006815", "BR_CVM_022551"]
 
 
 def test_share_still_trading_at_the_window_exit_is_refused():
@@ -179,6 +182,9 @@ def test_asset_quoted_only_abroad_is_valued_at_its_close_there_and_the_rate():
     by = exits([dict(company_id="M", tipo="troca", valor_dinheiro="1.85", **ext),
                 dict(company_id="K", tipo="troca", relacao_troca=0.5, simbolo_incorporadora="AAAA3.B3", **ext)])
     assert by["M"]["exit_adjusted"] == pytest.approx(1.85 + 5.0) and by["M"]["correction_type"] == "opa_cash_exit"
+    assert "ressalva" not in by["M"]["evidence"]
+    noted = exits([dict(company_id="M", tipo="troca", valor_dinheiro="1.85", ressalva="é o teto", **ext)])["M"]
+    assert noted["evidence"].endswith("; ressalva: é o teto") and noted["return"] == by["M"]["return"]
     assert "0.2 de RHIM (LSE) a GBP 50 a R$ 0.5 em 2020-01-08 (LSE e PTAX)" in by["M"]["evidence"]
     assert by["K"]["exit_adjusted"] == pytest.approx(0.5 * 20.0 * 44.0 / 40.0 + 5.0) and by["K"]["correction_type"] == "delisting_exchange"
     with pytest.raises(ValueError, match="fora da semana"):

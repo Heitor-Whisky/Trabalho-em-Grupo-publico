@@ -97,7 +97,7 @@ def _capitalizacao_nova(c) -> list:
 def _retornos_novos(c) -> list:
     from marketdata.cadeia_base.retornos import ligada
     files = ligada(c)
-    return [files["registro"], *files["series_b3"]] if files else []
+    return [files["registro"], files["declaracao"], *files["series_b3"]] if files else []
 
 
 def grupos(c) -> dict:

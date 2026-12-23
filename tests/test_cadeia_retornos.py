@@ -19,6 +19,7 @@ A, B, C = mundo.COMPANIES[:3]
 GONE = mundo.COMPANIES[-1]
 NEW = "data/research/ret_novo"
 MOVED = [(B, "2021-06-30"), (GONE, "2022-06-30")]  # a janela que passa à B3 e a da saída da bolsa
+DECLARED = {"sem_comparacao": {"quebra_b3": 1}, "formula_antiga": {}}
 KEPT = (C, "2021-12-31")  # provento grande, mas a série da B3 quebra na janela
 
 
@@ -35,11 +36,16 @@ def approved_world(tmp_path_factory):
         mundo.exit_registry(root / NEW / "registro.csv")
         raw = json.loads((root / CONFIG).read_text("utf8"))
         raw["capitalizacao_nova"] = {"tabela": "data/research/cap_nova/capitalizacao_documental.parquet", "log_marca": "data/research/cap_nova/log_marca.csv"}
-        raw["retornos_novos"] = {"registro": f"{NEW}/registro.csv", "series_b3": [f"{NEW}/series_b3.parquet"]}
+        raw["retornos_novos"] = {"registro": f"{NEW}/registro.csv", "series_b3": [f"{NEW}/series_b3.parquet"], "declaracao": f"{NEW}/declaracao.json"}
         mundo.write_json(root / CONFIG, raw)
         m.chdir(root)
         plan = cli.ordem(load(CONFIG), CONFIG)
-        run(plan[:plan.index(step("conferir-retornos"))])
+        first = plan.index(step("configurar-retornos"))
+        run(plan[:first])
+        with pytest.raises(SystemExit, match="sem declaração.*quebra_b3"):  # a janela que a B3 não compara para a etapa até ser declarada
+            run([plan[first]])
+        mundo.write_json(root / NEW / "declaracao.json", DECLARED)
+        run(plan[first:plan.index(step("conferir-retornos"))])
     return root
 
 
@@ -68,6 +74,9 @@ def test_o_passo_parte_da_capitalizacao_nova_e_corrige_so_as_janelas_das_regras(
     assert retornos.origin(world)["base"] == capitalizacao.base_folder(world)
     receipt = json.loads((world.O / "retornos/configuracao.json").read_text("utf8"))
     assert receipt["B"]["novas_por_tipo"] == {"b3_series": 1, "opa_cash_exit": 1} and receipt["B"]["ficam_no_yahoo"] == {"quebra_b3": 1}
+    assert {n: receipt["B"][n]["por_causa"] for n in DECLARED} == DECLARED
+    listed = pl.read_csv(world.O / "retornos/janelas_sem_comparacao_B.csv", infer_schema_length=0)
+    assert listed.select(*comum.KEY, "causa").rows() == [(*KEPT, "quebra_b3")]
     _, new = panels(world)
     rows = new.filter(pl.col("return_correction_type_3m").is_not_null()).select(pl.col("company_id"), pl.col("formation_date").cast(pl.String), "return_correction_type_3m").rows()
     assert sorted(rows) == sorted([(A, "2021-03-31", "suspend"), (*MOVED[0], "b3_series"), (*MOVED[1], "opa_cash_exit")])  # a suspensão fora do registro fica
@@ -164,12 +173,51 @@ def test_o_registro_substitui_a_suspensao_e_para_em_qualquer_outra_correcao(mark
     registry = pl.read_csv(mundo.exit_registry(root / "registro.csv"), infer_schema_length=0)
     out = retornos.build(windows, previous, registry, bars)
     assert dict(out["tabela"].select("company_id", "correction_type").rows()) == {A: "suspend", GONE: "opa_cash_exit"} and out["delta"].height == 1
+    # o motivo da suspensão que saiu fica na evidência e no recibo
+    evidence = out["delta"]["evidence"].item()
+    assert out["substituidas"].select("company_id", "motivo_antigo").rows() == [(GONE, "suspensa (sintética)")] and evidence.endswith(retornos.REPLACED + "suspensa (sintética)")
     with pytest.raises(SystemExit, match="já tem correção"):
         retornos.build(windows, previous.with_columns(pl.lit("documental").alias("correction_type")), registry, bars)
     outside = pl.read_csv(mundo.exit_registry(root / "fora.csv", formation_date="2015-06-30"), infer_schema_length=0)
     with pytest.raises(SystemExit, match="sem janela"):
         retornos.build(windows, previous, outside, bars)
     assert retornos.build(windows, previous, outside, bars, partial=True)["sem_janela"]["formation_date"].to_list() == [date(2015, 6, 30)]
+
+
+def test_as_janelas_que_as_regras_nao_alcancam_saem_contadas_com_a_causa(market):
+    root, prices = market
+    paid = {(A, "2021-08-10"): .3, (B, "2021-08-10"): .3}
+    full = retornos.load_bars([mundo.b3_series(prices, root / "nova.parquet", paid)])
+    mundo.b3_series(prices, root / "velha.parquet", paid, formula="reinvest")
+    old = pl.read_parquet(root / "velha.parquet")
+    gone = mundo.TICKERS[C] + ".B3"
+    bars = full.filter(pl.col("provider_symbol") != gone)  # um arquivo esquecido na configuração
+    entry, exit_ = (next(d for d in full["date"].unique().sort() if d >= x) for x in (date(2021, 7, 1), date(2021, 9, 30)))
+
+    def window(company, suffix, source):
+        t = source.filter(pl.col("provider_symbol") == mundo.TICKERS[company] + ".B3")
+        value = lambda d: t.filter(pl.col("date") == d)["adjusted_close"].item()
+        return dict(company_id=company, formation_date=date(2021, 6, 30), provider_symbol=mundo.TICKERS[company] + suffix, entry=entry, exit=exit_,
+                    return_yahoo_adj=value(exit_) / value(entry) - 1)
+    windows = pl.DataFrame([window(A, ".B3", old), window(B, ".SA", old), window(C, ".SA", full)])
+    # a janela de B já está na série da B3, na fórmula antiga; a de A tem preço direto dela; a de C não tem série
+    previous = pl.DataFrame([{**window(B, ".SA", old), "evidence": "série da B3", "correction_type": "b3_series"}]).drop("return_yahoo_adj")
+    registry = pl.read_csv(mundo.exit_registry(root / "vazio.csv"), infer_schema_length=0).clear()
+    out = retornos.build(windows, previous, registry, bars)
+    assert out["sem_comparacao"].select("company_id", "causa").rows() == [(C, "sem_serie_b3")] and not out["yahoo"].height
+    assert sorted(out["formula_antiga"].select("company_id", "grupo", "causa").rows()) == sorted([(A, "preco_direto_b3", "provento_na_janela"), (B, "b3_series", "provento_na_janela")])
+    same = retornos.build(pl.DataFrame([window(A, ".B3", full), window(B, ".SA", full), window(C, ".SA", full)]), previous, registry, full)
+    assert not same["sem_comparacao"].height and not same["formula_antiga"].height
+
+
+def test_a_declaracao_pede_as_duas_contagens(tmp_path):
+    assert retornos.declaration(tmp_path / "nao_ha.json") == {"sem_comparacao": {}, "formula_antiga": {}}
+    path = tmp_path / "d.json"
+    for bad in ({}, {"sem_comparacao": {}}, {"sem_comparacao": {"quebra_b3": True}, "formula_antiga": {}}, {"sem_comparacao": 3, "formula_antiga": {}}):
+        mundo.write_json(path, bad)
+        with pytest.raises(SystemExit, match="pede exatamente"):
+            retornos.declaration(path)
+    assert retornos.undeclared({"sem_comparacao": {"quebra_b3": 2}, "formula_antiga": {}}, DECLARED) == {"sem_comparacao": [{"quebra_b3": 2}, {"quebra_b3": 1}]}
 
 
 def test_o_cenario_do_ultimo_negocio_so_entra_com_saida_sem_valor_e_uma_vez():
@@ -182,7 +230,8 @@ def test_o_cenario_do_ultimo_negocio_so_entra_com_saida_sem_valor_e_uma_vez():
             retornos.with_scenario(wrong, True)
 
 
-@pytest.mark.parametrize("raw", [{}, {"registro": "x"}, {"registro": "x", "series_b3": []}, {"registro": "x", "series_b3": "y"}, "x"])
+@pytest.mark.parametrize("raw", [{}, {"registro": "x"}, {"registro": "x", "series_b3": ["y"]}, {"registro": "x", "series_b3": [], "declaracao": "z"},
+                                 {"registro": "x", "series_b3": "y", "declaracao": "z"}, "x"])
 def test_a_chave_incompleta_para_a_cadeia(raw):
     class Fake:
         path = staticmethod(Path)

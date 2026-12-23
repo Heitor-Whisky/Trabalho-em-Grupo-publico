@@ -20,7 +20,13 @@ As séries da B3 têm de estar na fórmula do dia-ex decidida em B4, (P + D) / P
    data com linha que entrou, saiu ou mudou.
 
 O mercado estendido e as séries refeitas (preços, volumes, ``supplementary_prices`` e ``signal_reference_series``) não entram aqui: mudam por outra causa.
-Liga-se com ``retornos_novos`` na configuração da cadeia: {"registro": <csv>, "series_b3": [<parquet>, ...]}. A pasta <staging>/base_retornos tem o
+O que a regra não alcança para ``configurar-retornos`` até ser declarado (revisão do PR 155): a janela livre do Yahoo que a B3 não compara, com a causa
+(``sem_comparacao``), e a janela já corrigida pela série da B3, ou com preço direto da B3, cujo retorno difere mais de 0,1 p.p. do que a série canônica dá
+(``formula_antiga``). As listas ficam em retornos/janelas_{sem_comparacao,formula_antiga}_{A,B}.csv, gravadas antes da parada.
+
+Liga-se com ``retornos_novos`` na configuração da cadeia: {"registro": <csv>, "series_b3": [<parquet>, ...], "declaracao": <json>}. A declaração
+é um arquivo à parte, {"sem_comparacao": {<causa>: n}, "formula_antiga": {<causa>: n}} da formação B: a contagem só se conhece nesta etapa, e mudar a
+configuração da cadeia derrubaria os recibos das etapas anteriores. O arquivo pode faltar se não há o que declarar. A pasta <staging>/base_retornos tem o
 formato do staging de uma cadeia (formacao/, camadas/, base/).
 """
 import json
@@ -35,9 +41,12 @@ from marketdata.cadeia_base.comum import (FORMATION_FILES, KEY, LAYER_OUTPUTS, P
 
 IDENTITY = ("comum", "config", "capitalizacao", "retornos")
 BASE_IDENTITY = (*IDENTITY, "decisoes", "mapa_colunas")
-FIELDS = ("registro", "series_b3")
+FIELDS = ("registro", "series_b3", "declaracao")
+DECLARED_FIELDS = ("sem_comparacao", "formula_antiga")
+FORMULA_LIMIT = 0.001  # 0,1 p.p.
 MARK = "retorno_yahoo_sem_serie_b3"
 CORRECTIONS_FILE = "correcoes_retorno.parquet"
+REPLACED = "a base anterior suspendia esta janela: "
 LAST_TRADE_PCT = [-100]  # o cenário da saída sem valor documentado (B1)
 TOLERANCE = 1e-9
 # colunas da formação que uma correção muda na própria janela
@@ -68,11 +77,11 @@ def ligada(c) -> dict:
     raw = c.raw.get("retornos_novos")
     if raw is None:
         return {}
-    ok = isinstance(raw, dict) and set(raw) == set(FIELDS) and isinstance(raw["registro"], str) and raw["registro"]
+    ok = isinstance(raw, dict) and set(raw) == set(FIELDS) and all(isinstance(raw[k], str) and raw[k] for k in ("registro", "declaracao"))
     series = raw.get("series_b3") if ok else None
     if not isinstance(series, list) or not series or not all(isinstance(p, str) and p for p in series):
-        raise SystemExit(f"retornos_novos pede exatamente {list(FIELDS)}: o registro (caminho) e a lista das séries da B3")
-    return {"registro": c.path(raw["registro"]), "series_b3": [c.path(p) for p in series]}
+        raise SystemExit(f"retornos_novos pede exatamente {list(FIELDS)}: o registro e a declaração (caminhos) e a lista das séries da B3")
+    return {"registro": c.path(raw["registro"]), "series_b3": [c.path(p) for p in series], "declaracao": c.path(raw["declaracao"])}
 
 
 def folder(c) -> Path:
@@ -133,8 +142,9 @@ def ex_days_off_formula(bars: pl.DataFrame) -> pl.DataFrame:
 
 def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame, bars: pl.DataFrame, partial: bool = False) -> dict:
     """{"tabela": as correções novas inteiras, "delta": as acrescentadas ou trocadas, "yahoo": as que ficam no Yahoo sem série da B3, "sem_janela": as do
-    registro sem janela (só com ``partial``)}. ``windows``: retornos_formacao da formação de que o passo parte."""
-    from marketdata.services.return_rules import b3_window_corrections, delisting_corrections
+    registro sem janela (só com ``partial``), "substituidas": as suspensões que o registro troca, com o motivo antigo, "sem_comparacao" e
+    "formula_antiga": as janelas que as regras não alcançam}. ``windows``: retornos_formacao da formação de que o passo parte."""
+    from marketdata.services.return_rules import KEPT_COLUMNS, b3_window_corrections, b3_window_states, delisting_corrections
 
     w = windows.filter(pl.col("horizon_months") == 3) if "horizon_months" in windows.columns else windows
     day = lambda f: f.with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10).str.to_date())
@@ -147,13 +157,48 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
     if clash.height:
         raise SystemExit(f"saída do registro numa janela que já tem correção com valor: {clash.select(*KEY, 'correction_type').rows()}")
     exits = delisting_corrections(registry, w, bars)
+    # the reason of the suspension the registry replaces stays in the evidence: whoever leaves these windows out can still find them
+    replaced = (exits.join(previous.select(*KEY, pl.col("evidence").alias("motivo_antigo")), on=KEY, how="inner").filter(pl.col("correction_type") != "suspend")
+                .select(*KEY, "correction_type", "return", "motivo_antigo").sort(KEY))
+    exits = exits.join(replaced.select(*KEY, "motivo_antigo"), on=KEY, how="left").with_columns(
+        pl.concat_str("evidence", pl.lit("; "), pl.lit(REPLACED), "motivo_antigo", ignore_nulls=False).fill_null(pl.col("evidence")).alias("evidence")).drop("motivo_antigo").sort(KEY)
     free = w.join(previous.select(KEY), on=KEY, how="anti").join(registry.select(KEY), on=KEY, how="anti")
-    moved, kept = b3_window_corrections(free.rename({"return_correction_type": "correction_type"}) if "return_correction_type" in free.columns else free, bars)
+    free = free.drop("correction_type", strict=False)
+    moved, kept = b3_window_corrections(free, bars)
+    measured = lambda f: b3_window_states(f.filter(pl.col("return_yahoo_adj").is_not_null()).select(*KEY, "provider_symbol", "entry", "exit", "return_yahoo_adj"), bars)
+    unmatched = measured(free.filter(pl.col("provider_symbol").str.ends_with(".SA"))).filter(pl.col("situacao_b3").is_not_null()).rename({"situacao_b3": "causa"})
+    on_b3 = pl.concat([free.filter(pl.col("provider_symbol").str.ends_with(".B3")).with_columns(pl.lit("preco_direto_b3").alias("grupo")),
+                       w.join(previous.filter(pl.col("correction_type") == "b3_series").select(KEY), on=KEY, how="semi").with_columns(pl.lit("b3_series").alias("grupo"))],
+                      how="diagonal_relaxed")
+    # volume at the ends is a condition to move a window to the B3, not to read the return of a window that is already there
+    unread = pl.col("situacao_b3").is_not_null() & (pl.col("situacao_b3") != "sem_volume_b3")
+    apart = ((pl.col("return_b3") - pl.col("return_yahoo_adj")).abs() > FORMULA_LIMIT).fill_null(False)
+    old_formula = (measured(on_b3).join(on_b3.select(*KEY, "grupo"), on=KEY, how="left").filter(unread | apart).with_columns(
+        pl.when(unread).then(pl.concat_str(pl.lit("sem_conta_"), "situacao_b3")).when(pl.col("_cash_max") > 0).then(pl.lit("provento_na_janela"))
+        .otherwise(pl.lit("sem_provento")).alias("causa")))
+    listed = [n for n in KEPT_COLUMNS if n not in ("motivo", "situacao_b3")]
     if previous.schema.get("provider_symbol") is None:
         raise SystemExit("as correções de retorno anteriores não têm provider_symbol")
     delta = pl.concat([exits, moved], how="diagonal_relaxed").sort(KEY)
     stays = previous.join(exits.select(KEY), on=KEY, how="anti")
-    return {"tabela": pl.concat([stays, delta], how="diagonal_relaxed").sort(KEY), "delta": delta, "yahoo": kept, "sem_janela": lost}
+    return {"tabela": pl.concat([stays, delta], how="diagonal_relaxed").sort(KEY), "delta": delta, "yahoo": kept, "sem_janela": lost, "substituidas": replaced,
+            "sem_comparacao": unmatched.select(*listed, "causa").sort(KEY), "formula_antiga": old_formula.select(*listed, "grupo", "causa").sort(KEY)}
+
+
+def declaration(path: Path) -> dict:
+    """{lista: {causa: n}} da declaração; vazia sem o arquivo."""
+    if not path.exists():
+        return {n: {} for n in DECLARED_FIELDS}
+    counts = read_json(path)
+    if not (isinstance(counts, dict) and set(counts) == set(DECLARED_FIELDS)
+            and all(isinstance(v, dict) and all(type(n) is int and n > 0 for n in v.values()) for v in counts.values())):
+        raise SystemExit(f"{path} pede exatamente {list(DECLARED_FIELDS)}, cada um com {{causa: número de janelas}}")
+    return counts
+
+
+def undeclared(found: dict, declared: dict) -> dict:
+    """{lista: [contagem por causa, a declarada]} do que diverge."""
+    return {n: [found[n], declared[n]] for n in DECLARED_FIELDS if found[n] != declared[n]}
 
 
 # --- etapa 1 ----------------------------------------------------------------------------------------------------------------------------------------
@@ -162,7 +207,8 @@ def _digests(c) -> dict:
     files = ligada(c)
     if not files:
         raise SystemExit("a configuração da cadeia não tem retornos_novos: os retornos ficam os da base anterior")
-    return {rel(c, p): sha(p) for p in (files["registro"], *files["series_b3"])}
+    out = {rel(c, p): sha(p) for p in (files["registro"], *files["series_b3"])}
+    return out | {rel(c, files["declaracao"]): sha(files["declaracao"]) if files["declaracao"].exists() else None}
 
 
 def configurar(c) -> dict:
@@ -201,6 +247,17 @@ def configurar(c) -> dict:
         summary[run] = {"origem": rel(c, path), "origem_sha256": sha(path), "painel_sha256": sha(result / PANEL_TABLE), "correcoes_antes": rel(c, old),
                         "correcoes_antes_sha256": sha(old), "novas_por_tipo": kinds(tables[run]["delta"], "correction_type"),
                         "ficam_no_yahoo": kinds(tables[run]["yahoo"], "situacao_b3"), "registro_sem_janela": [list(map(str, r)) for r in tables[run]["sem_janela"].select(KEY).rows()]}
+        for name in DECLARED_FIELDS:
+            path = c.O / f"retornos/janelas_{name}_{run}.csv"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tables[run][name].write_csv(path)
+            summary[run][name] = {"por_causa": kinds(tables[run][name], "causa"), "arquivo": rel(c, path), "sha256": sha(path)}
+        summary[run]["suspensoes_substituidas"] = tables[run]["substituidas"].with_columns(pl.col("formation_date").cast(pl.String)).to_dicts()
+    # only the formation the base reads has to be declared; the counts of A stay in the receipt
+    loose = undeclared({n: summary["B"][n]["por_causa"] for n in DECLARED_FIELDS}, declaration(files["declaracao"]))
+    if loose:
+        raise SystemExit(f"janelas que as regras do retorno não alcançam, sem declaração em {rel(c, files['declaracao'])} ([contadas, declaradas]): "
+                         f"{json.dumps(loose, ensure_ascii=False)}; leia retornos/janelas_*_B.csv antes de declarar")
     for run, new in configs.items():
         target = out / "formacao" / run
         write_json(target / "formacao.json", new)
@@ -210,7 +267,7 @@ def configurar(c) -> dict:
     result = {"tudo_ok": True, **summary, "retornos": digests, "base_de_origem_sha256": sha(source["base"] / "resultado/base_principal.parquet"),
               "identidade": identity(c, *modules(*IDENTITY))}
     write_json(c.O / "retornos/configuracao.json", result)
-    print(json.dumps({r: {k: summary[r][k] for k in ("novas_por_tipo", "ficam_no_yahoo", "registro_sem_janela")} for r in configs}, ensure_ascii=False))
+    print(json.dumps({r: {k: summary[r][k] for k in ("novas_por_tipo", "ficam_no_yahoo", "registro_sem_janela", *DECLARED_FIELDS)} for r in configs}, ensure_ascii=False))
     return result
 
 
