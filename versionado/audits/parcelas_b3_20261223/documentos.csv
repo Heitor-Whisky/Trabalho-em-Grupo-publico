@@ -54,7 +54,7 @@ BR_CVM_002453,ON,DIVIDENDO,26/04/2007,"1,02209941235",1000,26/04/2007,2,"aviso d
 BR_CVM_002453,ON,DIVIDENDO,25/04/2008,"0,892254367",1,25/04/2008,2,"aviso de 25/04/2008 (RAD 160412), R$ 1,749127683 por ação já bonificada em 2,022782458%, ou R$ 1,784508734 por ação de 25/04/2008, o dobro do registro; o aviso fala na primeira parcela"
 BR_CVM_002453,ON,DIVIDENDO,29/04/2009,"0,95095459",1,29/04/2009,2,"proposta e edital da AGO de 29/04/2009 (RAD 204152 e 203579), R$ 1,90 por ação em duas parcelas"
 BR_CVM_002453,ON,DIVIDENDO,29/04/2010,"0,750429768",1,29/04/2010,2,"proposta da AGO de 29/04/2010 (RAD 242111), R$ 1,50 por ação, 50% em cada uma de duas parcelas"
-BR_CVM_005312,ON,JRS CAP PROPRIO,08/06/2007,"0,0086",1,08/06/2007,5,"avisos das parcelas 01/05 e 02/05 (RAD 127186 e 130564), cinco parcelas; a primeira pagou R$ 0,008746 por ON com a correção"
+BR_CVM_005312,ON,JRS CAP PROPRIO,08/06/2007,"0,0086",1,08/06/2007,5,"avisos das parcelas 01/05 e 02/05 (RAD 127186 e 130564), cinco parcelas de R$ 0,00818302 por ON sem a correção; a primeira pagou R$ 0,008746, e os R$ 0,0086 da B3 já trazem parte da correção"
 BR_CVM_005312,ON,JRS CAP PROPRIO,08/05/2008,"0,00696",1,08/05/2008,5,"avisos das parcelas 01/05 e 02/05 (RAD 165710 e 168678), cinco parcelas de R$ 0,00818295 por ON sem a correção, a soma deste registro com o RENDIMENTO de 0,001223"
 BR_CVM_005312,ON,RENDIMENTO,08/05/2008,"0,001223",1,08/05/2008,5,"avisos das parcelas 01/05 e 02/05 (RAD 165710 e 168678), cinco parcelas de R$ 0,00818295 por ON sem a correção, a soma deste registro com o JCP de 0,00696"
 BR_CVM_009342,ON,JRS CAP PROPRIO,21/12/2010,"0,5948",1,21/12/2010,2,"RAD 270136, R$ 1,1896 por ON em duas parcelas"

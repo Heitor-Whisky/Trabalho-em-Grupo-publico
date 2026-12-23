@@ -1,13 +1,16 @@
 """A tabela das parcelas iguais da B3: cada linha é um registro que as coletas repetem, com contagem e prova coerentes."""
 import importlib.util
+from datetime import date
 from pathlib import Path
 
 import polars as pl
 
-from marketdata.services.b3_total_return import REPEAT_KEY, REPEAT_UNREAD
+from marketdata.live import market
+from marketdata.services.b3_total_return import REPEAT_KEY, REPEAT_UNREAD, cash_events, stock_events, total_return
 
 TABELA = Path("versionado/live/parcelas_b3/parcelas_iguais.csv")
 PASTA = Path("versionado/audits/parcelas_b3_20261223")
+ROOT = Path(".")
 
 
 def classificar():
@@ -44,3 +47,29 @@ def test_o_passo_do_yahoo_so_decide_quando_uma_combinacao_fecha():
     assert c([(.02, 2)], .04) == [{0: 2}] and c([(.02, 2)], .02) == [{0: 1}] and c([(.02, 2)], .03) == []
     assert c([(.02, 2), (.01, 1)], .05) == [{0: 2}]
     assert len(c([(.02, 2), (.02, 2)], .06)) == 2  # duas combinações fecham: não decide
+
+
+def test_os_eventos_documentados_novos_corrigem_a_cemig_e_a_eternit():
+    antes = pl.read_csv(ROOT / "versionado/research/eventos_documentados_v15_20261024/eventos_documentados.csv", infer_schema=False)
+    novos = pl.read_csv(ROOT / "versionado/live/eventos_documentados/eventos_documentados.csv", infer_schema=False)
+    assert novos.head(antes.height).equals(antes) and novos.height == antes.height + 5
+    base = pl.read_csv(PASTA / "base_do_provento.csv", infer_schema=False)
+    assert base.filter(pl.col("base") == "nova")["ticker"].to_list() == ["CMIG3"] and set(base["base"]) == {"nova", "antiga"}
+
+    def serie(ticker, company, isin, dias, precos):
+        return pl.DataFrame({"provider_symbol": [ticker + ".B3"] * 2, "company_id": [company] * 2, "share_type": ["ON"] * 2, "isin": [isin] * 2, "date": dias, "close": precos})
+    arquivo = ROOT / "versionado/live/eventos_documentados/eventos_documentados.csv"
+    # Cemig: 1 ação vira 1,5 e cada uma das 1,5 recebe R$ 4,9879849767 por mil
+    barras = serie("CMIG3", "BR_CVM_002453", "BRCMIGACNOR7", [date(2007, 4, 26), date(2007, 4, 27)], [.07434, .04600])
+    dinheiro, acoes = market.documented_records(arquivo, barras)
+    b3 = [{"company_id": "BR_CVM_002453", "typeStock": "ON", "corporateAction": "DIVIDENDO", "lastDatePriorEx": "26/04/2007", "valueCash": "4,9879849767",
+           "quotedPerShares": "1000", "dateApproval": "26/04/2007"}]
+    s, _ = total_return(barras, cash_events(b3 + dinheiro), stock_events(acoes), cash_formula="canonical")
+    assert abs(s["adjusted_close"][1] / s["adjusted_close"][0] - 1.5 * (.04600 + .0049879849767) / .07434) < 1e-9
+    # Eternit: 1,05 vez 2
+    barras = serie("ETER3", "BR_CVM_005762", "BRETERACNOR3", [date(2007, 4, 25), date(2007, 4, 26)], [17.75, 8.40])
+    dinheiro, acoes = market.documented_records(arquivo, barras)
+    bonus = {**acoes[0], "label": "BONIFICACAO", "factor": "5"}
+    vazio = cash_events(b3)
+    s, _ = total_return(barras, vazio, stock_events(acoes + [bonus]), cash_formula="canonical")
+    assert abs(s["adjusted_close"][1] / s["adjusted_close"][0] - 2.1 * 8.40 / 17.75) < 1e-9

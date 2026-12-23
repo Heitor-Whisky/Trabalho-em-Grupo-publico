@@ -10,6 +10,7 @@ Quando um dividendo ou JCP é pago em parcelas de mesmo valor, a B3 grava um reg
 - `classificar.py`: gera a tabela das duas coletas da B3 (02/10 e 26/11/2026) e das duas fotos do Yahoo.
 - `documentos.csv`: as leituras feitas à mão, com o protocolo do RAD. O documento manda sobre o Yahoo.
 - `medir_v17.py`: gera `janelas_v17.csv`, as janelas da v17 em que faltou parte do provento, e `pendentes_nos_sinais.csv`, a fila de leitura do beta e do momento.
+- `base_do_provento.csv`: os 19 proventos pagos na mesma data de uma bonificação, desdobramento ou grupamento, com a base do valor por ação (antes ou depois da mudança) lida no RAD. Só o da Cemig de 26/04/2007 vem por ação nova; a correção está em `../../live/eventos_documentados/`.
 
 ## Resultado
 

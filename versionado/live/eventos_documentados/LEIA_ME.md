@@ -1,0 +1,15 @@
+# Eventos documentados para as séries novas da B3 (23/12/2026)
+
+`eventos_documentados.csv` é o arquivo da v15 (`../../research/eventos_documentados_v15_20261024/`, que não muda) com cinco linhas a mais, no mesmo formato. É ele que as séries da B3 da base 4.0 devem ler (`marketdata.live.market.documented_records`). A prova do Bloco 8 segue com o da v15.
+
+| Papel | Data com | O que falta na coleta da B3 | Efeito sem a linha |
+|---|---|---|---|
+| ETER3 | 25/04/2007 | o desdobramento de 1 para 2, na mesma assembleia da bonificação de 5% que a B3 registra | a série não quebra e o dia seguinte fica com queda falsa de cerca de 50% |
+| CMIG3 e CMIG4 | 26/04/2007 | a bonificação de 50% | a série quebra ou fica com queda falsa de cerca de 33% |
+| CMIG3 e CMIG4 | 26/04/2007 | metade do valor do dividendo por ação antiga | o provento entra por dois terços do que a ação antiga recebeu |
+
+O dividendo da Cemig é um caso à parte. O motor lê o provento pago na mesma data da bonificação como valor por ação antiga, e é assim que a B3 grava. O aviso da Cemig dá o valor por ação já bonificada, e a B3 copiou esse número. Quem tinha uma ação passou a ter 1,5 e recebeu 1,5 vez o valor gravado: a linha de dinheiro acrescenta a metade que falta (R$ 2,49399248835 por mil ações). A linha depende de a tabela de parcelas iguais contar as duas parcelas de cada dividendo (`../parcelas_b3/parcelas_iguais.csv`).
+
+## Os outros proventos na mesma data de uma mudança de quantidade
+
+`../../audits/parcelas_b3_20261223/base_do_provento.csv` traz os 19 casos lidos no RAD: 18 estão na base antiga e só o da Cemig está na nova. São os casos em que a razão de quantidade muda mais de 5% (e a da ETER3, de 5%) e a data cai numa janela, no beta ou no momento da v17. A conta que decide é o total pago dividido pelo valor por ação, contra o número de ações de antes e de depois.
