@@ -2641,7 +2641,7 @@ def test_documentos_extra_da_2_25_sao_as_10_dfp_declaradas():
     v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
     v24 = json.loads((ROOT / "config/ff3/v2_24_pacote.json").read_text("utf8"))
     assert "documentos_extra" not in v24
-    pasta = v25["documentos_extra"]
+    pasta = v25["documentos_extra"][0]
     with open(ROOT / "config/ff3/insumos_v2_25.csv", encoding="utf8", newline="") as f:
         dec = [r for r in csv.DictReader(f) if r["caminho"].startswith(pasta + "/")]
     nomes = sorted(r["caminho"].rsplit("/", 1)[1] for r in dec)
@@ -2649,6 +2649,18 @@ def test_documentos_extra_da_2_25_sao_as_10_dfp_declaradas():
     assert {n.split("_")[-1][:-4] for n in nomes} == {"35957", "34636", "25161", "5891", "53954", "5365", "6769", "8800", "8617", "9688"}
     assert all(len(r["sha256"]) == 64 and int(r["bytes"]) > 0 for r in dec)
     assert all(r["caminho"].startswith(pasta + "/docs/") for r in dec)
+
+
+def test_balancos_ausentes_da_2_25_declarados_um_a_um():
+    """Os 11.982 balanços das duas listas (cartões de 23/12/2026) estão declarados nas pastas de documentos_extra, um arquivo por documento, com sha256 e bytes."""
+    pastas = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))["documentos_extra"][1:]
+    with open(ROOT / "config/ff3/insumos_v2_25.csv", encoding="utf8", newline="") as f:
+        dec = [r for r in csv.DictReader(f) if r["caminho"].startswith(tuple(p + "/" for p in pastas))]
+    lista = [r["doc_id"] for n in ("lista_7687", "lista_4295")
+             for r in csv.DictReader((ROOT / f"versionado/audits/ff3_balancos_ausentes_20261223/{n}.csv").read_text("utf8").splitlines())]
+    assert len(dec) == len(lista) == 11982
+    assert {re.search(r"_(\d+)\.zip$", r["caminho"]).group(1) for r in dec} == set(lista)
+    assert all(re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and int(r["bytes"]) > 0 for r in dec)
 
 
 @pytest.mark.parametrize("ligada", [False, True])
