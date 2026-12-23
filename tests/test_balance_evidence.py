@@ -110,10 +110,49 @@ def test_a_mae_preenchida_vale_mesmo_com_filha_diferente():
     assert debt(lines)["debt_long"].value == 5_000_000
 
 
+OTHER = {**POLICY, "words": ["emprest", "financiament", "debentur", r"\bcri\b"], "exclude_words": ["relacionad", "arrendamento", "derivativ"]}
+
+
+def other(lines, **policies):
+    return stocks(lines, **{"debt_in_other_obligations": OTHER, **policies})
+
+
+def test_o_emprestimo_lancado_em_outras_obrigacoes_entra_na_divida_do_mesmo_prazo():
+    short = [line("BPP", "2.01.05.02", 700), line("BPP", "2.01.05.02.06", 185, "Empréstimos, financiamentos e debêntures"), line("BPP", "2.01.05.02.07", 500, "Dividendos a pagar")]
+    long = [line("BPP", "2.02.01", 100, "emprestimos"), line("BPP", "2.02.02.02", 900), line("BPP", "2.02.02.02.03", 394, "Debêntures"), line("BPP", "2.02.02.02.03.01", 394, "Debêntures 1ª série"),
+            line("BPP", "2.02.04.02", 50), line("BPP", "2.02.04.02.04", 50, "Financiamento RJ")]
+    out = other(short + long)
+    assert (out["debt_short"].value, out["debt_long"].value, out["gross_debt_reported"].value) == (185, 544, 729)
+    assert out["debt_short"].calculation["lines"] == ["2.01.05.02.06 Empréstimos, financiamentos e debêntures"] and out["debt_short"].calculation["balance_value"] == "0"
+    assert stocks(short + long)["gross_debt_reported"].value == 100  # desligada, a leitura de antes
+
+
+@pytest.mark.parametrize("lines", [
+    [line("BPP", "2.01.05.02", 700), line("BPP", "2.01.05.02.06", 185, "Empréstimos com partes relacionadas")],
+    [line("BPP", "2.01.05.02", 700), line("BPP", "2.01.05.02.06", 185, "Financiamento por arrendamento")],
+    [line("BPP", "2.01.05.02", 700), line("BPP", "2.01.05.01", 185, "Empréstimos")],  # débitos com partes relacionadas
+    [line("BPP", "2.01.05.02", 700), line("BPP", "2.01.05.02.06", 185, "Obrigações por escritura")],
+    [line("BPP", "2.01.03", 185, "Financiamento de tributos")],  # outra conta
+    [line("BPP", "2.01.05.02", 100), line("BPP", "2.01.05.02.06", 50_000, "Empréstimos")],  # não cabe na conta que a contém
+    [line("BPP", "2.01.05.02.06", 185, "Empréstimos")],  # sem a conta que a contém
+    [line("BPP", "2.01.05.02", 700), line("BPP", "2.01.05.02.06", 185, "Empréstimos"), line("BPP", "2.01.04.01", 185, "e")],  # repete a conta da dívida
+    [line("BPP", "2.01.05.02", 700), line("BPP", "2.01.05.02.06", 185, "Empréstimos"), line("BPP", "2.01.05.02.06.01", 100, "Empréstimos A"), line("BPP", "2.01.05.02.06.02", 85, "Empréstimos B"),
+     line("BPP", "2.01.04.01", 185, "e")],  # e as filhas da repetida também
+])
+def test_o_que_nao_e_divida_ou_nao_tem_prova_fica_fora(lines):
+    assert other(lines)["debt_short"].value == 0
+
+
+def test_as_duas_leituras_da_divida_somam_sem_repetir():
+    lines = [line("BPP", "2.02", 9_000_000), line("BPP", "2.02.01.01", 4_000_000, "e"), line("BPP", "2.02.02", 5_000_000), line("BPP", "2.02.02.02", 5_000_000), line("BPP", "2.02.02.02.03", 3_000_000, "Debêntures")]
+    assert other(lines, debt_from_children=POLICY)["debt_long"].value == 7_000_000
+
+
 def test_o_cache_leva_as_contas_da_prova_so_com_a_chave():
     assert projected is balance_evidence and balance_evidence.projection({}) == []
     both = {"cash_from_cash_flow": POLICY, "debt_from_children": POLICY}
     assert {p for _, p in balance_evidence.projection(both)} == {"6.05.02", "1.01.02", "2.01", "2.02"}
+    assert balance_evidence.projection({"debt_in_other_obligations": OTHER}) == balance_evidence.projection({"debt_from_children": POLICY})
     assert Decimal(POLICY["tolerance"]) == 2000
 
 
@@ -187,3 +226,44 @@ def test_a_regra_da_publicacao_do_caixa_cobre_tudo_o_que_leva_a_marca():
     out = stocks([line("BPA", "1.01.02", 9_000_000), line("DFC_MI", "6.05.02", 10_000_000)], cash_from_cash_flow={**key, "notes": [NOTE]})
     marked = {name for name, cell in out.items() if key["version"] in str(cell.calculation)}
     assert {"cash", "eligible_cash", "net_debt", "invested_capital"} <= marked <= set(rule["variaveis"])
+
+
+def test_os_nomes_da_divida_em_outras_obrigacoes_e_a_medicao():
+    folder = Path(__file__).resolve().parents[1] / "versionado/audits/divida_outras_obrigacoes_20261223"
+    policy = {**POLICY, **json.loads((folder / "politica.json").read_text("utf8"))}
+    read = lambda name: stocks([line("BPP", "2.01.05.02", 10), line("BPP", "2.01.05.02.06", 7, name)], debt_in_other_obligations=policy)["debt_short"].value
+    for name in ("Empréstimos e financiamentos, CCI/CRI's e debêntures", "Notas Promissórias", "Obrigação por Emissão de CCB/CCI", "Títulos de dívida", "Bonds", "Financiamentos Braskem Idesa", "Cédula de crédito imobiliário", "Certificados de Recebíveis Imobiliários",
+                 "Encargos sobre empréstimos", "Encargos de dívidas", "Bônus Perpétuo - Juros a Pagar"):
+        assert read(name) == 7, name
+    for name in ("Empréstimos com partes relacionadas", "Mútuo de acionista não controlador na Braskem Idesa", "Financiamentos PESA", "Debêntures participativas", "Dividendos a pagar", "Escritórios a pagar",
+                 "Financiamento por arrendamento", "Adiantamento de clientes", "Encargos sociais", "Encargos de dívidas com partes relacionadas",
+                 "Empréstimos Concedidos pelos Sócios", "Perdas não realizadas em operações de hedge sobre debêntures", "Garantia Adicional de CRI", "Bônus de subscrição", "Financiamentos de Arrendamenos"):
+        assert read(name) == 0, name
+    rows = (folder / "linhas.csv").read_text("utf8").splitlines()[1:]
+    assert len(rows) == 432 and len({r.split(",")[0] for r in rows}) == 25
+
+
+def test_a_linha_de_nome_errado_sai_por_excecao_so_na_data_dela():
+    lines = [line("BPP", "2.01.05.02", 900), line("BPP", "2.01.05.02.07", 185, "Empréstimos"), line("BPP", "2.01.05.02.08", 40, "Debêntures")]
+    read = lambda **kw: other(lines, **({"debt_in_other_obligations": {**OTHER, "denied": [{"company_id": "C", "start": END, "end": END, "code": "2.01.05.02.07", "source": "t", **kw}]}}))["debt_short"].value
+    assert read() == 40
+    assert read(company_id="D") == read(start="2022-12-31", end="2022-12-31") == read(code="2.01.05.02.09") == 225
+
+
+def test_a_chave_das_outras_obrigacoes_sai_dos_nomes_e_das_excecoes_e_tem_a_marca_da_publicacao():
+    root = Path(__file__).resolve().parents[1]
+    folder = root / "versionado/audits/divida_outras_obrigacoes_20261223"
+    spec = importlib.util.spec_from_file_location("montar_chave", folder / "montar_chave.py")
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    key = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))["debt_in_other_obligations"]
+    config = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))["f3_motor"]
+    assert key == build.policy() == config["chaves_do_dicionario_novo"]["debt_in_other_obligations"] and key["enabled"]
+    assert {(d["company_id"], d["start"]) for d in key["denied"]} >= {("BR_CVM_022454", "2025-06-30"), ("BR_CVM_020605", "2012-09-30")}
+    assert all(re.search(r"RAD \d+ v\d+", d["source"]) for d in key["denied"])
+    rule = json.loads((root / "versionado/live/regras_release/divida_outras_obrigacoes_20261223.json").read_text("utf8"))
+    assert rule["marcas"] == [key["version"]]
+    out = stocks([line("BPP", "2.02.02.02", 9_000_000), line("BPP", "2.02.02.02.03", 7_000_000, "Debêntures")], debt_in_other_obligations=key)
+    marked = {name for name, cell in out.items() if key["version"] in str(cell.calculation)}
+    assert out["debt_long"].value == 7_000_000 and out["debentures_long"].value != 7_000_000  # as parcelas ficam como estão
+    assert {"debt_long", "gross_debt_reported", "net_debt", "invested_capital"} <= marked <= set(rule["variaveis"])
