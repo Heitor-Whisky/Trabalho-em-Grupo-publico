@@ -140,13 +140,13 @@ def load_bars(paths, installments: pl.DataFrame) -> pl.DataFrame:
 
 
 def missing_installments(bars: pl.DataFrame, installments: pl.DataFrame) -> pl.DataFrame:
-    """Os dias em que a série paga por ação menos do que as parcelas iguais somadas (``conta`` maior que 1, com prova) da data com: o provento foi contado uma vez."""
-    from marketdata.services.b3_total_return import REPEAT_UNREAD, _date, _number
+    """Os dias com parcelas iguais somadas (``conta`` maior que 1, com prova) em que a série paga por ação menos que ``total_data``, todos os proventos da data com:
+    comparar só com as parcelas deixaria outro provento do dia cobrir a falta."""
+    from marketdata.services.b3_total_return import REPEAT_UNREAD, _date
 
     due = (installments.filter((pl.col("conta").cast(pl.Int64) > 1) & ~pl.col("prova").is_in(REPEAT_UNREAD))
-           .select("company_id", pl.col("typeStock").alias("share_type"), _date("lastDatePriorEx").alias("com_date"),
-                   (_number("valueCash") / pl.col("quotedPerShares").cast(pl.Float64) * pl.col("conta").cast(pl.Int64)).alias("devido"))
-           .group_by("company_id", "share_type", "com_date").agg(pl.col("devido").sum()).with_columns((pl.col("com_date") + pl.duration(days=1)).alias("_after")).sort("_after"))
+           .select("company_id", pl.col("typeStock").alias("share_type"), _date("lastDatePriorEx").alias("com_date"), pl.col("total_data").cast(pl.Float64).alias("devido"))
+           .group_by("company_id", "share_type", "com_date").agg(pl.col("devido").max()).with_columns((pl.col("com_date") + pl.duration(days=1)).alias("_after")).sort("_after"))
     b = bars.sort("provider_symbol", "date").with_columns(pl.int_range(pl.len()).over("provider_symbol").alias("_bar"))
     keys = b.select("provider_symbol", "company_id", "share_type").unique()
     # the event falls on the first bar after the com date, never on the first bar of the symbol (b3_total_return.bind_events)
@@ -603,18 +603,23 @@ def scenario_limits(cfg: dict, cells: pl.DataFrame, delta: pl.DataFrame) -> dict
 
 
 def exit_rows(before, after, audited: pl.DataFrame, delta: pl.DataFrame) -> dict:
-    """As linhas que saem e as que entram no cenário das saídas da bolsa (``deslistagem_*``), com prova: sai a janela em que só o ajuste quebrou
-    (adjustment_break_in_window) ou a da companhia que este passo corrigiu; entra outra janela dessa companhia ou de uma que perdeu linha."""
+    """As linhas que saem e as que entram no cenário das saídas da bolsa (``deslistagem_*``), com prova. Sai a janela em que só o ajuste quebrou
+    (adjustment_break_in_window) ou a da companhia que ganhou retorno neste passo nessa janela ou numa posterior: ela seguiu negociando. Entra a janela da companhia
+    suspensa neste passo nela ou numa anterior, ou que perdeu, com prova, uma linha anterior."""
+    if before is not None and after is None:
+        raise SystemExit("a base de origem tem os cenários das linhas adicionais e a nova não tem")
     empty = pl.DataFrame(schema={k: pl.String for k in KEY})
     keys = lambda t: empty if t is None else _keyed(t.filter(pl.col("scenario").str.starts_with("deslistagem_") & ~pl.col("scenario").str.starts_with("deslistagem_ultimo_negocio_"))).select(KEY).unique()
     a, b = keys(before), keys(after)
-    left, entered = a.join(b, on=KEY, how="anti").sort(KEY), b.join(a, on=KEY, how="anti").sort(KEY)
+    left, entered = (x.join(y, on=KEY, how="anti").sort(KEY).rows() for x, y in ((a, b), (b, a)))
     status = "return_status_3m"
-    broken = _keyed(audited).filter(pl.col(status) == "adjustment_break_in_window").select(KEY) if status in audited.columns else empty
-    corrected = _keyed(delta)["company_id"].unique().to_list()
-    unproven = [left.join(broken, on=KEY, how="anti").filter(~pl.col("company_id").is_in(corrected)),
-                entered.filter(~pl.col("company_id").is_in([*corrected, *left["company_id"].to_list()]))]
-    return {"saem": [list(r) for r in left.rows()], "entram": [list(r) for r in entered.rows()], "sem_prova": [list(r) for f in unproven for r in f.rows()]}
+    broken = set(_keyed(audited).filter(pl.col(status) == "adjustment_break_in_window").select(KEY).rows()) if status in audited.columns else set()
+    moved = _keyed(delta).select(*KEY, "correction_type").rows()
+    priced, suspended = ([(k, d) for k, d, kind in moved if (kind == "suspend") == want] for want in (False, True))
+    gone = [(k, d) for k, d in left if (k, d) in broken or any(c == k and w >= d for c, w in priced)]
+    unproven = [r for r in left if r not in gone]
+    unproven += [(k, d) for k, d in entered if not any(c == k and w <= d for c, w in suspended) and not any(c == k and w < d for c, w in gone)]
+    return {"saem": [list(r) for r in left], "entram": [list(r) for r in entered], "sem_prova": [list(r) for r in unproven]}
 
 
 def scenarios(A: dict, B: dict, limit: int, limits: dict) -> dict:

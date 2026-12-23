@@ -10,6 +10,7 @@ vezes. Prova, nesta ordem:
   (LEIA_ME.md, "O Yahoo que mostra um só pagamento");
 - ``outra_classe``: o Yahoo ou um documento provou, com a mesma contagem, o mesmo ato (companhia, tipo, data com, aprovação e ``n``) em outra classe, e nenhuma outra prova dá outra contagem (``yahoo_uma`` não é prova: nem passa a outra classe, nem impede a soma);
 - ``pendente``: nenhum deles; conta uma vez, como antes, e vai à lista de leitura.
+``total_data`` é tudo o que a B3 paga por ação da classe naquela data com, já com a contagem desta tabela: é contra ele que ``cadeia_base/retornos.py`` confere a série.
 O dia com vários grupos repetidos só é decidido quando uma única combinação de "todas" e "uma" fecha."""
 import argparse
 from itertools import product
@@ -17,7 +18,7 @@ from pathlib import Path
 
 import polars as pl
 
-from marketdata.services.b3_total_return import REPEAT_KEY, REPEAT_UNREAD, _date, _number, union_records
+from marketdata.services.b3_total_return import REPEAT_KEY, REPEAT_UNREAD, _date, _number, cash_events, union_records
 from marketdata.utils.identifiers import extract_share_class
 from marketdata.utils.paths import localizar
 
@@ -29,10 +30,22 @@ SAIDA = "versionado/live/parcelas_b3/parcelas_iguais.csv"
 TOL, MAX_DIAS, MAX_GRUPOS = 0.03, 5, 8
 
 
+def registros() -> pl.DataFrame:
+    """As duas coletas unidas, com a companhia de cada código."""
+    emissores = pl.read_parquet(localizar(COLETAS[-1]) / "emissores.parquet").filter(pl.col("company_id").is_not_null()).select("code", "company_id").unique()
+    return union_records(*[pl.read_parquet(localizar(p) / "eventos_dinheiro.parquet") for p in COLETAS]).join(emissores, on="code")
+
+
+def totais(tabela: pl.DataFrame) -> pl.DataFrame:
+    """``tabela`` com ``total_data``: a soma por ação de todos os proventos da classe na data com."""
+    dia = (cash_events(registros(), tabela).group_by("company_id", pl.col("share_type").alias("typeStock"), pl.col("com_date").dt.strftime("%d/%m/%Y").alias("lastDatePriorEx"))
+           .agg(pl.col("value_per_share").sort().sum().round(12).alias("total_data")))
+    return tabela.join(dia, on=["company_id", "typeStock", "lastDatePriorEx"], how="left", validate="m:1", maintain_order="left")
+
+
 def grupos() -> pl.DataFrame:
     """Um registro por linha, com ``n`` e a fração do preço anterior ao dia ex."""
-    emissores = pl.read_parquet(localizar(COLETAS[-1]) / "emissores.parquet").filter(pl.col("company_id").is_not_null()).select("code", "company_id").unique()
-    e = union_records(*[pl.read_parquet(localizar(p) / "eventos_dinheiro.parquet") for p in COLETAS]).join(emissores, on="code")
+    e = registros()
     # a mesma companhia com dois códigos traz a mesma lista duas vezes: a repetição é a de um código
     e = e.group_by(["code"] + REPEAT_KEY).agg(pl.len().alias("n"), pl.col("closingPricePriorExDate").first().alias("preco"))
     e = e.group_by(REPEAT_KEY).agg(pl.col("n").max(), pl.col("preco").first())
@@ -117,7 +130,7 @@ def main() -> None:
         irmas = provados.get(ato(x), [])
         if x["prova"] == "pendente" and len({i["conta"] for i in irmas}) == 1:
             x.update(conta=irmas[0]["conta"], prova="outra_classe", evidencia=f"{irmas[0]['typeStock']}: {irmas[0]['evidencia']}")
-    t = pl.DataFrame(linhas, infer_schema_length=None)
+    t = totais(pl.DataFrame(linhas, infer_schema_length=None))
     a.saida.parent.mkdir(parents=True, exist_ok=True)
     t.write_csv(a.saida)
     print(t.group_by("prova", (pl.col("conta") > 1).alias("soma")).agg(pl.len(), pl.col("company_id").n_unique().alias("companhias")).sort("prova", "soma"))

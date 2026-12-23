@@ -6,7 +6,7 @@ Quando um dividendo ou JCP é pago em parcelas de mesmo valor, a B3 grava um reg
 
 ## Arquivos
 
-- `../../live/parcelas_b3/parcelas_iguais.csv`: a tabela que o motor lê. Um registro repetido por linha, com `n` (quantas vezes a B3 o grava), `conta` (quantas vezes vale), `prova` e `evidencia`. `peso_pct` é o valor das repetições em % do fechamento anterior.
+- `../../live/parcelas_b3/parcelas_iguais.csv`: a tabela que o motor lê. Um registro repetido por linha, com `n` (quantas vezes a B3 o grava), `conta` (quantas vezes vale), `prova` e `evidencia`. `total_data` é tudo o que a classe paga por ação na data com, já com essa contagem. `peso_pct` é o valor das repetições em % do fechamento anterior.
 - `classificar.py`: gera a tabela das duas coletas da B3 (02/10 e 26/11/2026) e das duas fotos do Yahoo.
 - `documentos.csv`: as leituras feitas à mão, com o protocolo do RAD. O documento manda sobre o Yahoo.
 - `medir_v17.py`: gera `janelas_v17.csv`, as janelas da v17 em que faltou parte do provento, e `pendentes_nos_sinais.csv`, a fila de leitura do beta e do momento.
@@ -28,7 +28,7 @@ As séries da B3 também alimentam o beta (61 meses antes da formação) e o mom
 
 ## O Yahoo que mostra um só pagamento
 
-Dos dez atos em que o Yahoo mostrava um só pagamento e o documento foi lido, três eram mesmo um só (EUCA 04/2012 e 12/2013, HYPE3 02/2024) e sete eram parcelas de que o Yahoo só pôs uma (PNVL3 12/2013, CLSC4 04/2015, VLID3 12/2016, EALT4 05/2018, 04/2021, 04/2022 e 04/2023). Por isso `yahoo_uma` conta uma vez, como o cartão manda, mas continua na lista de leitura. Quando o Yahoo mostra a soma, os documentos lidos confirmam (CMIG3 04/2014 e 06/2022, EALT4 04/2025).
+Dos doze atos em que o Yahoo mostrava um só pagamento e o documento foi lido, três eram mesmo um só (EUCA 04/2012 e 12/2013, HYPE3 02/2024) e nove eram parcelas de que o Yahoo só pôs uma (CMIG3 04/2011, SHUL4 04/2013, PNVL3 12/2013, CLSC4 04/2015, VLID3 12/2016, EALT4 05/2018, 04/2021, 04/2022 e 04/2023). Por isso `yahoo_uma` conta uma vez, como o cartão manda, mas continua na lista de leitura. Quando o Yahoo mostra a soma, os documentos lidos confirmam (CMIG3 04/2014 e 06/2022, EALT4 04/2025).
 
 ## A repetição que não é nem uma nem todas
 
@@ -44,4 +44,4 @@ Em 18 janelas de três meses da base v17 o retorno deixou de fora parte do prove
 
 ## A trava contra a série montada sem a tabela
 
-`cadeia_base/retornos.py` lê a tabela pela chave `parcelas` e para se uma série da B3 pagar, na barra que segue a data com, menos que as parcelas somadas. `b3_total_return.fewer_records` lista os atos em que a coleta nova tem menos registros que a anterior (uma parcela pode ter se perdido); o mercado estendido os põe na fila de leitura.
+`cadeia_base/retornos.py` lê a tabela pela chave `parcelas` e para se uma série da B3 pagar, na barra que segue a data com, menos que `total_data`. Comparar só com as parcelas deixaria passar 18 dos 290 dias, em que outro provento da mesma data cobre a falta. Coleta nova da B3: regerar a tabela. `b3_total_return.fewer_records` lista os atos em que a coleta nova tem menos registros que a anterior (uma parcela pode ter se perdido); o mercado estendido os põe na fila de leitura.

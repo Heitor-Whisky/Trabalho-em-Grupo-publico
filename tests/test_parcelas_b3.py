@@ -29,6 +29,14 @@ def test_a_tabela_cobre_as_repeticoes_das_coletas_com_prova_coerente():
     assert lidos.join(t.filter(pl.col("prova") == "documento"), on=REPEAT_KEY + ["conta"], nulls_equal=True).height == lidos.height
 
 
+def test_o_total_da_data_soma_todos_os_proventos_com_a_contagem_da_tabela():
+    t = pl.read_csv(TABELA, infer_schema=False)
+    again = classificar().totais(t.drop("total_data"))
+    assert again["total_data"].null_count() == 0 and (again["total_data"] - t["total_data"].cast(pl.Float64)).abs().max() < 1e-9
+    total = t.filter((pl.col("company_id") == "BR_CVM_020362") & (pl.col("typeStock") == "ON") & (pl.col("lastDatePriorEx") == "30/04/2021"))["total_data"].cast(pl.Float64)
+    assert abs(total[0] - .341616) < 1e-6  # as parcelas mais o outro provento do dia
+
+
 def test_o_passo_do_yahoo_so_decide_quando_uma_combinacao_fecha():
     c = classificar().combinacoes
     assert c([(.02, 2)], .04) == [{0: 2}] and c([(.02, 2)], .02) == [{0: 1}] and c([(.02, 2)], .03) == []
