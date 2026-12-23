@@ -2541,6 +2541,27 @@ def test_documentos_extra_da_2_25_sao_as_10_dfp_declaradas():
     assert all(r["caminho"].startswith(pasta + "/docs/") for r in dec)
 
 
+@pytest.mark.parametrize("ligada", [False, True])
+def test_companhia_do_documento_pelo_indice(tmp_path, monkeypatch, ligada):
+    """Chave COMPANHIA_PELO_INDICE: o ITR da Dommo Energia traz o registro antigo (023493) e o índice da CVM o liga, pelo CNPJ, à 027740; fora do índice, vale o XML."""
+    import io
+    import zipfile
+    from types import SimpleNamespace
+    e02 = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"COMPANHIA_PELO_INDICE": ligada})
+    docs = tmp_path / "extra" / "docs"
+    docs.mkdir(parents=True)
+    for nome in ("027740_2015-08-13_ITR_49776", "027740_2015-11-16_ITR_1"):
+        with zipfile.ZipFile(docs / f"{nome}.zip", "w") as z:
+            z.writestr("FormularioDemonstracaoFinanceiraITR.xml", "<CodigoCvm>02349-3</CodigoCvm><DataReferenciaDocumento>2015-06-30T00:00:00</DataReferenciaDocumento>")
+            z.writestr("ComposicaoCapitalSocialDemonstracaoFinanceiraNegocios.xml", "<C><CodigoEscalaQuantidade>1</CodigoEscalaQuantidade><QuantidadeAcaoOrdinariaCapitalIntegralizado>100"
+                       "</QuantidadeAcaoOrdinariaCapitalIntegralizado><QuantidadeAcaoOrdinariaTesouraria>0</QuantidadeAcaoOrdinariaTesouraria></C>")
+    monkeypatch.setattr(sys.modules["comum"], "DOCUMENTOS_EXTRA", [docs.parent])
+    indice = pl.DataFrame({"ID_DOC": ["49776"], "company_id": ["BR_CVM_027740"], "DT_RECEB": [date(2015, 8, 13)], "versao": [2]})
+    E = SimpleNamespace(ler_v2=lambda _: indice, ler_bytes=lambda p: Path(p).read_bytes())
+    linhas, _ = e02.itr_dfp_arquivados(E, set())
+    assert dict(linhas.filter(pl.col("especie") == "ON").select("doc_id", "company_id").iter_rows()) == {"49776": "BR_CVM_027740" if ligada else "BR_CVM_023493", "1": "BR_CVM_023493"}
+
+
 def _antecipado(tmp_path, monkeypatch, ligada):
     """025399 sintética: grupamento 25:1 com data ex em 08/10/2024; o FRE de 16/09/2024 já traz a quantidade agrupada (9.140.947 = 228.523.689 / 25) e o ITR de
     30/09/2024, entregue depois da data ex, também. Companhia Q: FRE antes da data ex com a quantidade antiga (não é antecipado). Companhia R: aumento de capital

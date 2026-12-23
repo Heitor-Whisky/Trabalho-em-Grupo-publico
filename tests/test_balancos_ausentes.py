@@ -111,24 +111,27 @@ def test_montar_insumos_declara_so_o_que_o_manifesto_confirma(tmp_path, monkeypa
     (baixados / "docs").mkdir(parents=True)
     (baixados / "docs/a.zip").write_bytes(b"a")
     (baixados / "docs/c.zip").write_bytes(b"c")
-    (baixados / "manifesto.csv").write_text("doc_id,situacao,arquivo,sha256_arquivo\n1,falhou: URLError,,\n"
-                                            f"1,ok,docs/a.zip,{sha(b'a')}\n2,divergente,divergentes/b.zip,{sha(b'b')}\n3,ok,docs/c.zip,{sha(b'c')}\n", "utf8")
-    (tmp_path / "lista.csv").write_text("doc_id\n1\n2\n3\n4\n", "utf8")
+    (baixados / "divergentes").mkdir()
+    (baixados / "divergentes/d.zip").write_bytes(b"d")
+    (baixados / "manifesto.csv").write_text("doc_id,company_id,situacao,divergencia,arquivo,sha256_arquivo\n1,,falhou: URLError,,,\n"
+                                            f"1,,ok,,docs/a.zip,{sha(b'a')}\n2,BR_CVM_000001,divergente,company_id=BR_CVM_000002,divergentes/b.zip,{sha(b'b')}\n"
+                                            f"3,,ok,,docs/c.zip,{sha(b'c')}\n4,BR_CVM_027740,divergente,company_id=BR_CVM_023493,divergentes/d.zip,{sha(b'd')}\n", "utf8")
+    (tmp_path / "lista.csv").write_text("doc_id\n1\n2\n3\n4\n5\n", "utf8")
     monkeypatch.chdir(ROOT)
     copia, destino = tmp_path / "copia", tmp_path / "config"
-    base = ["montar", "--lista", str(tmp_path / "lista.csv"), "--baixados", str(baixados), "--destino", str(destino), "--saida-ff3", "C:/saida"]
-    monkeypatch.setattr("sys.argv", base + ["--primeiros", "3", "--copia", str(copia)])
+    base = ["montar", "--lista", str(tmp_path / "lista.csv"), "--baixados", str(baixados), "--destino", str(destino), "--saida-ff3", "C:/saida", "--copia"]
+    monkeypatch.setattr("sys.argv", base + [str(copia), "--primeiros", "4"])
     m.main()
     assert "fora ['2']" in capsys.readouterr().out
     novo = json.loads((destino / "v2_25_pacote.json").read_text("utf8"))
     atual = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
     assert {k for k in atual if atual[k] != novo[k]} == {"saida", "insumos_declarados", "documentos_extra"}
-    assert novo["documentos_extra"][-1] == copia.as_posix() and sorted(p.name for p in (copia / "docs").iterdir()) == ["a.zip", "c.zip"]
+    assert novo["documentos_extra"][-1] == copia.as_posix() and sorted(p.name for p in (copia / "docs").iterdir()) == ["a.zip", "c.zip", "d.zip"]
     antes, depois = m.ler(ROOT / atual["insumos_declarados"]), m.ler(novo["insumos_declarados"])
-    assert depois[:len(antes)] == antes and [(r["sha256"], r["bytes"]) for r in depois[len(antes):]] == [(sha(b"a"), "1"), (sha(b"c"), "1")]
-    monkeypatch.setattr("sys.argv", base)
+    assert depois[:len(antes)] == antes and [(r["sha256"], r["bytes"]) for r in depois[len(antes):]] == [(sha(b"a"), "1"), (sha(b"c"), "1"), (sha(b"d"), "1")]
+    monkeypatch.setattr("sys.argv", base + [str(tmp_path / "copia2")])
     with pytest.raises(SystemExit, match="sem baixar"):
         m.main()
     (baixados / "docs/a.zip").write_bytes(b"x")
     with pytest.raises(SystemExit, match="diferente do manifesto"):
-        m.conferir(m.escolher([{"doc_id": "1"}], m.ler(baixados / "manifesto.csv"))[0], baixados)
+        m.conferir(m.escolher([{"doc_id": "1"}], m.ler(baixados / "manifesto.csv"))[0], baixados, tmp_path / "copia3")

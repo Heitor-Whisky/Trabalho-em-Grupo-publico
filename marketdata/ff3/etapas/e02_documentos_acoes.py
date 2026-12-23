@@ -1150,6 +1150,7 @@ def itr_dfp_arquivados(E, ja, ja_ref=None):
     from comum import FONTES as _F
     iv = E.ler_v2("indice_versoes_cvm").select("ID_DOC", "DT_RECEB", "versao")
     ivd = {r["ID_DOC"]: (r["DT_RECEB"], r["versao"]) for r in iv.iter_rows(named=True)}
+    cid_idx = dict(E.ler_v2("indice_versoes_cvm").select("ID_DOC", "company_id").iter_rows()) if __import__("comum").COMPANHIA_PELO_INDICE else {}      # marketdata: ver config.py
     linhas, reg, vistos = [], [], set()
     fontes_docs = []
     _extra = __import__("comum").DOCUMENTOS_EXTRA      # fase E (E5u): pastas próprias de ITR/DFP baixados do RAD (chave "documentos_extra"), lidas como os zips arquivados
@@ -1187,6 +1188,7 @@ def itr_dfp_arquivados(E, ja, ja_ref=None):
         vistos.add(doc_id)
         x = _xml_capital(E, p)
         cid = f"BR_CVM_{int(x['codigo_cvm']):06d}" if x["codigo_cvm"] else None
+        cid = cid and (cid_idx.get(doc_id) or cid)
         dr = __import__("datetime").date.fromisoformat(x["data_ref"]) if x["data_ref"] else None
         pub_idx, ver = ivd.get(doc_id, (None, None))
         pub = pub_idx or __import__("datetime").date.fromisoformat(data_nome)

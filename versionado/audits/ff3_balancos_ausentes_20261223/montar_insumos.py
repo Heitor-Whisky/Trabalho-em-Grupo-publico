@@ -1,11 +1,12 @@
 """Declara na FF3 2.25 os balanços que o baixar_balancos.py guardou, arquivo a arquivo (sha256 e bytes), e monta a configuração que os lê.
 
 Uso, na raiz do checkout:
-  python versionado/audits/ff3_balancos_ausentes_20261223/montar_insumos.py --lista <csv> --baixados <pasta> --destino <pasta> --saida-ff3 <pasta da rodada> [--primeiros N --copia <pasta>]
+  python versionado/audits/ff3_balancos_ausentes_20261223/montar_insumos.py --lista <csv> --baixados <pasta> --destino <pasta> --saida-ff3 <pasta da rodada> --copia <pasta> [--primeiros N]
 
---destino recebe v2_25_pacote.json e insumos_v2_25.csv, os do checkout mais os balanços; os do checkout não mudam. Com --primeiros, só os N primeiros da lista
-entram, copiados para --copia: a etapa e02 lê a pasta inteira e a vigia recusa arquivo não declarado, então o ensaio não pode ler a pasta que ainda recebe
-downloads. Cada arquivo é conferido contra o manifesto. Para se um documento do conjunto falta; os divergentes ficam de fora e saem no resumo."""
+--destino recebe v2_25_pacote.json e insumos_v2_25.csv, os do checkout mais os balanços; os do checkout não mudam. Os arquivos são
+copiados para --copia, a pasta que a etapa e02 lê: ela lê a pasta inteira, e a vigia recusa arquivo não declarado. Com --primeiros, só os N primeiros da lista
+entram (o ensaio, com o download ainda andando). Cada arquivo é conferido contra o manifesto. Para se um documento do conjunto falta. Os divergentes ficam de fora
+e saem no resumo, salvo os que só trazem o registro anterior da mesma companhia (REGISTRO_ANTERIOR), que o e02 leva à companhia pelo índice da CVM."""
 import argparse
 import csv
 import hashlib
@@ -14,6 +15,8 @@ import shutil
 from pathlib import Path
 
 CONFIG = Path("config/ff3/v2_25_pacote.json")
+# mesmo CNPJ (08.926.302/0001-05) nos dois registros do cadastro da CVM: Dommo Energia, cancelado em 2023, e Prio Forte, de 19/12/2024
+REGISTRO_ANTERIOR = {"BR_CVM_027740": "BR_CVM_023493"}
 
 
 def escolher(lista, manifesto, primeiros=None):
@@ -23,22 +26,21 @@ def escolher(lista, manifesto, primeiros=None):
     if faltam := [d for d in pedidos if d not in prontos]:
         raise SystemExit(f"{len(faltam)} documentos ainda sem baixar, por exemplo {faltam[:5]}")
     registros = [prontos[d] for d in pedidos]
-    return [r for r in registros if r["situacao"] != "divergente" and r["arquivo"]], [r for r in registros if r["situacao"] == "divergente" or not r["arquivo"]]
+    entra = [bool(r["arquivo"]) and (r["situacao"] != "divergente" or r["divergencia"] == f"company_id={REGISTRO_ANTERIOR.get(r['company_id'])}") for r in registros]
+    return [r for r, e in zip(registros, entra) if e], [r for r, e in zip(registros, entra) if not e]
 
 
-def conferir(registros, baixados, copia=None):
-    """As linhas da declaração, com o arquivo lido de novo do disco (e copiado, no ensaio)."""
+def conferir(registros, baixados, copia):
+    """As linhas da declaração, com o arquivo lido de novo do disco e copiado."""
     linhas = []
     for r in registros:
         origem = baixados / r["arquivo"]
         conteudo = origem.read_bytes()
         if hashlib.sha256(conteudo).hexdigest() != r["sha256_arquivo"]:
             raise SystemExit(f"arquivo diferente do manifesto: {origem}")
-        destino = origem
-        if copia:
-            destino = copia / r["arquivo"]
-            destino.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(origem, destino)
+        destino = copia / "docs" / origem.name
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(origem, destino)
         linhas.append({"caminho": destino.as_posix(), "sha256": r["sha256_arquivo"], "bytes": len(conteudo)})
     return sorted(linhas, key=lambda r: r["caminho"])
 
@@ -50,14 +52,11 @@ def ler(arquivo):
 
 def main():
     p = argparse.ArgumentParser()
-    for nome in ("--lista", "--baixados", "--destino", "--saida-ff3"):
+    for nome in ("--lista", "--baixados", "--destino", "--saida-ff3", "--copia"):
         p.add_argument(nome, required=True, type=Path)
     p.add_argument("--primeiros", type=int)
-    p.add_argument("--copia", type=Path)
     a = p.parse_args()
-    if bool(a.primeiros) != bool(a.copia):
-        raise SystemExit("--primeiros e --copia andam juntos")
-    if a.copia and a.copia.exists() and any(a.copia.iterdir()):
+    if a.copia.exists() and any(a.copia.iterdir()):
         raise SystemExit(f"a pasta da cópia já tem arquivos: {a.copia}")
     escolhidos, fora = escolher(ler(a.lista), ler(a.baixados / "manifesto.csv"), a.primeiros)
     novas = conferir(escolhidos, a.baixados, a.copia)
@@ -71,7 +70,7 @@ def main():
         w.writerows(declarados + novas)
     pastas = dados["documentos_extra"]
     dados.update(saida=a.saida_ff3.as_posix(), insumos_declarados=declaracao.resolve().as_posix(),
-                 documentos_extra=([pastas] if isinstance(pastas, str) else pastas) + [(a.copia or a.baixados).as_posix()])
+                 documentos_extra=([pastas] if isinstance(pastas, str) else pastas) + [a.copia.as_posix()])
     (a.destino / CONFIG.name).write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
     print(f"declarados {len(declarados)} + {len(novas)} | sem_composicao {sum(r['situacao'] == 'sem_composicao' for r in escolhidos)} | fora {[r['doc_id'] for r in fora]}")
 
