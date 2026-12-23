@@ -190,6 +190,51 @@ def base_config(inputs: dict, output: Path) -> dict:
                                           "unless": "quebra_comparabilidade", "gretl": "asset_jump", "explanation": "Salto do ativo"}]})
 
 
+# --- a capitalização (montar(..., capitalizacao=True)): a formação lê o valor de mercado, e a base tem as variáveis dele ------------------------------
+
+VALUE_FEATURES = [
+    dict(source="market_value", name="ln_me", transform="log_positive", required=False, definition="ln valor de mercado", formula="", unit="log", limitation=""),
+    dict(source="equity_total", denominator="market_value", name="bm", transform="ratio", required=False, definition="PL/valor", formula="", unit="razão", limitation=""),
+]
+
+
+def capitalization(path: Path, change=None) -> Path:
+    """Uma tabela de capitalização mensal (e uma linha de dezembro, que a formação não lê), com o manifest e o log da marca ao lado. ``change``: {(companhia,
+    mês): valor novo, None = vazio}, as linhas que a curadoria mudou, que são também o log."""
+    rows = []
+    for n, c in enumerate(COMPANIES):
+        for i, d in enumerate(quarter_ends(date(2020, 3, 31), date(2023, 12, 31))):
+            month = f"{d:%Y-%m}"
+            value = 500.0 * (1 + n) * (1 + 0.02 * i)
+            rows.append(dict(company_id=c, ano_mes=month, d=d, finalidade="mensal", me_documental=(change or {}).get((c, month), value)))
+        rows.append(dict(company_id=c, ano_mes="2022-12", d=date(2022, 12, 31), finalidade="dezembro_formacao", me_documental=1.0))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pl.DataFrame(rows, schema_overrides={"me_documental": pl.Float64}).write_parquet(path)
+    log = path.parent / "log_marca.csv"
+    pl.DataFrame([dict(company_id=c, ano_mes=m, origem="base_inteira:erro_provado") for c, m in (change or {})],
+                 schema={"company_id": pl.String, "ano_mes": pl.String, "origem": pl.String}).write_csv(log)
+    write_json(path.parent / "manifest.json", {"saidas_sha256": {p.name: sha(p) for p in (path, log)}})
+    return path
+
+
+def factors(path: Path) -> Path:
+    days = trading_days(date(2019, 1, 2), date(2024, 4, 30))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pl.DataFrame({"Date": [str(d) for d in days], "Rm_minus_Rf": 0.0002, "SMB": 0.0001, "HML": 0.0001, "Risk_Free": 0.0003}).write_csv(path)
+    return path
+
+
+def with_value(cfg: dict) -> dict:
+    """A configuração da base com as variáveis do valor de mercado."""
+    cfg["features"] = cfg["features"] + VALUE_FEATURES
+    cfg["feature_sets"] = {**cfg["feature_sets"], "mercado": ["roa_pct", "ln_me", "bm"]}
+    cfg["winsorization"]["columns"] = [*cfg["winsorization"]["columns"], "bm"]
+    cfg["market_columns"] = {"market_value": "market_value_date"}
+    cfg["export_columns"] = [*cfg["export_columns"], "market_value", "market_value_date"]
+    cfg["gretl_export"]["columns"] = {**cfg["gretl_export"]["columns"], "ln_me": "ln_me", "bm_winsor": "bm_w", "complete_mercado": "complete_market"}
+    return cfg
+
+
 # --- o mundo --------------------------------------------------------------------------------------------------------------------------------------
 
 def release(live: Path, label: str, previous: str, panel: pl.DataFrame, trail: pl.DataFrame, docs: pl.DataFrame) -> Path:
@@ -268,11 +313,14 @@ def layers_of(formation_b: Path, trail: Path, lineage: Path, documents: Path, ac
             "equivalencia_escopo_b3_teste.csv": tested, "marcas.csv": marks}
 
 
-def montar(raiz: Path) -> Path:
-    """Monta o mundo em ``raiz`` e devolve a configuração da cadeia (config/cadeia_base/sintetica.json, caminhos relativos à raiz e o motor em raiz/motor)."""
+def montar(raiz: Path, capitalizacao: bool = False) -> Path:
+    """Monta o mundo em ``raiz`` e devolve a configuração da cadeia (config/cadeia_base/sintetica.json, caminhos relativos à raiz e o motor em raiz/motor).
+    Com ``capitalizacao``, a formação lê o valor de mercado de uma tabela (data/research/cap_antiga)."""
     raiz = Path(raiz)
     live, motor = raiz / "data/live", raiz / "motor"
     panel, trail, docs, accounts = statements()
+    if capitalizacao:
+        panel = panel.drop("market_value_date")  # vem da tabela de capitalização, pela formação
     # a rodada anterior: o painel r1, a release da base anterior (r1_base, o mesmo painel) e a pasta da rodada no motor
     write_json(raiz / "versionado/live/versao_substituida.json", {"version": "versao_substituida_sintetica", "reread_in_force": True})  # a regra da leitura na versão em vigor
     release(live, OLD, "r0", panel, trail, docs)
@@ -280,10 +328,16 @@ def montar(raiz: Path) -> Path:
     old_run = run_folder(motor / f"vivo_{OLD}", trail, docs, accounts)
     # a formação da base anterior (A e B, a mesma configuração) pelo motor, sobre o painel da r1_base
     mkt = market(raiz / "data/research/mercado")
+    if capitalizacao:
+        value_inputs = {"market_factors": factors(raiz / "data/research/mercado/nefin.csv").as_posix(),
+                        "market_capitalization": capitalization(raiz / "data/research/cap_antiga/capitalizacao_documental.parquet").as_posix()}
     old_staging = motor / f"vivo_{OLD_BASE_LABEL}"
     old_panel = live / OLD_BASE_LABEL / "painel_fundamentos.parquet"
     for run in ("A", "B"):
         cfg = formation_config(mkt, old_panel, old_staging / f"formacao/{run}/resultado")
+        if capitalizacao:
+            cfg["inputs"] |= value_inputs
+            cfg["market_signals"] = {}
         write_json(old_staging / f"formacao/{run}/formacao.json", cfg)
         formation_panel.execute(old_staging / f"formacao/{run}/formacao.json")
     formation_b = old_staging / "formacao/B/resultado/painel_formacao.parquet"
@@ -306,7 +360,8 @@ def montar(raiz: Path) -> Path:
               "scope_equivalence": old_staging / "camadas/equivalencia_escopo_b3.csv", "row_flags": old_staging / "camadas/marcas.csv",
               "documents": live / OLD / "documentos.parquet", "scale_panel": old_panel, "value_corrections": corrections, "universe": mkt["universe"], "registry": mkt["registry"],
               "comparability_alerts": mkt["comparability_alerts"]}
-    write_json(old_staging / "base/base.json", base_config(inputs, old_staging / "base/resultado"))
+    cfg = base_config(inputs, old_staging / "base/resultado")
+    write_json(old_staging / "base/base.json", with_value(cfg) if capitalizacao else cfg)
     estimation_preparation.execute(old_staging / "base/base.json")
     shutil.copytree(old_staging / "base/resultado", old_base)
     shutil.copy2(old_staging / "base/base.json", old_base / "base_rodada.json")

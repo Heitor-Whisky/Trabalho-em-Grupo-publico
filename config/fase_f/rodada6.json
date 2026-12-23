@@ -57,6 +57,7 @@
    {"id": "B4", "antes_de": "F4", "o_que": "A etapa camadas teve pico de 9,06 GB na prova do C1, acima do vigia: medir antes da rodada. A trava (pesado.lock) nas etapas pesadas está feita desde 23/12/2026."},
    {"id": "B5", "antes_de": "F3", "o_que": "Geradores por safra (M4 dos PRs 104 e 109): rodar os geradores do zero do comparativo e do comparativo copiado sobre a safra nova e levar as regras novas a regras_curadas.json antes do preparo."},
    {"id": "B6", "antes_de": "F3", "o_que": "Ids das contas documentais com local_file (313 chaves em current_config_v17.json, pendencias/ebitda_divulgado.md): não pede migração enquanto a rodada ler o mesmo catálogo da v17 (o id depende só do texto gravado nele); confirmar no PC com conferir_fase_f.py --pc."},
+   {"id": "B9", "antes_de": "F4", "o_que": "A cadeia-base só troca o painel. A capitalização da F2 entra pelo passo capitalizacao_nova (feito em 23/12/2026); os retornos (saída da bolsa, janelas Yahoo contra B3, dia-ex, mercado estendido) ainda não têm passo."},
    {"id": "B7", "antes_de": "F4", "o_que": "Fila de curadoria do mercado, sobreposição e prova da extensão fora do pacote (fase D; scripts na tag arquivo-pre-c1)."},
    {"id": "B8", "antes_de": "F1", "o_que": "FF3 2.25: M1 (a camada v2_* não lê o RAD e diverge do documental onde o RAD corrige, 011975 e 011991) e M2 (causa das 33 linhas que viram NA), da revisão do PR 103."}
   ]
@@ -141,9 +142,11 @@
    "nome_correcoes": "correcoes_valor_rodada6.csv",
    "regra_da_trava": "regras_rodada6",
    "rotulos_da_trava": {"a": "viva_20261125_rodada5", "b": "viva_<último pregão>_rodada6"},
+   "capitalizacao_nova": {"tabela": "C:/motor_execucoes/capitalizacao_rodada6/capitalizacao_documental_contemporanea.parquet",
+                          "log_marca": "C:/motor_execucoes/capitalizacao_rodada6/log_marca.csv"},
    "decisoes_da_base": {"debt_without_leases": true, "fca_situation": true}
   },
-  "_fontes_marcas": "A base inteira da capitalização grava um log só (log_marca.csv, origem base_inteira:). Ligar as marcas a ele em fontes_marcas.live_capitalization é passo desta cadeia (pendencias/capitalizacao_no_pacote.md).",
+  "_fontes_marcas": "Ficam os da rodada5_base: a etapa controle-marcas refaz as marcas dela. O log_marca.csv da base inteira entra por capitalizacao_nova.",
   "amostra_principal_esperada": "<medir na primeira passada; a rodada5_base tinha 11.771 linhas e 353 companhias>"
  },
  "f5_estresse": {

@@ -94,15 +94,15 @@ def other_features_changed(before: dict, after: dict) -> bool:
 
 def configurar(c):
     """Etapa ``configurar-decisoes``: <staging>/base_decisoes/base.json, da configuração que a trava aprovou, com as decisões ligadas."""
-    from marketdata.cadeia_base.copiar import approved_lock
+    from marketdata.cadeia_base.capitalizacao import current
 
     guard_published(c)
     decisions = ligadas(c)
     if not decisions:
         raise SystemExit("a configuração da cadeia não liga decisão da base (decisoes_da_base): a cópia leva a base da trava")
-    lock = approved_lock(c)
-    source = c.RUN_BASE / "base.json"
-    if sha(source) != (lock.get("sha256") or {}).get("base.json"):
+    origin, recorded = current(c)  # a base da trava ou, com capitalizacao_nova, a que a conferência dela aprovou
+    source = origin / "base.json"
+    if sha(source) != recorded.get("base.json"):
         raise SystemExit("a configuração da base não é a que a trava aprovou: rode a trava de novo")
     out_dir = folder(c)
     assert_writable(c, out_dir)
@@ -120,7 +120,7 @@ def configurar(c):
     target.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     summary = {"tudo_ok": True, "decisoes": decisions, "origem": str(source), "origem_sha256": sha(source), "configuracao": str(target),
                "configuracao_sha256": sha(target), "chaves_mudadas": changed,
-               "base_da_trava_sha256": sha(c.RUN_BASE / "resultado" / "base_principal.parquet"), "identidade": identity(c, *modules(*IDENTITY))}
+               "base_da_trava_sha256": sha(origin / "resultado" / "base_principal.parquet"), "identidade": identity(c, *modules(*IDENTITY))}
     write_json(c.O / "decisoes/configuracao.json", summary)
     print(json.dumps({"configuracao": str(target), "decisoes": decisions, "chaves_mudadas": changed}, ensure_ascii=False))
     return summary
@@ -436,13 +436,15 @@ def conferir(c):
     target = folder(c) / "base.json"
     if sha(target) != config["configuracao_sha256"]:
         raise SystemExit("a configuração das decisões mudou depois de configurar-decisoes: rode de novo")
-    result_a, result_b = c.RUN_BASE / "resultado", folder(c) / "resultado"
+    from marketdata.cadeia_base.capitalizacao import current
+
+    result_a, result_b = current(c)[0] / "resultado", folder(c) / "resultado"
     manifest = read_json(result_b / "manifest.json")
     from marketdata.utils.files import compute_text_sha256
     if manifest.get("configuration_sha256") != compute_text_sha256(target):
         raise SystemExit("a base com as decisões foi preparada com outra configuração (configuration_sha256 do manifest)")
     trava_sha = config.get("base_da_trava_sha256")
-    if trava_sha and sha(c.RUN_BASE / "resultado" / "base_principal.parquet") != trava_sha:  # revisão do PR 116, M2
+    if trava_sha and sha(result_a / "base_principal.parquet") != trava_sha:  # revisão do PR 116, M2
         raise SystemExit("a base da trava mudou depois de configurar-decisoes: rode a trava e as decisões de novo")
     panel = None
     if "debt_without_leases" in decisions:  # revisão do PR 116, B3 da segunda conferência: sem o painel a dívida não é conferida, e a etapa para

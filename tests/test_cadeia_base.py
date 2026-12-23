@@ -271,7 +271,8 @@ def test_watch_lets_a_step_reread_what_it_wrote(small):
 def test_every_step_has_a_declaration_and_every_group_exists(small):
     groups = insumos.grupos(small)
     assert set(insumos.ETAPAS) == {"preflight", "celulas-painel", "configurar-formacao", "comparar-formacao", "controle-marcas", "camadas", "configurar-base",
-                                   "recontar-cenarios", "recalcular-marcas", "trava", "configurar-decisoes", "conferir-decisoes", "copiar"}
+                                   "recontar-cenarios", "recalcular-marcas", "trava", "configurar-capitalizacao",
+                                   "conferir-formacao-capitalizacao", "conferir-capitalizacao", "configurar-decisoes", "conferir-decisoes", "copiar"}
     assert all(g in groups for names in insumos.ETAPAS.values() for g in names)
     assert os.path.basename(insumos.__file__) == "insumos.py"
 
