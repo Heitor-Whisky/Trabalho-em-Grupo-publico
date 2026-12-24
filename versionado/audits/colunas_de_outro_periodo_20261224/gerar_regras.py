@@ -4,7 +4,7 @@ Uso: python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py 
 
 O mecanismo está em LEIA_ME.md. ``colunas.csv`` diz a coluna errada e as ``parcelas`` que dão os números certos: outra coluna, ou a soma e a diferença de colunas da mesma companhia
 (``+documento:início:fim``, ``-documento:início:fim``). ``linhas.csv`` traz a coluna errada, das tabelas que o motor lê, e ``fontes.csv``, as parcelas. A conta que as parcelas não
-trazem fica vazia, e a coluna sem parcelas fica vazia inteira. Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
+trazem fica vazia, e a coluna sem parcelas fica vazia inteira. ``defeito`` diz o que está errado quando não são os números de outro período. Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
 """
 import csv
 import json
@@ -69,7 +69,7 @@ def corrigir(caso, linhas, fontes):
     if provado is not None and abs(valor["3.11"][1] - provado) > max(FOLGA, abs(provado) / 100):
         para(caso, "a coluna certa não traz o lucro que os outros quadros do documento provam")
     difere = provado is not None and valor["3.11"][1] != provado
-    abre = "A coluna traz os números de outro período"
+    abre = f"A coluna traz {caso['defeito'] or 'os números de outro período'}"
     for r in coluna:
         conta, publicado = r["account_code"], Decimal(r["analytic_value"] or 0)
         quando = max(entregue, data)
