@@ -1,6 +1,6 @@
 # Base 4.0: o que muda em relação à v17 e à rodada5
 
-A v17 não muda. Os números abaixo foram **medidos na v17** (ou na base citada), antes da rodada: dizem o tamanho do problema que a regra corrige, e não quantas linhas da Base 4.0 mudaram. Essa conta é **pendente** e sai do `atualizar atribuir`, que dá a causa de cada célula. A regra por trás de cada linha está em [REGRAS.md](REGRAS.md).
+A v17 não muda. Os números abaixo foram **medidos na v17** (ou na base citada), antes da rodada: dizem o tamanho do problema que a regra corrige, e não quantas linhas da Base 4.0 mudaram. Essa conta sai do `atualizar atribuir`, que dá a causa de cada célula, e entra em `RESUMO_CONTRA_A_3_0.md` quando a base sair ([como](LEIA_ME.md#como-preencher)). A regra por trás de cada linha está em [REGRAS.md](REGRAS.md).
 
 ## Da v17 (1.0) à rodada5 (3.0): já publicado
 
@@ -13,7 +13,7 @@ A v17 não muda. Os números abaixo foram **medidos na v17** (ou na base citada)
 | A coluna `ticker` sai do painel e a `v10d_ticker`, da base. O símbolo se pede à leitura ([CONSULTA.md](../../operacao/CONSULTA.md)) | 2.0 |
 | Rota única da DRE, conflito de rotas, companhia-veículo, acumulado contraditado, versão substituída, DVA que contradiz | 3.0 |
 
-Tamanho da base principal: 11.768 linhas e 352 companhias na v17; 11.771 e 353 na 2.0; 11.704 e 353 na 3.0; **pendente** na 4.0.
+Tamanho da base principal: 11.768 linhas e 352 companhias na v17; 11.771 e 353 na 2.0; 11.704 e 353 na 3.0; <!--n:linhas-->pendente<!--/n--> e <!--n:companhias-->pendente<!--/n--> na 4.0.
 
 ## Da rodada5 (3.0) à Base 4.0
 
@@ -38,13 +38,16 @@ Tamanho da base principal: 11.768 linhas e 352 companhias na v17; 11.771 e 353 n
 | Risco sacado em coluna própria, no painel ([medição](../../../versionado/audits/risco_sacado_20261223/LEIA_ME.md)) | 1.110 linhas da v17, de 74 companhias |
 | Comparativo copiado de outra data ([detalhe](../pendencias/contas_e_versoes.md)) | Errata da rodada5: 115 células da época e 386 reapresentadas |
 | Mesma linha contada mais de uma vez ([medição](../../../versionado/audits/linha_repetida_20261224/LEIA_ME.md)) | Na v17, 187 células da época e 3.661 reapresentadas |
-| Versão 1 do RAD, zero desmentido, obra de concessão e EBITDA divulgado | **Pendente** |
+| Versão 1 do RAD | Células do painel, na época e na reapresentada: <!--n:celulas_versao1_pit-->pendente<!--/n--> e <!--n:celulas_versao1_restated-->pendente<!--/n--> |
+| Comparativo zerado que o próprio período desmente | Idem: <!--n:celulas_zero_pit-->pendente<!--/n--> e <!--n:celulas_zero_restated-->pendente<!--/n--> |
+| Obra de concessão no capex | Idem: <!--n:celulas_obra_pit-->pendente<!--/n--> e <!--n:celulas_obra_restated-->pendente<!--/n--> |
+| EBITDA divulgado | Idem: <!--n:celulas_ebitda_pit-->pendente<!--/n--> e <!--n:celulas_ebitda_restated-->pendente<!--/n--> |
 
 Cada chave do motor foi provada sozinha na nuvem: só muda o que devia ([prova](../../../versionado/audits/chaves_balanco_nuvem_20261224/LEIA_ME.md)).
 
 ### Valor de mercado
 
-A 4.0 é a primeira base com a capitalização refeita em todos os meses, sobre a FF3 2.25. `market_value`, `ln_me`, `bm`, `ln_bm` e `bm_pl_total` podem mudar em qualquer data. Quantas linhas mudam é **pendente**, porque a rodada definitiva da FF3 ainda não saiu.
+A 4.0 é a primeira base com a capitalização refeita em todos os meses, sobre a FF3 2.25. `market_value`, `ln_me`, `bm`, `ln_bm` e `bm_pl_total` podem mudar em qualquer data. Mudam <!--n:valores_de_mercado-->pendente<!--/n--> linhas da base, <!--n:valores_de_mercado_5-->pendente<!--/n--> delas em mais de 5%.
 
 ### Colunas novas
 
