@@ -80,7 +80,8 @@ def main(c):
     receipt = read_json(c.RECEIPT)
     rules = rule_files.load([Path(r["arquivo"]) for r in receipt.get("regras") or []], c.ROOT)
     dictionary = set(pl.read_parquet(c.DICTIONARY, columns=["variable"])["variable"].to_list())
-    result["colunas_novas_com_regra"] = {col: rule_files.rule_of(col, rules, "colunas") for col in result["colunas_novas"]}
+    # A pergunta é só qual regra nomeia a coluna: a regra com marcas também responde (ANY_MARK), porque uma coluna nova não tem célula antiga a explicar.
+    result["colunas_novas_com_regra"] = {col: rule_files.rule_of(col, rules, "colunas", rule_files.ANY_MARK) for col in result["colunas_novas"]}
     result["colunas_novas_no_dicionario"] = {col: col in dictionary for col in result["colunas_novas"]}
     if result["colunas_retiradas"] or not all(result["colunas_novas_com_regra"].values()) or not all(result["colunas_novas_no_dicionario"].values()):
         result["tudo_ok"] = False

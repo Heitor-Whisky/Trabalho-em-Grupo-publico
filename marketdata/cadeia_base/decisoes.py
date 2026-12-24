@@ -19,6 +19,10 @@ Decisões que esta etapa sabe ligar, iguais para todas as companhias:
 - ``debt_without_leases`` (B2 de 08/12/2026, PENDENCIAS 0q): ``debt_assets_pct`` sobre a dívida bruta sem arrendamento (marketdata/live/base.py).
 - ``fca_situation`` (E9 de 13/12/2026): situação do emissor, situação do registro e nome do FCA vigente na formação (``quality_flags.fca_situation``),
   que o controle ``cadastro_na_data`` do quality-gate lê. Só marca: nenhuma linha sai.
+
+Os textos do dicionário entram no mesmo passo (24/12/2026): a base herda os textos da anterior pela configuração, e uma regra nova os deixa velhos.
+``textos_do_dicionario`` na configuração da cadeia é o JSON versionado dos textos (marketdata/live/dictionary_texts.py, bloco ``base``). Só o dicionário
+muda, e a conferência o compara entrada por entrada: texto que muda fora do arquivo e das decisões reprova.
 """
 import json
 
@@ -39,6 +43,8 @@ REGRESSOR_STEPS = ("core_internal_gap_in_feature", "missing_or_invalid_feature",
 MATURITY_STEPS = ("insufficient_prior_history",)
 MODEL = ("model_available_from", "model_all_known_at_signal", "model_any_mixed_scope")
 COMPANY_COUNTS = ("company_rows_main", "company_rows_common")
+TEXTS = "textos_do_dicionario"
+TEXT_FIELDS = ("definition", "formula", "unit", "limitation")
 KEY = ["company_id", "formation_date"]
 TOLERANCE = 1e-9
 
@@ -53,7 +59,48 @@ def ligadas(c) -> list:
     wrong = sorted(k for k, v in raw.items() if not isinstance(v, bool))
     if wrong:
         raise SystemExit(f"decisoes_da_base aceita só true ou false: {wrong}")
-    return [d for d in DECISOES if raw.get(d) is True]
+    on = [d for d in DECISOES if raw.get(d) is True]
+    if c.raw.get(TEXTS) and not on:
+        raise SystemExit(f"{TEXTS} entra no passo das decisões da base: sem decisoes_da_base ligada os textos não seriam usados")
+    return on
+
+
+def texts_file(c):
+    """O JSON dos textos novos do dicionário (``textos_do_dicionario``), ou None."""
+    return c.path(c.raw[TEXTS]) if c.raw.get(TEXTS) else None
+
+
+def read_texts(path) -> dict:
+    from marketdata.live import dictionary_texts
+
+    try:
+        return dictionary_texts.read(path, "base")
+    except dictionary_texts.TextError as e:
+        raise SystemExit(f"{TEXTS}: {e}")
+
+
+def with_texts(cfg: dict, texts: dict, known: set, columns: set) -> dict:
+    """``cfg`` com os textos novos: ``substitui`` em ``dictionary_overrides``, campo a campo; ``acrescenta`` como entrada de ``dictionary`` (ou também em ``dictionary_overrides``, se a
+    base de origem já a documentou sozinha), e ``retira`` tira a entrada dela. ``known`` são as variáveis do dicionário da base de origem e ``columns`` as colunas que a base nova terá: só se troca o texto de quem está
+    no dicionário, só se acrescenta coluna da base, e só se retira entrada sem coluna."""
+    out = json.loads(json.dumps(cfg))
+    known = known | {d["variable"] for d in out.get("dictionary") or []}
+    problems = {"substitui_fora_do_dicionario": sorted(set(texts["substitui"]) - known),
+                "acrescenta_sem_coluna": sorted(set(texts["acrescenta"]) - columns),
+                "acrescenta_sem_definicao_ou_unidade": sorted(v for v, f in texts["acrescenta"].items() if not f.get("definition") or not f.get("unit")),
+                "campo_desconhecido": sorted({k for t in ("acrescenta", "substitui") for f in texts[t].values() for k in f} - set(TEXT_FIELDS)),
+                "retira_de_coluna_da_base": sorted(set(texts["retira"]) & columns)}
+    if any(problems.values()):
+        raise SystemExit(f"{TEXTS}: {json.dumps({k: v for k, v in problems.items() if v}, ensure_ascii=False)}")
+    if texts["retira"]:
+        out["dictionary"] = [d for d in out.get("dictionary") or [] if d["variable"] not in texts["retira"]]
+        if out.get("dictionary_overrides"):
+            out["dictionary_overrides"] = {k: v for k, v in out["dictionary_overrides"].items() if k not in texts["retira"]}
+    for name, fields in [*texts["substitui"].items(), *((n, f) for n, f in texts["acrescenta"].items() if n in known)]:
+        out.setdefault("dictionary_overrides", {}).setdefault(name, {}).update(fields)
+    for name, fields in ((n, f) for n, f in texts["acrescenta"].items() if n not in known):
+        out.setdefault("dictionary", []).append({"variable": name, **{k: fields.get(k, "") for k in TEXT_FIELDS}, "gretl_name": ""})
+    return out
 
 
 def folder(c):
@@ -110,15 +157,22 @@ def configurar(c):
         raise SystemExit(f"{out_dir} já existe")
     cfg = read_json(source)
     new = apply(cfg, decisions)
+    texts_path = texts_file(c)
+    if texts_path:
+        before = origin / "resultado"
+        columns = {n for t in ("base_principal", "observacoes_auditadas") for n in pl.read_parquet_schema(before / f"{t}.parquet")}
+        columns |= ({DEBT_NEW} if "debt_without_leases" in decisions else set()) | (set(FCA_COLUMNS) if "fca_situation" in decisions else set())
+        new = with_texts(new, read_texts(texts_path), set(pl.read_parquet(before / "dicionario.parquet", columns=["variable"])["variable"]), columns)
     new["output"] = str((out_dir / "resultado").resolve())
     changed = changed_keys(cfg, new)
-    allowed = {"features", "sensitivity_scenarios", "quality_flags", "output"}
+    allowed = {"features", "sensitivity_scenarios", "quality_flags", "output", "dictionary", "dictionary_overrides"}
     if set(changed) - allowed or other_features_changed(cfg, new):
         raise SystemExit(f"as decisões mudaram a configuração além das chaves e da variável delas: {changed}")
     out_dir.mkdir(parents=True)
     target = out_dir / "base.json"
     target.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
-    summary = {"tudo_ok": True, "decisoes": decisions, "origem": str(source), "origem_sha256": sha(source), "configuracao": str(target),
+    summary = {"tudo_ok": True, "decisoes": decisions, "textos": str(texts_path) if texts_path else None,
+               "textos_sha256": sha(texts_path) if texts_path else None, "origem": str(source), "origem_sha256": sha(source), "configuracao": str(target),
                "configuracao_sha256": sha(target), "chaves_mudadas": changed,
                "base_da_trava_sha256": sha(origin / "resultado" / "base_principal.parquet"), "identidade": identity(c, *modules(*IDENTITY))}
     write_json(c.O / "decisoes/configuracao.json", summary)
@@ -387,6 +441,23 @@ def gretl_check(A: dict, B: dict, main: dict, cfg: dict) -> dict:
     return {"ok": ok, "alturas": heights, "linhas_comparadas": compared, "colunas_fora": bad[:20], "colunas_novas_fora": bad_new, "colunas_retiradas": gone}
 
 
+def dictionary_check(a: pl.DataFrame, b: pl.DataFrame, texts, decisions: list) -> dict:
+    """O dicionário da base com as decisões contra o da trava: os textos do arquivo (``texts``, None sem ele) como ele diz e, fora deles e das variáveis das
+    decisões, entrada por entrada, nada muda, entra ou sai."""
+    A, B = ({r["variable"]: r for r in t.iter_rows(named=True)} for t in (a, b))
+    texts = texts or {"acrescenta": {}, "substitui": {}, "retira": []}
+    written = {**texts["acrescenta"], **texts["substitui"]}
+    own = lambda v: ("debt_without_leases" in decisions and (is_debt(v) or v == DEBT_NEW)) or ("fca_situation" in decisions and v in FCA_COLUMNS)
+    out = {"repetidas": sorted(set(b["variable"].filter(b["variable"].is_duplicated()).to_list())),
+           "texto_fora_do_arquivo": sorted(v for v, f in written.items() if v not in B or any((B[v].get(k) or "") != t for k, t in f.items())),
+           "retirada_que_ficou": sorted(set(texts["retira"]) & set(B)),
+           "mudou_sem_explicacao": sorted(v for v in set(A) & set(B) if not own(v)
+                                          and any((A[v].get(k) or "") != (B[v].get(k) or "") for k in (*TEXT_FIELDS, "gretl_name") if k not in written.get(v, {}))),
+           "entrou_sem_explicacao": sorted(v for v in set(B) - set(A) if not own(v) and v not in texts["acrescenta"]),
+           "saiu_sem_explicacao": sorted(v for v in set(A) - set(B) if v not in texts["retira"])}
+    return {"ok": not any(out.values()), "textos": len(written) + len(texts["retira"]), "entradas": {"antes": a.height, "depois": b.height}, **out}
+
+
 def scenarios_check(A: dict, B: dict, main: dict) -> dict:
     """Revisão do PR 116, A4: o cenário principal com a altura da base principal; cada cenário muda de contagem no máximo pelas linhas que entraram ou
     saíram com prova; nos filtros de perdas, os passos anteriores aos de regressora iguais."""
@@ -455,12 +526,18 @@ def conferir(c):
         if missing:
             raise SystemExit(f"debt_without_leases: o painel da rodada não tem {missing}")
         panel = pl.read_parquet(c.PANEL, columns=need)
+    texts_path = texts_file(c)
+    if (sha(texts_path) if texts_path else None) != config.get("textos_sha256"):
+        raise SystemExit("os textos do dicionário mudaram depois de configurar-decisoes: rode de novo")
     result = compare({"a": read_side(result_a), "b": read_side(result_b)}, decisions, read_json(target), panel)
+    result["dicionario"] = dictionary_check(*(pl.read_parquet(r / "dicionario.parquet") for r in (result_a, result_b)), read_texts(texts_path) if texts_path else None, decisions)
+    result["tudo_ok"] = result["tudo_ok"] and result["dicionario"]["ok"]
     shas = {n: sha(p) for n, p in ((p.relative_to(result_b).as_posix(), p) for p in sorted(result_b.rglob("*")) if p.is_file())}
     summary = {"tudo_ok": result["tudo_ok"], "decisoes": decisions, "conferencia": result, "sha256": shas | {"base.json": sha(target)},
                "painel": str(c.PANEL) if panel is not None else None, "identidade": identity(c, *modules(*IDENTITY))}
     write_json(c.O / "decisoes/conferencia.json", summary)
     print(json.dumps({"tudo_ok": summary["tudo_ok"], "viradas_proprias": result["viradas_proprias"], "elegibilidade": result["elegibilidade"],
+                      "dicionario": result["dicionario"],
                       **{n: {k: f[k] for k in ("linhas", "colunas_mudadas_fora_das_decisoes", "colunas_novas")} for n, f in result["tabelas"].items()}},
                      ensure_ascii=False, default=str))
     if not summary["tudo_ok"]:

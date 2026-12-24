@@ -105,6 +105,28 @@ def test_a_panel_cell_without_a_cause_in_the_release_stops_the_chain(world):
         run(STEPS[2:3])
 
 
+@pytest.mark.parametrize("columns, covered", [(["supplier_*"], True), (["outra"], False)])
+def test_a_new_panel_column_is_covered_by_a_rule_with_marks(world, columns, covered):
+    """A pergunta da coluna nova é só qual regra a nomeia: uma regra com marcas também a cobre (24/12/2026)."""
+    c = load(CONFIG)
+    pl.read_parquet(c.PANEL).with_columns(pl.lit(1.0).alias("supplier_finance_short")).write_parquet(c.PANEL)
+    pl.concat([pl.read_parquet(c.DICTIONARY), pl.DataFrame({"variable": ["supplier_finance_short"]})]).write_parquet(c.DICTIONARY)
+    folder = c.CURATED_LIVE / "regras_release"
+    folder.mkdir(parents=True, exist_ok=True)
+    mundo.write_json(folder / "marcada.json", {"id": "marcada", "data": "2026-12-23", "decisao": "d", "descricao": "x", "documentos": ["versionado/live/regras_release/marcada.json"],
+                                              "variaveis": columns, "colunas": columns, "marcas": ["supplier_finance"]})
+    receipt = json.loads(c.RECEIPT.read_text("utf8"))
+    receipt["regras"] = [{"id": "marcada", "arquivo": "versionado/live/regras_release/marcada.json"}]
+    receipt["sha256"] |= {p.name: mundo.sha(p) for p in (c.PANEL, c.DICTIONARY) if p.name in receipt["sha256"]}
+    c.RECEIPT.write_text(json.dumps(receipt), encoding="utf8")
+    if covered:
+        assert run(STEPS, until="celulas-painel") == 0
+    else:
+        with pytest.raises(SystemExit, match="coluna nova"):
+            run(STEPS, until="celulas-painel")
+    assert json.loads((c.O / "conferencia_painel.json").read_text("utf8"))["colunas_novas_com_regra"] == {"supplier_finance_short": "marcada" if covered else None}
+
+
 def test_a_stage_that_reads_an_undeclared_file_stops(world, monkeypatch):
     """A vigia na cadeia de verdade: a etapa das células lendo um arquivo que ela não declarou para, e o registro dela fica sujo para a cópia."""
     assert run(STEPS, until="preflight") == 0
