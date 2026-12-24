@@ -3,7 +3,7 @@ confirmação, os eventos documentados e as coletas de eventos unidas.
 
 As séries que a formação leu (``signal_reference_series``) dão a linhagem: qual código cada símbolo negociou em cada pregão. Os preços, as marcas ex e o
 número de distribuição vêm de novo da COTAHIST, pela mesma política de BDI, e cada barra tem de ser a congelada (fechamento, volume, ISIN e número de
-distribuição): a montagem para se uma não for. Depois do último pregão delas, o papel vivo segue pela regra de ``market.extend_b3_series``. A conta é
+distribuição): a montagem para se uma não for. O pregão que a série pulou entre duas barras do mesmo código e ISIN entra (``skipped_bars``). Depois do último pregão delas, o papel vivo segue pela regra de ``market.extend_b3_series``. A conta é
 uma só, ``b3_total_return.total_return``, sobre a história inteira: nada é emendado, e a montagem se refaz quando a safra andar.
 
 A configuração (JSON) traz exatamente:
@@ -79,6 +79,19 @@ def rebuilt_bars(frozen: pl.DataFrame, quotes: pl.DataFrame, name: str) -> pl.Da
     if bad.height:
         raise SystemExit(f"{name}: {bad.height} barras congeladas não são as da COTAHIST: {bad.select('provider_symbol', 'date', 'close', '_f_close').head(5).rows()}")
     return bars
+
+
+def skipped_bars(frozen: pl.DataFrame, quotes: pl.DataFrame) -> pl.DataFrame:
+    """Os pregões de ``quotes`` que a série congelada pulou: o mesmo código, entre duas barras seguidas dela com esse código e o mesmo ISIN. É o papel que
+    passou uns dias em outro boletim (BDI), que a política de quando a série foi feita não lia."""
+    k = ["provider_symbol", "company_id", "share_type"]
+    spans = (frozen.sort("provider_symbol", "date").with_columns(
+        *[pl.col(c).shift(-1).over("provider_symbol").alias("_" + c) for c in ("date", "source_ticker", "isin")])
+        .filter((pl.col("source_ticker") == pl.col("_source_ticker")) & (pl.col("isin") == pl.col("_isin")))
+        .select(*k, "source_ticker", "isin", pl.col("date").alias("_de"), pl.col("_date").alias("_ate")))
+    others = quotes.with_columns(pl.col("ticker").alias("source_ticker")).join(frozen.select("source_ticker", "date").unique(), on=["source_ticker", "date"], how="anti")
+    return (others.join(spans, on=["source_ticker", "isin"], how="inner")
+            .filter((pl.col("date") > pl.col("_de")) & (pl.col("date") < pl.col("_ate"))).drop("_de", "_ate"))
 
 
 def later_bars(frozen: pl.DataFrame, quotes: pl.DataFrame, cut: date, end: date, renamed: dict) -> tuple:
@@ -208,15 +221,17 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
     cut = max(f["date"].max() for _, _, f in loaded)
     if end < cut:
         raise SystemExit(f"a safra termina em {end}, antes do fim das séries, {cut}")
-    parts, disagree = [], []
+    parts, disagree, skipped = [], [], []
     for name, spec, f in loaded:
         tickers = set(f["source_ticker"]) | {s.split(".")[0] for s in f["provider_symbol"].unique()}
         quotes = market.vista_quotes(vista, tickers, BDI[spec["bdi"]], spec["alerta"], end=end)
         old = rebuilt_bars(f, quotes, name)
         new, stopped = later_bars(f, quotes, cut, end, cfg["codigos_novos"])
-        parts += [old, new.select(old.columns)]
+        between = skipped_bars(f, quotes).select(old.columns)
+        skipped.append(between.select("provider_symbol", "date"))
+        parts += [old, between, new.select(old.columns)]
         disagree += stopped
-        print(name, old.height, "barras relidas,", new.height, "novas", flush=True)
+        print(name, old.height, "barras relidas,", new.height, "novas,", between.height, "puladas", flush=True)
     extra = added_bars(cfg["acrescentados"], vista, end)
     bars = pl.concat(parts + ([extra.select(parts[0].columns)] if extra is not None else [])).sort("provider_symbol", "date")
     registry = pl.read_csv(sources["deslistagem"], infer_schema=False)
@@ -257,6 +272,7 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
                "fila_series.csv": queue(series, cash, disagree, breaks, days, fewer, cut).sort("tipo", "item", "data", "achado")}
     count = lambda f, c: dict(sorted(f.group_by(c).len().iter_rows()))
     report = {"corte_das_series": cut.isoformat(), "fim": end.isoformat(), "simbolos": series["provider_symbol"].n_unique(), "barras": series.height,
+              "pregoes_pulados": count(pl.concat(skipped), "provider_symbol"),
               "acrescentados": sorted(cfg["acrescentados"]), "quebras": count(listed, "break_reason"), "quebras_que_mudam": count(breaks, "mudanca"),
               "dias_que_mudam": count(days, "causa"), "codigos_conferidos": identity.filter(pl.col("comparados") >= IDENTITY_MIN).height,
               "codigo_trocado_antes_do_corte": disagree, "fila": count(outputs["fila_series.csv"], "tipo")}
