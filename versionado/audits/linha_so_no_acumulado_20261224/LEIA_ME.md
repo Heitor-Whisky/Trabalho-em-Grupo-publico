@@ -41,6 +41,8 @@ Chave como estava no PR 177 contra a chave de agora, célula a célula, em 205 c
 | EBITDA de 12 meses: vazias que ganham valor | 10 | 11 |
 | EBITDA medido que se perde | 0 | 0 |
 
+**Esta medição roda com o juiz desligado** (o EBITDA divulgado como juiz e como último recurso), porque o catálogo do divulgado só existe no PC. O zero da última linha vale assim. Com o juiz ligado, as células sem prova que discordam da DVA passam por ele como antes; o que muda se confere na rodada6, no PC. A regra está provada nos testes (`tests/test_disclosed_ebitda_judge.py`).
+
 **D&A da DFC contra a DVA, a 1%:**
 
 | | Trocam de valor | Batiam | Batem | Vazias que ganham valor | Ficam vazias |

@@ -166,11 +166,11 @@ pit,BR_CVM_008087,2021-09-30,dda_dfc_candidate_ttm,1933215000.0,1781750000.0,178
 pit,BR_CVM_013773,2019-12-31,dda_dfc_candidate_quarter,15203000.0,,14192000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
 pit,BR_CVM_013773,2020-12-31,dda_dfc_candidate_quarter,15771000.0,,19498000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
 pit,BR_CVM_013986,2019-06-30,dda_dfc_candidate_quarter,2188233000.0,,970476000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-pit,BR_CVM_013986,2019-06-30,dda_dfc_candidate_ttm,5462871000.0,,2674248000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; accounting_basis_unproven_after_restatement; missing_or_restricted_component
+pit,BR_CVM_013986,2019-06-30,dda_dfc_candidate_ttm,5462871000.0,,2674248000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; accounting_basis_unproven_after_restatement; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 pit,BR_CVM_014311,2011-12-31,dda_dfc_candidate_quarter,88673000.0,,145185000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-pit,BR_CVM_014311,2012-03-31,dda_dfc_candidate_ttm,339734000.0,,560494000.0,"",account_period_not_available_at_cutoff; accounting_basis_unproven_after_restatement; missing_or_restricted_component
-pit,BR_CVM_014311,2012-06-30,dda_dfc_candidate_ttm,341930000.0,,559999000.0,"",account_period_not_available_at_cutoff; accounting_basis_unproven_after_restatement; missing_or_restricted_component
-pit,BR_CVM_014311,2012-09-30,dda_dfc_candidate_ttm,341258000.0,,556921000.0,"",account_period_not_available_at_cutoff; accounting_basis_unproven_after_restatement; missing_or_restricted_component
+pit,BR_CVM_014311,2012-03-31,dda_dfc_candidate_ttm,339734000.0,,560494000.0,"",account_period_not_available_at_cutoff; accounting_basis_unproven_after_restatement; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+pit,BR_CVM_014311,2012-06-30,dda_dfc_candidate_ttm,341930000.0,,559999000.0,"",account_period_not_available_at_cutoff; accounting_basis_unproven_after_restatement; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+pit,BR_CVM_014311,2012-09-30,dda_dfc_candidate_ttm,341258000.0,,556921000.0,"",account_period_not_available_at_cutoff; accounting_basis_unproven_after_restatement; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 pit,BR_CVM_018465,2023-06-30,dda_dfc_candidate_ttm,775669000.0,1064088000.0,1068822000.0,"",""
 pit,BR_CVM_018465,2023-09-30,dda_estimated_ttm,,1087660000.0,,estimated_DDA_known_DVA_DFC_disagreement,""
 pit,BR_CVM_018465,2023-09-30,ebitda_estimated_ttm,,5266979000.0,,estimated_DDA_known_DVA_DFC_disagreement; missing_or_restricted_component,""
@@ -184,7 +184,7 @@ pit,BR_CVM_018465,2025-06-30,dda_dfc_candidate_ttm,973084000.0,,1306953000.0,"",
 pit,BR_CVM_018465,2026-06-30,dda_dfc_candidate_ttm,1386467000.0,1753596000.0,1757400000.0,"",""
 pit,BR_CVM_018821,2019-12-31,dda_dfc_candidate_quarter,657565000.0,,522381000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
 pit,BR_CVM_018821,2020-12-31,dda_dfc_candidate_quarter,844891000.0,,693735000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-pit,BR_CVM_018821,2021-09-30,dda_dfc_candidate_ttm,3129974000.0,,3101841000.0,"",accounting_basis_unproven_after_restatement; missing_or_restricted_component
+pit,BR_CVM_018821,2021-09-30,dda_dfc_candidate_ttm,3129974000.0,,3101841000.0,"",accounting_basis_unproven_after_restatement; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 pit,BR_CVM_020010,2019-09-30,dda_dfc_candidate_ttm,535544000.0,,563115000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
 pit,BR_CVM_020257,2024-12-31,dda_dfc_candidate_quarter,10749000.0,9878000.0,9878000.0,"",""
 pit,BR_CVM_020257,2024-12-31,dda_estimated_quarter,,9878000.0,,estimated_DDA_preserves_known_source_divergence; known_DVA_DFC_scope_divergence; mapping_or_source_unavailable:dda_rou_candidate,""
@@ -201,20 +201,20 @@ pit,BR_CVM_020362,2021-03-31,dda_dfc_candidate_ttm,51820000.0,44733000.0,4473300
 pit,BR_CVM_020362,2021-06-30,dda_dfc_candidate_ttm,51429000.0,44342000.0,49043000.0,"",""
 pit,BR_CVM_020362,2021-09-30,dda_dfc_candidate_ttm,50419000.0,43332000.0,43332000.0,"",""
 pit,BR_CVM_020974,2011-12-31,dda_dfc_candidate_quarter,7741000.0,,8681000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-pit,BR_CVM_020974,2012-03-31,dda_dfc_candidate_ttm,32937000.0,,33877000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-pit,BR_CVM_020974,2012-06-30,dda_dfc_candidate_ttm,33839000.0,,34779000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
+pit,BR_CVM_020974,2012-03-31,dda_dfc_candidate_ttm,32937000.0,,33877000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+pit,BR_CVM_020974,2012-06-30,dda_dfc_candidate_ttm,33839000.0,,34779000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 pit,BR_CVM_020974,2012-09-30,dda_dfc_candidate_quarter,8035000.0,,9042000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
 pit,BR_CVM_020974,2012-09-30,dda_dfc_candidate_ttm,31487000.0,,35351000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-pit,BR_CVM_020974,2013-03-31,dda_dfc_candidate_ttm,35391000.0,,37380000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-pit,BR_CVM_020974,2013-06-30,dda_dfc_candidate_ttm,37064000.0,,39053000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
+pit,BR_CVM_020974,2013-03-31,dda_dfc_candidate_ttm,35391000.0,,37380000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+pit,BR_CVM_020974,2013-06-30,dda_dfc_candidate_ttm,37064000.0,,39053000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 pit,BR_CVM_020974,2013-12-31,dda_dfc_candidate_quarter,11058000.0,,12171000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-pit,BR_CVM_020974,2014-03-31,dda_dfc_candidate_ttm,46104000.0,,47217000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-pit,BR_CVM_020974,2014-06-30,dda_dfc_candidate_ttm,47905000.0,,49018000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-pit,BR_CVM_020974,2014-09-30,dda_dfc_candidate_ttm,48577000.0,,49690000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
+pit,BR_CVM_020974,2014-03-31,dda_dfc_candidate_ttm,46104000.0,,47217000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+pit,BR_CVM_020974,2014-06-30,dda_dfc_candidate_ttm,47905000.0,,49018000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+pit,BR_CVM_020974,2014-09-30,dda_dfc_candidate_ttm,48577000.0,,49690000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 pit,BR_CVM_020974,2014-12-31,dda_dfc_candidate_quarter,13476000.0,,14701000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-pit,BR_CVM_020974,2015-03-31,dda_dfc_candidate_ttm,51700000.0,,52925000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-pit,BR_CVM_020974,2015-06-30,dda_dfc_candidate_ttm,53286000.0,,54511000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-pit,BR_CVM_020974,2015-09-30,dda_dfc_candidate_ttm,55241000.0,,56466000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
+pit,BR_CVM_020974,2015-03-31,dda_dfc_candidate_ttm,51700000.0,,52925000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+pit,BR_CVM_020974,2015-06-30,dda_dfc_candidate_ttm,53286000.0,,54511000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+pit,BR_CVM_020974,2015-09-30,dda_dfc_candidate_ttm,55241000.0,,56466000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 pit,BR_CVM_021482,2015-03-31,dda_dfc_candidate_ttm,33909000.0,,20479000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
 pit,BR_CVM_021482,2015-06-30,dda_dfc_candidate_ttm,49292000.0,,40379000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
 pit,BR_CVM_021482,2015-09-30,dda_dfc_candidate_ttm,58555000.0,,49145000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
@@ -270,7 +270,7 @@ pit,BR_CVM_023248,2025-12-31,dda_income_quarter,,104507000.0,,known_DVA_DFC_scop
 pit,BR_CVM_023248,2025-12-31,ebitda_estimated_quarter,,320000000.0,,estimated_DDA_preserves_known_source_divergence; known_DVA_DFC_scope_divergence; mapping_or_source_unavailable:dda_rou_candidate; missing_or_restricted_component,""
 pit,BR_CVM_023248,2025-12-31,ebitda_quarter,,320000000.0,,known_DVA_DFC_scope_divergence; mapping_or_source_unavailable:dda_rou_candidate; missing_or_restricted_component,""
 pit,BR_CVM_023574,2019-06-30,dda_dfc_candidate_quarter,18657000.0,,36797000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-pit,BR_CVM_023574,2020-03-31,dda_dfc_candidate_ttm,105060000.0,,71462000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
+pit,BR_CVM_023574,2020-03-31,dda_dfc_candidate_ttm,105060000.0,,71462000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 pit,BR_CVM_023574,2021-12-31,dda_dfc_candidate_quarter,26295000.0,,,"",line_only_in_another_accumulation_without_proof
 pit,BR_CVM_023574,2021-12-31,dda_estimated_quarter,26295000.0,,,"",estimated_DDA_no_valid_period_candidate; line_only_in_another_accumulation_without_proof; unexpected_component_sign:dda_dva
 pit,BR_CVM_023574,2021-12-31,ebitda_estimated_quarter,-4788000.0,,,"",estimated_DDA_no_valid_period_candidate; line_only_in_another_accumulation_without_proof; missing_or_restricted_component; unexpected_component_sign:dda_dva
@@ -279,7 +279,7 @@ pit,BR_CVM_024694,2023-03-31,dda_dfc_candidate_ttm,179993000.0,,385391000.0,"",k
 pit,BR_CVM_024694,2023-06-30,dda_dfc_candidate_ttm,227246000.0,,404768000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
 pit,BR_CVM_024694,2023-09-30,dda_dfc_candidate_ttm,223868000.0,,418574000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
 pit,BR_CVM_025070,2025-09-30,dda_dfc_candidate_quarter,15298000.0,,6535000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-pit,BR_CVM_025070,2026-06-30,dda_dfc_candidate_ttm,33960000.0,,25197000.0,"",accounting_basis_unproven_after_restatement; missing_or_restricted_component
+pit,BR_CVM_025070,2026-06-30,dda_dfc_candidate_ttm,33960000.0,,25197000.0,"",accounting_basis_unproven_after_restatement; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 pit,BR_CVM_025283,2024-09-30,dda_dfc_candidate_quarter,37721000.0,30182000.0,30182000.0,"",""
 pit,BR_CVM_025283,2024-09-30,dda_estimated_quarter,,30182000.0,,estimated_DDA_preserves_known_source_divergence; known_DVA_DFC_scope_divergence; mapping_or_source_unavailable:dda_rou_candidate,""
 pit,BR_CVM_025283,2024-09-30,dda_estimated_ttm,,100395000.0,,accounting_basis_unproven_after_restatement; estimated_DDA_no_valid_period_candidate; missing_or_restricted_component,""
@@ -596,25 +596,25 @@ restated,BR_CVM_020621,2016-09-30,net_debt_ebitda_estimated_identified,,5.436958
 restated,BR_CVM_020621,2016-09-30,net_debt_ebitda_estimated_with_leases,,5.436958921619894,,estimated_DDA_known_DVA_DFC_disagreement; missing_or_restricted_component,""
 restated,BR_CVM_020621,2016-09-30,net_debt_ebitda_estimated_without_leases,,5.436958921619894,,estimated_DDA_known_DVA_DFC_disagreement; missing_or_restricted_component,""
 restated,BR_CVM_020974,2010-12-31,dda_dfc_candidate_quarter,6373000.0,,7068000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-restated,BR_CVM_020974,2011-03-31,dda_dfc_candidate_ttm,27610000.0,,28445000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-restated,BR_CVM_020974,2011-06-30,dda_dfc_candidate_ttm,28620000.0,,29418000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-restated,BR_CVM_020974,2011-09-30,dda_dfc_candidate_ttm,30034000.0,,30729000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
+restated,BR_CVM_020974,2011-03-31,dda_dfc_candidate_ttm,27610000.0,,28445000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+restated,BR_CVM_020974,2011-06-30,dda_dfc_candidate_ttm,28620000.0,,29418000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+restated,BR_CVM_020974,2011-09-30,dda_dfc_candidate_ttm,30034000.0,,30729000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 restated,BR_CVM_020974,2011-12-31,dda_dfc_candidate_quarter,7741000.0,,8680000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-restated,BR_CVM_020974,2012-03-31,dda_dfc_candidate_ttm,32937000.0,,33876000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-restated,BR_CVM_020974,2012-06-30,dda_dfc_candidate_ttm,33839000.0,,34778000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-restated,BR_CVM_020974,2012-09-30,dda_dfc_candidate_ttm,34411000.0,,35350000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
+restated,BR_CVM_020974,2012-03-31,dda_dfc_candidate_ttm,32937000.0,,33876000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+restated,BR_CVM_020974,2012-06-30,dda_dfc_candidate_ttm,33839000.0,,34778000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+restated,BR_CVM_020974,2012-09-30,dda_dfc_candidate_ttm,34411000.0,,35350000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 restated,BR_CVM_020974,2012-12-31,dda_dfc_candidate_quarter,8166000.0,,9148000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-restated,BR_CVM_020974,2013-03-31,dda_dfc_candidate_ttm,36398000.0,,37380000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-restated,BR_CVM_020974,2013-06-30,dda_dfc_candidate_ttm,38071000.0,,39053000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-restated,BR_CVM_020974,2013-09-30,dda_dfc_candidate_ttm,41078000.0,,42060000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
+restated,BR_CVM_020974,2013-03-31,dda_dfc_candidate_ttm,36398000.0,,37380000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+restated,BR_CVM_020974,2013-06-30,dda_dfc_candidate_ttm,38071000.0,,39053000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+restated,BR_CVM_020974,2013-09-30,dda_dfc_candidate_ttm,41078000.0,,42060000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 restated,BR_CVM_020974,2013-12-31,dda_dfc_candidate_quarter,11058000.0,,12171000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-restated,BR_CVM_020974,2014-03-31,dda_dfc_candidate_ttm,46104000.0,,47217000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-restated,BR_CVM_020974,2014-06-30,dda_dfc_candidate_ttm,47905000.0,,49018000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-restated,BR_CVM_020974,2014-09-30,dda_dfc_candidate_ttm,48577000.0,,49690000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
+restated,BR_CVM_020974,2014-03-31,dda_dfc_candidate_ttm,46104000.0,,47217000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+restated,BR_CVM_020974,2014-06-30,dda_dfc_candidate_ttm,47905000.0,,49018000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+restated,BR_CVM_020974,2014-09-30,dda_dfc_candidate_ttm,48577000.0,,49690000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 restated,BR_CVM_020974,2014-12-31,dda_dfc_candidate_quarter,13476000.0,,14701000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-restated,BR_CVM_020974,2015-03-31,dda_dfc_candidate_ttm,51700000.0,,52925000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-restated,BR_CVM_020974,2015-06-30,dda_dfc_candidate_ttm,53286000.0,,54511000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
-restated,BR_CVM_020974,2015-09-30,dda_dfc_candidate_ttm,55241000.0,,56466000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; missing_or_restricted_component
+restated,BR_CVM_020974,2015-03-31,dda_dfc_candidate_ttm,51700000.0,,52925000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+restated,BR_CVM_020974,2015-06-30,dda_dfc_candidate_ttm,53286000.0,,54511000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+restated,BR_CVM_020974,2015-09-30,dda_dfc_candidate_ttm,55241000.0,,56466000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 restated,BR_CVM_020990,2024-12-31,dda_dfc_candidate_quarter,115000000.0,210000000.0,210000000.0,"",""
 restated,BR_CVM_020990,2024-12-31,dda_estimated_quarter,,210000000.0,,estimated_DDA_known_DVA_DFC_disagreement,""
 restated,BR_CVM_020990,2024-12-31,ebitda_estimated_quarter,,-114000000.0,,estimated_DDA_known_DVA_DFC_disagreement; missing_or_restricted_component,""
@@ -691,8 +691,8 @@ restated,BR_CVM_024694,2022-06-30,dda_dfc_candidate_ttm,135046000.0,,341389000.0
 restated,BR_CVM_024694,2022-09-30,dda_dfc_candidate_ttm,149290000.0,,351972000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
 restated,BR_CVM_025135,2021-12-31,dda_dfc_candidate_quarter,48923000.0,62898000.0,62898000.0,"",""
 restated,BR_CVM_025275,2020-09-30,dda_dfc_candidate_quarter,3632000.0,,3820000.0,"",known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof
-restated,BR_CVM_025275,2021-03-31,dda_dfc_candidate_ttm,25189000.0,,15820000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; accounting_basis_unproven_after_restatement; missing_or_restricted_component
-restated,BR_CVM_025275,2021-06-30,dda_dfc_candidate_ttm,15866000.0,,14101000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; accounting_basis_unproven_after_restatement; missing_or_restricted_component
+restated,BR_CVM_025275,2021-03-31,dda_dfc_candidate_ttm,25189000.0,,15820000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; accounting_basis_unproven_after_restatement; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
+restated,BR_CVM_025275,2021-06-30,dda_dfc_candidate_ttm,15866000.0,,14101000.0,"",account_period_not_available_at_cutoff; accounting_basis_context_insufficient; accounting_basis_unproven_after_restatement; known_DVA_DFC_scope_divergence; line_only_in_another_accumulation_without_proof; missing_or_restricted_component
 restated,BR_CVM_025283,2024-09-30,dda_dfc_candidate_quarter,37721000.0,30182000.0,30182000.0,"",""
 restated,BR_CVM_025283,2024-09-30,dda_dfc_candidate_ttm,77043000.0,79962000.0,79962000.0,"",""
 restated,BR_CVM_025283,2024-09-30,dda_estimated_quarter,,30182000.0,,estimated_DDA_preserves_known_source_divergence; known_DVA_DFC_scope_divergence; mapping_or_source_unavailable:dda_rou_candidate,""
