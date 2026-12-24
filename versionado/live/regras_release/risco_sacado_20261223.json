@@ -7,6 +7,7 @@
   "versionado/audits/risco_sacado_20261223/LEIA_ME.md",
   "docs/pesquisa/FASE_F_RODADA_INTEIRA.md"
  ],
+ "dicionario": "versionado/live/regras_release/dicionario_risco_sacado_20261223.csv",
  "variaveis": [
   "supplier_finance_short",
   "supplier_finance_long"
