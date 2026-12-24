@@ -151,7 +151,7 @@ Pronto quando a trava, a conferência da capitalização (`capitalizacao/confere
 
 ### F5 e F6. Estresse, auditoria e publicação
 
-Ver as duas seções abaixo. A publicação fecha com `atualizar versao rodada6_base --marcar`, `git push origin base-4.0` e a cópia das saídas ao Drive com índice sha256 (C2/C6).
+Ver as duas seções abaixo. A publicação fecha com `atualizar versao rodada6_base --marcar`, `git push origin base-4.0` e a cópia das saídas ao Drive com índice sha256 (C2/C6). Depois, os números pendentes da documentação saem por [documentar_base.py](base_4_0/LEIA_ME.md#como-preencher).
 
 ## Insumos
 

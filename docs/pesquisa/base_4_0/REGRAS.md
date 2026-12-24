@@ -17,6 +17,7 @@ As regras abaixo valem para todas as companhias. Todas são decisões do pesquis
 | **Versão 1 do RAD.** Até a reapresentação, vale o número da versão 1, que os dados abertos não guardam ([detalhe](../pendencias/contas_e_versoes.md)) | [versao1.json](../../../versionado/live/versao1.json), no preparo com `--versao1` | 4.0 |
 | **Comparativo zerado.** A coluna inteira zerada que o documento do próprio período desmente sai, e vale o próprio período ([detalhe](../pendencias/contas_e_versoes.md)) | [zero_comparativo.json](../../../versionado/live/zero_comparativo.json) | 4.0 |
 | **Comparativo copiado de outra data.** Sai, e vale o balanço da própria data; sem ele, vazio ([detalhe](../pendencias/contas_e_versoes.md)) | [comparativo_copiado.json](../../../versionado/live/comparativo_copiado.json) | 4.0 |
+| **Data da prova de escala.** A correção de escala vale desde a entrega do primeiro documento que a prova. Muda a visão da época da IGB (006815) em 2011 ([detalhe](../pendencias/v17_errata_e_antigos.md)) | [datas_de_prova.json](../../../versionado/live/datas_de_prova.json) | 4.0 |
 | **Linha que muda de código.** A mesma linha em dois códigos conta uma vez, pelo documento mais recente ([detalhe](../pendencias/v17_errata_e_antigos.md)) | `latest_document_lines` | 4.0 |
 
 As chaves sem link estão no [dicionário do motor da rodada6](../../../versionado/live/dicionario_rodada6.json).
