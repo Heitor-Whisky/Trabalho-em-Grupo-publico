@@ -11,6 +11,8 @@ BR_CVM_016993,^ *(fundo de investimento em direitos creditorios - fidc) *$
 BR_CVM_018414,^ *(obrigacoes com cotas senior fidc|operacoes com cotas senior fidc|operacoes financeiras) *$
 BR_CVM_019550,^ *(obrigacoes com cotistas seniores na natura pay fidc) *$
 BR_CVM_019739,^ *(cessao de direitos creditorios) *$
+BR_CVM_019992,^ *(cotas senior(es)? e mezaninos?) *$
+BR_CVM_020087,^ *(dividas com e sem direito de regresso) *$
 BR_CVM_020451,^ *(cessao de recebiveis|clientes coobrigacao) *$
 BR_CVM_020478,^ *(coobrigacao a pagar|coobrigacao na cessao de recebiveis) *$
 BR_CVM_020524,^ *cessao de receb(iveis|ieis) *$
@@ -27,12 +29,15 @@ BR_CVM_022020,^ *(cessao de direitos creditorios) *$
 BR_CVM_022519,^ *(cessao de direitos creditorios) *$
 BR_CVM_023825,^ *(cessao de direitos creditorios|direitos creditorios) *$
 BR_CVM_024171,^ *fundo de investimento em direitos creditorios *$
+BR_CVM_024236,^ *(duplicatas descontadas a pagar) *$
+BR_CVM_024295,^ *(cessao de direitos creditorios) *$
 BR_CVM_024716,^ *(cessao de direitos creditorios) *$
 BR_CVM_024783,^ *(obrigacoes com cotistas seniores na natura pay fidc) *$
 BR_CVM_025003,^ *(cessao de direitos creditorios) *$
 BR_CVM_025038,^ *(cotas seniores fidc verdecard|quotas seniores fidc verdecard) *$
 BR_CVM_025070,^ *(cessao de direitos sobre recebiveis|cessao de recebiveis) *$
 BR_CVM_025160,^ *(obrigacoes com quotistas do fidc sequoia) *$
+BR_CVM_025259,^ *(antecipacoes de recebiveis) *$
 BR_CVM_025275,^ *(obrigacoes com cessoes de direitos creditorios) *$
 BR_CVM_025291,^ *(antecipacao de recebiveis futuros) *$
 BR_CVM_025658,^ *(obrigacoes por cessao de credito) *$

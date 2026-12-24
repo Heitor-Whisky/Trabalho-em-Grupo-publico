@@ -12,7 +12,7 @@ from pathlib import Path
 
 import polars as pl
 
-from marketdata.analytics.balance_evidence import _matches
+from marketdata.analytics.balance_evidence import name_matches as _matches
 
 HERE = Path(__file__).resolve().parent
 BASE = Path("versionado/exports/mestrado_didatico_v17_20261030/base_principal.parquet")

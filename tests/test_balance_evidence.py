@@ -235,14 +235,14 @@ def test_os_nomes_da_divida_em_outras_obrigacoes_e_a_medicao():
     policy = {**POLICY, **json.loads((folder / "politica.json").read_text("utf8"))}
     read = lambda name: stocks([line("BPP", "2.01.05.02", 10), line("BPP", "2.01.05.02.06", 7, name)], debt_in_other_obligations=policy)["debt_short"].value
     for name in ("Empréstimos e financiamentos, CCI/CRI's e debêntures", "Notas Promissórias", "Obrigação por Emissão de CCB/CCI", "Títulos de dívida", "Bonds", "Financiamentos Braskem Idesa", "Cédula de crédito imobiliário", "Certificados de Recebíveis Imobiliários",
-                 "Encargos sobre empréstimos", "Encargos de dívidas", "Bônus Perpétuo - Juros a Pagar", "Saques Cambiais"):
+                 "Encargos sobre empréstimos", "Encargos de dívidas", "Bônus Perpétuo - Juros a Pagar", "Saques Cambiais", "Antecipação de Créditos Imobiliários", "Antecipações de créditos mobiliários"):
         assert read(name) == 7, name
     for name in ("Empréstimos com partes relacionadas", "Mútuo de acionista não controlador na Braskem Idesa", "Financiamentos PESA", "Debêntures participativas", "Dividendos a pagar", "Escritórios a pagar",
                  "Financiamento por arrendamento", "Adiantamento de clientes", "Encargos sociais", "Encargos de dívidas com partes relacionadas",
                  "Empréstimos Concedidos pelos Sócios", "Perdas não realizadas em operações de hedge sobre debêntures", "Garantia Adicional de CRI", "Bônus de subscrição", "Financiamentos de Arrendamenos"):
         assert read(name) == 0, name
     rows = (folder / "linhas.csv").read_text("utf8").splitlines()[1:]
-    assert len(rows) == 469 and len({r.split(",")[0] for r in rows}) == 26
+    assert len(rows) == 485 and len({r.split(",")[0] for r in rows}) == 26
 
 
 def test_a_linha_de_nome_errado_sai_por_excecao_so_na_data_dela():
@@ -282,16 +282,16 @@ def test_a_chave_do_risco_sacado_tem_a_marca_da_publicacao_e_nao_muda_outra_colu
     assert rule["marcas"] == [key["version"]] and set(rule["variaveis"]) == {"supplier_finance_short", "supplier_finance_long"}
     with open(folder / "linhas.csv", encoding="utf8", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    assert (len(rows), len({r["company_id"] for r in rows})) == (1099, 74)
+    assert (len(rows), len({r["company_id"] for r in rows})) == (1110, 74)
     lines = [line("BPP", "2.01.02", 900), line("BPP", "2.01.02.01.02", 300, "Fornecedores - Risco Sacado")]
     before, after = stocks(lines), stocks(lines, supplier_finance=key)
     assert after["supplier_finance_short"].value == 300 and set(after) - set(before) <= set(rule["variaveis"])
     assert all(after[name] == cell for name, cell in before.items())
     named = lambda name: stocks([line("BPP", "2.01.02", 900), line("BPP", "2.01.02.01.02", 300, name)], supplier_finance=key)["supplier_finance_short"].value
     for name in ("Cessão de créditos por fornecedores", "Cessão com credito fornecedores", "Cessão de Créditos de Fornecedores com Terceiros", "Fornecedores - reverse factoring", "Fornecedores conveniados", "Fornecedores Factoring",
-                 "Acordos de financiamento de fornecedores", 'Veículos "Floor Plan"', "Financiamento de fornecimento de produtos", "Operações com Forfait e Cartas de Crédito", "Cessão de Créditos no País"):
+                 "Acordos de financiamento de fornecedores", 'Veículos "Floor Plan"', "Financiamento de fornecimento de produtos", "Operações com Forfait e Cartas de Crédito", "Cessão de Créditos no País", "Fornecedores - FIDC", "Fornecedores Nacionais - FIDC", "Fornecedores FIDC", "Passivos com Cotistas Seniores - FIDC"):
         assert named(name) == 300, name
-    for name in ("Obrigações com conveniadas", "Fornecedores e risco sacado", "Cessão de créditos", "Fornecedores nacionais"):
+    for name in ("Obrigações com conveniadas", "Fornecedores e risco sacado", "Cessão de créditos", "Fornecedores nacionais", "Obrigações com cotistas seniores na Natura Pay FIDC"):
         assert named(name) is None, name
 
 
@@ -354,7 +354,7 @@ def test_a_chave_da_divida_pela_nota_sai_das_leituras():
     assert [r for r in readings if r["ainda_responde"] != "sim" and inside(r["company_id"], r["reference_date"])] == []
     read = {(r["company_id"], r["reference_date"][:4]) for r in readings if r["ainda_responde"] == "sim"} | {(r["company_id"], r["reference_date"][:4]) for r in letters}
     assert {(r["company_id"], r["reference_date"][:4]) for r in lines} <= read
-    assert (len(lines), len({r["company_id"] for r in lines})) == (417, 25)
+    assert (len(lines), len({r["company_id"] for r in lines})) == (465, 28)
     # conta de nome parecido que ninguém leu: nunca em companhia cuja nota já confirma, e sempre na lista do que falta ler (a Pomifrutas está decidida em outra pasta)
     missing = {r["company_id"] for r in build.table("sem_leitura.csv")}
     assert missing & {n["company_id"] for n in key["notes"]} == set()
