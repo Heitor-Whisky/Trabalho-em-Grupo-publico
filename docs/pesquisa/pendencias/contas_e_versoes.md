@@ -13,6 +13,17 @@ Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). Revisto em 24/
 | O zero desmentido que deixa de disparar a regra da companhia-veículo não deixa marca na célula | Menor, sem efeito em valor. Fica para depois da Base 4.0, porque o módulo está no fecho de imports da rodada |
 | "Ausente no painel" não é "inexistente na CVM": o painel começa em 2011-03 | Limite. O balanço da janela cobre quando existe |
 
+### Versão entregue no mesmo dia do balanço, para a versão depois da 4.0
+
+A visão da época tira a versão que foi trocada antes da primeira formação (`superseded_before_first_formation`). Isso é certo para o balanço da linha, mas a versão retirada pode ser parcela de outro balanço, entregue no mesmo dia. Nesse dia o motor volta à versão anterior, que já não valia. São 3 células de 34.984 na rodada5 ([auditoria](../../../versionado/audits/auditoria_base40_20261224/LEIA_ME.md)):
+
+| Linha | O que leu | O que valia no dia | Na base (R$ mil) | Certo |
+| --- | --- | --- | ---: | ---: |
+| Cemig 09/2018, receita de 12 meses, formações 12/2018 e 03/2019 | ITR 06/2018 v1 (77366) | v2 (79540), de 27/11/2018 | 23.278.821 | 23.352.160 |
+| Vulcabras 06/2017, caixa das operações de 12 meses, formação 09/2017 | DFP 2016 v2 (63120) | v3 (68361), de 21/08/2017 | 195.224 | 190.640 pelo comparativo, 179.129 pela soma |
+
+Regra a propor: a versão trocada continua como parcela quando outro balanço da companhia foi entregue enquanto ela valia. Não entra na 4.0, para não mexer na seleção de versões às vésperas da rodada.
+
 A rodada tem de carregar as regras curadas de escala: sem elas, 28 documentos voltam mil vezes fora.
 
 ### Obra de concessão em ativo contratual (decisões de 09/12/2026)
