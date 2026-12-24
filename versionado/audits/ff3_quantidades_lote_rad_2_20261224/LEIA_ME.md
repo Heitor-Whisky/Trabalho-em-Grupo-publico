@@ -8,8 +8,8 @@ Foram lidos 73 documentos baixados do RAD no computador do pesquisador: atas, av
 
 | Arquivo | Linhas novas | O que é |
 | --- | --- | --- |
-| `quantidades_curadas_2_25.csv` | 66 | o total escrito no ato, no formulário ou na nota |
-| `leituras_curadas_2_25.csv` | 8 | FRE e DFP que já traziam ações que ainda não valiam (007595, 017434 e 006211) |
+| `quantidades_curadas_2_25.csv` | 68 | o total escrito no ato, no formulário ou na nota |
+| `leituras_curadas_2_25.csv` | 10 | FRE, ITR e DFP que já traziam ações que ainda não valiam (007595, 017434 e 006211) |
 | `descartes_curados_2_25.csv` | 1 | 013986: tesouraria do ITR de 03/2026 com um dígito a mais |
 | `cancelamentos_curados_2_25.csv` | 1 | 027910: 22.000.000 ON canceladas em 04/09/2026 |
 
@@ -21,12 +21,12 @@ Foram lidos 73 documentos baixados do RAD no computador do pesquisador: atas, av
 
 ## O que merece atenção na revisão
 
-- **006211 (Fras-le), 11 e 12/2013.** A assembleia de 28/11/2013 converteu as PN em ON, mas a FRAS4 negociou até 07/01/2014 (aviso IPE 406245). Os FRE e a DFP de dezembro já traziam tudo como ON. Até o último pregão da PN, cada espécie vale o seu preço.
-- **007595 (Inepar), 08 a 12/2019.** O FRE somava 398.266 ON do aumento de 12/08/2019. Em 12/11/2019 só 1.782 tinham sido subscritas em dinheiro, e as outras 396.484 ainda estavam em escrituração. Voltam as 4.414.119 ON, com a data da prova na linha (-5%). O ITR de 30/09/2019 fica como está, porque não é usado em nenhuma linha.
+- **006211 (Fras-le), 11 e 12/2013.** A assembleia de 28/11/2013 converteu as PN em ON, mas a FRAS4 negociou até 07/01/2014 (aviso IPE 406245). Os FRE e a DFP de dezembro já traziam tudo como ON. Até o último pregão da PN, cada espécie vale o seu preço. Desde 08/01/2014 valem as 99.981.000 ON, por linha curada do aviso; sem ela, a DFP corrigida marcaria 01 e 02/2014 como desmentidos.
+- **007595 (Inepar), 08 a 12/2019.** O FRE somava 398.266 ON do aumento de 12/08/2019. Em 12/11/2019 só 1.782 tinham sido subscritas em dinheiro, e as outras 396.484 ainda estavam em escrituração. Voltam as 4.414.119 ON, com a data da prova na linha (-5%). Os dois ITR de 30/09/2019 (90014 e 90047) são corrigidos junto: nenhum mês os usa, mas, sem o acerto, eles marcariam 09 a 11/2019 como desmentidos por documento posterior.
 - **007595, 07 a 10/2023.** A conversão de debêntures de 25/07/2023 (IPE 1125312) criou 6.712.872 ON, e o balanço de 30/06, entregue em agosto, ainda não as trazia: as linhas estavam 20% abaixo.
-- **017434 (Longdis), 04 a 07/2016.** Dois aumentos na mesma assembleia: 575.184 ON homologadas em 29/04, e 225.000 ON que só acabaram de ser subscritas em 24/06 (aviso de 07/07). Abril sobe, maio e junho descem, julho fica igual.
+- **017434 (Longdis), 04 a 07/2016.** Dois aumentos na mesma assembleia: 575.184 ON homologadas em 29/04, e 225.000 ON que só acabaram de ser subscritas em 24/06 (aviso de 07/07). Abril sobe, maio e junho descem, julho fica igual. **Junho ganha a marca de quantidade desmentida por documento posterior, e isso é esperado:** o ITR de 30/06 (58788) já traz as 225.000 ON, mas o aviso só foi entregue em 07/07. A diferença é de 4,6%.
 - **019569 (GOL), 03/2015.** A linha curada leva 31/03/2015 como entrega, e não 23/03, para ficar depois da DFP de 30/03, que traz o capital de dezembro. Com 23/03 a triagem tiraria a ata por isolada.
-- **008753 (Metisa), 04/2015.** O cancelamento das PN em tesouraria foi aprovado em 28/04, mas a ata só foi entregue em 20/05: até lá valem as emitidas e a tesouraria antigas.
+- **008753 (Metisa), 04/2015.** O cancelamento das PN em tesouraria foi aprovado em 28/04, mas a ata só foi entregue em 20/05: até lá valem as emitidas e a tesouraria antigas. O saldo usado, de 608.320 PN, é o de 31/12/2014; as 627.220 só aparecem no ato entregue em 20/05.
 - **027910 (OranjeBTC), 09/2026.** O cancelamento de 04/09 tirou 22.000.000 ON e 3.000.000 PN da tesouraria. O FRE de 21/09 já traz as emitidas sem elas, e o formulário de agosto ainda as conta em tesouraria. Na PN a circulação não muda, qualquer que seja o documento (135.304.040); na ON o cancelamento curado acerta o saldo. A prova é o formulário de setembro, entregue em 10/10, e a linha leva essa data. A ata (IPE 1565373) está pedida.
 - **014133, 05/2015.** A ata foi entregue no mesmo dia do FRE 47887, que tem o quadro velho; a linha leva o dia seguinte para a ata valer.
 

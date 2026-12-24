@@ -2541,7 +2541,7 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
         if r["doc_id"] in ("462773", "339220", "809031", "814600", "1461427", "281254",
                            "1084549", "1121041", "1148270", "1180603", "1322290", "1259736", "1290646", "1324054", "358960", "1426142", "mantidas_1451", "mantidas_3074",
-                           "512195", "523029", "262751", "mantidas_259062", "mantidas_392165", "mantidas_1310156", "mantidas_1167992",
+                           "512195", "523029", "262751", "406245", "mantidas_259062", "mantidas_392165", "mantidas_1310156", "mantidas_1167992",
                            "1503157", "1517998", "1532531", "1543231", "1554639", "1565423", "1575805", "1442369", "1455077", "1465678", "1475611", "1555263", "1566742", "1576465",
                            "notas_113441", "notas_114301"):           # o ato traz só a mudança (da tesouraria ou das emitidas); o total de emitidas é o do FRE que a observação cita
             no_trecho |= {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["observacao"])}
