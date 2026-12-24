@@ -37,7 +37,7 @@ Não é regra geral, de propósito. Nenhuma outra demonstração prova o capex a
 | 06/2016 | 55.639 para 66.043 | 55.639 para 66.043 |
 | 09/2016 | 67.067 para 77.471 | 67.067 para 77.471 |
 
-Os valores de antes são os da v17. Os dados abertos trazem só a última versão de cada documento, e o EBITDA divulgado ficou desligado, porque o catálogo só existe no PC; nenhum dos dois toca estas células.
+Os valores de antes são os do motor sem esta chave. A v17 faz a mesma conta, mas o painel dela só existe no PC e a comparação célula a célula não foi feita. Os dados abertos trazem só a última versão de cada documento, e o EBITDA divulgado ficou desligado, porque o catálogo só existe no PC; nenhum dos dois toca estas células.
 
 ```
 python versionado/audits/linha_provada_no_documento_20261224/conferir.py <pasta com os zips da CVM>
