@@ -22,7 +22,7 @@ As 16 estão em `atos_a_ler_r69.csv`, uma linha mensal cada, nenhuma de formaç�
 
 ## O que não está provado
 
-**Só o título e a data de entrega dos atos foram lidos, não o texto.** O RAD recusa pedidos da nuvem, então a leitura é no computador. Nenhuma linha muda sem o texto. O que conferir em cada ato: a quantidade homologada por espécie e a data em que as ações novas começam a negociar. Se o ato for do último dia do mês e disser que elas negociam depois, vale a data da negociação (decisão de 13/12/2026, "Contar desde a entrega").
+**Os textos foram lidos depois, no mesmo dia:** 11 das 16 linhas se corrigem ([resultado](../ff3_atos_16_aumentos_20261224/LEIA_ME.md)). Esta medição só viu o título e a data de entrega dos atos. O que conferir em cada ato: a quantidade homologada por espécie e a data em que as ações novas começam a negociar. Se o ato for do último dia do mês e disser que elas negociam depois, vale a data da negociação (decisão de 13/12/2026, "Contar desde a entrega").
 
 Na Taesa (2012-07), o total certo já soma as 48.000.000 PN do FRE 37873; o quadro do FRE 28073 traz 16.000.000.
 
