@@ -49,7 +49,7 @@ BR_CVM_003980,GGBR3,2020-03-31,2019-12-31,dfp,con,29.7203,1.886,1018501000.0,2.0
 BR_CVM_003980,GGBR3,2020-06-30,2020-03-31,itr,con,33.0254,1.7063,1034859000.0,2.02.02.02.03 Obrigações com FIDC
 BR_CVM_003980,GGBR3,2020-09-30,2020-06-30,itr,con,33.5095,1.6781,1050526000.0,2.02.02.02.03 Obrigações com FIDC
 BR_CVM_003980,GGBR3,2020-12-31,2020-09-30,itr,con,30.809,1.6774,1063887000.0,2.02.02.02.03 Obrigações com FIDC
-BR_CVM_003980,GGBR3,2021-03-31,2020-12-31,dfp,con,27.748,0.068,42893000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2021-03-31,2020-12-31,dfp,con,27.748,1.5643,987406000.0,2.01.06.02.05 Obrigações com FIIDC | 2.02.02.02.03 Obrigações com FIDC
 BR_CVM_003980,GGBR3,2021-06-30,2021-03-31,itr,con,26.1176,1.47,999887000.0,2.01.06.02.05 Obrigações com FIDC | 2.02.02.02.03 Obrigações com FIDC
 BR_CVM_006505,BHIA3,2026-03-31,2025-12-31,dfp,con,18.7229,5.1787,1742000000.0,2.02.02.02.07 FIDC's (cotas seniores)
 BR_CVM_006505,BHIA3,2026-06-30,2026-03-31,itr,con,22.1332,5.8116,1937000000.0,2.02.02.02.07 FIDC´s (cotas seniores)
@@ -142,6 +142,53 @@ BR_CVM_018414,PDTC3,2026-06-30,2026-03-31,itr,con,43.401,19.0009,122281000.0,2.0
 BR_CVM_019550,NATU3,2025-12-31,2025-09-30,itr,con,21.8054,1.2603,366078000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
 BR_CVM_019550,NATU3,2026-03-31,2025-12-31,dfp,con,21.3155,1.9288,558802000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
 BR_CVM_019550,NATU3,2026-06-30,2026-03-31,itr,con,22.7993,2.0768,579619000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
+BR_CVM_019992,TOTS3,2020-09-30,2020-06-30,itr,con,12.6318,19.1799,989865000.0,2.01.05.02.08 Cotas seniores e Mezanino
+BR_CVM_019992,TOTS3,2020-12-31,2020-09-30,itr,con,4.7259,18.8208,924802000.0,2.01.05.02.08 Cotas seniores e Mezanino
+BR_CVM_019992,TOTS3,2021-03-31,2020-12-31,dfp,con,6.3161,19.6465,1011087000.0,2.01.05.02.08 Cotas seniores e Mezanino
+BR_CVM_019992,TOTS3,2021-06-30,2021-03-31,itr,con,6.6531,20.8862,1135225000.0,2.01.05.02.08 Cotas seniores e Mezaninos
+BR_CVM_019992,TOTS3,2021-09-30,2021-06-30,itr,con,24.2747,17.4004,1322987000.0,2.01.05.02.08 Cotas seniores e Mezaninos
+BR_CVM_019992,TOTS3,2021-12-31,2021-09-30,itr,con,19.7822,16.3217,1538368000.0,2.01.05.02.08 Cotas seniores e Mezanino
+BR_CVM_019992,TOTS3,2022-03-31,2021-12-31,dfp,con,18.5494,13.8031,1372726000.0,2.01.05.02.08 Cotas Sênior e Mezanino
+BR_CVM_019992,TOTS3,2022-06-30,2022-03-31,itr,con,17.8503,13.7531,1386759000.0,2.01.05.02.08 Cotas seniores e Mezanino
+BR_CVM_020087,EMBJ3,2012-03-31,2011-12-31,dfp,con,18.7174,5.2223,867757000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2012-06-30,2012-03-31,itr,con,21.0049,4.8598,838158000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2012-09-30,2012-06-30,itr,con,22.5314,4.7885,926101000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2012-12-31,2012-09-30,itr,con,21.9964,4.7995,923866000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2013-03-31,2012-12-31,dfp,con,21.7739,4.2173,817886000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2013-06-30,2013-03-31,itr,con,24.307,3.9431,804424000.0,2.01.05.02.06 Dívidas com e sem Direito de regresso | 2.02.02.02.07 Dívidas com e sem direito de regresso
+BR_CVM_020087,EMBJ3,2013-09-30,2013-06-30,itr,con,22.4779,4.0398,885638000.0,2.01.05.02.06 Dívidas com e sem Direito de regresso | 2.02.02.02.07 Dívidas com e sem direito de regresso
+BR_CVM_020087,EMBJ3,2013-12-31,2013-09-30,itr,con,21.5486,3.9555,895043000.0,2.01.05.02.06 Dívidas com e sem direito de regresso | 2.02.02.02.04 Dívidas com e sem direito de regresso
+BR_CVM_020087,EMBJ3,2014-03-31,2013-12-31,dfp,con,21.635,3.9458,937530000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2014-06-30,2014-03-31,itr,con,21.6106,3.9027,906354000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2014-09-30,2014-06-30,itr,con,23.3137,3.86,879727000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2014-12-31,2014-09-30,itr,con,22.6983,3.842,984446000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2015-03-31,2014-12-31,dfp,con,24.091,3.8416,1062349000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2015-06-30,2015-03-31,itr,con,23.5056,3.9102,1275164000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2015-09-30,2015-06-30,itr,con,30.7388,3.4666,1234932000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2015-12-31,2015-09-30,itr,con,30.005,3.5211,1580177000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2016-03-31,2015-12-31,dfp,con,30.2539,3.2973,1502471000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2016-06-30,2016-03-31,itr,con,31.0399,3.2548,1367028000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2016-09-30,2016-06-30,itr,con,30.7396,3.2345,1239296000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2016-12-31,2016-09-30,itr,con,31.3343,3.1278,1238826000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2017-03-31,2016-12-31,dfp,con,32.2333,3.2052,1218501000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2017-06-30,2017-03-31,itr,con,35.298,3.0985,1192534000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2017-09-30,2017-06-30,itr,con,35.0951,3.1563,1253196000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2017-12-31,2017-09-30,itr,con,35.8292,3.1732,1208377000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2018-03-31,2017-12-31,dfp,con,35.1749,3.0497,1204173000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2018-06-30,2018-03-31,itr,con,34.906,3.06,1219983000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2018-09-30,2018-06-30,itr,con,34.3935,3.1148,1418513000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2018-12-31,2018-09-30,itr,con,34.1059,2.9964,1415042000.0,2.01.05.02.06 Dividas com e sem Direito de Regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2019-03-31,2018-12-31,dfp,con,32.3,3.0228,1322748000.0,2.01.05.02.06 Dívidas com e sem direito de regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2019-06-30,2019-03-31,itr,con,1.109,0.2319,101092000.0,2.01.05.02.06 Dívidas com e sem direito de regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2019-09-30,2019-06-30,itr,con,2.3878,0.1988,85903000.0,2.01.05.02.06 Dívidas com e sem direito de regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2019-12-31,2019-09-30,itr,con,2.0218,0.1644,75715000.0,2.01.05.02.06 Dívidas com e sem direito de regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2020-03-31,2019-12-31,dfp,con,0.8606,0.1668,71079000.0,2.01.05.02.06 Dívidas com e sem direito de regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2020-06-30,2020-03-31,itr,con,6.2567,0.148,85030000.0,2.01.05.02.06 Dívidas com e sem direito de regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2020-09-30,2020-06-30,itr,con,36.7954,0.1528,86387000.0,2.01.05.02.06 Dívidas com e sem direito de regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2020-12-31,2020-09-30,itr,con,41.914,0.1333,81616000.0,2.01.05.02.06 Dívidas com e sem direito de regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2021-03-31,2020-12-31,dfp,con,42.1701,0.1315,72058000.0,2.01.05.02.06 Dívidas com e sem direito de regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2021-06-30,2021-03-31,itr,con,42.3506,0.1216,71392000.0,2.01.05.02.06 Dívidas com e sem direito de regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
+BR_CVM_020087,EMBJ3,2021-09-30,2021-06-30,itr,con,41.8889,0.115,59500000.0,2.01.05.02.06 Dívidas com e sem direito de regresso | 2.02.02.02.05 Dívidas com e sem Direito de Regresso
 BR_CVM_020451,RDNI3,2012-03-31,2011-12-31,dfp,con,41.9791,1.0481,21288000.0,2.01.05.02.07 Clientes coobrigação
 BR_CVM_020451,RDNI3,2012-06-30,2012-03-31,itr,con,41.2481,1.0588,21693000.0,2.01.05.02.07 Clientes coobrigação
 BR_CVM_020451,RDNI3,2012-09-30,2012-06-30,itr,con,40.6547,0.9969,21051000.0,2.01.05.02.07 Clientes coobrigação
@@ -366,6 +413,9 @@ BR_CVM_024171,CRFB3,2024-03-31,2023-12-31,dfp,con,22.7767,2.115,1962000000.0,2.0
 BR_CVM_024171,CRFB3,2024-06-30,2024-03-31,itr,con,25.8223,2.2995,2142000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
 BR_CVM_024171,CRFB3,2024-09-30,2024-06-30,itr,con,26.0986,2.4783,2262000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
 BR_CVM_024171,CRFB3,2024-12-31,2024-09-30,itr,con,25.1566,2.3726,2102000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024236,PRNR3,2023-03-31,2022-12-31,dfp,con,25.3594,1.2406,7691000.0,2.01.05.02.11 Duplicatas descontadas a pagar
+BR_CVM_024236,PRNR3,2023-06-30,2023-03-31,itr,con,33.8987,0.2753,2100000.0,2.01.05.02.11 Duplicatas descontadas a pagar
+BR_CVM_024236,PRNR3,2023-09-30,2023-06-30,itr,con,37.9572,0.0028,20000.0,2.01.05.02.11 Duplicatas descontadas a pagar
 BR_CVM_024783,NTCO3,2025-03-31,2024-12-31,dfp,con,18.4273,0.9519,353489000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
 BR_CVM_025038,LJQQ3,2021-03-31,2020-12-31,dfp,con,16.9353,13.3533,296268000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
 BR_CVM_025038,LJQQ3,2021-06-30,2021-03-31,itr,con,15.473,13.4708,278502000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
@@ -390,6 +440,7 @@ BR_CVM_025038,LJQQ3,2026-03-31,2025-12-31,dfp,con,15.4368,26.5886,1002720000.0,2
 BR_CVM_025038,LJQQ3,2026-06-30,2026-03-31,itr,con,14.5643,34.9509,1364162000.0,2.01.05.02.04 Cotas seniores FIDC Verdecard | 2.02.02.02.03 Cotas seniores FIDC Verdecard
 BR_CVM_025160,SEQL3,2022-12-31,2022-09-30,itr,con,36.2472,0.1487,2914000.0,2.02.02.02.07 Obrigações com quotistas do FIDC Sequoia
 BR_CVM_025160,SEQL3,2023-03-31,2022-12-31,dfp,con,44.3623,0.515,10212000.0,2.02.02.02.07 Obrigações com quotistas do FIDC Sequoia
+BR_CVM_025259,ENJU3,2021-12-31,2021-09-30,itr,con,0.0,0.0204,101000.0,2.01.05.02.06 Antecipações de Recebíveis
 BR_CVM_025275,AVLL3,2021-06-30,2021-03-31,itr,con,43.2721,12.0737,269988000.0,2.01.05.02.08 Obrigações com cessões de direitos creditórios | 2.02.02.02.04 Obrigações com cessões de direitos creditórios
 BR_CVM_025275,AVLL3,2021-09-30,2021-06-30,itr,con,43.8861,12.7404,276233000.0,2.01.05.02.08 Obrigações com cessões de direitos creditórios | 2.02.02.02.04 Obrigações com cessões de direitos creditórios
 BR_CVM_025275,AVLL3,2022-03-31,2021-12-31,dfp,con,50.1766,11.819,220117000.0,2.01.05.02.08 Obrigações com cessões de direitos creditórios | 2.02.02.02.04 Obrigações com cessões de direitos creditórios
