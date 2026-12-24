@@ -1,11 +1,12 @@
 # Auditoria independente da Base 4.0: as conferências prontas (24/12/2026)
 
-A F6 ([roteiro da fase F](../../../docs/pesquisa/FASE_F_RODADA_INTEIRA.md)) pede uma leitura da base que não dependa de quem a fez. Estes scripts foram escritos a partir das regras decididas, antes de a base existir. Não importam o pacote `marketdata`: leem os zips da CVM e as séries da B3 e refazem as contas. Nada aqui muda a base.
+A F6 ([roteiro da fase F](../../../docs/pesquisa/FASE_F_RODADA_INTEIRA.md)) pede uma leitura da base que não dependa de quem a fez. Estes scripts foram escritos a partir das regras decididas, antes de a base existir. Não importam o pacote `marketdata`: leem os zips da CVM, as séries da B3 e os fatores do NEFIN e refazem as contas. Nada aqui muda a base.
 
 | Script | Itens da F6 | O que faz |
 | --- | --- | --- |
-| `extrair_cvm.py` | insumo | Lê os zips de DFP e ITR dos dados abertos: índice de entregas, contas do período e quadro de capital |
+| `extrair_cvm.py` | insumo | Lê os zips de DFP, ITR e FRE dos dados abertos: índice de entregas, contas do período, quadro de capital e história do capital do FRE |
 | `conferir_base.py` | 4, 6 | A base contra os documentos, as datas de entrega, as contas da própria linha e a série da B3 |
+| `betas_e_quantidade.py` | 6 | Os betas refeitos com a B3 e os fatores do NEFIN, e o valor de mercado contra as ações do FRE, também antes de 2020 (parte de `conferir_base.py`) |
 | `comparar_bases.py` | 3, 6 | O que mudou contra a base anterior, com causa vista de fora |
 | `casos_conhecidos.py` | 7 | Os casos de borda, com o valor que o documento dá (`casos_conhecidos.json`) |
 | `conferir_recibos.py` | 1, 2, 3, 5, 8, 9 | Os recibos da rodada contra a configuração e as regras do commit (`esperado.json`) |
@@ -18,7 +19,13 @@ A F6 ([roteiro da fase F](../../../docs/pesquisa/FASE_F_RODADA_INTEIRA.md)) pede
 - `ler`: há caso que pode ter causa documentada.
 - `nao_rodou`: faltou insumo. Nunca conta como aprovação, e a saída do script é 1.
 
-Com `--referencia referencia_rodada5`, os casos que já existiam na rodada5 ficam marcados, e a leitura começa pelos novos. A marca só diz que o caso é antigo, e não que foi explicado.
+Com `--referencia leituras_rodada5.csv`, cada caso já lido na rodada5_base vem com a leitura feita, e a leitura da 4.0 começa pelos que saem com `novo` verdadeiro. São 2.736 leituras. A coluna `na_4_0` diz o que esperar:
+
+- `fica`: o caso tem causa que a 4.0 não muda.
+- `pode ficar`: há motivo compatível com a diferença, mas ele não foi provado caso a caso. Vale para os betas, a maior parte dessa lista.
+- `some`: a 4.0 corrige. Se o caso continua lá, volta como novo.
+
+`resumo_rodada5.csv` guarda a contagem por conferência na rodada5_base.
 
 ## O que se espera na Base 4.0
 
@@ -32,8 +39,16 @@ Com `--referencia referencia_rodada5`, os casos que já existiam na rodada5 fica
 | `balanco_mais_novo_ignorado` | 14 | 2: Smart Fit 03/2023 (versão fora) e Celesc 12/2021 (3T21 fora da visão da época) |
 | `yahoo_com_serie_completa` (só com `--base40`) | 9.172 janelas do Yahoo com a série da B3 completa | nenhuma |
 | `retorno_b3_nao_bate` | 97 de 2.222 a mais de 0,1 ponto (395 a mais de 0,01) | nenhum a mais de 0,01; o que sobrar se lê, porque pode ser janela da B3 feita antes da série nova |
-| `momento_longe_da_b3` | 474 de 10.192 a mais de 1 ponto | poucos, cada um lido |
-| `valor_de_mercado` (quadro de capital da CVM, 2020 em diante) | 162 de 5.877 fora de 10% | casos só com ato, unit, estatuto (GOL, Azul, Track & Field) ou quadro digitado errado |
+| `momento_longe_da_b3` | 476 de 10.277 a mais de 1 ponto | nenhum a mais de 0,01, pela decisão "B3 em todo mês completo" |
+| `beta_fora_da_regra_dos_meses` | nenhum em 11.704 | nenhum |
+| `beta_longe_da_b3` (mesmos meses) | 78 de 7.446 | perto de nenhum; o que sobrar se lê |
+| `beta_com_outros_meses` | 1.122 de 3.410 | casos com quebra da série, evento ou antecessora |
+| `beta_so_de_um_lado` | 130 de 11.704 | os mesmos motivos |
+| `quantidade_fre`, `quantidade_fre_de_outra_data` | 59 e 36 de 5.866 | 34 e 20 somem com a FF3 2.25; os outros têm ato, unit ou estatuto por trás |
+| `quantidade_sem_fre` | 36 de 5.902 | sem formulário nos dados abertos |
+| `pregao_de_entrada_e_saida` | 131 | os mesmos |
+| `retorno_sem_conferencia` | 273 | 267 ficam, por falta de série completa |
+| `valor_de_mercado` (quadro de capital da CVM, 2020 em diante) | 161 de 5.877 fora de 10% | casos só com ato, unit, estatuto (GOL, Azul, Track & Field) ou quadro digitado errado |
 | `casos_conhecidos.py` | 19 dos 26 reprovam com o painel da v17, como devem | nenhum reprova |
 | `linha_saiu_sem_motivo`, `balanco_ficou_mais_velho` | não se aplica | nenhum |
 
@@ -42,9 +57,9 @@ A dívida sem arrendamento foi testada com a coluna do painel da v17: igual à c
 ## Limites
 
 - Os dados abertos trazem as contas só da última versão de cada documento. Em 574 linhas da rodada5 o documento usado foi substituído, e o valor não se confere aqui (a data de entrega, sim). Com as versões 1 do RAD esse número sobe: conferir essas linhas contra os pacotes do RAD.
-- O quadro de capital só existe de 2020 em diante. Antes disso, a quantidade depende da prova da FF3.
+- O quadro de capital só existe de 2020 em diante. Antes disso a quantidade se confere pelo FRE, que traz a data da aprovação do capital e não a da entrega das ações: é indício a 10%, e não prova. O FRE de anos depois reescreve a quantidade pela base nova, por isso só valem o do ano, o anterior e o seguinte.
 - A receita, o lucro e o caixa das operações de doze meses não são refeitos daqui: conferem-se pela razão (`conta_nao_fecha`), pelos componentes e por `atribuir`.
-- Os betas não são refeitos.
+- Os betas saem só da série da B3. Onde a base usa a antecessora ou tira o mês de um evento, os meses diferem, e a comparação é só indício.
 
 ## Como rodar quando a base sair
 
@@ -53,7 +68,7 @@ Da raiz do repositório, no commit da rodada. No PC, cada script vai por `python
 ```
 A=versionado/audits/auditoria_base40_20261224
 python -I $A/extrair_cvm.py <pasta dos zips> <cvm>
-python -I $A/conferir_base.py --base <base> --cvm <cvm> --series-b3 <series_b3.parquet da rodada> --saida <saida> --repositorio . --referencia $A/referencia_rodada5 --base40
+python -I $A/conferir_base.py --base <base> --cvm <cvm> --series-b3 <series_b3.parquet da rodada> --saida <saida> --repositorio . --referencia $A/leituras_rodada5.csv --base40
 python -I $A/comparar_bases.py --nova <base>/base_principal.parquet --anterior <rodada5_base>/base_principal.parquet --auditadas <base>/observacoes_auditadas.parquet --universo <base>/universo_amostra.parquet --repositorio . --saida <saida>
 python -I $A/casos_conhecidos.py --base <base>/base_principal.parquet --painel <release>/painel_fundamentos.parquet --reapresentado <release>/painel_reapresentado.parquet --saida <saida>
 python -I $A/conferir_recibos.py --repositorio . --saida <saida> --preparos <rodada6_0>/preparo.json <rodada6_1>/preparo.json <rodada6>/preparo.json --ff3 <ff3>/codigo_da_rodada.json --atribuicao <atribuicao_...> --recibos-base <recibos da cadeia> --base <base> --qualidade <qualidade.json> --release <release.json> --segunda <manifest.json da segunda execução>
@@ -67,6 +82,10 @@ python -I $A/conferir_recibos.py --repositorio . --saida <saida> --preparos <rod
 - **GOL 06/2025 é R$ 59,7 milhões, e não R$ 455 milhões.** A nota de `quantidade_de_acoes.md` punha a ON ao preço cheio, antes do cartão "Fração do estatuto". Com a ON a 1/35 da PN e a quantidade de antes da entrega, a conta dá o que a base já tinha.
 - **Três balanços com a linha do PL errada no próprio documento** (Viver 09/2021, Vittia 09/2022 e CBA 09/2022): a base segue a mutação do patrimônio, que está certa. A conferência aceita as duas testemunhas.
 
+- **O momento trocava só parte dos meses.** O corte de 5 pontos corrigia o mês em que o preço errado do Yahoo entra e deixava o seguinte, em que ele se desfaz: 58 casos (MBRF3 09/2012 dá 78,56% na base e 87,60% na B3). Outros 87 vinham da fórmula antiga do dia ex. Heitor decidiu em 24/12/2026: a B3 em todo mês completo, no momento e nos betas.
+- **BRAP3 09/2021 e CSAN3 09/2014** recebem ações de outra companhia dentro da janela, e o retorno da base não as conta (9,65% contra 11,42%; -17,52% contra -15,98%). A correção espera os documentos.
+- **Boletim 58 do COTAHIST.** Taurus (FJTA3 e FJTA4, 09 e 10/2013) e PRIO3 (HRTP3, 15 pregões de 2014) negociaram num boletim que a série da B3 não lê. Os valores da Taurus conferem. O PR 193 acrescenta esses pregões à série.
+
 ## Prova
 
-`testar_conferencias.py` na rodada5_base: os 45 erros plantados foram acusados, 31 na base e na comparação e 14 nos recibos. O conjunto certo de recibos passou inteiro. A parte dos recibos roda também em `tests/test_auditoria_base40.py`.
+`testar_conferencias.py` na rodada5_base: os 48 erros plantados foram acusados, 34 na base e na comparação e 14 nos recibos. O conjunto certo de recibos passou inteiro. A parte dos recibos roda também em `tests/test_auditoria_base40.py`.
