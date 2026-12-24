@@ -36,7 +36,8 @@ Base (one row per company and formation):
 - ``janela_yahoo_sem_b3`` (23/12/2026, B3 of the stress): a window kept on Yahoo although it diverges from B3 by more than 1 p.p. or
   has a large cash event, because the B3 series could not price it (the mark ``retorno_yahoo_sem_serie_b3`` of the returns step).
 - ``provento_fora_da_janela`` (23/12/2026, ex date of the stress): a window kept on Yahoo whose cash events are not the ones B3 records with the
-  ex date in (entry, exit]. It needs two inputs the base does not carry, the B3 cash events and the Yahoo closes (``dividend_windows``).
+  ex date in (entry, exit]; and, since the B3 series is the source of every complete window (24/12/2026), a window on B3 with a Yahoo event that B3
+  does not record: a complete series has no price or quantity break, which does not prove that every payment is in it. It needs two inputs the base does not carry, the B3 cash events and the Yahoo closes (``dividend_windows``).
 
 A column a check needs and the frame lacks gives the check with ``executada`` false (alerta): it did not run, it did not pass.
 """
@@ -63,6 +64,7 @@ LATE_DAYS, ITR_DAYS, DFP_MONTHS = 15, 45, 3
 DIVIDEND_CUT, PAIR_DAYS = 0.005, 5
 STEP_FLOOR, PART_TOL = 0.0005, 0.02
 YAHOO_SOURCE = "yahoo_chart_adjusted_close"
+B3_SOURCE = "b3_cotahist_total_return"  # formation_panel.B3_SOURCE
 DEBT_COMPONENTS = ("loans_short", "loans_long", "debentures_short", "debentures_long", "lease_inside")
 REGISTRY = "versionado/live/causas_controles_estresse.json"
 REGISTRY_FIELDS = ("controle", "company_id", "data", "causa", "documento")
@@ -227,17 +229,21 @@ def _missing_part(parts: list, step: float) -> float:
 
 
 def dividend_windows(base: pl.DataFrame, cash: pl.DataFrame, issuers: pl.DataFrame, yahoo: pl.DataFrame) -> pl.DataFrame:
-    """The base windows priced by Yahoo with ``motivo`` (null: no case), ``valor`` (largest event, % of the price) and ``proventos``.
+    """The base windows priced by Yahoo or by the B3 series with ``motivo`` (null: no case), ``valor`` (largest event, % of the price) and ``proventos``.
 
     ``cash`` and ``issuers``: eventos_dinheiro.parquet and emissores.parquet of a B3 collection; ``yahoo``: the daily closes of the formation
     (precos.parquet). A Yahoo event is a day on which adjusted / close steps; its size is a share of the previous close, as B3 publishes it. A B3 day
     and a step pair when each is the other's nearest within ``PAIR_DAYS`` days. ``motivo``: ``falta_no_yahoo`` (B3 day without a step, or records of
     the day the step leaves out), ``falta_na_b3`` (step without a B3 day), ``janela_vizinha`` (paired, but in different windows; both windows are
-    cases), ``sem_serie_yahoo`` (no Yahoo bar at an end of the window: nothing compared). An event paired with another value is not a case."""
+    cases), ``sem_serie_yahoo`` (no Yahoo bar at an end of the window: nothing compared). An event paired with another value is not a case.
+    A window on B3 is read against the Yahoo series of its share (``ABCD3.B3`` against ``ABCD3.SA``) and is a case only by ``falta_na_b3``: there
+    the event B3 has and Yahoo lacks is in the return, and a share without a Yahoo series has nothing to compare."""
     if any(c not in base.columns for c in NEEDS["provento_fora_da_janela"][:-1]):
         return base
     day = lambda c: pl.col(c).cast(pl.String).str.slice(0, 10).str.to_date(strict=False).alias(c)
-    w = base.filter(pl.col("price_source") == YAHOO_SOURCE).select("company_id", "ticker", "provider_symbol", "price_source", day("formation_date"), day("entry_date"), day("exit_date"))
+    w = base.filter(pl.col("price_source").is_in([YAHOO_SOURCE, B3_SOURCE])).select(
+        "company_id", "ticker", pl.col("provider_symbol").str.replace(r"\.B3$", ".SA"), "price_source", day("formation_date"), day("entry_date"), day("exit_date"))
+    on_b3 = pl.col("price_source") == B3_SOURCE
     y = yahoo.filter((pl.col("close") > 0) & (pl.col("adjusted_close") > 0)).select("provider_symbol", "date", (pl.col("adjusted_close") / pl.col("close")).alias("f")).sort("provider_symbol", "date")
     bars = y.select("provider_symbol", "date")
     steps = y.with_columns(pl.col("date").shift(1).over("provider_symbol").alias("antes"), (1 - pl.col("f").shift(1).over("provider_symbol") / pl.col("f")).alias("yahoo")).filter(
@@ -261,8 +267,8 @@ def dividend_windows(base: pl.DataFrame, cash: pl.DataFrame, issuers: pl.DataFra
         ((pl.col("date") > pl.col("entry_date")) & (pl.col("date") <= pl.col("exit_date"))).fill_null(False).alias("no_yahoo"))
     paired = pl.col("com").is_not_null() & pl.col("date").is_not_null()
     size = pl.max_horizontal("b3", "yahoo")
-    inside = inside.with_columns(pl.when(paired & (pl.col("na_b3") != pl.col("no_yahoo")) & (size >= DIVIDEND_CUT)).then(pl.lit("janela_vizinha"))
-                                 .when(pl.col("na_b3") & (pl.col("falta") >= DIVIDEND_CUT)).then(pl.lit("falta_no_yahoo"))
+    inside = inside.with_columns(pl.when(paired & ~on_b3 & (pl.col("na_b3") != pl.col("no_yahoo")) & (size >= DIVIDEND_CUT)).then(pl.lit("janela_vizinha"))
+                                 .when(~on_b3 & pl.col("na_b3") & (pl.col("falta") >= DIVIDEND_CUT)).then(pl.lit("falta_no_yahoo"))
                                  .when(pl.col("no_yahoo") & pl.col("com").is_null() & (pl.col("yahoo") >= DIVIDEND_CUT)).then(pl.lit("falta_na_b3")).alias("motivo"),
                                  pl.when(pl.col("falta") > 0).then("falta").otherwise(size).alias("valor")).filter(pl.col("motivo").is_not_null())
     side = lambda name, date, value: pl.format(name + " {} {}%", pl.col(date).cast(pl.String).fill_null("-"), (100 * pl.col(value).fill_null(0.0)).round(2))
@@ -270,7 +276,7 @@ def dividend_windows(base: pl.DataFrame, cash: pl.DataFrame, issuers: pl.DataFra
     cases = inside.sort(*key, "com", "date").group_by(key, maintain_order=True).agg(
         pl.col("motivo").unique(maintain_order=True).str.join("+"), (100 * pl.col("valor").max()).alias("valor"),
         pl.concat_str([side("B3 com", "com", "b3"), side("Yahoo ex", "date", "yahoo")], separator=", ").str.join("; ").alias("proventos"))
-    ends = pl.concat([w.select(*key, "provider_symbol", pl.col(c).alias("date")) for c in ("entry_date", "exit_date")])
+    ends = pl.concat([w.filter(~on_b3).select(*key, "provider_symbol", pl.col(c).alias("date")) for c in ("entry_date", "exit_date")])
     blind = ends.join(bars, on=["provider_symbol", "date"], how="anti").select(key).unique().with_columns(
         pl.lit("sem_serie_yahoo").alias("motivo"), pl.lit(None, pl.Float64).alias("valor"), pl.lit(None, pl.String).alias("proventos"))
     return w.join(pl.concat([cases.join(blind, on=key, how="anti"), blind]), on=key, how="left")

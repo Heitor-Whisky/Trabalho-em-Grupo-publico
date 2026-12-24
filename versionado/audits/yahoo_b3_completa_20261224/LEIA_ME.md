@@ -33,6 +33,25 @@ Com milhares de janelas trocadas em vez de cerca de 115, quatro conferências de
 - **Cenários de sensibilidade:** o número de linhas só pode mudar pelas linhas com a elegibilidade mudada ou por coluna que o cenário lê.
 
 **O cenário `sem_retornos_b3` mudou de coluna.** Ele tira os papéis sem série no Yahoo e os achava pela fonte do preço. Com a regra nova, a fonte é a B3 em quase toda janela, e ele tiraria a amostra quase inteira. Agora lê o símbolo (`provider_symbol` terminado em `.B3`). As janelas do Yahoo já corrigidas pela B3 voltam a ele.
+O símbolo também tira 43 linhas `.B3` com outra fonte: 26 reconstruções documentais, 12 saídas por OPA e 5 sucessões de código.
+
+**O controle `provento_fora_da_janela` passa a ler também as janelas da B3.** Série completa quer dizer sem quebra de preço ou de quantidade. Não prova que todos os proventos estão nela, como a Fras-le mostrou. O controle agora aponta, na janela da B3, o provento que o Yahoo ajusta e a B3 não registra. Na v17 acrescenta três janelas que já estavam na B3: AXIA3 09/2013 (17,2%), BRKM3 12/2013 (4,5%) e CMIG3 09/2012 (3,6%).
+
+## Falta ler
+
+Avisos de que depende saber se o Yahoo contou o provento duas vezes ou se falta uma parcela na B3 (achado da revisão). O RAD recusa a nuvem. Até a leitura, a regra não muda.
+
+| Papel | Dia ex | Yahoo | B3 | B3 menos Yahoo no retorno |
+|---|---|---|---|---|
+| ROMI3 | 14/03/2018 | 1,22% | R$ 0,0623 | -0,74 ponto |
+| RANI3 | 29/04/2020 | 0,70% | R$ 0,0108 | -0,58 |
+| WLMM4 | 02/05/2022 | 1,77% | R$ 0,27815 | -0,44 |
+| CLSC4 | 02/05/2024 | 0,40% | R$ 0,0337 (duas parcelas) | -0,41 |
+| PTBL3 | 24/03/2022 | 0,52% | R$ 0,0247 | -0,31 |
+
+As três janelas do controle também esperam leitura: AXIA3 (Eletrobras ON, 30/12/2013), BRKM3 (27/03/2014) e CMIG3 (17/12/2012).
+
+**Antes da rodada inteira:** as colunas `return_cross_check` e `provento_repetido_estado` vêm da base de origem. A janela trocada precisa do rótulo novo.
 
 ## Refazer
 
