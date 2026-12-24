@@ -3,8 +3,8 @@
 Uso: python versionado/audits/sinal_trocado_20261224/gerar_regras.py [--gravar]
 
 O mecanismo está em LEIA_ME.md. Cada linha de ``casos.csv`` diz o documento, a janela e a conta com o sinal trocado. O script refaz a demonstração com a conta (e as
-filhas dela) no sinal certo, leva a diferença aos totais que a somam e confere a prova: o lucro que abre o fluxo de caixa do documento do próprio período, na mesma
-janela, tem de ser o corrigido. Sem a prova ele para. As linhas vêm de ``linhas.csv``, copiadas das tabelas liberadas que o motor lê (``canonical_id`` e sha256 da fonte).
+filhas dela) no sinal certo, leva a diferença aos totais que a somam e confere a prova: o lucro que abre o fluxo de caixa de ``prova_documento`` (o mesmo documento, ou o
+do próprio período quando a conta é a de um comparativo sem prova nele), na mesma janela, tem de ser o corrigido. Sem a prova ele para. As linhas vêm de ``linhas.csv``, copiadas das tabelas liberadas que o motor lê (``canonical_id`` e sha256 da fonte).
 Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
 """
 import csv
@@ -52,7 +52,7 @@ def corrigida(dre, conta):
 def provar(caso, linhas, tudo):
     """O texto da prova, ou para. ``tudo``: a demonstração corrigida, {conta: valor}."""
     fluxo = [r for r in janela(linhas, caso["prova_documento"], caso["consolidado"], caso["inicio"], caso["fim"])
-             if r["statement_type"].startswith("DFC") and r["account_code"] == "6.01.01.01" and r["exercise_order"] == "ÚLTIMO"]
+             if r["statement_type"].startswith("DFC") and r["account_code"] == "6.01.01.01"]
     if len(fluxo) != 1:
         raise SystemExit(f"{caso['documento']}: o fluxo de caixa não tem uma linha de abertura só")
     achado = Decimal(fluxo[0]["analytic_value"])

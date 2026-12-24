@@ -14,7 +14,7 @@ O pesquisador escolheu em 24/12/2026 (cartão "Corrigir lucro que a companhia pu
 
 1. exige que a conta esteja positiva no documento;
 2. põe a conta e as filhas dela no sinal certo, e leva a diferença aos totais que a somam (lucro bruto, EBIT, lucro antes dos impostos e lucro);
-3. compara o resultado com o lucro que abre o fluxo de caixa do documento do próprio período, e para se a diferença passar de R$ 5 mil.
+3. compara o resultado com o lucro que abre o fluxo de caixa do mesmo documento, ou o do documento original quando a conta é a de um comparativo sem prova nele, e para se a diferença passar de R$ 5 mil.
 
 O valor publicado continua guardado. A correção vale desde a entrega do documento e alcança o painel e a base.
 
@@ -32,12 +32,17 @@ O valor publicado continua guardado. A correção vale desde a entrega do docume
 | Bioma | ITR 06/2026, 160857 | 3.06.02 Despesas financeiras | 21.803 | −6.173 | lucro, −6.170 |
 | Tenda | ITR 09/2026, 162016 | 3.04.05 Outras despesas | 624.602 | 404.632 | antes dos impostos, 451.771 |
 | Ybyrá | ITR 03/2025 v3, 151873 | 3.04.02 Despesas gerais | 290 | −290 | lucro, −291 |
+| Trevisa | comparativo de 2021 na DFP 2022, 124562 | 3.04.05 Outras despesas | 27.574 | 14.388 | lucro, 14.388 |
+| Blau | comparativo de 2024 na DFP 2025 v2, 157378 | 3.04.04 Outras receitas, com saldo de despesa | 245.894 | 213.524 | antes dos impostos, 291.889 |
+| Mahle Metal Leve | comparativo de 9M18 no ITR 09/2019, 89630 | 3.04.03 Perdas de ativos | 235.382 | 225.184 | antes dos impostos, 297.179 |
 
 Na BrasilAgro de 09/2021 a conta é uma dedução da receita, então a receita também muda: de 532.691 para 515.161 no consolidado.
 
 Quando a companhia corrigiu depois, a versão nova traz os mesmos números em todas as contas (Equatorial Pará, São Carlos, Multiplan, Biomm e BrasilAgro).
 
-Um efeito a mais: com o total certo, a parte dos controladores e a dos não controladores voltam a fechar com ele. Hoje elas ficam vazias em São Carlos, Multiplan, Guararapes, Bioma e Tenda, porque os controles viam a divergência.
+Um efeito a mais: com o total certo, a parte dos controladores e a dos não controladores voltam a fechar com ele. Hoje elas ficam vazias em São Carlos, Multiplan, Guararapes, Bioma, Tenda, Trevisa e Blau, porque os controles viam a divergência.
+
+Na Mahle acontece o contrário. A companhia dividiu entre os sócios o lucro errado (230.225 e 5.157), e a divisão não fecha mais com o total certo. Ela fica vazia, com causa, nesse comparativo. O ITR original de 09/2018 traz a divisão certa (223.811 e 1.373).
 
 ## O que o catálogo da v17 já corrigia
 
@@ -51,20 +56,22 @@ Outras oito correções do catálogo também têm prova posterior à entrega. S�
 ## Como foi procurado, e o que foi recusado
 
 - **Versões substituídas:** `versionado/audits/auditoria_base40_20261224/procurar_sinal_trocado.py` compara 634 documentos com a versão que sobrou.
-- **Todos os documentos dos dados abertos:** `procurar_nos_dados_abertos.py` olhou as 430 companhias da seleção, de 2010 a 2026: 34.462 janelas com fluxo de caixa e 23.530 com a atribuição do lucro. São candidatas as janelas em que a diferença é o dobro de uma linha da demonstração. Foram 39, todas lidas em `candidatos_lidos.csv`:
+- **Todos os documentos dos dados abertos:** `procurar_nos_dados_abertos.py` olhou as 430 companhias da seleção, de 2010 a 2026, no período do próprio documento e no comparativo do ano anterior: 68.730 janelas com fluxo de caixa e 47.255 com a atribuição do lucro. São candidatas as janelas em que a diferença é o dobro de uma linha da demonstração. Foram 65, todas lidas em `candidatos_lidos.csv`. A coluna do comparativo entrou a pedido da revisão independente, que achou por ela a Trevisa, a Blau e a Mahle:
 
-| Leitura | Janelas |
-| --- | ---: |
-| Regra nova (Padtec, Bioma, Tenda e Ybyrá) | 4 |
-| Já corrigida na v17 | 2 |
-| Data da prova corrigida (BrasilAgro) | 1 |
-| Sem prova no fluxo de caixa: fica como publicada | 5 |
-| Coincidência: a conta está negativa, ou é receita | 15 |
-| Demonstração individual de companhia que consolida: a base não a lê | 12 |
+| Leitura | Do documento | Do comparativo |
+| --- | ---: | ---: |
+| Regra nova (Padtec, Bioma, Tenda e Ybyrá; nos comparativos, Padtec, Guararapes, Trevisa, Blau e Mahle) | 4 | 5 |
+| Já corrigida na v17 | 2 | 0 |
+| Data da prova corrigida (BrasilAgro) | 1 | 0 |
+| Sem prova no fluxo de caixa: fica como publicada | 6 | 2 |
+| Coincidência: a conta está negativa, ou é receita | 14 | 13 |
+| Demonstração individual de companhia que consolida: a base não a lê | 12 | 6 |
 
 ## O que fica de fora
 
-- **As cinco sem prova no fluxo de caixa.** Allpark 3T26, Bioma 3T23, Bardella 2T24, Rossi 3T25 (só no trimestre isolado, que o fluxo de caixa não traz) e Viver 2024 (o imposto, que vem depois do lucro com que o fluxo dela começa). Nelas, a soma da parte dos controladores e dos não controladores aponta o mesmo erro. Aceitar essa segunda prova é decisão do pesquisador. Das cinco, só a Viver aparece na base da rodada5, na formação 06/2025: R$ 2,8 milhões num prejuízo de R$ 40,5 milhões.
+- **As seis sem prova no fluxo de caixa.** Allpark 3T26, Bioma 3T23, Bardella 2T24, Rossi 2T25 e 3T25 (só no trimestre isolado, que o fluxo de caixa não traz) e Viver 2024 (o imposto, que vem depois do lucro com que o fluxo dela começa). Nelas, a soma da parte dos controladores e dos não controladores aponta o mesmo erro. Aceitar essa segunda prova é decisão do pesquisador. Na Rossi 2T25 o erro é espelhado: a equivalência entrou negativa e era positiva. Na Bardella e na Rossi 2T25, o ITR do ano seguinte já traz a conta corrigida. Das seis, só a Viver aparece na base da rodada5, na formação 06/2025: R$ 2,8 milhões num prejuízo de R$ 40,5 milhões.
+- **Kepler Weber, comparativo de 9M25 no ITR 09/2026 (162281).** Tem o mesmo erro (3.04.05 com 23.820, e lucro de 139.372 contra 91.518 no original), mas a correção deixa R$ 214 mil de diferença para o fluxo de caixa, acima da folga de R$ 5 mil. Fica como publicado.
+- **Mahle, o terceiro trimestre isolado de 2018 no mesmo ITR 09/2019.** Traz a conta positiva (1.247), sem fluxo de caixa que a prove. O ITR original está certo.
 - **As versões 1 e 2 do ITR 03/2025 da Ybyrá** (147962 e 148153) não foram lidas.
 - **Erro sem rastro:** se a companhia nunca corrigiu, e o fluxo de caixa começa por um número que também não bate com o dobro de uma linha, a busca não o vê.
 

@@ -24,7 +24,7 @@ São nove formações. O efeito é no lucro e no ROA. O EBIT também erra quando
 
 - **Dentro do próprio documento: provado.** O fluxo de caixa dos cinco traz o lucro certo já na data da entrega. O da Equatorial Pará foi lido nas tabelas da v17, e o 155695 não precisa mais ser baixado. A leitura está em [sinal_trocado_20261224](../sinal_trocado_20261224/LEIA_ME.md).
 - **Outros lucros que mudaram com o resto igual.** Estão em `lucro_mudou_na_versao_seguinte.csv` com `dobro_de` vazio: Whirlpool 2023, Cosan 09/2022, Magazine Luiza 09/2023 e outros. Podem ser reapresentação legítima, e aí vale o que o mercado conhecia. Faltam as leituras.
-- **Erro que nunca foi corrigido** não aparece nesta busca. A busca nos dados abertos, na mesma pasta nova, cobre os que o fluxo de caixa denuncia: acrescentou Padtec, Guararapes, Bioma, Tenda e Ybyrá, e a data certa da BrasilAgro de 03/2022.
+- **Erro que nunca foi corrigido** não aparece nesta busca. A busca nos dados abertos, na mesma pasta nova, cobre os que o fluxo de caixa denuncia: acrescentou Padtec, Guararapes, Bioma, Tenda, Ybyrá, Trevisa, Blau e Mahle, e a data certa da BrasilAgro de 03/2022.
 
 ## Decisão
 

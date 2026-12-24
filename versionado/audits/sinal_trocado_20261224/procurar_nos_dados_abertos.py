@@ -2,7 +2,7 @@
 
 Uso: python -I procurar_nos_dados_abertos.py <pasta dos zips anuais> <parquet da seleção de companhias> <saida.csv>
 
-Não importa o pacote marketdata. Duas perguntas, em cada demonstração do período do próprio documento:
+Não importa o pacote marketdata. Duas perguntas, em cada demonstração, a do período do próprio documento (ÚLTIMO) e a do ano anterior que ele repete (PENÚLTIMO):
 - fluxo: o lucro que abre o fluxo de caixa (6.01.01.xx) difere do lucro da DRE (3.07, 3.09 e 3.11)?
 - atribuicao: a parte dos controladores mais a dos não controladores (3.11.01 e 3.11.02) difere do lucro consolidado (3.11)?
 Só é candidato quando a diferença é o dobro de uma linha da DRE. Candidato não é erro: cada um é lido (candidatos_lidos.csv).
@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 MINIMO, FOLGA = 5000.0, 4000.0  # reais
-JANELA = ["company_id", "tipo", "DT_REFER", "VERSAO", "escopo", "DT_INI_EXERC"]
+JANELA = ["company_id", "tipo", "DT_REFER", "VERSAO", "escopo", "ORDEM_EXERC", "DT_INI_EXERC"]
 SUBTOTAIS = ["3.03", "3.05", "3.07", "3.09"]
 LUCRO = re.compile("lucro|preju|resultado", re.I)
 
@@ -26,7 +26,7 @@ def ler(z, nome, tipo, escopo, companhias):
         return None
     t = pd.read_csv(io.BytesIO(z.read(nome)), sep=";", encoding="latin-1", dtype=str, quoting=3)
     t = t.assign(company_id="BR_CVM_" + t["CD_CVM"].str.zfill(6), tipo=tipo, escopo=escopo)
-    t = t[t["ORDEM_EXERC"].eq("ÚLTIMO") & t["company_id"].isin(companhias)]
+    t = t[t["company_id"].isin(companhias)]
     return t.assign(valor=t["VL_CONTA"].astype(float) * t["ESCALA_MOEDA"].eq("MIL").map({True: 1000.0, False: 1.0}).astype(float))
 
 
