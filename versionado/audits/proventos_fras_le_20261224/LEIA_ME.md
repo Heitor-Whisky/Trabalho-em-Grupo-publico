@@ -20,9 +20,16 @@ O valor por ação está nos próprios balanços: o quadro "Proventos em Dinheir
 A revisão independente procurou outros dias em que o preço do Yahoo muda de escala contra a COTAHIST sem mudança no número de distribuição. São 32 janelas da v17 (`fator_yahoo_sem_ex.csv`):
 
 - **Em 16 a v17 difere da B3 em mais de 0,1 ponto**, de 0,4 a 4,1. Duas já tinham registro: BHIA3 06/2023 e a FRAS3 acima.
-- **Em 10 a série da B3 para dentro da janela**, e o retorno ainda depende do Yahoo. São as que importam para a base nova.
+- **Em 10 a série da B3 para dentro da janela.** Nenhuma fica com erro por causa do fator (ver o segundo grupo abaixo).
 
-A causa só está provada na Fras-le. Nas outras, falta ler se houve oferta com prioridade ou outro evento.
+O índice de documentos da CVM dá o evento de 31 das 32 (`fator_yahoo_causas.csv`, com o protocolo). Só na Fras-le o documento foi lido; nas outras vale o assunto que a companhia registrou e a coincidência das datas. Falta a RCSL4 de 01/03/2013.
+
+- **Oferta pública de ações, 19 janelas.** O Yahoo corta os preços anteriores no lançamento da oferta. A B3 não marca dia ex, e quem só tinha a ação teve o retorno da B3. A regra de 08/12/2026 (B3 quando as duas fontes divergem mais de 1 ponto e a série é completa) já corrige as maiores. Abaixo de 1 ponto seguem no Yahoo: LPSB3, LREN3, DIRR3, CVCB3 03/2022, VAMO3 03/2023 e SOJA3, todas daqui, e a PRNR3 do grupo seguinte.
+- **Aumento de capital com direito de preferência, 12 janelas.** O Yahoo aplica o fator de cinco a sete pregões antes do dia ex da B3 e o desfaz no dia ex. Só pesa quando a entrada ou a saída da janela cai nesse intervalo: ONCO3 06/2025, já corrigida na v17, e PRNR3 03/2025 (0,44 ponto).
+
+As dez em que a série para têm direito de subscrição negociado, e a base já fez a conta de cada uma (E10: preço da ação mais a relação vezes o último preço do direito). Cinco usam essa conta na v17: OIBR3, BEEF3, REDE3, MOVI3 12/2025 e SIMH3. Nas outras cinco o Yahoo ficou porque a diferença é menor que 1 ponto: MOVI3 06/2026 0,54, SMFT3 0,50, VAMO3 0,13, EALT4 0,06 e RAPT3 0,01.
+
+**Direitos sem conta nenhuma.** Outras 26 janelas da v17 têm direito de subscrição dentro delas, usam o Yahoo e não estão na tabela do E10 (`direitos_fora_do_e10.csv`, com o último preço do direito na B3). Falta a relação de direitos por ação, que está no aviso aos acionistas. O preço do direito é alto para o da ação em JALL3 06/2023, EQTL3 12/2012, RSID3 e VIVR3 09/2012, CBAV3 09/2023, PFRM3 12/2016 e IFCM3 12/2025: ler essas primeiro.
 
 ## Como o valor foi conferido
 
