@@ -64,7 +64,7 @@ A segunda exigência separa o erro da coincidência. Bardella 2T25, Sansuy 2T26 
 | Log-In | 3T24, no ITR 09/2024 (142684) e no comparativo do ITR 09/2025 (152677) | 3.04.05 Outras receitas e despesas, −150 | −13.335 | −13.035 | 1.582 em nove meses menos 1.432 em seis |
 | Allpark | 3T26, ITR 09/2026, 162005 | 3.08 Imposto, 5.710 | 28.122 | 16.702 | −14.482 em nove meses menos −8.772 em seis |
 
-A Log-In estava lida como coincidência, porque a conta é negativa e se chama despesa. O acumulado mostrou que o saldo do trimestre é receita.
+A Log-In estava lida como coincidência, porque a conta é negativa e se chama despesa. O acumulado mostrou que o saldo do trimestre é receita. Por isso o mesmo teste passou por todas as 25 coincidências (coluna `conta_em_outro_numero` de `candidatos_lidos.csv`): em 21 a conta tem o mesmo sinal em outro número da companhia, e em 4 o teste não se aplica, com o motivo escrito. Nenhuma outra caiu.
 
 A soma das partes não prova nada quando a companhia dividiu o lucro errado, como fez a Mahle. Nesse caso ela fecha com o erro, e a busca não acusa.
 
