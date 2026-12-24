@@ -325,7 +325,7 @@ def exit_registry(path: Path, **change) -> Path:
 
 def subscription_rights(path: Path, **change) -> Path:
     """A tabela dos direitos de subscrição: uma janela da primeira companhia, com um direito que vale perto de um décimo da ação."""
-    row = dict(company_id=COMPANIES[0], formation_date="2022-03-31", simbolo_b3=TICKERS[COMPANIES[0]] + ".B3", decisao="corrigir", dia_ex="2022-05-16", novas_por_acao="0.5",
+    row = dict(company_id=COMPANIES[0], formation_date="2022-03-31", simbolo_b3=TICKERS[COMPANIES[0]] + ".B3", tipo="direito", decisao="corrigir", dia_ex="2022-05-16", novas_por_acao="0.5",
                direito=TICKERS[COMPANIES[0]][:-1] + "1", preco_do_direito="2", preco_em="2022-06-08", documento="aviso sintético", sha256="cd" * 32, motivo="") | change
     path.parent.mkdir(parents=True, exist_ok=True)
     pl.DataFrame([row]).write_csv(path)

@@ -202,7 +202,7 @@ def test_asset_quoted_only_abroad_is_valued_at_its_close_there_and_the_rate():
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RIGHT = dict(company_id="A", formation_date="2019-12-31", simbolo_b3="XXXX3.B3", decisao="corrigir", dia_ex=str(D[2]), novas_por_acao="0.5", direito="XXXX1", preco_do_direito="2",
+RIGHT = dict(company_id="A", formation_date="2019-12-31", simbolo_b3="XXXX3.B3", tipo="direito", decisao="corrigir", dia_ex=str(D[2]), novas_por_acao="0.5", direito="XXXX1", preco_do_direito="2",
              preco_em=str(D[3]), documento="aviso", sha256="a" * 64, motivo="")
 
 
@@ -224,9 +224,9 @@ def test_a_subscription_right_is_added_at_its_last_close():
 
 
 @pytest.mark.parametrize("change, message", [
-    ({"yahoo": 0.295}, "A regra E10 não corrige"), ({"preco_do_direito": "0.01", "novas_por_acao": "20"}, "A regra E10 não corrige"),
+    ({"yahoo": 0.295}, "A regra não corrige"), ({"preco_do_direito": "0.01", "novas_por_acao": "20"}, "A regra não corrige"),
     ({"dia_ex": str(D[1])}, "sem quebra de subscrição"), ({"dia_ex": "2020-02-03", "preco_em": "2020-02-04"}, "fora da janela"), ({"preco_em": "2020-02-03"}, "preço de depois da saída"),
-    ({"sha256": "a"}, "sem decisão, dia ex, documento"), ({"decisao": "manter"}, "sem decisão, dia ex, documento"), ({"direito": None}, "sem relação, código, preço"),
+    ({"sha256": "a"}, "sem tipo, decisão, dia ex, documento"), ({"tipo": "bonus"}, "sem tipo, decisão, dia ex, documento"), ({"decisao": "manter"}, "sem tipo, decisão, dia ex, documento"), ({"direito": None}, "sem relação, código, preço"),
     ({"simbolo_b3": "YYYY3.B3"}, "outro símbolo"), ({"formation_date": "2018-12-31"}, "sem janela"), ({"decisao": "suspender"}, "sem motivo"),
     ({"bars": series("XXXX3.B3", [10.0, 12.0, 11.0, 11.0], breaks=(None, "unrecorded_stock_event", "spinoff_or_subscription", None), segments=(0, 1, 2, 2))}, "quebra entre"),
     ({"bars": series("XXXX3.B3", [10.0, 12.0, 11.0, 11.0], breaks=(None, None, "spinoff_or_subscription", None), segments=(0, 0, 1, 1), volume=(1, 1, 1, 0))}, "sem pregão com volume")])
@@ -235,14 +235,36 @@ def test_a_right_the_rule_does_not_prove_stops(change, message):
         righted(**change)
 
 
+def test_shares_of_another_company_are_added_at_their_close_on_the_exit_day():
+    # 10 to 12, then 8 / 12 over the ex day, and half a share of the other company, worth 9 on the exit day
+    own = lambda reason: series("XXXX3.B3", [10.0, 12.0, 8.0, 8.0], breaks=(None, None, reason, None), segments=(0, 0, 1, 1))
+    other = series("YYYY3.B3", [8.0, 8.0, 8.0, 9.0])
+    change = dict(tipo="acao", direito="YYYY3", preco_do_direito="9")
+    for reason in ("recorded_event_without_ratio", "spinoff_or_subscription"):
+        got = righted(bars=pl.concat([own(reason), other]), **change)
+        assert got["return"] == pytest.approx(0.8 + 0.45 - 1) and "E02" in got["evidence"] and "ação recebida" in got["evidence"]
+    both = pl.concat([own("recorded_event_without_ratio"), other])
+    for wrong in ({"preco_do_direito": "8"}, {"preco_em": str(D[2]), "preco_do_direito": "8"}, {"direito": "ZZZZ3"}):
+        with pytest.raises(ValueError, match="sem o fechamento da própria série"):
+            righted(bars=both, **{**change, **wrong})
+    with pytest.raises(ValueError, match="sem quebra de subscrição"):  # a right does not explain an event registered without a ratio
+        righted(bars=both)
+
+
 def test_the_versioned_table_is_the_reading_of_the_notices():
     read = lambda p: pl.read_csv(ROOT / p, infer_schema_length=0)
     key = ["company_id", "formation_date"]
-    table = read("versionado/live/direitos_subscricao/direitos_subscricao.csv")
+    whole = read("versionado/live/direitos_subscricao/direitos_subscricao.csv")
+    table, shares = whole.filter(pl.col("tipo") == "direito"), whole.filter(pl.col("tipo") == "acao")
     measured = read("versionado/audits/avisos_ipe_20261224/direitos_janelas.csv").filter(pl.col("decisao").is_in(["corrigir", "suspender"])).sort(key)
     same = [*key, "decisao", "dia_ex", "novas_por_acao", "direito", "preco_do_direito", "preco_em"]
     assert table.columns == RIGHTS_COLUMNS and table.sort(key).select(same).equals(measured.select(same)) and table.height == 9
     notices = read("versionado/audits/avisos_ipe_20261224/direitos.csv")
     assert table.join(notices.select(*key, "sha256"), on=[*key, "sha256"], how="semi").height == 9
     e10 = read("versionado/insumos/base/reconstrucoes_subscricoes_e10.csv")
-    assert table.join(e10, on=key, how="semi").is_empty() and table.join(read("versionado/live/deslistagem/registro_deslistagem.csv"), on=key, how="semi").is_empty()
+    assert table.join(e10, on=key, how="semi").is_empty() and whole.join(read("versionado/live/deslistagem/registro_deslistagem.csv"), on=key, how="semi").is_empty()
+    # shares of another company: E10 kept ENEV3 03/2012 with an alert, because the right had no value and nobody had read the spin-off of the same day
+    assert shares.join(e10.filter(pl.col("decisao") != "manter"), on=key, how="semi").is_empty()
+    read_shares = read("versionado/audits/avisos_ipe_20261224/acoes_janelas.csv").filter(pl.col("decisao") == "corrigir").select(
+        *key, "dia_ex", "acoes_recebidas_por_acao", "acao_recebida", "preco_na_saida", pl.col("exit").alias("preco_em"))
+    assert shares.height == 3 and shares.sort(key).select(*key, "dia_ex", "novas_por_acao", "direito", "preco_do_direito", "preco_em").rows() == read_shares.sort(key).rows()
