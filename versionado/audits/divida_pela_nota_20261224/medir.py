@@ -4,7 +4,7 @@
 
 Lê o balanço como a medição da chave vizinha (divida_outras_obrigacoes_20261223) e grava ``linhas.csv``, as linhas da base em que a chave soma algo, e ``fora.csv``, as que têm
 conta de recebível vendido (contas.csv) e ficam fora, com a resposta da leitura mais próxima. Grava ainda ``sem_leitura.csv``: em toda companhia da base, as contas do passivo com
-nome parecido (``ALIKE``) que a chave não soma, que ``fora.csv`` não lista e que as chaves vizinhas não leem. Confere os anos com linha e sem leitura dentro de um período."""
+nome parecido (``ALIKE``: recebível vendido, cota de fundo, adiantamento de câmbio) que a chave não soma, que ``fora.csv`` não lista e que as chaves vizinhas não leem. Confere os anos com linha e sem leitura dentro de um período."""
 import csv
 import importlib.util
 import json
@@ -30,7 +30,8 @@ neighbour, build = _load(HERE.parent / "divida_outras_obrigacoes_20261223/medir.
 neighbour.PARENTS = list(NOTE_PARENTS)  # o passivo inteiro, para achar a conta parecida que ninguém leu
 PARENTS = tuple(p + "." for parents in NOTE_PARENTS.values() for p in parents)
 ALIKE = re.compile(r"fidc|direitos? creditorio|coobriga|cotas? (senior|subordinada)|[cq]uotas? (senior|subordinada)|[cq]otistas|direito de regresso|securitiza"
-                   r"|(cessao|cessoes|antecipac\w+|adiantamento|desconto|venda) (de |com |sobre |dos? )*(direitos sobre )?(recebive|creditos?\b|duplicata|carteira)|duplicatas? descontada|passivo de cessao")
+                   r"|(cessao|cessoes|antecipac\w+|adiantamento|desconto|venda) (de |com |sobre |dos? )*(direitos sobre )?(recebive|creditos?\b|duplicata|carteira)|duplicatas? descontada|passivo de cessao"
+                   r"|saques? cambia|(adiantamento|antecipac\w+).* cambio|\bacc\b|\bace\b|pre-?pagamentos? de exporta")
 POLICIES = [json.loads((HERE.parent / folder / "politica.json").read_text("utf-8")) for folder in ("divida_outras_obrigacoes_20261223", "risco_sacado_20261223")]
 
 

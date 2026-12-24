@@ -63,9 +63,9 @@ Leituras em que a prova é menos direta:
 
 ## Falta ler antes da rodada
 
-`ler_antes_da_rodada.csv`, 91 documentos em 94 linhas (a Taurus tem duas contas), dos quais 84 ainda não baixados:
+`ler_antes_da_rodada.csv`, 83 documentos, dos quais 80 ainda não baixados:
 
 - **19 notas de 06 e 09/2026, de dez companhias.** A chave para em 03/2026. Sem elas, a dívida dessas companhias cai de um trimestre para o outro sem motivo.
 - **39 da Embraer** ("Dívidas com e sem direito de regresso", cerca de 3% do ativo). Só a nota separa a parte com regresso.
-- **TOTVS** ("Cotas seniores e mezanino", até 21% do ativo) e **Taurus** ("Saques cambiais", até 21%, e "Antecipação de créditos imobiliários", até 3,2%).
+- **TOTVS** ("Cotas seniores e mezanino", até 21% do ativo) e **Taurus** ("Antecipação de créditos imobiliários", até 3,2%). Os "Saques cambiais" da Taurus somam desde 24/12/2026 pela chave [divida_outras_obrigacoes](../divida_outras_obrigacoes_20261223/LEIA_ME.md).
 - ALL e Rumo, a companhia 023485, Priner, Enjoei, RD Saúde, Ecorodovias e Vibra: contas menores.

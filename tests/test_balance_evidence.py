@@ -235,14 +235,14 @@ def test_os_nomes_da_divida_em_outras_obrigacoes_e_a_medicao():
     policy = {**POLICY, **json.loads((folder / "politica.json").read_text("utf8"))}
     read = lambda name: stocks([line("BPP", "2.01.05.02", 10), line("BPP", "2.01.05.02.06", 7, name)], debt_in_other_obligations=policy)["debt_short"].value
     for name in ("Empréstimos e financiamentos, CCI/CRI's e debêntures", "Notas Promissórias", "Obrigação por Emissão de CCB/CCI", "Títulos de dívida", "Bonds", "Financiamentos Braskem Idesa", "Cédula de crédito imobiliário", "Certificados de Recebíveis Imobiliários",
-                 "Encargos sobre empréstimos", "Encargos de dívidas", "Bônus Perpétuo - Juros a Pagar"):
+                 "Encargos sobre empréstimos", "Encargos de dívidas", "Bônus Perpétuo - Juros a Pagar", "Saques Cambiais"):
         assert read(name) == 7, name
     for name in ("Empréstimos com partes relacionadas", "Mútuo de acionista não controlador na Braskem Idesa", "Financiamentos PESA", "Debêntures participativas", "Dividendos a pagar", "Escritórios a pagar",
                  "Financiamento por arrendamento", "Adiantamento de clientes", "Encargos sociais", "Encargos de dívidas com partes relacionadas",
                  "Empréstimos Concedidos pelos Sócios", "Perdas não realizadas em operações de hedge sobre debêntures", "Garantia Adicional de CRI", "Bônus de subscrição", "Financiamentos de Arrendamenos"):
         assert read(name) == 0, name
     rows = (folder / "linhas.csv").read_text("utf8").splitlines()[1:]
-    assert len(rows) == 432 and len({r.split(",")[0] for r in rows}) == 25
+    assert len(rows) == 469 and len({r.split(",")[0] for r in rows}) == 26
 
 
 def test_a_linha_de_nome_errado_sai_por_excecao_so_na_data_dela():
@@ -329,8 +329,8 @@ def test_a_medicao_acusa_conta_de_nome_parecido_que_ninguem_leu():
     measure = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(measure)
     rows = [("2.01.05.02.05", "Obrigações com Cessão de Créditos", 5.0), ("2.02.02.02.06", "Obrigações com Cessão de Crédito", 7.0), ("2.01.05.02.08", "Cotas seniores e Mezanino", 9.0),
-            ("2.01.04.03", "Desconto de recebíveis", 3.0), ("2.01.05.02.09", "Cessão de crédito por fornecedores", 2.0), ("2.01.05.02.10", "Dividendos", 1.0)]
-    assert [r[0] for r in measure.unread(rows, ["2.01.05.02.05"])] == ["2.02.02.02.06", "2.01.05.02.08"]
+            ("2.01.04.03", "Desconto de recebíveis", 3.0), ("2.01.05.02.09", "Cessão de crédito por fornecedores", 2.0), ("2.01.05.02.10", "Dividendos", 1.0), ("2.01.05.02.11", "Adiantamento de contratos de câmbio", 4.0), ("2.01.05.02.12", "Saques cambiais", 6.0)]
+    assert [r[0] for r in measure.unread(rows, ["2.01.05.02.05"])] == ["2.02.02.02.06", "2.01.05.02.08", "2.01.05.02.11"]  # os saques cambiais já contam pelo nome
     inside, _ = measure.counted(rows, "2016-12-31", "BR_CVM_016101")
     assert [r[0] for r in inside] == ["2.01.05.02.05", "2.02.02.02.06"]  # a Gafisa escreve o longo prazo no singular
 

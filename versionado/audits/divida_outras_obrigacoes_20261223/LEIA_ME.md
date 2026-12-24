@@ -11,9 +11,10 @@ python versionado/audits/divida_outras_obrigacoes_20261223/montar_chave.py --gra
 
 ## Medição na base da v17
 
-- `linhas.csv`: 432 linhas de 25 companhias. Em 259 falta o equivalente a 5% do ativo ou mais.
+- `linhas.csv`: 469 linhas de 26 companhias. Em 278 falta o equivalente a 5% do ativo ou mais.
 - Em 56 linhas a base diz dívida zero: Allos (24), Livetech (18), Aliansce (13) e Nexpe (1).
 - As maiores faltas parciais são da PDG (mediana de 45% do ativo, 51 linhas), da Lupatech (32%, 16 linhas, nove delas do bônus perpétuo), da General Shopping (19%, 33 linhas), da Braskem (16%, 35 linhas) e da Fertilizantes Heringer (15%, 26 linhas).
+- **"Saques cambiais" da Taurus** (37 linhas, mediana de 5% do ativo, até 21% em 03/2016). É adiantamento de contrato de câmbio: o banco antecipa em reais a exportação, e a companhia paga em dólar com juros (5,5% a 9,8% ao ano). A nota o mostra na tabela de empréstimos. O nome entrou em 24/12/2026, achado na revisão do PR 179.
 - 67 linhas são só juros a pagar (Energisa e Rede), de 0,1% a 1,2% do ativo.
 - A medição usa a última versão de cada documento. A base usa a versão conhecida na data, então a contagem da rodada pode mudar um pouco.
 
@@ -49,9 +50,9 @@ A exceção vale só na data lida. A cada safra, rode `medir.py`. Ele avisa se s
 
 ## Notas lidas
 
-`notas_lidas.csv` traz 37 documentos, no máximo dois por companhia. As 25 companhias da medição têm prova:
+`notas_lidas.csv` traz 39 documentos, no máximo dois por companhia. As 26 companhias da medição têm prova:
 
-- 23 pela nota ou pelo comentário do próprio documento. O CRI da Rumo (2015 e 2016) é o da nota da Cosan Logística, que a controla.
+- 24 pela nota ou pelo comentário do próprio documento. O CRI da Rumo (2015 e 2016) é o da nota da Cosan Logística, que a controla.
 - Azul: o balanço individual do mesmo documento põe o mesmo valor em 2.02.01.02 (Debêntures), nas cinco datas.
 - Multiplan: o ITR de 09/2012 passa os mesmos R$ 300 milhões, com o comparativo de 12/2011, para 2.02.01.02 (Debêntures).
 
