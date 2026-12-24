@@ -64,7 +64,6 @@ BR_CVM_021237,2012-07,1.133,so_aprovacao,"só aprovação, com prazo de subscri�
 BR_CVM_021342,2012-10,1.046,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",354813,aprovado em 23/10/2012 com prazo de preferência
 BR_CVM_021440,2014-05,1.017,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",428361,entregue em 04/06/2014
 BR_CVM_021440,2017-11,1.106,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",588075,entregue em 01/12/2017
-BR_CVM_021881,2023-04,1.42,sem_quantidade_no_ato,nenhum ato do mês prova a quantidade: a linha fica com a marca,1093560,o Fato Relevante de 28/04/2023 conclui a operação e não escreve quantas ações o Fleury emitiu
 BR_CVM_022020,2011-12,1.012,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",315887,entregue em 02/01/2012
 BR_CVM_022187,2011-04,1.153,outra,caso particular,287977,"o comunicado de 29/04/2011 dá 4.714.690 ON, 0,6% acima da linha, a homologar em assembleia; os outros 11% são do fim de abril e o FRE de 06/05 ainda não os conta"
 BR_CVM_022187,2011-10,1.013,sem_quantidade_no_ato,nenhum ato do mês prova a quantidade: a linha fica com a marca,308126,"os atos do mês trazem parcelas soltas, sem o total da linha"
