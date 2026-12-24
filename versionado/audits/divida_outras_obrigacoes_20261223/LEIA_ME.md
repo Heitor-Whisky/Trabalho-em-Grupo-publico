@@ -11,10 +11,11 @@ python versionado/audits/divida_outras_obrigacoes_20261223/montar_chave.py --gra
 
 ## Medição na base da v17
 
-- `linhas.csv`: 469 linhas de 26 companhias. Em 278 falta o equivalente a 5% do ativo ou mais.
+- `linhas.csv`: 485 linhas de 26 companhias. Em 282 falta o equivalente a 5% do ativo ou mais.
 - Em 56 linhas a base diz dívida zero: Allos (24), Livetech (18), Aliansce (13) e Nexpe (1).
 - As maiores faltas parciais são da PDG (mediana de 45% do ativo, 51 linhas), da Lupatech (32%, 16 linhas, nove delas do bônus perpétuo), da General Shopping (19%, 33 linhas), da Braskem (16%, 35 linhas) e da Fertilizantes Heringer (15%, 26 linhas).
 - **"Saques cambiais" da Taurus** (37 linhas, mediana de 5% do ativo, até 21% em 03/2016). É adiantamento de contrato de câmbio: o banco antecipa em reais a exportação, e a companhia paga em dólar com juros (5,5% a 9,8% ao ano). A nota o mostra na tabela de empréstimos. O nome entrou em 24/12/2026, achado na revisão do PR 179.
+- **"Antecipação de créditos imobiliários" da Taurus (14 linhas, 2011 a 2015), da ALL/Rumo (14 linhas, até 4% do ativo) e da Cosan Logística (06/2015).** É um CRI: a companhia passa a uma securitizadora os aluguéis de um imóvel, recebe à vista e paga as prestações com juros. Na Taurus, os aluguéis são os que ela mesma paga. Na ALL, os títulos rendem 12,38% ao ano e CDI + 2,6%, e em 2017 o longo prazo da mesma dívida já se chama "Certificado de recebíveis imobiliários", nome que já contava. O nome entrou em 24/12/2026, para todas as companhias. Em três balanços de 2012 a ALL escreveu "créditos mobiliários", e a Taurus, em 03/2012, "Anteciapação": as duas grafias contam.
 - 67 linhas são só juros a pagar (Energisa e Rede), de 0,1% a 1,2% do ativo.
 - A medição usa a última versão de cada documento. A base usa a versão conhecida na data, então a contagem da rodada pode mudar um pouco.
 
@@ -33,7 +34,7 @@ As parcelas (`loans_*`, `debentures_*` e o arrendamento dentro da dívida) ficam
 - **Debêntures participativas da Vale.** Pagam parte da receita das minas e ficam a valor justo.
 - **Compulsório da Eletrobras** (cerca de 0,3% do ativo). É a devolução de um empréstimo cobrado por lei na conta de luz, e não uma captação da companhia.
 - **"Credores por financiamento" da Oceanpact.** Pela nota 19.3, é a compra de embarcação e de bens a prazo, paga ao vendedor: compra de ativos.
-- **"Dívidas com e sem direito de regresso" da Embraer** (cerca de 3% do ativo). Pela nota 9.2, são recebíveis de aeronaves vendidos ou financiados por terceiros. Seguem a decisão dos recebíveis vendidos.
+- **"Dívidas com e sem direito de regresso" da Embraer** (cerca de 3% do ativo). São aviões e recebíveis financiados por bancos, com garantia da Embraer. Seguem a decisão dos recebíveis vendidos, e somam pela nota lida desde 24/12/2026 ([divida_pela_nota](../divida_pela_nota_20261224/LEIA_ME.md)).
 - **O que o banco ou a financeira do próprio grupo deve** (`fora_banco_do_grupo.csv`). Decisão do pesquisador (23/12/2026 23:31 UTC): "Somar só o que paga juros". Entra só o valor que a nota separa em cada data; onde ela não separa, nada se estima, e a dívida fica sem a parcela. As letras financeiras do Banco CSF entraram em 24/12/2026 ([divida_pela_nota](../divida_pela_nota_20261224/LEIA_ME.md)); a Randon fica fora, porque nenhuma nota de 2018 a 2025 diz a taxa. São três coisas diferentes:
   - Captação a juros. A conta de cartões do Carrefour inclui letras financeiras do Banco CSF. A Randon soma "Captação de recursos de terceiros" à sua dívida líquida, mas a nota de 09/2022 não diz a taxa nem o credor. Os depósitos interfinanceiros do Magazine Luiza (2011 e 2012) são da Luizacred junto ao Itaú, seu sócio: parte relacionada.
   - Compras no cartão que o banco ainda vai repassar às lojas: Riachuelo, Renner e Magazine Luiza. Parecem mais conta a pagar a fornecedor.
@@ -50,7 +51,7 @@ A exceção vale só na data lida. A cada safra, rode `medir.py`. Ele avisa se s
 
 ## Notas lidas
 
-`notas_lidas.csv` traz 39 documentos, no máximo dois por companhia. As 26 companhias da medição têm prova:
+`notas_lidas.csv` traz 44 documentos. As 26 companhias da medição têm prova:
 
 - 24 pela nota ou pelo comentário do próprio documento. O CRI da Rumo (2015 e 2016) é o da nota da Cosan Logística, que a controla.
 - Azul: o balanço individual do mesmo documento põe o mesmo valor em 2.02.01.02 (Debêntures), nas cinco datas.
