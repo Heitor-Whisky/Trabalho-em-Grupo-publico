@@ -15,6 +15,8 @@ Para a Oi, os dois IPE não têm balanço. O custo usa o balanço seguinte, com 
 
 O custo da Oi (R$ 35 a 37) e o da B2W (R$ 61) ficam acima do preço da época, porque as ações entraram na tesouraria antes, a preços maiores. Isso não muda a grandeza.
 
+Sobre a rodada definitiva (e8307ebf), o controle parou em mais dois documentos, lidos e certos: a 020990 (FRE 1451) e a 025500 (nota do ITR 109845). As entradas estão em `tesouraria_conferida_definitiva.json`, com a prova no motivo.
+
 ## O erro contrário, que o controle não vê
 
 O controle só olha a tesouraria grande demais. A mesma conta (balanço dividido pela quantidade), feita em todas as linhas do ensaio, acha documentos em que a tesouraria está mil vezes **menor** que a verdadeira, como a Eletrobras PN no primeiro trimestre de 2023 (4 mil no lugar de 4 milhões) e a Oi de meados de 2019 ao começo de 2021 (30 mil no lugar de 30 milhões). O efeito no valor de mercado é pequeno, quase sempre abaixo de 2%. A lista de candidatos foi passada à frente da FF3, que corrige a leitura do documento.
