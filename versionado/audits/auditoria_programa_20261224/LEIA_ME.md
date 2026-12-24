@@ -94,4 +94,4 @@ Nesta pasta: `pc_lido_pela_fase_f.md`, `janelas_ponta_rolada.csv`, `exp_v1_gate.
 
 - D1: "Marcar todas, numa coluna só". Feito em `marketdata/cadeia_base/capitalizacao.py` (`PROOF_COLUMNS`). O FRE mantido por informação posterior marca sempre (`ALWAYS`; revisão independente do PR 213, A1): os 5 meses da 023574, de 11/2019 a 03/2020, entram.
 - A7: "B3, nas datas roladas". No PR do tópico da fase F.
-- D2: "Aplicar, pelo preço da líquida". Em PR próprio.
+- D2: "Aplicar, pelo preço da líquida". Feito em `marketdata/live/capitalizacao.py` (`_com_a_classe_somada`, `_estrutura_e_liquidez`); a prova das linhas que saem da trava está em [schulz](schulz/LEIA_ME.md).

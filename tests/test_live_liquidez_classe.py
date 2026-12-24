@@ -238,7 +238,7 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     liq = m["liquidez_classe"]
     assert liq["regra"] == REGRA["version"] and liq["cobertura"]["meses_da_tabela_com_janela_incompleta"] == []
     # o extrato do repositório só traz as séries das formações: a maior parte das classes fica sem medida, e como está
-    assert liq["classes_por_origem"]["passa_a_preco_da_mais_liquida"] == 3328 and liq["classes_por_origem"]["passa_a_preco_proprio"] == 326
+    assert liq["classes_por_origem"]["passa_a_preco_da_mais_liquida"] == 3336 and liq["classes_por_origem"]["passa_a_preco_proprio"] == 326
     assert "janela_sem_cotacao" not in liq["classes_por_origem"] and liq["classes_nao_medidas"] == 14604
     # a referência medida na B3, sem liquidez mínima (cartão "Aceitar como está"), a unit, o tipo do ISIN, a série de outra companhia e o
     # preço carregado (09/12/2026): 56 classes ficam com a unit e 83 sem referência; a mais líquida é medida sem o maior pregão
@@ -258,9 +258,11 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
                                                                                     ("ABRE11", False), ("STBP11", False), ("CTAX11", False)]
     # CTAX11 (E6c, 14/12/2026, pelo estatuto) sem pregão no extrato: não se confere aqui (no PC, desvio de 2,5%, dentro do desvio_aceito de 5%)
     assert lq.UNITS in m["regras"]
-    assert liq["classes_com_preco_carregado_sem_marca"] == 2294
-    assert liq["linhas_mudadas"] == 2979 and liq["companhias_mudadas"] == 62
-    assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 72, "liquidez_classe_linha_ja_decidida": 4, "liquidez_classe_queda_acima_do_limite": 74,
+    # a classe somada pela estrutura entra na medida (24/12/2026, cartão "Aplicar, pelo preço da líquida"): a 014664 ganha 8 classes medidas com troca;
+    # 2 linhas mudam (2015-11 e 2016-04, queda de 45%) e 6 ficam na trava da queda (aqui a pasta das regras não tem as linhas liberadas)
+    assert liq["classes_com_preco_carregado_sem_marca"] == 2299
+    assert liq["linhas_mudadas"] == 2981 and liq["companhias_mudadas"] == 63
+    assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 72, "liquidez_classe_linha_ja_decidida": 4, "liquidez_classe_queda_acima_do_limite": 80,
                             "liquidez_classe_unit_e_o_papel_liquido": 8}
     tab, ref = pl.read_parquet(tmp_path / "s" / cap.SAIDA_TABELA), pl.read_parquet(tmp_path / "s2" / cap.SAIDA_TABELA)
     chave = ["company_id", "ano_mes", "finalidade"]
@@ -271,22 +273,28 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     # o giro mínimo (11/12/2026), por último: no extrato, 108 linhas de 6 companhias viram NA (CASAN, CEG, JPSP, Celgpar, FCA, Ybyrá; com a classe
     # estimada sem preço próprio, cartão depois da P17); 9 abaixo do mínimo já estavam decididas
     na = difere.filter(pl.col("correcao_base_inteira") == lq.GIRO)
-    assert difere.height == 2979 + na.height and set(difere["correcao_base_inteira"]) == {lq.CORRECAO, lq.GIRO} and difere["correcao_base_inteira_sem"].null_count() == difere.height
+    somada = difere.filter(pl.col("correcao_base_inteira") == cap.CLASSE_SOMADA_E_LIQUIDEZ)
+    assert somada.select("company_id", "ano_mes", "correcao_base_inteira_sem").rows() == [("BR_CVM_014664", "2015-11", cap.CLASSE_SOMADA), ("BR_CVM_014664", "2016-04", cap.CLASSE_SOMADA)]
+    assert (somada["me_documental"] < somada["me_documental_sem"] * 0.56).all() and (somada["me_documental_linha_base"] == somada["me_documental_linha_base_sem"]).all()
+    assert difere.height == 2981 + na.height and set(difere["correcao_base_inteira"]) == {lq.CORRECAO, lq.GIRO, cap.CLASSE_SOMADA_E_LIQUIDEZ}
+    assert difere["correcao_base_inteira_sem"].null_count() == difere.height - 2
     assert na.height == 108 and na["me_documental"].null_count() == 108 and set(na["company_id"]) == {"BR_CVM_016616", "BR_CVM_016861", "BR_CVM_021393", "BR_CVM_012262", "BR_CVM_016705", "BR_CVM_015369"}
     assert liq["giro"] == GIRO_EXTRATO and (tmp_path / "s" / cap.SAIDA_LIQUIDEZ_GIRO).is_file()
     # com 2009, 14 linhas de 2010-07 a 2010-11 mudam (as 18 da conferência P1 com a COTAHIST inteira, menos as 4 da 004650, cuja série o extrato
     # não traz); de 2010-12 em diante nada muda
     assert difere["ano_mes"].min() == "2010-07" and difere.filter(pl.col("ano_mes") < "2010-12").height == 14
-    assert {k: n for k, n in m["correcoes_por_tipo_e_mudanca"].items() if not k.startswith((lq.CORRECAO, lq.GIRO))} == sem["correcoes_por_tipo_e_mudanca"]
+    por_tipo = {k: n for k, n in m["correcoes_por_tipo_e_mudanca"].items() if not k.startswith((lq.CORRECAO, lq.GIRO))}
+    por_tipo[cap.CLASSE_SOMADA + "|valor_para_valor"] += por_tipo.pop(cap.CLASSE_SOMADA_E_LIQUIDEZ + "|valor_para_valor")  # as 2 linhas da estrutura com a liquidez
+    assert por_tipo == sem["correcoes_por_tipo_e_mudanca"]
     assert m["causas_B"] == sem["causas_B"]
     fora = [x for x in tab.columns if x not in ("me_documental", *cap.REGISTRO_BASE_INTEIRA)]
     assert tab.select(fora).equals(ref.select(fora))
     lista = pl.read_csv(tmp_path / "s" / cap.SAIDA_LIQUIDEZ, infer_schema_length=0)
-    assert lista.height == 3766 and set(lista["origem"]) == {"passa_a_preco_proprio", "passa_a_preco_da_mais_liquida", lq.POR_ACAO, lq.IMPLICITO}
+    assert lista.height == 3774 and set(lista["origem"]) == {"passa_a_preco_proprio", "passa_a_preco_da_mais_liquida", lq.POR_ACAO, lq.IMPLICITO}
     assert (tmp_path / "s" / cap.SAIDA_LIQUIDEZ_SERIES).is_file() and lq.REGRA in m["regras"] and "cotahist" in m["insumos"]
     casos = pl.read_csv(tmp_path / "s" / cap.SAIDA_CASOS, infer_schema_length=0)
     assert casos.filter(pl.col("caso") == "liquidez_classe_alta_acima_do_limite").height == 72
-    assert casos.filter(pl.col("caso") == "liquidez_classe_queda_acima_do_limite").height == 74
+    assert casos.filter(pl.col("caso") == "liquidez_classe_queda_acima_do_limite").height == 80
     assert "base_inteira:liquidez_classe" in (tmp_path / "s" / cap.SAIDA_LOG).read_text("utf8")
 
 
@@ -385,7 +393,8 @@ def test_as_linhas_liberadas_sao_as_da_conferencia_n_e_as_das_conferencias_o_e_o
     Conferência O (10/12/2026): mais 59 linhas de 13 companhias, com o direito pelo FRE de outro ano sem reforma no IPE ou a quantidade
     confirmada pelo FRE ou pelo ITR/DFP."""
     livres = lq.ler_conferidas(ROOT / "versionado/live/capitalizacao")
-    assert len(livres) == 180 and len({cid for cid, _ in livres}) == 33  # + 6 da E7 (13/12/2026: Döhler, Hércules, 012262, 011215); a 008605 já tinha linhas liberadas; a 021636 2016-05 pela unit (P12, 11/12/2026)
+    # + 9 da 014664 (24/12/2026, cartão "Aplicar, pelo preço da líquida": a PN entra pela estrutura e a ON, quase sem negócio, vale pelo preço dela)
+    assert len(livres) == 189 and len({cid for cid, _ in livres}) == 34  # + 6 da E7 (13/12/2026: Döhler, Hércules, 012262, 011215); a 008605 já tinha linhas liberadas; a 021636 2016-05 pela unit (P12, 11/12/2026)
     # conferência Q1 (11/12/2026): 9 da 008427 pelo item 18.2 do FRE completo e 4 da 021636 pela ata que homologou o aumento
     # conferência P7 (cartão "Antes com antes vale", 11/12/2026): a linha inteira de antes do grupamento com o lote padrão parado; 2016-06 pela
     # conferência P9 (cartão "Antes com antes vale em qualquer idade", 11/12/2026: a referência de dois meses antes não barra essa linha)
