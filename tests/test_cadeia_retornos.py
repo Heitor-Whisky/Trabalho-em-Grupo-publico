@@ -301,6 +301,22 @@ def test_o_registro_substitui_a_suspensao_e_para_em_qualquer_outra_correcao(mark
     assert retornos.build(windows, previous, outside, bars, partial=True)["sem_janela"]["formation_date"].to_list() == [date(2015, 6, 30)]
 
 
+def test_a_saida_do_registro_em_janela_sem_papel_vai_a_lista_e_nao_vira_correcao(market):
+    root, prices = market
+    bars = retornos.load_bars([mundo.b3_series(prices, root / "serie.parquet")], mundo.installments())
+    previous = pl.read_parquet(mundo.return_corrections(prices, root / "antigas.parquet"))
+    windows = previous.select("company_id", "formation_date", pl.when(pl.col("company_id") != GONE).then(pl.col("provider_symbol")).alias("provider_symbol"), "entry", "exit",
+                              pl.lit(None, pl.Float64).alias("return_yahoo_adj"), pl.col("correction_type").alias("return_correction_type"))
+    registry = pl.read_csv(mundo.exit_registry(root / "registro.csv"), infer_schema_length=0)
+    out = retornos.build(windows, previous.filter(pl.col("company_id") != GONE), registry, bars)
+    assert out["sem_papel"]["company_id"].to_list() == [GONE] and out["sem_janela"].is_empty() and out["delta"].is_empty()
+
+
+def test_todo_sinal_que_o_motor_grava_esta_na_lista_do_controle():
+    # as duas colunas que faltavam reprovavam 34 células certas na v17 (auditoria do programa de 24/12/2026, A9)
+    assert {"beta_months_predecessor", "beta_months_previous_selection"} <= retornos.SIGNAL_COLUMNS
+
+
 def test_o_direito_de_subscricao_entra_pela_tabela_e_para_no_conflito(market):
     root, prices = market
     serie = mundo.b3_series(prices, root / "com_direito.parquet", rights={(A, "2022-05-16")})

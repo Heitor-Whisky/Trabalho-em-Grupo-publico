@@ -233,6 +233,28 @@ def test_only_a_cell_that_moved_from_the_left_out_version_to_its_restatement_is_
     assert alone["ok"] == counted_apart
 
 
+@pytest.mark.parametrize("before, after, counted_apart", [
+    (["BR_S|ITR|2021-09-30|2|51"], ["BR_S|ITR|2021-09-30|1|50"], True),  # read the restatement, reads the first version now
+    (["BR_S|ITR|2021-09-30|2|51"], ["50"], True),  # some lineage cites the number alone
+    (["BR_S|ITR|2021-09-30|2|51"], ["BR_S|ITR|2021-09-30|2|51"], False),  # another cause
+    (["BR_S|ITR|2021-09-30|1|50"], ["BR_S|ITR|2021-09-30|1|50"], False),  # already read it
+])
+def test_only_a_cell_that_reads_a_first_version_that_entered_is_counted_apart(tmp_path, before, after, counted_apart):
+    row = {"company_id": ["S"], "reference_date": ["2021-09-30"], "variable": ["revenue_quarter"]}
+    pl.DataFrame({**row, "value": [1.0], "result_available_from": ["2022-03-10"], "component_documents": [before]}).write_parquet(tmp_path / "old.parquet")
+    pl.DataFrame({**row, "value": [2.0], "result_available_from": ["2021-11-12"], "component_documents": [after]}).write_parquet(tmp_path / "new.parquet")
+    pl.DataFrame({"filing_date": ["2026-11-24"]}).write_parquet(tmp_path / "docs.parquet")
+    paths = (tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet")
+    entered = ["BR_S|ITR|2021-09-30|1|50"]
+    gate = update.rewrite_gate(*paths, first_versions=entered, allowed_out=tmp_path / "allowed.parquet")
+    assert gate["ok"] == counted_apart and gate["reescritas_versao1"] == int(counted_apart)
+    assert pl.read_parquet(tmp_path / "allowed.parquet")["regra"].to_list() == [update.FIRST_VERSIONS] * counted_apart
+    # with a rule that does not name the variable the count is the same; without the list nothing is excused
+    ruled = update.rewrite_gate(*paths, rules=rules.load([_rule(tmp_path, variaveis=["ebitda_ttm"])], tmp_path), first_versions=entered)
+    assert ruled["reescritas_versao1"] == int(counted_apart) and ruled["reescritas_por_regra"] == {}
+    assert not update.rewrite_gate(*paths)["ok"]
+
+
 def test_a_publication_tells_a_new_document_from_a_new_reading_of_the_same_documents(tmp_path):
     from marketdata.live import incremental
 

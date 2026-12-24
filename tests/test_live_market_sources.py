@@ -33,11 +33,43 @@ def test_renew_cotahist_writes_a_new_dated_vintage_and_refuses_an_existing_one(t
     assert ms.latest_cotahist(tmp_path) == folder
     (tmp_path / ms.OLD_VISTA).mkdir(parents=True)
     for year in (2022, 2023):
-        pl.DataFrame({"x": [1]}).write_parquet(tmp_path / ms.OLD_VISTA / f"COTAHIST_VISTA_{year}.parquet")
+        pl.DataFrame({"date": [f"{year}-12-29"]}).write_parquet(tmp_path / ms.OLD_VISTA / f"COTAHIST_VISTA_{year}.parquet")
     assert [p.name for p in ms.vintage_vista(tmp_path)] == ["COTAHIST_VISTA_2022.parquet", "COTAHIST_VISTA_2023.parquet"]
     assert ms.vintage_vista(tmp_path)[-1].parent == folder / "vista"
     with pytest.raises(FileExistsError):
         ms.renew_cotahist(tmp_path, date(2026, 11, 26), 2023, downloader=Downloader())
+
+
+def test_a_vintage_of_january_brings_the_year_the_old_folder_has_in_part(tmp_path, monkeypatch):
+    """The old folder ends on 01/10/2026: the COTAHIST of 2027 alone would lose October to December of 2026."""
+    asked = []
+
+    class Downloader:
+        def download_file(self, url, destination, **kwargs):
+            asked.append(destination.name)
+            return SimpleNamespace(success=True, error_message=None)
+
+    def parse(archive, target):
+        year = archive.stem[-4:]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        pl.DataFrame({"date": [f"{year}-01-04"]}).write_parquet(target)
+        return {"source_sha256": "a", "target_sha256": "b", "rows": 1, "first": f"{year}-01-04", "last": f"{year}-01-04", "other_market_lines_of_wrong_length": []}
+
+    monkeypatch.setattr(ms.market, "parse_cotahist_vista", parse)
+    (tmp_path / ms.OLD_VISTA).mkdir(parents=True)
+    for year, last in ((2025, "2025-12-30"), (2026, "2026-10-01")):
+        pl.DataFrame({"date": [last]}).write_parquet(tmp_path / ms.OLD_VISTA / f"COTAHIST_VISTA_{year}.parquet")
+    ms.renew_cotahist(tmp_path, date(2026, 12, 26), downloader=Downloader())
+    assert asked == ["COTAHIST_A2026.ZIP"]
+    out = ms.renew_cotahist(tmp_path, date(2027, 1, 5), downloader=Downloader())
+    assert asked[1:] == ["COTAHIST_A2026.ZIP", "COTAHIST_A2027.ZIP"] and out["ano"] == 2027 and out["vista"]["ultimo_pregao"] == "2027-01-04"
+    folder = tmp_path / "data/research/cotahist_b3_20270105"
+    assert ms.vintage_vista(tmp_path) == [tmp_path / ms.OLD_VISTA / "COTAHIST_VISTA_2025.parquet", *(folder / f"vista/COTAHIST_VISTA_{y}.parquet" for y in (2026, 2027))]
+    manifest = json.loads((folder / "manifest.json").read_text("utf8"))
+    del manifest["anos_anteriores"]
+    (folder / "manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match=r"\[2026\]"):  # a safra que só traz 2027 para em vez de perder três meses
+        ms.vintage_vista(tmp_path)
 
 
 def yahoo_setup(tmp_path):
