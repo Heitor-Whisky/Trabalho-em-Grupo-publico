@@ -54,6 +54,21 @@ A PARD3 já trazia o dela somado. Os três entram em `valor_dinheiro` e ficam de
 
 São poucas. Pelo roteiro, refazem-se: é aplicar a elas a fórmula que o pesquisador já decidiu em 08/12/2026 (B4). Feito no mesmo dia, em `versionado/audits/b10_formula_dia_ex_20261223`: o passo refaz as 106 e, desde então, `contar_formula.py` só lista as quatro sem pregão na ponta (a quinta, JSLG3, era uma troca e foi ao registro). As saídas desta pasta são da contagem anterior a isso.
 
+## As séries refeitas com os eventos do PR 174
+
+O PR 174 pôs em `eventos_documentados.csv` 273 desdobramentos, grupamentos e bonificações que a B3 não devolve mais. As séries foram refeitas no mesmo dia, com os mesmos 639 símbolos e 1.224.862 pregões; `com_273_eventos/manifest.json` traz os sha256. **São estas as que valem até a safra da rodada.**
+
+| Item | Antes | Agora |
+|---|---|---|
+| Quebras por evento em ação sem registro | uma sai | 247 saem, nenhuma entra |
+| Janelas do Yahoo sem comparação com a B3 | 302 | 225 (`com_273_eventos/janelas_sem_comparacao.csv`) |
+| Delas, com divergência maior que 1 ponto | 204 | 136 |
+| Janelas que `retornos_novos` corrige | 525 | 531 |
+| Janelas do B10 | 106 | as mesmas 106, com o mesmo valor |
+| Saídas da bolsa que passam em `medir_saida.py` | 60 de 60 | 60 de 60, com o mesmo retorno |
+
+As seis correções novas estão em `com_273_eventos/correcoes_novas.csv`: CMIG3 2012-03 (de 4,8% para 6,7%), OIBR3 2012-06 (1,7% para 8,6%) e 2012-12 (−18,3% para −16,4%), TEKA4 2015-12 (−50,9% para −46,0%), ROMI3 2020-09 e TRIS3 2025-09, estas duas abaixo de 0,3 ponto. Nenhuma correção que já existia muda.
+
 ## O que falta
 
 Refazer com a safra da rodada, que vai até 04/01/2027, com a tabela das parcelas gerada de novo se houver coleta nova da B3. A trava da cadeia tem de rodar no PC com elas.

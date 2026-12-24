@@ -10,7 +10,7 @@ import pytest
 
 from marketdata.analytics import balance_evidence
 from marketdata.analytics.advanced_indicators import AdvancedIndicators
-from marketdata.analytics.knowledge_quarters import KnowledgeQuarters
+from marketdata.analytics.knowledge_quarters import Cell, KnowledgeQuarters
 from marketdata.services.advanced_research import balance_evidence as projected
 from test_knowledge_quarters import docs, row
 
@@ -337,3 +337,149 @@ def test_o_risco_sacado_fica_fora_da_divida_em_coluna_propria():
     # a conta que existe e só aparece zerada tem outra causa
     zeroed = stocks([line("BPP", "2.01.02", 900), line("BPP", "2.01.02.01.02", 0, "Fornecedores - Risco Sacado")], supplier_finance=policy)["supplier_finance_short"]
     assert zeroed.value is None and zeroed.formula == "supplier_finance_shown_as_zero"
+
+
+LATEST = {"enabled": True, "version": "t", "source": "t", "components": ["lease_outside"], "related": {"lease_outside": "arrendament"}}
+
+
+def leases(lines, on=True, restated=False, stocks=None, inside=0):
+    """O arrendamento fora da dívida, achado pelo nome, com um documento por data de referência em ``lines`` (o segundo traz END como comparativo)."""
+    debt = [line("BPP", "2.01.04", 100, "emprestimos", ref=r) for r in sorted({x["reference_date"] for x in lines})]
+    for r in debt + lines:
+        r["canonical_id"] = f"{r['document_key']}|{r['account_code']}"
+    rule = lambda **kw: dict(kind="stock", statements=["BPP"], source="s", nonnegative=True, sum_disjoint=True, **kw)
+    dictionary = dict(components={"lease_outside": rule(names=["Arrendamento"], code=None, prefix="2.", exclude_prefixes=["2.01.04", "2.02.01"])},
+                      **({"latest_document_lines": LATEST} if on else {}))
+    documents = docs(debt + lines)
+    observation = max(documents, key=lambda d: d["reference_date"]) | ({"vintage_mode": "latest_known"} if restated else {})
+    if stocks:
+        fixed = lambda code: dict(kind="stock", statements=["BPP"], source="s", names=["emprestimos"], code=code)
+        dictionary["components"] |= {n: fixed(f"x.{n}") for n in ("debt_long", "lease_inside_short", "lease_inside_long", "cash", "equity", "loans_short", "loans_long", "debentures_short", "debentures_long")}
+        dictionary["components"]["debt_short"] = fixed("2.01.04")
+        calculator = AdvancedIndicators(KnowledgeQuarters(debt + lines, documents, observation), dictionary | stocks)
+        component = calculator.component
+        fixed_cell = lambda name: Cell(Decimal(inside if name == "lease_inside_long" else 0), signatures=component("debt_short", END).signatures)
+        calculator.component = lambda name, end, *a, **k: component(name, end) if name in ("debt_short", "lease_outside") else fixed_cell(name)
+        return calculator.stocks(END)
+    return AdvancedIndicators(KnowledgeQuarters(debt + lines, documents, observation), dictionary).component("lease_outside", END)
+
+
+@pytest.mark.parametrize("restated", [False, True])
+def test_a_linha_que_mudou_de_codigo_entre_documentos_conta_uma_vez(restated):
+    old = [line("BPP", "2.01.05.02.09", 10, "Arrendamento", ref=END), line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref=END)]
+    new = [line("BPP", "2.01.05.02.10", 10, "Arrendamento", ref="2024-12-31"), line("BPP", "2.02.02.02.14", 90, "Arrendamento", ref="2024-12-31"),
+           line("BPP", "2.01.05.02.09", 7, "Debêntures", ref="2024-12-31")]
+    assert leases(old + new[:2], on=False, restated=restated).value == 200  # a leitura de antes: 10 + 10 + 90 + 90
+    out = leases(old + new, restated=restated)
+    assert out.value == 100 and out.calculation["latest_document_lines"] == {"version": "t", "superseded_codes": ["2.01.05.02.09", "2.02.02.02.09"]}
+
+
+def test_sem_mudanca_de_codigo_a_leitura_nao_muda_nem_leva_a_marca():
+    both = [line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref=r) for r in (END, "2024-12-31")]
+    out = leases(both)
+    assert out.value == 90 == leases(both, on=False).value and "latest_document_lines" not in out.calculation
+
+
+def test_a_linha_que_o_documento_mais_recente_nao_traz_so_sai_quando_o_arrendamento_foi_para_a_divida():
+    absence = {"enabled": True, "version": "t", "hypothesis": "zero", "statements": ["BPP"], "prefix": "2.", "exclude_prefixes": ["2.01.04", "2.02.01"], "pattern": "arrendament"}
+    old = [line("BPP", code, 90, "Arrendamento", ref=ref) for code, ref in (("2.02.02.02.09", END), ("2.02.02.02.11", "2024-03-31"))]
+    renamed, gone = (line("BPP", "2.02.02.02.10", 90, name, ref="2024-12-31") for name in ("Arrendamentos diversos", "Provisões"))
+    assert leases(old + [renamed]).value == 90  # um documento só, o mais recente com a linha; antes, 180
+    dictionary = dict(restricted_cash_words=["restrito"], principal_debt_variant="with_leases", lease_outside_absence=absence)
+    assert leases(old + [renamed], stocks=dictionary)["lease_outside"].value == 90
+    assert leases(old + [gone], stocks=dictionary)["lease_outside"].value == 90  # some do balanço, e o documento antigo prova que existe
+    out = leases(old + [gone], stocks=dictionary, inside=90)["lease_outside"]
+    assert out.value == 0 and out.calculation["latest_document_lines"]["superseded_codes"] == ["2.02.02.02.11"]
+    assert leases(old + [gone], on=False, stocks=dictionary)["lease_outside"].value == 180
+
+
+def test_a_parcela_que_o_documento_novo_mostra_dentro_da_divida_nao_conta_tambem_fora():
+    """O documento novo ainda traz a de longo prazo fora; a de curto prazo passou para dentro da dívida, com o mesmo valor (025470)."""
+    old = [line("BPP", "2.01.05.02.05", 7, "Arrendamento", ref=END), line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref=END)]
+    new = line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref="2024-12-31")
+    inside = lambda value, code="2.01.04.03": line("BPP", code, value, "Arrendamento financeiro", ref="2024-12-31")
+    out = leases([*old, new, inside(7)])
+    assert out.value == 90 and out.calculation["latest_document_lines"]["superseded_codes"] == ["2.01.05.02.05"]
+    assert leases([*old, new, inside(8)]).value == leases([*old, new, inside(7, "2.02.01.03")]).value == 97  # outro valor ou outro prazo: fica
+
+
+def test_a_linha_antiga_que_fica_nao_depende_das_outras_contas_do_cache():
+    """No documento novo o código antigo já é de outra conta; com ou sem essa conta no cache, vale a linha do documento que a traz (000701)."""
+    old = [line("BPP", "2.01.05.02.05", 7, "Arrendamento", ref=END), line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref=END)]
+    new, other = line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref="2024-12-31"), line("BPP", "2.01.05.02.05", 500, "Dividendos", ref="2024-12-31")
+    assert leases([*old, new]).value == leases([*old, new, other]).value == 97
+    renamed = line("BPP", "2.01.05.02.05", 7, "Arrendamentos e serviços", ref="2024-12-31")
+    assert leases([*old, new, renamed]).reasons >= {"account_definition_not_verified"}  # nome parecido que ninguém aprovou: segue sem definição
+    assert leases([*old, other]).value == 97  # e quando o documento novo não traz linha nenhuma de arrendamento (024112, 017973)
+
+
+def test_na_visao_da_epoca_a_propria_data_le_so_o_proprio_documento():
+    """O ITR seguinte entregue no mesmo dia (026026, 28/06/2021) não tira a linha do documento da observação."""
+    same_day = "2024-06-28"
+    own, following = (line("BPP", code, 90, "Arrendamento", ref=ref, receipt=same_day) for code, ref in (("2.01.05.02.05", END), ("2.01.05.02.06", "2024-03-31")))
+    debt = [line("BPP", "2.01.04", 100, "emprestimos", ref=ref, receipt=same_day) for ref in (END, "2024-03-31")]
+    rows = [own, following, *debt]
+    for r in rows:
+        r["canonical_id"] = f"{r['document_key']}|{r['account_code']}"
+    rule = dict(kind="stock", statements=["BPP"], source="s", sum_disjoint=True, names=["Arrendamento"], code=None, prefix="2.")
+    observation = next(d for d in docs(rows) if d["reference_date"] == END)
+    cell = AdvancedIndicators(KnowledgeQuarters(rows, docs(rows), observation), dict(components={"lease_outside": rule}, latest_document_lines=LATEST)).component("lease_outside", END)
+    assert cell.value == 90 and cell.origins == {own["canonical_id"]}
+
+
+def test_a_chave_da_linha_repetida_da_rodada6_tem_a_marca_da_regra_de_publicacao():
+    root = Path(__file__).resolve().parents[1]
+    key = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))["latest_document_lines"]
+    config = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))["f3_motor"]
+    path = "versionado/live/regras_release/linha_documento_recente_20261224.json"
+    assert key["enabled"] and key == config["chaves_do_dicionario_novo"]["latest_document_lines"] and path in config["regras_release_novas"]
+    assert json.loads((root / path).read_text("utf8"))["marcas"] == [key["version"]]
+
+
+def depreciation(rows, on=True, end="2023-03-31"):
+    rule = dict(kind="flow", statements=["DFC_MI"], source="s", sum_disjoint=True, names=["Depreciação", "Exaustão", "Amortização"], code=None, prefix="6.01.01.")
+    for r in rows:
+        r.update(statement_type="DFC_MI", canonical_id=f"{r['document_key']}|{r['account_code']}|{r['end_date']}")
+    policy = {"latest_document_lines": {**LATEST, "components": ["dda_dfc_candidate"]}} if on else {}
+    documents = docs(rows)
+    engine = KnowledgeQuarters(rows, documents, max(documents, key=lambda d: d["reference_date"]))
+    return AdvancedIndicators(engine, dict(components={"dda_dfc_candidate": rule}, **policy)).component("dda_dfc_candidate", end)
+
+
+def test_a_depreciacao_da_dfc_que_mudou_de_codigo_tambem_conta_uma_vez():
+    first = lambda code, ref, end="2023-03-31": row(end, "2023-01-01", 10, ref=ref, account_code=code, account_name="Depreciação")
+    both = [first("6.01.01.02", "2023-03-31"), first("6.01.01.05", "2024-03-31")]
+    assert depreciation(both, on=False).value == 20
+    out = depreciation(both)
+    assert out.value == 10 and out.calculation["latest_document_lines"]["superseded_codes"] == ["6.01.01.02"]
+
+
+@pytest.mark.parametrize("newer, value", [
+    ([("6.01.01.02", 15, "Depreciação")], 31),  # 005770: o documento novo parou de mostrar a exaustão; ela fica
+    ([("6.01.01.02", 15, "Depreciação"), ("6.01.01.07", 18, "Amortização")], 33),  # a linha nova sem par é a antiga reapresentada
+    ([("6.01.01.02", 15, "Depreciação"), ("6.01.01.07", 16, "Amortização")], 31),  # mesmo valor com outro nome: a mesma linha
+    ([("6.01.01.02", 31, "Depreciação")], 31),  # 016292: o documento novo juntou as duas linhas com o nome de uma delas
+])
+def test_a_linha_antiga_so_fica_quando_o_documento_novo_nao_a_traz(newer, value):
+    read = lambda ref, lines: [row("2023-03-31", "2023-01-01", v, ref=ref, account_code=code, account_name=name) for code, v, name in lines]
+    rows = read("2023-03-31", [("6.01.01.02", 15, "Depreciação"), ("6.01.01.03", 16, "Exaustão")]) + read("2024-03-31", newer)
+    assert depreciation(rows).value == value
+
+
+def test_o_codigo_antigo_do_fluxo_nao_sai_quando_o_novo_nao_fecha_o_trimestre():
+    line_ = lambda code, ref, end, value: row(end, "2023-01-01", value, ref=ref, account_code=code, account_name="Depreciação")
+    rows = [line_("6.01.01.02", "2023-03-31", "2023-03-31", 10), line_("6.01.01.02", "2023-06-30", "2023-06-30", 25), line_("6.01.01.05", "2024-06-30", "2023-06-30", 25)]
+    out, before = (depreciation(rows, on, "2023-06-30") for on in (True, False))
+    assert out.origins == before.origins and "latest_document_lines" not in out.calculation  # as duas ficam à vista, como antes
+
+
+def test_o_trimestre_da_linha_juntada_so_no_acumulado_do_ano_tira_as_duas_linhas_do_anterior(monkeypatch):
+    """020257, 12/2023: a DFP seguinte junta as duas linhas, e o acumulado de nove meses continua com as duas: 17.924 menos 10.473 e 2.321."""
+    line_ = lambda code, ref, end, value, name: row(end, "2023-01-01", value, ref=ref, account_code=code, account_name=name)
+    rows = [line_("6.01.01.03", ref, "2023-09-30", 10473, "Depreciação") for ref in ("2023-09-30", "2024-09-30")]
+    rows += [line_("6.01.01.19", "2023-09-30", "2023-09-30", 2321, "Amortização"), line_("6.01.01.18", "2024-09-30", "2023-09-30", 2321, "Amortização")]
+    rows += [line_("6.01.01.03", "2023-12-31", "2023-12-31", 15248, "Depreciação"), line_("6.01.01.19", "2023-12-31", "2023-12-31", 2676, "Amortização")]
+    rows += [line_("6.01.01.03", "2024-12-31", "2023-12-31", 17924, "Depreciação")]
+    monkeypatch.setattr(KnowledgeQuarters, "check_basis", lambda self, mapping, cells, derived: derived)  # as linhas de prova da base contábil não estão aqui
+    out = depreciation(rows, end="2023-12-31")
+    assert out.value == 5130 and out.calculation["latest_document_lines"]["superseded_codes"] == ["6.01.01.19"]

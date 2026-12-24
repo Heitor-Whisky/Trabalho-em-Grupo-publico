@@ -30,6 +30,7 @@ TERMS = {"2.01": "short", "2.02": "long"}
 CASH_FLOW, FINAL_BALANCE, INVESTMENTS = ("DFC_MD", "DFC_MI"), "6.05.02", "1.01.02"
 MAX_LINES, MAX_SUM = 24, 3
 DEBT_PARTS = ("debt", "loans", "debentures", "lease_inside")
+DEBT_PARENTS = ("2.01.04", "2.02.01")
 OTHER_PARENTS = {"2.01": ("2.01.05.02", "2.01.06.02"), "2.02": ("2.02.02.02", "2.02.04.02")}
 
 
@@ -135,7 +136,8 @@ def _plain(name):
     return "".join(c for c in unicodedata.normalize("NFKD", name or "") if not unicodedata.combining(c)).casefold()
 
 
-def _matches(name, policy):
+def name_matches(name, policy):
+    """Whether the name of a line has one of ``words`` and none of ``exclude_words`` of ``policy``."""
     name = _plain(name)
     return any(re.search(w, name) for w in policy["words"]) and not any(re.search(w, name) for w in policy.get("exclude_words") or [])
 
@@ -177,7 +179,7 @@ def debt_in_other_obligations(engine, cell, code, policy):
 
     def counts(row, end):
         denied = any(d["company_id"] == company and d["code"] == row["account_code"] and d["start"] <= end <= d["end"] for d in policy.get("denied") or [])
-        return row["analytic_value"] if not denied and _matches(row["account_name"], policy) else None
+        return row["analytic_value"] if not denied and name_matches(row["account_name"], policy) else None
 
     return _add_other_obligations(engine, cell, code, policy, OTHER, counts)
 
@@ -209,7 +211,7 @@ def supplier_finance(engine, cell, code, policy):
     lines = document_lines(engine, cell, ("BPP",), code[:4])
     if not lines:
         return unavailable("supplier_finance_document_unresolved", [cell])
-    named = [r for c, r in sorted(lines.items()) if not c.startswith(code) and _matches(r["account_name"], policy)]
+    named = [r for c, r in sorted(lines.items()) if not c.startswith(code) and name_matches(r["account_name"], policy)]
     rows = _outermost([r for r in named if r["analytic_value"] > 0])
     if not rows:
         return unavailable("supplier_finance_shown_as_zero" if named else "supplier_finance_not_shown_in_balance", [cell])

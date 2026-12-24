@@ -143,7 +143,7 @@ def ff3() -> dict:
 
 def regras_curadas_em_documento_antigo(ano_minimo_da_safra: int) -> dict:
     """B1: as regras curadas cujo documento tem referência anterior ao primeiro ano de uma safra de sete anos (a safra não os traz; o preparo completo os
-    refaz pelas linhas liberadas da v17) e a prova do preparo completo no PC (prova_b1)."""
+    refaz pelas linhas liberadas da v17) e a prova do preparo completo (prova_b1)."""
     regras = json.loads((LIVE / "regras_curadas.json").read_text("utf8"))["rules"]
     por_doc = Counter((str(r["match"]["document_id"]), int(r["match"]["filing_version"])) for r in regras)
     try:
@@ -159,11 +159,11 @@ def regras_curadas_em_documento_antigo(ano_minimo_da_safra: int) -> dict:
     fora = junto.filter(pl.col("ano") < ano_minimo_da_safra)
     por_ano = {str(a): {"documentos": d, "regras": r} for a, d, r in junto.group_by("ano").agg(pl.len(), pl.col("regras").sum()).sort("ano").iter_rows()}
     prova = prova_b1()
-    return _item(OK if prova["ok"] else PENDENTE, "B1: preparo completo com as regras curadas, provado no PC",
+    return _item(OK if prova["ok"] else PENDENTE, "B1: preparo completo com as regras curadas, provado",
                  primeiro_ano_da_safra=ano_minimo_da_safra, regras=len(regras), documentos=len(por_doc),
                  fora_da_safra={"documentos": fora.height, "regras": int(fora["regras"].sum() or 0)}, por_ano=por_ano, prova=prova,
                  causa=None if prova["ok"] else ("o preparo completo refaz os controles pelas linhas liberadas da v17 (vintage.full_controls, PR 115); "
-                                                 "falta a prova no PC (provar_b1.py, revisão do PR 115, C3)"))
+                                                 "falta a prova (provar_b1.py com as 205 tabelas, revisão do PR 115, C3)"))
 
 
 def prova_b1() -> dict:
