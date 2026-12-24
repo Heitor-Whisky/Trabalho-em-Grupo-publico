@@ -236,6 +236,8 @@ Para o `detalhe` não mudar entre duas execuções das mesmas entradas, cada det
 
 Uma regra que o pesquisador aprova ao ler a fila vai para `versionado/live/regras_curadas.json`, nunca para o catálogo da v17 (`documentary_control_rules_v8.json`), que não muda. O preparo de uma safra soma as duas listas (`vintage.release_catalog`) e para se um id se repetir: a regra curada acrescenta, não substitui. Cada regra leva a prova, com o pacote do RAD guardado em `data/audits/<pasta>/fontes`, baixado com `python -I`.
 
+**Data da prova de uma regra da v17 (24/12/2026).** Quando um documento anterior já provava a regra, a data nova fica em `versionado/live/datas_de_prova.json`, e o catálogo da v17 não muda. O preparo troca a data (`vintage.with_evidence_dates`), para se não achar as regras com a data de antes, e refaz os controles do documento com a mesma prova descrita abaixo. O recibo e o registro ao lado dos controles dizem as datas aplicadas.
+
 **Regra nova em documento que a rodada já tem (11/12/2026).** Os controles são escritos no preparo, um documento por vez. Até 11/12/2026 o preparo de uma safra só aplicava o catálogo aos documentos novos, e uma regra curada para um documento já processado (as 16 da 004448 no ITR 3T26, doc 162721) ficava de fora em silêncio. Agora:
 
 - O preparo grava, ao lado dos controles da rodada, as regras curadas com que eles foram escritos (`insumos/regras_curadas_aplicadas.json`).

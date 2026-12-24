@@ -21,6 +21,8 @@ As decisões que valem na v17, por tema, com o motivo. "Pesquisador" indica deci
 | Uma observação por companhia e referência, a primeira versão sobrevivente arquivada | Quando o período seguinte atrasa, a referência repete na formação seguinte com a mesma versão, mesmo que haja revisão no meio | v15.4 |
 | Versões superadas até a primeira formação saem; revisões depois dela ficam | Revisão anterior à primeira formação já era conhecida | v15.1 |
 | Regressora conhecida quando todo componente está disponível até o sinal (`available_by_signal`) | Aproveita valores adiados sem olhar o futuro | v11 |
+| O painel mostra o número entregue depois do demonstrativo na linha, com a data ao lado | Nada se perde, e a leitura com data e a base só o usam a partir dela | Pesquisador, 24/12/2026 |
+| A correção de escala vale desde o primeiro documento que a prova | A prova já era pública; muda só a DFP 2010 da IGB, na base 4.0 | Pesquisador, 24/12/2026 |
 | Corte estrito na saída da janela | 773 de 773 células iguais ao contrafactual do auditor | v15.1 |
 | Idade máxima do demonstrativo: 200 dias | Demonstrativo mais velho não é sinal da data | B9, mantida na v15 |
 | Base congelada na v17, salvo erro novo comprovado | Fim da construção sem fim | Pesquisador, v17 |
