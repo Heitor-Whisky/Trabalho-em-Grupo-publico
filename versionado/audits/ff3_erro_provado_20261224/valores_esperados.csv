@@ -82,7 +82,7 @@ BR_CVM_019615,2019-10,mensal,,902160000,,0,,902160000,0,0,,8994535200.0,tesourar
 BR_CVM_019615,2019-11,mensal,,902160000,,0,,902160000,0,0,,9698220000.0,tesouraria_indeterminada_escala_fora_da_ordem_das_vizinhas,tesouraria mil vezes maior,2019-10-24
 BR_CVM_019615,2019-12,mensal,,902160000,,0,,902160000,0,0,,11078524800.0,tesouraria_indeterminada_escala_fora_da_ordem_das_vizinhas,tesouraria mil vezes maior,2019-10-24
 BR_CVM_019615,2020-01,mensal,,902160000,,0,,902160000,0,0,,10347775200.0,tesouraria_indeterminada_escala_fora_da_ordem_das_vizinhas,tesouraria mil vezes maior,2019-10-24
-BR_CVM_022349,2020-11,mensal,,90954280,,65000,,90889280,0,0,,6914856422.4,tesouraria_indeterminada_negativa_sem_vizinha_igual,tesouraria com o sinal trocado,2020-11-12
+BR_CVM_022349,2020-11,mensal,,90954280,,65000,,90889280,0,0,,6312260496.00,tesouraria_indeterminada_negativa_sem_vizinha_igual,tesouraria com o sinal trocado,2020-11-12
 BR_CVM_022349,2020-12,mensal,,99631414,,65000,,99566414,0,0,,6788438106.52,tesouraria_indeterminada_negativa_sem_vizinha_igual,tesouraria com o sinal trocado,2020-11-12
 BR_CVM_022349,2021-01,mensal,,99631414,,65000,,99566414,0,0,,7026401835.98,tesouraria_indeterminada_negativa_sem_vizinha_igual,tesouraria com o sinal trocado,2020-11-12
 BR_CVM_022349,2021-02,mensal,,99631414,,65000,,99566414,0,0,,7101076646.48,tesouraria_indeterminada_negativa_sem_vizinha_igual,tesouraria com o sinal trocado,2020-11-12
@@ -100,7 +100,7 @@ BR_CVM_022500,2016-01,mensal,7261021,7261021,0,0,7261021,7261021,0,0,,28390592.1
 BR_CVM_011762,2017-10,mensal,185230346,245756346,0,0,185230346,245756346,0,0,,2297821835.1,quantidade_desmentida_por_documento_posterior,"aumento homologado em 24/10/2017, com o primeiro pregão em 26/10",2017-10-24
 BR_CVM_020702,2016-12,dezembro_formacao,4298000,3414062,0,0,4298000,3414062,0,0,6704880.0,5325936.72,,a DFP já traz a conversão homologada em 27/03/2017,2017-03-28
 BR_CVM_020702,2017-03,mensal,4298000,4298000,0,0,4298000,4298000,0,0,,9154740.0,movimento_de_capital_registrado_so_em_fre_posterior,conversão de debêntures escrita na ata,2017-03-28
-BR_CVM_020931,2012-09,mensal,107421350,108807556,3262400,3262400,104158950,105545156,0,0,1170746598.0,1186327553.44,,total escrito na ata da conversão,2012-09-20
+BR_CVM_020931,2012-09,mensal,107421350,108807556,3262400,1457800,104158950,107349756,0,0,1170746598.0,1206611257.44,,total escrito na ata da conversão,2012-09-20
 BR_CVM_008672,2017-03,mensal,38577343,38577343,0,0,38577343,38577343,54248994,54793994,985054925.07,992614075.07,,tesouraria das PN já cancelada,2017-03-10
 BR_CVM_008672,2017-04,mensal,38577343,38577343,0,0,38577343,38577343,54248994,54793994,970407696.69,977819696.69,,tesouraria das PN já cancelada,2017-03-10
 BR_CVM_020788,2025-09,mensal,1437644362,1437644362,23082763,6,1414561599,1437644356,0,0,27470786252.58,27919053393.52,,tesouraria escrita no fato relevante,2025-09-24
