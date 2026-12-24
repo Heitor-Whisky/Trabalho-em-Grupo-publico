@@ -6,7 +6,7 @@ No formulário da CVM, as despesas entram com sinal negativo, e o lucro é a som
 
 ## A decisão
 
-O pesquisador escolheu em 24/12/2026 (cartão "Corrigir lucro que a companhia publicou com sinal trocado?") **corrigir só o resultado**, com o lucro que o fluxo de caixa do mesmo documento traz. Sem essa prova, a versão inteira sairia. A regra é igual para todas as companhias.
+O pesquisador escolheu em 24/12/2026 (cartão "Corrigir lucro que a companhia publicou com sinal trocado?") **corrigir só o resultado**, com o lucro que o fluxo de caixa do mesmo documento traz. Num segundo cartão, às 23:02 UTC do mesmo dia, ele escolheu **aceitar a soma das partes** como prova onde o fluxo de caixa não serve: a parte dos controladores mais a dos não controladores, no mesmo documento. Sem nenhuma das duas provas, a versão inteira sairia. A regra é igual para todas as companhias.
 
 ## O que a regra faz
 
@@ -44,6 +44,30 @@ Um efeito a mais: com o total certo, a parte dos controladores e a dos não cont
 
 Na Mahle acontece o contrário. A companhia dividiu entre os sócios o lucro errado (230.225 e 5.157), e a divisão não fecha mais com o total certo. Ela fica vazia, com causa, nesse comparativo. O ITR original de 09/2018 traz a divisão certa (223.811 e 1.373).
 
+## A segunda prova: a soma das partes
+
+O fluxo de caixa não serve em dois casos: no trimestre isolado, porque ele só traz o acumulado do ano, e quando a conta trocada é o imposto e ele começa pelo lucro antes dos impostos. Nesses, o documento ainda traz o lucro dividido entre controladores e não controladores. A regra pede três coisas:
+
+1. a soma das partes dá o lucro corrigido;
+2. a própria companhia traz a conta com o sinal certo em outro número: o acumulado do ano menos o do trimestre anterior ou, na demonstração anual, o mesmo período na demonstração seguinte;
+3. o fluxo de caixa da mesma janela, se houver, não desmente a correção.
+
+A segunda exigência separa o erro da coincidência. Bardella 2T25, Sansuy 2T26 e Fica 2T26 passam na primeira e caem nela. Também pega o erro espelhado, em que a conta entrou negativa e era positiva (Rossi 2T25 e Log-In).
+
+| Companhia | Documento | Conta trocada | Lucro publicado (R$ mil) | Lucro corrigido, igual à soma das partes | A conta em outro número da companhia |
+| --- | --- | --- | ---: | ---: | --- |
+| Bioma | 3T23, no ITR 09/2023 (132591) e no comparativo do ITR 09/2024 (143311) | 3.08.01 Imposto corrente, 2.066 | −15.005 | −19.137 | −3.863 em nove meses menos −1.797 em seis |
+| Bardella | 2T24, ITR 06/2024, 140927 | 3.04.06 Equivalência patrimonial, 4.118 | −7.072 | −15.308 | −3.983 em seis meses menos 135 em três |
+| Rossi | 2T25, ITR 06/2025, 160968 | 3.04.06 Equivalência patrimonial, −6.662 | −42.264 | −28.940 | 10.820 em seis meses menos 4.158 em três |
+| Rossi | 3T25, no ITR 09/2025 (160969) e no comparativo do ITR 09/2026 (162632) | 3.04.05 Outras despesas, 38.299 | 3.902 | −72.696 | −62.039 em nove meses menos −23.740 em seis |
+| Viver | DFP 2024, 146202 | 3.08.01 Imposto corrente, 1.389 | −40.454 | −43.232 | −1.389 na DFP 2025 |
+| Log-In | 3T24, no ITR 09/2024 (142684) e no comparativo do ITR 09/2025 (152677) | 3.04.05 Outras receitas e despesas, −150 | −13.335 | −13.035 | 1.582 em nove meses menos 1.432 em seis |
+| Allpark | 3T26, ITR 09/2026, 162005 | 3.08 Imposto, 5.710 | 28.122 | 16.702 | −14.482 em nove meses menos −8.772 em seis |
+
+A Log-In estava lida como coincidência, porque a conta é negativa e se chama despesa. O acumulado mostrou que o saldo do trimestre é receita.
+
+A soma das partes não prova nada quando a companhia dividiu o lucro errado, como fez a Mahle. Nesse caso ela fecha com o erro, e a busca não acusa.
+
 ## O que o catálogo da v17 já corrigia
 
 - **Guararapes 06/2024 (140549) e Arteris 06/2022 (119804):** corrigidas desde a entrega, pelo anexo do mesmo documento. Nada muda.
@@ -60,18 +84,17 @@ Outras oito correções do catálogo também têm prova posterior à entrega. S�
 
 | Leitura | Do documento | Do comparativo |
 | --- | ---: | ---: |
-| Regra nova (Padtec, Bioma, Tenda e Ybyrá; nos comparativos, Padtec, Guararapes, Trevisa, Blau e Mahle) | 4 | 5 |
+| Regra nova, pelo fluxo de caixa (Padtec, Bioma, Tenda e Ybyrá; nos comparativos, Padtec, Guararapes, Trevisa, Blau e Mahle) | 4 | 5 |
+| Regra nova, pela soma das partes | 7 | 3 |
 | Já corrigida na v17 | 2 | 0 |
 | Data da prova corrigida (BrasilAgro) | 1 | 0 |
-| Sem prova no fluxo de caixa: fica como publicada | 6 | 2 |
-| Coincidência: a conta está negativa, ou é receita | 14 | 13 |
+| Coincidência: a diferença tem outra causa | 13 | 12 |
 | Demonstração individual de companhia que consolida: a base não a lê | 12 | 6 |
 
 ## O que fica de fora
 
-- **As seis sem prova no fluxo de caixa.** Allpark 3T26, Bioma 3T23, Bardella 2T24, Rossi 2T25 e 3T25 (só no trimestre isolado, que o fluxo de caixa não traz) e Viver 2024 (o imposto, que vem depois do lucro com que o fluxo dela começa). Nelas, a soma da parte dos controladores e dos não controladores aponta o mesmo erro. Aceitar essa segunda prova é decisão do pesquisador. Na Rossi 2T25 o erro é espelhado: a equivalência entrou negativa e era positiva. Na Bardella e na Rossi 2T25, o ITR do ano seguinte já traz a conta corrigida. Das seis, só a Viver aparece na base da rodada5, na formação 06/2025: R$ 2,8 milhões num prejuízo de R$ 40,5 milhões.
-- **Kepler Weber, comparativo de 9M25 no ITR 09/2026 (162281).** Tem o mesmo erro (3.04.05 com 23.820, e lucro de 139.372 contra 91.518 no original), mas a correção deixa R$ 214 mil de diferença para o fluxo de caixa, acima da folga de R$ 5 mil. Fica como publicado.
-- **Mahle, o terceiro trimestre isolado de 2018 no mesmo ITR 09/2019.** Traz a conta positiva (1.247), sem fluxo de caixa que a prove. O ITR original está certo.
+- **Kepler Weber, comparativo de 9M25 no ITR 09/2026 (162281).** Tem o mesmo erro (3.04.05 com 23.820, e lucro de 139.372 contra 91.518 no original), mas a correção deixa R$ 214 mil de diferença para o fluxo de caixa, acima da folga de R$ 5 mil, e não há divisão entre sócios que prove. Fica como publicado.
+- **Mahle, o terceiro trimestre isolado de 2018 no mesmo ITR 09/2019.** Traz a conta positiva (1.247), e a divisão entre os sócios foi feita sobre o lucro errado: nenhuma das duas provas serve. O ITR original está certo.
 - **Versão que não está nos dados abertos.** A busca não a lê. A versão 1 da DFP 2025 da Blau (155446) foi vista nas tabelas da v17, porque a versão 2 tinha o erro.
 - **As versões 1 e 2 do ITR 03/2025 da Ybyrá** (147962 e 148153) não foram lidas.
 - **Erro sem rastro:** se a companhia nunca corrigiu, e o fluxo de caixa começa por um número que também não bate com o dobro de uma linha, a busca não o vê.
