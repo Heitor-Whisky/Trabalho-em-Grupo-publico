@@ -1,0 +1,482 @@
+{
+ "configuracao": {
+  "formacao": "versionado/audits/formacao_v17_20261030/formacao_v17.json",
+  "cotahist": "data/research/cotahist_b3_20261126",
+  "eventos": [
+   "data/research/eventos_b3_20261002",
+   "versionado/research/eventos_b3_v11_20261004",
+   "versionado/research/eventos_b3_v12_20261017",
+   "data/research/eventos_b3_20261126"
+  ],
+  "documentados": "versionado/live/eventos_documentados/eventos_documentados.csv",
+  "parcelas": "versionado/live/parcelas_b3/parcelas_iguais.csv",
+  "formula_dia_ex": "canonical",
+  "codigos_novos": {
+   "RIAA3.B3": {
+    "codigo": "RIAA3",
+    "desde": "2026-02-05",
+    "documento": "comunicado de 28/01/2026, novo código no lugar de GUAR3 (RAD 1470785)"
+   },
+   "SAUD3.B3": {
+    "codigo": "SAUD3",
+    "desde": "2026-05-05",
+    "documento": "comunicado de 23/04/2026, novo código no lugar de ODPV3 (RAD 1507466)"
+   }
+  },
+  "deslistagem": "versionado/live/deslistagem/registro_deslistagem.csv",
+  "series": {
+   "serie_b3_v15_20261024/serie_b3_20261002/series_b3.parquet": {
+    "bdi": "v1",
+    "alerta": [
+     "58"
+    ]
+   },
+   "serie_b3_recuperadas_20261003/series_b3.parquet": {
+    "bdi": "v1",
+    "alerta": [
+     "58"
+    ]
+   },
+   "serie_b3_v15_20261024/serie_b3_v11_20261004/series_b3.parquet": {
+    "bdi": "v1",
+    "alerta": [
+     "58"
+    ]
+   },
+   "serie_b3_sucessoes_v11_20261004/series_b3.parquet": {
+    "bdi": "v1",
+    "alerta": [
+     "58"
+    ]
+   },
+   "serie_b3_fictor_v11_20261004/series_b3.parquet": {
+    "bdi": "v1",
+    "alerta": [
+     "58"
+    ]
+   },
+   "serie_b3_smiles_v11_2_20261005/series_b3.parquet": {
+    "bdi": "v1",
+    "alerta": [
+     "58"
+    ]
+   },
+   "serie_b3_v15_20261024/serie_b3_v12_20261017/series_b3.parquet": {
+    "bdi": "v1",
+    "alerta": [
+     "58"
+    ]
+   },
+   "serie_b3_v12_1_20261017/series_b3.parquet": {
+    "bdi": "v1",
+    "alerta": [
+     "58"
+    ]
+   }
+  },
+  "acrescentados": {
+   "AUAU3.B3": {
+    "tipo": "ON",
+    "company_id": null,
+    "bdi": [
+     "02"
+    ],
+    "desde": "2026-01-05",
+    "ate": null
+   },
+   "BPAN4.B3": {
+    "tipo": "PN",
+    "company_id": null,
+    "bdi": [
+     "02"
+    ],
+    "desde": "2021-12-30",
+    "ate": null
+   },
+   "BPAN12.B3": {
+    "tipo": "BNS",
+    "company_id": null,
+    "bdi": [
+     "22"
+    ],
+    "desde": "2022-03-21",
+    "ate": null
+   },
+   "EVTC31.B3": {
+    "tipo": "BDR",
+    "company_id": null,
+    "bdi": [
+     "35"
+    ],
+    "desde": "2023-11-03",
+    "ate": null
+   },
+   "JBSS32.B3": {
+    "tipo": "BDR",
+    "company_id": null,
+    "bdi": [
+     "35"
+    ],
+    "desde": "2025-06-09",
+    "ate": null
+   },
+   "RUMO3.B3": {
+    "tipo": "ON",
+    "company_id": "BR_CVM_023450",
+    "bdi": [
+     "02"
+    ],
+    "desde": "2015-04-01",
+    "ate": null
+   }
+  }
+ },
+ "codigo": {
+  "marketdata/__init__.py": "fd1455778ccf851f3310bfbe7f9641ba6eb811d2369aea32018d706b206828e1",
+  "marketdata/analytics/account_labels.py": "c17ceadb383b817467fb0f238b75ad9debeedbc11feacc283302e0f946defb89",
+  "marketdata/analytics/accounting_basis.py": "0ff6a7c702da04c37de180be94da9e7c23ea3269a05a1c880bc47b2d3f584120",
+  "marketdata/analytics/advanced_indicators.py": "fa8555e6b35ac9e8b7a64aeb2b81450f5f262fc7525e6aa4e4bfdf8fe5e32d1e",
+  "marketdata/analytics/balance_evidence.py": "1b997d66aa44eb4f5d1b4ef2e201ae24d769fb6ae89833d4a32dd09a4a15107e",
+  "marketdata/analytics/comparability_policy.py": "7dd2c9cda6a44bb41ea2b48d4c18e56362188f3e1ca5c4e86270408fc77a4b6a",
+  "marketdata/analytics/concession_works.py": "71547f423c66205b2027eeb84d3aa83d330a0ef3911fc046088f3f2365f5ba57",
+  "marketdata/analytics/deferred_knowledge.py": "582667a77dc378d70c259a4e98e08fa9908abfe2810f663b3e8fd2657b473431",
+  "marketdata/analytics/disclosed_values.py": "02b5cf9f3aef0603fcc4a7baf84d3f9ff401da4ce034f8e91762fdc0cee709ef",
+  "marketdata/analytics/documentary_evidence.py": "f5d770c8321c117180cb028ff48cfab91590fdeacdb9f364aab0e96a5a5699d1",
+  "marketdata/analytics/estimated_ebitda.py": "080cb515136151369ba3de42ee90415077e7195d850acb6559bd560e6a4b15df",
+  "marketdata/analytics/knowledge_quarters.py": "6150b01db3388001424412dac124078432f31ac85cc789e8c013bdc36becef5f",
+  "marketdata/analytics/metrics.py": "5ff29821c6bba72d87832a1c7d5d6dfadfc8866e40737874ec40d119f9e54546",
+  "marketdata/analytics/normalized_dimensions.py": "9e42961ce6e98d8233bedb0e2beb339810c6862f65db64d2d88f1e8a044bbf13",
+  "marketdata/analytics/point_in_time.py": "ed1c70d666759d532f81ed1d18ecb4ceda293e43bc8eb6ab9981051edc4bb647",
+  "marketdata/analytics/precision.py": "bc97c05e5a606018475a06edf2269e1bd6ec3ab158792fbbbca0bdc76936d01f",
+  "marketdata/analytics/price_adjustments.py": "95b5df99ade813be2c0d93f0db26ba08760029d3c4d874c1c4fb754eff7f58cd",
+  "marketdata/analytics/research_indicators.py": "ca5f52b71a422bf26a8f2fdd6fd6cb8262db95f21adcab78b7706e7d0563d3a1",
+  "marketdata/analytics/scope_policy.py": "df492f3d24157f70aaed766acafcf73c55c37ef15742d5675a2e14f9ab3a5fb3",
+  "marketdata/analytics/semantic_accounts.py": "69ca4a929c341349babbe4ecfcd786960aed619243de9dd74b91f9359c1541a0",
+  "marketdata/analytics/statement_basis.py": "c2e89356f9a8d091281357f1ab02049bd97cc6ee10794c49034932467151d6d7",
+  "marketdata/analytics/statements.py": "59b0756088f0a03c33871e97936d29edb2b990ed6aa419ce6b363f8c539f7404",
+  "marketdata/api.py": "970debc0dab80627f1c4c9e46975bbca1c014f630cb7f170deafff75ff5ce3e0",
+  "marketdata/cadeia_base/__init__.py": "ddcf8c5f26bc6afe3df49e3280dc8c960c5046327dced626526abf214d753668",
+  "marketdata/cadeia_base/base.py": "d66a4c4c69ee136f85be57c2c36664ac6febed8b1c11f1de854ba5cc1d8ff687",
+  "marketdata/cadeia_base/camadas.py": "f225c240e364a2514a949960fafe340c7652de84c36d26f0847bb60ff9751780",
+  "marketdata/cadeia_base/capitalizacao.py": "a787e9af21d084d1b4514078a9a3a508ba6490dd179e4ee65b411e8028b7cbde",
+  "marketdata/cadeia_base/celulas_painel.py": "2ed3dd003d82f9a52e32b5aa9503b5ff90cdf613f5af7469b0fc8c3193ef8483",
+  "marketdata/cadeia_base/comum.py": "c37bce1cba25bf7153af2dbeace18064a518fdc4050f4c0cce6704ba6abbca56",
+  "marketdata/cadeia_base/copiar.py": "d55d62e12beb0bec94490879c2d66a9fe8f1cce4283189054ecb7de7399e3854",
+  "marketdata/cadeia_base/decisoes.py": "b842a29c30888cf6f35ddb809eb761ff766c2d2109305a04cb2dd8e454d09fb0",
+  "marketdata/cadeia_base/formacao.py": "b3bbbb16c2e00f3c568ef3efc9c9f0ac208905a35216c998275086adee23ae25",
+  "marketdata/cadeia_base/insumos.py": "b5b43b889d036f133bcac874855f920f749b5a43ad4fc7947f65d68757454dd8",
+  "marketdata/cadeia_base/mapa_colunas.py": "f8c8090f651c8a7218a5ffcefb1f0749ee5df122af5a2384d21c24cb1b56a7db",
+  "marketdata/cadeia_base/mercado.py": "c0aaabca10997fcb4630574652f9e4120b1fad9af79ec7168e18d7481754dcc6",
+  "marketdata/cadeia_base/recalcular_marcas.py": "61c6dd5ebada2dc691dd886600b4c5fb6450d71ec39ceb196f282e779c1e2b03",
+  "marketdata/cadeia_base/retornos.py": "818ea8ba81c50fee759c1c1c81a410583a1497d03e94227e2f26ecae7f7f97d2",
+  "marketdata/cadeia_base/trava.py": "25d1d60481625fedb23dc5e9ea1be6222c306f5c6675db7ce0e52cb661bd7c4d",
+  "marketdata/config.py": "6694d1ad048613672c3790d964f28ba5750c2dca68841f444c1b66d1dff1d739",
+  "marketdata/database/duckdb.py": "4a5699312d9854d892f47d38b8a1fd1344f5c6467837ec8d278856e83c202c96",
+  "marketdata/database/views.py": "80346a4fb001691bb162c9846d15c6f432eb236df580508fde8dd81490e9e131",
+  "marketdata/fundamentals/__init__.py": "eb91c98920d74ea61d8c48997e6e238dd12313730b3016a7de5261e512c80dde",
+  "marketdata/fundamentals/catalog.py": "004cfc5c968ef3ca8a652e5c4136c8153803fb8fe6f4bea46b8efa1d1a112740",
+  "marketdata/fundamentals/columns.py": "74d156ab28867c81506382529015a95cf45dfc2ac60f43d0dbd8d97720850276",
+  "marketdata/fundamentals/derived.py": "c5b70c0c46a6304c042ddccfcde07b7a733b8829c1b46339b1d0365fd73a79af",
+  "marketdata/fundamentals/instruments.py": "5570e89a81609e04560f299abab74e91c442867b0c68dcdfbde76a0691d3108a",
+  "marketdata/fundamentals/reader.py": "c5b1139c779d39a9ef294d529888debdca1b342842d6cdc673645d072ca521ee",
+  "marketdata/fundamentals/release.py": "672a13cb89b4ee785c941672f655d5f252262b6391daaac191393772537cfe4c",
+  "marketdata/live/__init__.py": "29567d2d32edba223965a5559914ee3ff4bdb28c47998f54ea068046008aad56",
+  "marketdata/live/accumulated.py": "ef6bfd14ce986175a270eba631bdd207336e6267268c860b84b5e7e228732be9",
+  "marketdata/live/atribuicao.py": "f737112e268eb915e4e3b16909a0b5184229f50d3bf58027a4b2e6347627a1b9",
+  "marketdata/live/base.py": "2732d2ee7923a7a9c1249c91ece916f09ad513651f0ece347c90c0cc43dbbc50",
+  "marketdata/live/breaks.py": "c2bafe8c98f878ccd5b1c604553338e6ee43b02ea15e59879e23a5633a8c2349",
+  "marketdata/live/capitalizacao.py": "97402ec7f971193114c56b2d29945476aac1266ce20b3e4d69de05bf5fd76bb6",
+  "marketdata/live/companies.py": "83300ff17d323ea839605d9bd14840873f5cb96a89ac07633c7cc4ab62aaf28d",
+  "marketdata/live/concession.py": "6b939f3d303eda6570730f2c6188972f2cd02adcdfc169bc4eb9e21432c86d65",
+  "marketdata/live/conferencia.py": "68b33649390b125bc8f388364fc8d0f548a948b0c8e884f9aec8695f17f8b619",
+  "marketdata/live/curation.py": "a1bb82733088983f0b70bacd04861b64c31b8fa9a357dfc39654c6c1130a8219",
+  "marketdata/live/download.py": "f2c90bf4733927b284600824d02394325b4fcd7204242d7cdb23369ba457782a",
+  "marketdata/live/ebitda_coleta/__init__.py": "42a04f998c2ef9b0386c68f6cdcdd88ca650a0c2bae9143572dcc5eefc568d42",
+  "marketdata/live/ebitda_coleta/medicao.py": "063fb9eef90d390e09feeac4b068019a7561fadf2395943a03a57a2d8331e02f",
+  "marketdata/live/ebitda_coleta/ponderacao.py": "ac87495f3d2fe7c591b775708511254237584adf789ac66b8b267529936f4f6f",
+  "marketdata/live/ebitda_coleta/rotulos.py": "bc26c19de49e9f5f43b0dafebecbaac00c238f802a5ca868609d13db8f179f78",
+  "marketdata/live/ebitda_divulgado.py": "fce3c830e323d5989bb188c5373bf4e1f1b85826dfc27e962721155b3194d7df",
+  "marketdata/live/incremental.py": "7cd507b1213ff293584d2183ddbe6d23728ee569e2939094b9025b81ac30c411",
+  "marketdata/live/ingest.py": "a272b7fa464be9cf256b0e6b33b95a4eb9d618ef456808ef74bc0602bcd1ceac",
+  "marketdata/live/liquidez_classe.py": "543119b9ea32bacf356762a5d842fddbaa26b4491104bf11ef803ab1d62257f2",
+  "marketdata/live/market.py": "381141d99860b18f291a3de6ea2f1fbb20aa4f6bb02ba9d5da0be56c3996c4b2",
+  "marketdata/live/market_sources.py": "a60d9dcb557f43ad81379e88a4464b69508355fdc7d8f5ca8fe70f870396c83b",
+  "marketdata/live/mercado_estendido.py": "c8225a88cc8b332a4f29b4ff6ea9ae80392cd661b251eddb631a287eaf2352fa",
+  "marketdata/live/next_document.py": "698ea971d1d6cf50eb3b862f15790568c7ebd70bc7e5cd195ecaaf22e2fd1f28",
+  "marketdata/live/release.py": "b7501b7ea675797fdabd12108165e06d48f00d11eee13385c8e2d21f9785ba52",
+  "marketdata/live/rules.py": "70132f77a656fdeaeb1c2306070b98f446c1c46593dcb929297ca4a360510d5c",
+  "marketdata/live/series_canonicas.py": "08a567dcdefc0ea664ce03502e219a32a744947957af364646ef30032af76ac8",
+  "marketdata/live/superseded.py": "639599a6cb007fc2503847f542a4c4c22bc5364305a9798017273c25f0f91564",
+  "marketdata/live/symbols.py": "0f7599d6540aa7e86dc521595aee0b26036bb6fc6d5b9d9f2ea8bdab14c346e8",
+  "marketdata/live/tables.py": "4c662ff3a500d2f82e263901f088517f23c5d0254143c396f670b2edcad4fd19",
+  "marketdata/live/update.py": "cc0f9fdf421e3b4329dba5f96c86d0e1f7cb2629ea083ddf25ce367494ce548e",
+  "marketdata/live/versao.py": "e508d4d08b0cde2783bb38744bbacb37d9b3de076ebf350bd9f12e2ac70f8177",
+  "marketdata/live/versao1.py": "ce08878a9a683fe61f914f473af86e9a69d3c9a14c22309f08d5132b46c9fde9",
+  "marketdata/live/versions.py": "6589d4b163fa8741a3b06461ba9e7487fec79eafb4f684ff1872575b487dc653",
+  "marketdata/live/vintage.py": "a7a3a35b3821da5ac21f007c126bc434a60758cb632cb8fac5496629af95ffd9",
+  "marketdata/live/zero_comparativo.py": "9e0306b4eb536d49094cb4e6391b8c1d11704999ef71be1f5825faff82e7e0dd",
+  "marketdata/pipeline/bronze.py": "57532c089d335233e27c56a1715454d84c1c7bf7512bf7e669a08d51215e5e3c",
+  "marketdata/pipeline/gold.py": "4767697c99ab6efece4e4ec17ed13eee65527c028da1fc2de1b1e172fa807a05",
+  "marketdata/pipeline/runner.py": "eb4856392dd3fb1655416fd1b1c5ff599d0c9590a25c66684db316733a20d516",
+  "marketdata/pipeline/silver.py": "0a9493c3cc32969437c55f551ccb0ab69e751b78fc5feb356f4cb3c6d32f4f31",
+  "marketdata/services/__init__.py": "762764fa5bcc226d28593a150eba985eb2e7246875fede4a26782455124e8d36",
+  "marketdata/services/accepted_quarters.py": "b4eacf3dbf1ed2e1a874c7fced3e8218eb600a215ae70cc817cc0bde15df2b61",
+  "marketdata/services/accounting_controls.py": "79f53450e1ed2a3538e94dd1b5cd0044bc67756bcbf29a8a15b0f055854a52c3",
+  "marketdata/services/accounting_treatment.py": "a5a5b78598466e6eea79d2842a16be0edeb8072b1c164502de6d982e533220ae",
+  "marketdata/services/advanced_research.py": "bdfffb79826511b7099148233f8b23cffc72acb72855031e6f190f6001cff2d7",
+  "marketdata/services/analytical_contract.py": "74180ef2913f354ad3dbef5599c1570893f461a6ecc54e36c6525e495e491b67",
+  "marketdata/services/analytical_export.py": "6246abc2b74ead053cc4b1963cfab02c412357630e249536e69081ab464e6e42",
+  "marketdata/services/b3_total_return.py": "b3d90782b2c56ceb5539b981a6dd22e2a8450650cd239bfdc444d84a71377687",
+  "marketdata/services/bounded_pool.py": "fb716c69519d2d0d89b1184bac3b195fe22ad9272b53e8c590a805143a5e8349",
+  "marketdata/services/company_service.py": "546be2df49bc50824e261dc075df8357d67fea0577305b72344a031fe62654f7",
+  "marketdata/services/derived_regeneration.py": "c7c6bbed7c7679f82555568b2622f97aed151beb446e9921a2d6a21d800dff4b",
+  "marketdata/services/documentary_accounts.py": "3c91c9e8cb35c354f89d92e1593775cfe31a6c2bc4cd30b4ced6face2b5d7e54",
+  "marketdata/services/documentary_metadata.py": "42f0edc0fd3beb41fe245695298fbec18d8c17429ed2b63d3cce8c5ddf379954",
+  "marketdata/services/dre_route.py": "478103b5acd597f6fa5da375ffdaaf4ff81207baba199b59f96929f05cc3d230",
+  "marketdata/services/estimation_preparation.py": "b49f0e9e642277dea7459e8afda0411a3c9ac65d0649dabd2fede4e9fbadf882",
+  "marketdata/services/export_service.py": "45367d48ab53733f836d622e95dbdaf99c5ee2c4719fce7d660fd798e73c8aef",
+  "marketdata/services/extraction_service.py": "7b4fdec6742fe0444c46fd52e3e934cf9c960a9620aeddbccc107eef8908d436",
+  "marketdata/services/financial_service.py": "3e33fc49869f4e15b0be995fd016346c566a9be568a0cbb7dc75ff88b4889907",
+  "marketdata/services/formation_panel.py": "ceb184c6e4fd86d07f0bf3eae42c4be3ed2fddb187a6d87e47307ebf2988618e",
+  "marketdata/services/fundamental_continuity.py": "f0b58fa9b81f06bba1f3679c312677fe7ae9a732654b167c1d0aee69dedac55d",
+  "marketdata/services/gap_diagnostics.py": "9f69fd63d2d50923ac624b845d6c9259b54595705656473406806f9161325296",
+  "marketdata/services/historical_identity.py": "2a6b851a3cdbafebb85db76ce6f04edae3b088f78c7a71b568885040e60f5195",
+  "marketdata/services/instrument_candidates.py": "d0c28a88fe2135ec4760c3a91ba18295320d06eca1371764a39b3425ff91c30a",
+  "marketdata/services/job_runner.py": "ee3599ae48968777b8a8889e69a0e92fa6ee089d8c4574b16c9b41760d474634",
+  "marketdata/services/liquidity.py": "9a67d50a60f4b952cba6af614d2d67d8aed214079e89f470b3d1a9b1534396f9",
+  "marketdata/services/market_service.py": "e50e7e2d2368cec93e213bb4d49c151622258ce2f9d8cdd7674774b81fdd328c",
+  "marketdata/services/market_signals.py": "5319254c248c87cdc57f4ca2ca545c00fcc2f7492fe560271f0e501f7a981ad0",
+  "marketdata/services/panel_delivery.py": "59997aebbcfa21d79cdc41acb08b4505fb97d486431659ba5bcd0c2511fd4f64",
+  "marketdata/services/panel_growth.py": "aa2f823aa6b065e9849568e4329f150b041c81a295e5f01367682d389751ffa8",
+  "marketdata/services/panel_release.py": "92d97a8d108d620b7513baf5e4b80fee2c35f23ac1820de2ce7f1d1d7fe0a62c",
+  "marketdata/services/preparation/__init__.py": "6a84ad670dfc458897273adc31b0b9934a61974c52c41e4fe886bc42e3933948",
+  "marketdata/services/preparation/common.py": "21bbfc06eca01fe91aa2af8088388ba58f01012b310a2fc6ad605a2f7e665d2d",
+  "marketdata/services/preparation/dictionary.py": "77f884b7f2572d86b3667b3aa51d327eef84f9e6807746aab79ca18d92ff00a3",
+  "marketdata/services/preparation/frame.py": "7a348772936950d7000f05a7eb287342f264fe8c3737060345c487849aba35ad",
+  "marketdata/services/preparation/panel_inputs.py": "0d9e0413e3ca75e20b658c12e7a9d2269146bdf276c9d8f2d02ac6015f1f8874",
+  "marketdata/services/preparation/scenarios.py": "b8def2f65e63cd9fa6b393f526d4b966b389679888f49ad658280875f091f4bd",
+  "marketdata/services/preparation/tables.py": "ba617b7799b4ebf417b0fede23c338526ec3a6a8c99cf6a33ce3b7ef1a206084",
+  "marketdata/services/preparation/winsor.py": "301202f380c60ff04e5ec12145b889d83b705219ad7cc47c52537c57559ae512",
+  "marketdata/services/profit_identity.py": "9f73d1228322debcc44ba6658e75890de1badbf2f064976474b57538b848ed3f",
+  "marketdata/services/quality_flags.py": "6179ff935bb4bb206e66448b0ac4c2d82f0533a0750e53062dd575d377a3d0aa",
+  "marketdata/services/quarterly_research.py": "4cda863ffeed7d67170f863b178756245031ece127c49ce0707e8320cde28112",
+  "marketdata/services/reference_service.py": "6dc6491b8659bb42a037299cd6e5eddf68b2c926dc40e200ded127c1c7046dd0",
+  "marketdata/services/reported_fundamentals.py": "319c30c2fa595dbbb24bb024be48c4f506d9fd21a57fbc7e3907b318bda51660",
+  "marketdata/services/research_conventions.py": "1f0bd5a7ac1075345f31915fbe9462e231fca251461f52c4bd6ac2d813fe7a76",
+  "marketdata/services/research_preparation.py": "839ef9f772987437d66f2963665b294b160219fb9b60ff53b079c05ce98d2fa0",
+  "marketdata/services/return_crosscheck.py": "02ca4753a9f26bb89ab07e5003e8a44e032062cb3f4365d5d12389fa4e273da6",
+  "marketdata/services/return_rules.py": "45e108db6c2baa079abee485abec0e98173412516983ee37cd89e49146a58c54",
+  "marketdata/services/sector_history.py": "32da86e41b76f361a21a6d40a575886dfb85a39eb74ae1891d6a7f83d3b84630",
+  "marketdata/services/update_service.py": "ca608c3edf1606b5dd35803fe8702d5520a6350edac310df13e7c94a75a95e60",
+  "marketdata/services/vehicle_stock.py": "7e6e540647b886eef1a4267c5c822678959414e1850368fc0811bd6631a4a593",
+  "marketdata/services/version_in_force.py": "7de7a22ea9fa732a9ec008ec1a9a9abf0ac04c480450772ee2538eafa5dda693",
+  "marketdata/sources/b3/corporate_actions.py": "e6ee760d8f6a31e59c92b6fc902f07370d1988f42ef6bb364481d0d2afbe1708",
+  "marketdata/sources/b3/cotahist.py": "9c49f68e0b84ba76db241b1f6150085536f7221cf437ffc9df9edc9683b8dc59",
+  "marketdata/sources/b3/downloader.py": "9337a793b0ed2f410659129cec866af39fd3a37cfe7bdb8ab298b2a82e941219",
+  "marketdata/sources/b3/listed_companies.py": "3e2ece13daedcd11bec91b518a6ffe8f71d72627bae0aa408c00f206f5407c51",
+  "marketdata/sources/base.py": "2fef57358012d81b0e3c91e17068121153619eb7949fcee28af4d7670846ae80",
+  "marketdata/sources/cvm/downloader.py": "b20bc3525ccc5482c593cd95daa9c54db4dd75def5e930b5f7b28583e3d571f9",
+  "marketdata/sources/cvm/parser_cad.py": "61ab46fb7858775078eda5d44ee8977821802c9e2cd85bc7735093aadaccf017",
+  "marketdata/sources/cvm/parser_fca.py": "6c3957e1aa6b2bfe362a7461ca6269696c01941bf980ae0f3a6c8fa4c903ea47",
+  "marketdata/sources/cvm/parser_shares.py": "990d30b0f3cd49d18c17b3e821471ccf291fa2331cc209d64ef1d2438c586503",
+  "marketdata/sources/cvm/parser_statements.py": "cb97dd15fbabd3404c4c54c4fe4635fa4b495d000a89f258ce9cf5cb8e8f238e",
+  "marketdata/sources/cvm/rad_versions.py": "422499754778a169022045845173efe2c3c2a9ba69f6b549d2d7c35cd7a1696c",
+  "marketdata/sources/cvm/validation.py": "d4baf6461e9ecaf9c02011819183ac7e57d6ec8a384e32368379b4271b7fe3f2",
+  "marketdata/sources/cvm/version_selection.py": "980ea8af09556e4244cd2512141ea147ac096b5d45c299e626c880cbb9f78a30",
+  "marketdata/sources/snapshot_http.py": "0b98c27f4bbe70f8ed8ee3f797695461e10237e47978b5731ac2d0d5bcc54dca",
+  "marketdata/sources/yahoo.py": "53582aeff50b478705409bcfa153e3e797414db37c2a2256c56ceb63b666c48f",
+  "marketdata/utils/code_identity.py": "a09b0166bdebf997ad54c7d18bdcf94d0e7572c684106015a4f1778883df6f7a",
+  "marketdata/utils/config_files.py": "ac9c79d27a29ae5e3acc0e44c75ed9655df7c7fc78380390f59ab08082489887",
+  "marketdata/utils/dates.py": "78c8acabe1b584387a6552f187b940fe3872d59403103f9b852341bc7cdd0580",
+  "marketdata/utils/duckdb_results.py": "8f3f476865c04fa116115c03cdbeca3de5d13f29393f14a3ac0debdc99363011",
+  "marketdata/utils/files.py": "f0112fe9cb5c51edbbb97bb089741e24dac00c804093b5b4ad0e69df5e258673",
+  "marketdata/utils/identifiers.py": "de1e7f29c29b2483d246d824b4463da85cc980fa0ef1eeb11f9bc6d7e0a839c6",
+  "marketdata/utils/insumos.py": "81b90dfcb9e0f3e52d33eb9355b9c957366a05c3fc9dfb548001f6cd93604ddd",
+  "marketdata/utils/memory_watchdog.py": "3e74bccfcfc9a6bb427aecb160b70ad4620660a90f0afa5b3d59e5680dcab30b",
+  "marketdata/utils/paths.py": "9722819bdc61be101406b1629894a18be84d85b8dd0388fe4c95e4dd579a59b2",
+  "marketdata/utils/portavel.py": "a2e28d5e393d8f8762e8a4912c696b4b347312e34817290bb5720e9ccba39e3c",
+  "marketdata/validation/delivery_lock.py": "0b7b0bdc5acb06713f16042a23d2fe7b90e63c10d727be9810b1c2ecd2ad3de7",
+  "marketdata/validation/prices.py": "7d790c5f9af3709904c004ef7e9a50ec6f8ef8ea356685cfba6f6ff3bd0d2d46",
+  "marketdata/validation/research_gate.py": "957ea13a5915077b417009b23c1dca4e064dfed4366bc08b816b23031bbaa236",
+  "marketdata/validation/stress_controls.py": "da3d73ab8a08aa6de20e0401ccc3ed913a6df52731a4f38145bb7e6fed300b84",
+  "marketdata/validation/yahoo_quality.py": "c9773be9eac59f1ab0a343c979d75c67c05bdfb4a99ef5476e4c5d6b20ac6a6e"
+ },
+ "corte_das_series": "2026-10-01",
+ "fim": "2026-11-25",
+ "fontes": {
+  "formacao": {
+   "arquivo": "versionado/audits/formacao_v17_20261030/formacao_v17.json",
+   "sha256": "c6b896fc130442347b9f5ef84a3c1810c0de0a7c6c9f045964c43e33c6ce20ed"
+  },
+  "cotahist COTAHIST_VISTA_2010.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2010.parquet",
+   "sha256": "2c92c6db0f16323ef4e99533d360c5d3d0778495e51c21d7f83ee12d1698aaa3"
+  },
+  "cotahist COTAHIST_VISTA_2011.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2011.parquet",
+   "sha256": "74d13c2a0148ac8251f76977d34521d9c1e32a76319283c164cfb1d2c9d59e9f"
+  },
+  "cotahist COTAHIST_VISTA_2012.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2012.parquet",
+   "sha256": "19104b02aca1b861a891416255a1443030f8e0b6cfdea3f70f9e2e96617ccaeb"
+  },
+  "cotahist COTAHIST_VISTA_2013.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2013.parquet",
+   "sha256": "0fd3bb8f589c9fecadcc4025895f899abb8573c7fcc031c99dfb19072f74f851"
+  },
+  "cotahist COTAHIST_VISTA_2014.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2014.parquet",
+   "sha256": "884ad56e427263d3cf1cdfaaa63b5071d86d2dfbe9db299f93a121b4ba8819a0"
+  },
+  "cotahist COTAHIST_VISTA_2015.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2015.parquet",
+   "sha256": "a18965e23a590dd3fccc3e7afa513ac975a073b720d915639c3c92d9e0e1815a"
+  },
+  "cotahist COTAHIST_VISTA_2016.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2016.parquet",
+   "sha256": "ea2ef86c96502919335cfd41927b6f0831808443c290049b3a6056c0edc4112a"
+  },
+  "cotahist COTAHIST_VISTA_2017.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2017.parquet",
+   "sha256": "7612472346b6dd23958ded85e5c7c059a4d5418e78a004071f299fbc002363ad"
+  },
+  "cotahist COTAHIST_VISTA_2018.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2018.parquet",
+   "sha256": "7aedbed4e5efacf151a624865e0786d91b0d0de253146a1bc74ab3d890d3391c"
+  },
+  "cotahist COTAHIST_VISTA_2019.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2019.parquet",
+   "sha256": "83c61669898006589d354736a626feb2c3ddea2e1b39676b28ae0336bf73329a"
+  },
+  "cotahist COTAHIST_VISTA_2020.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2020.parquet",
+   "sha256": "12e6680939db35d755f14417270de8cf99a613dd3f01c9e14662fdf3e76b56b0"
+  },
+  "cotahist COTAHIST_VISTA_2021.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2021.parquet",
+   "sha256": "4b97c84a840ea528b5bbdc5721c6424dbda30c024ea08aa2a719e41dc216ab40"
+  },
+  "cotahist COTAHIST_VISTA_2022.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2022.parquet",
+   "sha256": "c9af851197324b78686c62469b3a4c1267c84291307e8cc973461b53fc20a5d8"
+  },
+  "cotahist COTAHIST_VISTA_2023.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2023.parquet",
+   "sha256": "669920b2ea604cad8e52c647b9c5587332fc6c6c16be47dfa62ee591e3a08052"
+  },
+  "cotahist COTAHIST_VISTA_2024.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2024.parquet",
+   "sha256": "feb0a6e4917d7dba0b2a7cd10e78b6910129ca1298fc1ef9ba5d289812d9c61f"
+  },
+  "cotahist COTAHIST_VISTA_2025.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2025.parquet",
+   "sha256": "204005ea3774dbf52841d70f43c3ad2bfebcd644b472286396fb360ea6a94d3c"
+  },
+  "cotahist COTAHIST_VISTA_2026.parquet": {
+   "arquivo": "data/research/cotahist_b3_20261126/vista/COTAHIST_VISTA_2026.parquet",
+   "sha256": "e15d7c91a335c614d9ce963e211398e60cb7e70e2e244656040e0483f7313c13"
+  },
+  "documentados": {
+   "arquivo": "versionado/live/eventos_documentados/eventos_documentados.csv",
+   "sha256": "96896334c0bf9476289214d7f1e45bb05be3c4df70b8d998107c0533a11a2f10"
+  },
+  "deslistagem": {
+   "arquivo": "versionado/live/deslistagem/registro_deslistagem.csv",
+   "sha256": "a55a9288a27e9d8953baf343e4cfe8ac5b508c88638e2071a19ec00c6dfc0be4"
+  },
+  "serie serie_b3_v15_20261024/serie_b3_20261002/series_b3.parquet": {
+   "arquivo": "data/research/serie_b3_v15_20261024/serie_b3_20261002/series_b3.parquet",
+   "sha256": "c5b73b245f629125eeff8d6e5b9a9f4901ae9a1f8883b5a94414de4600b5a773"
+  },
+  "serie serie_b3_recuperadas_20261003/series_b3.parquet": {
+   "arquivo": "data/research/serie_b3_recuperadas_20261003/series_b3.parquet",
+   "sha256": "2488527cb4c8b29664d064271ca8f23a2791977cb05d93cde75f3fe3c056860b"
+  },
+  "serie serie_b3_v15_20261024/serie_b3_v11_20261004/series_b3.parquet": {
+   "arquivo": "data/research/serie_b3_v15_20261024/serie_b3_v11_20261004/series_b3.parquet",
+   "sha256": "d33aef8b25d45df356b99ca3e013abea5c4eaa1d36e60f72334bb2b41d09e055"
+  },
+  "serie serie_b3_sucessoes_v11_20261004/series_b3.parquet": {
+   "arquivo": "versionado/insumos/formacao/series_b3/sucessoes_v11/series_b3.parquet",
+   "sha256": "e0afa6c9967e1ff88bd1b8836c641100f6eb72738499f143ffa93a2e6040b400"
+  },
+  "serie serie_b3_fictor_v11_20261004/series_b3.parquet": {
+   "arquivo": "versionado/insumos/formacao/series_b3/fictor_v11/series_b3.parquet",
+   "sha256": "8a689e1dab4e649755a09519d017fe8be6dc26d3ecdcc59928fe60384e732db5"
+  },
+  "serie serie_b3_smiles_v11_2_20261005/series_b3.parquet": {
+   "arquivo": "versionado/insumos/formacao/series_b3/smiles_v11_2/series_b3.parquet",
+   "sha256": "6c5d303cf93fe56d3446391645ec32542d130053f75e9bd3c22bc0dc635cc486"
+  },
+  "serie serie_b3_v15_20261024/serie_b3_v12_20261017/series_b3.parquet": {
+   "arquivo": "data/research/serie_b3_v15_20261024/serie_b3_v12_20261017/series_b3.parquet",
+   "sha256": "5d194a3738d50a05430419ab07af3053a6d1578ffb23bca11784df7dba704d24"
+  },
+  "serie serie_b3_v12_1_20261017/series_b3.parquet": {
+   "arquivo": "versionado/insumos/formacao/series_b3/v12_1/series_b3.parquet",
+   "sha256": "723e7e110661c902710760a186a581609f9dad363a706d7a4f859532861f449f"
+  },
+  "eventos_dinheiro eventos_b3_20261002": {
+   "arquivo": "versionado/research/eventos_b3_20261002/eventos_dinheiro.parquet",
+   "sha256": "fb1235f89602e4c5b853d20906efccd86105f6d02166bc0b4f4be584cb8a5801"
+  },
+  "eventos_dinheiro eventos_b3_v11_20261004": {
+   "arquivo": "versionado/research/eventos_b3_v11_20261004/eventos_dinheiro.parquet",
+   "sha256": "84a0f627ad5257e377f657166da60c072d922309395966fc05253c1b572de488"
+  },
+  "eventos_dinheiro eventos_b3_v12_20261017": {
+   "arquivo": "versionado/research/eventos_b3_v12_20261017/eventos_dinheiro.parquet",
+   "sha256": "415777050f5bb1b46257018ad61ee2d6a610254d8af385f087ec985ce689eb54"
+  },
+  "eventos_dinheiro eventos_b3_20261126": {
+   "arquivo": "versionado/research/eventos_b3_20261126/eventos_dinheiro.parquet",
+   "sha256": "7ee5527e32ce1cfb1aef2a78a88928c54d0ecd5aaf12169ed08d60d8c52d972b"
+  },
+  "eventos_acoes eventos_b3_20261002": {
+   "arquivo": "versionado/research/eventos_b3_20261002/eventos_acoes.parquet",
+   "sha256": "4523bd42ccd3f97b66ae8c7b473c37333b822aabca3e06b33319f08403999046"
+  },
+  "eventos_acoes eventos_b3_v11_20261004": {
+   "arquivo": "versionado/research/eventos_b3_v11_20261004/eventos_acoes.parquet",
+   "sha256": "c66b948ccb0020c4444494cd1002926864a01a0d1f181d12ec03a6761cdb3d56"
+  },
+  "eventos_acoes eventos_b3_v12_20261017": {
+   "arquivo": "versionado/research/eventos_b3_v12_20261017/eventos_acoes.parquet",
+   "sha256": "4b8ddc70e1930401851cd814c9e5dbff7f9c0b85d71183aa31a266a480513a22"
+  },
+  "eventos_acoes eventos_b3_20261126": {
+   "arquivo": "versionado/research/eventos_b3_20261126/eventos_acoes.parquet",
+   "sha256": "6529849dc196e00f2573fdbbf1627ddbdb99d01675fe1f34163dcb41852c39cc"
+  },
+  "parcelas": {
+   "arquivo": "versionado/live/parcelas_b3/parcelas_iguais.csv",
+   "sha256": "fda10a77c6b74585aef80acbd9ebd07e2bd2b0186879328e3342761755704cf9"
+  }
+ },
+ "saidas": {
+  "series_b3.parquet": {
+   "linhas": 1224917,
+   "sha256": "ad44c84fff4b668cf8ec378c1c1bc021261b2d13a433bf11f9cf1b8e2e3406e0"
+  },
+  "eventos_vinculados.parquet": {
+   "linhas": 11306,
+   "sha256": "cc02d56a1c9dcf1a4ebcb0d241fe689c56408bccaa0dcfe9ba8409d5c66c4e4d"
+  },
+  "quebras.csv": {
+   "linhas": 790,
+   "sha256": "572f5149e64c61df4afedf046b35d379918919dc7b6c103fa8e59ec8a6df89f6"
+  },
+  "quebras_que_mudam.csv": {
+   "linhas": 341,
+   "sha256": "4c9c1bafd7b38f0ca6104631eaf6a3be9b885fd423ee3e6ad14c57cec9a09a2c"
+  },
+  "dias_que_mudam.csv": {
+   "linhas": 8667,
+   "sha256": "09b4a703045d38c6559a37f2314340190a65f05735fdb41be4d086d4882a2948"
+  },
+  "fila_series.csv": {
+   "linhas": 195,
+   "sha256": "69aafe027a4f3e25abc3011219e904abd0fe0fca1325deb7a0d2e607d134c5f3"
+  }
+ }
+}
