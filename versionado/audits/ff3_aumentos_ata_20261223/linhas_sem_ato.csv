@@ -1,0 +1,85 @@
+company_id,ano_mes,razao,causa,efeito,protocolo_ipe,nota
+BR_CVM_000094,2013-07,1.021,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",,aprovado em 16/07/2013 com prazo de preferência
+BR_CVM_000094,2013-08,1.021,falta_ler,"há ato no mês, falta ler: a linha fica com a marca",391839 e 391847,homologação entregue em 27/08/2013
+BR_CVM_000094,2017-10,1.011,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",583141,"AGE de 20/10/2017 aprova a subscrição particular, a homologar depois do rateio"
+BR_CVM_000094,2018-10,1.012,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",640797,"AGE de 10/09/2018 aprova a subscrição particular, a homologar depois do rateio"
+BR_CVM_000701,2021-12,1.06,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",930041,aviso de conversão entregue em 03/01/2022
+BR_CVM_003980,2010-12,1.059,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",270958,"incorporações aprovadas em 30/12/2010, com as ações creditadas em 10/02/2011, data escrita no aviso"
+BR_CVM_006343,2013-10,1.028,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",398651,entregue em 01/11/2013
+BR_CVM_007595,2020-10,1.025,falta_ler,"há ato no mês, falta ler: a linha fica com a marca",774342,aviso de conversão entregue em 07/07/2020
+BR_CVM_008087,2016-03,1.024,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",508881,cancelamento e bonificação de 29/03/2016; o novo total foi aprovado e entregue em 04/04/2016
+BR_CVM_008656,2019-07,1.072,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",703351,entregue em 02/08/2019
+BR_CVM_009393,2019-08,1.012,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",709430,entregue em 04/09/2019
+BR_CVM_009415,2014-04,1.132,falta_ler,"há ato no mês, falta ler: a linha fica com a marca",422744 e 422749,entregues em 30/04/2014
+BR_CVM_009989,2014-03,1.226,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",414886,"subscrição em rodadas de sobras desde 03/2014; total homologado na ata de 02/12/2014 (IPE 447931), já curada"
+BR_CVM_009989,2014-04,1.226,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",414886,"subscrição em rodadas de sobras desde 03/2014; total homologado na ata de 02/12/2014 (IPE 447931), já curada"
+BR_CVM_009989,2014-05,1.226,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",414886,"subscrição em rodadas de sobras desde 03/2014; total homologado na ata de 02/12/2014 (IPE 447931), já curada"
+BR_CVM_009989,2014-06,1.226,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",414886,"subscrição em rodadas de sobras desde 03/2014; total homologado na ata de 02/12/2014 (IPE 447931), já curada"
+BR_CVM_009989,2014-07,1.226,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",414886,"subscrição em rodadas de sobras desde 03/2014; total homologado na ata de 02/12/2014 (IPE 447931), já curada"
+BR_CVM_009989,2014-08,1.226,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",414886,"subscrição em rodadas de sobras desde 03/2014; total homologado na ata de 02/12/2014 (IPE 447931), já curada"
+BR_CVM_009989,2014-09,1.226,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",414886,"subscrição em rodadas de sobras desde 03/2014; total homologado na ata de 02/12/2014 (IPE 447931), já curada"
+BR_CVM_009989,2014-10,1.226,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",414886,"subscrição em rodadas de sobras desde 03/2014; total homologado na ata de 02/12/2014 (IPE 447931), já curada"
+BR_CVM_009989,2014-11,1.226,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",414886,"subscrição em rodadas de sobras desde 03/2014; total homologado na ata de 02/12/2014 (IPE 447931), já curada"
+BR_CVM_010472,2020-07,1.089,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",783845,entregue em 11/08/2020
+BR_CVM_011207,2012-03,1.043,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa","326000, 335077 e 337852","aprovado em 03/2012, com preferência em 05/2012 e sobras depois"
+BR_CVM_011207,2012-04,1.043,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa","326000, 335077 e 337852","aprovado em 03/2012, com preferência em 05/2012 e sobras depois"
+BR_CVM_011207,2012-05,1.041,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa","326000, 335077 e 337852","aprovado em 03/2012, com preferência em 05/2012 e sobras depois"
+BR_CVM_011207,2012-06,1.036,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa","326000, 335077 e 337852","aprovado em 03/2012, com preferência em 05/2012 e sobras depois"
+BR_CVM_011231,2011-04,1.012,outra,caso particular,287681,"bonificação de 2,2% da AGE de 29/04/2011; é evento proporcional e entra pela data ex"
+BR_CVM_011932,2018-01,1.015,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",595105,entregue em 02/02/2018
+BR_CVM_012653,2020-11,1.013,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",812093,ata da AGE entregue em 01/12/2020; o Fato Relevante de 26/11 não traz a quantidade
+BR_CVM_013412,2012-05,1.091,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",338216,segunda rodada de sobras em 18/05/2012
+BR_CVM_013412,2012-06,1.091,falta_ler,"há ato no mês, falta ler: a linha fica com a marca",341344,homologação entregue em 14/06/2012
+BR_CVM_013412,2012-07,1.091,falta_ler,"há ato no mês, falta ler: a linha fica com a marca",341344,homologação entregue em 14/06/2012
+BR_CVM_013471,2012-04,1.013,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",335682,entregue em 07/05/2012
+BR_CVM_015784,2010-08,1.132,falta_ler,"há ato no mês, falta ler: a linha fica com a marca",257673,AGE entregue em 25/08/2010; no mesmo dia saiu o aviso da preferência
+BR_CVM_016101,2022-07,1.01,sem_quantidade_no_ato,nenhum ato do mês prova a quantidade: a linha fica com a marca,,nenhum ato do aumento de 28/07/2022 no índice da CVM no mês
+BR_CVM_016306,2012-09,1.031,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",350111,aumento por subscrição privada anunciado em 05/09/2012
+BR_CVM_016632,2017-02,1.065,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",548795 e 552693,prazo de preferência e sobras até depois de 03/2017
+BR_CVM_016632,2017-03,1.065,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",548795 e 552693,prazo de preferência e sobras até depois de 03/2017
+BR_CVM_016632,2017-04,1.065,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",548795 e 552693,prazo de preferência e sobras até depois de 03/2017
+BR_CVM_017434,2016-04,1.056,sem_quantidade_no_ato,nenhum ato do mês prova a quantidade: a linha fica com a marca,513989,"a ata resume ""homologação aprovada"" e não escreve a quantidade; a proposta (512195) escreve 4.849.892, mas proposta não é ato"
+BR_CVM_017973,2012-11,1.104,ja_contado,a quantidade já está na linha: a linha está certa,352660,a AGE de 03/10/2012 já escreve o total que a linha usa
+BR_CVM_018309,2015-07,1.158,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",480698,homologação entregue em 10/08/2015
+BR_CVM_018597,2010-08,1.177,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",257262,prazo de preferência aberto em 18/08/2010
+BR_CVM_018597,2010-09,1.177,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",257262,prazo de preferência aberto em 18/08/2010
+BR_CVM_018597,2010-10,1.177,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",257262,prazo de preferência aberto em 18/08/2010
+BR_CVM_018597,2010-11,1.177,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",257262,prazo de preferência aberto em 18/08/2010
+BR_CVM_018597,2010-12,1.177,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",257262,prazo de preferência aberto em 18/08/2010
+BR_CVM_018597,2011-01,1.177,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",257262,prazo de preferência aberto em 18/08/2010
+BR_CVM_018597,2011-02,1.177,falta_ler,"há ato no mês, falta ler: a linha fica com a marca",276785,homologação entregue em 22/02/2011
+BR_CVM_019305,2017-04,1.145,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",553689,homologado em 12/06/2017
+BR_CVM_019445,2012-06,1.038,falta_ler,"há ato no mês, falta ler: a linha fica com a marca",339497,comunicado de conversão entregue em 31/05/2012; a linha de 07/2012 usa a ata de 23/07
+BR_CVM_019550,2020-06,1.063,outra,caso particular,771592,"a AGE de 26/06/2020 aprova e o estatuto já traz o total, mas o ITR de 30/06/2020 ainda traz 865.660 mil; sem preço de mercado"
+BR_CVM_019925,2011-07,1.03,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",299423,entregue em 01/08/2011
+BR_CVM_019992,2015-10,1.013,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",490951,estatuto entregue em 10/11/2015
+BR_CVM_020060,2018-06,1.024,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",632791,entregue em 12/07/2018
+BR_CVM_020060,2018-08,1.024,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",640071,entregue em 04/09/2018
+BR_CVM_020060,2019-08,1.018,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",709215,entregue em 03/09/2019
+BR_CVM_020060,2021-04,1.067,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",865875,entregue em 11/05/2021
+BR_CVM_020060,2022-09,1.039,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",1020418,entregue em 06/10/2022
+BR_CVM_020630,2011-02,1.05,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",277216,prazo de preferência aberto em 25/02/2011
+BR_CVM_020630,2011-03,1.05,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",277216,prazo de preferência aberto em 25/02/2011
+BR_CVM_020630,2011-04,1.05,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",277216,prazo de preferência aberto em 25/02/2011
+BR_CVM_020702,2013-02,1.175,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",368148,homologação entregue em 04/03/2013
+BR_CVM_020788,2013-01,1.033,ja_contado,a quantidade já está na linha: a linha está certa,361861,"o balanço de 31/12/2012 repete a quantidade da linha, já com a oferta"
+BR_CVM_020907,2011-04,1.129,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",291852,sobras em 04/2011; aumento concluído na reunião entregue em 17/05/2011
+BR_CVM_020931,2014-02,1.027,falta_ler,"há ato no mês, falta ler: a linha fica com a marca",411463,homologação entregue em 24/02/2014
+BR_CVM_021237,2012-07,1.133,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",345330,sobras encerradas em 23/07/2012; nenhuma homologação entregue no mês
+BR_CVM_021342,2012-10,1.046,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",354813,aprovado em 23/10/2012 com prazo de preferência
+BR_CVM_021440,2014-05,1.017,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",428361,entregue em 04/06/2014
+BR_CVM_021440,2017-11,1.106,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",588075,entregue em 01/12/2017
+BR_CVM_021881,2023-04,1.42,falta_ler,"há ato no mês, falta ler: a linha fica com a marca",1093560,"Fato Relevante da combinação de negócios, entregue em 28/04/2023"
+BR_CVM_022020,2011-12,1.012,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",315887,entregue em 02/01/2012
+BR_CVM_022187,2011-04,1.153,outra,caso particular,287977,"o comunicado de 29/04/2011 dá 4.714.690 ON, 0,6% acima da linha, a homologar em assembleia; os outros 11% são do fim de abril e o FRE de 06/05 ainda não os conta"
+BR_CVM_022187,2011-10,1.013,sem_quantidade_no_ato,nenhum ato do mês prova a quantidade: a linha fica com a marca,308126,"os atos do mês trazem parcelas soltas, sem o total da linha"
+BR_CVM_022187,2018-02,1.011,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",598636,entregue em 01/03/2018
+BR_CVM_022330,2012-01,1.014,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",318580 e 319220,aviso da preferência em 06/02/2012
+BR_CVM_022330,2012-02,1.014,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",319220,prazo de preferência
+BR_CVM_022330,2012-10,1.019,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",353934,AGE de 11/10/2012 aprova com prazo de preferência
+BR_CVM_022470,2011-05,1.243,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",,oferta com homologação só em 06/2011
+BR_CVM_023310,2019-03,1.014,falta_ler,"há ato no mês, falta ler: a linha fica com a marca",673448 e 674083,o protocolo entregue em 26/03/2019 traz o total; a ata da AGE falta ler
+BR_CVM_023426,2019-02,1.162,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",668252,"incorporações homologadas em 28/02/2019, ata entregue em 01/03/2019"
+BR_CVM_023426,2020-03,1.03,sem_quantidade_no_ato,nenhum ato do mês prova a quantidade: a linha fica com a marca,737361,aprovado em 13/02/2020 e concluído em 30/03/2020; nenhum ato da conclusão no mês
+BR_CVM_025160,2021-03,1.016,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",849629,entregue em 01/04/2021
+BR_CVM_025747,2021-11,1.102,falta_ler,"há ato no mês, falta ler: a linha fica com a marca",920535,AGE entregue em 26/11/2021
