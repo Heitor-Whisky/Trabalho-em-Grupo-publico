@@ -118,6 +118,8 @@ A primeira rodada da 2.25 usou uma declaração larga, por pastas ([config/ff3/i
 
 Desde a rodada definitiva de 15/12/2026, a declaração é arquivo a arquivo ([config/ff3/insumos_v2_25.csv](../../config/ff3/insumos_v2_25.csv)). Ela é a saída do `declarar` (18.941 arquivos com sha256 e bytes). A única exceção é a coleta do RAD, que entra como uma linha de pasta, porque o e02 confere a lista e o `trechos.csv` pelo [conferencia_coleta.json](../../versionado/insumos/ff3/rad_conferencia/conferencia_coleta.json). Uma rodada nova para na etapa `insumos` se faltar um arquivo ou se o sha256 dele mudar.
 
+Os CSV curados do checkout que a configuração cita (`CURADOS`, em `marketdata/ff3/config.py`) contam como declarados sem entrar nessa lista: o git guarda os bytes, e o `codigo_da_rodada.json` traz o sha256 de cada um, por etapa. A rodada que vai valer usa `cadeia` sem `--so-registrar`: ela para na primeira leitura de arquivo não declarado.
+
 ## Uso
 
 ```powershell
