@@ -1,0 +1,488 @@
+{
+ "2014": {
+  "zip": "fre_cia_aberta_2014.zip",
+  "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+  "versoes": [
+   [
+    1,
+    "38339",
+    "2014-05-28"
+   ],
+   [
+    2,
+    "46072",
+    "2015-04-22"
+   ],
+   [
+    3,
+    "46119",
+    "2015-04-24"
+   ]
+  ],
+  "direito": [
+   {
+    "CNPJ_Companhia": "84.693.183/0001-68",
+    "Data_Referencia": "2014-01-01",
+    "Versao": "3",
+    "ID_Documento": "46119",
+    "Nome_Companhia": "SCHULZ S.A.",
+    "Especie_Acao": "Ordinária",
+    "Classe_Acao_Preferencial": "",
+    "Percentual_Tag_Along": "0.000000",
+    "Direito_Dividendo": "Ações Ordinárias dão direito aos dividendos.",
+    "Direito_Voto": "Pleno",
+    "Conversibilidade": "N",
+    "Descricao_Voto_Restrito": "",
+    "Condicao_Conversibilidade_Efeito_Capital_Social": "",
+    "Direito_Reembolso_Capital": "N",
+    "Restricao_Circulacao": "N",
+    "Caracteristicas_Reembolso_Capital": "",
+    "Descricao_Restricao_Circulacao": "",
+    "Resgatavel": "",
+    "Hipotese_Resgate_Formula_Calculo": "",
+    "Condicao_Alteracao_Direitos": "Não Aplicável",
+    "Outras_Caracteristicas_Relevantes": "Não Aplicável"
+   },
+   {
+    "CNPJ_Companhia": "84.693.183/0001-68",
+    "Data_Referencia": "2014-01-01",
+    "Versao": "3",
+    "ID_Documento": "46119",
+    "Nome_Companhia": "SCHULZ S.A.",
+    "Especie_Acao": "Preferencial",
+    "Classe_Acao_Preferencial": "Preferencial Classe U",
+    "Percentual_Tag_Along": "0.000000",
+    "Direito_Dividendo": "Ações Preferenciais dão direito a recebimento de dividendos, 10% maior que o atribuído as Ações Ordinárias.",
+    "Direito_Voto": "Sem Direito",
+    "Conversibilidade": "N",
+    "Descricao_Voto_Restrito": "",
+    "Condicao_Conversibilidade_Efeito_Capital_Social": "",
+    "Direito_Reembolso_Capital": "S",
+    "Restricao_Circulacao": "N",
+    "Caracteristicas_Reembolso_Capital": "Prioridade no reembolso de capital sem prêmio, em caso de liquidação da sociedade.",
+    "Descricao_Restricao_Circulacao": "",
+    "Resgatavel": "",
+    "Hipotese_Resgate_Formula_Calculo": "",
+    "Condicao_Alteracao_Direitos": "Não aplicável",
+    "Outras_Caracteristicas_Relevantes": "Não aplicável"
+   }
+  ]
+ },
+ "2015": {
+  "zip": "fre_cia_aberta_2015.zip",
+  "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+  "versoes": [
+   [
+    1,
+    "47832",
+    "2015-05-28"
+   ],
+   [
+    2,
+    "50051",
+    "2015-08-14"
+   ],
+   [
+    3,
+    "53903",
+    "2016-03-08"
+   ],
+   [
+    4,
+    "54161",
+    "2016-03-18"
+   ],
+   [
+    5,
+    "55660",
+    "2016-05-06"
+   ]
+  ],
+  "direito": [
+   {
+    "CNPJ_Companhia": "84.693.183/0001-68",
+    "Data_Referencia": "2015-01-01",
+    "Versao": "5",
+    "ID_Documento": "55660",
+    "Nome_Companhia": "SCHULZ S.A.",
+    "Especie_Acao": "Ordinária",
+    "Classe_Acao_Preferencial": "",
+    "Percentual_Tag_Along": "0.000000",
+    "Direito_Dividendo": "Ações Ordinárias dão direito aos dividendos.",
+    "Direito_Voto": "Pleno",
+    "Conversibilidade": "N",
+    "Descricao_Voto_Restrito": "",
+    "Condicao_Conversibilidade_Efeito_Capital_Social": "",
+    "Direito_Reembolso_Capital": "N",
+    "Restricao_Circulacao": "N",
+    "Caracteristicas_Reembolso_Capital": "",
+    "Descricao_Restricao_Circulacao": "",
+    "Resgatavel": "",
+    "Hipotese_Resgate_Formula_Calculo": "",
+    "Condicao_Alteracao_Direitos": "Não Aplicável",
+    "Outras_Caracteristicas_Relevantes": "Não Aplicável"
+   },
+   {
+    "CNPJ_Companhia": "84.693.183/0001-68",
+    "Data_Referencia": "2015-01-01",
+    "Versao": "5",
+    "ID_Documento": "55660",
+    "Nome_Companhia": "SCHULZ S.A.",
+    "Especie_Acao": "Preferencial",
+    "Classe_Acao_Preferencial": "Preferencial Classe U",
+    "Percentual_Tag_Along": "0.000000",
+    "Direito_Dividendo": "Ações Preferenciais dão direito a recebimento de dividendos, 10% maior que o atribuído as Ações Ordinárias.",
+    "Direito_Voto": "Sem Direito",
+    "Conversibilidade": "N",
+    "Descricao_Voto_Restrito": "",
+    "Condicao_Conversibilidade_Efeito_Capital_Social": "",
+    "Direito_Reembolso_Capital": "S",
+    "Restricao_Circulacao": "N",
+    "Caracteristicas_Reembolso_Capital": "Prioridade no reembolso de capital sem prêmio, em caso de liquidação da sociedade.",
+    "Descricao_Restricao_Circulacao": "",
+    "Resgatavel": "",
+    "Hipotese_Resgate_Formula_Calculo": "",
+    "Condicao_Alteracao_Direitos": "Não aplicável",
+    "Outras_Caracteristicas_Relevantes": "Não aplicável"
+   }
+  ]
+ },
+ "2016": {
+  "zip": "fre_cia_aberta_2016.zip",
+  "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+  "versoes": [
+   [
+    1,
+    "57086",
+    "2016-05-31"
+   ],
+   [
+    2,
+    "57766",
+    "2016-06-20"
+   ],
+   [
+    3,
+    "64300",
+    "2017-04-19"
+   ],
+   [
+    4,
+    "64303",
+    "2017-04-19"
+   ],
+   [
+    5,
+    "64726",
+    "2017-05-05"
+   ]
+  ],
+  "direito": [
+   {
+    "CNPJ_Companhia": "84.693.183/0001-68",
+    "Data_Referencia": "2016-01-01",
+    "Versao": "5",
+    "ID_Documento": "64726",
+    "Nome_Companhia": "SCHULZ S.A.",
+    "Especie_Acao": "Ordinária",
+    "Classe_Acao_Preferencial": "",
+    "Percentual_Tag_Along": "0.000000",
+    "Direito_Dividendo": "Ações Ordinárias dão direito aos dividendos.",
+    "Direito_Voto": "Pleno",
+    "Conversibilidade": "N",
+    "Descricao_Voto_Restrito": "",
+    "Condicao_Conversibilidade_Efeito_Capital_Social": "",
+    "Direito_Reembolso_Capital": "N",
+    "Restricao_Circulacao": "N",
+    "Caracteristicas_Reembolso_Capital": "",
+    "Descricao_Restricao_Circulacao": "",
+    "Resgatavel": "",
+    "Hipotese_Resgate_Formula_Calculo": "",
+    "Condicao_Alteracao_Direitos": "Não Aplicável",
+    "Outras_Caracteristicas_Relevantes": "Não Aplicável"
+   },
+   {
+    "CNPJ_Companhia": "84.693.183/0001-68",
+    "Data_Referencia": "2016-01-01",
+    "Versao": "5",
+    "ID_Documento": "64726",
+    "Nome_Companhia": "SCHULZ S.A.",
+    "Especie_Acao": "Preferencial",
+    "Classe_Acao_Preferencial": "Preferencial Classe U",
+    "Percentual_Tag_Along": "0.000000",
+    "Direito_Dividendo": "Ações Preferenciais dão direito a recebimento de dividendos, 10% maior que o atribuído as Ações Ordinárias.",
+    "Direito_Voto": "Sem Direito",
+    "Conversibilidade": "N",
+    "Descricao_Voto_Restrito": "",
+    "Condicao_Conversibilidade_Efeito_Capital_Social": "",
+    "Direito_Reembolso_Capital": "S",
+    "Restricao_Circulacao": "N",
+    "Caracteristicas_Reembolso_Capital": "Prioridade no reembolso de capital sem prêmio, em caso de liquidação da sociedade.",
+    "Descricao_Restricao_Circulacao": "",
+    "Resgatavel": "",
+    "Hipotese_Resgate_Formula_Calculo": "",
+    "Condicao_Alteracao_Direitos": "Não aplicável",
+    "Outras_Caracteristicas_Relevantes": "Não aplicável"
+   }
+  ]
+ },
+ "2020": {
+  "zip": "fre_cia_aberta_2020.zip",
+  "sha256": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab",
+  "versoes": [
+   [
+    1,
+    "94489",
+    "2020-06-30"
+   ],
+   [
+    2,
+    "94568",
+    "2020-07-03"
+   ],
+   [
+    3,
+    "94604",
+    "2020-07-06"
+   ],
+   [
+    4,
+    "100898",
+    "2021-03-12"
+   ],
+   [
+    5,
+    "102887",
+    "2021-04-15"
+   ],
+   [
+    6,
+    "102937",
+    "2021-04-19"
+   ]
+  ],
+  "direito": [
+   {
+    "CNPJ_Companhia": "84.693.183/0001-68",
+    "Data_Referencia": "2020-01-01",
+    "Versao": "6",
+    "ID_Documento": "102937",
+    "Nome_Companhia": "SCHULZ S.A.",
+    "Especie_Acao": "Ordinária",
+    "Classe_Acao_Preferencial": "",
+    "Percentual_Tag_Along": "0.000000",
+    "Direito_Dividendo": "Ações Ordinárias dão direito aos dividendos.",
+    "Direito_Voto": "Pleno",
+    "Conversibilidade": "N",
+    "Descricao_Voto_Restrito": "",
+    "Condicao_Conversibilidade_Efeito_Capital_Social": "",
+    "Direito_Reembolso_Capital": "N",
+    "Restricao_Circulacao": "N",
+    "Caracteristicas_Reembolso_Capital": "",
+    "Descricao_Restricao_Circulacao": "",
+    "Resgatavel": "",
+    "Hipotese_Resgate_Formula_Calculo": "",
+    "Condicao_Alteracao_Direitos": "Não Aplicável",
+    "Outras_Caracteristicas_Relevantes": "Não Aplicável"
+   },
+   {
+    "CNPJ_Companhia": "84.693.183/0001-68",
+    "Data_Referencia": "2020-01-01",
+    "Versao": "6",
+    "ID_Documento": "102937",
+    "Nome_Companhia": "SCHULZ S.A.",
+    "Especie_Acao": "Preferencial",
+    "Classe_Acao_Preferencial": "Preferencial Classe U",
+    "Percentual_Tag_Along": "0.000000",
+    "Direito_Dividendo": "Ações Preferenciais dão direito a recebimento de dividendos, 10% maior que o atribuído as Ações Ordinárias.",
+    "Direito_Voto": "Sem Direito",
+    "Conversibilidade": "N",
+    "Descricao_Voto_Restrito": "",
+    "Condicao_Conversibilidade_Efeito_Capital_Social": "",
+    "Direito_Reembolso_Capital": "S",
+    "Restricao_Circulacao": "N",
+    "Caracteristicas_Reembolso_Capital": "Prioridade no reembolso de capital sem prêmio, em caso de liquidação da sociedade.",
+    "Descricao_Restricao_Circulacao": "",
+    "Resgatavel": "",
+    "Hipotese_Resgate_Formula_Calculo": "",
+    "Condicao_Alteracao_Direitos": "Não aplicável",
+    "Outras_Caracteristicas_Relevantes": "Não aplicável"
+   }
+  ]
+ },
+ "2021": {
+  "zip": "fre_cia_aberta_2021.zip",
+  "sha256": "882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd",
+  "versoes": [
+   [
+    1,
+    "104643",
+    "2021-05-20"
+   ],
+   [
+    2,
+    "106871",
+    "2021-07-30"
+   ],
+   [
+    3,
+    "108524",
+    "2021-09-09"
+   ],
+   [
+    4,
+    "113892",
+    "2022-04-22"
+   ],
+   [
+    5,
+    "113893",
+    "2022-04-22"
+   ]
+  ],
+  "direito": [
+   {
+    "CNPJ_Companhia": "84.693.183/0001-68",
+    "Data_Referencia": "2021-01-01",
+    "Versao": "5",
+    "ID_Documento": "113893",
+    "Nome_Companhia": "SCHULZ S.A.",
+    "Especie_Acao": "Ordinária",
+    "Classe_Acao_Preferencial": "",
+    "Percentual_Tag_Along": "0.000000",
+    "Direito_Dividendo": "Ações Ordinárias dão direito aos dividendos.",
+    "Direito_Voto": "Pleno",
+    "Conversibilidade": "N",
+    "Descricao_Voto_Restrito": "",
+    "Condicao_Conversibilidade_Efeito_Capital_Social": "",
+    "Direito_Reembolso_Capital": "N",
+    "Restricao_Circulacao": "N",
+    "Caracteristicas_Reembolso_Capital": "",
+    "Descricao_Restricao_Circulacao": "",
+    "Resgatavel": "",
+    "Hipotese_Resgate_Formula_Calculo": "",
+    "Condicao_Alteracao_Direitos": "Não Aplicável",
+    "Outras_Caracteristicas_Relevantes": "Não Aplicável"
+   },
+   {
+    "CNPJ_Companhia": "84.693.183/0001-68",
+    "Data_Referencia": "2021-01-01",
+    "Versao": "5",
+    "ID_Documento": "113893",
+    "Nome_Companhia": "SCHULZ S.A.",
+    "Especie_Acao": "Preferencial",
+    "Classe_Acao_Preferencial": "Preferencial Classe U",
+    "Percentual_Tag_Along": "0.000000",
+    "Direito_Dividendo": "Ações Preferenciais dão direito a recebimento de dividendos, 10% maior que o atribuído as Ações Ordinárias.",
+    "Direito_Voto": "Sem Direito",
+    "Conversibilidade": "N",
+    "Descricao_Voto_Restrito": "",
+    "Condicao_Conversibilidade_Efeito_Capital_Social": "",
+    "Direito_Reembolso_Capital": "S",
+    "Restricao_Circulacao": "N",
+    "Caracteristicas_Reembolso_Capital": "Prioridade no reembolso de capital sem prêmio, em caso de liquidação da sociedade.",
+    "Descricao_Restricao_Circulacao": "",
+    "Resgatavel": "",
+    "Hipotese_Resgate_Formula_Calculo": "",
+    "Condicao_Alteracao_Direitos": "Não aplicável",
+    "Outras_Caracteristicas_Relevantes": "Não aplicável"
+   }
+  ]
+ },
+ "2022": {
+  "zip": "fre_cia_aberta_2022.zip",
+  "sha256": "e62c11c6d4efb5677a9445c7298f50cfb8c3d841bd7eab747e31bc863ea73e2f",
+  "versoes": [
+   [
+    1,
+    "115905",
+    "2022-05-30"
+   ],
+   [
+    2,
+    "122370",
+    "2022-11-25"
+   ],
+   [
+    3,
+    "124814",
+    "2023-03-30"
+   ]
+  ],
+  "direito": [
+   {
+    "CNPJ_Companhia": "84.693.183/0001-68",
+    "Data_Referencia": "2022-01-01",
+    "Versao": "3",
+    "ID_Documento": "124814",
+    "Nome_Companhia": "SCHULZ S.A.",
+    "Especie_Acao": "Ordinária",
+    "Classe_Acao_Preferencial": "",
+    "Percentual_Tag_Along": "0.000000",
+    "Direito_Dividendo": "Ações Ordinárias dão direito aos dividendos.",
+    "Direito_Voto": "Pleno",
+    "Conversibilidade": "N",
+    "Descricao_Voto_Restrito": "",
+    "Condicao_Conversibilidade_Efeito_Capital_Social": "",
+    "Direito_Reembolso_Capital": "N",
+    "Restricao_Circulacao": "N",
+    "Caracteristicas_Reembolso_Capital": "",
+    "Descricao_Restricao_Circulacao": "",
+    "Resgatavel": "",
+    "Hipotese_Resgate_Formula_Calculo": "",
+    "Condicao_Alteracao_Direitos": "Não Aplicável",
+    "Outras_Caracteristicas_Relevantes": "Não Aplicável"
+   },
+   {
+    "CNPJ_Companhia": "84.693.183/0001-68",
+    "Data_Referencia": "2022-01-01",
+    "Versao": "3",
+    "ID_Documento": "124814",
+    "Nome_Companhia": "SCHULZ S.A.",
+    "Especie_Acao": "Preferencial",
+    "Classe_Acao_Preferencial": "Preferencial Classe U",
+    "Percentual_Tag_Along": "0.000000",
+    "Direito_Dividendo": "Ações Preferenciais dão direito a recebimento de dividendos, 10% maior que o atribuído as Ações Ordinárias.",
+    "Direito_Voto": "Sem Direito",
+    "Conversibilidade": "N",
+    "Descricao_Voto_Restrito": "",
+    "Condicao_Conversibilidade_Efeito_Capital_Social": "",
+    "Direito_Reembolso_Capital": "S",
+    "Restricao_Circulacao": "N",
+    "Caracteristicas_Reembolso_Capital": "Prioridade no reembolso de capital sem prêmio, em caso de liquidação da sociedade.",
+    "Descricao_Restricao_Circulacao": "",
+    "Resgatavel": "",
+    "Hipotese_Resgate_Formula_Calculo": "",
+    "Condicao_Alteracao_Direitos": "Não aplicável",
+    "Outras_Caracteristicas_Relevantes": "Não aplicável"
+   }
+  ]
+ },
+ "2023": {
+  "zip": "fre_cia_aberta_2023.zip",
+  "sha256": "82c9feee269a103363366fcfc09cac9b4b0e2c4a71cd77542914b204fd5438dd",
+  "versoes": [
+   [
+    1,
+    "127175",
+    "2023-05-24"
+   ],
+   [
+    2,
+    "128673",
+    "2023-06-29"
+   ],
+   [
+    3,
+    "134861",
+    "2024-03-19"
+   ],
+   [
+    4,
+    "135472",
+    "2024-04-03"
+   ]
+  ],
+  "direito": []
+ }
+}

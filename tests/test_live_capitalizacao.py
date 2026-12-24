@@ -2156,3 +2156,35 @@ def test_mes_novo_marca_so_a_linha_nova_e_guarda_a_congelada():
     out = cap.marcar_data_prova(tabela, datas, "correcao_mes_novo", depois_de="2026-09")
     assert out["erro_provado_data_prova"].to_list() == ["2026-12-01", "2026-11-05"]
     assert out["erro_provado_prova_posterior"].to_list() == [True, True]
+
+
+def test_a_classe_somada_pela_estrutura_entra_na_medida_da_liquidez_e_as_duas_viram_uma_decisao():
+    """Pesquisador, 24/12/2026, cartão "Aplicar, pelo preço da líquida" (auditoria do programa, achado D2): a linha em que a estrutura soma a classe mais
+    líquida (014664: a PN, que a FF3 deixa fora do conjunto) tinha uma classe só para a regra da liquidez, e a classe quase sem negócio valia pelo último
+    negócio isolado. A liquidez passa a ver a classe somada; a linha continua com uma decisão só, a da estrutura com a liquidez."""
+    linha = lambda cid, mes, fin="mensal", me=1320.0: dict(company_id=cid, ano_mes=mes, finalidade=fin, q_ON=100.0, q_PN=0.0, p_ON=12.0, p_PN=3.0,
+                                                           me_ON=1200.0, me_PN=0.0, classe_pn_fora_do_conjunto=40.0, me_documental=me)
+    t = pl.DataFrame([linha(CID, "2021-06", me=1200.0), linha(CID, "2021-06", "dezembro_formacao", 1200.0), linha(CID, "2021-07", me=1200.0),
+                      linha("BR_CVM_000002", "2021-06")])
+    decisao = lambda mes, fin="mensal", depois=1320.0, correcao=cap.CLASSE_SOMADA: {
+        "company_id": CID, "ano_mes": mes, "finalidade": fin, "@antes": 1200.0, "@depois": depois, "@correcao": correcao, "@documento": "FRE 1"}
+    fix_e = pl.DataFrame([decisao("2021-06"), decisao("2021-06", "dezembro_formacao"), decisao("2021-07", depois=None, correcao="estrutural:NA:classe_sem_preco")],
+                         schema=cap.BI_SCHEMA)
+    vista, somadas = cap._com_a_classe_somada(t, fix_e, {"regras": [SCHULZ | {"entrega": "2013-04-04"}], "pendentes": []})
+    assert somadas == {(CID, "2021-06")} and vista.columns == t.columns and vista.schema == t.schema
+    assert vista.select("q_PN", "me_PN", "me_documental").rows() == [(40.0, 120.0, 1320.0), (0.0, 0.0, 1200.0), (0.0, 0.0, 1200.0), (0.0, 0.0, 1320.0)]
+    assert cap._com_a_classe_somada(t, fix_e.clear(), {"regras": [SCHULZ], "pendentes": []})[1] == set()
+    # a liquidez decide a linha sobre o valor depois da estrutura (140 ações a 3,00): as duas viram uma decisão, com o antes da linha-base
+    fix_l = pl.DataFrame([{"company_id": CID, "ano_mes": "2021-06", "finalidade": "mensal", "@antes": 1320.0, "@depois": 420.0, "@correcao": "liquidez_classe",
+                           "@documento": "COTAHIST B3"},
+                          {"company_id": "BR_CVM_000002", "ano_mes": "2021-06", "finalidade": "mensal", "@antes": 1320.0, "@depois": 420.0,
+                           "@correcao": "liquidez_classe", "@documento": "COTAHIST B3"}], schema=cap.BI_SCHEMA)
+    decisoes, resto = cap._estrutura_e_liquidez(fix_e, fix_l, somadas)
+    assert decisoes.height == fix_e.height and resto["company_id"].to_list() == ["BR_CVM_000002"]
+    junta = decisoes.filter(pl.col("ano_mes") == "2021-06", pl.col("finalidade") == "mensal").row(0, named=True)
+    assert (junta["@antes"], junta["@depois"], junta["@correcao"]) == (1200.0, 420.0, "estrutural:classe_a_somar+liquidez_classe")
+    assert junta["@documento"] == "FRE 1 || COTAHIST B3"
+    assert decisoes.filter(pl.col("finalidade") == "dezembro_formacao")["@correcao"].to_list() == [cap.CLASSE_SOMADA]  # a liquidez só trata a mensal
+    assert cap._estrutura_e_liquidez(fix_e, fix_l.filter(pl.col("company_id") != CID), somadas)[0].equals(fix_e)
+    with pytest.raises(SystemExit, match="o antes da liquidez não é o depois da estrutura"):
+        cap._estrutura_e_liquidez(fix_e, fix_l.with_columns(pl.lit(999.0).alias("@antes")), somadas)
