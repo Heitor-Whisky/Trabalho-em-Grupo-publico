@@ -128,7 +128,7 @@ def grupos(c) -> dict:
         "catalogo": ([c.CATALOG], []),
         "paineis": ([c.PANEL, c.OLD_PANEL, c.DOCUMENTS, c.LINEAGE, c.CHANGES, c.DICTIONARY], []),
         "recibos_dos_paineis": ([c.RECEIPT, c.LIVE / c.PREVIOUS / "release.json"], []),
-        "regras": ([c.CURATED_LIVE / "versao_substituida.json"], [c.CURATED_LIVE / "regras_release", c.CURATED_LIVE / "regras_curadas.json"]),
+        "regras": ([c.CURATED_LIVE / "versao_substituida.json"], [c.CURATED_LIVE / "regras_release", c.CURATED_LIVE / "regras_curadas.json", c.CURATED_LIVE / "datas_de_prova.json"]),
         "base_anterior": ([], [c.OLD_BASE]),
         "correcoes_novas": ([c.NEW_CORRECTIONS] if c.NEW_CORRECTIONS else [], []),
         "cadeia_anterior": ([], [c.OLD_CHAIN, c.OLD_STAGING]),
