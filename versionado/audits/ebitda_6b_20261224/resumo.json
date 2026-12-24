@@ -1,0 +1,109 @@
+{
+ "linhas_do_painel": 19537,
+ "linhas_na_amostra": 11599,
+ "vazias": {
+  "celulas": 7840,
+  "companhias": 395,
+  "na_amostra": 4592,
+  "companhias_na_amostra": 294
+ },
+ "sem_ebit": {
+  "celulas": 447,
+  "companhias": 175,
+  "na_amostra": 133,
+  "companhias_na_amostra": 80
+ },
+ "divergencia": {
+  "celulas": 4683,
+  "companhias": 325,
+  "na_amostra": 2862,
+  "companhias_na_amostra": 244
+ },
+ "so_estimado": {
+  "celulas": 2558,
+  "companhias": 280,
+  "na_amostra": 1503,
+  "companhias_na_amostra": 196
+ },
+ "sem_fonte": {
+  "celulas": 152,
+  "companhias": 62,
+  "na_amostra": 94,
+  "companhias_na_amostra": 36
+ },
+ "divergencia_dezembro": {
+  "celulas": 935,
+  "companhias": 250,
+  "na_amostra": 613,
+  "companhias_na_amostra": 193
+ },
+ "divergencia_mar_jun_set": {
+  "celulas": 3748,
+  "companhias": 313,
+  "na_amostra": 2249,
+  "companhias_na_amostra": 231
+ },
+ "trimestre_divergencia": {
+  "celulas": 3238,
+  "companhias": 292,
+  "na_amostra": 1996,
+  "companhias_na_amostra": 223
+ },
+ "taxas_6a": {
+  "com_release": {
+   "lidos_na_6a": 50,
+   "com_valor": 20,
+   "entram": 17
+  },
+  "sem_release": {
+   "lidos_na_6a": 14,
+   "com_valor": 3,
+   "entram": 3
+  }
+ },
+ "dezembro_todas": {
+  "com_release": 583,
+  "so_demonstracao": 313,
+  "sem_documento": 39,
+  "release_ate_a_dfp": 508,
+  "demonstracao_ate_a_dfp": 217,
+  "ganho_esperado": 265,
+  "ganho_esperado_na_epoca": 219
+ },
+ "dezembro_na_amostra": {
+  "com_release": 498,
+  "so_demonstracao": 110,
+  "sem_documento": 5,
+  "release_ate_a_dfp": 443,
+  "demonstracao_ate_a_dfp": 78,
+  "ganho_esperado": 193,
+  "ganho_esperado_na_epoca": 167
+ },
+ "mar_jun_set_com_os_quatro_trimestres_ao_alcance": {
+  "celulas": 2087,
+  "companhias": 214,
+  "na_amostra": 1766,
+  "companhias_na_amostra": 192
+ },
+ "documentos_dezembro": {
+  "documentos": 921,
+  "na_amostra": 600,
+  "linhas": 832,
+  "linhas_na_amostra": 544,
+  "por_fonte": {
+   "release": 592,
+   "df_anual": 329
+  },
+  "gb_estimado": 2.7
+ },
+ "documentos_trimestres": {
+  "documentos": 1759,
+  "na_amostra": 1351,
+  "linhas": 1634,
+  "linhas_na_amostra": 1259,
+  "por_fonte": {
+   "release": 1759
+  },
+  "gb_estimado": 4.3
+ }
+}

@@ -48,8 +48,11 @@ O contrato da coleta e a medição do erro da 6a moram no pacote, em `marketdata
 
 ```
 python -I -X utf8 -m marketdata.live.ebitda_coleta chaves <amostra.csv> <chaves.csv>       # só as chaves, para a leitura cega
+python -I -X utf8 -m marketdata.live.ebitda_coleta montar --chaves <chaves.csv> --titulares <pasta dos lotes> --saida <pasta nova>   # a coleta final, das duas leituras
 python -I -X utf8 -m marketdata.live.ebitda_coleta medir <coleta.csv> <amostra.csv> --saida <pasta> [--ponderar <pasta dos pesos> --insumos <pasta das populações>]
 ```
+
+O `montar` junta as duas leituras de cada exercício pela regra das divergências da 6a: a linha final parte da leitura A e só perde campos, e ninguém desempata. Cada `lote_<N>` traz `{A1,B1[,A2,B2]}/leitura.csv` e `comparacao/comparacao.csv`. Reservas entram com `--reservas` e `--escolhidas`; remoções do exame das dúvidas, com `--remocoes` e `--exame`, que prova cada uma. Ele para sem gravar nada quando falta a comparação de um lote, quando o comparador deixou passar uma diferença ou quando uma linha reprova no contrato.
 
 Com a coleta e a amostra versionadas da 6a, a medição do pacote refaz `medicao/` de 06/12/2026 (`tests/test_ebitda_coleta.py`): os arquivos sem pesos saem iguais, e o resumo ponderado muda só no último dígito entre o numpy do Windows e o do Linux.
 
