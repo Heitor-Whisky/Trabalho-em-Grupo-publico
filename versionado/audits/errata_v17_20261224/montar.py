@@ -439,6 +439,47 @@ no_painel("BR_CVM_011932", "2020-12-31", "gross_debt_reported", 5_120_389e3, np.
           causa="Suspeita de debêntures de curto prazo negativas, cerca de R$ 49 mil; a DFP de 2020 ainda não foi lida.",
           fonte=F_VALORES, observacao="Falta ler o documento, não só rodar.")
 
+# --- painel: CEG, colunas trocadas no ITR 09/2024 -----------------------------------------------------------------
+# A coluna dos nove meses de 2024 repete a do trimestre, e os nove meses certos estão na coluna do trimestre de 2023.
+# O valor certo sai do próprio painel: tira-se de cada fluxo o que a troca somou a mais.
+CEG = "BR_CVM_016616"
+F_CEG = ("docs/pesquisa/pendencias/v17_errata_e_antigos.md, item 0l; ITR 09/2024 (colunas trocadas) e ITR 09/2025 "
+         "(comparativo dos nove meses de 2024)")
+CAUSA_CEG = ("No ITR 09/2024, a demonstração dos nove meses repete a do trimestre, e os nove meses de 2024 saíram na coluna do "
+             "trimestre de 2023.")
+RAZOES = "Mudam junto as margens, os crescimentos, o ROE, o ROA, o ROIC e a dívida sobre EBITDA da mesma data."
+
+
+def ceg(coluna: str, referencia: str) -> float:
+    return numero(P.loc[(CEG, referencia), coluna])
+
+
+def corrigir_ceg(variavel: str, referencia: str, certo: float, reapresentada: bool = False) -> None:
+    no_painel(CEG, referencia, variavel, ceg(variavel + "_restated" * reapresentada, referencia), certo, situacao=PROVADO,
+              natureza="erro", unidade="R$", causa=CAUSA_CEG, fonte=F_CEG, observacao=RAZOES, reapresentada=reapresentada)
+
+
+for fluxo in ["revenue", "ebit", "profit_before_tax", "income_tax", "net_income_total"]:
+    semestre = ceg(f"{fluxo}_quarter", "2024-03-31") + ceg(f"{fluxo}_quarter", "2024-06-30")
+    com_ebitda = fluxo == "ebit"
+    for nome in [f"{fluxo}_quarter"] + ["ebitda_quarter", "ebitda_estimated_quarter"] * com_ebitda:
+        corrigir_ceg(nome, "2024-12-31", ceg(nome, "2024-12-31") - semestre)
+    for nome in [f"{fluxo}_ttm"] + ["ebitda", "ebitda_ttm", "ebitda_estimated_ttm"] * com_ebitda:
+        for referencia in ["2025-03-31", "2025-06-30", "2025-09-30"]:
+            corrigir_ceg(nome, referencia, ceg(nome, referencia) - semestre)
+    if fluxo in ("profit_before_tax", "income_tax"):
+        continue
+    nove_meses = ceg(f"{fluxo}_ytd_same_doc_prior_year", "2025-09-30")
+    trimestre_2023 = ceg(f"{fluxo}_quarter", "2023-09-30")
+    if not iguais(nove_meses, semestre + ceg(f"{fluxo}_quarter", "2024-09-30")):
+        raise SystemExit(f"CEG {fluxo}: os três trimestres de 2024 não somam o comparativo do ITR 09/2025")
+    corrigir_ceg(f"{fluxo}_ytd_same_doc", "2024-09-30", nove_meses)
+    corrigir_ceg(f"{fluxo}_quarter_same_doc_prior_year", "2024-09-30", trimestre_2023)
+    corrigir_ceg(f"{fluxo}_quarter", "2023-09-30", trimestre_2023, reapresentada=True)
+    for nome in [f"{fluxo}_ttm"] + ["ebitda_ttm", "ebitda_estimated_ttm"] * com_ebitda:
+        for referencia in ["2023-09-30", "2024-03-31", "2024-06-30"]:
+            corrigir_ceg(nome, referencia, ceg(nome + "_restated", referencia) - (nove_meses - trimestre_2023), reapresentada=True)
+
 # --- painel: células que as regras novas mudam, em cadeia --------------------------------------------------------
 cadeia: dict[tuple[str, str, str, str], dict] = {}
 
