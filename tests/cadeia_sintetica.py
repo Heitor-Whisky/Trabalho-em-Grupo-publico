@@ -275,20 +275,26 @@ def return_corrections(prices: Path, path: Path) -> Path:
     return path
 
 
+UNLISTED = (COMPANIES[0], "2021-12-31")  # janela com retorno que a tabela de alertas da base anterior não traz
+
+
 def window_alerts(returns: Path, folder: Path) -> dict:
     """Os insumos dos alertas de janela da base anterior: toda janela com retorno conferida com a B3, e o teste do provento repetido que as leu."""
     folder.mkdir(parents=True, exist_ok=True)
     r = pl.read_parquet(returns).filter((pl.col("horizon_months") == 3) & pl.col("return_yahoo_adj").is_not_null())
     keys = r.select("company_id", "formation_date")
-    keys.with_columns(pl.lit("divergencia_1_5pp").alias("return_cross_check"), pl.lit(None, pl.String).alias("provento_repetido_na_janela")).write_parquet(folder / "alertas.parquet")
+    listed = keys.filter(~((pl.col("company_id") == UNLISTED[0]) & (pl.col("formation_date").cast(pl.String).str.slice(0, 10) == UNLISTED[1])))
+    listed.with_columns(pl.lit("divergencia_1_5pp").alias("return_cross_check"), pl.lit(None, pl.String).alias("provento_repetido_na_janela"),
+                        pl.lit(False).alias("situacao_especial_na_janela")).write_parquet(folder / "alertas.parquet")
     keys.write_parquet(folder / "testadas.parquet")
     r.write_parquet(folder / "retornos_testados.parquet")
     return {"window_alerts": folder / "alertas.parquet", "v9_window_alerts": folder / "testadas.parquet", "v9_returns": folder / "retornos_testados.parquet"}
 
 
-def b3_series(prices: Path, path: Path, cash: dict = None, breaks: dict = None, formula: str = "canonical", rights=()) -> Path:
+def b3_series(prices: Path, path: Path, cash: dict = None, breaks: dict = None, formula: str = "canonical", rights=(), special: tuple = None) -> Path:
     """As séries da B3 das companhias, do fechamento do Yahoo sem ajuste. ``cash``: {(companhia, dia): fração do fechamento anterior paga em dinheiro};
-    ``breaks``: {(companhia, dia)} em que a série abre outro segmento; ``rights``: os que abrem pela marca de um direito de subscrição."""
+    ``breaks``: {(companhia, dia)} em que a série abre outro segmento; ``rights``: os que abrem pela marca de um direito de subscrição;
+    ``special``: (companhia, mês) negociado no boletim de recuperação judicial."""
     frames = []
     for company, ticker in TICKERS.items():
         x = pl.read_parquet(prices).filter(pl.col("provider_symbol") == ticker + ".SA").sort("date")
@@ -299,6 +305,8 @@ def b3_series(prices: Path, path: Path, cash: dict = None, breaks: dict = None, 
         gross = [1.0] + [(close[i] + paid[i]) / close[i - 1] if formula == "canonical" else close[i] / (close[i - 1] - paid[i]) for i in range(1, len(close))]
         f = pl.DataFrame(dict(provider_symbol=ticker + ".B3", company_id=company, share_type=extract_share_class(ticker), date=dates, close=close,
                               cash_per_share=paid, share_ratio=1.0, volume=1000.0,
+                              events="", ex_marks="", distribution_changed=False, ratio_event=False, cash_event=np.array(paid) > 0,
+                              bdi_code=["08" if (company, f"{d}"[:7]) == special else "02" for d in dates],
                               break_reason=reasons, adjustment_segment=np.cumsum(cut),
                               _log=[0.0 if b else float(np.log(g)) for b, g in zip(cut, gross)]), schema_overrides={"break_reason": pl.String})
         cum = pl.col("_log").cum_sum().over("adjustment_segment")
