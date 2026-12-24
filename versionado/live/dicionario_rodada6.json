@@ -21783,6 +21783,7 @@
   },
   "lines_only_before": {
    "dda_dfc_candidate": {
+    "version": "linha_so_no_acumulado_20261224",
     "component": "dda_dva",
     "tolerance_relative": "0.01",
     "source": "Correção de 24/12/2026 (item A2 da revisão do PR 177): a linha que só existe em outro acumulado da janela não entra na conta código a código do trimestre ou dos 12 meses. Entre essa conta e a diferença dos acumulados inteiros vale a mais próxima da D&A da DVA, até 1%, a mesma tolerância do juiz do EBITDA divulgado; se diferem entre si e nenhuma bate, a célula fica vazia com causa. Medição em versionado/audits/linha_so_no_acumulado_20261224"

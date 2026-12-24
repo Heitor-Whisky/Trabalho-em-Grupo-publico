@@ -433,7 +433,7 @@ def test_a_chave_da_linha_repetida_da_rodada6_tem_a_marca_da_regra_de_publicacao
     config = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))["f3_motor"]
     path = "versionado/live/regras_release/linha_documento_recente_20261224.json"
     assert key["enabled"] and key == config["chaves_do_dicionario_novo"]["latest_document_lines"] and path in config["regras_release_novas"]
-    assert json.loads((root / path).read_text("utf8"))["marcas"] == [key["version"]]
+    assert json.loads((root / path).read_text("utf8"))["marcas"] == [key["version"], key["lines_only_before"]["dda_dfc_candidate"]["version"]]
 
 
 def depreciation(rows, on=True, end="2023-03-31"):
@@ -490,7 +490,7 @@ LOST = {"6.01.01.03": "Depreciação", "6.01.01.19": "Amortização"}
 WITNESSED = dict(
     components={"dda_dfc_candidate": dict(kind="flow", statements=["DFC_MI"], source="s", sum_disjoint=True, names=list(LOST.values()), code=None, prefix="6.01.01."),
                 "dda_dva": dict(kind="flow", statements=["DVA"], source="s", names=["Depreciação, Amortização e Exaustão"], code="7.04.01", prefix=None)},
-    latest_document_lines={**LATEST, "components": ["dda_dfc_candidate"], "lines_only_before": {"dda_dfc_candidate": {"component": "dda_dva", "tolerance_relative": "0.01"}}})
+    latest_document_lines={**LATEST, "components": ["dda_dfc_candidate"], "lines_only_before": {"dda_dfc_candidate": {"version": "t2", "component": "dda_dva", "tolerance_relative": "0.01"}}})
 
 
 def with_witness(rows, dva, end, monkeypatch, on=True):
@@ -571,3 +571,14 @@ def test_o_codigo_que_no_acumulado_anterior_e_de_outra_conta_nao_entra_na_conta(
     rows = [line_("6.01.01.02", ref, "2019-03-31", 22) for ref in ("2019-03-31", "2020-03-31")] + [line_("6.01.01.05", "2019-03-31", "2019-03-31", 9, "Juros")]
     rows += [line_("6.01.01.05", "2019-06-30", "2019-06-30", 165), line_("6.01.01.02", "2020-06-30", "2019-06-30", 76)]
     assert depreciation(rows, end="2019-06-30").value == 54
+
+
+def test_os_doze_meses_vazios_levam_a_causa_do_trimestre_sem_prova(monkeypatch):
+    """020974: a soma dos quatro trimestres falha porque um deles ficou vazio, e a célula diz qual."""
+    rows = [("2023-09-30", "6.01.01.03", 180), ("2023-09-30", "6.01.01.19", 120), ("2023-12-31", "6.01.01.03", 400), ("2024-03-31", "6.01.01.03", 90)]
+    dva = [("2023-09-30", 300), ("2023-12-31", 900), ("2024-03-31", 90)]
+    out = with_witness(rows, dva, "2024-03-31", monkeypatch)(ttm=True)
+    assert out.value is None and out.reasons >= {"line_only_in_another_accumulation_without_proof", "known_DVA_DFC_scope_divergence"}
+    assert out.calculation["lines_only_before"]["version"] == "t2" and list(out.calculation["lines_only_before"]["quarters"]) == ["2023-12-31"]
+    proved = with_witness(rows, [("2023-09-30", 300), ("2023-12-31", 400), ("2024-03-31", 90)], "2024-03-31", monkeypatch)(ttm=True)
+    assert proved.value is None and "lines_only_before" not in proved.calculation

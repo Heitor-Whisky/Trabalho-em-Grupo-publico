@@ -44,6 +44,7 @@ def arithmetic(cells, weights, formula):
 
 
 DVA_DFC_DIVERGENCE='known_DVA_DFC_scope_divergence'
+UNPROVED_LINE='line_only_in_another_accumulation_without_proof'
 
 
 def nonnegative(cell, reason):
@@ -57,6 +58,7 @@ class AdvancedIndicators:
 
     def __init__(self, engine, dictionary):
         self.engine=engine;self.dictionary=dictionary;self.rules=dictionary['components']
+        self.unproved_readings={}  # (component, end, ttm) -> the readings of a cell left empty because the witness disagrees with all of them
         self.catalog={}
         for r in engine.rows:
             key=(r['statement_type'],r['account_code'],r['account_name'])
@@ -154,6 +156,8 @@ class AdvancedIndicators:
             windows=self.other_accumulations(end,ttm,{c.formula for _,c in matches})
             lost={code for at,_ in windows for code in self.counted_at(rule,definitions,at,related,absent_lines(set(codes)))}
             if lost:cell=self.proved_by(name,witness,cell,lost,windows,end,ttm)
+        elif witness and ttm and cell.value is None and reported_start is None:
+            self.carry_unproved_quarters(name,witness,cell,end)
         return marked(cell)
 
     def rows_at(self,end):
@@ -241,14 +245,30 @@ class AdvancedIndicators:
         near=[] if proof.value is None else [(abs(c.value-proof.value),i) for i,c in enumerate((cell,whole))
                                               if c.value is not None and abs(c.value-proof.value)<=tolerance*abs(proof.value)]
         chosen,result=((('by_code',cell),('whole_accumulations',whole))[min(near)[1]] if near else
-                       (None,unavailable('line_only_in_another_accumulation_without_proof',[cell,whole])))
+                       (None,unavailable(UNPROVED_LINE,[cell,whole])))
         # Both readings disagree with a known DVA: the empty cell must keep blocking the EBITDA, as the divergent value did.
-        if chosen is None and proof.value is not None:result.reasons.add(DVA_DFC_DIVERGENCE)
+        if chosen is None and proof.value is not None:
+            result.reasons.add(DVA_DFC_DIVERGENCE)
+            self.unproved_readings[name,end,ttm]=[c for c in (cell,whole) if c.value is not None]
         if result is not cell:result.calculation.update({k:cell.calculation[k] for k in ('mapping_source','codes')})
-        result.calculation['lines_only_before']={'version':self.dictionary['latest_document_lines']['version'],'witness':witness['component'],
+        result.calculation['lines_only_before']={'version':witness['version'],'witness':witness['component'],
             'tolerance_relative':witness['tolerance_relative'],'selected':chosen,'codes':sorted(lost),
             **{k:str(c.value) if c.value is not None else None for k,c in (('by_code',cell),('whole_accumulations',whole),('proof',proof))}}
         return result
+
+    def carry_unproved_quarters(self,name,witness,cell,end):
+        """Twelve months without a value take the causes of the quarters that ``proved_by`` left empty: the sum of the four quarters fails because of them."""
+        causes={UNPROVED_LINE,DVA_DFC_DIVERGENCE};quarters={}
+        for offset in range(4):
+            finish=quarter_end(end,-offset);found=self.component(name,finish).reasons & causes
+            if UNPROVED_LINE in found:quarters[finish]=sorted(found);cell.reasons |= found
+        if quarters:cell.calculation['lines_only_before']={'version':witness['version'],'witness':witness['component'],'selected':None,'quarters':quarters}
+
+    def divergent_reading(self,name,cell,proof,extra,end,ttm,limit):
+        """The reading of an empty ``cell`` to compare with ``proof``: the one that ``extra`` explains, or the sum by code. Other cells return as they are."""
+        readings=self.unproved_readings.get((name,end,ttm)) if cell.value is None else None
+        if not readings or proof.value is None:return cell
+        return next((r for r in readings if extra.value is not None and abs(proof.value-r.value-extra.value)<=limit([proof,r,extra])),readings[0])
 
     def left_by_the_latest_document(self,cell,name,end):
         """Whether every line of the component came from a document older than the latest one that publishes the statement at ``end``."""

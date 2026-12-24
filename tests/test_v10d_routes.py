@@ -163,6 +163,7 @@ def test_an_empty_dfc_that_disagrees_with_the_dva_in_every_reading_still_blocks(
     for extra, policy, value in ((dict(), {}, None), (dict(single=5), ALTERNATIVES, 5)):
         engine = dda_engine(base | extra, **policy); read = engine.component
         engine.component = lambda name, end, ttm=False: empty if name == 'dda_dfc_candidate' else read(name, end, ttm)
+        engine.unproved_readings['dda_dfc_candidate', '2023-03-31', False] = [Cell(Decimal(7)), Cell(Decimal(9))]
         engine.engine.reconciliation_limit = lambda cells: Decimal('.01')
         cell = engine.result_dda('2023-03-31', False)
         assert cell.value == value and (value or 'known_DVA_DFC_scope_divergence' in cell.reasons)
