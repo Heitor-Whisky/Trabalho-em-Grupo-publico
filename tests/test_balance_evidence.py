@@ -362,7 +362,7 @@ def test_a_chave_da_divida_pela_nota_sai_das_leituras():
     assert [r for r in readings if r["ainda_responde"] != "sim" and inside(r["company_id"], r["reference_date"])] == []
     read = {(r["company_id"], r["reference_date"][:4]) for r in readings if r["ainda_responde"] == "sim"} | {(r["company_id"], r["reference_date"][:4]) for r in letters}
     assert {(r["company_id"], r["reference_date"][:4]) for r in lines} <= read
-    assert (len(lines), len({r["company_id"] for r in lines})) == (479, 29)
+    assert (len(lines), len({r["company_id"] for r in lines})) == (482, 29)
     # conta de nome parecido que ninguém leu: nunca em companhia cuja nota já confirma, e sempre na lista do que falta ler (a Pomifrutas está decidida em outra pasta)
     unknown = build.table("sem_leitura.csv")
     missing = {r["company_id"] for r in unknown}

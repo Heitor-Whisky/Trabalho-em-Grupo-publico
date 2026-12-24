@@ -62,9 +62,6 @@ BR_CVM_019739,RENT3,2025-06-30,2025-03-31,0.0424,34345000.0,nao,sem qualquer coo
 BR_CVM_019739,RENT3,2025-09-30,2025-06-30,0.0291,23675000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
 BR_CVM_019739,RENT3,2025-12-31,2025-09-30,0.019,15819000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
 BR_CVM_019739,RENT3,2026-03-31,2025-12-31,0.0124,10601000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
-BR_CVM_020451,RDNI3,2018-06-30,2018-03-31,0.0326,377000.0,data sem leitura,,2.01.05.02.07 Clientes coobrigação
-BR_CVM_020451,RDNI3,2018-09-30,2018-06-30,0.0324,377000.0,data sem leitura,,2.01.05.02.07 Clientes coobrigação
-BR_CVM_020451,RDNI3,2018-12-31,2018-09-30,0.0326,377000.0,nao,vendas de carteira sem coobrigação,2.01.05.02.07 Clientes coobrigação
 BR_CVM_020451,RDNI3,2022-12-31,2022-09-30,3.2516,70430000.0,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo",2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.05 Cessão de recebíveis
 BR_CVM_020451,RDNI3,2023-03-31,2022-12-31,4.0019,88514000.0,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo",2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
 BR_CVM_020451,RDNI3,2023-06-30,2023-03-31,3.706,83295000.0,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo",2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis

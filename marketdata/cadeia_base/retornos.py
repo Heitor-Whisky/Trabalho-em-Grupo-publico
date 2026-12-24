@@ -267,16 +267,23 @@ def remark(marks: pl.DataFrame, kept: pl.DataFrame, corrected: pl.DataFrame) -> 
 
 
 def relabel_alerts(alerts: pl.DataFrame, delta: pl.DataFrame) -> tuple:
-    """(alertas com o rótulo da segunda fonte (``return_cross_check``) da correção nova, as linhas em que ele mudou e o rótulo novo). A tabela vem da base de
-    origem e descreve o retorno que a janela tinha: sem isto, a que passou à B3 seguiria como divergência aberta. A suspensa fica sem retorno e sem rótulo novo, e a que só tem a B3 segue ``somente_b3`` ao ser refeita."""
+    """(alertas com o rótulo da segunda fonte (``return_cross_check``) da correção nova, as linhas em que ele mudou, com o rótulo de antes e o novo). A tabela
+    vem da base de origem e descreve o retorno que a janela tinha: sem isto, a que passou à B3 seguiria como divergência aberta. A janela corrigida que não tem
+    linha na tabela ganha uma, sem outro alerta. A suspensa fica sem retorno e sem rótulo novo, e a que só tem a B3 segue ``somente_b3`` ao ser refeita."""
     from marketdata.services.return_crosscheck import LABEL
 
     label = pl.col("correction_type").replace_strict(LABEL, default=None, return_dtype=pl.String)
     new = _keyed(delta).select(*KEY, label.alias("_novo")).filter(pl.col("_novo").is_not_null())
+    missing = _keyed(delta).join(new, on=KEY, how="semi").join(_keyed(alerts), on=KEY, how="anti")
+    added = missing.select(KEY).with_columns([pl.lit(False if t == pl.Boolean else None, t).alias(n) for n, t in alerts.schema.items() if n not in KEY])
+    if alerts.schema["formation_date"] != pl.String:
+        added = added.with_columns(pl.col("formation_date").str.to_date().cast(alerts.schema["formation_date"]))
+    alerts = pl.concat([alerts, added.select(alerts.columns)])
     keyed = _keyed(alerts).join(new, on=KEY, how="left", maintain_order="left")
     only_b3 = (pl.col("return_cross_check") == "somente_b3").fill_null(False) & (pl.col("_novo") == LABEL["b3_series"])
     keyed = keyed.with_columns(pl.when(only_b3).then(None).otherwise(pl.col("_novo")).alias("_novo"))
-    moved = keyed.filter(pl.col("_novo").is_not_null() & pl.col("_novo").ne_missing(pl.col("return_cross_check"))).select(*KEY, pl.col("_novo").alias("rotulo"))
+    moved = keyed.filter(pl.col("_novo").is_not_null() & pl.col("_novo").ne_missing(pl.col("return_cross_check"))).select(
+        *KEY, pl.col("return_cross_check").alias("rotulo_anterior"), pl.col("_novo").alias("rotulo"))
     return alerts.with_columns(pl.coalesce(keyed["_novo"], alerts["return_cross_check"]).alias("return_cross_check")), moved
 
 
@@ -591,6 +598,8 @@ def conferir_formacao(c) -> dict:
         labels["window_alerts"] = (out / "alertas/alertas_janela.parquet", table)
         if "v9_window_alerts" in cfg["inputs"]:
             labels["v9_window_alerts"] = (out / "alertas/janelas_testadas_provento_alertas.parquet", untested(pl.read_parquet(cfg["inputs"]["v9_window_alerts"]), relabeled))
+    if relabeled is not None:
+        relabeled.sort(KEY).write_csv(c.O / "retornos/rotulos_novos.csv")
     changed = [runs["B"][1], remarked.with_columns(pl.lit(MARK).alias("coluna"))]
     changed += [relabeled.select(*KEY, pl.lit(n).alias("coluna")) for n in LABEL_COLUMNS] if relabeled is not None else []
     pl.concat(changed).sort(*KEY, "coluna").write_csv(cells)

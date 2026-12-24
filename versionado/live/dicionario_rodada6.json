@@ -21813,9 +21813,9 @@
    {
     "company_id": "BR_CVM_003077",
     "start": "2015-01-01",
-    "end": "2023-12-31",
+    "end": "2026-09-30",
     "name": "^ *(cessao de recebiveis) *$",
-    "source": "leituras.csv: RAD DFP 54877 v2 a DFP 135275 v1"
+    "source": "leituras.csv: RAD DFP 54877 v2 a ITR 162579 v1"
    },
    {
     "company_id": "BR_CVM_003980",
@@ -21883,9 +21883,9 @@
    {
     "company_id": "BR_CVM_020451",
     "start": "2010-01-01",
-    "end": "2017-12-31",
+    "end": "2018-09-30",
     "name": "^ *(cessao de recebiveis|clientes coobrigacao) *$",
-    "source": "leituras.csv: RAD DFP 5196 v1 a DFP 72309 v1"
+    "source": "leituras.csv: RAD DFP 5196 v1 a ITR 78763 v1"
    },
    {
     "company_id": "BR_CVM_020478",
@@ -21924,10 +21924,10 @@
    },
    {
     "company_id": "BR_CVM_021067",
-    "start": "2026-09-30",
+    "start": "2026-06-30",
     "end": "2026-09-30",
     "name": "^ *(cessao de recebiveis) *$",
-    "source": "leituras.csv: RAD ITR 162054 v1"
+    "source": "leituras.csv: RAD ITR 162703 v2 a ITR 162704 v2"
    },
    {
     "company_id": "BR_CVM_021148",

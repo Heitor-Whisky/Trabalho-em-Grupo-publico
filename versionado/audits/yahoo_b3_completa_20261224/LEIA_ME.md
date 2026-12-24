@@ -55,12 +55,12 @@ As três janelas do controle já têm causa em [proventos_errados_no_yahoo.csv](
 
 `return_cross_check`, `janela_com_alerta` e `provento_repetido_estado` vêm de duas tabelas de alerta da base de origem. Sem refazê-las, a janela que passou à B3 seguiria como divergência aberta. O passo `conferir-formacao-retornos` grava as duas de novo e a configuração da base passa a lê-las:
 
-- **`return_cross_check`:** a janela trocada vira `corrigido_para_b3`, e a paga pela oferta pública vira `saida_opa_dinheiro`. A que já só tinha a B3 segue `somente_b3`. A que fica no Yahoo não muda.
-- **`janela_com_alerta`:** a base recalcula do rótulo novo.
-- **`provento_repetido_estado`:** o teste valia para a série do Yahoo. A janela que saiu dela passa a `nao_testado`.
+- **`return_cross_check`:** a janela trocada vira `corrigido_para_b3`, e a paga pela oferta pública vira `saida_opa_dinheiro`. A que já só tinha a B3 segue `somente_b3`. A que fica no Yahoo não muda. Na v17, 539 das 9.189 janelas trocadas não têm linha na tabela de alertas, e ganham uma.
+- **`janela_com_alerta`:** a base recalcula do rótulo novo. A amostra principal não lê os rótulos, mas o cenário `sem_janelas_com_alerta` lê: na v17, as marcadas cairiam de 875 para 730, e o cenário iria de 10.893 para 11.038 linhas. Nenhum controle confere esse número: olhar na rodada.
+- **`provento_repetido_estado`:** o teste vale para a série da B3, e nessas janelas não foi feito. Elas passam a `nao_testado`.
 
-O recibo do passo (`formacao.json`) conta as janelas com rótulo novo em `janelas_com_rotulo_novo`.
+O rótulo de antes fica em `retornos/rotulos_novos.csv`, ao lado do recibo do passo, e o retorno do Yahoo continua na base, em `return_original_3m`. Sem isso, as 8.485 janelas em que as duas fontes concordavam ficariam iguais às que divergiam. O recibo conta as janelas em `janelas_com_rotulo_novo`.
 
 ## Refazer
 
-`python medir.py <series_b3.parquet>`, com as séries canônicas da rodada (as de 24/12/2026 têm os 30 proventos da Fras-le).
+`python medir.py <series_b3.parquet>`, com as séries canônicas da rodada. As desta medição têm os 30 primeiros proventos da Fras-le. Com os 49, as 13 janelas da FRAS3 que paravam passam à B3: 9.202 trocam e 193 ficam.
