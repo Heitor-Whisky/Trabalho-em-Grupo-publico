@@ -83,10 +83,11 @@ As que estavam aqui e a nota mostrou serem outra coisa foram para a regra certa:
 
 ## Falta ler antes da rodada
 
-`ler_antes_da_rodada.csv`, 13 documentos de oito companhias, nenhum no Drive em tamanho que a nuvem baixe. Os de duas companhias já somam pela regra do período, e a nota do meio só confirma:
+`ler_antes_da_rodada.csv`, 12 documentos de sete companhias, nenhum no Drive em tamanho que a nuvem baixe. Os da Cedro já somam pela regra do período, e a nota do meio só confirma:
 
-- **Cedro, 2024 a 03/2026** (2% a 8% do ativo). As notas de 2023 e de 06 e 09/2026 dizem o mesmo: o fundo pode pedir a recompra, e os riscos não foram transferidos. São 30 meses entre elas, o maior intervalo da tabela.
-- **AVLL, 12/2020** (6% a 11% do ativo em 2020), entre as notas de 2019 e de 03/2021. É o segundo maior, de 15 meses.
+- **Cedro, 2024 a 03/2026** (2% a 8% do ativo). As notas de 2023 e de 06 e 09/2026 dizem o mesmo: o fundo pode pedir a recompra, e os riscos não foram transferidos. As de 2026 trazem também o saldo de 31/12/2025; sem saldo em nota ficam 2024 e os trimestres de 2025.
+
+A AVLL de 12/2020 não precisa de leitura: a nota do ITR de 03/2021 traz a coluna de 31/12/2020 (R$ 91.412 mil no curto prazo e R$ 153.523 mil no longo), com a totalidade dos créditos cedidos coobrigada.
 
 Sem a nota, estas não somam:
 

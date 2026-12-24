@@ -11,7 +11,7 @@ O valor por ação está nos próprios balanços: o quadro "Proventos em Dinheir
 ## O que muda
 
 - **Dias em que a série para: de 41 para nenhum.** Todo dia ex da COTAHIST tem valor em documento. Nada foi estimado.
-- **Janelas da FRAS3 na v17:** as 41 têm conferência pela B3. Em 38 a diferença é de até 0,1 ponto percentual; em 06/2016 é de -0,11, e em 06/2026, de -0,23.
+- **Janelas da FRAS3 na v17:** as 41 têm conferência pela B3. Em 39 a diferença é de até 0,1 ponto percentual, e em 06/2016 é de -0,11, que vem da fórmula do dia ex (a ação subiu 5,9% nele) e não do provento. A que sobra é a errata de 12/2021, abaixo.
 - **Bonificação de 50% da ON em 07/04/2010.** Só a da PN estava registrada. A ON não teve negócio entre 23/03/2010 e 07/12/2011, e nenhuma janela da base cai ali, mas a série da FRAS3 trazia a queda da bonificação como perda.
 - **Errata da v17, FRAS3 2021-12-31:** a base diz +7,70% e a B3, +5,07% (13,60 em 03/01/2022 e 14,29 em 31/03/2022). Em 29/03/2022 o Yahoo multiplicou todos os preços anteriores por 0,975625, por causa da oferta restrita de ações com prioridade para os acionistas. A B3 não marca dia ex nessa oferta: o número de distribuição fica em 153 no trimestre inteiro. Quem tinha a ação e não comprou na oferta teve o retorno da B3. A conta do fator fecha com 52,45 milhões de ações novas a R$ 12,00, sobre 214,566 milhões e o fechamento de 13,70. O preço e a quantidade estão na DFP de 2022 (RAD 123730).
 
@@ -40,4 +40,5 @@ As dez em que a série para têm direito de subscrição negociado, e a base já
 - **O dividendo de 14/04/2014** é por ação de antes da bonificação de 25% do mesmo dia, que é como o motor lê.
 - **FRE e balanço divergem no dividendo de 2016 e no de 2017.** O valor total do FRE é menor do que o declarado. Ele traz só o dividendo mínimo, sem a parcela que saiu da reserva. Vale o do balanço: em 2017, os R$ 0,05072 por ação são os R$ 10,9 milhões que o fluxo de caixa mostra pagos no trimestre.
 - **O de 21/12/2022** é R$ 0,17503, da tabela do ITR de 09/2023. Antes era uma conta, R$ 0,2642 no ano menos os R$ 0,08920 do primeiro pagamento, e dava R$ 0,1750.
+- **O JCP de 16/07/2026** é R$ 0,251577 bruto: R$ 69.771 mil sobre 277.335 mil ações. A nota do ITR escreve o total bruto com R$ 0,207551 por ação, que é o valor já sem os 17,5% de imposto. Nenhum outro JCP da ON desde 06/2014 tem essa diferença, e o Yahoo também desconta R$ 0,2516.
 - **O dividendo de 07/04/2010** é por ação de antes da bonificação do mesmo dia: vezes as ações de antes dá R$ 4,20 milhões, a soma dos R$ 2.112 mil aprovados no dia com os R$ 2.089 mil do mínimo de 2009.

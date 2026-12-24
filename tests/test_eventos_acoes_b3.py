@@ -135,4 +135,4 @@ def test_the_dividends_read_in_the_balance_sheets_of_fras_le():
     assert all(on[d] == pytest.approx(v / 1.1, abs=2e-5) for d, v in own.items() if d in on)
     windows = pl.read_csv(folder / "janelas.csv")
     assert windows.height == 41 and windows["b3_pct"].null_count() == 0
-    assert windows.filter(pl.col("diferenca").abs() > .1).select("formation_date", "v17_pct", "b3_pct").rows() == [("2016-06-30", 41.2344, 41.1209), ("2021-12-31", 7.6987, 5.0735), ("2026-06-30", 11.8698, 11.6351)]
+    assert windows.filter(pl.col("diferenca").abs() > .1).select("formation_date", "v17_pct", "b3_pct").rows() == [("2016-06-30", 41.2344, 41.1209), ("2021-12-31", 7.6987, 5.0735)]
