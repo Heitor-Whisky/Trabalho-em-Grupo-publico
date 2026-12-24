@@ -177,7 +177,8 @@
    "versionado/live/regras_release/divida_pela_nota_20261224.json",
    "versionado/live/regras_release/linha_documento_recente_20261224.json",
    "versionado/live/regras_release/risco_sacado_20261223.json",
-   "versionado/live/regras_release/caixa_pela_dfc_20261223.json"
+   "versionado/live/regras_release/caixa_pela_dfc_20261223.json",
+   "versionado/live/regras_release/data_prova_escala_20261224.json"
   ],
   "regras_release_faltando": [],
   "regras_sem_release": {"versao1.json": "a versão 1 entra como documento novo (chave de documento que a rodada5 não tem): a publicação a aceita pela companhia, como uma safra"}

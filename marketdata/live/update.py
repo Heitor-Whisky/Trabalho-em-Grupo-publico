@@ -946,7 +946,8 @@ def curated_rules_guard(run: Run) -> dict:
     from marketdata.live import vintage
 
     rules = vintage.curated_rules(run.root)
-    if not rules and vintage.ingest.control_policy() == vintage.POLICY_BEFORE_LEDGER:  # nothing a preparation could have left out
+    dates = vintage.evidence_dates(run.root)
+    if not rules and not dates and vintage.ingest.control_policy() == vintage.POLICY_BEFORE_LEDGER:  # nothing a preparation could have left out
         return {"regras_curadas": 0}
     controls = _controls(run)
     policy = vintage.ledger_policy(controls)
@@ -956,6 +957,10 @@ def curated_rules_guard(run: Run) -> dict:
     if missing:
         raise RuntimeError(f"{len(missing)} regras curadas alcançam documentos da rodada {run.label} e não estão nos controles dela ({missing[:5]}): "
                            f"prepare de novo, com --safra --a-partir {run.label} (a mesma safra basta) ou pelo preparo completo, que refazem os controles desses documentos")
+    redated = vintage.redated_documents(vintage.ledger_dates(controls), dates, vintage.known_documents(documents))
+    if redated:
+        raise RuntimeError(f"a data da prova mudou ({vintage.EVIDENCE_DATES}) em {len(redated)} documentos da rodada {run.label}, e os controles dela foram escritos "
+                           f"com a anterior ({[f'{d} v{v}' for d, v in redated[:5]]}): prepare de novo com --safra --a-partir {run.label} ou pelo preparo completo")
     if policy != vintage.ingest.control_policy():
         open_ = vintage.policy_stale(run.root, vintage.release_catalog(run.root), policy, vintage.known_documents(documents))
         if open_:

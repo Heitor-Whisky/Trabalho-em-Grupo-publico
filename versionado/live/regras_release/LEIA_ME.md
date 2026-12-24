@@ -61,3 +61,7 @@ A versão 1 do RAD (`versionado/live/versao1.json`) não tem arquivo: os documen
 ## Linha que mudou de código (24/12/2026)
 
 - `linha_documento_recente_20261224.json`: a chave `latest_document_lines` do dicionário da rodada. Corrige um defeito, sem regra nova: a conta achada pelo nome que mudou de código entre dois documentos passa a contar uma vez ([medição](../../audits/linha_repetida_20261224/LEIA_ME.md)). Na D&A da DFC, a linha que só existe em outro acumulado da janela entra no trimestre e nos 12 meses quando a DVA o prova ([medição](../../audits/linha_so_no_acumulado_20261224/LEIA_ME.md)). No capex ampliado, só onde os documentos da companhia foram lidos e provam que a linha é zero no outro acumulado: cinco células da 002429 em 2016 ([prova](../../audits/linha_provada_no_documento_20261224/LEIA_ME.md)). São três marcas, a versão da chave e as duas de `lines_only_before` dentro dela: a primeira vai só à célula em que um código antigo saiu, a segunda só à célula em que a DVA decidiu ou faltou prova, a terceira só às cinco da 002429, e todas ao que se calcula delas.
+
+## Data da prova de escala (24/12/2026)
+
+- `data_prova_escala_20261224.json`: a data nova das regras `V12-SCALE-6725-` (DFP 2010 da IGB, 006815) em `versionado/live/datas_de_prova.json`: 15/06/2011, a entrega do primeiro documento que prova a escala, no lugar de 26/11/2013 (cartão de 24/12/2026, "Sim, desde a primeira prova"). O catálogo da v17 não muda. Só cobre a célula cuja linhagem traz a marca, e as derivadas dela.

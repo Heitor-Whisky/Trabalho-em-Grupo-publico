@@ -1,0 +1,17 @@
+{
+ "version": "datas-de-prova-20261224",
+ "decisao": "pesquisador, 24/12/2026 19:05 UTC, cartão \"Corrigir a escala da DFP 2010 da IGB já desde junho de 2011?\", opção \"Sim, desde a primeira prova\": a correção de escala vale desde o primeiro documento que a prova, regra igual para todas as companhias. O catálogo da v17 não muda; a data nova entra no preparo (marketdata/live/vintage.py, with_evidence_dates).",
+ "alcance": "Das regras de escala da DRE com prova posterior à entrega (versionado/audits/conferencia_20261209/pc/parte_p6), só as da DFP 2010 da IGB; medição em versionado/audits/conhecido_depois_20261224.",
+ "documentos": [
+  {
+   "company_id": "BR_CVM_006815",
+   "document_id": "6725",
+   "filing_version": 2,
+   "prefixo": "V12-SCALE-6725-",
+   "de": "2013-11-26",
+   "para": "2011-06-15",
+   "reason": "scale_proven_by_first_later_document_with_own_proof",
+   "source_location": "ITR 1T11 (documento 9734, entregue em 15/06/2011): o comparativo de 31/12/2010 repete os números da DFP 2010 (ativo consolidado 135.182, patrimônio −451.696), e a escala em milhares desse ITR está provada na nota do capital social (R$ 41.000, conta 2.03.01 = 41.000). A republicação em MIL, prova anterior desta regra, é de 26/11/2013."
+  }
+ ]
+}

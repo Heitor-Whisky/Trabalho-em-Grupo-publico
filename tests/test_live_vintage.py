@@ -685,3 +685,101 @@ def test_prepare_with_the_v17_contracts_does_not_redo_the_controls(tmp_path, mon
     import re
     source = inspect.getsource(update.prepare)
     assert re.search(r"\n    if not v17_contracts:[^\n]*\n        controls = _full_controls\(", source) and source.count("_full_controls(") == 1
+
+
+# the proof date of a rule of the v17 catalog (researcher's card of 24/12/2026: the scale rule holds from the first document that proves it)
+
+ENTRY = {"document_id": "162721", "filing_version": 1, "prefixo": "V12-SCALE-162721-", "de": "2013-11-26", "para": "2011-06-15", "reason": "nova",
+         "source_location": "documento 9734"}
+
+
+def scale_rule(canonical_id="r1", day="2013-11-26", **over):
+    return curated(f"V12-SCALE-162721-{canonical_id}", canonical_id=canonical_id, action="correct", evidence_available_date=day, reason="antiga",
+                   source_location="documento 33260") | over
+
+
+def dated_controls(frame, catalog, basic_config, allowance, live=None):
+    """The engine's controls in small, with the date: a rule changes its row from its evidence date on, and the timeline has both states."""
+    rules = {r["match"]["canonical_id"]: r for r in catalog["rules"]}
+    out = []
+    for row in frame.iter_rows(named=True):
+        rule = rules.get(row["canonical_id"])
+        steps = [{"available_date": "2011-04-27", "applied_rule_ids": []}] + ([{"available_date": rule["evidence_available_date"], "applied_rule_ids": [rule["rule_id"]]}]
+                                                                             if rule else [])
+        out.append(treated(canonical_id=row["canonical_id"], account_code="3.01", raw_analytic_value=row["raw_analytic_value"],
+                           applied_rule_ids=[rule["rule_id"]] if rule else [], treatment_timeline=json.dumps(steps)))
+    return pl.concat(out)
+
+
+def dates_setup(tmp_path, monkeypatch, entries=(ENTRY,)):
+    controls, documents, tables, inputs = full_setup(tmp_path, monkeypatch, [])
+    monkeypatch.setattr(ingest, "accounting_controls", dated_controls)
+    rules = [scale_rule()]
+    (tmp_path / vintage.CATALOG).write_text(json.dumps({"rules": rules}))
+    dated_controls(document_rows(), {"rules": rules}, {}, {}).select(FILE_COLUMNS).write_parquet(controls)
+    path = tmp_path / vintage.EVIDENCE_DATES
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"documentos": list(entries)}))
+    return controls, documents, tables, inputs
+
+
+def test_a_proof_date_moves_the_rules_of_its_document_and_no_other():
+    other = curated("V12-SCALE-9734-r1", document_id="9734", evidence_available_date="2013-11-26")
+    out = vintage.with_evidence_dates([scale_rule(), other, scale_rule("r2")], [ENTRY])
+    assert [r["evidence_available_date"] for r in out] == ["2011-06-15", "2013-11-26", "2011-06-15"]
+    assert out[0]["reason"] == "nova" and out[0]["source_location"] == "documento 9734" and out[1] is other and out[0]["rule_id"] == "V12-SCALE-162721-r1"
+
+
+@pytest.mark.parametrize("rules, entry", [([], ENTRY), ([scale_rule(day="2012-01-01")], ENTRY), ([scale_rule(), scale_rule("r2", day="2012-01-01")], ENTRY),
+                                          ([scale_rule()], ENTRY | {"para": "2014-01-01"}), ([scale_rule()], ENTRY | {"filing_version": 2})])
+def test_a_proof_date_that_does_not_find_its_rules_stops(rules, entry):
+    with pytest.raises(ValueError, match="datas_de_prova"):
+        vintage.with_evidence_dates(rules, [entry])
+
+
+def test_a_full_preparation_dates_the_rule_from_the_first_proof_after_giving_back_the_v17_controls(tmp_path, monkeypatch):
+    controls, documents, tables, inputs = dates_setup(tmp_path, monkeypatch)
+    before = controls.read_bytes()
+    out = vintage.full_controls(tmp_path, controls, documents, tables, {}, {}, inputs)
+    assert out["controles_refeitos"]["162721 v1"]["estado"] == "refeito" and out["datas_de_prova"] == {"antes": [], "depois": [ENTRY]}
+    target = inputs / controls.name
+    steps = json.loads(pl.read_parquet(target).filter(pl.col("canonical_id") == "r1")["treatment_timeline"][0])
+    assert steps[1] == {"available_date": "2011-06-15", "applied_rule_ids": ["V12-SCALE-162721-r1"]}
+    assert controls.read_bytes() == before and vintage.ledger_dates(target) == [ENTRY]
+    assert vintage.redated_documents(vintage.ledger_dates(target), [ENTRY], {KEY}) == []
+    again = tmp_path / "de_novo"
+    again.mkdir()
+    assert vintage.full_controls(tmp_path, target, documents, tables, {}, {}, again) is None  # already written with it
+    (tmp_path / vintage.EVIDENCE_DATES).unlink()  # taken out, it undoes itself, with the same proof
+    vintage.full_controls(tmp_path, target, documents, tables, {}, {}, again)
+    assert pl.read_parquet(again / controls.name).equals(pl.read_parquet(controls))
+
+
+def test_a_proof_date_stops_when_the_released_rows_do_not_give_back_the_controls(tmp_path, monkeypatch):
+    controls, documents, _, inputs = dates_setup(tmp_path, monkeypatch)
+    path = tmp_path / "outras.parquet"
+    document_rows((Decimal("6"), Decimal("7"))).write_parquet(path)
+    with pytest.raises(RuntimeError, match="não devolvem"):
+        vintage.full_controls(tmp_path, controls, documents, lambda: [path], {}, {}, inputs)
+
+
+def test_the_run_stops_when_a_proof_date_is_not_in_its_controls(tmp_path, monkeypatch):
+    controls, documents, _, _ = dates_setup(tmp_path, monkeypatch)
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    run = update.Run("b", tmp_path)
+    run.configs.mkdir(parents=True)
+    (run.configs / "basic_config_v17.json").write_text(json.dumps({"account_controls": str(controls)}))
+    for name in ("run_pit", "run_restated"):
+        run.config(name).write_text(json.dumps({"documents": str(documents[0])}))
+    with pytest.raises(RuntimeError, match="data da prova mudou"):
+        update.curated_rules_guard(run)
+    vintage.write_ledger(controls.parent, [], None, [ENTRY])
+    assert update.curated_rules_guard(run)["regras_curadas"] == 0
+
+
+def test_the_proof_dates_of_the_repository_name_their_document_and_release_rule():
+    root = vintage.Path(__file__).resolve().parents[1]
+    entries = vintage.evidence_dates(root)
+    assert [(e["document_id"], e["filing_version"], e["de"], e["para"]) for e in entries] == [("6725", 2, "2013-11-26", "2011-06-15")]
+    rule = json.loads((root / "versionado/live/regras_release/data_prova_escala_20261224.json").read_text("utf8"))
+    assert rule["marcas"] == [e["prefixo"] for e in entries] and rule["documentos"] == [vintage.EVIDENCE_DATES.as_posix()]

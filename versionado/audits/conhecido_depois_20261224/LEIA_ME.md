@@ -24,7 +24,7 @@ Na 003190 (Rede Energia), a versão 1 do ITR 3T12 não tem a coluna do período 
 
 - **Leitura com data:** `Fundamentals` com `as_of` e o preparo da base só usam a célula depois da data verdadeira. A leitura cobre também as 26 sem marca, pela tabela `conhecimento_celulas_v17.parquet`.
 - **Versão 1 do RAD (`--versao1`):** na rodada6, a versão original entra quando o RAD a tem, e parte das reapresentações deixa de ser usada. Quantas, só a rodada diz.
-- **Falta:** o painel aberto direto mostra o número tardio na linha antiga. Esconder ou não é a decisão pedida ao pesquisador. Ela age na publicação e na leitura, então não obriga a refazer a rodada.
+- **Painel aberto direto:** mostra o número tardio na linha antiga, com a data ao lado. O pesquisador decidiu manter assim (24/12/2026, "Como hoje, com a data ao lado").
 
 ## Efeito na base da v17
 
@@ -44,5 +44,5 @@ A revisão independente do PR 202 achou mais dois caminhos em que a data tardia 
 - **DFP 2010 (6725, de 27/04/2011):** diz unidade com os números em milhares. Ativo de 135.182, patrimônio de −451.696, receita de 268 e prejuízo de 13.398.
 - **ITR 1T11 (9734, de 15/06/2011):** repete o ativo e o patrimônio no comparativo, e a própria nota prova a escala dele. A prova da DFP existe desde esse dia, e a regra dela está datada de 26/11/2013.
 - **Efeito:** os 12 meses de 03, 06 e 09/2011 misturam reais e milhares. Em 03/2011 a receita sai −191.732 (certo: R$ 76 mil) e o lucro, R$ 116,4 mi (certo: R$ 103,0 mi). A IGB não tem linha na base antes de 30/06/2013.
-- **Alcance de uma regra igual para todas** ("vale desde o primeiro documento que prova a escala"): só esse documento muda. A [parte P6](../conferencia_20261209/pc/parte_p6/LEIA_ME.md) listou as linhas da DRE com prova posterior à entrega, e a única companhia com regra de escala entre elas é a IGB. A decisão está pedida ao pesquisador.
+- **Alcance de uma regra igual para todas** ("vale desde o primeiro documento que prova a escala"): só esse documento muda. A [parte P6](../conferencia_20261209/pc/parte_p6/LEIA_ME.md) listou as linhas da DRE com prova posterior à entrega, e a única companhia com regra de escala entre elas é a IGB. O pesquisador aprovou em 24/12/2026 ("Sim, desde a primeira prova"); a data nova está em `versionado/live/datas_de_prova.json`, e o preparo a aplica sem mudar o catálogo da v17.
 - **Salto do ativo de R$ 128,5 mi (09/2011) para R$ 804,4 mi (12/2011):** é real. Os dois documentos estão em milhares. O aumento vem de clientes de longo prazo (R$ 418,9 mi, com o mesmo valor em receitas a apropriar no passivo) e de imposto diferido (R$ 257,1 mi).
