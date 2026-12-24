@@ -85,6 +85,8 @@ ELIGIBILITY = ("exclusion_reasons", "primary_exclusion", "included_main")
 DERIVED_SOURCES = {"return_available": ["return_yahoo_adj_3m", "technical_available_3m"], "horizon_state": ["return_yahoo_adj_3m", "technical_available_3m"],
                    "return_extreme_review": ["return_yahoo_adj_3m"],
                    "return_source": ["return_yahoo_adj_3m", "entry_price_source_3m"]}  # a fonte muda mesmo quando a B3 dá o retorno do Yahoo
+EVENT_COLUMNS = ("restituicao_capital_na_janela", "marca_x_sem_fator_na_janela", "situacao_especial_na_janela", "dias_situacao_especial", "bdi58_na_janela")
+UNMEASURED = "subscricao_banda_maior_1pp"  # o direito que não dá para medir (return_rules.rights_alerts)
 LABEL_COLUMNS = ("return_cross_check", "janela_com_alerta", "provento_repetido_estado")  # o que muda com o rótulo da segunda fonte de uma janela
 COMPANY_COUNTS = ("company_rows_main", "company_rows_common")
 
@@ -202,7 +204,7 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
     """{"tabela": as correções novas inteiras, "delta": as acrescentadas ou trocadas, "yahoo": as que ficam no Yahoo sem série da B3, "sem_janela": as do
     registro sem janela (só com ``partial``), "substituidas": as suspensões que o registro troca, com o motivo antigo, "refeitas": as que já
     estavam na B3 e passam à fórmula decidida do dia-ex, "sem_comparacao" e "formula_antiga": as janelas que as regras não alcançam}. ``rights``: a tabela dos direitos de subscrição, ou None. ``windows``: retornos_formacao da formação de que o passo parte."""
-    from marketdata.services.return_rules import KEPT_COLUMNS, b3_window_corrections, b3_window_states, delisting_corrections, rights_corrections
+    from marketdata.services.return_rules import KEPT_COLUMNS, RIGHTS_ALERT, b3_window_corrections, b3_window_states, delisting_corrections, rights_corrections
 
     w = windows.filter(pl.col("horizon_months") == 3) if "horizon_months" in windows.columns else windows
     day = lambda f: f.with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10).str.to_date())
@@ -222,7 +224,8 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
                 .select(*KEY, "correction_type", "return", "motivo_antigo").sort(KEY))
     exits = exits.join(replaced.select(*KEY, "motivo_antigo"), on=KEY, how="left").with_columns(
         pl.concat_str("evidence", pl.lit("; "), pl.lit(REPLACED), "motivo_antigo", ignore_nulls=False).fill_null(pl.col("evidence")).alias("evidence")).drop("motivo_antigo").sort(KEY)
-    rights = day(rights) if rights is not None else registry.select(KEY).clear()
+    # a linha que só alerta não corrige: a janela segue a regra das outras (conferir_formacao liga o alerta)
+    rights = day(rights.filter(pl.col("decisao") != RIGHTS_ALERT)) if rights is not None else registry.select(KEY).clear()
     both = rights.join(registry.select(KEY), on=KEY, how="semi")
     if both.height:
         raise SystemExit(f"a mesma janela no registro da saída da bolsa e na tabela dos direitos de subscrição: {both.select(KEY).rows()}")
@@ -300,38 +303,72 @@ def alert_bars(paths, symbols) -> pl.DataFrame:
 
 
 def complete_alerts(alerts: pl.DataFrame, returns: pl.DataFrame, corrections: pl.DataFrame, paths) -> tuple:
-    """(alertas com uma linha para cada janela com retorno, as linhas acrescentadas). A tabela da base anterior só tem as janelas da amostra dela: a que faltava
-    ficava sem rótulo da segunda fonte e, na junção, sem alerta nenhum, como se tivesse sido conferida. A linha nova sai da regra das outras
-    (``return_crosscheck.classify``), com a série canônica do papel no lugar dos pregões da COTAHIST. ``corrections``: toda correção que a formação leu."""
+    """(alertas com uma linha para cada janela com retorno e as marcas de evento de hoje, as linhas acrescentadas, as células (KEY, ``coluna``) refeitas nas que já
+    existiam). A tabela da base anterior só tem as janelas da amostra dela: a que faltava ficava sem rótulo da segunda fonte e, na junção, sem alerta nenhum, como
+    se tivesse sido conferida. A linha nova sai da regra das outras (``return_crosscheck.classify``), com a série canônica do papel no lugar dos pregões da
+    COTAHIST. Nas janelas que já tinham linha, a mesma regra refaz as marcas de evento (``EVENT_COLUMNS``), que descreviam a série antiga; o rótulo delas fica,
+    porque pode vir de decisão. ``corrections``: toda correção que a formação leu."""
     from marketdata.services.return_crosscheck import LABEL, classify, windows
     from marketdata.utils.identifiers import b3_symbol_expr
 
     dated = lambda f: _keyed(f).with_columns(pl.col("formation_date").str.to_date())
-    fresh = windows(dated(returns), dated(corrections)).join(dated(alerts), on=KEY, how="anti").sort(KEY)
+    w = windows(dated(returns), dated(corrections)).with_columns(pl.coalesce(b3_symbol_expr(), "provider_symbol").alias("_b3")).sort(KEY)
+    fresh = w.join(dated(alerts), on=KEY, how="anti")
     loose = fresh.filter(pl.col("correction_type").is_not_null() & ~pl.col("correction_type").is_in(list(LABEL)))
     if loose.height:
         raise SystemExit(f"janela com retorno e correção sem rótulo previsto: {loose.select(*KEY, 'correction_type').head(5).rows()}")
-    fresh = fresh.with_columns(pl.coalesce(b3_symbol_expr(), "provider_symbol").alias("_b3"))
-    bars = alert_bars(paths, fresh["_b3"].unique().to_list())
-    # os pregões são os da série do papel, que já emenda os códigos antigos: a linhagem de códigos não se aplica
-    names = fresh.select(*KEY, pl.col("_b3").alias("ticker"), pl.lit(None, pl.String).alias("predecessor_ticker"))
-    days = bars.select(pl.col("provider_symbol").alias("ticker"), pl.col("date").cast(pl.String), "bdi_code")
+    bars = {k: f for (k,), f in alert_bars(paths, w["_b3"].unique().to_list()).partition_by("provider_symbol", as_dict=True).items()}
+    empty, parts = alert_bars(paths, []), []
+    for (symbol,), group in w.partition_by("_b3", as_dict=True).items():
+        own = bars.get(symbol, empty)
+        # os pregões são os da série do papel, que já emenda os códigos antigos: a linhagem de códigos não se aplica
+        names = group.select(*KEY, pl.col("_b3").alias("ticker"), pl.lit(None, pl.String).alias("predecessor_ticker"))
+        days = own.select(pl.col("provider_symbol").alias("ticker"), pl.col("date").cast(pl.String), "bdi_code")
+        parts.append(classify(group.drop("_b3"), names, own, days))
+    if not parts:
+        return alerts, alerts.clear(), pl.DataFrame(schema={k: pl.String for k in (*KEY, "coluna")})
+    today = pl.concat(parts)
     only_b3 = fresh.filter(pl.col("provider_symbol").str.ends_with(".B3") & (pl.col("correction_type") == "b3_series")).select(*KEY, pl.lit("somente_b3").alias("_so"))
-    rows = classify(fresh.drop("_b3"), names, bars, days).join(only_b3, on=KEY, how="left", maintain_order="left")
+    rows = today.join(fresh.select(KEY), on=KEY, how="semi").join(only_b3, on=KEY, how="left").sort(KEY)
     rows = rows.with_columns(pl.coalesce("_so", "return_cross_check").alias("return_cross_check")).drop("_so")
     # uma coluna da tabela que a regra não calcula vem de decisão por janela: a janela nova não tem nenhuma
     extra = [pl.lit(False if t == pl.Boolean else None, t).alias(n) for n, t in alerts.schema.items() if n not in rows.columns]
     rows = rows.with_columns(extra).select(alerts.columns)
     if alerts.schema["formation_date"] == pl.String:
         rows = rows.with_columns(pl.col("formation_date").cast(pl.String))
-    return pl.concat([alerts, rows.cast(dict(alerts.schema))]), rows
+    names = [n for n in EVENT_COLUMNS if n in alerts.columns]
+    j = _keyed(alerts).select(KEY).join(_keyed(today).select(*KEY, *[pl.col(n).cast(alerts.schema[n]) for n in names], pl.lit(True).alias("_lida")), on=KEY, how="left", maintain_order="left")
+    kept = alerts.with_columns([pl.select(pl.when(j["_lida"].fill_null(False)).then(j[n]).otherwise(alerts[n]).alias(n)).to_series() for n in names])
+    return pl.concat([kept, rows.cast(dict(alerts.schema))]), rows, changed_cells(_keyed(alerts), _keyed(kept))
+
+
+def flag_unmeasured(alerts: pl.DataFrame, keys: pl.DataFrame) -> tuple:
+    """(alertas com ``UNMEASURED`` ligada nas janelas ``keys``, as células (KEY, ``coluna``) em que ela mudou)."""
+    if not keys.height:
+        return alerts, pl.DataFrame(schema={k: pl.String for k in (*KEY, "coluna")})
+    if UNMEASURED not in alerts.columns:
+        raise SystemExit(f"a tabela de alertas não tem a coluna {UNMEASURED}, que o direito sem medida liga")
+    listed = _keyed(alerts).select(KEY).join(_keyed(keys).select(*KEY, pl.lit(True).alias("_liga")), on=KEY, how="left", maintain_order="left")["_liga"].fill_null(False)
+    if listed.sum() != keys.height:
+        raise SystemExit(f"direito sem medida em janela sem linha nos alertas: {_keyed(keys).join(_keyed(alerts), on=KEY, how='anti').rows()}")
+    out = alerts.with_columns((alerts[UNMEASURED].fill_null(False) | listed).alias(UNMEASURED))
+    return out, changed_cells(_keyed(alerts.with_columns(pl.col(UNMEASURED).fill_null(False))), _keyed(out))
+
+
+def windows_of(returns: pl.DataFrame) -> pl.DataFrame:
+    """As janelas de três meses da formação, com a data tipada."""
+    r = returns.filter(pl.col("horizon_months") == 3) if "horizon_months" in returns.columns else returns
+    return _keyed(r).with_columns(pl.col("formation_date").str.to_date())
+
+
+def load_closes(paths) -> pl.DataFrame:
+    return pl.concat([pl.read_parquet(p, columns=["provider_symbol", "date", "close"]) for p in paths])
 
 
 def unlabeled(alerts: pl.DataFrame, returns: pl.DataFrame) -> pl.DataFrame:
     """As janelas (KEY) com retorno sem rótulo da segunda fonte."""
-    r = returns.filter(pl.col("horizon_months") == 3) if "horizon_months" in returns.columns else returns
     named = _keyed(alerts).filter(pl.col("return_cross_check").is_not_null())
-    return _keyed(r).filter(pl.col("return_yahoo_adj").is_not_null()).select(KEY).join(named, on=KEY, how="anti").sort(KEY)
+    return _keyed(windows_of(returns)).filter(pl.col("return_yahoo_adj").is_not_null()).select(KEY).join(named, on=KEY, how="anti").sort(KEY)
 
 
 def relabel_alerts(alerts: pl.DataFrame, delta: pl.DataFrame) -> tuple:
@@ -637,6 +674,8 @@ def with_scenario(cfg: dict, last_trade: bool) -> dict:
 
 def conferir_formacao(c) -> dict:
     """Etapa 3: as formações com as correções novas contra as de origem; aprovadas, a marca, as camadas e a configuração da base."""
+    from marketdata.services.return_rules import rights_alerts
+
     guard_published(c)
     config = _approved_config(c)
     out, target, source = folder(c), base_folder(c), origin(c)
@@ -657,16 +696,22 @@ def conferir_formacao(c) -> dict:
     cfg = read_json(source["base"] / "base.json")
     labels, relabeled, counts = {}, None, {}
     if "window_alerts" in cfg["inputs"]:
+        files = ligada(c)
         path = Path(cfg["inputs"]["window_alerts"])
         returns = pl.read_parquet(formation / "resultado" / FORMATION_FILES["returns"])
-        table, added = complete_alerts(pl.read_csv(path) if path.suffix.lower() == ".csv" else pl.read_parquet(path), returns,
-                                       pl.read_parquet(formation / CORRECTIONS_FILE), ligada(c)["series_b3"])
+        table, added, redone_cells = complete_alerts(pl.read_csv(path) if path.suffix.lower() == ".csv" else pl.read_parquet(path), returns,
+                                                     pl.read_parquet(formation / CORRECTIONS_FILE), files["series_b3"])
+        if RIGHTS in files:
+            unmeasured = rights_alerts(pl.read_csv(files[RIGHTS], infer_schema_length=0), windows_of(returns), load_closes(files["series_b3"]))
+            table, flagged = flag_unmeasured(table, unmeasured)
+            redone_cells = pl.concat([redone_cells, flagged])
         table, relabeled = relabel_alerts(table, delta)
         if (bare := unlabeled(table, returns)).height:
             raise SystemExit(f"{bare.height} janelas com retorno seguem sem rótulo da segunda fonte: {bare.head(5).rows()}")
         relabeled = pl.concat([relabeled, _keyed(added).select(*KEY, pl.lit(None, pl.String).alias("rotulo_anterior"), pl.col("return_cross_check").alias("rotulo"))])
         tally = lambda f: dict(sorted(f.group_by("return_cross_check").len().iter_rows()))
-        counts = {"janelas_por_rotulo": tally(table.filter(pl.col("return_cross_check").is_not_null())), "janelas_que_ganharam_linha": tally(added)}
+        counts = {"janelas_por_rotulo": tally(table.filter(pl.col("return_cross_check").is_not_null())), "janelas_que_ganharam_linha": tally(added),
+                  "marcas_refeitas": dict(sorted(redone_cells.group_by("coluna").len().iter_rows()))}
         labels["window_alerts"] = (out / "alertas/alertas_janela.parquet", table)
         if "v9_window_alerts" in cfg["inputs"]:
             labels["v9_window_alerts"] = (out / "alertas/janelas_testadas_provento_alertas.parquet", untested(pl.read_parquet(cfg["inputs"]["v9_window_alerts"]), relabeled))
@@ -676,7 +721,9 @@ def conferir_formacao(c) -> dict:
     changed += [relabeled.select(*KEY, pl.lit(n).alias("coluna")) for n in LABEL_COLUMNS] if relabeled is not None else []
     # a janela que não tinha linha muda também nas outras colunas da tabela de alertas
     changed += [_keyed(added).select(*KEY, pl.lit(n).alias("coluna")) for n in added.columns if n not in (*KEY, *LABEL_COLUMNS)] if relabeled is not None else []
-    pl.concat(changed).sort(*KEY, "coluna").write_csv(cells)
+    if relabeled is not None:  # a marca refeita pode ligar ou desligar o alerta da janela
+        changed += [redone_cells, redone_cells.select(*KEY, pl.lit("janela_com_alerta").alias("coluna"))]
+    pl.concat(changed).unique().sort(*KEY, "coluna").write_csv(cells)
     (out / "camadas").mkdir(parents=True)
     if labels:
         (out / "alertas").mkdir(parents=True)

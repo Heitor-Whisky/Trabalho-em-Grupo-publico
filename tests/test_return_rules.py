@@ -5,6 +5,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
+from marketdata.services import return_rules
 from marketdata.services.return_rules import RIGHTS_COLUMNS, b3_window_corrections, rights_corrections
 
 D = [date(2020, 1, d) for d in (2, 3, 6, 7)]
@@ -255,12 +256,18 @@ def test_the_versioned_table_is_the_reading_of_the_notices():
     read = lambda p: pl.read_csv(ROOT / p, infer_schema_length=0)
     key = ["company_id", "formation_date"]
     whole = read("versionado/live/direitos_subscricao/direitos_subscricao.csv")
+    alerts = whole.filter(pl.col("decisao") == "alertar")
+    whole = whole.filter(pl.col("decisao") != "alertar")
     table, shares = whole.filter(pl.col("tipo") == "direito"), whole.filter(pl.col("tipo") == "acao")
     measured = read("versionado/audits/avisos_ipe_20261224/direitos_janelas.csv").filter(pl.col("decisao").is_in(["corrigir", "suspender"])).sort(key)
     same = [*key, "decisao", "dia_ex", "novas_por_acao", "direito", "preco_do_direito", "preco_em"]
     assert table.columns == RIGHTS_COLUMNS and table.sort(key).select(same).equals(measured.select(same)) and table.height == 9
     notices = read("versionado/audits/avisos_ipe_20261224/direitos.csv")
     assert table.join(notices.select(*key, "sha256"), on=[*key, "sha256"], how="semi").height == 9
+    # the rights that measure nothing: two of the notices kept with an alert, and IFCM3 09/2024, whose ex day the B3 did not mark
+    assert alerts.select("simbolo_b3", "formation_date").rows() == [("PDGR3.B3", "2022-06-30"), ("PDGR3.B3", "2023-09-30"), ("IFCM3.B3", "2024-09-30")]
+    kept = read("versionado/audits/avisos_ipe_20261224/direitos_janelas.csv").filter(pl.col("decisao") == "manter com alerta")
+    assert alerts.head(2).select(same[:2] + same[3:]).equals(alerts.select(key).join(kept, on=key, how="inner").select(same[:2] + same[3:]))
     e10 = read("versionado/insumos/base/reconstrucoes_subscricoes_e10.csv")
     assert table.join(e10, on=key, how="semi").is_empty() and whole.join(read("versionado/live/deslistagem/registro_deslistagem.csv"), on=key, how="semi").is_empty()
     # shares of another company: E10 kept ENEV3 03/2012 with an alert, because the right had no value and nobody had read the spin-off of the same day
@@ -268,3 +275,19 @@ def test_the_versioned_table_is_the_reading_of_the_notices():
     read_shares = read("versionado/audits/avisos_ipe_20261224/acoes_janelas.csv").filter(pl.col("decisao") == "corrigir").select(
         *key, "dia_ex", "acoes_recebidas_por_acao", "acao_recebida", "preco_na_saida", pl.col("exit").alias("preco_em"))
     assert shares.height == 3 and shares.sort(key).select(*key, "dia_ex", "novas_por_acao", "direito", "preco_do_direito", "preco_em").rows() == read_shares.sort(key).rows()
+
+
+def test_a_right_that_measures_nothing_only_alerts():
+    day = date(2024, 9, 30)
+    row = dict(company_id="C", formation_date="2024-09-30", simbolo_b3="AAAA3.B3", tipo="direito", decisao="alertar", dia_ex="2024-11-13", novas_por_acao="0.25", direito="AAAA1",
+               preco_do_direito="0.01", preco_em="2024-12-09", documento="aviso", sha256="a" * 64, motivo="preço mínimo")
+    table = lambda **change: pl.DataFrame([row | change])
+    windows = pl.DataFrame({"company_id": ["C"], "formation_date": [day], "provider_symbol": ["AAAA3.SA"], "entry": [date(2024, 10, 1)], "exit": [date(2025, 1, 2)], "return_yahoo_adj": [-0.6]})
+    bars = pl.DataFrame({"provider_symbol": ["AAAA3.B3"] * 3, "date": [date(2024, 10, 1), date(2024, 11, 12), date(2024, 11, 13)], "close": [0.17, 0.12, 0.12]})
+    assert return_rules.rights_alerts(table(), windows, bars).rows() == [("C", day)]
+    assert return_rules.rights_alerts(table(decisao="corrigir"), windows, bars).is_empty()
+    assert return_rules.rights_corrections(table(), windows, bars).is_empty()  # the return stays
+    for change, text in ((dict(preco_do_direito="0.02"), "não se aplica"), (dict(novas_por_acao="0.11"), "não se aplica"), (dict(motivo=None), "motivo"),
+                         (dict(dia_ex="2025-01-03"), "fora da janela"), (dict(simbolo_b3="BBBB3.B3"), "outro símbolo"), (dict(company_id="D"), "sem janela")):
+        with pytest.raises(ValueError, match=text):
+            return_rules.rights_alerts(table(**change), windows, bars)

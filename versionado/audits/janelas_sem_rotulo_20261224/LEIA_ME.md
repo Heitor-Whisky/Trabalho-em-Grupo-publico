@@ -18,4 +18,14 @@ As seis são AALR3 09/2024, BIED3 03/2023 e 06/2025, MEAL3 09/2015, RNEW3 09/202
 
 **Errata da v17: 62 dessas janelas tinham alerta de evento e apareciam sem nenhum.** São 60 com pregões em situação especial (53 no boletim da recuperação judicial, as outras na extrajudicial, em papel sancionado ou no boletim 58) e duas com restituição de capital (OIBR3 12/2012 e BRPR3 06/2023). Estão na coluna `alerta_por_evento`. Na v17, elas ficaram no cenário `sem_janelas_com_alerta`, que deveria tirá-las. A amostra principal não usa esse alerta. Na base nova, 67 das 771 ficam com `janela_com_alerta`: as 62 e as seis sem comparação, com a RNEW3 09/2022 nas duas contas.
 
-**Controle.** A mesma regra, aplicada às 10.997 janelas que já tinham linha, devolve as marcas que elas têm, menos em cinco ([controle_divergencias.csv](controle_divergencias.csv)): OIBR3 06/2012 e SMLE3 06/2014 (a série de hoje tem a restituição), CGAS5 09/2019 e DXCO3 09/2021 (a série de hoje tem o provento da marca X) e PRIO3 12/2013 (a série de hoje inclui o boletim 58). As cinco vêm da série, que mudou desde a v17, e não da regra. O passo não muda essas cinco: só acrescenta a linha que falta.
+**As janelas que já tinham linha.** A mesma regra refaz as marcas de evento das outras 10.997 janelas, para que toda janela seja lida na mesma série. O rótulo delas não muda, porque pode vir de decisão. Mudam seis marcas em cinco janelas ([marcas_refeitas.csv](marcas_refeitas.csv)):
+
+| Janela | Marca | v17 | Base nova | Causa |
+|---|---|---|---|---|
+| OIBR3 06/2012 | restituição de capital | não | sim | a série de hoje tem a restituição |
+| SMLE3 06/2014 | restituição de capital | não | sim | idem |
+| PRIO3 12/2013 | situação especial e boletim 58 | não | sim | a série de hoje inclui o boletim 58 |
+| CGAS5 09/2019 | marca X sem fator | sim | não | a série de hoje tem o provento dessa marca |
+| DXCO3 09/2021 | marca X sem fator | sim | não | idem |
+
+**As três primeiras são errata da v17:** o evento existe e a janela aparecia sem ele. As células que mudam saem em `celulas_mudadas.csv`, e o recibo as conta em `marcas_refeitas`.
