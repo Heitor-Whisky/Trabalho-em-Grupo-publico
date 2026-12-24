@@ -40,10 +40,12 @@ mark (D, J or R) with no cash event bound to the bar (an unrecorded distribution
 unknown, not zero); so does the first bar of a new ticker in a lineage whose |log gross return|
 exceeds a threshold (a share exchange, not a rename).
 
-B3 keeps the ex letters on the paper for some days after the ex day. With ``carried_cash_marks`` (24/12/2026),
-the cash letters of a bar with a recorded share-ratio event do not break the series when the bar before shows the
-same cash letters: they are the ones of the earlier distribution, and the change of the number is the ratio event.
-Without it (default, v17), a bonus a few days after a dividend read as an unrecorded distribution.
+B3 keeps the ex letters on the paper for some days after the ex day. With ``carried_marks`` (24/12/2026), on a bar
+with a recorded event, letters equal to those of the bar before are the ones of the earlier event, and the change of
+the number is the recorded one: the cash letters do not break the series on a bar with a recorded share-ratio event,
+nor the spin-off or subscription letters on a bar with a recorded cash or share-ratio event. Without it (default,
+v17), a bonus a few days after a dividend read as an unrecorded distribution, and a dividend a few days after a
+spin-off as another spin-off.
 """
 import polars as pl
 
@@ -181,10 +183,10 @@ def gross_return(previous, cash_formula="reinvest"):
     return (pl.col("close") * pl.col("share_ratio") + pl.col("cash_per_share")) / previous
 
 
-def total_return(bars, cash, stock, marker_breaks=False, junction_break_log=None, cash_formula="reinvest", carried_cash_marks=False):
+def total_return(bars, cash, stock, marker_breaks=False, junction_break_log=None, cash_formula="reinvest", carried_marks=False):
     """Adjusted close per bar (see module docstring) with the cash per share, share ratio,
     adjustment segment and break reason at each bar; also returns the bound events.
-    ``cash_formula``: ``"reinvest"`` (default, v17) or ``"canonical"``; ``carried_cash_marks``: see the module docstring."""
+    ``cash_formula``: ``"reinvest"`` (default, v17) or ``"canonical"``; ``carried_marks``: see the module docstring."""
     if cash_formula not in CASH_FORMULAS:
         raise ValueError(f"cash_formula desconhecida: {cash_formula}")
     bound = bind_events(bars, cash, stock).with_row_index("_event")
@@ -223,12 +225,18 @@ def total_return(bars, cash, stock, marker_breaks=False, junction_break_log=None
             later = (same.shift(-1).over("provider_symbol").fill_null(False) & ~pl.col("distribution_changed").shift(-1).over("provider_symbol").fill_null(True))
             b = b.with_columns(pl.when(later).then(pl.col("ex_marks").shift(-1).over("provider_symbol")).otherwise(pl.lit("")).alias("_next_marks"))
             ratio_mark = (pl.col("ex_marks") + pl.col("_next_marks")).str.contains(f"[{RATIO_MARKS}]")
-            letters = pl.col("ex_marks").str.replace_all(f"[^{CASH_MARKS}]", "")
-            carried = (pl.lit(carried_cash_marks) & pl.col("ratio_event") & (letters == letters.shift(1).over("provider_symbol"))).fill_null(False)
+
+            def carried(marks, event):
+                """The letters among ``marks`` are those of the bar before, and ``event`` explains the change of the number."""
+                letters = pl.col("ex_marks").str.replace_all(f"[^{marks}]", "")
+                return (pl.lit(carried_marks) & event & (letters == letters.shift(1).over("provider_symbol"))).fill_null(False)
+
+            old_cash = carried(CASH_MARKS, pl.col("ratio_event"))
+            old_break = carried(BREAK_MARKS, pl.col("cash_event") | pl.col("ratio_event"))
             reason = (reason.when(pl.col("distribution_changed") & ratio_mark & ~pl.col("ratio_event"))
                       .then(pl.lit(BREAK_REASONS[2]))
-                      .when(pl.col("distribution_changed") & pl.col("ex_marks").str.contains(f"[{BREAK_MARKS}]")).then(pl.lit(BREAK_REASONS[3]))
-                      .when(pl.col("distribution_changed") & pl.col("ex_marks").str.contains(f"[{CASH_MARKS}]") & ~pl.col("cash_event") & ~carried)
+                      .when(pl.col("distribution_changed") & pl.col("ex_marks").str.contains(f"[{BREAK_MARKS}]") & ~old_break).then(pl.lit(BREAK_REASONS[3]))
+                      .when(pl.col("distribution_changed") & pl.col("ex_marks").str.contains(f"[{CASH_MARKS}]") & ~pl.col("cash_event") & ~old_cash)
                       .then(pl.lit(BREAK_REASONS[5])))
         if junction_break_log is not None:
             jump = gross.log().abs()

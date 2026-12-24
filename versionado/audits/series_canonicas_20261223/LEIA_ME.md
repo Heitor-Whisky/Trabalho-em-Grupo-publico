@@ -79,11 +79,17 @@ Em 24/12/2026 os PRs 181 e 186 puseram em `eventos_documentados.csv` 49 provento
 - **Janelas do Yahoo sem comparação com a B3: de 225 para 201** (`com_proventos_fras_le/janelas_sem_comparacao.csv`), 119 delas com divergência maior que 1 ponto. As 24 que saem são da FRAS3.
 - **Correções de `retornos_novos`:** eram 531 pela regra antiga. Pela regra do PR 184 (a B3 em toda janela com a série completa) são 9.735, das quais 9.675 pela série da B3 e 60 por saída da bolsa.
 
-## A letra de provento que sobra, e os doze eventos do PR 188
+## A letra que sobra no papel, e os doze eventos do PR 188
 
-No dia em que a ação passa a ser negociada sem direito a um provento, a B3 marca o papel com uma letra (D de dividendo, J de juros, R de rendimento) e muda o número da distribuição. A letra fica no papel por mais alguns pregões. Se nesses pregões sai uma bonificação ou um desdobramento, o número muda de novo, e a montagem lia a letra velha como um segundo provento, sem registro. A série parava ali, embora não faltasse nada.
+No dia em que a ação passa a ser negociada sem direito a um evento, a B3 marca o papel com uma letra (D de dividendo, J de juros, R de rendimento, C de cisão, S de subscrição) e muda o número da distribuição. A letra fica no papel por mais alguns pregões. Se nesses pregões sai outro evento, o número muda de novo, e a montagem lia a letra velha como um segundo evento, sem registro. A série parava ali, embora não faltasse nada.
 
-**A regra agora:** num pregão com bonificação, desdobramento ou grupamento registrado, letras de provento iguais às do pregão anterior não param a série. Letra nova, ou pregão sem evento em ação registrado, para como antes. Vale para toda companhia, só nas séries da fórmula canônica (`carried_cash_marks` em `b3_total_return.total_return`); a leitura da v17 não muda.
+**A regra agora:** num pregão com evento registrado, letras iguais às do pregão anterior são do evento velho e não param a série.
+
+- Letra de provento (D, J, R): vale no pregão com bonificação, desdobramento ou grupamento registrado.
+- Letra de cisão ou de subscrição (C, S): vale também no pregão com provento em dinheiro registrado. A série já parou no dia ex da cisão ou da subscrição, e não para de novo.
+- Letra nova, ou pregão sem evento registrado, para como antes.
+
+Vale para toda companhia, só nas séries da fórmula canônica (`carried_marks` em `b3_total_return.total_return`); a leitura da v17 não muda.
 
 As séries foram refeitas com a regra e com os doze eventos em ação que o PR 188 leu nos documentos. `letra_que_sobra/manifest.json` traz os sha256. **São estas as que valem até a safra da rodada.**
 
@@ -91,14 +97,16 @@ As séries foram refeitas com a regra e com os doze eventos em ação que o PR 1
 |---|---|---|---|
 | Paradas por evento em ação sem registro | 21 | 9 | 9 |
 | Paradas por dinheiro sem registro | 102 | 103 | 66 |
+| Paradas por cisão ou subscrição | 684 | 685 | 679 |
 | Correções de `retornos_novos` | 9.735 | 9.740 | 9.758 |
 | Janelas do Yahoo sem comparação com a B3 | 201 | 196 | 178 |
 
-- **As 37 paradas que saem** (`letra_que_sobra/quebras_que_saem.csv`) são todas em dia de bonificação ou desdobramento registrado. O retorno do dia, já com o evento, fica entre −6,7% e +3,6% (em logaritmo), ou seja, o evento explica o preço.
+- **Saem 43 paradas e não entra nenhuma** (`letra_que_sobra/quebras_que_saem.csv`). 37 são letra de provento em dia de bonificação ou desdobramento registrado; o retorno do dia, já com o evento, fica entre −6,7% e +3,6% (em logaritmo), ou seja, o evento explica o preço.
+- **As outras seis são letra de cisão ou de subscrição**, lidas uma a uma: AMER3 28/03/2011, ISAE4 02/05/2011, DXCO3 17/02/2012, CSAN3 15/10/2014, GFSA3 23/03/2017 e EPAR3 27/12/2023. Em todas a série já tinha parado de um a sete pregões antes, no dia ex da cisão ou da subscrição, e o pregão que sai tem provento ou grupamento registrado. Nenhum retorno trimestral muda por elas, porque a parada verdadeira está na mesma janela.
 - **As 23 janelas novas** (`letra_que_sobra/correcoes_novas.csv`) ficam a no máximo 0,55 ponto do Yahoo, que é a prova de fora: cinco vêm dos eventos e 18 da regra.
 - **Nenhuma correção que já existia muda ou sai**, e as 60 saídas da bolsa dão o mesmo retorno.
-- **A GFSA3 de 23/03/2017 continua parada**, porque a marca é da cisão da Tenda.
-- **As saídas agora se repetem byte a byte.** Antes, a soma de proventos do mesmo dia e a ordem dos empates variavam com o número de threads; três montagens, com 1, 2 e 4, dão os mesmos arquivos.
+- **Com a tabela dos direitos de subscrição (PR 190)**, as nove janelas dela saem da lista: são 9.767 correções (sete com o valor do direito somado e duas suspensas) e 169 janelas sem comparação, 163 por parada da série e seis sem pregão na ponta (`letra_que_sobra/janelas_sem_comparacao.csv`). Em 90 a divergência passa de 1 ponto.
+- **As saídas agora se repetem byte a byte.** Antes, a soma de proventos do mesmo dia e a ordem dos empates variavam com o número de threads.
 
 ## O que falta
 

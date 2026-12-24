@@ -9,8 +9,8 @@ A configuração (JSON) traz exatamente:
 - ``eventos`` pode ser uma lista de pastas, da mais antiga à mais nova: b3_total_return.union_records lê cada ato da mais nova que o tem;
 - ``parcelas``: a tabela dos registros iguais de provento (versionado/live/parcelas_b3/parcelas_iguais.csv; b3_total_return.cash_events), ou null para
   contar cada repetição uma vez, a regra anterior a 23/12/2026;
-- ``formula_dia_ex``: a das séries que se estendem (``reinvest`` ou ``canonical``; b3_total_return.gross_return), a mesma das barras congeladas (canonical: também a letra de
-  provento que sobra, como em series_canonicas);
+- ``formula_dia_ex``: a das séries que se estendem (``reinvest`` ou ``canonical``; b3_total_return.gross_return), a mesma das barras congeladas (canonical: também a letra
+  que sobra, como em series_canonicas);
 - ``series``: para cada série de ``signal_reference_series``, pelo fim do caminho dela, a receita {"bdi": "v1" ou "v2", "alerta": [...],
   "documentados": true ou false}, ou null na série sem papel vivo, que fica como está. Série sem entrada para a montagem.
 

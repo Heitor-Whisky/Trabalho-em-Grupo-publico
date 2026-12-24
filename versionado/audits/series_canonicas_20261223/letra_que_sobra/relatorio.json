@@ -14,12 +14,12 @@
  "quebras": {
   "lineage_exchange": 7,
   "recorded_event_without_ratio": 29,
-  "spinoff_or_subscription": 685,
+  "spinoff_or_subscription": 679,
   "unrecorded_cash_event": 66,
   "unrecorded_stock_event": 9
  },
  "quebras_que_mudam": {
-  "sai": 335
+  "sai": 341
  },
  "dias_que_mudam": {
   "formula": 8373,
