@@ -223,9 +223,11 @@ class ResearchIndicators(AdvancedIndicators):
             disclosed=older_than_statements(disclosed,self._filed([ebit,dda,dfc]))
             if disclosed.value is None:return 'none',unavailable('disclosed_EBITDA_judge_unusable',[blocked,disclosed])
         limit=tolerance*abs(disclosed.value)
-        # The DFC cell that was left without proof has two readings, and the disclosed value is documentary: it may choose between them too.
+        # The DFC cell that was left without proof has a second reading. It is heard only when neither the DVA nor the sum by code fits:
+        # it must not make ambiguous a choice that the disclosed value already made.
         misfit=lambda r:abs(ebit.value+r.value-disclosed.value)
-        dfc=min((r for r in self.unproved_readings.get(('dda_dfc_candidate',end,ttm),()) if misfit(r)<=limit),key=misfit,default=dfc)
+        if min(misfit(dda),misfit(dfc))>limit:
+            dfc=min((r for r in self.unproved_readings.get(('dda_dfc_candidate',end,ttm),()) if misfit(r)<=limit),key=misfit,default=dfc)
         distance={side:abs(ebit.value+cell.value-disclosed.value) for side,cell in (('DVA',dda),('DFC',dfc))}
         fits=[side for side,d in distance.items() if d<=limit]
         record={'policy_version':policy['version'],'tolerance_relative':str(tolerance),'window':[start,end],

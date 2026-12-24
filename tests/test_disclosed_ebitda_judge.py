@@ -266,6 +266,8 @@ def unproved(vals, records=(), readings=(7,), judge=JUDGE):
     ('105', (7, 60), 5, 'DVA'),
     ('107.5', (7, 60), 7, 'DFC'),
     ('160', (7, 60), 60, 'DFC'),  # o divulgado escolhe também entre as duas leituras da DFC
+    ('105', (7, 5.6), 5, 'DVA'),  # a segunda leitura também cabe, mas a DVA já coube: não fica ambíguo
+    ('107', (7, 6.5), 7, 'DFC'),  # nem troca a soma por código que já coube
 ])
 def test_the_disclosed_value_still_judges_an_empty_dfc_that_disagrees_with_the_dva(tmp_path, disclosed, readings, value, source):
     cell = unproved(values(), [record(tmp_path, disclosed)], readings).result_dda('2023-03-31', False)
