@@ -104,3 +104,12 @@ companhia,nome,documento,consolidado,inicio,fim,entregue,coluna,lucro_publicado,
 027707,AUTOMOB PARTICIPAÇÕES S.A.,141876,True,2022-01-01,2022-12-31,2024-09-24,comparativo do ano anterior,,247541000,,,,,"as tabelas trazem dois valores para a conta, e ela já está vazia"
 027740,PRIO FORTE S.A.,142299,True,2024-01-01,2024-03-31,2024-10-22,do próprio período,273234000,263751000,,,,,o documento seguinte traz um terceiro valor (274.144): a ler no RAD
 027740,PRIO FORTE S.A.,147791,True,2024-01-01,2024-03-31,2025-05-15,comparativo do ano anterior,274144000,263751000,,,,,o documento seguinte traz um terceiro valor (274.144): a ler no RAD
+020010,EQUATORIAL ENERGIA S.A.,12197,True,2011-01-01,2011-09-30,2011-10-27,do próprio período,126089000,195582000,parcela_na_descontinuada,3.10.02.01,,,
+020028,VALID SOLUÇÕES S.A.,123969,True,2021-01-01,2021-12-31,2023-03-08,comparativo do ano anterior,81062000,57917000,parcela_na_descontinuada,3.10.01.01,,,
+004448,COBRASMA S.A.,132508,True,2022-01-01,2022-09-30,2023-11-14,comparativo do ano anterior,-2235972000,-2260832000,conta_sem_prova,,,,
+024392,HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.,137195,True,2024-01-01,2024-03-31,2024-05-13,do próprio período,77423000,83388000,conta_sem_prova,,,,
+019100,CONTAX PARTICIPAÇÕES S.A. - EM RECUPERAÇÃO JUDICIAL,137539,True,2024-01-01,2024-03-31,2024-05-15,do próprio período,-21390000,129515000,conta_sem_prova,,,,
+024058,ALLIANÇA SAÚDE E PARTICIPAÇÕES S.A.,145723,True,2023-01-01,2023-12-31,2025-03-25,comparativo do ano anterior,-212133000,-218559000,conta_sem_prova,,,,
+024058,ALLIANÇA SAÚDE E PARTICIPAÇÕES S.A.,145723,True,2024-01-01,2024-12-31,2025-03-25,do próprio período,-111202000,-117236000,conta_sem_prova,,,,
+020010,EQUATORIAL ENERGIA S.A.,32170,True,2012-01-01,2012-09-30,2013-10-31,comparativo do ano anterior,149833000,232754000,parcela_na_descontinuada,3.10.02.01,,,
+020010,EQUATORIAL ENERGIA S.A.,32170,True,2013-01-01,2013-09-30,2013-10-31,do próprio período,130778000,131129000,parcela_na_descontinuada,3.10.02.01,,,

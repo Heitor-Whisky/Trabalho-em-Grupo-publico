@@ -26,13 +26,13 @@ Corrigir só o lucro abriria uma divergência com o lucro antes dos impostos, e 
 | Forma | Quando | O que faz | Janelas |
 | --- | --- | --- | ---: |
 | `documento_anterior` | Outro documento já entregue traz a mesma janela com o lucro provado, e só muda a partir de uma conta | Corrige essa conta e os totais até o lucro | 25 |
-| `parcela_na_descontinuada` | A diferença é uma parcela que entrou na 3.10 sem ser operação descontinuada: a parte dos não controladores ou a reversão dos juros sobre o capital próprio | Corrige a 3.10 e o lucro | 6 |
+| `parcela_na_descontinuada` | A diferença é uma parcela que entrou na 3.10 sem ser operação descontinuada: a parte dos não controladores ou a reversão dos juros sobre o capital próprio | Corrige a 3.10 e o lucro | 10 |
 | `antes_dos_impostos` | O fluxo de caixa do documento traz o lucro antes dos impostos certo | Corrige 3.07, 3.09 e 3.11 | 8 |
-| `conta_sem_prova` | O documento prova o lucro, mas não diz qual conta acima dele está errada | Corrige o lucro. 3.07, 3.08, 3.09 e 3.10 ficam vazias, com causa | 48 |
+| `conta_sem_prova` | O documento prova o lucro, mas não diz qual conta acima dele está errada | Corrige o lucro. 3.07, 3.08, 3.09 e 3.10 ficam vazias, com causa | 53 |
 
 Três regras completam:
 
-- **A divisão entre os sócios** que não soma o lucro certo é trocada pela da mutação do patrimônio, que tem uma coluna para cada parte. Sem ela, fica vazia (só o comparativo de 06/2025 no ITR 06/2026 da Vivara).
+- **A divisão entre os sócios** que não soma o lucro certo é trocada pela da mutação do patrimônio, que tem uma coluna para cada parte. Sem ela, fica vazia (o comparativo do ITR 06/2026 da Vivara e a versão 1 de três ITR, da Equatorial e da Contax).
 - **O EBIT e as contas acima dele** só são corrigidos quando outro documento mostra a linha. Se ele é posterior, a correção vale desde a entrega dele, como manda a regra da data da prova. São sete casos: Sansuy 2022, Ferrovia Centro-Atlântica 2024, BR Malls 09/2023 e 2023, Log-In 03/2022, Serena 2021 e Cury 03/2023.
 - **Diferença menor que 1% do lucro**, sem prova de qual conta errou, fica como publicada. Corrigir trocaria um erro pequeno por quatro contas vazias.
 
@@ -54,7 +54,7 @@ O valor publicado continua guardado. A correção do lucro, da receita e do caix
 | Vittia | ITR 03/2022, 114792 | 37.690 | 15.581 | o resultado financeiro |
 | Ferrovia Centro-Atlântica | DFP 2024, 145792 | 236.558 | 263.558 | 27.000 a menos nas outras despesas |
 
-Receita: oito ITR da Hapvida, de 2023 a 2026 (despesa de seguros), e o ITR 06/2021 da Vivara, repetido no comparativo do ITR 06/2022 (custo das mercadorias). Caixa: ITR 09/2022 da Agrogalaxy (122098), de −295.186 para −416.439.
+Receita: oito ITR da Hapvida, de 2023 a 2026, e a versão 1 do de 06/2024 (despesa de seguros), e o ITR 06/2021 da Vivara, repetido no comparativo do ITR 06/2022 (custo das mercadorias). Caixa: ITR 09/2022 da Agrogalaxy (122098), de −295.186 para −416.439.
 
 ## O efeito na Base 3.0
 
@@ -72,6 +72,7 @@ São 18 janelas, com o motivo em `casos_lucro.csv` (coluna `motivo_fora`):
 
 Outros limites:
 
+- **Versões substituídas.** Os dados abertos só trazem a última versão, e a v17 lê também a anterior em 13 dos documentos. Elas foram lidas à parte: sete têm o mesmo erro no lucro, e uma, na receita, e entram aqui. Ficam como publicadas a DFP 2022 v1 da Valid (123969, no próprio ano), a DFP 2011 v1 da Sondotécnica (15872) e a DFP 2010 v1 da Dexxos (6245), em que só um quadro traz o lucro certo. A correção delas começa na versão 2.
 - **Coluna inteira de outro período.** Em Afluente 09/2014, CEG 09/2024, Auren 03/2021, Tecblu 09/2016 e Smiles 06/2020, a coluna errada alcança também a receita e o EBIT. O documento só prova o lucro. As outras contas ficam como publicadas.
 - **O trimestre isolado** não tem fluxo de caixa nem valor adicionado, e quase nunca dois quadros que provem o lucro. A busca só olhou o acumulado.
 - **Kepler Weber, comparativo de 9M25 no ITR 09/2026 (162281).** O sinal trocado o recusou por R$ 214 mil de diferença no fluxo de caixa. Aqui ele entra, porque a mutação do patrimônio e o valor adicionado trazem o mesmo lucro do documento original (91.518).
@@ -80,7 +81,7 @@ Outros limites:
 ## Os arquivos
 
 - `casos_lucro.csv`, `casos_receita.csv`, `casos_caixa.csv`: uma linha por janela, com o valor publicado, o provado e a forma da correção.
-- `linhas.csv`: as linhas das tabelas que o motor lê, copiadas da v17 e, em 162281, 162661 e 162698, da safra de 07/12/2026.
+- `linhas.csv`: as linhas das tabelas que o motor lê, copiadas da v17 (as duas versões, quando ela lê as duas) e, em 162281, 162661 e 162698, da safra de 07/12/2026.
 - `vizinhos.csv`: a demonstração do resultado de outro documento da companhia para a mesma janela, dos dados abertos da CVM.
 - `gerar_regras.py`: confere cada prova e escreve as regras `STATEMENT_PROOF_` em `versionado/live/regras_curadas.json`.
 
