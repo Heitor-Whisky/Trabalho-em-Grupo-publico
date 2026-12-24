@@ -15,10 +15,10 @@
     "limitation": "Não exclui. A lista das correções é o log da capitalização da base inteira. As marcas antigas (capitalizacao_corrigida, capitalizacao_v17_corrigida e outras) dizem que correção a linha teve naquela versão e não mudam."
    },
    "capitalizacao_prova_posterior": {
-    "definition": "O valor de mercado foi corrigido por um documento entregue depois do mês",
+    "definition": "O valor de mercado da linha depende de um documento entregue depois do mês",
     "formula": "",
     "unit": "booleano",
-    "limitation": "Não exclui. O número é o certo para o mês, mas quem investia então não o tinha. Um estudo que só aceite o que se sabia na data filtra por esta marca. A data da prova está em erro_provado_data_prova, na tabela da capitalização."
+    "limitation": "Não exclui. O número é o certo para o mês, mas quem investia então não o tinha. Um estudo que só aceite o que se sabia na data filtra por esta marca. Cobre o registro do erro provado e as correções que a própria FF3 faz com documento posterior (FRE desmentido ou mantido por informação posterior, tesouraria pela posição ou versão posterior, leitura descartada ou corrigida e outras). O FRE que um documento posterior só confirma, sem nada que o desmentisse até o mês, não leva a marca. As colunas que marcaram e a data da prova mais tardia estão na lista prova_posterior.csv do recibo da capitalização."
    },
    "retorno_yahoo_sem_serie_b3": {
     "definition": "O retorno ficou com o Yahoo porque a B3 não fecha a conta da janela, e há sinal de que as duas fontes diferem",
@@ -99,7 +99,7 @@
     "limitation": "Desde a Base 4.0 não conta o mês lido da B3, que passou a ser a regra. Marca menos linhas que na v17 por isso. Cenário sem_sinal_mercado_ajustado."
    },
    "ln_me": {
-    "limitation": "Capitalização documental da FF3 2.25, refeita na base inteira: ações em circulação do documento conhecido na data, com as regras de unit, direitos econômicos, classe sem negócio, tesouraria e escala iguais para todas as companhias. Correção provada por documento posterior ao mês leva a marca capitalizacao_prova_posterior."
+    "limitation": "Capitalização documental da FF3 2.25, refeita na base inteira: ações em circulação do documento conhecido na data, com as regras de unit, direitos econômicos, classe sem negócio, tesouraria e escala iguais para todas as companhias. Linha cujo valor depende de documento posterior ao mês, pelo registro do erro provado ou por regra da própria FF3, leva a marca capitalizacao_prova_posterior."
    },
    "bm": {
     "limitation": "Patrimônio dos controladores (2.03 − 2.03.09 no consolidado; 2.03 do individual em escopo individual), conhecido na formação, sobre o valor de mercado da FF3 2.25, que só cobre a controladora. Nulo com patrimônio dos controladores menor ou igual a zero (convenção de Fama-French); o cenário bm_com_pl_negativo mantém o patrimônio negativo; bm_pl_total usa o patrimônio total."
