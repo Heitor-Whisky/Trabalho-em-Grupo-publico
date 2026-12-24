@@ -1966,6 +1966,10 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     seguidos = (("2014-05-30", 99781567.0), ("2013-12-31", 98105660.0))
     assert confere("2014-06-23", 99782000.0, 2135697.0, seguidos) == fica and confere("2014-06-25", 99782000.0, 2135697.0, seguidos) == (fre, 2135697.0, False)
     assert confere("2014-06-23", 101917264.0, 2135697.0, seguidos) == ("2014-06-23", 0.0, False)
+    # a âncora igual à soma já trazia outro aumento, de tamanho parecido e ainda sem documento (_r67, 020060 02/2019): 369.542 não é 375.225; em milhares, é
+    outro = (("2014-05-30", 15853203.0),)
+    assert confere("2014-06-23", 16222745.0, 375225.0, outro) == fica
+    assert confere("2014-06-23", 16228000.0, 375225.0, outro) == ("2014-06-23", 0.0, False)
     # o aumento entra na base da âncora, com o evento no meio (020354, 021482: a âncora certa não leva marca)
     split = [(D("2014-08-01"), "ON", 0.1, D("2014-07-01"))]
     assert confere("2014-09-15", 14.0, eventos=split) == fica
