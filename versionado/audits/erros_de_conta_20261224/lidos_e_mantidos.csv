@@ -1,0 +1,60 @@
+companhia,nome,documento,inicio,fim,lucro_publicado_mil,lucro_nos_outros_quadros_mil,provas,motivo
+002062,CAFE SOLUVEL BRASILIA SA,6160,2010-01-01,2010-12-31,-280193.0,-305706.0,DMPL+DVA,"a soma dos sócios, com minoritários, repete o lucro publicado: dois quadros contra dois"
+002062,CAFE SOLUVEL BRASILIA SA,21889,2010-01-01,2010-12-31,-280193.0,-305706.0,DMPL+DVA,"a soma dos sócios, com minoritários, repete o lucro publicado: dois quadros contra dois"
+002062,CAFE SOLUVEL BRASILIA SA,21889,2011-01-01,2011-12-31,334631.0,1035398.0,DMPL+DVA,"a soma dos sócios, com minoritários, repete o lucro publicado: dois quadros contra dois"
+002453,CIA ENERGETICA DE MINAS GERAIS - CEMIG,109865,2020-01-01,2020-09-30,769.0,1592816.0,DMPL+DVA+DFC,o catálogo da v17 já corrige
+002453,CIA ENERGETICA DE MINAS GERAIS - CEMIG,109865,2021-01-01,2021-09-30,1147.0,2790467.0,DMPL+DFC,o catálogo da v17 já corrige
+006815,IGB ELETRONICA S.A - EM RECUPERACAO JUDICIAL,9734,2010-01-01,2010-03-31,-122.61500000000001,-13.398,DMPL+DVA,"os outros quadros trazem o lucro de outro período, ou o documento está fora da escala"
+006815,IGB ELETRONICA S.A - EM RECUPERACAO JUDICIAL,59830,2010-01-01,2010-09-30,-141034.0,-13398.0,DMPL+DVA,"os outros quadros trazem o lucro de outro período, ou o documento está fora da escala"
+006815,IGB ELETRONICA S.A - EM RECUPERACAO JUDICIAL,30129,2012-01-01,2012-06-30,7285.0,14610.0,DMPL+DVA,"os outros quadros trazem o lucro de outro período, ou o documento está fora da escala"
+007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,11098,2011-01-01,2011-06-30,-7763.0,-31604.0,DMPL+DVA,"só a parte dos não controladores difere, e a demonstração do resultado e o documento seguinte repetem o lucro publicado"
+007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,13024,2010-01-01,2010-09-30,20208.0,12552.0,DMPL+DVA,"só a parte dos não controladores difere, e a demonstração do resultado e o documento seguinte repetem o lucro publicado"
+007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,13024,2011-01-01,2011-09-30,-20293.0,-48655.0,DMPL+DVA,"só a parte dos não controladores difere, e a demonstração do resultado e o documento seguinte repetem o lucro publicado"
+007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,20764,2011-01-01,2011-06-30,-7763.0,-31604.0,DMPL+DVA,"só a parte dos não controladores difere, e a demonstração do resultado e o documento seguinte repetem o lucro publicado"
+007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,20764,2012-01-01,2012-06-30,-50197.0,-49459.0,DMPL+DVA,"só a parte dos não controladores difere, e a demonstração do resultado e o documento seguinte repetem o lucro publicado"
+007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,22638,2011-01-01,2011-09-30,-20293.0,-48655.0,DMPL+DVA,"só a parte dos não controladores difere, e a demonstração do resultado e o documento seguinte repetem o lucro publicado"
+007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,72172,2017-01-01,2017-06-30,-92520.0,-93942.0,DMPL+DVA,"só a parte dos não controladores difere, e a demonstração do resultado e o documento seguinte repetem o lucro publicado"
+007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,77976,2017-01-01,2017-06-30,-92520.0,-93942.0,DMPL+DVA,"só a parte dos não controladores difere, e a demonstração do resultado e o documento seguinte repetem o lucro publicado"
+007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,77976,2018-01-01,2018-06-30,-109193.0,-111950.0,DMPL+DVA,"só a parte dos não controladores difere, e a demonstração do resultado e o documento seguinte repetem o lucro publicado"
+007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,87180,2018-01-01,2018-06-30,-109193.0,-111950.0,DMPL+DVA,"só a parte dos não controladores difere, e a demonstração do resultado e o documento seguinte repetem o lucro publicado"
+010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,141081,2024-01-01,2024-06-30,-549.0,-651.0,DMPL+DVA,"a soma dos sócios, com minoritários, repete o lucro publicado; em 09/2024 o documento seguinte confirma"
+010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,143292,2024-01-01,2024-09-30,6082.0,6609.0,DMPL+DVA,"a soma dos sócios, com minoritários, repete o lucro publicado; em 09/2024 o documento seguinte confirma"
+010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,151292,2024-01-01,2024-06-30,-549.0,-651.0,DMPL+DVA,"a soma dos sócios, com minoritários, repete o lucro publicado; em 09/2024 o documento seguinte confirma"
+010960,SPRINGER S.A.,72799,2017-01-01,2017-03-31,-4357.0,-4411.0,DMPL+DFC,os outros quadros trazem só a parte dos controladores
+010960,SPRINGER S.A.,74732,2017-01-01,2017-03-31,-4357.0,-4411.0,DMPL+DFC,os outros quadros trazem só a parte dos controladores
+012572,RECRUSUL S.A.,93340,2020-01-01,2020-03-31,-1260.0,-965.0,DMPL+DVA,"a soma dos sócios, com minoritários, repete o lucro publicado, e os outros quadros trazem dois valores"
+012572,RECRUSUL S.A.,103766,2020-01-01,2020-03-31,-1260.0,-965.0,DMPL+DVA,"a soma dos sócios, com minoritários, repete o lucro publicado, e os outros quadros trazem dois valores"
+015458,EMBPAR PARTICIPAÇÕES S/A,65540,2016-01-01,2016-03-31,2201.0,-12050.0,DMPL+DVA,a coluna inteira é de outro período: corrigida em colunas_de_outro_periodo_20261224
+019623,DIAGNOSTICOS DA AMERICA S.A.,135758,2023-01-01,2023-12-31,-1129770.0,-1157999.0,DMPL+SOC,"as duas parcelas dos não controladores (8.017 e 28.229) somam o lucro publicado, e o fluxo de caixa confirma o lucro antes dos impostos"
+019623,DIAGNOSTICOS DA AMERICA S.A.,145811,2023-01-01,2023-12-31,-1129770.0,-1157999.0,DMPL+DVA+SOC,"as duas parcelas dos não controladores (8.017 e 28.229) somam o lucro publicado, e o fluxo de caixa confirma o lucro antes dos impostos"
+019763,EDP - ENERGIAS DO BRASIL S.A.,8237,2010-01-01,2010-03-31,200427.0,197984.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+019763,EDP - ENERGIAS DO BRASIL S.A.,10342,2010-01-01,2010-06-30,365244.0,359889.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+019763,EDP - ENERGIAS DO BRASIL S.A.,10342,2011-01-01,2011-06-30,400567.0,392959.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+019763,EDP - ENERGIAS DO BRASIL S.A.,12173,2011-01-01,2011-09-30,536832.0,524791.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+019763,EDP - ENERGIAS DO BRASIL S.A.,14860,2010-01-01,2010-12-31,736641.0,719484.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+019763,EDP - ENERGIAS DO BRASIL S.A.,14860,2011-01-01,2011-12-31,691716.0,672106.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+019763,EDP - ENERGIAS DO BRASIL S.A.,17104,2012-01-01,2012-03-31,191795.0,187987.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+019771,ARTERIS S.A.,119804,2022-01-01,2022-06-30,-714976.0,-1037372.0,DMPL+DVA+DFC+SOC,o catálogo da v17 já corrige
+020036,BRASILAGRO - CIA BRAS DE PROP AGRICOLAS,115809,2021-07-01,2022-03-31,741795.0,488989.0,DMPL+DVA+DFC+SOC,o sinal trocado já corrige
+020605,JHSF PARTICIPACOES S.A.,61054,2015-01-01,2015-09-30,14822.0,21108.0,DMPL+DVA,o documento seguinte traz a parte dos não controladores que fecha o lucro publicado (2023); a demonstração foi reapresentada e os outros quadros não (2015)
+020605,JHSF PARTICIPACOES S.A.,130459,2023-01-01,2023-06-30,195468.0,197462.0,DMPL+DVA+SOC,o documento seguinte traz a parte dos não controladores que fecha o lucro publicado (2023); a demonstração foi reapresentada e os outros quadros não (2015)
+020702,VIVER INCORPORADORA E CONSTRUTORA S.A.,146202,2024-01-01,2024-12-31,-40454.0,-43232.0,DMPL+DVA+SOC,corrigida pela soma das partes
+020907,BHG S.A. - BRAZIL HOSPITALITY GROUP,31011,2013-01-01,2013-06-30,-7640.0,-7463.0,DMPL+DVA,"só o sinal da parte dos não controladores difere, e a demonstração do resultado está certa"
+020907,BHG S.A. - BRAZIL HOSPITALITY GROUP,32618,2012-01-01,2012-09-30,-8475.0,-7664.0,DMPL+DVA,"só o sinal da parte dos não controladores difere, e a demonstração do resultado está certa"
+020907,BHG S.A. - BRAZIL HOSPITALITY GROUP,32618,2013-01-01,2013-09-30,-4326.0,-4077.0,DMPL+DVA,"só o sinal da parte dos não controladores difere, e a demonstração do resultado está certa"
+020907,BHG S.A. - BRAZIL HOSPITALITY GROUP,35247,2013-01-01,2013-12-31,1833.0,2193.0,DMPL+DVA,"só o sinal da parte dos não controladores difere, e a demonstração do resultado está certa"
+020907,BHG S.A. - BRAZIL HOSPITALITY GROUP,40518,2013-01-01,2013-06-30,-7640.0,-7463.0,DMPL+DVA,"só o sinal da parte dos não controladores difere, e a demonstração do resultado está certa"
+020907,BHG S.A. - BRAZIL HOSPITALITY GROUP,42409,2013-01-01,2013-09-30,-4326.0,-4077.0,DMPL+DVA,"só o sinal da parte dos não controladores difere, e a demonstração do resultado está certa"
+020907,BHG S.A. - BRAZIL HOSPITALITY GROUP,42409,2014-01-01,2014-09-30,-873.0,-887.0,DMPL+DVA,"só o sinal da parte dos não controladores difere, e a demonstração do resultado está certa"
+020907,BHG S.A. - BRAZIL HOSPITALITY GROUP,45201,2013-01-01,2013-12-31,1833.0,2193.0,DMPL+DVA,"só o sinal da parte dos não controladores difere, e a demonstração do resultado está certa"
+021180,NEXPE PARTICIPAÇÕES S.A,126672,2023-01-01,2023-03-31,-17843.0,-19691.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+021180,NEXPE PARTICIPAÇÕES S.A,132695,2023-01-01,2023-06-30,-40396.0,-42244.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+021180,NEXPE PARTICIPAÇÕES S.A,132123,2023-01-01,2023-09-30,-53828.0,-56083.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+021180,NEXPE PARTICIPAÇÕES S.A,135785,2023-01-01,2023-12-31,-48006.0,-50665.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+021180,NEXPE PARTICIPAÇÕES S.A,139528,2023-01-01,2023-03-31,-17843.0,-19691.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+021180,NEXPE PARTICIPAÇÕES S.A,141269,2023-01-01,2023-06-30,-40396.0,-42244.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+021180,NEXPE PARTICIPAÇÕES S.A,142761,2023-01-01,2023-09-30,-53828.0,-56083.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+021180,NEXPE PARTICIPAÇÕES S.A,147847,2023-01-01,2023-12-31,-48006.0,-50665.0,DMPL+DVA,"só a parte dos não controladores difere, e o fluxo de caixa confirma o lucro antes dos impostos"
+026077,TC S.A.,151186,2024-01-01,2024-06-30,-35572.0,-37521.0,DMPL+DVA+DFC+SOC,os outros quadros trazem o lucro das operações continuadas
+026077,TC S.A.,151186,2025-01-01,2025-06-30,-10478.0,-10849.0,DMPL+DVA+DFC+SOC,os outros quadros trazem o lucro das operações continuadas
+027707,AUTOMOB PARTICIPAÇÕES S.A.,141876,2023-01-01,2023-12-31,-177597.0,89403.0,DMPL+DVA,"as tabelas trazem dois valores para a conta, e ela já está vazia"

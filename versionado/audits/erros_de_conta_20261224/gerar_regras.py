@@ -95,6 +95,36 @@ def primeira_errada(caso, viz, dre, alvo):
     return muda
 
 
+def fluxo_antes(quadros, valor, limite):
+    """A linha do fluxo de caixa que abre pelo lucro antes dos impostos, quando traz ``valor``."""
+    return next((r for r in quadros if r["statement_type"].startswith("DFC") and re.search("antes", r["account_name"], re.I) and abs(Decimal(r["analytic_value"]) - valor) <= limite), None)
+
+
+def pelo_documento_inteiro(caso, viz, dre, alvo):
+    """O documento anterior corrige mais de uma conta: valem as contas dele, se a receita é a mesma e a demonstração dele fecha no lucro provado."""
+    certo = {c: Decimal(viz[c]) for c in ("3.05", "3.07", "3.08", "3.09", "3.10", "3.11")}
+    fecha = abs(certo["3.07"] + certo["3.08"] - certo["3.09"]) <= FOLGA and abs(certo["3.09"] + certo["3.10"] - certo["3.11"]) <= FOLGA
+    if not fecha or Decimal(viz["3.01"]) != dre["3.01"] or abs(certo["3.11"] - alvo) > folga(alvo - dre["3.11"]):
+        para(caso, "o documento anterior não fecha no lucro provado, ou traz outra receita")
+    return {c: v for c, v in certo.items() if v != dre[c]} | {"3.11": alvo}
+
+
+def pelo_trimestre(caso, linhas, viz, dre, alvo):
+    """O acumulado é o do trimestre anterior mais o trimestre isolado do próprio documento, conta por conta. {conta: valor certo}, só das que mudam."""
+    inicio = f"{caso['fim'][:5]}{int(caso['fim'][5:7]) - 2:02d}-01"
+    trimestre = {r["account_code"]: Decimal(r["analytic_value"]) for r in janela(linhas, caso | {"inicio": inicio}) if r["statement_type"] == "DRE" and r["analytic_value"]}
+    if (viz["inicio"], viz["fim"][:7]) != (caso["inicio"], f"{caso['fim'][:5]}{int(caso['fim'][5:7]) - 3:02d}") or not trimestre:
+        para(caso, "falta o trimestre isolado ou o acumulado até o trimestre anterior")
+    dif = alvo - dre["3.11"]
+    muda = {c: trimestre[c] + Decimal(viz[c]) for c in ("3.05", "3.07", "3.08", "3.09", "3.10") if abs(trimestre[c] + Decimal(viz[c]) - dre[c]) > 1500}
+    if abs(trimestre["3.11"] + Decimal(viz["3.11"]) - alvo) > folga(dif) or trimestre["3.01"] + Decimal(viz["3.01"]) != dre["3.01"]:
+        para(caso, "o trimestre anterior mais o isolado não dá o lucro provado, ou dá outra receita")
+    if "3.05" in muda and "3.06" in dre:  # o resultado financeiro é o que falta entre o EBIT e o lucro antes dos impostos
+        financeiro = muda.get("3.07", dre["3.07"]) - muda["3.05"]
+        muda |= {"3.06": financeiro} if abs(financeiro - dre["3.06"]) > 1500 else {}
+    return muda | {"3.11": alvo}
+
+
 def corrigir_lucro(caso, linhas, vizinhos):
     """[(conta, ação, valor, texto, data)] de um caso."""
     quadros = janela(linhas, caso)
@@ -110,13 +140,31 @@ def corrigir_lucro(caso, linhas, vizinhos):
             para(caso, "o vizinho é posterior")
         muda = primeira_errada(caso, viz, dre, alvo)
         abre += f". A primeira conta errada é a {caso['conta']}: o documento {viz['documento']}, de {viz['entregue']}, traz as mesmas contas com {mil(dre[caso['conta']] + dif)} nela"
+    elif forma == "documento_anterior_inteiro":
+        viz = vizinho(caso, "vizinho", vizinhos)
+        if viz["entregue"] > entregue:
+            para(caso, "o vizinho é posterior")
+        muda = pelo_documento_inteiro(caso, viz, dre, alvo)
+        abre += f". Valem as contas do documento {viz['documento']}, de {viz['entregue']}, que traz a mesma receita e fecha no lucro certo"
+    elif forma == "pelo_trimestre":
+        viz = next((r for r in vizinhos if (r["documento"], r["companhia"], r["consolidado"], r["inicio"]) == (caso["vizinho"], caso["companhia"], caso["consolidado"], caso["inicio"])
+                    and r["fim"] < caso["fim"]), None)
+        if not viz or viz["entregue"] > entregue:
+            para(caso, "falta o documento do trimestre anterior")
+        muda = pelo_trimestre(caso, linhas, viz, dre, alvo)
+        abre += f". O acumulado até {viz['fim']} (documento {viz['documento']}, de {viz['entregue']}) mais o trimestre isolado deste documento diz as contas erradas"
+    elif forma == "soma_da_propria_demonstracao":
+        if abs(dre["3.09"] + dre["3.10"] - alvo) > folga(dif):
+            para(caso, "a 3.09 mais a 3.10 não dá o lucro provado")
+        muda = {"3.11": alvo}
+        abre += ". As contas acima dele estão certas: as operações continuadas (3.09) mais as descontinuadas (3.10) já dão esse valor"
     elif forma == "antes_dos_impostos":
         certo = dre["3.07"] + dif
-        fluxo = [r for r in quadros if r["statement_type"].startswith("DFC") and re.search("antes", r["account_name"], re.I) and abs(Decimal(r["analytic_value"]) - certo) <= folga(dif)]
+        fluxo = fluxo_antes(quadros, certo, folga(dif))
         if not fluxo:
             para(caso, "o fluxo de caixa não traz o lucro antes dos impostos")
         muda = {c: dre[c] + dif for c in ("3.07", "3.09", "3.11")}
-        abre += f". O fluxo de caixa ({fluxo[0]['account_code']}, {fluxo[0]['account_name']}) traz o lucro antes dos impostos (3.07) certo, {mil(certo)}"
+        abre += f". O fluxo de caixa ({fluxo['account_code']}, {fluxo['account_name']}) traz o lucro antes dos impostos (3.07) certo, {mil(certo)}"
     elif forma == "parcela_na_descontinuada":
         if abs(dre[caso["conta"]] + dif) > folga(dif) or not caso["conta"].startswith("3.10."):
             para(caso, "a parcela não explica a diferença")
@@ -125,7 +173,10 @@ def corrigir_lucro(caso, linhas, vizinhos):
         abre += f". A diferença é a conta {caso['conta']} ({nome}), que entrou nas operações descontinuadas (3.10) sem ser resultado delas"
     elif forma == "conta_sem_prova":
         muda = {"3.11": alvo}
-        for c in ("3.07", "3.08", "3.09", "3.10"):
+        fluxo = fluxo_antes(quadros, dre["3.07"], Decimal(1500))
+        if fluxo:
+            abre += f". O fluxo de caixa ({fluxo['account_code']}, {fluxo['account_name']}) confirma o lucro antes dos impostos (3.07) publicado"
+        for c in ("3.08", "3.09", "3.10") if fluxo else ("3.07", "3.08", "3.09", "3.10"):
             saida.append((c, "restrict", None, abre + f". O documento não diz qual conta acima do lucro está errada, e a {c} fica vazia", entregue))
     else:
         para(caso, f"forma {forma!r}")
@@ -140,6 +191,17 @@ def corrigir_lucro(caso, linhas, vizinhos):
                 saida.append((c, "correct", v, abre + ". A parte dos sócios vem da mutação do patrimônio (5.05.01)", entregue))
             elif not provada:
                 saida.append((c, "restrict", None, abre + ". A divisão entre os sócios não soma o lucro certo, e o documento não prova a certa", entregue))
+    # O EBIT publicado só fica quando outro documento com o lucro certo o repete, ou quando o fluxo de caixa confirma o lucro antes dos impostos.
+    if caso["ebit"] == "sem_prova":
+        if forma not in ("conta_sem_prova", "antes_dos_impostos") or caso["vizinho_posterior"] or (forma == "conta_sem_prova" and fluxo):
+            para(caso, "o EBIT tem prova")
+        saida.append(("3.05", "restrict", None, abre + ". Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio", entregue))
+    elif caso["ebit"]:
+        viz = vizinho(caso, "ebit", vizinhos)
+        if abs(Decimal(viz["3.11"]) - alvo) > folga(dif) or abs(Decimal(viz["3.05"]) - dre["3.05"]) > 1500:
+            para(caso, "o documento não confirma o EBIT")
+    elif forma in ("conta_sem_prova", "antes_dos_impostos") and not caso["vizinho_posterior"] and not (forma == "conta_sem_prova" and fluxo):
+        para(caso, "falta dizer o que prova o EBIT")
     # O EBIT e as contas acima dele, quando só um documento posterior mostra a linha certa: vale desde a entrega dele.
     if caso["vizinho_posterior"]:
         viz = vizinho(caso, "vizinho_posterior", vizinhos)

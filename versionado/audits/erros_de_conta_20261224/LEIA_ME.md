@@ -25,18 +25,32 @@ Corrigir só o lucro abriria uma divergência com o lucro antes dos impostos, e 
 
 | Forma | Quando | O que faz | Janelas |
 | --- | --- | --- | ---: |
-| `documento_anterior` | Outro documento já entregue traz a mesma janela com o lucro provado, e só muda a partir de uma conta | Corrige essa conta e os totais até o lucro | 25 |
-| `parcela_na_descontinuada` | A diferença é uma parcela que entrou na 3.10 sem ser operação descontinuada: a parte dos não controladores ou a reversão dos juros sobre o capital próprio | Corrige a 3.10 e o lucro | 10 |
-| `antes_dos_impostos` | O fluxo de caixa do documento traz o lucro antes dos impostos certo | Corrige 3.07, 3.09 e 3.11 | 8 |
-| `conta_sem_prova` | O documento prova o lucro, mas não diz qual conta acima dele está errada | Corrige o lucro. 3.07, 3.08, 3.09 e 3.10 ficam vazias, com causa | 53 |
+| `documento_anterior` | Outro documento já entregue traz a mesma janela com o lucro provado, e só muda a partir de uma conta | Corrige essa conta e os totais até o lucro | 37 |
+| `documento_anterior_inteiro` | O mesmo, com mais de uma conta errada, a mesma receita e uma demonstração que fecha | Corrige todas as contas que mudam | 1 |
+| `pelo_trimestre` | O acumulado até o trimestre anterior mais o trimestre isolado do próprio documento dá o lucro provado e a mesma receita | Corrige as contas em que a soma difere | 7 |
+| `parcela_na_descontinuada` | A diferença é uma parcela que entrou na 3.10 sem ser operação descontinuada: a parte dos não controladores ou a reversão dos juros sobre o capital próprio | Corrige a 3.10 e o lucro | 12 |
+| `soma_da_propria_demonstracao` | As operações continuadas (3.09) mais as descontinuadas (3.10) já dão o lucro provado | Corrige só o lucro | 1 |
+| `antes_dos_impostos` | O fluxo de caixa do documento traz o lucro antes dos impostos certo | Corrige 3.07, 3.09 e 3.11 | 12 |
+| `conta_sem_prova` | O documento prova o lucro, mas não diz qual conta acima dele está errada | Corrige o lucro. 3.07, 3.08, 3.09 e 3.10 ficam vazias, com causa. A 3.07 fica quando o fluxo de caixa a confirma | 63 |
 
-Três regras completam:
+Quatro regras completam:
 
 - **A divisão entre os sócios** que não soma o lucro certo é trocada pela da mutação do patrimônio, que tem uma coluna para cada parte. Sem ela, fica vazia (o comparativo do ITR 06/2026 da Vivara e a versão 1 de três ITR, da Equatorial e da Contax).
 - **O EBIT e as contas acima dele** só são corrigidos quando outro documento mostra a linha. Se ele é posterior, a correção vale desde a entrega dele, como manda a regra da data da prova. São sete casos: Sansuy 2022, Ferrovia Centro-Atlântica 2024, BR Malls 09/2023 e 2023, Log-In 03/2022, Serena 2021 e Cury 03/2023.
-- **Diferença menor que 1% do lucro**, sem prova de qual conta errou, fica como publicada. Corrigir trocaria um erro pequeno por quatro contas vazias.
+- **O EBIT que nenhum documento confirma** fica vazio, com causa (coluna `ebit`, `sem_prova`: 52 janelas de 35 companhias). Ele fica como publicado quando outro documento com o lucro certo o repete, ou quando o fluxo de caixa confirma o lucro antes dos impostos. Onde dá para conferir, o EBIT publicado estava errado em 15 de 24 casos. É a recomendação da revisão independente, e a escolha é do pesquisador (cartão de 24/12/2026).
+- **Diferença menor que 1% do lucro**, sem prova de qual conta errou, fica como publicada. Corrigir trocaria um erro pequeno por quatro contas vazias. A Rossi 09/2023 e a Dasa 2024 estão nesse grupo e têm um documento posterior com o lucro certo.
 
 O valor publicado continua guardado. A correção do lucro, da receita e do caixa vale desde a entrega do documento.
+
+## A segunda leitura, pedida pela revisão
+
+A primeira busca deixava de fora a companhia sem minoritários em que só a 3.11.01 traz o lucro certo, e contava como testemunha a favor o fluxo de caixa que abre pelo lucro antes dos impostos. Sem esses dois filtros, a revisão independente achou mais 93 janelas com diferença de 1% ou mais. Foram lidas uma a uma: 34 têm prova e entraram, com mais três janelas de outros documentos das mesmas companhias, e as outras 59 estão em `lidos_e_mantidos.csv`, com o motivo. A regra que as separa é a mesma para todas:
+
+- **Sem minoritários, a soma dos sócios repete o lucro e não é outra prova.** Vale o que os outros dois quadros dizem.
+- **Com minoritários, a soma dos sócios que repete o lucro publicado é prova a favor dele.** São dois quadros contra dois, e o número fica.
+- **Quando só a parte dos minoritários difere,** o publicado também fica. Na JHSF 06/2023, por exemplo, o documento seguinte traz a parte deles que fecha o lucro publicado.
+
+Entre os que entraram estão Boa Vista 06/2023 (de 70.083 para 103.323), Terra Santa 2021 (de 38.024 para 20.757), Helbor 2018 (de −340.931 para −408.181), Altona 06/2024 (de 31.432 para 25.918), Ourofino 03/2024 (de 18.399 para 12.849) e Melhoramentos 09/2026 (de −13.359 para −54.320).
 
 ## Os maiores casos do próprio período (R$ mil)
 
@@ -58,7 +72,7 @@ Receita: oito ITR da Hapvida, de 2023 a 2026, e a versão 1 do de 06/2024 (despe
 
 ## O efeito na Base 3.0
 
-Refazendo os doze meses com a conta que reproduz o valor da base, mudam 61 das 11.704 formações, de 22 companhias: lucro em 51, receita em 8 e caixa em 2. As diferenças menores que 1% do lucro estão nessa conta e não são corrigidas aqui; elas mudam o ROA em 0,2 ponto ou menos. O motor com e sem as regras é a medida final.
+Refazendo os doze meses com a conta que reproduz o valor da base, mudam 61 das 11.704 formações, de 22 companhias: lucro em 51, receita em 8 e caixa em 2. Essa conta é da primeira busca, sem as 37 janelas da segunda. As diferenças menores que 1% do lucro estão nela e não são corrigidas aqui; elas mudam o ROA em 0,2 ponto ou menos. O motor com e sem as regras é a medida final.
 
 ## O que fica de fora
 
@@ -81,7 +95,8 @@ Outros limites:
 ## Os arquivos
 
 - `casos_lucro.csv`, `casos_receita.csv`, `casos_caixa.csv`: uma linha por janela, com o valor publicado, o provado e a forma da correção.
-- `linhas.csv`: as linhas das tabelas que o motor lê, copiadas da v17 (as duas versões, quando ela lê as duas) e, em 162281, 162661 e 162698, da safra de 07/12/2026.
+- `lidos_e_mantidos.csv`: as janelas da segunda leitura que ficam como publicadas, com o motivo.
+- `linhas.csv`: as linhas das tabelas que o motor lê, copiadas da v17 (as duas versões, quando ela lê as duas) e, em 162281, 162661, 162698 e 162730, da safra de 07/12/2026.
 - `vizinhos.csv`: a demonstração do resultado de outro documento da companhia para a mesma janela, dos dados abertos da CVM.
 - `gerar_regras.py`: confere cada prova e escreve as regras `STATEMENT_PROOF_` em `versionado/live/regras_curadas.json`.
 
