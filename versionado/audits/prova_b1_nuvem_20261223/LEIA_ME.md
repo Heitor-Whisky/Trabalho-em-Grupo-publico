@@ -26,4 +26,23 @@ Com `vintage.warnings_only`, o documento é refeito e o recibo lista a linha em 
 
 O primeiro ensaio leu 51 das 205 tabelas, as que contêm os 61 documentos. Em 24/12/2026 as 205 foram copiadas do PC, só leitura, e a prova rodou com todas. O resultado é o mesmo: 61 documentos, 7.121 regras, o aviso do 110237 v1 e os mesmos 22 sem linha, e o arquivo de controles escrito é igual byte a byte ao do primeiro ensaio. Nenhuma outra tabela traz a mesma linha com outro conteúdo. A prova não precisa mais do PC: o preparo da rodada a repete sozinho.
 
-Os recibos (`prova_b1.json`, `prova_b1_205.json`) e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`); `prova_b1.json`, aqui, é o recibo das 205, que `conferir_fase_f.py` lê para fechar o B1.
+## Com a despesa de sinal trocado (24/12/2026, noite)
+
+O PR 219 acrescenta 107 regras em 16 documentos e muda a data da prova da BrasilAgro de 03/2022. A prova rodou inteira de novo, com as 205 tabelas e o preparo do head 071595c4, em 8 minutos.
+
+| Item | Esperado | Achado |
+|---|---|---|
+| Documentos refeitos | 80 (76 das regras curadas, 2 da IGB e 2 da BrasilAgro) | 80 |
+| Documentos com regra na rodada | 76 | 76 |
+| Regras na rodada | 7.220 | 7.220 |
+| Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
+| Fora da rodada | 162016 v1, 162684 v1 e 162721 v1 | os mesmos (55 regras) |
+| Só o aviso diferente | 110237 v1 | 110237 v1, a mesma linha |
+
+**Passo repetido, só no 115809 v2 (BrasilAgro).** O controle grava, em todas as linhas do documento, um passo na data de cada regra. Nas linhas que a regra não muda, ele repete o anterior. A v17 não guardou esses passos: em 7 linhas ela tem um passo e o refeito, dois; outras 360 nem estão no arquivo dela. O passo a mais é sempre o de 09/05/2023, e a leitura não muda em data nenhuma. O recibo lista as 367 linhas em `passo_repetido`.
+
+Depois da prova, entraram as versões 1 e 2 do ITR 03/2025 da Ybyrá e a demonstração do ITR 09/2025 dela: 32 regras a mais. O esperado passa a 82 documentos refeitos, 78 com regra e 7.252 regras; a prova se repete com eles.
+
+O arquivo de controles vai de 1.317.635 para 1.325.542 linhas.
+
+Os recibos (`prova_b1.json`, `prova_b1_205.json`) e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`); `prova_b1.json`, aqui, é o recibo mais novo, o do PR 219, que `conferir_fase_f.py` lê para fechar o B1.

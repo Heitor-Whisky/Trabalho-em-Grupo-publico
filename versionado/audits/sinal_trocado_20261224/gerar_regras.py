@@ -18,6 +18,8 @@ PASTA = Path(__file__).resolve().parent
 RAIZ = PASTA.parents[2]
 REGRAS = RAIZ / "versionado/live/regras_curadas.json"
 PREFIXO = "SIGN_FLIP_"
+PREFIXO_VAZIO = "DFC_CONTRADICTS_"
+PREFIXOS = (PREFIXO, PREFIXO_VAZIO)
 VERSAO = "sinal_trocado_20261224"
 SELETORES = ("company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency", "scale", "equity_column",
              "exercise_order", "canonical_id")
@@ -122,13 +124,48 @@ def regras():
     return saida
 
 
+def abertura(linhas, documento, escopo, inicio, fim):
+    """A linha que abre o fluxo de caixa (6.01.01.01), ou para."""
+    achado = [r for r in janela(linhas, documento, escopo, inicio, fim) if r["statement_type"].startswith("DFC") and r["account_code"] == "6.01.01.01"]
+    if len(achado) != 1:
+        raise SystemExit(f"{documento}: o fluxo de caixa não tem uma linha de abertura só")
+    return achado[0]
+
+
+def regras_de_vazio():
+    """A demonstração que o fluxo de caixa do mesmo documento desmente sem que uma conta trocada explique: fica vazia, com causa (``contraditas.csv``). No acumulado, a prova
+    é o lucro que abre o fluxo de caixa; no trimestre isolado, esse lucro menos o do fluxo de caixa do documento do trimestre anterior (``anterior``)."""
+    linhas, saida = ler("linhas.csv"), []
+    for caso in ler("contraditas.csv"):
+        documento, escopo, inicio, fim = (caso[k] for k in ("documento", "consolidado", "inicio", "fim"))
+        janeiro = f"{inicio[:4]}-01-01"
+        fluxo = abertura(linhas, documento, escopo, janeiro, fim)
+        certo, entregue, como = Decimal(fluxo["analytic_value"]), fluxo["filing_date"], f"o fluxo de caixa do mesmo documento abre com R$ {Decimal(fluxo['analytic_value']):.0f}"
+        if inicio != janeiro:
+            antes = abertura(linhas, caso["anterior"], escopo, janeiro, str(date.fromisoformat(inicio) - timedelta(days=1)))
+            certo, entregue = certo - Decimal(antes["analytic_value"]), max(entregue, antes["filing_date"])
+            como = f"o acumulado do fluxo de caixa menos o do documento {caso['anterior']} dá R$ {certo:.0f}"
+        dre = [r for r in janela(linhas, documento, escopo, inicio, fim) if r["statement_type"] == "DRE"]
+        lucro = next(Decimal(r["analytic_value"]) for r in dre if r["account_code"] == "3.11")
+        if abs(lucro - certo) <= FOLGA:
+            raise SystemExit(f"{documento}: o fluxo de caixa confirma o lucro de {inicio} a {fim}")
+        for r in sorted(dre, key=lambda r: r["account_code"]):
+            match = {k: r[k] or None for k in SELETORES} | {"filing_version": int(r["filing_version"]), "consolidated": r["consolidated"] == "True"}
+            saida.append({"rule_id": f"{PREFIXO_VAZIO}{documento}_{r['canonical_id'][:18]}", "match": match, "action": "restrict", "review_status": "approved",
+                          "reason": "income_statement_contradicted_by_same_document_cash_flow", "category": "documentary_contradiction",
+                          "expected_normalized_value": f"{Decimal(r['analytic_value']):.0f}", "source_url": RAD.format(documento), "source_sha256": r["source_sha256"],
+                          "source_location": f"DRE, {inicio} a {fim}: lucro de R$ {lucro:.0f}, mas {como}. {caso['nota']} Nenhum valor da demonstração tem prova: fica vazio. Regra {VERSAO}",
+                          "evidence_available_date": max(r["filing_date"], entregue), "review_date": "2026-12-24"})
+    return saida
+
+
 def main(gravar):
-    novas = regras()
+    novas = regras() + regras_de_vazio()
     catalogo = json.loads(REGRAS.read_text(encoding="utf8"))
-    antigas = [r for r in catalogo["rules"] if not r["rule_id"].startswith(PREFIXO)]
+    antigas = [r for r in catalogo["rules"] if not r["rule_id"].startswith(PREFIXOS)]
     if gravar:
         REGRAS.write_text(json.dumps(catalogo | {"rules": antigas + novas}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
-    elif [r for r in catalogo["rules"] if r["rule_id"].startswith(PREFIXO)] != novas:
+    elif [r for r in catalogo["rules"] if r["rule_id"].startswith(PREFIXOS)] != novas:
         raise SystemExit("regras_curadas.json não tem as regras que este script gera")
     print(len(novas), "regras em", len({r["match"]["document_id"] for r in novas}), "documentos")
 

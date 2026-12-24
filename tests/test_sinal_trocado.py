@@ -20,8 +20,8 @@ def gerador():
 
 
 def test_as_regras_gravadas_sao_as_que_saem_das_linhas(gerador):
-    gravadas = [r for r in json.loads(gerador.REGRAS.read_text("utf8"))["rules"] if r["rule_id"].startswith(gerador.PREFIXO)]
-    assert gravadas == gerador.regras() and len({r["match"]["canonical_id"] for r in gravadas}) == len(gravadas) > 0
+    gravadas = [r for r in json.loads(gerador.REGRAS.read_text("utf8"))["rules"] if r["rule_id"].startswith(gerador.PREFIXOS)]
+    assert gravadas == gerador.regras() + gerador.regras_de_vazio() and len({r["match"]["canonical_id"] for r in gravadas}) == len(gravadas) > 0
 
 
 def test_a_demonstracao_corrigida_fecha_em_todas_as_somas(gerador):
@@ -70,3 +70,14 @@ def test_a_soma_das_partes_so_prova_com_a_conta_confirmada_em_outro_numero(gerad
     fluxo = dre[0] | {"statement_type": "DFC_MI", "account_code": "6.01.01.01", "analytic_value": "1000000"}
     with pytest.raises(SystemExit, match="o fluxo de caixa desmente"):
         gerador.provar_pelas_partes(caso, [*linhas, fluxo], tudo)
+
+
+def test_a_demonstracao_desmentida_so_fica_vazia_se_o_fluxo_de_caixa_a_desmente(gerador, monkeypatch):
+    regras = gerador.regras_de_vazio()
+    assert {(r["match"]["document_id"], r["match"]["start_date"]) for r in regras} == {("153389", "2025-01-01"), ("153389", "2025-07-01")}
+    assert {r["action"] for r in regras} == {"restrict"} and not {r["match"]["canonical_id"] for r in regras} & {r["match"]["canonical_id"] for r in gerador.regras()}
+    ler = gerador.ler
+    certas = [r | {"analytic_value": "-290538"} if r["document_id"] == "153389" and r["account_code"] == "3.11" else r for r in ler("linhas.csv")]
+    monkeypatch.setattr(gerador, "ler", lambda nome: certas if nome == "linhas.csv" else ler(nome))
+    with pytest.raises(SystemExit, match="confirma o lucro"):
+        gerador.regras_de_vazio()
