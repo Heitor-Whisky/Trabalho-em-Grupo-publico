@@ -780,6 +780,7 @@ def test_the_run_stops_when_a_proof_date_is_not_in_its_controls(tmp_path, monkey
 def test_the_proof_dates_of_the_repository_name_their_document_and_release_rule():
     root = vintage.Path(__file__).resolve().parents[1]
     entries = vintage.evidence_dates(root)
-    assert [(e["document_id"], e["filing_version"], e["de"], e["para"]) for e in entries] == [("6725", 2, "2013-11-26", "2011-06-15")]
+    assert [(e["document_id"], e["filing_version"], e["de"], e["para"]) for e in entries] == [
+        ("6707", 1, "2013-11-26", "2011-06-15"), ("6725", 2, "2013-11-26", "2011-06-15")]
     rule = json.loads((root / "versionado/live/regras_release/data_prova_escala_20261224.json").read_text("utf8"))
-    assert rule["marcas"] == [e["prefixo"] for e in entries] and rule["documentos"] == [vintage.EVIDENCE_DATES.as_posix()]
+    assert rule["marcas"] == sorted({e["prefixo"] for e in entries}) and rule["documentos"] == [vintage.EVIDENCE_DATES.as_posix()]

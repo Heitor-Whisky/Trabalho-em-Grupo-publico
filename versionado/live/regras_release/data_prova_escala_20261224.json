@@ -1,7 +1,7 @@
 {
  "id": "data_prova_escala_20261224",
  "data": "2026-12-24",
- "descricao": "Data da prova de escala: a correção de escala da DFP 2010 da IGB (006815, documento 6725) vale desde 15/06/2011, a entrega do primeiro documento que a prova, e não 26/11/2013. Muda a visão da época nas referências de 2011 que leem a DFP 2010; os 12 meses deixam de somar reais com milhares. Os padrões são largos porque só cobrem a célula cuja linhagem traz a marca.",
+ "descricao": "Data da prova de escala: a correção de escala da DFP 2010 da IGB (006815, documentos 6707 e 6725) vale desde 15/06/2011, a entrega do primeiro documento que a prova, e não 26/11/2013. Muda a visão da época nas referências de 2011 que leem a DFP 2010; os 12 meses deixam de somar reais com milhares. Os padrões são largos porque só cobrem a célula cuja linhagem traz a marca.",
  "decisao": "pesquisador, cartão de 24/12/2026: \"Sim, desde a primeira prova\"",
  "documentos": [
   "versionado/live/datas_de_prova.json"
