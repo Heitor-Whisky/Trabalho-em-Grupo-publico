@@ -74,6 +74,13 @@ def planta(b):
         feitos.append((conferencia, b.at[i, "company_id"], str(b.at[i, "signal_date"])[:10]))
     erro(["momento_longe_da_b3"], poe("mom_pct", lambda x: x["mom_pct"] + 50))
     erro(["valor_de_mercado"], vezes("market_value", 3.0))
+    erro(["beta_fora_da_regra_dos_meses"], poe("beta_months", lambda x: 20))
+    erro(["beta_longe_da_b3|beta_com_outros_meses"], poe("beta_capm", lambda x: x["beta_capm"] + 1))
+    # antes de 2020 não há quadro de capital no balanço: quem acusa é o formulário de referência
+    antes = b["signal_date"].astype(str).str[:10].between("2013-03-31", "2018-12-31") & ~documental & b["market_value"].notna()
+    i = next(i for i in b.index[antes] if b.at[i, "company_id"] not in {c for _, c, _ in feitos})
+    vezes("market_value", 3.0)(i)
+    feitos.append(("quantidade_fre", b.at[i, "company_id"], str(b.at[i, "signal_date"])[:10]))
     # documento que só chegou depois da formação: o da formação do ano seguinte da mesma companhia
     i = next(livres)
     seguinte = b[(b["company_id"] == b.at[i, "company_id"]) & (b["signal_date"].astype(str) > dia(b.at[i, "signal_date"], 300))]
@@ -108,8 +115,8 @@ def prova_base(a, trabalho):
     feitos += [("contabil_mudou_no_mesmo_documento", c, d) for n, c, d in feitos if n in casa]
     ruins = []
     for conferencia, cia, formacao in feitos:
-        f = trabalho / "saida_base" / f"{conferencia}.csv"
-        t = pd.read_csv(f, dtype=str) if f.stat().st_size > 2 else pd.DataFrame(columns=["company_id", "signal_date"])
+        arquivos = [trabalho / "saida_base" / f"{n}.csv" for n in conferencia.split("|")]  # com "|", basta uma delas acusar
+        t = pd.concat([pd.DataFrame(columns=["company_id", "signal_date"]), *[pd.read_csv(f, dtype=str) for f in arquivos if f.stat().st_size > 2]])
         achou = (t["company_id"].eq(cia) & t["signal_date"].astype(str).str[:10].eq(formacao)).any()
         print("acusou " if achou else "FALHOU ", conferencia, cia, formacao)
         if not achou:
