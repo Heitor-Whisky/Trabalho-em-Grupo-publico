@@ -26,12 +26,12 @@ denominador_nao_positivo,Ativo e valor de mercado positivos?,passa,11704,0,0,
 winsorizacao,Cada coluna _winsor é o valor cortado nos limites da data?,passa,203867,0,0,
 pregao_de_entrada_e_saida,Entrada no 1º pregão depois da formação e saída no 1º a partir do alvo?,ler,11704,131,0,a ponta pode rolar até 3 pregões
 retorno_b3_nao_bate,A janela que a base diz ser da B3 tem o retorno da série da B3?,ler,2222,97,97,
-yahoo_longe_da_b3,Janela do Yahoo a mais de 1 ponto da B3?,ler,9195,115,115,
-retorno_sem_conferencia,Janela que a série da B3 não confere?,ler,11704,273,1,"lista para leitura, com a fonte de cada uma"
-momento_longe_da_b3,O momento fica a até 1 ponto da série da B3?,ler,10277,476,476,
+yahoo_longe_da_b3,Janela do Yahoo a mais de 1 ponto da B3?,ler,9197,115,115,
+retorno_sem_conferencia,Janela que a série da B3 não confere?,ler,11704,271,1,"lista para leitura, com a fonte de cada uma"
+momento_longe_da_b3,O momento fica a até 1 ponto da série da B3?,ler,10278,476,476,
 beta_fora_da_regra_dos_meses,O beta existe só com 24 a 60 meses?,passa,11704,0,0,
 beta_longe_da_b3,"Com os mesmos meses, os betas batem com a B3 e o NEFIN?",ler,7446,78,78,"folga de 0,10 no mercado e 0,20 nos outros fatores"
-beta_com_outros_meses,E onde os meses diferem?,ler,3410,1122,0,"mês trocado ou tirado por evento, série da antecessora e quebra da B3 explicam parte"
+beta_com_outros_meses,E onde os meses diferem?,ler,3410,1124,0,"mês trocado ou tirado por evento, série da antecessora e quebra da B3 explicam parte"
 beta_so_de_um_lado,O beta existe dos dois lados?,ler,11704,130,0,
 valor_de_mercado,O valor de mercado fica a 10% do quadro de capital da CVM vezes o preço da B3?,ler,5877,161,75,"aumento, desdobramento ou recompra depois do balanço e unit explicam parte; quantidade_fre separa os que nenhum documento explica"
 quantidade_fre,"Onde o quadro do balanço falta ou não bate, o valor de mercado fica a 10% das ações do FRE vezes o preço da B3?",ler,5866,59,34,"aumento já homologado e ausente do FRE, unit e espécie sem negócio explicam parte"

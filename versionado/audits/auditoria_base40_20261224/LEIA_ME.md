@@ -25,7 +25,7 @@ Com `--referencia leituras_rodada5.csv`, cada caso já lido na rodada5_base vem 
 - `pode ficar`: há motivo compatível com a diferença, mas ele não foi provado caso a caso. Vale para os betas, a maior parte dessa lista.
 - `some`: a 4.0 corrige. Se o caso continua lá, volta como novo.
 
-`resumo_rodada5.csv` guarda a contagem por conferência na rodada5_base.
+`resumo_rodada5.csv` guarda a contagem por conferência na rodada5_base, com as séries da B3 do PR 193.
 
 ## O que se espera na Base 4.0
 
@@ -39,15 +39,15 @@ Com `--referencia leituras_rodada5.csv`, cada caso já lido na rodada5_base vem 
 | `balanco_mais_novo_ignorado` | 14 | 2: Smart Fit 03/2023 (versão fora) e Celesc 12/2021 (3T21 fora da visão da época) |
 | `yahoo_com_serie_completa` (só com `--base40`) | 9.172 janelas do Yahoo com a série da B3 completa | nenhuma |
 | `retorno_b3_nao_bate` | 97 de 2.222 a mais de 0,1 ponto (395 a mais de 0,01) | nenhum a mais de 0,01; o que sobrar se lê, porque pode ser janela da B3 feita antes da série nova |
-| `momento_longe_da_b3` | 476 de 10.277 a mais de 1 ponto | nenhum a mais de 0,01, pela decisão "B3 em todo mês completo" |
+| `momento_longe_da_b3` | 476 de 10.278 a mais de 1 ponto | nenhum a mais de 0,01, pela decisão "B3 em todo mês completo" |
 | `beta_fora_da_regra_dos_meses` | nenhum em 11.704 | nenhum |
 | `beta_longe_da_b3` (mesmos meses) | 78 de 7.446 | perto de nenhum; o que sobrar se lê |
-| `beta_com_outros_meses` | 1.122 de 3.410 | casos com quebra da série, evento ou antecessora |
+| `beta_com_outros_meses` | 1.124 de 3.410 | casos com quebra da série, evento ou antecessora |
 | `beta_so_de_um_lado` | 130 de 11.704 | os mesmos motivos |
 | `quantidade_fre`, `quantidade_fre_de_outra_data` | 59 e 36 de 5.866 | 34 e 20 somem com a FF3 2.25; os outros têm ato, unit ou estatuto por trás |
 | `quantidade_sem_fre` | 36 de 5.902 | sem formulário nos dados abertos |
 | `pregao_de_entrada_e_saida` | 131 | os mesmos |
-| `retorno_sem_conferencia` | 273 | 267 ficam, por falta de série completa |
+| `retorno_sem_conferencia` | 271 | 267 ficam, por falta de série completa |
 | `valor_de_mercado` (quadro de capital da CVM, 2020 em diante) | 161 de 5.877 fora de 10% | casos só com ato, unit, estatuto (GOL, Azul, Track & Field) ou quadro digitado errado |
 | `casos_conhecidos.py` | 19 dos 26 reprovam com o painel da v17, como devem | nenhum reprova |
 | `linha_saiu_sem_motivo`, `balanco_ficou_mais_velho` | não se aplica | nenhum |
