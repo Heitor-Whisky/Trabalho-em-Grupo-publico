@@ -22,8 +22,14 @@ econômicos, quantidade documental, v15.3, v17) dizem que correção a linha tev
 marcadas o valor mudou.
 
 A marca ``capitalizacao_prova_posterior`` (pesquisador, 13/12/2026, cartão "Corrige, com a data da prova"): o valor do mês foi corrigido por um documento
-entregue depois do mês (``erro_provado_prova_posterior`` da tabela). O número é o certo para o mês, mas quem investia então não o tinha; o estudo que quiser
-só o que se sabia filtra por ela. A tabela sem a coluna não dá a marca.
+entregue depois do mês. O número é o certo para o mês, mas quem investia então não o tinha; o estudo que quiser só o que se sabia filtra por ela. Desde
+24/12/2026 (pesquisador, cartão "Marcar todas, numa coluna só"; auditoria do programa, achado D1) a marca cobre, além do registro do erro provado
+(``erro_provado_prova_posterior``), as correções que a própria FF3 faz com documento posterior ao mês (PROOF_COLUMNS: FRE desmentido ou mantido por
+informação posterior, distribuição do RAD, leitura descartada ou corrigida, tesouraria pela posição ou pela versão posterior, mudança sem data, conversão
+desmentida, movimento que não houve). Uma coluna da FF3 só marca a linha se a data da prova dela é posterior à data de informação da linha (``a``) ou está
+vazia. O FRE só confirmado depois (``fre_confirmacao_posterior`` sem ``fre_mantido_por_informacao_posterior``) não marca: o documento posterior repete um
+número que já era público e que a seleção da época já usaria. A lista ``capitalizacao/prova_posterior.csv`` traz, por linha da formação, as colunas que
+marcaram e a data da prova mais tardia. A tabela sem a coluna do erro provado não dá a marca.
 
 A pasta <staging>/base_capitalizacao tem o formato do staging de uma cadeia (formacao/, camadas/, base/): a base seguinte a usa em
 ``staging_anterior``. Liga-se com ``capitalizacao_nova`` na configuração da cadeia: {"tabela": <parquet>, "log_marca": <csv>}. A pasta tem de ser a saída
@@ -47,6 +53,19 @@ FORMATION_MANIFEST = {"config.inputs.market_capitalization", "config.output", FI
 MARK = "capitalizacao_viva_corrigida"
 (PROOF,) = CAPITALIZATION_MARKS  # capitalizacao_prova_posterior
 PROOF_COLUMN = "erro_provado_prova_posterior"  # capitalizacao.COLUNAS_DATA_PROVA
+# coluna de prova posterior da tabela -> coluna com a data da prova (e04_capitalizacao). A primeira é a do registro do erro provado; as outras, da própria FF3.
+PROOF_COLUMNS = {PROOF_COLUMN: "erro_provado_data_prova",
+                 "fre_desmentido_prova_posterior": "fre_desmentido_data_prova",
+                 "fre_mantido_por_informacao_posterior": "fre_data_informacao_posterior",
+                 "fre_rad_distribuicao_prova_posterior": "fre_rad_distribuicao_data_prova",
+                 "leitura_descartada_prova_posterior": "leitura_descartada_data_prova",
+                 "leitura_corrigida_prova_posterior": "leitura_corrigida_data_prova",
+                 "tesouraria_prova_posterior_ON": "tesouraria_data_prova_ON", "tesouraria_prova_posterior_PN": "tesouraria_data_prova_PN",
+                 "tes_uso_de_versao_posterior_ON": "tes_pub_versao_ON", "tes_uso_de_versao_posterior_PN": "tes_pub_versao_PN",
+                 "uso_de_versao_posterior_ON": "pub_ON", "uso_de_versao_posterior_PN": "pub_PN",
+                 "mudanca_sem_data_prova_posterior": "mudanca_sem_data_data_prova",
+                 "conversao_desmentida_prova_posterior": "conversao_desmentida_data_prova",
+                 "movimento_que_nao_houve_prova_posterior": "movimento_que_nao_houve_data_prova"}
 OLD_MARKS = ("capitalizacao_unit", "capitalizacao_unit_alupar", "capitalizacao_direitos_economicos", "capitalizacao_quantidade_documental",
              "capitalizacao_corrigida", "capitalizacao_v17_corrigida")
 FIELDS = ("tabela", "log_marca")
@@ -296,10 +315,33 @@ def mark_rows(formation: pl.DataFrame, log: pl.DataFrame) -> pl.DataFrame:
 
 
 def late_proof(table: pl.DataFrame) -> pl.DataFrame | None:
-    """Os meses da tabela corrigidos por documento entregue depois do mês, ou None na tabela sem a coluna."""
+    """Os meses da tabela cujo valor depende de documento entregue depois do mês, ou None na tabela sem a coluna do erro provado. Colunas: company_id,
+    ano_mes, ``colunas`` (as de PROOF_COLUMNS que marcaram, separadas por ";") e ``data_prova`` (a mais tardia, AAAA-MM-DD, ou vazia). A coluna do erro
+    provado vale como a tabela a traz; uma coluna da FF3 só marca se a data da prova dela é posterior à data de informação da linha (``a``) ou está vazia."""
     if PROOF_COLUMN not in table.columns:
         return None
-    return table.filter((pl.col("finalidade") == "mensal") & pl.col(PROOF_COLUMN).fill_null(False)).select("company_id", "ano_mes")
+    hits, dates = [], []
+    for flag, date in PROOF_COLUMNS.items():
+        if flag not in table.columns:
+            continue
+        on = pl.col(flag).cast(pl.Boolean).fill_null(False)
+        day = pl.col(date).cast(pl.String).str.slice(0, 10) if date in table.columns else pl.lit(None, pl.String)
+        if flag != PROOF_COLUMN and "a" in table.columns:
+            on = on & (day.is_null() | (day > pl.col("a").cast(pl.String).str.slice(0, 10)))
+        hits.append(pl.when(on).then(pl.lit(flag)))
+        dates.append(pl.when(on).then(day))
+    out = table.filter(pl.col("finalidade") == "mensal").select(
+        "company_id", pl.col("ano_mes").cast(pl.String), pl.concat_str(hits, separator=";", ignore_nulls=True).alias("colunas"),
+        pl.max_horizontal(dates).alias("data_prova"))
+    return out.filter(pl.col("colunas") != "")
+
+
+def proof_columns_report(table: pl.DataFrame, late: pl.DataFrame | None) -> dict | None:
+    """Para o recibo: as colunas de PROOF_COLUMNS que a tabela não traz e os meses que cada uma marcou."""
+    if late is None:
+        return None
+    count = lambda flag: late.filter(pl.col("colunas").str.split(";").list.contains(flag)).height
+    return {"ausentes_da_tabela": [f for f in PROOF_COLUMNS if f not in table.columns], "meses_por_coluna": {f: count(f) for f in PROOF_COLUMNS if f in table.columns}}
 
 
 def new_marks(marks: pl.DataFrame, formation: pl.DataFrame, log: pl.DataFrame, late: pl.DataFrame | None = None) -> pl.DataFrame:
@@ -343,7 +385,11 @@ def conferir_formacao(c) -> dict:
     edges.write_csv(c.O / "capitalizacao/ganharam_e_perderam_valor.csv")
     log = pl.read_csv(ligada(c)["log_marca"], infer_schema_length=0)
     old_marks = pl.read_csv(c.LAYERS / "marcas.csv", infer_schema_length=0)
-    late = late_proof(pl.read_parquet(ligada(c)["tabela"]))
+    table = pl.read_parquet(ligada(c)["tabela"])
+    late = late_proof(table)
+    if late is not None:
+        proof = _keyed(pl.read_parquet(formation / PANEL_TABLE, columns=[*KEY, "market_value_date"])).select(*KEY, _day("market_value_date").str.slice(0, 7).alias("ano_mes"))
+        proof.join(late, on=["company_id", "ano_mes"], how="inner").sort(KEY).write_csv(c.O / "capitalizacao/prova_posterior.csv")
     marks = new_marks(old_marks, pl.read_parquet(formation / PANEL_TABLE, columns=[*KEY, "market_value_date"]), log, late)
     (out / "camadas").mkdir(parents=True)
     for name in LAYER_OUTPUTS:
@@ -365,6 +411,7 @@ def conferir_formacao(c) -> dict:
     receipt |= {"marcas": {"antes": count(old_marks, MARK), "depois": count(marks, MARK), "linhas_do_log": log.height,
                            "prova_posterior": count(marks, PROOF) if PROOF in marks.columns else None,
                            "meses_com_prova_posterior_na_tabela": None if late is None else late.height,
+                           "prova_posterior_por_coluna": proof_columns_report(table, late),
                            "marcas_antigas_em_linha_com_valor_mudado": {n: count(touched, n) for n in OLD_MARKS if n in touched.columns},
                            "marcas_antigas_com_valor_mudado_fora_do_log": stale.height},
                 "ganharam_e_perderam_valor": edges.height,

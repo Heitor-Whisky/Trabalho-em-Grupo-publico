@@ -36,7 +36,7 @@ O motor escolhia a rota do TTM de cada variável sozinha, e em 20 linhas de 9 co
 
 **Decidido (13/12/2026, "Corrige, com a data da prova" e "O último documento citado"):** a correção fica no mês, porque a quantidade de ações é um fato do mês, e a data da entrega do último documento citado é gravada, para o estudo poder filtrar. Quem investia no mês não tinha essa informação em 278 das 830 linhas mensais medidas então.
 
-**Feito em 24/12/2026:** a base leva a marca `capitalizacao_prova_posterior`, verdadeira quando a capitalização da linha foi corrigida por documento entregue depois do mês. Ela entra no passo da capitalização da cadeia (`marketdata/cadeia_base/capitalizacao.py`), com controle próprio, sem mexer no fecho de imports da rodada. A data exata continua na tabela da capitalização (`erro_provado_data_prova`).
+**Feito em 24/12/2026:** a base leva a marca `capitalizacao_prova_posterior`, verdadeira quando a capitalização da linha foi corrigida por documento entregue depois do mês. Ela entra no passo da capitalização da cadeia (`marketdata/cadeia_base/capitalizacao.py`), com controle próprio, sem mexer no fecho de imports da rodada. A data exata continua na tabela da capitalização (`erro_provado_data_prova`). **Ampliado em 24/12/2026** (auditoria do programa, achado D1; pesquisador, cartão "Marcar todas, numa coluna só"): a marca lia só o registro do erro provado (13 meses no ensaio com a FF3 2.25 definitiva), e a FF3 corrige outros 697 com documento posterior ao mês. A marca passa a cobrir todos (`PROOF_COLUMNS`), e o recibo grava `capitalizacao/prova_posterior.csv`, com as colunas que marcaram e a data da prova mais tardia.
 
 ### Bateria de estresse de 08/12/2026 (A1 a A4)
 
