@@ -1,12 +1,12 @@
 company_id,nome
-BR_CVM_002577,^ *(fundo de investimentos em direitos creditorios - fidc) *$
+BR_CVM_002577,^ *(fundo de investimentos? em direitos creditorios - fidc) *$
 BR_CVM_003077,^ *(cessao de recebiveis) *$
 BR_CVM_003980,^ *(obrigacoes com fidc) *$
 BR_CVM_006173,^ *(adiantamento de recebiveis) *$
 BR_CVM_006505,^ *(fidc s \(cotas seniores\)|fidc's \(cotas seniores\)) *$
 BR_CVM_008656,^ *(obrigacoes com fidc) *$
 BR_CVM_011312,^ *(cessao de creditos|cessao de creditos - sistel) *$
-BR_CVM_016101,^ *(obrigacoes com cessao de creditos) *$
+BR_CVM_016101,^ *(obrigacoes com cessao de creditos?) *$
 BR_CVM_016993,^ *(fundo de investimento em direitos creditorios - fidc) *$
 BR_CVM_018414,^ *(obrigacoes com cotas senior fidc|operacoes com cotas senior fidc|operacoes financeiras) *$
 BR_CVM_019550,^ *(obrigacoes com cotistas seniores na natura pay fidc) *$

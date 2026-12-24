@@ -79,12 +79,12 @@ BR_CVM_020451,DFP,2014-12-31,1,45095,68dd11dcc947f41949771c749637dd1f07064787271
 BR_CVM_020451,DFP,2015-12-31,1,54150,216cb3b3676144b7b26ea8283ccf9f592901c0f070d67f2a775e7817be6bd84b,sim,a companhia recompra o crédito inadimplente (coobrigação)
 BR_CVM_020451,DFP,2016-12-31,1,63240,4ba8fdcb65f8b07926a4dec1564dc0b0b35d7e1721146e827740ed31cc85a467,sim,"a conta ""Clientes coobrigação"" tem o mesmo valor no ativo e no passivo: o crédito cedido não foi baixado"
 BR_CVM_020451,DFP,2018-12-31,1,81209,5f250f09e9cd1d6a44471ddcb63d1f5aec504b22463f7b3e1a4ffd21fc97c8fe,nao,vendas de carteira sem coobrigação
-BR_CVM_020451,DFP,2020-12-31,1,100892,200f784cc2d072881b0f56d9f2fb9672ccec84a44d108bc5e09ba84427e3927d,nao,vendas de carteira sem coobrigação
-BR_CVM_020451,DFP,2021-12-31,1,112367,3fb58001c1b343a464ef20a9e4d9375de2ebbe11d6caf6e86eb95db8939f70b7,nao,vendas de carteira sem coobrigação
-BR_CVM_020451,DFP,2022-12-31,3,131054,73b90e37b84f71dfa32c8a3c00368ccf9fb66c4552696eb9951d7f7f26079300,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote
-BR_CVM_020451,DFP,2023-12-31,1,134933,48ee6b2b65a1abfe81ccd0f0fefdc339f4f6829f77e175f84525a37a1d6dd333,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote
-BR_CVM_020451,DFP,2024-12-31,1,145347,581aedca7490e5a453b44e6eb8e935e213a6b07dece58ec43ea99ee4a6d641c7,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote
-BR_CVM_020451,ITR,2025-06-30,1,151399,f67139c71b7ac61a4542987fdd3a6df783618ee1efb53dce0caefc579fbb329e,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote
+BR_CVM_020451,DFP,2020-12-31,1,100892,200f784cc2d072881b0f56d9f2fb9672ccec84a44d108bc5e09ba84427e3927d,nao,"vendas de carteira sem coobrigação; a frase vem das notas vizinhas, não desta"
+BR_CVM_020451,DFP,2021-12-31,1,112367,3fb58001c1b343a464ef20a9e4d9375de2ebbe11d6caf6e86eb95db8939f70b7,nao,"vendas de carteira sem coobrigação; a frase vem das notas vizinhas, não desta"
+BR_CVM_020451,DFP,2022-12-31,3,131054,73b90e37b84f71dfa32c8a3c00368ccf9fb66c4552696eb9951d7f7f26079300,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo"
+BR_CVM_020451,DFP,2023-12-31,1,134933,48ee6b2b65a1abfe81ccd0f0fefdc339f4f6829f77e175f84525a37a1d6dd333,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo"
+BR_CVM_020451,DFP,2024-12-31,1,145347,581aedca7490e5a453b44e6eb8e935e213a6b07dece58ec43ea99ee4a6d641c7,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo"
+BR_CVM_020451,ITR,2025-06-30,1,151399,f67139c71b7ac61a4542987fdd3a6df783618ee1efb53dce0caefc579fbb329e,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo"
 BR_CVM_020478,ITR,2012-03-31,1,17574,a08597f2e5844584c0b0f860ec9c0b5459b71f2beb74b601836e9a7c6d4c2d2e,sim,a cessão tem direito de regresso contra a companhia
 BR_CVM_020478,ITR,2012-09-30,1,22808,e8b2fd486b4c668e64ac780e9e55ad4185f903d51995a53dd3a55ac8144bff48,sim,a cessão tem direito de regresso contra a companhia
 BR_CVM_020478,DFP,2013-12-31,1,34541,389d72e714061ee7dc7d676abecfee788279f94854c40a977cf613f800d052ae,sim,a cessão tem direito de regresso contra a companhia
@@ -145,8 +145,8 @@ BR_CVM_021148,ITR,2026-03-31,1,156664,15270e4504f04c797cc4b8412636f215eb279ed180
 BR_CVM_021237,ITR,2023-09-30,1,132404,b360d24ccd2488b7032e9e2dcf5c4c5f449ce15f717fcc3553c665238993795c,nao,sem qualquer coobrigação
 BR_CVM_021237,DFP,2023-12-31,1,134773,4e46fe026fb4d02027b999ef725ff8f05353ce662903b6c6f0127cd074c63117,nao,sem qualquer coobrigação
 BR_CVM_021237,DFP,2024-12-31,1,145597,a5a9480c317d19b3e08920f251710ae666dab6cd1a7e8b51095a0716b1b015d5,nao,sem qualquer coobrigação
-BR_CVM_021237,DFP,2025-12-31,1,155111,df8af302eb5ae6fcaa0bf72db6429fe54c5b5eb41249e30b0537266df04c9cf4,nao,sem qualquer coobrigação
-BR_CVM_021237,ITR,2026-03-31,1,157293,b1e11b86c8d60c660845cca4f44a50c0c656121d23d06ae0fb7cf347bdf88aac,nao,sem qualquer coobrigação
+BR_CVM_021237,DFP,2025-12-31,1,155111,df8af302eb5ae6fcaa0bf72db6429fe54c5b5eb41249e30b0537266df04c9cf4,nao,"sem qualquer coobrigação; a frase vem das notas vizinhas, não desta"
+BR_CVM_021237,ITR,2026-03-31,1,157293,b1e11b86c8d60c660845cca4f44a50c0c656121d23d06ae0fb7cf347bdf88aac,nao,"sem qualquer coobrigação; a frase vem das notas vizinhas, não desta"
 BR_CVM_021350,ITR,2022-09-30,1,121390,528d3350cfde0f1ccafd742a0a9bab5930425361aeacfedfd31be72357a0fe4a,sim,a companhia não baixou os recebíveis: retém risco de inadimplência e distrato
 BR_CVM_021350,DFP,2022-12-31,3,131606,34c9bca32a77cc7fd90cf661c1e253b0b233e4ebd2ede97b505220c7882878d9,sim,a companhia não baixou os recebíveis: retém risco de inadimplência e distrato
 BR_CVM_021350,ITR,2023-03-31,2,125945,6f4850e6027a018a11b341bc36314d94514b223497e53a5a2c13358cd73d337e,sim,a companhia não baixou os recebíveis: retém risco de inadimplência e distrato
@@ -171,7 +171,7 @@ BR_CVM_022519,ITR,2021-09-30,2,109549,8015f09061bce15a32ed87c165e1ffbc33f8b2956e
 BR_CVM_023825,ITR,2018-03-31,2,75143,1cea90babba75fa41e7def31506675e195b12a1ee610eaa43e927c6ba333b5de,nao,sem regresso
 BR_CVM_023825,DFP,2019-12-31,1,91465,e80545fefb22d2a66cbbc7dc66e9b5d3c785096a15835a6f588c0e62761427d6,indefinido,a nota não diz se há regresso
 BR_CVM_023825,DFP,2020-12-31,1,100360,f61d7fd8698312496473f589415eac820ecb2684b6340de68c54cdd5f96a1263,indefinido,a nota não diz se há regresso
-BR_CVM_023825,DFP,2021-12-31,2,111917,596f765020816f8c2536364ae2226243ebf51c3229a21efc93e7f623b96f6fc7,nao,sem qualquer coobrigação
+BR_CVM_023825,DFP,2021-12-31,2,111917,596f765020816f8c2536364ae2226243ebf51c3229a21efc93e7f623b96f6fc7,nao,"sem qualquer coobrigação; a frase vem das notas vizinhas, não desta"
 BR_CVM_023825,DFP,2022-12-31,3,133786,efcded028c492077cb90cca56a38d95ca5c977387b957fddb46c90e39df0fdab,nao,sem qualquer coobrigação
 BR_CVM_023825,DFP,2023-12-31,1,135099,29af4569189da7609c59bb645b09a651551c60b83c0010e5c1f86f8a918a5fce,nao,sem qualquer coobrigação
 BR_CVM_023825,DFP,2024-12-31,2,145614,d8b9951132b4fd016b612b16af1db21460c2cf832cc0691b39d1fb8b664e927b,nao,sem qualquer coobrigação
@@ -194,7 +194,7 @@ BR_CVM_025003,DFP,2022-12-31,1,123944,5534cefbd88d4e75aefc992b4fa040dc9ba5f0eaf2
 BR_CVM_025003,DFP,2023-12-31,1,135173,59de8a99a5c5e872ae8dd0b3a5756c59d01c2681ffebf8d95d3d63dec9a10409,nao,"caráter definitivo, sem qualquer coobrigação"
 BR_CVM_025003,DFP,2024-12-31,2,146257,668f496aa33d419dd0f9577950ae3af0577ae50d106dfb5bdb2c24448248f599,nao,"caráter definitivo, sem qualquer coobrigação"
 BR_CVM_025003,DFP,2025-12-31,1,155854,e0109976d18ac4fd870b8fa7499ce3b7809ffd7833366b1312fdf89298b580a1,nao,"caráter definitivo, sem qualquer coobrigação"
-BR_CVM_025003,ITR,2026-03-31,1,156903,0d25063a646a584631731460cd43005a35578d0244d4a9a44ac011a41ce561b9,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_025003,ITR,2026-03-31,1,156903,0d25063a646a584631731460cd43005a35578d0244d4a9a44ac011a41ce561b9,nao,"caráter definitivo, sem qualquer coobrigação; a frase vem das notas vizinhas, não desta"
 BR_CVM_025038,DFP,2020-12-31,1,100629,2b3747ff343c6d08b236036784d1d9c6a4871af30eef6651792a8b70824e859e,sim,fundo consolidado: as cotas sêniores de terceiros têm prioridade; todas as subordinadas são da companhia
 BR_CVM_025038,DFP,2021-12-31,1,112423,e17e78646403e9e920cd04d728d70065a092d7661d7cc1055ed7734ea2537f8e,sim,fundo consolidado: as cotas sêniores de terceiros têm prioridade; todas as subordinadas são da companhia
 BR_CVM_025038,DFP,2022-12-31,1,124011,6deeb3ccfe12d1d2e1887ef23d47dd0793241dc71df1d5e97b7f741396fe0b41,sim,fundo consolidado: as cotas sêniores de terceiros têm prioridade; todas as subordinadas são da companhia

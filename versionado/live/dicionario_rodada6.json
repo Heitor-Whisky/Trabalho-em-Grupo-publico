@@ -21801,7 +21801,7 @@
     "company_id": "BR_CVM_002577",
     "start": "2011-01-01",
     "end": "2017-03-31",
-    "name": "^ *(fundo de investimentos em direitos creditorios - fidc) *$",
+    "name": "^ *(fundo de investimentos? em direitos creditorios - fidc) *$",
     "source": "leituras.csv: RAD DFP 15266 v1 a ITR 65604 v1"
    },
    {
@@ -21836,7 +21836,7 @@
     "company_id": "BR_CVM_016101",
     "start": "2011-01-01",
     "end": "2021-12-31",
-    "name": "^ *(obrigacoes com cessao de creditos) *$",
+    "name": "^ *(obrigacoes com cessao de creditos?) *$",
     "source": "leituras.csv: RAD DFP 16306 v4 a DFP 112740 v1"
    },
    {
@@ -22097,8 +22097,7 @@
     "end": "2021-06-30",
     "name": "^operac(ao|oes) +(com|de) +cart(ao|oes) +de +credito$",
     "amounts": {
-     "short": "592000000",
-     "long": "373000000"
+     "short": "565000000"
     },
     "source": "letras_carrefour.csv: RAD 106719 v1"
    },
@@ -22108,8 +22107,7 @@
     "end": "2021-09-30",
     "name": "^operac(ao|oes) +(com|de) +cart(ao|oes) +de +credito$",
     "amounts": {
-     "short": "591000000",
-     "long": "593000000"
+     "short": "584000000"
     },
     "source": "letras_carrefour.csv: RAD 109584 v1"
    },

@@ -3,16 +3,18 @@
     python versionado/audits/divida_pela_nota_20261224/medir.py <pasta dos zips dfp_cia_aberta_AAAA.zip e itr_cia_aberta_AAAA.zip (dados abertos da CVM)>
 
 Lê o balanço como a medição da chave vizinha (divida_outras_obrigacoes_20261223) e grava ``linhas.csv``, as linhas da base em que a chave soma algo, e ``fora.csv``, as que têm
-conta de recebível vendido (contas.csv) e ficam fora, com a resposta da leitura mais próxima. Confere também os anos com linha e sem leitura dentro de um período."""
+conta de recebível vendido (contas.csv) e ficam fora, com a resposta da leitura mais próxima. Grava ainda ``sem_leitura.csv``: em toda companhia da base, as contas do passivo com
+nome parecido (``ALIKE``) que a chave não soma, que ``fora.csv`` não lista e que as chaves vizinhas não leem. Confere os anos com linha e sem leitura dentro de um período."""
 import csv
 import importlib.util
+import json
 import re
 import sys
 from pathlib import Path
 
 import polars as pl
 
-from marketdata.analytics.balance_evidence import NOTE_PARENTS, TERMS, _plain
+from marketdata.analytics.balance_evidence import NOTE_PARENTS, TERMS, _plain, name_matches
 
 HERE = Path(__file__).resolve().parent
 
@@ -25,7 +27,11 @@ def _load(path):
 
 
 neighbour, build = _load(HERE.parent / "divida_outras_obrigacoes_20261223/medir.py"), _load(HERE / "montar_chave.py")
-neighbour.PARENTS = [p for parents in NOTE_PARENTS.values() for p in parents]
+neighbour.PARENTS = list(NOTE_PARENTS)  # o passivo inteiro, para achar a conta parecida que ninguém leu
+PARENTS = tuple(p + "." for parents in NOTE_PARENTS.values() for p in parents)
+ALIKE = re.compile(r"fidc|direitos? creditorio|coobriga|cotas? (senior|subordinada)|[cq]uotas? (senior|subordinada)|[cq]otistas|direito de regresso|securitiza"
+                   r"|(cessao|cessoes|antecipac\w+|adiantamento|desconto|venda) (de |com |sobre |dos? )*(direitos sobre )?(recebive|creditos?\b|duplicata|carteira)|duplicatas? descontada|passivo de cessao")
+POLICIES = [json.loads((HERE.parent / folder / "politica.json").read_text("utf-8")) for folder in ("divida_outras_obrigacoes_20261223", "risco_sacado_20261223")]
 
 
 def counted(rows, end, company):
@@ -33,7 +39,7 @@ def counted(rows, end, company):
     named = lambda pattern: [r for r in rows if re.search(pattern, _plain(r[1]))]
     outer = lambda found: [r for r in found if not any(r[0].startswith(o[0] + ".") for o in found)]
     inside = {(r[0][:4], r[2]) for r in rows if r[0].startswith(("2.01.04.", "2.02.01."))}
-    rows = [r for r in rows if r[2] > 0 and r[0].startswith(tuple(p + "." for p in neighbour.PARENTS)) and (r[0][:4], r[2]) not in inside]
+    rows = [r for r in rows if r[2] > 0 and r[0].startswith(PARENTS) and (r[0][:4], r[2]) not in inside]
     out = []
     for n in NOTES.get(company, []):
         if n["start"] <= end <= n["end"]:
@@ -45,6 +51,14 @@ def counted(rows, end, company):
                     out.append((*found[0][:2], float(n["amounts"][TERMS[term]])))
     sold = outer(named(NAMES[company])) if company in NAMES else []
     return out, [r for r in sold if r[0] not in {o[0] for o in out}]
+
+
+def unread(rows, known):
+    """As contas de nome parecido que nem a chave, nem a lista do que fica fora (``known``, os códigos), nem as chaves vizinhas leem."""
+    near = lambda code, other: code == other or code.startswith(other + ".") or other.startswith(code + ".")
+    found = [r for r in rows if r[2] > 0 and ALIKE.search(_plain(r[1])) and not r[0].startswith(("2.01.04", "2.02.01")) and not any(near(r[0], k) for k in known)
+             and not any(name_matches(r[1], p) for p in POLICIES)]
+    return [r for r in found if not any(r[0].startswith(o[0] + ".") for o in found)]
 
 
 NOTES = {}
@@ -62,14 +76,14 @@ def nearest(company, end):
 
 
 if __name__ == "__main__":
-    t = neighbour.balance(sys.argv[1]).filter(("BR_CVM_" + pl.col("cvm")).is_in(sorted(set(NOTES) | set(NAMES))))
+    t = neighbour.balance(sys.argv[1])
     base = pl.read_parquet(neighbour.BASE).select("company_id", "ticker", pl.col("formation_date").cast(pl.String).str.slice(0, 10),
                                                   pl.col("reference_date").cast(pl.String).str.slice(0, 10).alias("end"), "debt_assets_pct")
     documents = {}
     for (cvm, end, kind, scope), g in t.group_by("cvm", "DT_REFER", "tipo", "escopo"):
         rows = list(g.select("CD_CONTA", "DS_CONTA", "valor").iter_rows())
         documents.setdefault(("BR_CVM_" + cvm, end), []).append((kind, scope, rows))
-    lines, left = [], []
+    lines, left, alike = [], [], []
     for company, ticker, formation, end, debt in base.sort("company_id", "formation_date").iter_rows():
         for kind, scope, rows in sorted(documents.get((company, end), []), reverse=True)[:1]:  # a Tenda tem 03/2023 também no arquivo das DFPs: vale o ITR
             total = next(v for c, _, v in rows if c == "2")
@@ -81,8 +95,12 @@ if __name__ == "__main__":
             if outside:
                 value = sum(v for *_, v in outside)
                 left.append([company, ticker, formation, end, round(100 * value / total, 4), value, *nearest(company, end), show(outside)])
+            if new := unread(rows, [r[0] for r in inside + outside]):
+                value = sum(v for *_, v in new)
+                alike.append([company, ticker, formation, end, round(100 * value / total, 4), value, show(new)])
     for name, header, found in (("linhas.csv", "company_id ticker formation_date reference_date tipo escopo debt_assets_pct soma_pct soma contas", lines),
-                                ("fora.csv", "company_id ticker formation_date reference_date pct_ativo valor resposta o_que_diz contas", left)):
+                                ("fora.csv", "company_id ticker formation_date reference_date pct_ativo valor resposta o_que_diz contas", left),
+                                ("sem_leitura.csv", "company_id ticker formation_date reference_date pct_ativo valor contas", alike)):
         with open(HERE / name, "w", encoding="utf-8", newline="") as f:
             csv.writer(f, lineterminator="\n").writerows([header.split(), *found])
     print({"linhas": len(lines), "companhias": len({r[0] for r in lines}), "5% do ativo ou mais": sum(r[7] >= 5 for r in lines), "com dívida zero": sum(r[6] < 0.001 for r in lines),
@@ -97,3 +115,6 @@ if __name__ == "__main__":
     for company in sorted({r[0] for r in left}):
         own = [r for r in left if r[0] == company]
         print("fora", company, own[-1][1], len(own), own[0][3], own[-1][3], "máximo", max(r[4] for r in own), sorted({r[6] for r in own}))
+    for company in sorted({r[0] for r in alike}):
+        own = [r for r in alike if r[0] == company]
+        print("sem leitura", company, own[-1][1], len(own), own[0][3], own[-1][3], "máximo", max(r[4] for r in own), sorted({re.sub(r"[\d.]+ ", "", r[6]) for r in own})[:3])

@@ -12,7 +12,7 @@ python versionado/audits/divida_pela_nota_20261224/montar_chave.py --gravar
 
 ## Medição na base da v17
 
-`linhas.csv`: **417 linhas de 25 companhias.** Em 107 a soma passa de 5% do ativo. Em cinco a base dizia dívida zero (Emae e CR2). As que mais mudam, pela mediana do ativo: Quero-Quero (23%), Padtec (19%), Cedro (16%), AgroGalaxy (12%) e MRV (10%). A Dotz chega a 40% em 03/2026.
+`linhas.csv`: **417 linhas de 25 companhias.** Em 116 a soma passa de 5% do ativo. Em cinco a base dizia dívida zero (Emae e CR2). As que mais mudam, pela mediana do ativo: Quero-Quero (23%), Padtec (19%), Cedro (16%), AgroGalaxy (12%) e MRV (10%). A Dotz chega a 40% em 03/2026.
 
 ## Quando a nota mostra que a companhia ainda responde
 
@@ -24,22 +24,23 @@ python versionado/audits/divida_pela_nota_20261224/montar_chave.py --gravar
 
 A resposta `nao` pede uma frase contrária: caráter definitivo, sem coobrigação ou sem regresso. Sem nenhuma das duas, a resposta é `indefinido`.
 
-**O período** vai da primeira à última leitura `sim` seguida. A nota de uma DFP vale para os trimestres do mesmo exercício; a de um ITR, só para a data dele. Todo ano com linha tem leitura, e um teste confere isso.
+**O período** vai da primeira à última leitura `sim` seguida. A nota de uma DFP vale para os trimestres do mesmo exercício; a de um ITR, só para a data dele. O valor somado é sempre o do balanço da própria data; só a classificação dos trimestres pode vir da DFP do mesmo ano. Todo ano com linha tem leitura, e um teste confere isso.
 
 Leituras em que a prova é menos direta:
 
 - **Tenda, 2024 a 2026.** A frase de que os títulos não foram baixados está nas notas de 2023. As seguintes repetem o quadro das mesmas operações, com "volume de créditos retidos" e taxa de CDI + 2% a 5,5%.
 - **RNI, 2016.** A prova é a própria conta "Clientes coobrigação", com o mesmo valor no ativo e no passivo.
-- **Gafsa, 2012 e 2013.** A nota diz que só fica no balanço a carteira cedida com regresso; a sem regresso é baixada.
-- **Dotz, 2025.** As notas mostram o fundo no balanço e cotas de outros investidores; a regra das cotas só está na de 03/2026.
+- **Gafisa, 2012 e 2013.** A nota diz que só fica no balanço a carteira cedida com regresso; a sem regresso é baixada.
+- **Dotz, 2025.** O ITR de 06/2025 diz que a companhia tem todas as cotas subordinadas, as primeiras a absorver perdas; a ordem de pagamento das cotas está na nota de 03/2026.
 
 ## Letras financeiras do Banco CSF (Carrefour)
 
 `letras_carrefour.csv`: 30 datas, de 06/2018 a 09/2025. O banco emite letras financeiras a juros e as lança em "Operação com cartão de crédito", junto do que repassa às lojas.
 
-- **O valor é o principal em circulação.** De 03/2023 em diante, é o total do quadro da nota. Antes, a nota lista cada emissão com valor e vencimento, e o total sai da soma. As duas contas se encontram: 1.913 em 12/2022 mais 330 emitidos no trimestre são os 2.243 do quadro de 03/2023.
+- **O valor é o principal em circulação, pelo que se sabia na data.** De 03/2023 em diante, é o total do quadro da nota. Antes, a nota lista cada emissão com valor e vencimento, e o total sai da soma. As duas contas se encontram: 1.913 em 12/2022 mais 330 emitidos no trimestre são os 2.243 do quadro de 03/2023.
 - **Sai a parte que já está em empréstimos:** as letras que financiaram a compra da exclusividade do cartão Atacadão (de 396 milhões em 12/2018 a zero em 12/2023).
-- **O prazo** vem do vencimento de cada emissão. Quando a nota só dá o ano, vale a data em que a letra some dos quadros seguintes: por isso a divisão entre curto e longo prazo usa documento posterior. Em 03 e 06/2025, sem quadro posterior, o prazo segue os 24 meses que as anteriores duraram. O total não depende disso.
+- **O prazo** vem do vencimento de cada emissão. Quando a nota só dá o ano, vale a data em que a letra some dos quadros seguintes: por isso a divisão entre curto e longo prazo usa documento posterior. Em 03 e 06/2025, sem quadro posterior, o prazo segue os 24 meses que as anteriores duraram. O total não usa documento posterior.
+- **Em 06 e 09/2021 o total é um piso mais baixo.** Os ITRs dessas datas não contam os 400 e os 600 milhões emitidos de maio a setembro, que só aparecem na DFP de 2021. Eles entram em 12/2021, e por isso a série sobe de 584 para 1.145 milhões.
 - **Fica de fora:** o juro acumulado, que a nota não separa; 114 milhões emitidos em 12/2021 com vencimento em 2022, nas três datas de 2022 em que não se sabe se já venceram; e o que a nota não abre, como depósitos de outros bancos. O valor é um piso.
 - Em 06/2019 o balanço não abre a conta de cartões no longo prazo, e os 32 milhões desse prazo não entram.
 
@@ -48,7 +49,7 @@ Leituras em que a prova é menos direta:
 `fora.csv` lista as 188 linhas da base com conta de recebível vendido que não somam:
 
 - **A nota diz que a companhia não responde (103 linhas, 8 companhias):** Eneva, Movida, Vamos, Simpar, JSL, Localiza, RNI em 2018 e Taurus até 2013.
-- **A nota não diz (50 linhas, 6 companhias):** Taurus desde 2014, RNI desde 2022 (pró-soluto; a companhia administra a cobrança), Oi, Plano & Plano, 3R e Technos.
+- **A nota não diz (50 linhas, 6 companhias):** Taurus desde 2014, RNI desde 2022 (o relatório de 2022 fala em "True Sale", "eliminando risco de inadimplência", e a nota não diz por que o valor fica no passivo), Oi, Plano & Plano, 3R e Technos.
 - **É risco sacado (20 linhas, 3 companhias):** Hypera, SLC e o fundo da BIG no Carrefour. Ver [risco_sacado](../risco_sacado_20261223/LEIA_ME.md).
 - **Data sem leitura (15 linhas, 4 companhias):** saldos finais de até 0,1% do ativo.
 
@@ -56,9 +57,15 @@ Leituras em que a prova é menos direta:
 
 **Randon** ("Captação de recursos de terceiros", até 6% do ativo) soma a conta à sua dívida líquida, mas nenhuma nota de 2018 a 2025 diz a taxa. Fica fora. **Saraiva** ("Créditos conversíveis em ações") são credores da recuperação judicial que vão receber em ações: não é empréstimo.
 
+## Contas parecidas que ninguém leu
+
+`sem_leitura.csv` sai da mesma medição. Ele procura, no passivo de todas as companhias da base, nomes de recebível vendido, cota de fundo e antecipação que nenhuma chave lê e que `fora.csv` não lista. São 106 linhas de 11 companhias, e um teste confere que todas estão na lista do que falta ler. A exceção é a Pomifrutas ("Financiamentos Securitizados"), já decidida em [divida_outras_obrigacoes](../divida_outras_obrigacoes_20261223/LEIA_ME.md).
+
 ## Falta ler antes da rodada
 
-`ler_antes_da_rodada.csv`, 58 documentos:
+`ler_antes_da_rodada.csv`, 91 documentos em 94 linhas (a Taurus tem duas contas), dos quais 84 ainda não baixados:
 
 - **19 notas de 06 e 09/2026, de dez companhias.** A chave para em 03/2026. Sem elas, a dívida dessas companhias cai de um trimestre para o outro sem motivo.
 - **39 da Embraer** ("Dívidas com e sem direito de regresso", cerca de 3% do ativo). Só a nota separa a parte com regresso.
+- **TOTVS** ("Cotas seniores e mezanino", até 21% do ativo) e **Taurus** ("Saques cambiais", até 21%, e "Antecipação de créditos imobiliários", até 3,2%).
+- ALL e Rumo, a companhia 023485, Priner, Enjoei, RD Saúde, Ecorodovias e Vibra: contas menores.

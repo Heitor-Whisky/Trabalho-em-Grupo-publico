@@ -10,8 +10,8 @@
   empréstimo, financiamento ou título de dívida (``words``, expressões regulares) e não de outra coisa (``exclude_words``: partes relacionadas, arrendamento, derivativo, tributo).
   A linha de nome errado, que o próprio documento desmente, sai por exceção: ``denied`` traz ``{company_id, start, end, code, source}``.
 - ``debt_by_note``: soma também a conta de "Outras obrigações" cujo nome não diz que é dívida, mas a nota explicativa lida diz: recebível vendido com o risco
-  retido, cota de fundo que a companhia consolida, captação a juros do banco do grupo (decisões do pesquisador, 23/12/2026). Procura também no passivo ligado a
-  ativo à venda, onde fica parte da carteira cedida. ``notes`` traz
+  retido, cota de fundo que a companhia consolida, captação a juros do banco do grupo (decisões do pesquisador, 23/12/2026). Procura também nas provisões e no
+  passivo ligado a ativo à venda, onde fica parte da carteira cedida. ``notes`` traz
   ``{company_id, start, end, name, source}``, com o nome da conta (expressão regular) e o período que a leitura cobre. ``amounts`` ({prazo: valor}) é para a
   conta que mistura naturezas: entra só o valor que a nota separa naquela data, e só quando uma única conta do prazo tem aquele nome.
 - ``supplier_finance``: o risco sacado (o banco paga o fornecedor e a companhia paga o banco) fica fora da dívida, em ``supplier_finance_short`` e ``_long``: a
@@ -33,7 +33,8 @@ MAX_LINES, MAX_SUM = 24, 3
 DEBT_PARTS = ("debt", "loans", "debentures", "lease_inside")
 DEBT_PARENTS = ("2.01.04", "2.02.01")
 OTHER_PARENTS = {"2.01": ("2.01.05.02", "2.01.06.02"), "2.02": ("2.02.02.02", "2.02.04.02")}
-NOTE_PARENTS = {"2.01": (*OTHER_PARENTS["2.01"], "2.01.07.01"), "2.02": (*OTHER_PARENTS["2.02"], "2.02.05.01")}  # mais o passivo ligado a ativo à venda, onde a Tenda lança a carteira cedida
+# a leitura pela nota procura também nas provisões e no passivo ligado a ativo à venda, onde a Tenda lança a carteira cedida
+NOTE_PARENTS = {"2.01": (*OTHER_PARENTS["2.01"], "2.01.06.01", "2.01.07.01"), "2.02": (*OTHER_PARENTS["2.02"], "2.02.04.01", "2.02.05.01")}
 
 
 def enabled(dictionary, key):

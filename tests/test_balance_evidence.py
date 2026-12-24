@@ -312,6 +312,20 @@ def test_a_nota_alcanca_o_passivo_ligado_a_ativo_a_venda():
     lines = [line("BPP", "2.02.05", 900), line("BPP", "2.02.05.01", 900), line("BPP", "2.02.05.01.01", 410, "Cessão de Recebíveis"), line("BPP", "2.02.05.01.02", 90, "Empréstimos")]
     assert stocks(lines, debt_by_note=READ)["debt_long"].value == 410
     assert stocks(lines, debt_in_other_obligations=OTHER)["debt_long"].value == 0
+    # e o curto prazo dentro das provisões (2.01.06.01.06)
+    assert stocks([line("BPP", "2.01.06.01", 99), line("BPP", "2.01.06.01.06", 78, "Cessão de Recebíveis")], debt_by_note=READ)["debt_short"].value == 78
+
+
+def test_a_medicao_acusa_conta_de_nome_parecido_que_ninguem_leu():
+    folder = Path(__file__).resolve().parents[1] / "versionado/audits/divida_pela_nota_20261224"
+    spec = importlib.util.spec_from_file_location("medir_nota", folder / "medir.py")
+    measure = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(measure)
+    rows = [("2.01.05.02.05", "Obrigações com Cessão de Créditos", 5.0), ("2.02.02.02.06", "Obrigações com Cessão de Crédito", 7.0), ("2.01.05.02.08", "Cotas seniores e Mezanino", 9.0),
+            ("2.01.04.03", "Desconto de recebíveis", 3.0), ("2.01.05.02.09", "Cessão de crédito por fornecedores", 2.0), ("2.01.05.02.10", "Dividendos", 1.0)]
+    assert [r[0] for r in measure.unread(rows, ["2.01.05.02.05"])] == ["2.02.02.02.06", "2.01.05.02.08"]
+    inside, _ = measure.counted(rows, "2016-12-31", "BR_CVM_016101")
+    assert [r[0] for r in inside] == ["2.01.05.02.05", "2.02.02.02.06"]  # a Gafisa escreve o longo prazo no singular
 
 
 def test_a_chave_da_divida_pela_nota_sai_das_leituras():
@@ -334,6 +348,10 @@ def test_a_chave_da_divida_pela_nota_sai_das_leituras():
     read = {(r["company_id"], r["reference_date"][:4]) for r in readings if r["ainda_responde"] == "sim"} | {(r["company_id"], r["reference_date"][:4]) for r in letters}
     assert {(r["company_id"], r["reference_date"][:4]) for r in lines} <= read
     assert (len(lines), len({r["company_id"] for r in lines})) == (417, 25)
+    # conta de nome parecido que ninguém leu: nunca em companhia cuja nota já confirma, e sempre na lista do que falta ler (a Pomifrutas está decidida em outra pasta)
+    missing = {r["company_id"] for r in build.table("sem_leitura.csv")}
+    assert missing & {n["company_id"] for n in key["notes"]} == set()
+    assert missing - {r["company_id"] for r in build.table("ler_antes_da_rodada.csv")} == {"BR_CVM_019658"}
     # o que soma é o principal em circulação menos a parte que já está em empréstimos
     for r in letters:
         assert int(r["soma_curto"]) + int(r["soma_longo"]) == sum(int(r[c]) for c in ("letras_curto", "letras_longo")) - sum(int(r[c]) for c in ("em_emprestimos_curto", "em_emprestimos_longo"))

@@ -1,22 +1,22 @@
 company_id,ticker,formation_date,reference_date,tipo,escopo,debt_assets_pct,soma_pct,soma,contas
-BR_CVM_002577,CESP6,2012-03-31,2011-12-31,dfp,ind,14.5197,1.5498,282771000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2012-06-30,2012-03-31,itr,ind,13.2969,1.57,284442000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2012-09-30,2012-06-30,itr,ind,13.8898,1.5819,284660000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2012-12-31,2012-09-30,itr,ind,14.6518,1.6896,285118000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2013-03-31,2012-12-31,dfp,ind,14.6111,1.7027,287581000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2013-06-30,2013-03-31,itr,ind,13.9998,1.6561,285837000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2013-09-30,2013-06-30,itr,ind,14.4623,1.6527,287363000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2013-12-31,2013-09-30,itr,ind,11.7085,1.6882,286027000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2014-03-31,2013-12-31,dfp,ind,11.6165,1.896,287708000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2014-06-30,2014-03-31,itr,ind,10.6884,1.8187,291399000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2014-09-30,2014-06-30,itr,ind,10.3526,1.8021,288931000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP3,2014-12-31,2014-09-30,itr,ind,10.5402,1.794,290436000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2015-03-31,2014-12-31,dfp,ind,11.9491,1.9787,290626000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2015-06-30,2015-03-31,itr,ind,6.3435,2.0615,286527000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2015-09-30,2015-06-30,itr,ind,5.9208,2.0522,270463000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2015-12-31,2015-09-30,itr,ind,7.7292,2.027,254537000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2016-03-31,2015-12-31,dfp,ind,7.364,1.9823,237618000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
-BR_CVM_002577,CESP6,2016-06-30,2016-03-31,itr,ind,6.6218,1.8553,220000000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2012-03-31,2011-12-31,dfp,ind,14.5197,6.5458,1194358000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2012-06-30,2012-03-31,itr,ind,13.2969,6.3703,1154110000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2012-09-30,2012-06-30,itr,ind,13.8898,6.1403,1104953000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2012-12-31,2012-09-30,itr,ind,14.6518,6.2382,1052661000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2013-03-31,2012-12-31,dfp,ind,14.6111,5.9357,1002529000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2013-06-30,2013-03-31,itr,ind,13.9998,5.4959,948550000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2013-09-30,2013-06-30,itr,ind,14.4623,5.1317,892286000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2013-12-31,2013-09-30,itr,ind,11.7085,4.9393,836838000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2014-03-31,2013-12-31,dfp,ind,11.6165,5.1694,784444000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2014-06-30,2014-03-31,itr,ind,10.6884,4.5744,732951000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2014-09-30,2014-06-30,itr,ind,10.3526,4.2028,673839000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP3,2014-12-31,2014-09-30,itr,ind,10.5402,3.8133,617345000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2015-03-31,2014-12-31,dfp,ind,11.9491,3.8082,559342000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2015-06-30,2015-03-31,itr,ind,6.3435,3.5921,499267000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2015-09-30,2015-06-30,itr,ind,5.9208,3.3194,437468000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2015-12-31,2015-09-30,itr,ind,7.7292,2.9793,374126000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2016-03-31,2015-12-31,dfp,ind,7.364,2.5805,309322000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2016-06-30,2016-03-31,itr,ind,6.6218,2.0744,245979000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC | 2.02.02.02.03 Fundo de Investimento em Direitos Creditórios - FIDC
 BR_CVM_002577,CESP6,2016-09-30,2016-06-30,itr,ind,5.5464,1.6555,193780000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
 BR_CVM_002577,CESP6,2016-12-31,2016-09-30,itr,ind,5.3948,1.1961,138832000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
 BR_CVM_002577,CESP6,2017-03-31,2016-12-31,dfp,ind,4.9787,0.7283,83151000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
@@ -75,45 +75,45 @@ BR_CVM_008656,GOAU3,2020-09-30,2020-06-30,itr,con,33.4842,1.6769,1050526000.0,2.
 BR_CVM_008656,GOAU3,2020-12-31,2020-09-30,itr,con,30.7805,1.6758,1063887000.0,2.02.02.02.03 Obrigações com FIDC
 BR_CVM_008656,GOAU3,2021-03-31,2020-12-31,dfp,con,27.0447,1.5246,987406000.0,2.01.05.02.07 Obrigações com FIDC | 2.02.02.02.06 Obrigações com FIDC
 BR_CVM_008656,GOAU3,2021-06-30,2021-03-31,itr,con,25.5179,1.4362,999887000.0,2.01.05.02.07 Obrigações com FIDC | 2.02.02.02.06 Obrigações com FIDC
-BR_CVM_016101,GFSA3,2012-06-30,2012-03-31,itr,con,41.679,0.7547,70696000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2012-09-30,2012-06-30,itr,con,42.0443,0.7604,69734000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2012-12-31,2012-09-30,itr,con,42.6567,0.65,58667000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2013-03-31,2012-12-31,dfp,con,43.1744,1.9389,175874000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2013-06-30,2013-03-31,itr,con,43.5226,1.5011,128053000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2013-09-30,2013-06-30,itr,con,41.1238,0.9392,79763000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2013-12-31,2013-09-30,itr,con,42.806,0.8474,69486000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2014-03-31,2013-12-31,dfp,con,37.3887,1.0117,82787000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2014-06-30,2014-03-31,itr,con,38.6428,0.7913,60281000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2014-09-30,2014-06-30,itr,con,36.6773,0.6467,47137000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2014-12-31,2014-09-30,itr,con,37.3562,0.4952,37527000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2015-03-31,2014-12-31,dfp,con,35.8948,0.3349,24135000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2015-06-30,2015-03-31,itr,con,35.9693,0.2967,21761000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2015-09-30,2015-06-30,itr,con,34.3978,0.2863,20248000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2015-12-31,2015-09-30,itr,con,35.1965,0.2568,18127000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2016-03-31,2015-12-31,dfp,con,31.8149,0.3473,23482000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2016-06-30,2016-03-31,itr,con,32.4579,0.4624,31352000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2016-09-30,2016-06-30,itr,con,31.642,0.5422,35502000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2017-03-31,2016-12-31,dfp,con,31.4307,0.666,34698000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2017-06-30,2017-03-31,itr,con,30.4857,0.7399,38526000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2017-09-30,2017-06-30,itr,con,35.9511,0.9941,36691000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2017-12-31,2017-09-30,itr,con,35.6269,0.9849,33707000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2018-03-31,2017-12-31,dfp,con,38.3893,1.0771,31001000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2018-06-30,2018-03-31,itr,con,34.0845,1.0604,30598000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2018-09-30,2018-06-30,itr,con,33.4659,0.9616,27720000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2018-12-31,2018-09-30,itr,con,33.49,0.9395,26941000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
-BR_CVM_016101,GFSA3,2019-03-31,2018-12-31,dfp,con,35.2064,0.9914,25046000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2019-06-30,2019-03-31,itr,con,34.0386,1.0726,24899000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2019-09-30,2019-06-30,itr,con,32.0128,1.0371,24969000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
-BR_CVM_016101,GFSA3,2019-12-31,2019-09-30,itr,con,29.2583,0.9671,24818000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
-BR_CVM_016101,GFSA3,2020-03-31,2019-12-31,dfp,con,28.6329,0.8043,20526000.0,2.01.05.02.07 Obrigações com cessão de créditos
-BR_CVM_016101,GFSA3,2020-06-30,2020-03-31,itr,con,28.2273,0.7621,19174000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
-BR_CVM_016101,GFSA3,2020-09-30,2020-06-30,itr,con,23.8685,0.6539,18456000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
-BR_CVM_016101,GFSA3,2020-12-31,2020-09-30,itr,con,21.6353,0.4508,15534000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
-BR_CVM_016101,GFSA3,2021-03-31,2020-12-31,dfp,con,25.0913,0.3546,13296000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
-BR_CVM_016101,GFSA3,2021-06-30,2021-03-31,itr,con,30.3801,0.2733,11853000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
-BR_CVM_016101,GFSA3,2021-09-30,2021-06-30,itr,con,31.2221,0.2583,10483000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
-BR_CVM_016101,GFSA3,2021-12-31,2021-09-30,itr,con,28.707,0.2152,8919000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
-BR_CVM_016101,GFSA3,2022-03-31,2021-12-31,dfp,con,33.2306,0.1605,7579000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
+BR_CVM_016101,GFSA3,2012-06-30,2012-03-31,itr,con,41.679,4.4456,416447000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2012-09-30,2012-06-30,itr,con,42.0443,3.985,365449000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2012-12-31,2012-09-30,itr,con,42.6567,2.801,252809000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2013-03-31,2012-12-31,dfp,con,43.1744,3.7127,336780000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2013-06-30,2013-03-31,itr,con,43.5226,2.9313,250048000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2013-09-30,2013-06-30,itr,con,41.1238,1.5742,133696000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2013-12-31,2013-09-30,itr,con,42.806,1.3833,113425000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2014-03-31,2013-12-31,dfp,con,37.3887,1.4652,119897000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2014-06-30,2014-03-31,itr,con,38.6428,1.2949,98644000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2014-09-30,2014-06-30,itr,con,36.6773,1.049,76455000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2014-12-31,2014-09-30,itr,con,37.3562,0.8676,65754000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2015-03-31,2014-12-31,dfp,con,35.8948,0.7789,56129000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2015-06-30,2015-03-31,itr,con,35.9693,0.6851,50242000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2015-09-30,2015-06-30,itr,con,34.3978,0.6245,44169000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2015-12-31,2015-09-30,itr,con,35.1965,0.5586,39434000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2016-03-31,2015-12-31,dfp,con,31.8149,0.8771,59293000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2016-06-30,2016-03-31,itr,con,32.4579,1.2114,82129000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2016-09-30,2016-06-30,itr,con,31.642,1.3826,90536000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2017-03-31,2016-12-31,dfp,con,31.4307,1.9007,99030000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2017-06-30,2017-03-31,itr,con,30.4857,2.1685,112908000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2017-09-30,2017-06-30,itr,con,35.9511,2.7972,103247000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2017-12-31,2017-09-30,itr,con,35.6269,2.7053,92586000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2018-03-31,2017-12-31,dfp,con,38.3893,2.9322,84393000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2018-06-30,2018-03-31,itr,con,34.0845,2.7203,78490000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2018-09-30,2018-06-30,itr,con,33.4659,2.4663,71099000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2018-12-31,2018-09-30,itr,con,33.49,2.2547,64655000.0,2.01.05.02.07 Obrigações com Cessão de Créditos | 2.02.02.02.06 Obrigações com Cessão de Crédito
+BR_CVM_016101,GFSA3,2019-03-31,2018-12-31,dfp,con,35.2064,2.2636,57186000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2019-06-30,2019-03-31,itr,con,34.0386,2.3858,55383000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2019-09-30,2019-06-30,itr,con,32.0128,2.3012,55402000.0,2.01.05.02.07 Obrigações com Cessão de Créditos | 2.02.02.02.06 Obrigações com Cessão de Crédito
+BR_CVM_016101,GFSA3,2019-12-31,2019-09-30,itr,con,29.2583,2.1427,54987000.0,2.01.05.02.07 Obrigações com Cessão de Créditos | 2.02.02.02.06 Obrigações com Cessão de Crédito
+BR_CVM_016101,GFSA3,2020-03-31,2019-12-31,dfp,con,28.6329,1.5816,40361000.0,2.01.05.02.07 Obrigações com cessão de créditos | 2.02.02.02.06 Obrigações com cessão de crédito
+BR_CVM_016101,GFSA3,2020-06-30,2020-03-31,itr,con,28.2273,1.4453,36362000.0,2.01.05.02.07 Obrigações com Cessão de Créditos | 2.02.02.02.06 Obrigações com Cessão de Crédito
+BR_CVM_016101,GFSA3,2020-09-30,2020-06-30,itr,con,23.8685,1.1813,33340000.0,2.01.05.02.07 Obrigações com Cessão de Créditos | 2.02.02.02.06 Obrigações com Cessão de Crédito
+BR_CVM_016101,GFSA3,2020-12-31,2020-09-30,itr,con,21.6353,0.8676,29894000.0,2.01.05.02.07 Obrigações com Cessão de Créditos | 2.02.02.02.06 Obrigações com Cessão de Crédito
+BR_CVM_016101,GFSA3,2021-03-31,2020-12-31,dfp,con,25.0913,0.6451,24192000.0,2.01.05.02.07 Obrigações com Cessão de Créditos | 2.02.02.02.06 Obrigações com Cessão de Crédito
+BR_CVM_016101,GFSA3,2021-06-30,2021-03-31,itr,con,30.3801,0.4889,21205000.0,2.01.05.02.07 Obrigações com Cessão de Créditos | 2.02.02.02.06 Obrigações com Cessão de Crédito
+BR_CVM_016101,GFSA3,2021-09-30,2021-06-30,itr,con,31.2221,0.4584,18606000.0,2.01.05.02.07 Obrigações com Cessão de Créditos | 2.02.02.02.06 Obrigações com Cessão de Crédito
+BR_CVM_016101,GFSA3,2021-12-31,2021-09-30,itr,con,28.707,0.3923,16255000.0,2.01.05.02.07 Obrigações com Cessão de Créditos | 2.02.02.02.06 Obrigações com Cessão de Crédito
+BR_CVM_016101,GFSA3,2022-03-31,2021-12-31,dfp,con,33.2306,0.2992,14131000.0,2.01.05.02.07 Obrigações com Cessão de Créditos | 2.02.02.02.06 Obrigações com Cessão de Crédito
 BR_CVM_016993,EMAE4,2012-03-31,2011-12-31,dfp,con,0.0,0.7516,8509000.0,2.01.05.02.04 Fundo de Investimento em Direitos Creditórios - FIDC
 BR_CVM_016993,EMAE4,2012-06-30,2012-03-31,itr,con,0.0,0.2699,3107000.0,2.01.05.02.04 Fundo de Investimento em Direitos Creditórios - FIDC
 BR_CVM_016993,EMAE4,2012-09-30,2012-06-30,itr,con,0.0,0.1066,1245000.0,2.01.05.02.04 Fundo de Investimento em Direitos Creditórios - FIDC
@@ -303,16 +303,16 @@ BR_CVM_020915,MRVE3,2025-12-31,2025-09-30,itr,con,30.7379,14.7004,4184238000.0,2
 BR_CVM_020915,MRVE3,2026-03-31,2025-12-31,dfp,con,30.1515,15.1149,4312162000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
 BR_CVM_020915,MRVE3,2026-06-30,2026-03-31,itr,con,29.6718,15.793,4461164000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
 BR_CVM_021148,TEND3,2023-06-30,2023-03-31,itr,con,32.5884,3.621,151243000.0,2.01.07.01.01 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
-BR_CVM_021148,TEND3,2023-09-30,2023-06-30,itr,con,31.6157,5.7292,246731000.0,2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2023-09-30,2023-06-30,itr,con,31.6157,6.3785,274693000.0,2.01.06.01.06 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
 BR_CVM_021148,TEND3,2023-12-31,2023-09-30,itr,con,27.7102,5.5162,251627000.0,2.01.05.02.07 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
-BR_CVM_021148,TEND3,2024-03-31,2023-12-31,dfp,con,27.3912,4.0923,185999000.0,2.02.05.01.01 Cessão de Créditos
-BR_CVM_021148,TEND3,2024-06-30,2024-03-31,itr,con,25.6235,7.174,326941000.0,2.02.05.01.01 Cessão de Créditos
-BR_CVM_021148,TEND3,2024-09-30,2024-06-30,itr,con,24.9811,6.4521,303206000.0,2.02.05.01.01 Cessão de Créditos
-BR_CVM_021148,TEND3,2024-12-31,2024-09-30,itr,con,25.2129,5.658,278379000.0,2.02.05.01.01 Cessão de Créditos
-BR_CVM_021148,TEND3,2025-03-31,2024-12-31,dfp,con,22.6786,7.6692,410219000.0,2.02.05.01.01 Cessão de Créditos
-BR_CVM_021148,TEND3,2025-06-30,2025-03-31,itr,con,19.961,7.1651,368180000.0,2.02.05.01.01 Cessão de Créditos
-BR_CVM_021148,TEND3,2025-09-30,2025-06-30,itr,con,20.3514,8.0275,469657000.0,2.02.05.01.01 Cessão de Créditos
-BR_CVM_021148,TEND3,2025-12-31,2025-09-30,itr,con,19.7875,7.8145,483748000.0,2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2024-03-31,2023-12-31,dfp,con,27.3912,5.0468,229386000.0,2.01.06.01.06 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2024-06-30,2024-03-31,itr,con,25.6235,8.3492,380500000.0,2.01.06.01.06 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2024-09-30,2024-06-30,itr,con,24.9811,7.4906,352011000.0,2.01.06.01.06 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2024-12-31,2024-09-30,itr,con,25.2129,6.7347,331353000.0,2.01.06.01.06 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2025-03-31,2024-12-31,dfp,con,22.6786,9.1225,487956000.0,2.01.06.01.06 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2025-06-30,2025-03-31,itr,con,19.961,8.7603,450151000.0,2.01.06.01.06 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2025-09-30,2025-06-30,itr,con,20.3514,9.9432,581736000.0,2.01.06.01.06 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2025-12-31,2025-09-30,itr,con,19.7875,9.851,609810000.0,2.01.06.01.06 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
 BR_CVM_021148,TEND3,2026-03-31,2025-12-31,dfp,con,19.8168,9.1076,603429000.0,2.01.05.02.07 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
 BR_CVM_021148,TEND3,2026-06-30,2026-03-31,itr,con,19.9466,8.0235,569376000.0,2.01.05.02.07 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
 BR_CVM_021350,DIRR3,2022-12-31,2022-09-30,itr,con,24.2878,1.4923,92662000.0,2.01.05.02.07 Passivo de Cessão
@@ -352,8 +352,8 @@ BR_CVM_024171,CRFB3,2020-09-30,2020-06-30,itr,con,16.7775,1.3258,600000000.0,2.0
 BR_CVM_024171,CRFB3,2020-12-31,2020-09-30,itr,con,16.9768,1.3339,620000000.0,2.01.05.02.04 Operações com Cartões de Crédito | 2.02.02.02.03 Operações com Cartões de Crédito
 BR_CVM_024171,CRFB3,2021-03-31,2020-12-31,dfp,con,11.1493,1.783,924000000.0,2.01.05.02.07 Operação Com Cartão de Crédito
 BR_CVM_024171,CRFB3,2021-06-30,2021-03-31,itr,con,19.0787,1.8676,945000000.0,2.01.05.02.07 Operação Com Cartão de Crédito
-BR_CVM_024171,CRFB3,2021-09-30,2021-06-30,itr,con,18.4898,1.8713,965000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
-BR_CVM_024171,CRFB3,2021-12-31,2021-09-30,itr,con,22.2901,2.1845,1184000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2021-09-30,2021-06-30,itr,con,18.4898,1.0956,565000000.0,2.01.05.02.07 Operação Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2021-12-31,2021-09-30,itr,con,22.2901,1.0775,584000000.0,2.01.05.02.07 Operação Com Cartão de Crédito
 BR_CVM_024171,CRFB3,2022-03-31,2021-12-31,dfp,con,15.3248,1.9432,1145000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
 BR_CVM_024171,CRFB3,2022-06-30,2022-03-31,itr,con,19.9754,2.6477,1550000000.0,2.02.02.02.03 Operações Com Cartão de Crédito
 BR_CVM_024171,CRFB3,2022-09-30,2022-06-30,itr,con,22.4397,2.2314,1769000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.06 Operações Com Cartão de Crédito
