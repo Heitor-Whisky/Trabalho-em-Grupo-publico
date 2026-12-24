@@ -22,3 +22,4 @@ Em ordem de efeito. Nenhum impede a Base 4.0: sem o documento, a linha fica como
 | ITR de 30/09/2011 (12752) | Taurus (006173), 11/2011 a 02/2012 | A tesouraria, na nota do capital |
 | ITR de 30/06/2021 (108003) | CR2 (020630), 0,01% do ativo ([lista](../../../versionado/audits/divida_pela_nota_20261224/ler_antes_da_rodada.csv)) | Se a conta é dívida; a de 03/2021 é |
 | ITR de 30/09/2012, versão 1 (23412) | Rede Energia (003190), só o painel | Os números de antes da reapresentação de 21/11/2014; a DFP de 31/12/2012, versão 2, já foi baixada ([v17_errata_e_antigos.md](v17_errata_e_antigos.md)) |
+| FRE 161755, versão 6 (20/10/2026), direito das ações | Schulz (014664), 10 e 11/2026, depois do mês de cobertura | Se a PN continua sem múltiplo sobre a ON (até 2022, "dividendo 10% maior"); é o que falta para as duas linhas saírem da trava da liquidez |
