@@ -52,6 +52,17 @@ def test_a_frozen_bar_that_the_quotes_do_not_repeat_stops():
             sc.rebuilt_bars(frozen(), other, "s")
 
 
+def test_sessions_the_frozen_series_skipped_come_back_only_between_its_own_bars():
+    old = frozen(closes=(10.0, 11.0, 12.0, 13.0)).filter(~pl.col("date").is_in([DAYS[0], DAYS[2]]))
+    q = quotes((10.0, 11.0, 12.0, 13.0))
+    # day 0 is before the first bar; day 2 is between two bars of the same code and share
+    assert sc.skipped_bars(old, q)["date"].to_list() == [DAYS[2]] and sc.skipped_bars(old, q)["provider_symbol"].to_list() == ["AAAA3.B3"]
+    assert sc.skipped_bars(old, q.with_columns(pl.lit("BRBBBBACNOR1").alias("isin"))).is_empty()  # another share under the same code
+    renamed = old.with_columns(pl.when(pl.col("date") == DAYS[3]).then(pl.lit("BBBB3")).otherwise("source_ticker").alias("source_ticker"))
+    assert sc.skipped_bars(renamed, q).is_empty()  # the code changed in between: whose session it was takes a document
+    assert sc.skipped_bars(frozen(), quotes()).is_empty()
+
+
 def test_a_code_changed_before_the_cut_continues_only_from_the_documented_day():
     old = frozen("NOVA3.B3").with_columns(pl.lit("VELH3").alias("source_ticker"))
     new = quotes((12.0, 13.0)).with_columns(pl.lit("NOVA3").alias("ticker"), pl.Series("date", DAYS[3:]))
@@ -156,7 +167,7 @@ def test_subscription_right_of_the_asset_received_is_valued_as_in_e10():
 
 
 @pytest.mark.parametrize("change, series, message", [
-    ({k: None for k in RIGHT if k.startswith("direito")}, received(), "quebra entre a troca"),
+    ({k: None for k in RIGHT if k.startswith("direito")}, received(), "quebra entre o primeiro pregão"),
     ({}, received("unrecorded_stock_event"), "sem quebra de subscrição"),
     ({"direito_data_ex": str(DAYS[2])}, received(), "sem quebra de subscrição"),
     ({"direito_data_preco": "2020-02-01"}, received(), "preço de depois da saída"),

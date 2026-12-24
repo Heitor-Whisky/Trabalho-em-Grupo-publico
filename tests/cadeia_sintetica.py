@@ -200,10 +200,11 @@ VALUE_FEATURES = [
 ]
 
 
-def capitalization(path: Path, change=None, base_line=None, against=None) -> Path:
+def capitalization(path: Path, change=None, base_line=None, against=None, late=()) -> Path:
     """Uma tabela de capitalização mensal (e uma linha de dezembro, que a formação não lê), com o log da marca, a lista das diferenças contra ``against`` e o
     manifest ao lado, como a base inteira os grava. ``change``: {(companhia, mês): valor novo, None = vazio}, as linhas que a curadoria mudou, que são também
-    o log; ``base_line``: o mesmo para o que muda na própria linha-base, sem correção."""
+    o log; ``base_line``: o mesmo para o que muda na própria linha-base, sem correção; ``late``: as correções cuja prova
+    foi entregue depois do mês."""
     from marketdata.live.capitalizacao import diferencas_vigente, log_marca_base_inteira
 
     change, base_line = change or {}, base_line or {}
@@ -214,10 +215,11 @@ def capitalization(path: Path, change=None, base_line=None, against=None) -> Pat
             value = base_line.get((c, month), 500.0 * (1 + n) * (1 + 0.02 * i))
             corrected = (c, month) in change
             rows.append(dict(company_id=c, ano_mes=month, d=d, finalidade="mensal", me_documental=change.get((c, month), value),
-                             me_documental_linha_base=value if corrected else None, correcao_base_inteira="erro_provado" if corrected else None))
+                             me_documental_linha_base=value if corrected else None, correcao_base_inteira="erro_provado" if corrected else None,
+                             erro_provado_prova_posterior=(c, month) in late if corrected else None))
         rows.append(dict(company_id=c, ano_mes="2022-12", d=date(2022, 12, 31), finalidade="dezembro_formacao", me_documental=1.0))
     path.parent.mkdir(parents=True, exist_ok=True)
-    table = pl.DataFrame(rows, schema_overrides={"me_documental": pl.Float64, "me_documental_linha_base": pl.Float64, "correcao_base_inteira": pl.String},
+    table = pl.DataFrame(rows, schema_overrides={"me_documental": pl.Float64, "me_documental_linha_base": pl.Float64, "correcao_base_inteira": pl.String, "erro_provado_prova_posterior": pl.Boolean},
                          infer_schema_length=None)
     table.write_parquet(path)
     rules, log, differences = path.parent / "regras.json", path.parent / "log_marca.csv", path.parent / "diferencas_vigente.csv"
@@ -278,19 +280,20 @@ def window_alerts(returns: Path, folder: Path) -> dict:
     return {"window_alerts": folder / "alertas.parquet", "v9_window_alerts": folder / "testadas.parquet", "v9_returns": folder / "retornos_testados.parquet"}
 
 
-def b3_series(prices: Path, path: Path, cash: dict = None, breaks: dict = None, formula: str = "canonical") -> Path:
+def b3_series(prices: Path, path: Path, cash: dict = None, breaks: dict = None, formula: str = "canonical", rights=()) -> Path:
     """As séries da B3 das companhias, do fechamento do Yahoo sem ajuste. ``cash``: {(companhia, dia): fração do fechamento anterior paga em dinheiro};
-    ``breaks``: {(companhia, dia)} em que a série abre outro segmento."""
+    ``breaks``: {(companhia, dia)} em que a série abre outro segmento; ``rights``: os que abrem pela marca de um direito de subscrição."""
     frames = []
     for company, ticker in TICKERS.items():
         x = pl.read_parquet(prices).filter(pl.col("provider_symbol") == ticker + ".SA").sort("date")
         dates, close = x["date"].to_list(), x["close"].to_list()
         paid = [0.0] + [close[i - 1] * (cash or {}).get((company, str(dates[i])), 0.0) for i in range(1, len(close))]
-        cut = [(company, str(d)) in (breaks or ()) for d in dates]
+        reasons = ["spinoff_or_subscription" if (company, str(d)) in rights else "unrecorded_stock_event" if (company, str(d)) in (breaks or ()) else None for d in dates]
+        cut = [r is not None for r in reasons]
         gross = [1.0] + [(close[i] + paid[i]) / close[i - 1] if formula == "canonical" else close[i] / (close[i - 1] - paid[i]) for i in range(1, len(close))]
         f = pl.DataFrame(dict(provider_symbol=ticker + ".B3", company_id=company, share_type=extract_share_class(ticker), date=dates, close=close,
                               cash_per_share=paid, share_ratio=1.0, volume=1000.0,
-                              break_reason=["unrecorded_stock_event" if b else None for b in cut], adjustment_segment=np.cumsum(cut),
+                              break_reason=reasons, adjustment_segment=np.cumsum(cut),
                               _log=[0.0 if b else float(np.log(g)) for b, g in zip(cut, gross)]), schema_overrides={"break_reason": pl.String})
         cum = pl.col("_log").cum_sum().over("adjustment_segment")
         frames.append(f.with_columns(cum.alias("_c")).with_columns((pl.col("close").last().over("adjustment_segment") * (
@@ -315,6 +318,15 @@ def exit_registry(path: Path, **change) -> Path:
     """O registro da saída da bolsa: a última companhia sai em dinheiro."""
     row = dict(company_id=COMPANIES[-1], formation_date="2022-06-30", simbolo_b3=TICKERS[COMPANIES[-1]] + ".B3", tipo="dinheiro", valor_dinheiro="20", relacao_troca="",
                simbolo_incorporadora="", documento="fato relevante sintético", sha256="ab" * 32, publicado_em="2022-09-01") | change
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pl.DataFrame([row]).write_csv(path)
+    return path
+
+
+def subscription_rights(path: Path, **change) -> Path:
+    """A tabela dos direitos de subscrição: uma janela da primeira companhia, com um direito que vale perto de um décimo da ação."""
+    row = dict(company_id=COMPANIES[0], formation_date="2022-03-31", simbolo_b3=TICKERS[COMPANIES[0]] + ".B3", decisao="corrigir", dia_ex="2022-05-16", novas_por_acao="0.5",
+               direito=TICKERS[COMPANIES[0]][:-1] + "1", preco_do_direito="2", preco_em="2022-06-08", documento="aviso sintético", sha256="cd" * 32, motivo="") | change
     path.parent.mkdir(parents=True, exist_ok=True)
     pl.DataFrame([row]).write_csv(path)
     return path
