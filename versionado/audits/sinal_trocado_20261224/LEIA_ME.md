@@ -55,7 +55,7 @@ Outras oito correções do catálogo também têm prova posterior à entrega. S�
 
 ## A demonstração que fica vazia
 
-**Ybyrá, ITR 09/2025 (153389).** A demonstração dos nove meses repete a do trimestre (prejuízo de R$ 32.340), e a do trimestre repete a do trimestre anterior. O fluxo de caixa do mesmo documento abre com R$ −290.538, o mesmo do ITR 06/2025. Nenhuma conta trocada explica a diferença, e não há prova de qual é o número certo de cada linha. As duas janelas ficam vazias, com causa (`contraditas.csv`, regras `DFC_CONTRADICTS_`). É o que já se fez com a demonstração que a DVA desmente. Sem isso, a correção do primeiro trimestre abriria a conta de doze meses de 09/2025 com R$ −47.925, que é errado.
+**Ybyrá, ITR 09/2025 (153389).** A demonstração dos nove meses repete a do trimestre (prejuízo de R$ 32.340), e a do trimestre repete a do trimestre anterior. O fluxo de caixa do mesmo documento abre com R$ −290.538, o mesmo do ITR 06/2025. Nenhuma conta trocada explica a diferença, e não há prova de qual é o número certo de cada linha. As duas janelas ficam vazias, com causa (`contraditas.csv`, regras `DFC_CONTRADICTS_`), junto com a divisão entre os sócios, que está zerada: sem o total, o motor leria esse zero. É o que já se fez com a demonstração que a DVA desmente. Sem isso, a correção do primeiro trimestre abriria a conta de doze meses de 09/2025 com R$ −47.925, que é errado.
 
 ## Como foi procurado, e o que foi recusado
 

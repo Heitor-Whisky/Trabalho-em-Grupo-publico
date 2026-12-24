@@ -41,7 +41,7 @@ O PR 219 acrescenta 107 regras em 16 documentos e muda a data da prova da Brasil
 
 **Passo repetido, só no 115809 v2 (BrasilAgro).** O controle grava, em todas as linhas do documento, um passo na data de cada regra. Nas linhas que a regra não muda, ele repete o anterior. A v17 não guardou esses passos: em 7 linhas ela tem um passo e o refeito, dois; outras 360 nem estão no arquivo dela. O passo a mais é sempre o de 09/05/2023, e a leitura não muda em data nenhuma. O recibo lista as 367 linhas em `passo_repetido`.
 
-Depois da prova, entraram as versões 1 e 2 do ITR 03/2025 da Ybyrá e a demonstração do ITR 09/2025 dela: 28 regras a mais. O esperado passa a 82 documentos refeitos, 78 com regra e 7.248 regras; a prova se repete com eles.
+Depois da prova, entraram as versões 1 e 2 do ITR 03/2025 da Ybyrá e a demonstração do ITR 09/2025 dela: 32 regras a mais. O esperado passa a 82 documentos refeitos, 78 com regra e 7.252 regras; a prova se repete com eles.
 
 O arquivo de controles vai de 1.317.635 para 1.325.542 linhas.
 
