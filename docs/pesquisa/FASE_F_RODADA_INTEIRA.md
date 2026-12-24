@@ -193,14 +193,14 @@ Os controles só alertam e nunca mudam valor. O passo dos retornos já confere a
 
 ## Checklist da auditoria independente (F6)
 
-A revisão recebe o código, os recibos e a base, sem a conclusão de quem fez, e responde item por item:
+A revisão recebe o código, os recibos e a base, sem a conclusão de quem fez, e responde item por item. As conferências estão prontas e testadas em [auditoria_base40_20261224](../../versionado/audits/auditoria_base40_20261224/LEIA_ME.md):
 
 1. **Identidade.** A rodada saiu de commit marcado e limpo? O `codigo_vivo` dos preparos e a assinatura da rodada batem com esse commit? O manifesto da base cita a cadeia `rodada6_base.json` e os sha256 dos insumos?
 2. **Regras ligadas.** Os recibos dos três preparos mostram cada regra decidida ligada: os sete contratos, a obra de concessão, o juiz e o último recurso, as regras curadas com registro (61 documentos e 7.121 regras na rodada6_0; 63 e 7.168 depois da safra), as versões fora e as versões 1? E a FF3, com as regras de `f1_ff3` e a da tesouraria?
 3. **Nada perdido em silêncio.** Toda célula mudada contra a rodada5 tem causa? Toda linha do erro provado aplicada, já na base ou listada? Toda regra curada no documento que ela alcança? Nenhuma companhia some sem causa na cobertura?
 4. **Look-ahead.** Nenhuma linha lê documento, preço ou prova entregue depois da data de conhecimento? Estrutura só depois da entrega do documento? Erro provado com prova posterior marcado (`erro_provado_prova_posterior`)?
 5. **Controles.** O `quality-gate` com `--exigir` sai sem falha? Cada alerta dos controles de estresse tem causa com documento? Os controles novos rodaram (`executada` verdadeiro)?
-6. **Contagens.** Linhas e companhias da amostra principal explicadas contra a rodada5_base (11.771 linhas, 353 companhias)? Células que viram NA e que saem de NA contadas por regra?
+6. **Contagens.** Linhas e companhias da amostra principal explicadas contra a rodada5_base (11.704 linhas, 353 companhias)? Células que viram NA e que saem de NA contadas por regra?
 7. **Casos de borda conhecidos.** 020540 2010-12 (próprio período no lugar do zero), 003174 2011 (comparativo copiado), GOL 2025 (fração do estatuto e regra da entrega), 008605 2016 (grupamento), Schulz (estrutura antes da prova), Celgpar (liquidação), 025704 1T20.
 8. **Versão.** A publicação saiu Base 4.0, com o motivo do X, e a tag `base-4.0` aponta para o commit registrado?
 9. **Reprodução.** Os sha256 de dados da capitalização e da base conferem numa segunda execução do mesmo trecho (por exemplo `cadeia-base --desde` numa etapa leve)?

@@ -1,0 +1,23 @@
+{
+ "versao": "4.0",
+ "contratos": [
+  "veiculo.json",
+  "identidade_lucro.json",
+  "conflito_rotas.json",
+  "rota_dre.json",
+  "versao_substituida.json",
+  "acumulado_contraditado.json",
+  "conflito_rotas_desempate.json"
+ ],
+ "prefixos_trocados": [
+  "MECHANICAL_ZERO_CONTRADICTED_",
+  "MECHANICAL_ZERO_COMPARATIVE_",
+  "MECHANICAL_ZERO_WINDOW_",
+  "MECHANICAL_COMPARATIVE_COPY_"
+ ],
+ "documentos_fora_no_primeiro_preparo": [
+  "162684 v1",
+  "162721 v1"
+ ],
+ "fonte": "docs/pesquisa/FASE_F_RODADA_INTEIRA.md (F3 e checklist da F6) e versionado/live"
+}
