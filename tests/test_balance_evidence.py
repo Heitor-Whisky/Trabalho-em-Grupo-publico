@@ -342,7 +342,7 @@ def test_o_risco_sacado_fica_fora_da_divida_em_coluna_propria():
 LATEST = {"enabled": True, "version": "t", "source": "t", "components": ["lease_outside"]}
 
 
-def leases(lines, on=True, restated=False, stocks=None):
+def leases(lines, on=True, restated=False, stocks=None, inside=0):
     """O arrendamento fora da dívida, achado pelo nome, com um documento por data de referência em ``lines`` (o segundo traz END como comparativo)."""
     debt = [line("BPP", "2.01.04", 100, "emprestimos", ref=r) for r in sorted({x["reference_date"] for x in lines})]
     for r in debt + lines:
@@ -358,8 +358,8 @@ def leases(lines, on=True, restated=False, stocks=None):
         dictionary["components"]["debt_short"] = fixed("2.01.04")
         calculator = AdvancedIndicators(KnowledgeQuarters(debt + lines, documents, observation), dictionary | stocks)
         component = calculator.component
-        zero = lambda name: Cell(Decimal(0), signatures=component("debt_short", END).signatures)
-        calculator.component = lambda name, end, *a, **k: component(name, end) if name in ("debt_short", "lease_outside") else zero(name)
+        fixed_cell = lambda name: Cell(Decimal(inside if name == "lease_inside_long" else 0), signatures=component("debt_short", END).signatures)
+        calculator.component = lambda name, end, *a, **k: component(name, end) if name in ("debt_short", "lease_outside") else fixed_cell(name)
         return calculator.stocks(END)
     return AdvancedIndicators(KnowledgeQuarters(debt + lines, documents, observation), dictionary).component("lease_outside", END)
 
@@ -380,16 +380,24 @@ def test_sem_mudanca_de_codigo_a_leitura_nao_muda_nem_leva_a_marca():
     assert out.value == 90 == leases(both, on=False).value and "latest_document_lines" not in out.calculation
 
 
-def test_a_linha_que_o_documento_mais_recente_nao_traz_so_sai_com_a_prova_da_ausencia():
+def test_a_linha_que_o_documento_mais_recente_nao_traz_so_sai_quando_o_arrendamento_foi_para_a_divida():
     absence = {"enabled": True, "version": "t", "hypothesis": "zero", "statements": ["BPP"], "prefix": "2.", "exclude_prefixes": ["2.01.04", "2.02.01"], "pattern": "arrendament"}
     old = [line("BPP", code, 90, "Arrendamento", ref=ref) for code, ref in (("2.02.02.02.09", END), ("2.02.02.02.11", "2024-03-31"))]
     renamed, gone = (line("BPP", "2.02.02.02.10", 90, name, ref="2024-12-31") for name in ("Arrendamentos diversos", "Provisões"))
     assert leases(old + [renamed]).value == 90  # um documento só, o mais recente com a linha; antes, 180
     dictionary = dict(restricted_cash_words=["restrito"], principal_debt_variant="with_leases", lease_outside_absence=absence)
     assert leases(old + [renamed], stocks=dictionary)["lease_outside"].value == 90
-    out = leases(old + [gone], stocks=dictionary)["lease_outside"]
+    assert leases(old + [gone], stocks=dictionary)["lease_outside"].value == 90  # some do balanço, e o documento antigo prova que existe
+    out = leases(old + [gone], stocks=dictionary, inside=90)["lease_outside"]
     assert out.value == 0 and out.calculation["latest_document_lines"]["superseded_codes"] == ["2.02.02.02.11"]
     assert leases(old + [gone], on=False, stocks=dictionary)["lease_outside"].value == 180
+
+
+def test_a_linha_antiga_que_fica_nao_depende_das_outras_contas_do_cache():
+    """No documento novo o código antigo já é de outra conta; com ou sem essa conta no cache, vale a linha do documento que a traz (000701)."""
+    old = [line("BPP", "2.01.05.02.05", 7, "Arrendamento", ref=END), line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref=END)]
+    new, other = line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref="2024-12-31"), line("BPP", "2.01.05.02.05", 500, "Dividendos", ref="2024-12-31")
+    assert leases([*old, new]).value == leases([*old, new, other]).value == 97
 
 
 def test_na_visao_da_epoca_a_propria_data_le_so_o_proprio_documento():
