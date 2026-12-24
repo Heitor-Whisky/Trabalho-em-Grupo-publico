@@ -48,6 +48,8 @@ me_documental (TOLERANCIA_SOMA) não é tocada e vai à lista de casos: a quanti
 Também não é tocada, e vai à lista, a linha cujo valor subiria mais que ALTA_MAXIMA ou cairia mais que QUEDA_MAXIMA (decisão do pesquisador de
 09/12/2026): o preço da mais líquida pode estar em outra base por ação, depois de grupamento, desdobramento ou conversão de uma classe com a
 quantidade da outra ainda antiga. A linha conferida por uma pessoa é liberada em liquidez_conferida.json, com documento e sha256.
+A classe que a regra de estrutura soma à linha (classe_a_somar: a PN da 014664, que a FF3 deixa fora do conjunto) entra na medida: a base inteira
+entrega a linha já com a quantidade e o valor dela (capitalizacao._com_a_classe_somada; pesquisador, 24/12/2026, cartão "Aplicar, pelo preço da líquida").
 Portado de data/audits/medicoes_dre_liquidez_20261208/scripts/medir_liquidez_classe.py (limite L5).
 """
 import io
