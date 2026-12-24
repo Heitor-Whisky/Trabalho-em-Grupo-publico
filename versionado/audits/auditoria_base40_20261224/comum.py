@@ -18,12 +18,12 @@ def sha256(caminho):
 
 
 class Relatorio:
-    """Uma linha por conferência e um CSV com os casos. ``referencia`` é a saída da mesma conferência numa base já lida: os casos que já estavam lá
-    (mesma companhia e formação) ficam com ``novo`` falso, e a leitura começa pelos novos."""
+    """Uma linha por conferência e um CSV com os casos. ``referencia`` é a lista dos casos já lidos numa base anterior (``leituras_rodada5.csv``): cada
+    caso ganha a leitura feita e ``novo``. É novo o que ninguém leu e também o que devia ter sumido (``na_4_0`` igual a "some") e continua aqui."""
 
     def __init__(self, saida, referencia=None):
         self.saida = Path(saida)
-        self.referencia = Path(referencia) if referencia else None
+        self.referencia = pd.read_csv(referencia, dtype=str, keep_default_na=False) if referencia else None
         self.saida.mkdir(parents=True, exist_ok=True)
         self.linhas = []
 
@@ -33,13 +33,13 @@ class Relatorio:
         if not conferidos:
             situacao = "nao_rodou"
         novos = len(casos)
-        antes = self.referencia / f"{nome}.csv" if self.referencia else None
-        if antes is not None and antes.exists() and antes.stat().st_size > 2 and set(CHAVE) <= set(casos):
-            lidos = pd.read_csv(antes, dtype=str)
-            if set(CHAVE) <= set(lidos):
-                dia = lambda x: x["company_id"].astype(str) + "|" + x["signal_date"].astype(str).str[:10]
-                casos["novo"] = ~dia(casos).isin(set(dia(lidos)))
-                novos = int(casos["novo"].sum())
+        if self.referencia is not None and set(CHAVE) <= set(casos):
+            lidos = self.referencia[self.referencia["conferencia"] == nome]
+            lidos = lidos.set_index(lidos["company_id"] + "|" + lidos["signal_date"])
+            chave = casos["company_id"].astype(str) + "|" + casos["signal_date"].astype(str).str[:10]
+            casos["novo"] = ~chave.isin(lidos.index[lidos["na_4_0"] != "some"])
+            casos["na_4_0"], casos["leitura"] = chave.map(lidos["na_4_0"]), chave.map(lidos["leitura"])
+            novos = int(casos["novo"].sum())
         casos.to_csv(self.saida / f"{nome}.csv", index=False)
         self.linhas.append({"conferencia": nome, "pergunta": pergunta, "situacao": situacao, "conferidos": int(conferidos), "casos": len(casos), "novos": novos, "nota": nota})
         print(f"{situacao:9} {nome:38} {int(conferidos):>7} {len(casos):>6} {novos:>6}  {nota}", flush=True)

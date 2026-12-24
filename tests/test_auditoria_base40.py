@@ -18,7 +18,7 @@ def modulos(monkeypatch):
     import testar_conferencias
 
     yield casos_conhecidos, testar_conferencias
-    for nome in ("casos_conhecidos", "testar_conferencias", "conferir_base", "conferir_recibos", "comparar_bases", "comum"):
+    for nome in ("casos_conhecidos", "testar_conferencias", "conferir_base", "conferir_recibos", "comparar_bases", "betas_e_quantidade", "comum"):
         sys.modules.pop(nome, None)
 
 
@@ -37,3 +37,22 @@ def test_casos_conhecidos(modulos):
     assert confere({"teste": "faixa", "valor": [6, 8]}, 7) and not confere({"teste": "faixa", "valor": [6, 8]}, 9)
     for caso in json.loads((PASTA / "casos_conhecidos.json").read_text("utf8"))["casos"]:
         assert caso["fonte"] and caso["tabela"] in ("base", "painel", "reapresentado")
+
+
+def test_caso_ja_lido_so_volta_se_devia_ter_sumido(modulos, tmp_path):
+    import comum
+    import pandas as pd
+
+    lidos = pd.DataFrame({"conferencia": "x", "company_id": ["A", "B"], "signal_date": "2015-03-31", "ticker": "", "na_4_0": ["fica", "some"], "leitura": ["motivo", "defeito"]})
+    lidos.to_csv(tmp_path / "lidos.csv", index=False)
+    r = comum.Relatorio(tmp_path, tmp_path / "lidos.csv")
+    r.grava("x", "?", 3, pd.DataFrame({"company_id": ["A", "B", "C"], "signal_date": pd.Timestamp("2015-03-31")}))
+    assert pd.read_csv(tmp_path / "x.csv")["novo"].tolist() == [False, True, True] and r.linhas[0]["novos"] == 2
+
+
+def test_leituras_sem_repeticao_e_com_causa():
+    import pandas as pd
+
+    lidos = pd.read_csv(PASTA / "leituras_rodada5.csv", dtype=str, keep_default_na=False)
+    assert not lidos.duplicated(["conferencia", "company_id", "signal_date"]).any()
+    assert lidos["na_4_0"].isin(["some", "fica", "pode ficar"]).all() and lidos["leitura"].ne("").all()
