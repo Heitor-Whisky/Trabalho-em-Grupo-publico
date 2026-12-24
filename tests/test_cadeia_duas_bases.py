@@ -14,7 +14,7 @@ import cadeia_sintetica as mundo  # noqa: E402
 import test_cadeia_capitalizacao as cadeia  # noqa: E402
 from test_cadeia_capitalizacao import CAP, CHANGE, CONFIG, OLD_CAP, _environment  # noqa: E402
 
-from marketdata.cadeia_base import camadas, cli, comum, insumos, retornos  # noqa: E402
+from marketdata.cadeia_base import camadas, capitalizacao, cli, comum, insumos, retornos  # noqa: E402
 from marketdata.cadeia_base.config import load  # noqa: E402
 from marketdata.live import versao  # noqa: E402
 
@@ -116,7 +116,7 @@ def test_o_painel_igual_devolve_a_primeira_base_na_trava(world):
     old, new = (pl.read_parquet(p / "base_principal.parquet") for p in (c.OLD_BASE, c.RUN_BASE / "resultado"))
     assert new.height and new.equals(old)
     assert KEPT in marks(c.LAYERS) and marks(c.LAYERS) == marks(c.OLD_BASE)
-    assert comum.read_json(c.O / "camadas/controle.json")["marcas_de_passo_proprio"] == [retornos.MARK]
+    assert comum.read_json(c.O / "camadas/controle.json")["marcas_de_passo_proprio"] == [capitalizacao.PROOF, retornos.MARK]
     assert comum.previous_approval(c)["fonte"] == comum.START
 
 
@@ -203,6 +203,20 @@ def test_a_marca_so_sai_de_janela_corrigida_e_a_linha_nova_pede_o_passo():
     Fake.raw = {"retornos_novos": {}}
     Fake.raw["mercado_estendido"] = {}
     assert camadas.carry_marks(Fake, keys("1", "9"), table)[retornos.MARK].to_list() == ["true", "false"]
+
+
+def test_a_linha_nova_com_capitalizacao_corrigida_pede_o_passo_que_da_a_data_da_prova():
+    old = pl.DataFrame({"company_id": ["1"], "formation_date": ["2021-12-31"], capitalizacao.PROOF: ["true"]})
+    new = pl.DataFrame({"company_id": ["1", "9"], "formation_date": ["2021-12-31"] * 2, capitalizacao.MARK: ["true", "false"]})
+
+    class Fake:
+        raw = {}
+    assert camadas.carry_marks(Fake, new, old)[capitalizacao.PROOF].to_list() == ["true", "false"]
+    new = new.with_columns(pl.lit("true").alias(capitalizacao.MARK))
+    with pytest.raises(SystemExit, match="capitalizacao_nova calcula"):
+        camadas.carry_marks(Fake, new, old)
+    Fake.raw = {"capitalizacao_nova": {}}
+    assert camadas.carry_marks(Fake, new, old)[capitalizacao.PROOF].to_list() == ["true", "false"]
 
 
 def test_a_saida_ja_aplicada_nao_entra_de_novo_e_com_outro_valor_para():
