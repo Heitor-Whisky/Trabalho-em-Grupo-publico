@@ -11,11 +11,11 @@ python versionado/audits/divida_outras_obrigacoes_20261223/montar_chave.py --gra
 
 ## Medição na base da v17
 
-- `linhas.csv`: 485 linhas de 26 companhias. Em 281 falta o equivalente a 5% do ativo ou mais.
+- `linhas.csv`: 485 linhas de 26 companhias. Em 282 falta o equivalente a 5% do ativo ou mais.
 - Em 56 linhas a base diz dívida zero: Allos (24), Livetech (18), Aliansce (13) e Nexpe (1).
 - As maiores faltas parciais são da PDG (mediana de 45% do ativo, 51 linhas), da Lupatech (32%, 16 linhas, nove delas do bônus perpétuo), da General Shopping (19%, 33 linhas), da Braskem (16%, 35 linhas) e da Fertilizantes Heringer (15%, 26 linhas).
 - **"Saques cambiais" da Taurus** (37 linhas, mediana de 5% do ativo, até 21% em 03/2016). É adiantamento de contrato de câmbio: o banco antecipa em reais a exportação, e a companhia paga em dólar com juros (5,5% a 9,8% ao ano). A nota o mostra na tabela de empréstimos. O nome entrou em 24/12/2026, achado na revisão do PR 179.
-- **"Antecipação de créditos imobiliários" da Taurus (14 linhas, 2011 a 2015), da ALL/Rumo (14 linhas, até 4% do ativo) e da Cosan Logística (06/2015).** É um CRI: a companhia passa a uma securitizadora os aluguéis de um imóvel, recebe à vista e paga as prestações com juros. Na Taurus, os aluguéis são os que ela mesma paga. Na ALL, os títulos rendem 12,38% ao ano e CDI + 2,6%, e em 2017 o longo prazo da mesma dívida já se chama "Certificado de recebíveis imobiliários", nome que já contava. O nome entrou em 24/12/2026, para todas as companhias. Em três balanços de 2012 a ALL escreveu "créditos mobiliários".
+- **"Antecipação de créditos imobiliários" da Taurus (14 linhas, 2011 a 2015), da ALL/Rumo (14 linhas, até 4% do ativo) e da Cosan Logística (06/2015).** É um CRI: a companhia passa a uma securitizadora os aluguéis de um imóvel, recebe à vista e paga as prestações com juros. Na Taurus, os aluguéis são os que ela mesma paga. Na ALL, os títulos rendem 12,38% ao ano e CDI + 2,6%, e em 2017 o longo prazo da mesma dívida já se chama "Certificado de recebíveis imobiliários", nome que já contava. O nome entrou em 24/12/2026, para todas as companhias. Em três balanços de 2012 a ALL escreveu "créditos mobiliários", e a Taurus, em 03/2012, "Anteciapação": as duas grafias contam.
 - 67 linhas são só juros a pagar (Energisa e Rede), de 0,1% a 1,2% do ativo.
 - A medição usa a última versão de cada documento. A base usa a versão conhecida na data, então a contagem da rodada pode mudar um pouco.
 

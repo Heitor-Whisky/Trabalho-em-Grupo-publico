@@ -1,3 +1,9 @@
 company_id,documento,reference_date,versao,id_rad,por_que
 BR_CVM_025259,ITR,2021-03-31,1,104289,"a nota de 09/2021 confirma o direito de regresso, mas a nota de um ITR só vale para a data dele"
 BR_CVM_025259,ITR,2021-06-30,1,107878,"a nota de 09/2021 confirma o direito de regresso, mas a nota de um ITR só vale para a data dele"
+BR_CVM_021067,ITR,2026-06-30,2,162703,"""Cessão de Recebíveis"" (2,1% e 2,2% do ativo) aparece pela primeira vez em 06/2026"
+BR_CVM_021067,ITR,2026-09-30,2,162704,"""Cessão de Recebíveis"" (2,1% e 2,2% do ativo) aparece pela primeira vez em 06/2026"
+BR_CVM_003077,ITR,2026-06-30,1,160641,"""Cessão de Recebíveis"" (9,9% do ativo): a última nota lida é a de 2023"
+BR_CVM_003077,ITR,2026-09-30,1,162579,"""Cessão de Recebíveis"" (12,1% do ativo): a última nota lida é a de 2023"
+BR_CVM_020630,ITR,2026-06-30,1,161557,"""Coobrigação em Cessão de Créditos Imobiliários"" (0,2% do ativo): a última nota lida é a de 2017"
+BR_CVM_020630,ITR,2026-09-30,1,162709,"""Coobrigação em Cessão de Créditos Imobiliários"" (0,1% do ativo): a última nota lida é a de 2017"

@@ -21644,7 +21644,7 @@
    "instrumentos de divida",
    "divida conversiv",
    "saques? cambia",
-   "antecipac(ao|oes) de creditos i?mobiliarios"
+   "(antecipac|anteciapac)(ao|oes) de creditos i?mobiliarios"
   ],
   "exclude_words": [
    "relacionad",
@@ -21763,10 +21763,12 @@
    "reverse factoring",
    "^fornecedores (conveniados|factoring)$",
    "^acordos de financiamento de fornecedores",
-   "floor plan",
+   "floor pl?an",
    "^financiamento de fornecimento de produtos$",
    "^cessao de creditos no (pais|exterior)$",
-   "^fornecedores( nacionais)?( -)? fidc$",
+   "^fornecedores( nacionais)?( -)? fidc$"
+  ],
+  "supplier_words": [
    "^passivos com cotistas seniores - fidc$"
   ],
   "exclude_words": [
@@ -21819,7 +21821,7 @@
     "company_id": "BR_CVM_003980",
     "start": "2015-01-01",
     "end": "2021-03-31",
-    "name": "^ *(obrigacoes com fidc) *$",
+    "name": "^ *(obrigacoes com fii?dc) *$",
     "source": "leituras.csv: RAD DFP 54055 v1 a ITR 103385 v1"
    },
    {
@@ -21940,6 +21942,13 @@
     "end": "2024-06-30",
     "name": "^ *(cessao de recebiveis com direito de regresso) *$",
     "source": "leituras.csv: RAD ITR 110076 v1 a ITR 140805 v1"
+   },
+   {
+    "company_id": "BR_CVM_024236",
+    "start": "2022-01-01",
+    "end": "2023-06-30",
+    "name": "^ *(duplicatas descontadas a pagar) *$",
+    "source": "leituras.csv: RAD DFP 124271 v1 a ITR 130002 v1"
    },
    {
     "company_id": "BR_CVM_024783",

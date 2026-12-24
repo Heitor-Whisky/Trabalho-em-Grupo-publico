@@ -12,7 +12,7 @@ from pathlib import Path
 
 import polars as pl
 
-from marketdata.analytics.balance_evidence import name_matches as _matches
+from marketdata.analytics.balance_evidence import is_supplier_finance
 
 HERE = Path(__file__).resolve().parent
 BASE = Path("versionado/exports/mestrado_didatico_v17_20261030/base_principal.parquet")
@@ -39,10 +39,15 @@ def liabilities(folder):
     return t.filter((pl.col("escopo") == "con") | ~(pl.col("escopo") == "con").any().over(KEY))
 
 
+def named(t):
+    """As linhas cujo nome a leitura do motor aceita na conta em que estão."""
+    pairs = [r for r in t.select("CD_CONTA", "DS_CONTA").unique().iter_rows() if is_supplier_finance(*r, POLICY)]
+    return t.join(pl.DataFrame(pairs, schema=["CD_CONTA", "DS_CONTA"], orient="row"), on=["CD_CONTA", "DS_CONTA"], how="semi")
+
+
 def table(t):
-    names = [n for n in t["DS_CONTA"].unique().to_list() if _matches(n, POLICY)]
     debt = pl.col("CD_CONTA").str.starts_with("2.01.04") | pl.col("CD_CONTA").str.starts_with("2.02.01")
-    lines = t.filter(pl.col("DS_CONTA").is_in(names) & (pl.col("valor") > 0) & ~debt)
+    lines = named(t).filter((pl.col("valor") > 0) & ~debt)
     upper = lines.select(*KEY, pl.col("CD_CONTA").alias("mae"))
     below = lines.join(upper, on=KEY).filter(pl.col("CD_CONTA").str.starts_with(pl.col("mae") + ".")).select(*KEY, "CD_CONTA")
     lines = lines.join(below, on=[*KEY, "CD_CONTA"], how="anti")
@@ -57,8 +62,7 @@ def table(t):
 
 def zeroed(t, filled):
     """As linhas da base em que alguma dessas contas existe e nenhuma tem valor."""
-    names = [n for n in t["DS_CONTA"].unique().to_list() if _matches(n, POLICY)]
-    shown = t.filter(pl.col("DS_CONTA").is_in(names)).select(pl.concat_str(pl.lit("BR_CVM_"), "cvm").alias("company_id"), pl.col("DT_REFER").alias("reference_date")).unique()
+    shown = named(t).select(pl.concat_str(pl.lit("BR_CVM_"), "cvm").alias("company_id"), pl.col("DT_REFER").alias("reference_date")).unique()
     base = pl.read_parquet(BASE).select("company_id", "formation_date", pl.col("reference_date").cast(pl.String).str.slice(0, 10))
     return base.join(shown, on=["company_id", "reference_date"], how="semi").join(filled, on=["company_id", "reference_date"], how="anti")
 

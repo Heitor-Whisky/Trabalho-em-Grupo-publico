@@ -1,7 +1,7 @@
 company_id,nome
 BR_CVM_002577,^ *(fundo de investimentos? em direitos creditorios - fidc) *$
 BR_CVM_003077,^ *(cessao de recebiveis) *$
-BR_CVM_003980,^ *(obrigacoes com fidc) *$
+BR_CVM_003980,^ *(obrigacoes com fii?dc) *$
 BR_CVM_006173,^ *(adiantamento de recebiveis) *$
 BR_CVM_006505,^ *(fidc s \(cotas seniores\)|fidc's \(cotas seniores\)) *$
 BR_CVM_008656,^ *(obrigacoes com fidc) *$

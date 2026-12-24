@@ -1,4 +1,6 @@
 company_id,ticker,formation_date,reference_date,pct_ativo,valor,resposta,o_que_diz,contas
+BR_CVM_003980,GGBR3,2021-09-30,2021-06-30,0.0687,45943000.0,data sem leitura,,2.01.06.02.05 Obrigações com FIIDC
+BR_CVM_003980,GGBR3,2021-12-31,2021-09-30,0.0619,46684000.0,data sem leitura,,2.01.06.02.05 Obrigações com FIIDC
 BR_CVM_003980,GGBR3,2022-03-31,2021-12-31,0.0616,45497000.0,data sem leitura,,2.01.06.02.05 Obrigações com FIDC
 BR_CVM_003980,GGBR3,2022-06-30,2022-03-31,0.0641,45881000.0,data sem leitura,,2.01.06.02.05 Obrigações com FIDC
 BR_CVM_006173,TASA3,2012-09-30,2012-06-30,1.6847,17855000.0,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas,2.01.05.02.08 Adiantamento de Recebíveis
@@ -142,11 +144,8 @@ BR_CVM_023825,MOVI3,2026-06-30,2026-03-31,5.2179,1875117000.0,nao,sem qualquer c
 BR_CVM_024171,CRFB3,2022-09-30,2022-06-30,0.4427,351000000.0,risco sacado,"o fundo F500 Plus, da BIG, compra o que os fornecedores têm a receber do próprio grupo",2.01.05.02.08 Fundo de Investimento em Direitos Creditórios
 BR_CVM_024171,CRFB3,2022-12-31,2022-09-30,0.4447,364000000.0,risco sacado,"o fundo F500 Plus, da BIG, compra o que os fornecedores têm a receber do próprio grupo",2.01.05.02.09 Fundo de Investimento em Direitos Creditórios
 BR_CVM_024171,CRFB3,2023-03-31,2022-12-31,0.3976,367000000.0,risco sacado,"o fundo F500 Plus, da BIG, compra o que os fornecedores têm a receber do próprio grupo",2.01.05.02.09 Fundo de Investimento em Direitos Creditórios
-BR_CVM_024236,PRNR3,2023-03-31,2022-12-31,1.2406,7691000.0,indefinido,"o cliente pagou à companhia um título que ela já tinha descontado no banco, a 1,17% a 1,38% ao mês; a nota não diz quem responde se o cliente não paga",2.01.05.02.11 Duplicatas descontadas a pagar
-BR_CVM_024236,PRNR3,2023-06-30,2023-03-31,0.2753,2100000.0,indefinido,"o cliente pagou à companhia um título que ela já tinha descontado no banco, a 1,17% a 1,38% ao mês; a nota não diz quem responde se o cliente não paga",2.01.05.02.11 Duplicatas descontadas a pagar
-BR_CVM_024236,PRNR3,2023-09-30,2023-06-30,0.0028,20000.0,indefinido,"o cliente pagou à companhia um título que ela já tinha descontado no banco, a 1,17% a 1,38% ao mês; a nota não diz quem responde se o cliente não paga",2.01.05.02.11 Duplicatas descontadas a pagar
-BR_CVM_024295,VBBR3,2019-06-30,2019-03-31,0.0675,18000000.0,indefinido,"cessão ao fundo da Petrobras, com desconto de 105% do CDI; a nota não diz quem responde pelo pagamento",2.01.05.02.06 Cessão de direitos creditórios
-BR_CVM_024295,VBBR3,2019-09-30,2019-06-30,0.0323,8000000.0,indefinido,"cessão ao fundo da Petrobras, com desconto de 105% do CDI; a nota não diz quem responde pelo pagamento",2.01.05.02.06 Cessão de direitos creditórios
+BR_CVM_024295,VBBR3,2019-06-30,2019-03-31,0.0675,18000000.0,indefinido,"cessão ao fundo da Petrobras, com desconto de 105% do CDI; a nota não diz quem responde pelo pagamento (o relatório o põe na dívida bruta)",2.01.05.02.06 Cessão de direitos creditórios
+BR_CVM_024295,VBBR3,2019-09-30,2019-06-30,0.0323,8000000.0,indefinido,"cessão ao fundo da Petrobras, com desconto de 105% do CDI; a nota não diz quem responde pelo pagamento (o relatório o põe na dívida bruta)",2.01.05.02.06 Cessão de direitos creditórios
 BR_CVM_024716,VAMO3,2021-09-30,2021-06-30,0.1775,9064000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
 BR_CVM_024716,VAMO3,2021-12-31,2021-09-30,0.7971,57809000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
 BR_CVM_024716,VAMO3,2022-03-31,2021-12-31,0.52,52964000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios

@@ -83,7 +83,7 @@ BR_CVM_005770,EUCA4,2016-12-31,2016-09-30,itr,con,16.5859,1.2925,26232000.0,3366
 BR_CVM_005770,EUCA4,2017-03-31,2016-12-31,dfp,con,17.0356,0.6216,12522000.0,343173000.0,2.01.05.02.06 Debêntures a pagar
 BR_CVM_005770,EUCA4,2017-06-30,2017-03-31,itr,con,16.95,0.6522,13112000.0,340772000.0,2.01.05.02.06 Debêntures a pagar
 BR_CVM_006173,TASA4,2012-03-31,2011-12-31,dfp,con,40.5648,6.7059,75552000.0,457026000.0,2.01.05.02.05 Saques Cambiais | 2.01.05.02.06 Antecipação de Créditos Imobiliários | 2.02.02.02.03 Antecipação de Créditos Imobiliários
-BR_CVM_006173,TASA3,2012-06-30,2012-03-31,itr,con,45.8537,2.825,31836000.0,516738000.0,2.01.05.02.05 Saques Cambiais | 2.01.05.02.06 Antecipação de Créditos Imobiliários
+BR_CVM_006173,TASA3,2012-06-30,2012-03-31,itr,con,45.8537,5.1814,58391000.0,516738000.0,2.01.05.02.05 Saques Cambiais | 2.01.05.02.06 Antecipação de Créditos Imobiliários | 2.02.02.02.03 Anteciapação de Créditos Imobiliários
 BR_CVM_006173,TASA3,2012-09-30,2012-06-30,itr,con,49.2152,7.7772,82424000.0,583841000.0,2.01.05.02.05 Saques Cambiais | 2.01.05.02.06 Antecipação de Créditos Imobiliários
 BR_CVM_006173,TASA3,2012-12-31,2012-09-30,itr,con,51.5459,7.0357,80751000.0,657789000.0,2.01.05.02.05 Saques Cambiais | 2.01.05.02.06 Antecipação de Créditos Imobiliários
 BR_CVM_006173,TASA3,2013-03-31,2012-12-31,dfp,con,53.2336,3.0368,33839000.0,672738000.0,2.01.05.02.05 Saques Cambiais | 2.01.05.02.06 Antecipação de Créditos Imobiliários

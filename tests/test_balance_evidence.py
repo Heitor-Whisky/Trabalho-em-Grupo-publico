@@ -235,7 +235,7 @@ def test_os_nomes_da_divida_em_outras_obrigacoes_e_a_medicao():
     policy = {**POLICY, **json.loads((folder / "politica.json").read_text("utf8"))}
     read = lambda name: stocks([line("BPP", "2.01.05.02", 10), line("BPP", "2.01.05.02.06", 7, name)], debt_in_other_obligations=policy)["debt_short"].value
     for name in ("Empréstimos e financiamentos, CCI/CRI's e debêntures", "Notas Promissórias", "Obrigação por Emissão de CCB/CCI", "Títulos de dívida", "Bonds", "Financiamentos Braskem Idesa", "Cédula de crédito imobiliário", "Certificados de Recebíveis Imobiliários",
-                 "Encargos sobre empréstimos", "Encargos de dívidas", "Bônus Perpétuo - Juros a Pagar", "Saques Cambiais", "Antecipação de Créditos Imobiliários", "Antecipações de créditos mobiliários"):
+                 "Encargos sobre empréstimos", "Encargos de dívidas", "Bônus Perpétuo - Juros a Pagar", "Saques Cambiais", "Antecipação de Créditos Imobiliários", "Antecipações de créditos mobiliários", "Anteciapação de Créditos Imobiliários"):
         assert read(name) == 7, name
     for name in ("Empréstimos com partes relacionadas", "Mútuo de acionista não controlador na Braskem Idesa", "Financiamentos PESA", "Debêntures participativas", "Dividendos a pagar", "Escritórios a pagar",
                  "Financiamento por arrendamento", "Adiantamento de clientes", "Encargos sociais", "Encargos de dívidas com partes relacionadas",
@@ -289,8 +289,10 @@ def test_a_chave_do_risco_sacado_tem_a_marca_da_publicacao_e_nao_muda_outra_colu
     assert all(after[name] == cell for name, cell in before.items())
     named = lambda name: stocks([line("BPP", "2.01.02", 900), line("BPP", "2.01.02.01.02", 300, name)], supplier_finance=key)["supplier_finance_short"].value
     for name in ("Cessão de créditos por fornecedores", "Cessão com credito fornecedores", "Cessão de Créditos de Fornecedores com Terceiros", "Fornecedores - reverse factoring", "Fornecedores conveniados", "Fornecedores Factoring",
-                 "Acordos de financiamento de fornecedores", 'Veículos "Floor Plan"', "Financiamento de fornecimento de produtos", "Operações com Forfait e Cartas de Crédito", "Cessão de Créditos no País", "Fornecedores - FIDC", "Fornecedores Nacionais - FIDC", "Fornecedores FIDC", "Passivos com Cotistas Seniores - FIDC"):
+                 "Acordos de financiamento de fornecedores", 'Veículos "Floor Plan"', "Financiamento de fornecimento de produtos", "Operações com Forfait e Cartas de Crédito", "Cessão de Créditos no País", "Fornecedores - FIDC", "Fornecedores Nacionais - FIDC", "Fornecedores FIDC", 'Veículos "Floor Pan"', "Passivos com Cotistas Seniores - FIDC"):
         assert named(name) == 300, name
+    other = stocks([line("BPP", "2.01.05.02", 900), line("BPP", "2.01.05.02.06", 300, "Passivos com Cotistas Seniores - FIDC")], supplier_finance=key)
+    assert other["supplier_finance_short"].value is None  # nome comum demais fora de fornecedores
     for name in ("Obrigações com conveniadas", "Fornecedores e risco sacado", "Cessão de créditos", "Fornecedores nacionais", "Obrigações com cotistas seniores na Natura Pay FIDC"):
         assert named(name) is None, name
 
@@ -331,6 +333,12 @@ def test_a_medicao_acusa_conta_de_nome_parecido_que_ninguem_leu():
     rows = [("2.01.05.02.05", "Obrigações com Cessão de Créditos", 5.0), ("2.02.02.02.06", "Obrigações com Cessão de Crédito", 7.0), ("2.01.05.02.08", "Cotas seniores e Mezanino", 9.0),
             ("2.01.04.03", "Desconto de recebíveis", 3.0), ("2.01.05.02.09", "Cessão de crédito por fornecedores", 2.0), ("2.01.05.02.10", "Dividendos", 1.0), ("2.01.05.02.11", "Adiantamento de contratos de câmbio", 4.0), ("2.01.05.02.12", "Saques cambiais", 6.0)]
     assert [r[0] for r in measure.unread(rows, ["2.01.05.02.05"])] == ["2.02.02.02.06", "2.01.05.02.08", "2.01.05.02.11"]  # os saques cambiais já contam pelo nome
+    # as cotas de um fundo são risco sacado só dentro de fornecedores; em outras obrigações, alguém tem de ler a nota
+    quotas = lambda code: [r[0] for r in measure.unread([(code, "Passivos com cotistas seniores - FIDC", 1.0)], [])]
+    assert quotas("2.01.02.01.03") == [] and quotas("2.01.05.02.09") == ["2.01.05.02.09"]
+    # nome quase igual ao de uma conta lida na mesma companhia
+    typo = [("2.01.06.02.05", "Obrigações com FIIDC", 8.0), ("2.02.02.02.03", "Obrigações com FIDC", 1.0), ("2.01.05.02.04", "Obrigações sociais", 3.0)]
+    assert [r[0] for r in measure.misspelled(typo, {"Obrigações com FIDC"})] == ["2.01.06.02.05"] and measure.misspelled(typo, set()) == []
     inside, _ = measure.counted(rows, "2016-12-31", "BR_CVM_016101")
     assert [r[0] for r in inside] == ["2.01.05.02.05", "2.02.02.02.06"]  # a Gafisa escreve o longo prazo no singular
 
@@ -354,10 +362,11 @@ def test_a_chave_da_divida_pela_nota_sai_das_leituras():
     assert [r for r in readings if r["ainda_responde"] != "sim" and inside(r["company_id"], r["reference_date"])] == []
     read = {(r["company_id"], r["reference_date"][:4]) for r in readings if r["ainda_responde"] == "sim"} | {(r["company_id"], r["reference_date"][:4]) for r in letters}
     assert {(r["company_id"], r["reference_date"][:4]) for r in lines} <= read
-    assert (len(lines), len({r["company_id"] for r in lines})) == (465, 28)
+    assert (len(lines), len({r["company_id"] for r in lines})) == (468, 29)
     # conta de nome parecido que ninguém leu: nunca em companhia cuja nota já confirma, e sempre na lista do que falta ler (a Pomifrutas está decidida em outra pasta)
-    missing = {r["company_id"] for r in build.table("sem_leitura.csv")}
-    assert missing & {n["company_id"] for n in key["notes"]} == set()
+    unknown = build.table("sem_leitura.csv")
+    missing = {r["company_id"] for r in unknown}
+    assert {r["company_id"] for r in unknown if r["formation_date"]} & {n["company_id"] for n in key["notes"]} == set()
     assert missing - {r["company_id"] for r in build.table("ler_antes_da_rodada.csv")} == {"BR_CVM_019658"}
     # o que soma é o principal em circulação menos a parte que já está em empréstimos
     for r in letters:

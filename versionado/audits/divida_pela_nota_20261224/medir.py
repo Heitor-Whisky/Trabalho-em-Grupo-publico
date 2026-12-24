@@ -10,11 +10,13 @@ import importlib.util
 import json
 import re
 import sys
+from difflib import SequenceMatcher
+from functools import lru_cache
 from pathlib import Path
 
 import polars as pl
 
-from marketdata.analytics.balance_evidence import NOTE_PARENTS, TERMS, _plain, name_matches
+from marketdata.analytics.balance_evidence import NOTE_PARENTS, TERMS, _plain, is_supplier_finance, name_matches
 
 HERE = Path(__file__).resolve().parent
 
@@ -32,6 +34,7 @@ PARENTS = tuple(p + "." for parents in NOTE_PARENTS.values() for p in parents)
 ALIKE = re.compile(r"fidc|direitos? creditorio|coobriga|cotas? (senior|subordinada)|[cq]uotas? (senior|subordinada)|[cq]otistas|direito de regresso|securitiza"
                    r"|(cessao|cessoes|antecipac\w+|adiantamento|desconto|venda) (de |com |sobre |dos? )*(direitos sobre )?(recebive|creditos?\b|duplicata|carteira)|duplicatas? descontada|passivo de cessao"
                    r"|saques? cambia|(adiantamento|antecipac\w+).* cambio|\bacc\b|\bace\b|pre-?pagamentos? de exporta")
+SAME = 0.86  # semelhança que faz de um nome a grafia errada de outro
 POLICIES = [json.loads((HERE.parent / folder / "politica.json").read_text("utf-8")) for folder in ("divida_outras_obrigacoes_20261223", "risco_sacado_20261223")]
 
 
@@ -58,8 +61,31 @@ def unread(rows, known):
     """As contas de nome parecido que nem a chave, nem a lista do que fica fora (``known``, os códigos), nem as chaves vizinhas leem."""
     near = lambda code, other: code == other or code.startswith(other + ".") or other.startswith(code + ".")
     found = [r for r in rows if r[2] > 0 and ALIKE.search(_plain(r[1])) and not r[0].startswith(("2.01.04", "2.02.01")) and not any(near(r[0], k) for k in known)
-             and not any(name_matches(r[1], p) for p in POLICIES)]
+             and not by_name(r)]
     return [r for r in found if not any(r[0].startswith(o[0] + ".") for o in found)]
+
+
+def by_name(row):
+    """Se uma das chaves vizinhas lê a conta pelo nome."""
+    return _by_name(row[0].startswith("2.01.02."), row[1])
+
+
+@lru_cache(None)
+def _by_name(supplier, name):
+    return name_matches(name, POLICIES[0]) or is_supplier_finance("2.01.02.01" if supplier else "2.01.05.02", name, POLICIES[1])
+
+
+@lru_cache(None)
+def alike(a, b):
+    m = SequenceMatcher(None, a, b)
+    return m.real_quick_ratio() >= SAME and m.quick_ratio() >= SAME and m.ratio() >= SAME
+
+
+def misspelled(rows, names):
+    """As contas que nenhuma chave lê, de nome quase igual ao de uma conta lida (``names``) na mesma companhia: erro de digitação a conferir."""
+    known = {_plain(n).strip() for n in names}
+    rows = [r for r in rows if known and r[2] > 0 and not r[0].startswith(("2.01.04", "2.02.01")) and not by_name(r)]
+    return [r for r in rows if (name := _plain(r[1]).strip()) not in known and any(alike(name, n) for n in known)]
 
 
 NOTES = {}
@@ -84,7 +110,7 @@ if __name__ == "__main__":
     for (cvm, end, kind, scope), g in t.group_by("cvm", "DT_REFER", "tipo", "escopo"):
         rows = list(g.select("CD_CONTA", "DS_CONTA", "valor").iter_rows())
         documents.setdefault(("BR_CVM_" + cvm, end), []).append((kind, scope, rows))
-    lines, left, alike = [], [], []
+    lines, left, unknown = [], [], []
     for company, ticker, formation, end, debt in base.sort("company_id", "formation_date").iter_rows():
         for kind, scope, rows in sorted(documents.get((company, end), []), reverse=True)[:1]:  # a Tenda tem 03/2023 também no arquivo das DFPs: vale o ITR
             total = next(v for c, _, v in rows if c == "2")
@@ -98,14 +124,36 @@ if __name__ == "__main__":
                 left.append([company, ticker, formation, end, round(100 * value / total, 4), value, *nearest(company, end), show(outside)])
             if new := unread(rows, [r[0] for r in inside + outside]):
                 value = sum(v for *_, v in new)
-                alike.append([company, ticker, formation, end, round(100 * value / total, 4), value, show(new)])
+                unknown.append([company, ticker, formation, end, round(100 * value / total, 4), value, show(new)])
+    # os balanços depois da base, que a rodada também lê, e os nomes quase iguais ao de uma conta lida
+    companies, last = {r[0]: r[1] for r in base.sort("formation_date").select("company_id", "ticker").iter_rows()}, base["end"].max()
+    read_names = {}
+    for (company, end), found in documents.items():
+        for kind, scope, rows in found:
+            read_names.setdefault(company, set()).update(n for c, n, v in rows if by_name((c, n)) or company in NAMES and re.search(NAMES[company], _plain(n)))
+    dates, typos = {(r[0], r[3]) for r in base.select("company_id", "ticker", "formation_date", "end").iter_rows()}, []
+    for (company, end), found in sorted(documents.items()):
+        if company not in companies:
+            continue
+        kind, scope, rows = max(found)
+        total = next(v for c, _, v in rows if c == "2")
+        near = misspelled(rows, read_names.get(company, set()))
+        if near and ((company, end) in dates or end > last):
+            typos.append((company, end, [(c, n, round(100 * v / total, 2)) for c, n, v in near]))
+        if end > last:
+            inside, outside = counted(rows, end, company)
+            unclear = [r for r in outside if nearest(company, end)[0] == "data sem leitura"]
+            if new := unclear + unread(rows, [r[0] for r in inside + outside]):
+                value = sum(v for *_, v in new)
+                unknown.append([company, companies[company], "", end, round(100 * value / total, 4), value, " | ".join(f"{c} {n}" for c, n, _ in new)])
     for name, header, found in (("linhas.csv", "company_id ticker formation_date reference_date tipo escopo debt_assets_pct soma_pct soma contas", lines),
                                 ("fora.csv", "company_id ticker formation_date reference_date pct_ativo valor resposta o_que_diz contas", left),
-                                ("sem_leitura.csv", "company_id ticker formation_date reference_date pct_ativo valor contas", alike)):
+                                ("sem_leitura.csv", "company_id ticker formation_date reference_date pct_ativo valor contas", unknown)):
         with open(HERE / name, "w", encoding="utf-8", newline="") as f:
             csv.writer(f, lineterminator="\n").writerows([header.split(), *found])
     print({"linhas": len(lines), "companhias": len({r[0] for r in lines}), "5% do ativo ou mais": sum(r[7] >= 5 for r in lines), "com dívida zero": sum(r[6] < 0.001 for r in lines),
            "chaves repetidas": len(lines) - len({(r[0], r[2]) for r in lines})})
+    print("nome quase igual ao de uma conta lida, sem leitura:", *typos, sep="\n  ")
     causes = sorted({r[6] for r in left})
     print("fora:", {c: (sum(r[6] == c for r in left), len({r[0] for r in left if r[6] == c})) for c in causes})
     read = {(r["company_id"], r["reference_date"][:4]) for r in READINGS if r["ainda_responde"] == "sim"} | {(r["company_id"], r["reference_date"][:4]) for r in build.table("letras_carrefour.csv")}
@@ -116,6 +164,6 @@ if __name__ == "__main__":
     for company in sorted({r[0] for r in left}):
         own = [r for r in left if r[0] == company]
         print("fora", company, own[-1][1], len(own), own[0][3], own[-1][3], "máximo", max(r[4] for r in own), sorted({r[6] for r in own}))
-    for company in sorted({r[0] for r in alike}):
-        own = [r for r in alike if r[0] == company]
+    for company in sorted({r[0] for r in unknown}):
+        own = [r for r in unknown if r[0] == company]
         print("sem leitura", company, own[-1][1], len(own), own[0][3], own[-1][3], "máximo", max(r[4] for r in own), sorted({re.sub(r"[\d.]+ ", "", r[6]) for r in own})[:3])

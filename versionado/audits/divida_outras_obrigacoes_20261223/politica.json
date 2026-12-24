@@ -1,5 +1,5 @@
 {
  "tolerance": "2000",
- "words": ["emprest", "financiament", "debentur", "promissoria", "nota comercia", "notas comercia", "\\bcri\\b", "\\bcra\\b", "certificados? (de |dos )?recebive", "credito (imobiliario|bancario)", "encargos (de|da|das|sobre) (divida|emprest|financ)", "\\bcci", "\\bccb", "\\bbonds?\\b", "bonus perpetu", "titulos de divida", "instrumentos de divida", "divida conversiv", "saques? cambia", "antecipac(ao|oes) de creditos i?mobiliarios"],
+ "words": ["emprest", "financiament", "debentur", "promissoria", "nota comercia", "notas comercia", "\\bcri\\b", "\\bcra\\b", "certificados? (de |dos )?recebive", "credito (imobiliario|bancario)", "encargos (de|da|das|sobre) (divida|emprest|financ)", "\\bcci", "\\bccb", "\\bbonds?\\b", "bonus perpetu", "titulos de divida", "instrumentos de divida", "divida conversiv", "saques? cambia", "(antecipac|anteciapac)(ao|oes) de creditos i?mobiliarios"],
  "exclude_words": ["relacionad", "relac", "ligad", "coligad", "controlador", "acionist", "\\bsocios?\\b", "mutuo", "arrendam", "mercantil", "derivativ", "hedge", "garantia", "\\bpesa\\b", "securitiz", "fornecedor", "fornecimento", "compra de ", "aquisicao", "credores", "tribut", "imposto", "fiscal", "fiscais", "parcelament", "antecipa(?!(cao|coes) de creditos i?mobiliarios)", "participativ", "provis", "valor justo", "client", "consign", "compuls"]
 }
