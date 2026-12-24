@@ -17,6 +17,7 @@ from test_cadeia_capitalizacao import CAP, CHANGE, CONFIG, OLD_CAP, _environment
 from marketdata.cadeia_base import camadas, capitalizacao, cli, comum, insumos, retornos, sinais  # noqa: E402
 from marketdata.cadeia_base.config import load  # noqa: E402
 from marketdata.live import versao  # noqa: E402
+from marketdata.services import market_signals, return_rules  # noqa: E402
 
 A, B, C = mundo.COMPANIES[:3]
 MARKET, RET, CAP2 = "data/research/mercado_novo", "data/research/ret_novo", "data/research/cap_nova_2/capitalizacao_documental.parquet"
@@ -326,7 +327,7 @@ def test_a_janela_com_documento_sai_na_lista_e_a_suspensa_com_a_serie_completa_p
     days = [date(2020 + (m - 1) // 12, (m - 1) % 12 + 1, 28) for m in range(1, 25)]
     series = pl.DataFrame({"provider_symbol": "XX3.B3", "date": days, "adjusted_close": [10. + i for i in range(24)], "adjustment_segment": 0, "volume": 1.})
     row = {"company_id": "X", "provider_symbol": "XX3.SA", "formation_date": date(2021, 12, 31), "occurrence_start": "2019-01-01", "entry_3m": days[15], "exit_3m": days[18],
-           "return_correction_type_3m": "document", "return_yahoo_adj_3m": .5, "mom_12_1": .3, "mom_adjustment": "janela_corrigida", "mom_start_date": days[11], "mom_end_date": days[22]}
+           "return_correction_type_3m": "document", "return_correction_evidence_3m": "E02", "return_yahoo_adj_3m": .5, "mom_12_1": .3, "mom_adjustment": "janela_corrigida", "mom_start_date": days[11], "mom_end_date": days[22]}
     check = lambda **change: sinais.momentum_check(pl.DataFrame([row | change], schema_overrides={"return_yahoo_adj_3m": pl.Float64, "return_correction_type_3m": pl.String}), series)
     listed = check()
     assert listed["ok"] and listed["fora_com_causa"] == {sinais.DOCUMENT: 1} and listed["suspensa_com_serie_completa"] == []
@@ -335,3 +336,10 @@ def test_a_janela_com_documento_sai_na_lista_e_a_suspensa_com_a_serie_completa_p
     assert case["retorno_da_serie"] == pytest.approx(28 / 25 - 1) and case["momento"] == .3
     paused = check(return_correction_type_3m="suspend", return_yahoo_adj_3m=None)
     assert not paused["ok"] and paused["suspensa_com_serie_completa"] == [["XX3.SA", str(days[15]), str(days[18])]]
+    # a suspensa pela tabela dos direitos já foi lida: não para, o momento sai da série com a causa e vai à lista
+    read = check(return_correction_type_3m="suspend", return_yahoo_adj_3m=None, return_correction_evidence_3m=return_rules.RIGHTS_KINDS["direito"] + ": direito ex em 2021-05-01",
+                 mom_12_1=None, mom_adjustment="restrito")
+    assert read["ok"] and read["fora_com_causa"] == {sinais.DOCUMENT: 1} and read[sinais.DOCUMENT][0]["retorno_do_documento"] is None
+    # e o motor não tira dela os meses da série
+    windows = pl.DataFrame({"provider_symbol": ["XX3.SA"] * 2, "w_entry": [days[15], days[2]], "w_exit": [days[18], days[5]], "w_type": ["suspend", "b3_series"], "w_return": [None, .9]})
+    assert market_signals.b3_contradicted(windows, series).rows() == [("XX3.SA", days[15], days[18])]

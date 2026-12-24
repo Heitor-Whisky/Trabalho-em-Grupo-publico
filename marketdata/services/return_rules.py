@@ -218,7 +218,6 @@ def _right(x, key):
 RIGHTS_COLUMNS = ["company_id", "formation_date", "simbolo_b3", "tipo", "decisao", "dia_ex", "novas_por_acao", "direito", "preco_do_direito", "preco_em", "documento",
                   "sha256", "motivo"]
 RIGHTS_DECISIONS = ("corrigir", "suspender")
-RIGHTS_ALERT = "alertar"  # the return stays and the window gets the alert of ``rights_alerts``
 RIGHTS_KINDS = {"direito": "Regra E10 dos direitos de subscrição, janelas acrescentadas em dez/2026",
                 "acao": "Regra E02 das cisões, janelas acrescentadas em dez/2026"}  # the inherited rule of each kind
 RIGHTS_TICK, RIGHTS_BAND, RIGHTS_DIFFERENCE = 0.01, 0.01, 0.01  # E10: lowest price, one tick of the right over the window return, difference that corrects
@@ -235,13 +234,13 @@ def rights_corrections(rights, windows, bars):
     ``tipo`` ``acao``: the shareholder received shares of another company (a spin-off, or a distribution in kind), the E02 rule of the corrections
     v17 inherited: the same return, plus shares received per share × their close on the exit day, which must be the one
     of their own B3 series. The lowest price limit is of the rights only.
-    - ``suspender``: NA with the cause (``motivo``): the provider applied a theoretical factor and the right has no usable price.
-    A row ``alertar`` corrects nothing and is of ``rights_alerts``.
+    - ``suspender``: NA with the cause (``motivo``): the right closed at the lowest price and one tick of it is worth more than 1 point (whatever the provider
+      did, and whether or not the series breaks on the ex day), or it has no price and the provider applied a theoretical factor.
     ``windows``: KEY, provider_symbol, entry, exit, return_yahoo_adj; ``bars``: as in ``delisting_corrections``."""
     missing = [c for c in RIGHTS_COLUMNS if c not in rights.columns]
     if missing:
         raise ValueError("Tabela dos direitos de subscrição sem as colunas: " + ", ".join(missing))
-    r = rights.filter(pl.col("decisao") != RIGHTS_ALERT).with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10).str.to_date())
+    r = rights.with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10).str.to_date())
     if r.select(KEY).is_duplicated().any():
         raise ValueError("Direito de subscrição repetido para a mesma companhia e data")
     out = []
@@ -287,32 +286,6 @@ def rights_corrections(rights, windows, bars):
                     "evidence": f"{rule}: {'ação recebida' if shares else 'direito'} ex em {ex}, {ratio:g} ação {'recebida' if shares else 'nova'} por ação, {text['direito']} a R$ {price:g} em {text['preco_em']}; "
                                 f"série B3 {text['simbolo_b3']}; Yahoo {x['return_yahoo_adj']:.6f}; {doc}"})
     return pl.DataFrame(out, schema=TYPED_SCHEMA).sort(KEY)
-
-
-def rights_alerts(rights, windows, bars):
-    """The windows (KEY) of the rows ``alertar`` of ``rights``, whose right measures nothing: it closed at the lowest price of the exchange and one tick of it
-    is worth more than 1 point of return (over the close before the ex day, as in ``rights_corrections``). The return stays and the alert says why, whether or
-    not the B3 series breaks on the ex day: the exchange sometimes does not mark it. A row outside the rule stops the step.
-    ``bars``: provider_symbol, date and close of the B3 series."""
-    r = rights.filter(pl.col("decisao") == RIGHTS_ALERT).with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10).str.to_date())
-    if r.select(KEY).is_duplicated().any():
-        raise ValueError("Direito de subscrição repetido para a mesma companhia e data")
-    for x in r.join(windows.select(KEY + ["provider_symbol", "entry", "exit", "return_yahoo_adj"]), on=KEY, how="left").iter_rows(named=True):
-        key = (x["company_id"], x["formation_date"])
-        if x["entry"] is None or x["return_yahoo_adj"] is None:
-            raise ValueError(f"Direito de subscrição sem janela com retorno na formação: {key}")
-        if x["tipo"] != "direito" or not x["documento"] or len(x["sha256"] or "") != 64 or not x["motivo"]:
-            raise ValueError(f"Alerta de direito sem tipo direito, documento, sha256 ou motivo: {key}")
-        if x["simbolo_b3"].removesuffix(".B3") != x["provider_symbol"].rsplit(".", 1)[0]:
-            raise ValueError(f"Direito de subscrição de outro símbolo ({x['simbolo_b3']}, a janela é de {x['provider_symbol']}): {key}")
-        ex, seen = date.fromisoformat(x["dia_ex"]), date.fromisoformat(x["preco_em"])
-        if not (x["entry"] < ex <= x["exit"] and ex <= seen <= x["exit"]):
-            raise ValueError(f"Dia ex ou preço do direito fora da janela: {key}")
-        before = bars.filter((pl.col("provider_symbol") == x["simbolo_b3"]) & (pl.col("date") >= x["entry"]) & (pl.col("date") < ex)).sort("date")
-        ratio, price = _number(x["novas_por_acao"]), _number(x["preco_do_direito"])
-        if not before.height or not ratio or not price or price > RIGHTS_TICK or ratio * RIGHTS_TICK / before["close"][-1] <= RIGHTS_BAND:
-            raise ValueError(f"O alerta não se aplica (direito acima do preço mínimo, ou um tique de até 1 ponto): {key}")
-    return r.select(KEY).sort(KEY)
 
 
 def _load(registry):

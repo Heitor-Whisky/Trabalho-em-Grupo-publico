@@ -86,7 +86,6 @@ DERIVED_SOURCES = {"return_available": ["return_yahoo_adj_3m", "technical_availa
                    "return_extreme_review": ["return_yahoo_adj_3m"],
                    "return_source": ["return_yahoo_adj_3m", "entry_price_source_3m"]}  # a fonte muda mesmo quando a B3 dá o retorno do Yahoo
 EVENT_COLUMNS = ("restituicao_capital_na_janela", "marca_x_sem_fator_na_janela", "situacao_especial_na_janela", "dias_situacao_especial", "bdi58_na_janela")
-UNMEASURED = "subscricao_banda_maior_1pp"  # o direito que não dá para medir (return_rules.rights_alerts)
 LABEL_COLUMNS = ("return_cross_check", "janela_com_alerta", "provento_repetido_estado")  # o que muda com o rótulo da segunda fonte de uma janela
 COMPANY_COUNTS = ("company_rows_main", "company_rows_common")
 
@@ -204,7 +203,7 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
     """{"tabela": as correções novas inteiras, "delta": as acrescentadas ou trocadas, "yahoo": as que ficam no Yahoo sem série da B3, "sem_janela": as do
     registro sem janela (só com ``partial``), "substituidas": as suspensões que o registro troca, com o motivo antigo, "refeitas": as que já
     estavam na B3 e passam à fórmula decidida do dia-ex, "sem_comparacao" e "formula_antiga": as janelas que as regras não alcançam}. ``rights``: a tabela dos direitos de subscrição, ou None. ``windows``: retornos_formacao da formação de que o passo parte."""
-    from marketdata.services.return_rules import KEPT_COLUMNS, RIGHTS_ALERT, b3_window_corrections, b3_window_states, delisting_corrections, rights_corrections
+    from marketdata.services.return_rules import KEPT_COLUMNS, b3_window_corrections, b3_window_states, delisting_corrections, rights_corrections
 
     w = windows.filter(pl.col("horizon_months") == 3) if "horizon_months" in windows.columns else windows
     day = lambda f: f.with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10).str.to_date())
@@ -224,8 +223,7 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
                 .select(*KEY, "correction_type", "return", "motivo_antigo").sort(KEY))
     exits = exits.join(replaced.select(*KEY, "motivo_antigo"), on=KEY, how="left").with_columns(
         pl.concat_str("evidence", pl.lit("; "), pl.lit(REPLACED), "motivo_antigo", ignore_nulls=False).fill_null(pl.col("evidence")).alias("evidence")).drop("motivo_antigo").sort(KEY)
-    # a linha que só alerta não corrige: a janela segue a regra das outras (conferir_formacao liga o alerta)
-    rights = day(rights.filter(pl.col("decisao") != RIGHTS_ALERT)) if rights is not None else registry.select(KEY).clear()
+    rights = day(rights) if rights is not None else registry.select(KEY).clear()
     both = rights.join(registry.select(KEY), on=KEY, how="semi")
     if both.height:
         raise SystemExit(f"a mesma janela no registro da saída da bolsa e na tabela dos direitos de subscrição: {both.select(KEY).rows()}")
@@ -342,33 +340,11 @@ def complete_alerts(alerts: pl.DataFrame, returns: pl.DataFrame, corrections: pl
     return pl.concat([kept, rows.cast(dict(alerts.schema))]), rows, changed_cells(_keyed(alerts), _keyed(kept))
 
 
-def flag_unmeasured(alerts: pl.DataFrame, keys: pl.DataFrame) -> tuple:
-    """(alertas com ``UNMEASURED`` ligada nas janelas ``keys``, as células (KEY, ``coluna``) em que ela mudou)."""
-    if not keys.height:
-        return alerts, pl.DataFrame(schema={k: pl.String for k in (*KEY, "coluna")})
-    if UNMEASURED not in alerts.columns:
-        raise SystemExit(f"a tabela de alertas não tem a coluna {UNMEASURED}, que o direito sem medida liga")
-    listed = _keyed(alerts).select(KEY).join(_keyed(keys).select(*KEY, pl.lit(True).alias("_liga")), on=KEY, how="left", maintain_order="left")["_liga"].fill_null(False)
-    if listed.sum() != keys.height:
-        raise SystemExit(f"direito sem medida em janela sem linha nos alertas: {_keyed(keys).join(_keyed(alerts), on=KEY, how='anti').rows()}")
-    out = alerts.with_columns((alerts[UNMEASURED].fill_null(False) | listed).alias(UNMEASURED))
-    return out, changed_cells(_keyed(alerts.with_columns(pl.col(UNMEASURED).fill_null(False))), _keyed(out))
-
-
-def windows_of(returns: pl.DataFrame) -> pl.DataFrame:
-    """As janelas de três meses da formação, com a data tipada."""
-    r = returns.filter(pl.col("horizon_months") == 3) if "horizon_months" in returns.columns else returns
-    return _keyed(r).with_columns(pl.col("formation_date").str.to_date())
-
-
-def load_closes(paths) -> pl.DataFrame:
-    return pl.concat([pl.read_parquet(p, columns=["provider_symbol", "date", "close"]) for p in paths])
-
-
 def unlabeled(alerts: pl.DataFrame, returns: pl.DataFrame) -> pl.DataFrame:
     """As janelas (KEY) com retorno sem rótulo da segunda fonte."""
+    r = returns.filter(pl.col("horizon_months") == 3) if "horizon_months" in returns.columns else returns
     named = _keyed(alerts).filter(pl.col("return_cross_check").is_not_null())
-    return _keyed(windows_of(returns)).filter(pl.col("return_yahoo_adj").is_not_null()).select(KEY).join(named, on=KEY, how="anti").sort(KEY)
+    return _keyed(r).filter(pl.col("return_yahoo_adj").is_not_null()).select(KEY).join(named, on=KEY, how="anti").sort(KEY)
 
 
 def relabel_alerts(alerts: pl.DataFrame, delta: pl.DataFrame) -> tuple:
@@ -674,8 +650,6 @@ def with_scenario(cfg: dict, last_trade: bool) -> dict:
 
 def conferir_formacao(c) -> dict:
     """Etapa 3: as formações com as correções novas contra as de origem; aprovadas, a marca, as camadas e a configuração da base."""
-    from marketdata.services.return_rules import rights_alerts
-
     guard_published(c)
     config = _approved_config(c)
     out, target, source = folder(c), base_folder(c), origin(c)
@@ -696,15 +670,10 @@ def conferir_formacao(c) -> dict:
     cfg = read_json(source["base"] / "base.json")
     labels, relabeled, counts = {}, None, {}
     if "window_alerts" in cfg["inputs"]:
-        files = ligada(c)
         path = Path(cfg["inputs"]["window_alerts"])
         returns = pl.read_parquet(formation / "resultado" / FORMATION_FILES["returns"])
         table, added, redone_cells = complete_alerts(pl.read_csv(path) if path.suffix.lower() == ".csv" else pl.read_parquet(path), returns,
-                                                     pl.read_parquet(formation / CORRECTIONS_FILE), files["series_b3"])
-        if RIGHTS in files:
-            unmeasured = rights_alerts(pl.read_csv(files[RIGHTS], infer_schema_length=0), windows_of(returns), load_closes(files["series_b3"]))
-            table, flagged = flag_unmeasured(table, unmeasured)
-            redone_cells = pl.concat([redone_cells, flagged])
+                                                     pl.read_parquet(formation / CORRECTIONS_FILE), ligada(c)["series_b3"])
         table, relabeled = relabel_alerts(table, delta)
         if (bare := unlabeled(table, returns)).height:
             raise SystemExit(f"{bare.height} janelas com retorno seguem sem rótulo da segunda fonte: {bare.head(5).rows()}")

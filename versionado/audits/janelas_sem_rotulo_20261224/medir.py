@@ -9,8 +9,8 @@ from pathlib import Path
 
 import polars as pl
 
-from marketdata.cadeia_base.retornos import complete_alerts, load_closes
-from marketdata.services.return_rules import b3_window_corrections, rights_alerts, rights_corrections
+from marketdata.cadeia_base.retornos import complete_alerts
+from marketdata.services.return_rules import b3_window_corrections, rights_corrections
 from marketdata.utils.identifiers import b3_symbol_expr
 from marketdata.utils.paths import localizar
 
@@ -28,7 +28,7 @@ def main(series: str) -> None:
     names = bare.with_columns(pl.coalesce(b3_symbol_expr(), "provider_symbol").alias("_b3"))["_b3"].unique().to_list()
     bars = pl.scan_parquet(series).filter(pl.col("provider_symbol").is_in(names)).collect()
     rights = pl.read_csv(localizar("versionado/live/direitos_subscricao/direitos_subscricao.csv"), infer_schema=False).with_columns(pl.col("formation_date").str.to_date())
-    rights = rights.filter(pl.col("decisao") != "alertar").join(bare.select(KEY), on=KEY, how="semi")
+    rights = rights.join(bare.select(KEY), on=KEY, how="semi")
     own = rights_corrections(rights, bare, bars)
     moved, _ = b3_window_corrections(bare.join(rights.select(KEY), on=KEY, how="anti"), bars)
     corrections = pl.concat([own, moved], how="diagonal_relaxed")
@@ -45,8 +45,6 @@ def main(series: str) -> None:
     away = cells.join(sides[0], on=[*KEY, "coluna"]).join(sides[1], on=[*KEY, "coluna"]).join(text(w).select(*KEY, "provider_symbol"), on=KEY).sort(KEY)
     away.write_csv(FOLDER / "marcas_refeitas.csv")
     print("marcas refeitas em", alerts.height, "janelas:", away.rows())
-    rights = pl.read_csv(localizar("versionado/live/direitos_subscricao/direitos_subscricao.csv"), infer_schema=False)
-    print("direito sem medida:", rights_alerts(rights, w, load_closes([series])).rows())
 
 
 if __name__ == "__main__":

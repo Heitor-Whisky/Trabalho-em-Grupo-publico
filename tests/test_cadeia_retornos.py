@@ -22,7 +22,6 @@ GONE = mundo.COMPANIES[-1]
 NEW = "data/research/ret_novo"
 MOVED = [(B, "2021-06-30"), (GONE, "2022-06-30")]  # a janela que passa à B3 com outro valor e a da saída da bolsa; as outras passam à B3 com o mesmo
 DECLARED = {"sem_comparacao": {"quebra_b3": 1}, "formula_antiga": {}, "simbolos_sem_serie": []}
-UNMEASURED = (A, "2022-03-31")  # um direito no preço mínimo, com muitos direitos por ação
 KEPT = (C, "2021-12-31")  # provento grande, mas a série da B3 quebra na janela
 
 
@@ -38,11 +37,9 @@ def approved_world(tmp_path_factory):
                         breaks={(C, "2022-02-15")}, special=(mundo.UNLISTED[0], "2022-02"))
         mundo.exit_registry(root / NEW / "registro.csv")
         mundo.installments(root / NEW / "parcelas.csv")
-        mundo.subscription_rights(root / NEW / "direitos.csv", decisao="alertar", novas_por_acao="100", preco_do_direito="0.01", motivo="preço mínimo")
         raw = json.loads((root / CONFIG).read_text("utf8"))
         raw["capitalizacao_nova"] = {"tabela": "data/research/cap_nova/capitalizacao_documental.parquet", "log_marca": "data/research/cap_nova/log_marca.csv"}
-        raw["retornos_novos"] = {"registro": f"{NEW}/registro.csv", "series_b3": [f"{NEW}/series_b3.parquet"], "declaracao": f"{NEW}/declaracao.json", "parcelas": f"{NEW}/parcelas.csv",
-                                 "direitos": f"{NEW}/direitos.csv"}
+        raw["retornos_novos"] = {"registro": f"{NEW}/registro.csv", "series_b3": [f"{NEW}/series_b3.parquet"], "declaracao": f"{NEW}/declaracao.json", "parcelas": f"{NEW}/parcelas.csv"}
         mundo.write_json(root / CONFIG, raw)
         m.chdir(root)
         plan = cli.ordem(load(CONFIG), CONFIG)
@@ -110,7 +107,6 @@ def test_a_janela_que_passa_a_b3_ganha_o_rotulo_novo(world):
     assert after.pop(KEPT) == ("divergencia_1_5pp", True, "nao_se_aplica")  # a que ficou no Yahoo não muda
     assert after.pop(MOVED[1]) == ("saida_opa_dinheiro", False, "nao_se_aplica")  # não tinha retorno, nem linha nos alertas
     assert after.pop(mundo.UNLISTED) == ("corrigido_para_b3", True, "nao_testado")  # ganha linha, e com ela o alerta da recuperação judicial
-    assert after.pop(UNMEASURED) == ("corrigido_para_b3", True, "nao_testado")  # passa à B3 como as outras, e fica com o alerta do direito que não dá para medir
     before = {(r[0], r[1]): r[2:] for r in pl.read_csv(world.O / "retornos/rotulos_novos.csv", infer_schema_length=0).rows()}
     assert before[MOVED[1]] == (None, "saida_opa_dinheiro") and before[MOVED[0]] == ("divergencia_1_5pp", "corrigido_para_b3")
     assert before[mundo.UNLISTED] == (None, "corrigido_para_b3")
@@ -119,14 +115,6 @@ def test_a_janela_que_passa_a_b3_ganha_o_rotulo_novo(world):
     assert receipt["janelas_com_rotulo_novo"] > 50 and receipt["janelas_que_ganharam_linha"] == {"corrigido_para_b3": 1, "saida_opa_dinheiro": 1}
     returns = pl.read_parquet(retornos.folder(world) / "formacao/B/resultado/retornos_formacao.parquet").filter((pl.col("horizon_months") == 3) & pl.col("return_yahoo_adj").is_not_null())
     assert sum(receipt["janelas_por_rotulo"].values()) >= returns.height
-
-
-def test_o_direito_sem_medida_so_liga_o_alerta(world):
-    alerts = pl.read_parquet(retornos.folder(world) / "alertas/alertas_janela.parquet")
-    assert [(k, str(d)[:10]) for k, d in alerts.filter(pl.col(retornos.UNMEASURED)).select(comum.KEY).rows()] == [UNMEASURED]
-    cells = pl.read_csv(world.O / "retornos/celulas_mudadas.csv", infer_schema_length=0).filter((pl.col("company_id") == UNMEASURED[0]) & (pl.col("formation_date") == UNMEASURED[1]))
-    assert {retornos.UNMEASURED, "janela_com_alerta"} <= set(cells["coluna"])
-    assert json.loads((world.O / "retornos/formacao.json").read_text("utf8"))["marcas_refeitas"][retornos.UNMEASURED] == 1
 
 
 def test_toda_janela_com_retorno_ganha_linha_nos_alertas_pela_regra_das_outras(tmp_path):
@@ -155,12 +143,6 @@ def test_toda_janela_com_retorno_ganha_linha_nos_alertas_pela_regra_das_outras(t
     assert added.filter(pl.col("situacao_especial_na_janela"))["company_id"].to_list() == ["A"]
     assert added.filter(pl.col("restituicao_capital_na_janela"))["company_id"].to_list() == ["C"]
     assert not added["por_decisao"].any() and added["dias"].null_count() == 5
-    flagged, cells = retornos.flag_unmeasured(out.with_columns(pl.lit(False).alias(retornos.UNMEASURED)), returns.filter(pl.col("company_id").is_in(["A", "F"])).select(comum.KEY))
-    assert flagged.filter(pl.col(retornos.UNMEASURED))["company_id"].sort().to_list() == ["A", "F"] and cells["coluna"].to_list() == [retornos.UNMEASURED] * 2
-    with pytest.raises(SystemExit, match="sem linha nos alertas"):
-        retornos.flag_unmeasured(out.with_columns(pl.lit(False).alias(retornos.UNMEASURED)), returns.filter(pl.col("company_id") == "G").select(comum.KEY))
-    with pytest.raises(SystemExit, match="não tem a coluna"):
-        retornos.flag_unmeasured(out, returns.head(1).select(comum.KEY))
     with pytest.raises(SystemExit, match="sem rótulo previsto"):
         retornos.complete_alerts(alerts, returns, corrections.with_columns(pl.lit("nova").alias("correction_type")), [path])
     pl.read_parquet(path).drop("bdi_code").write_parquet(path)

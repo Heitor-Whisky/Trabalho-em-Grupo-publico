@@ -285,7 +285,7 @@ def window_alerts(returns: Path, folder: Path) -> dict:
     keys = r.select("company_id", "formation_date")
     listed = keys.filter(~((pl.col("company_id") == UNLISTED[0]) & (pl.col("formation_date").cast(pl.String).str.slice(0, 10) == UNLISTED[1])))
     listed.with_columns(pl.lit("divergencia_1_5pp").alias("return_cross_check"), pl.lit(None, pl.String).alias("provento_repetido_na_janela"),
-                        pl.lit(False).alias("situacao_especial_na_janela"), pl.lit(False).alias("subscricao_banda_maior_1pp")).write_parquet(folder / "alertas.parquet")
+                        pl.lit(False).alias("situacao_especial_na_janela")).write_parquet(folder / "alertas.parquet")
     keys.write_parquet(folder / "testadas.parquet")
     r.write_parquet(folder / "retornos_testados.parquet")
     return {"window_alerts": folder / "alertas.parquet", "v9_window_alerts": folder / "testadas.parquet", "v9_returns": folder / "retornos_testados.parquet"}
