@@ -56,7 +56,8 @@ def test_os_eventos_documentados_novos_corrigem_a_cemig_e_a_eternit():
     # 5 linhas da Eternit e da Cemig; 15 proventos da Smiles S.A. (SMLE3) e o desdobramento da Kroton de 11/09/2014, que a B3 não devolve
     # os 49 proventos da Fras-le lidos nos balanços e a bonificação da ON em 04/2010
     # e, desde os eventos em ações com documento, as linhas de eventos_acoes_b3_20261223
-    acoes_novas = pl.read_csv(ROOT / "versionado/audits/eventos_acoes_b3_20261223/eventos.csv", infer_schema=False)
+    # e as doze lidas nos avisos de 24/12/2026
+    acoes_novas = pl.concat([pl.read_csv(ROOT / f"versionado/audits/{p}/eventos.csv", infer_schema=False).select(novos.columns) for p in ("eventos_acoes_b3_20261223", "avisos_ipe_20261224")])
     assert novos.tail(acoes_novas.height).equals(acoes_novas.select(novos.columns))
     assert novos[antes.height:novos.height - acoes_novas.height]["code"].value_counts(sort=True).rows() == [("FRAS", 50), ("SMLE", 15), ("CMIG", 4), ("ETER", 1), ("COGN", 1)]
     assert novos.is_duplicated().sum() == 0

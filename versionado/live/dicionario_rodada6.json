@@ -21458,8 +21458,8 @@
    {
     "company_id": "BR_CVM_014664",
     "start": "2013-01-01",
-    "end": "2025-12-31",
-    "source": "notas_caixa.csv: DFP 2014-12-31 v1 44983 a DFP 2025-12-31 v1 155500"
+    "end": "2026-03-31",
+    "source": "notas_caixa.csv: DFP 2014-12-31 v1 44983 a ITR 2026-03-31 v1 157397"
    },
    {
     "company_id": "BR_CVM_015636",
@@ -21794,6 +21794,19 @@
     "component": "dda_dva",
     "tolerance_relative": "0.01",
     "source": "Correção de 24/12/2026 (item A2 da revisão do PR 177): a linha que só existe em outro acumulado da janela não entra na conta código a código do trimestre ou dos 12 meses. Entre essa conta e a diferença dos acumulados inteiros vale a mais próxima da D&A da DVA, até 1%, a mesma tolerância do juiz do EBITDA divulgado; se diferem entre si e nenhuma bate, a célula fica vazia com causa. Medição em versionado/audits/linha_so_no_acumulado_20261224"
+   },
+   "capex_extended_items": {
+    "version": "linha_provada_no_documento_20261224",
+    "source": "Correção de 24/12/2026: 002429 lançou R$ 10,404 milhões de aplicações em propriedade para investimento (6.02.11) só no 4T15. A conta código a código perdia a linha nos 12 meses que terminam em 03, 06 e 09/2016, porque ela não existe nos acumulados daqueles ITR. Em cada um deles o total 6.02 fecha com as linhas mostradas, sem ela: ela é zero ali, e vale a diferença dos acumulados inteiros. Prova em versionado/audits/linha_provada_no_documento_20261224",
+    "documents": [
+     {
+      "company_id": "BR_CVM_002429",
+      "window": "ttm",
+      "start": "2016-03-31",
+      "end": "2016-09-30",
+      "source": "DFP 12/2015 RAD 53705; ITR 03, 06 e 09/2015 RAD 46241, 49377 e 51199; ITR 03, 06 e 09/2016 RAD 55370, 58336 e 60068; DFP 12/2016 RAD 62790 repete a linha de 2015"
+     }
+    ]
    }
   }
  },
@@ -21820,9 +21833,9 @@
    {
     "company_id": "BR_CVM_003980",
     "start": "2015-01-01",
-    "end": "2021-03-31",
+    "end": "2022-03-31",
     "name": "^ *(obrigacoes com fii?dc) *$",
-    "source": "leituras.csv: RAD DFP 54055 v1 a ITR 103385 v1"
+    "source": "leituras.csv: RAD DFP 54055 v1 a ITR 114304 v1"
    },
    {
     "company_id": "BR_CVM_006505",
@@ -21834,9 +21847,9 @@
    {
     "company_id": "BR_CVM_008656",
     "start": "2015-01-01",
-    "end": "2021-03-31",
+    "end": "2022-03-31",
     "name": "^ *(obrigacoes com fidc) *$",
-    "source": "leituras.csv: RAD DFP 54056 v1 a ITR 103384 v1"
+    "source": "leituras.csv: RAD DFP 54056 v1 a ITR 114305 v1"
    },
    {
     "company_id": "BR_CVM_016101",
@@ -21861,10 +21874,10 @@
    },
    {
     "company_id": "BR_CVM_019550",
-    "start": "2025-01-01",
+    "start": "2024-01-01",
     "end": "2026-09-30",
     "name": "^ *(obrigacoes com cotistas seniores na natura pay fidc) *$",
-    "source": "leituras.csv: RAD ITR 152883 v1 a ITR 162433 v1"
+    "source": "leituras.csv: RAD DFP 145393 v1 a ITR 162433 v1"
    },
    {
     "company_id": "BR_CVM_019992",
@@ -21904,9 +21917,9 @@
    {
     "company_id": "BR_CVM_020630",
     "start": "2013-01-01",
-    "end": "2019-12-31",
+    "end": "2020-12-31",
     "name": "^ *((coobrigacao em )?cessao de creditos imobiliarios) *$",
-    "source": "leituras.csv: RAD ITR 30521 v1 a DFP 92214 v2"
+    "source": "leituras.csv: RAD ITR 30521 v1 a DFP 102456 v1"
    },
    {
     "company_id": "BR_CVM_020702",
@@ -21960,9 +21973,9 @@
    {
     "company_id": "BR_CVM_024783",
     "start": "2024-01-01",
-    "end": "2024-12-31",
+    "end": "2025-06-30",
     "name": "^ *(obrigacoes com cotistas seniores na natura pay fidc) *$",
-    "source": "leituras.csv: RAD DFP 145394 v2"
+    "source": "leituras.csv: RAD DFP 145394 v2 a ITR 150876 v1"
    },
    {
     "company_id": "BR_CVM_025038",
@@ -21994,10 +22007,10 @@
    },
    {
     "company_id": "BR_CVM_025658",
-    "start": "2021-01-01",
+    "start": "2020-01-01",
     "end": "2025-03-31",
     "name": "^ *(obrigacoes por cessao de credito) *$",
-    "source": "leituras.csv: RAD DFP 113081 v1 a ITR 149371 v1"
+    "source": "leituras.csv: RAD DFP 102238 v1 a ITR 149371 v1"
    },
    {
     "company_id": "BR_CVM_025836",

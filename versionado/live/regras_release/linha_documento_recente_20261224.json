@@ -1,11 +1,12 @@
 {
  "id": "linha_do_documento_mais_recente_20261224",
  "data": "2026-12-24",
- "descricao": "Conta achada pelo nome, sem código fixo (arrendamento fora da dívida, D&A da DFC e capex ampliado): a linha que mudou de código entre dois documentos passa a contar uma vez. O código antigo sai quando o documento mais recente conhecido na data já traz a linha em outro código (mesmo nome ou mesmo valor, no mesmo grupo de contas), a traz com valor novo, a juntou a outra (mesma soma) ou a mostra dentro da dívida; nos demais casos fica. Na D&A da DFC, a linha que só existe em outro acumulado da janela entra na conta do trimestre e dos 12 meses quando a DVA o prova (lines_only_before); sem prova, a célula fica vazia. Mudam essas contas e o que se calcula delas (chave latest_document_lines do dicionário, marketdata/analytics/advanced_indicators.py). Entra só no preparo completo, com o dicionário que tem a chave ligada",
+ "descricao": "Conta achada pelo nome, sem código fixo (arrendamento fora da dívida, D&A da DFC e capex ampliado): a linha que mudou de código entre dois documentos passa a contar uma vez. O código antigo sai quando o documento mais recente conhecido na data já traz a linha em outro código (mesmo nome ou mesmo valor, no mesmo grupo de contas), a traz com valor novo, a juntou a outra (mesma soma) ou a mostra dentro da dívida; nos demais casos fica. Na D&A da DFC, a linha que só existe em outro acumulado da janela entra na conta do trimestre e dos 12 meses quando a DVA o prova (lines_only_before); sem prova, a célula fica vazia. No capex ampliado, essa linha só entra onde os documentos da companhia, lidos, provam que ela é zero no outro acumulado (002429, 12 meses de 03 a 09/2016). Mudam essas contas e o que se calcula delas (chave latest_document_lines do dicionário, marketdata/analytics/advanced_indicators.py). Entra só no preparo completo, com o dicionário que tem a chave ligada",
  "decisao": "correção de defeito, sem regra nova: o documento que decide é o que o motor já usa em cada conta de código fixo; revisão independente no PR",
  "documentos": [
   "versionado/audits/linha_repetida_20261224/LEIA_ME.md",
   "versionado/audits/linha_so_no_acumulado_20261224/LEIA_ME.md",
+  "versionado/audits/linha_provada_no_documento_20261224/LEIA_ME.md",
   "docs/pesquisa/FASE_F_RODADA_INTEIRA.md"
  ],
  "variaveis": [
@@ -108,6 +109,7 @@
  ],
  "marcas": [
   "linha_do_documento_mais_recente_20261224",
-  "linha_so_no_acumulado_20261224"
+  "linha_so_no_acumulado_20261224",
+  "linha_provada_no_documento_20261224"
  ]
 }

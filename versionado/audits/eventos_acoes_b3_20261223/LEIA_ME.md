@@ -23,7 +23,7 @@ Os zips são os do FRE nos dados abertos da CVM (`fre_cia_aberta_2010.zip` a `20
 ## Resultado
 
 - `eventos.csv`: 273 linhas, 134 com documento lido e 139 pelo FRE. Já estão em [eventos_documentados.csv](../../live/eventos_documentados/eventos_documentados.csv).
-- `sem_documento.csv`: 20 dias que continuam quebrados, com a causa. Seis pedem só a leitura de um aviso: GFSA3 (2017 e 2022), EZTC3 (2016 e 2019), SAUD3 (04/2022) e SLCE3 (05/2023). Outros três não têm evento no FRE: AmBev (12/2010) e DMMO3 (06/2019).
+- `sem_documento.csv`: 20 dias que continuam quebrados, com a causa. Seis pedem só a leitura de um aviso: GFSA3 (2017 e 2022), EZTC3 (2016 e 2019), SAUD3 (04/2022) e SLCE3 (05/2023). Outros três não têm evento no FRE: AmBev (12/2010) e DMMO3 (06/2019). **Os avisos e as atas foram lidos em 24/12/2026:** os 11 dias têm razão agora, em 12 linhas ([avisos_ipe_20261224](../avisos_ipe_20261224/LEIA_ME.md)).
 - Seis dias com razão continuam quebrados porque a marca também traz direito de subscrição.
 - `janelas.csv`: 91 janelas da base da v17 passam por um destes dias. O retorno da B3 bate com o da v17 a menos de 0,1 ponto em 71, e a menos de 1 ponto em 87.
 

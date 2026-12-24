@@ -362,7 +362,7 @@ def test_a_chave_da_divida_pela_nota_sai_das_leituras():
     assert [r for r in readings if r["ainda_responde"] != "sim" and inside(r["company_id"], r["reference_date"])] == []
     read = {(r["company_id"], r["reference_date"][:4]) for r in readings if r["ainda_responde"] == "sim"} | {(r["company_id"], r["reference_date"][:4]) for r in letters}
     assert {(r["company_id"], r["reference_date"][:4]) for r in lines} <= read
-    assert (len(lines), len({r["company_id"] for r in lines})) == (482, 29)
+    assert (len(lines), len({r["company_id"] for r in lines})) == (490, 29)
     # conta de nome parecido que ninguém leu: nunca em companhia cuja nota já confirma, e sempre na lista do que falta ler (a Pomifrutas está decidida em outra pasta)
     unknown = build.table("sem_leitura.csv")
     missing = {r["company_id"] for r in unknown}
@@ -507,7 +507,7 @@ def test_a_chave_da_linha_repetida_da_rodada6_tem_a_marca_da_regra_de_publicacao
     config = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))["f3_motor"]
     path = "versionado/live/regras_release/linha_documento_recente_20261224.json"
     assert key["enabled"] and key == config["chaves_do_dicionario_novo"]["latest_document_lines"] and path in config["regras_release_novas"]
-    assert json.loads((root / path).read_text("utf8"))["marcas"] == [key["version"], key["lines_only_before"]["dda_dfc_candidate"]["version"]]
+    assert json.loads((root / path).read_text("utf8"))["marcas"] == [key["version"], *(proof["version"] for proof in key["lines_only_before"].values())]
 
 
 def depreciation(rows, on=True, end="2023-03-31"):
@@ -630,6 +630,35 @@ def test_a_linha_que_mudou_de_codigo_no_acumulado_anterior_nao_sai_duas_vezes(mo
     engine = KnowledgeQuarters(rows + dva, documents, max(documents, key=lambda d: d["reference_date"]))
     out = AdvancedIndicators(engine, WITNESSED).component("dda_dfc_candidate", "2014-06-30")
     assert out.value == 30271 and out.calculation["lines_only_before"]["selected"] == "whole_accumulations"
+
+
+def investment(monkeypatch, at, ttm=True, **read):
+    """002429: a aplicação em propriedade de 2015 só existe na DFP; ``read`` troca o alcance da leitura dos documentos."""
+    monkeypatch.setattr(KnowledgeQuarters, "check_basis", lambda self, mapping, cells, derived: derived)
+    names = {"6.02.02": "Aquisição de ativo biológico", "6.02.11": "Aplicações em propriedade para investimento"}
+    values = [("2015-03-31", "6.02.02", -1070), ("2015-12-31", "6.02.02", -6509), ("2015-12-31", "6.02.11", -10404), ("2016-03-31", "6.02.02", -1833)]
+    rows = [row(stop, f"{stop[:4]}-01-01", value, ref=stop, account_code=code, account_name=names[code]) | {"statement_type": "DFC_MI"} for stop, code, value in values]
+    for r in rows:
+        r["canonical_id"] = f"{r['document_key']}|{r['account_code']}|{r['end_date']}"
+    proof = {"company_id": "C", "window": "ttm", "start": "2016-03-31", "end": "2016-09-30", "source": "ITR 03/2016"} | read
+    rule = dict(kind="flow", statements=["DFC_MI"], source="s", sum_disjoint=True, names=list(names.values()), code=None, prefix="6.02.", sign=-1)
+    policy = {**LATEST, "components": ["capex_extended_items"], "lines_only_before": {"capex_extended_items": {"version": "t3", "documents": [proof]}}}
+    documents = docs(rows)
+    engine = KnowledgeQuarters(rows, documents, next(d for d in documents if d["reference_date"] == at))
+    return AdvancedIndicators(engine, dict(components={"capex_extended_items": rule}, latest_document_lines=policy)).component("capex_extended_items", at, ttm)
+
+
+def test_a_linha_que_o_documento_lido_prova_zero_entra_nos_doze_meses(monkeypatch):
+    out = investment(monkeypatch, "2016-03-31")
+    assert out.value == 1833 + 6509 + 10404 - 1070
+    assert out.calculation["lines_only_before"] == {"version": "t3", "documents": ["ITR 03/2016"], "selected": "whole_accumulations", "codes": ["6.02.11"],
+                                                    "by_code": "7272", "whole_accumulations": "17676"}
+
+
+@pytest.mark.parametrize("read", [{"company_id": "OUTRA"}, {"window": "quarter"}, {"start": "2016-06-30"}, {"end": "2015-12-31"}])
+def test_a_prova_do_documento_so_vale_na_companhia_na_janela_e_nas_datas_lidas(monkeypatch, read):
+    out = investment(monkeypatch, "2016-03-31", **read)
+    assert out.value == 7272 and "lines_only_before" not in out.calculation
 
 
 def test_as_duas_contas_quase_iguais_dispensam_a_prova(monkeypatch):

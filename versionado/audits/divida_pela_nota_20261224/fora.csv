@@ -1,8 +1,4 @@
 company_id,ticker,formation_date,reference_date,pct_ativo,valor,resposta,o_que_diz,contas
-BR_CVM_003980,GGBR3,2021-09-30,2021-06-30,0.0687,45943000.0,data sem leitura,,2.01.06.02.05 Obrigações com FIIDC
-BR_CVM_003980,GGBR3,2021-12-31,2021-09-30,0.0619,46684000.0,data sem leitura,,2.01.06.02.05 Obrigações com FIIDC
-BR_CVM_003980,GGBR3,2022-03-31,2021-12-31,0.0616,45497000.0,data sem leitura,,2.01.06.02.05 Obrigações com FIDC
-BR_CVM_003980,GGBR3,2022-06-30,2022-03-31,0.0641,45881000.0,data sem leitura,,2.01.06.02.05 Obrigações com FIDC
 BR_CVM_006173,TASA3,2012-09-30,2012-06-30,1.6847,17855000.0,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas,2.01.05.02.08 Adiantamento de Recebíveis
 BR_CVM_006173,TASA3,2012-12-31,2012-09-30,1.9299,22150000.0,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas,2.01.05.02.08 Adiantamento de Recebíveis
 BR_CVM_006173,TASA3,2013-03-31,2012-12-31,2.3669,26375000.0,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas,2.01.05.02.08 Adiantamento de Recebíveis
@@ -35,10 +31,6 @@ BR_CVM_006173,TASA3,2019-12-31,2019-09-30,5.4263,58866000.0,indefinido,"na lista
 BR_CVM_006173,TASA3,2020-03-31,2019-12-31,6.8936,73516000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
 BR_CVM_006173,TASA3,2020-06-30,2020-03-31,5.0671,59302000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
 BR_CVM_006173,TASA3,2020-09-30,2020-06-30,1.8119,22254000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
-BR_CVM_008656,GOAU3,2021-09-30,2021-06-30,0.0671,45943000.0,data sem leitura,,2.01.05.02.07 Obrigações com FIDC
-BR_CVM_008656,GOAU3,2021-12-31,2021-09-30,0.0606,46684000.0,data sem leitura,,2.01.05.02.07 Obrigações com FIDC
-BR_CVM_008656,GOAU3,2022-03-31,2021-12-31,0.061,45497000.0,data sem leitura,,2.01.05.02.07 Obrigações com FIDC
-BR_CVM_008656,GOAU3,2022-06-30,2022-03-31,0.0634,45881000.0,data sem leitura,,2.01.05.02.07 Obrigações com FIDC
 BR_CVM_011312,OIBR3,2020-12-31,2020-09-30,0.5866,426228000.0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde",2.01.05.02.10 Cessão de Créditos - Sistel | 2.02.02.02.07 Cessão de Créditos - Sistel
 BR_CVM_011312,OIBR3,2021-03-31,2020-12-31,0.5106,377047000.0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde",2.01.05.02.10 Cessão de Créditos | 2.02.02.02.07 Cessão de Créditos - Sistel
 BR_CVM_011312,OIBR3,2021-06-30,2021-03-31,0.4494,327867000.0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde",2.01.05.02.10 Cessão de Créditos | 2.02.02.02.07 Cessão de Créditos - Sistel
