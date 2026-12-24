@@ -2394,8 +2394,8 @@ def test_lote_rad_2_tem_os_valores_esperados():
     linhas, curadas = ler(aud / "valores_esperados.csv"), ler(ff3 / "quantidades_curadas_2_25.csv")
     leituras = {(r["company_id"], r["especie"], float(r["quantidade_certa"])) for r in ler(ff3 / "leituras_curadas_2_25.csv")}
     num = lambda v: float(v or 0)
-    assert len(linhas) == len({(r["company_id"], r["ano_mes"], r["finalidade"]) for r in linhas}) == 57
-    assert len({r["company_id"] for r in linhas}) == 24 and sum(not r["me_documental_antes"] for r in linhas) == 40
+    assert len(linhas) == len({(r["company_id"], r["ano_mes"], r["finalidade"]) for r in linhas}) == 58
+    assert len({r["company_id"] for r in linhas}) == 25 and sum(not r["me_documental_antes"] for r in linhas) == 41
     sem_linha = set()
     for r in linhas:
         a, m = map(int, r["ano_mes"].split("-"))
@@ -2409,10 +2409,9 @@ def test_lote_rad_2_tem_os_valores_esperados():
                and (r["company_id"], e, num(r[f"emitidas_{e}_depois"])) not in leituras:
                 sem_linha.add((r["company_id"], r["ano_mes"], e))
         assert me > 0 and abs(me - num(r["me_documental_depois"])) < 0.01, r
-    # emitidas do FRE já aceito (a nota só dá a tesouraria), grupamento de 20 para 1 depois da ata, e cancelamento com prova posterior
+    # emitidas do FRE já aceito (a nota só dá a tesouraria), e grupamento de 20 para 1 depois da ata
     assert sem_linha == {("BR_CVM_011312", "2022-05", "ON"), ("BR_CVM_021440", "2012-12", "ON"), ("BR_CVM_021440", "2013-03", "ON"), ("BR_CVM_021440", "2013-04", "ON"),
-                         ("BR_CVM_011975", "2026-06", "ON"), ("BR_CVM_011975", "2026-06", "PN"), ("BR_CVM_027910", "2026-09", "ON"),
-                         ("BR_CVM_027910", "2026-09", "PN")}
+                         ("BR_CVM_011975", "2026-06", "ON"), ("BR_CVM_011975", "2026-06", "PN")}
 
 
 def test_triagem_nao_descarta_a_azul_depois_da_conversao(tmp_path, monkeypatch):
@@ -2541,7 +2540,7 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
         if r["doc_id"] in ("462773", "339220", "809031", "814600", "1461427", "281254",
                            "1084549", "1121041", "1148270", "1180603", "1322290", "1259736", "1290646", "1324054", "358960", "1426142", "mantidas_1451", "mantidas_3074",
-                           "512195", "523029", "262751", "406245", "mantidas_259062", "mantidas_392165", "mantidas_1310156", "mantidas_1167992",
+                           "512195", "523029", "262751", "406245", "1565373", "mantidas_259062", "mantidas_392165", "mantidas_1310156", "mantidas_1167992",
                            "1503157", "1517998", "1532531", "1543231", "1554639", "1565423", "1575805", "1442369", "1455077", "1465678", "1475611", "1555263", "1566742", "1576465",
                            "notas_113441", "notas_114301"):           # o ato traz só a mudança (da tesouraria ou das emitidas); o total de emitidas é o do FRE que a observação cita
             no_trecho |= {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["observacao"])}
@@ -2597,7 +2596,7 @@ def test_cancelamentos_curados_da_2_25():
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert v25["cancelamentos_curados"] == "versionado/insumos/ff3/cancelamentos_curados_2_25.csv" and "cancelamentos_curados" not in v24
     linhas = list(csv.DictReader((ROOT / v25["cancelamentos_curados"]).read_text("utf8").splitlines()))
-    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 100
+    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 99
     for r in linhas:
         q = int(r["quantidade_cancelada"])
         assert q > 0 and r["especie"] in ("ON", "PN") and r["trecho_literal"], r["company_id"]
