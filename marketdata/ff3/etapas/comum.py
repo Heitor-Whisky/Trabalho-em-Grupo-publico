@@ -135,6 +135,8 @@ FLUXOS_CURADOS = Path(_CAM["fluxos_curados"]) if _CAM.get("fluxos_curados") else
 DESCARTES_CURADOS = Path(_CAM["descartes_curados"]) if _CAM.get("descartes_curados") else None
 # marketdata: leituras de documento corrigidas pela quantidade provada (milhares, espécies trocadas, bloco incompleto do 17.1); sem a chave "leituras_curadas", nenhuma
 LEITURAS_CURADAS = Path(_CAM["leituras_curadas"]) if _CAM.get("leituras_curadas") else None
+# marketdata: tesouraria do FRE que soma ON e PN na linha das ON, dividida entre as espécies pelo próprio documento; sem a chave "tesouraria_fre_curada", nenhuma
+TESOURARIA_FRE_CURADA = Path(_CAM["tesouraria_fre_curada"]) if _CAM.get("tesouraria_fre_curada") else None
 # marketdata: total de ações escrito em ata, proposta ou aviso da época (soma-se aos lotes documentais do FF3); sem a chave "quantidades_curadas", só os lotes
 QUANTIDADES_CURADAS = Path(_CAM["quantidades_curadas"]) if _CAM.get("quantidades_curadas") else None
 # marketdata: eventos do razão que mudam o preço ou a posição do acionista, mas não o total de ações da companhia (006173 07/2011); sem a chave, nenhum
@@ -142,8 +144,11 @@ EVENTOS_SEM_QUANTIDADE = Path(_CAM["eventos_sem_quantidade"]) if _CAM.get("event
 # marketdata (fase E, E5ad): cancelamentos de ações em tesouraria seguidos de recompra, com o ato ou o FRE que os prova
 CANCELAMENTOS_CURADOS = Path(_CAM["cancelamentos_curados"]) if _CAM.get("cancelamentos_curados") else None
 # fase E (E5t/E5u, cartão do pesquisador de 20/12/2026, "Só os 10 das linhas NA"): ITR/DFP baixados do RAD para posições de tesouraria sem composição nos dados abertos
-# (antes de 2020) ficam numa pasta própria, fora das fontes do FF3; o e02 os lê como os zips arquivados de fontes/recuperacoes_*/**/docs. Sem a chave, nenhum
-DOCUMENTOS_EXTRA = Path(_CAM["documentos_extra"]) if _CAM.get("documentos_extra") else None
+# (antes de 2020) ficam em pasta própria, fora das fontes do FF3; o e02 os lê como os zips arquivados de fontes/recuperacoes_*/**/docs. Pode haver mais de uma. Sem a chave, nenhuma
+_DX = _CAM.get("documentos_extra") or []
+if not isinstance(_DX, list):      # um texto viraria uma pasta por letra
+    raise TypeError("documentos_extra: esperada uma lista de pastas")
+DOCUMENTOS_EXTRA = [Path(p) for p in _DX]
 # marketdata: as regras da 2.25 ficam atrás de chaves com nome, todas explícitas na configuração ("regras"; ver marketdata/ff3/config.py). Com todas
 # desligadas, a cadeia é a da 2.24. No FF3 2.25, quatro delas vinham de variáveis de ambiente e as demais não tinham chave.
 _R = _CAM["regras"]
@@ -176,6 +181,8 @@ SERIE_DE_REFERENCIA_PELO_RAZAO = _R["SERIE_DE_REFERENCIA_PELO_RAZAO"]           
 PRECO_COM_EVENTO_DA_CLASSE_PN = _R["PRECO_COM_EVENTO_DA_CLASSE_PN"]                 # fase E, E5ap (e04): preço da PN com o evento registrado em outra classe de PN
 CONVERSAO_PARCIAL_DESFEITA = _R["CONVERSAO_PARCIAL_DESFEITA"]                       # fase E, revisão do PR 144 (motor do e04): conversão parcial documentada se desfaz para trás
 REAPRESENTACAO_ANTIGA_NAO_CONDENA = _R["REAPRESENTACAO_ANTIGA_NAO_CONDENA"]         # fase E, E5av (e02): na triagem, balanço antigo reapresentado não condena documento mais novo
+COMPANHIA_PELO_INDICE = _R["COMPANHIA_PELO_INDICE"]         # e02: o ITR/DFP arquivado com o registro antigo da companhia no XML entra na companhia do índice da CVM
+BALANCO_LIQUIDO_DA_TESOURARIA = _R["BALANCO_LIQUIDO_DA_TESOURARIA"]     # e02: balanço que escreve as emitidas já sem a tesouraria, provado pelo último FRE, vale com ela
 CLASSES_DO_CAPITAL_EMITIDO = _R["CLASSES_DO_CAPITAL_EMITIDO"]                       # marketdata (004782), e02: divisão das classes de PN sem o quadro do capital autorizado
 CLASSES_DAS_VERSOES_DO_RAD = _R["CLASSES_DAS_VERSOES_DO_RAD"]                       # marketdata (002437 10/2026), e02: divisão das classes de PN também das versões do FRE no RAD
 QUADRO_ANTES_DO_FLUXO = _R["QUADRO_ANTES_DO_FLUXO"]     # marketdata (cartão 20/12/2026 02:31 UTC): quadro 17.1 aprovado antes de aumento não o inclui
@@ -202,7 +209,7 @@ CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_
              "TESOURARIA_DA_SERIE_DAS_EMITIDAS", "TESOURARIA_SEM_O_CANCELADO", "EVENTO_DE_CLASSE_UMA_VEZ", "TESOURARIA_ITEM_15_1_CONFIRMA", "MOVIMENTO_SEM_DOCUMENTO_NA", "EMITIDAS_DO_MESMO_DOCUMENTO",
              "FRE_SO_O_AUMENTO_PELO_17_1", "FLUXO_TOTAL_APOS_O_EVENTO", "CONVERSAO_DESMENTIDA_PELO_BALANCO", "SERIE_DE_REFERENCIA_PELO_RAZAO",
              "PRECO_COM_EVENTO_DA_CLASSE_PN", "SUCESSAO_SEM_A_UNIT", "ANCORA_COM_QUADRO_ANTERIOR",
-             "QUANTIDADE_DESMENTIDA_DEPOIS", "CONVERSAO_PARCIAL_DESFEITA", "REAPRESENTACAO_ANTIGA_NAO_CONDENA", "CLASSES_DAS_VERSOES_DO_RAD", "CLASSES_DO_CAPITAL_EMITIDO")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
+             "QUANTIDADE_DESMENTIDA_DEPOIS", "CONVERSAO_PARCIAL_DESFEITA", "REAPRESENTACAO_ANTIGA_NAO_CONDENA", "COMPANHIA_PELO_INDICE", "BALANCO_LIQUIDO_DA_TESOURARIA", "CLASSES_DAS_VERSOES_DO_RAD", "CLASSES_DO_CAPITAL_EMITIDO")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
 
 
 def eventos_da_quantidade(comp):

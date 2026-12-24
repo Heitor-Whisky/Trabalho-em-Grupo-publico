@@ -830,6 +830,18 @@ def _itr_completo(E):
     return _RAD_CACHE["itr"]
 
 
+def _documentos_curados():
+    """marketdata: {(company_id, doc_id)} das leituras e dos descartes curados das emitidas (o descarte só da tesouraria não diz nada do quadro de capital)."""
+    import csv as _csv
+    import comum as _cm_cur
+    out = set()
+    for arq in (_cm_cur.LEITURAS_CURADAS, _cm_cur.DESCARTES_CURADOS):
+        if arq is not None:
+            with open(arq, encoding="utf-8-sig", newline="") as f:
+                out |= {(r["company_id"], r["doc_id"]) for r in _csv.DictReader(f) if "emitidas" in (r.get("campos") or "emitidas").split(";")}
+    return out
+
+
 def _distribuicao_confirmada(itr_docs):
     """marketdata (prova _r27a do PR 128 e revisão, chave DISTRIBUICAO_NO_RAD): a versão do FRE do RAD cujo total do quadro 17.1 difere do total implícito na
     distribuição de capital do próprio FRE (|ln| > 2) só sai quando um balanço da companhia confirma a distribuição. Os balanços são o ITR/DFP mais próximo
@@ -878,10 +890,16 @@ def _distribuicao_confirmada(itr_docs):
             if d_ or q_:
                 return d_, q_
         return False, False
-    sai, fica = set(), []
+    sai, fica, curados = set(), [], _documentos_curados()
     for c_ in cand:
         cid, en = c_["company_id"], c_["entrega"]
         tq = c_["Quantidade_Total_Acoes"]
+        # ensaio dos balanços de antes de 2020 (PR 152): o quadro com leitura ou descarte curado das emitidas já foi lido no documento, e a curadoria decide; julgado pela
+        # quantidade crua, o FRE inteiro saía (014524 FRE 69050: o quadro traz só a emissão, corrigida de 9.193.408 para 118.497.924)
+        if (cid, str(c_["ID_Documento"])) in curados:
+            c_["causa_mantido"] = "leitura ou descarte curado"
+            fica.append(c_)
+            continue
         if any(abs(tq - t_) <= max(1000.0, 0.002 * tq) and ap_ <= en for t_, ap_ in exp173.get((cid, str(c_["ID_Documento"]), int(c_["Versao"])), [])):
             c_["causa_mantido"] = "quadro já depois de evento do próprio 17.3"
             fica.append(c_)
@@ -1141,6 +1159,17 @@ def _capital_de_xml(blobs):
     return out
 
 
+def _companhia_pelo_indice(codigo_xml, doc_id, indice):
+    """marketdata (chave COMPANHIA_PELO_INDICE): a companhia do índice da CVM, quando o código do XML é o CD_CVM com que o índice registra aquele documento (o registro da
+    época); um código do XML que não é nem o da companhia nem esse para a rodada. O código provisório de seis dígitos (90212-3) aparece também sem o dígito final."""
+    x, (cid, cd) = int(codigo_xml), indice.get(doc_id, (None, None))
+    if cid is None or f"BR_CVM_{x:06d}" == cid:
+        return cid
+    if x == cd or (cd >= 900000 and x == cd // 10):
+        return cid
+    raise SystemExit(f"documento {doc_id}: o XML traz o código CVM {x:06d} e o índice da CVM, {cd:06d} ({cid})")
+
+
 def itr_dfp_arquivados(E, ja, ja_ref=None):
     """T2.1 (v2.11): ITR/DFP arquivados no acervo que os dados abertos da CVM não trazem.
     v2.12 (PLANO_V2_12.md, A3/Q1): (a) deduplicação por IDENTIDADE documental — ja = conjunto de ID_DOC (cada versão é um documento; os dados abertos guardam só a última
@@ -1150,10 +1179,13 @@ def itr_dfp_arquivados(E, ja, ja_ref=None):
     from comum import FONTES as _F
     iv = E.ler_v2("indice_versoes_cvm").select("ID_DOC", "DT_RECEB", "versao")
     ivd = {r["ID_DOC"]: (r["DT_RECEB"], r["versao"]) for r in iv.iter_rows(named=True)}
+    cid_idx = None                                      # marketdata: ver _companhia_pelo_indice
+    if __import__("comum").COMPANHIA_PELO_INDICE:
+        cid_idx = {d_: (c_, int(k_)) for d_, c_, k_ in E.ler_v2("indice_versoes_cvm").select("ID_DOC", "company_id", "CD_CVM").iter_rows()}
     linhas, reg, vistos = [], [], set()
     fontes_docs = []
-    _extra = __import__("comum").DOCUMENTOS_EXTRA      # fase E (E5u): pasta própria de ITR/DFP baixados do RAD (chave "documentos_extra"), lida como os zips arquivados
-    for p in sorted(_F.glob("recuperacoes_*/**/docs/*.zip")) + (sorted(_extra.glob("docs/*.zip")) if _extra is not None else []):
+    _extra = __import__("comum").DOCUMENTOS_EXTRA      # fase E (E5u): pastas próprias de ITR/DFP baixados do RAD (chave "documentos_extra"), lidas como os zips arquivados
+    for p in sorted(_F.glob("recuperacoes_*/**/docs/*.zip")) + [p for e_ in _extra for p in sorted(e_.glob("docs/*.zip"))]:
         m = _re.match(r"^([A-Z0-9]+)_(\d{4}-\d{2}-\d{2})_(ITR|DFP)_(\d+)\.zip$", p.name)
         if m:
             fontes_docs.append((p, m.group(4), m.group(3), m.group(2)))
@@ -1187,6 +1219,7 @@ def itr_dfp_arquivados(E, ja, ja_ref=None):
         vistos.add(doc_id)
         x = _xml_capital(E, p)
         cid = f"BR_CVM_{int(x['codigo_cvm']):06d}" if x["codigo_cvm"] else None
+        cid = (_companhia_pelo_indice(x["codigo_cvm"], doc_id, cid_idx) or cid) if cid and cid_idx else cid
         dr = __import__("datetime").date.fromisoformat(x["data_ref"]) if x["data_ref"] else None
         pub_idx, ver = ivd.get(doc_id, (None, None))
         pub = pub_idx or __import__("datetime").date.fromisoformat(data_nome)
@@ -1194,7 +1227,7 @@ def itr_dfp_arquivados(E, ja, ja_ref=None):
         base = {"arquivo": (str(p.relative_to(_F)) if p.is_relative_to(_F) else p.as_posix()).replace("\\", "/"), "origem_arquivo": (next((f"coleta_enet_{v_}" for v_ in ("v220", "v219", "v213") if f"recuperacoes_{v_}" in str(p)), "coleta_enet_v212") if p.is_dir() else "zip_arquivado"), "company_id": cid, "tipo_doc": tipo, "doc_id": doc_id, "data_ref": dr, "data_pub": pub,
                 "data_pub_fonte": "indice_versoes_cvm" if pub_idx else "nome_do_arquivo", "escala_declarada": x["escala_declarada"],
                 "on_xml": x.get("QuantidadeAcaoOrdinariaCapitalIntegralizado"), "pn_xml": x.get("QuantidadeAcaoPreferencialCapitalIntegralizado"),
-                "on_tes_xml": x.get("QuantidadeAcaoOrdinariaTesouraria"), "pn_tes_xml": x.get("QuantidadeAcaoPreferencialTesouraria")}
+                "on_tes_xml": x.get("QuantidadeAcaoOrdinariaTesouraria"), "pn_tes_xml": x.get("QuantidadeAcaoPreferencialTesouraria")} | ({} if cid_idx is None else {"codigo_cvm_xml": x["codigo_cvm"]})
         if cid is None or dr is None or base["on_xml"] is None:
             reg.append({**base, "decisao": "nao_usado_xml_sem_composicao"})
             continue
@@ -1302,6 +1335,44 @@ def corrigir_leituras(df, lc, feitas):
     return df.with_columns(pl.Series("emitidas", q, dtype=df.schema["emitidas"]))
 
 
+def tesouraria_fre_curada(E):
+    """marketdata (chave "tesouraria_fre_curada"): a movimentação da tesouraria do FRE traz numa linha só, a das ON, a soma das ON e das PN, e o quadro dos valores
+    mantidos do mesmo documento traz cada espécie: {(company_id, doc_id, data_ref): (ON lida, ON certa, PN certa)}. Data sem a divisão no documento: certas None."""
+    from comum import TESOURARIA_FRE_CURADA as _TC
+    if _TC is None:
+        return {}
+    n = lambda v: float(v) if v else None
+    return {(r["company_id"], r["doc_id"], r["data_ref"]): (float(r["on_lida"]), n(r["on_certa"]), n(r["pn_certa"])) for r in E.ler_csv(_TC, infer_schema_length=0).iter_rows(named=True)}
+
+
+def dividir_tesouraria_fre(df, tc):
+    """Troca em df (posições de tesouraria do FRE por espécie) a linha das ON que soma as duas espécies por uma linha de cada espécie; a data cuja divisão o documento não
+    traz sai. A ON lida tem de ser a do arquivo e a PN não pode ter linha positiva própria. Interrompem a rodada a posição dividida que falte nos documentos e o documento
+    fora do arquivo que traga a mesma soma, na mesma data da mesma companhia, só nas ON."""
+    if not tc:
+        return df
+    linhas, feitas = [], set()
+    pn_ = {(r["company_id"], str(r["doc_id"]), str(r["data_ref"])) for r in df.iter_rows(named=True) if r["especie"] == "PN" and (r["tesouraria"] or 0) > 0}
+    for r in df.iter_rows(named=True):
+        k = (r["company_id"], str(r["doc_id"]), str(r["data_ref"]))
+        if k not in tc:
+            linhas.append(r)
+            continue
+        lida, on, pn = tc[k]
+        if k in pn_ or (r["especie"] == "ON" and r["tesouraria"] != lida):
+            raise SystemExit(f"tesouraria_fre_curada: {k} já não traz {lida:.0f} só nas ON; a rodada para.")
+        if r["especie"] == "ON":
+            feitas.add(k)
+            if on is not None:
+                linhas += [{**r, "tesouraria": on}, {**r, "especie": "PN", "tesouraria": pn}]
+    if sobra := sorted(k for k, v in tc.items() if v[1] is not None and k not in feitas):
+        raise SystemExit(f"tesouraria_fre_curada: posição sem a leitura correspondente nos documentos: {sobra}")
+    somas = {(c, ref, v[0]) for (c, _d, ref), v in tc.items()}
+    if fora := sorted({(r["company_id"], str(r["doc_id"]), str(r["data_ref"])) for r in linhas if r["especie"] == "ON" and (r["company_id"], str(r["data_ref"]), r["tesouraria"]) in somas} - pn_):
+        raise SystemExit(f"tesouraria_fre_curada: documento fora do arquivo com a mesma soma só nas ON: {fora}")
+    return pl.DataFrame(linhas, schema=df.schema)
+
+
 def eventos_especie(E):
     led = E.ler_dado("eventos_ledger")
     comp = _cm_b2.eventos_da_quantidade(E.ler_dado("eventos_composicao")).with_columns(pl.when(pl.col("classe") == "ON").then(pl.lit("ON")).otherwise(pl.lit("PN")).alias("especie"))
@@ -1340,6 +1411,52 @@ def escala(itr, fre, ev):
                        (pl.col("milhares_contemp").is_not_null() & pl.col("milhares_retro").is_not_null() & (pl.col("milhares_contemp") != pl.col("milhares_retro"))).alias("escala_decisoes_divergem"))
     m = pl.when(pl.col("escala_corrigida_x1000")).then(1000.0).otherwise(1.0)
     return a.with_columns(pl.col("emitidas") * m, pl.col("tesouraria") * m).drop("_i", "_cum_a", "milhares_retro", "milhares_contemp", "pub_fre_retro").select(itr.columns + ["escala_corrigida_x1000", "escala_evidencia", "escala_decisoes_divergem"])
+
+
+_LIQUIDOS = []                       # registro dos balanços corrigidos por somar_tesouraria_do_liquido, na cadeia principal (acoes_docs_balanco_liquido)
+
+
+def somar_tesouraria_do_liquido(itr, fre, ev):
+    """marketdata (chave BALANCO_LIQUIDO_DA_TESOURARIA): há companhia que escreve no quadro do ITR/DFP, no lugar das ações emitidas, só as em circulação, e na linha
+    de baixo a tesouraria; descontada de novo, a tesouraria sai duas vezes. O último FRE da mesma companhia e espécie, já entregue na data do balanço, diz qual é o
+    caso: quando as emitidas do balanço mais a tesouraria dele dão as emitidas do FRE (até uma unidade da escala do documento), o quadro é líquido e vale a soma. Fica
+    como está o balanço com tesouraria de até duas unidades da escala (indistinguível do arredondamento), com evento de ações entre as duas datas, com FRE a mais de
+    JANELA_IMPOSSIVEL dias, ou cuja tesouraria seja a metade da do balanço anterior (até duas unidades): a companhia cancelou metade da tesouraria, as emitidas já caíram e a
+    sobra é que coincide com a queda (revisão do PR 152, M1; 008087 03/2014), a não ser que o anterior também seja líquido. O anterior é o último com posição mais antiga e já entregue; se repete as mesmas emitidas e a
+    mesma tesouraria, vale o que vem antes dele. Sem balanço anterior, a soma vale, e tesouraria_anterior fica vazia no registro."""
+    fr, evs = {}, {}
+    ref_ = pl.coalesce("ref_base_fre", "data_ref") if "ref_base_fre" in fre.columns else pl.col("data_ref")
+    for c, e, p, d, v, q, r in fre.filter(pl.col("emitidas") > 0).select("company_id", "especie", "data_pub", pl.col("doc_id").cast(pl.String), "versao", "emitidas", ref_.alias("_r")).iter_rows():
+        fr.setdefault((c, e), []).append((p, d, v, q, r))
+    for l_ in fr.values():
+        l_.sort(key=lambda x: (x[0], x[2], x[1]))
+    for c, e, d in ev.select("company_id", "especie", "data_ex").iter_rows():
+        evs.setdefault((c, e), []).append(d)
+    bal = {}
+    for c, e, d, p, v, q_, t_ in itr.filter(pl.col("tipo_doc").is_in(["ITR", "DFP"])).select("company_id", "especie", "data_ref", "data_pub", "versao", "emitidas", "tesouraria").iter_rows():
+        bal.setdefault((c, e), []).append((d, p, v, q_, t_))
+    for l_ in bal.values():
+        l_.sort(key=lambda x: x[:3], reverse=True)
+    q = itr["emitidas"].to_list()
+    for i, r in enumerate(itr.select("company_id", "especie", "tipo_doc", pl.col("doc_id").cast(pl.String), "versao", "data_ref", "data_pub", "emitidas", "tesouraria").iter_rows(named=True)):
+        e_, t_, k = r["emitidas"], r["tesouraria"], (r["company_id"], r["especie"])
+        if r["tipo_doc"] not in ("ITR", "DFP") or not e_ or not t_ or e_ < 0 or t_ < 0 or k not in fr:
+            continue
+        u = 1000.0 if e_ % 1000 == 0 and t_ % 1000 == 0 else 1.0
+        antes = [x for x in fr[k] if x[0] <= r["data_pub"]]
+        if t_ <= 2 * u or not antes:
+            continue
+        p, doc, _v, qf, rf = antes[-1]
+        e0, t0 = next(((x[3], x[4]) for x in bal[k] if x[0] < r["data_ref"] and x[1] <= r["data_pub"] and x[4] is not None and x[3] and (abs(x[3] - e_) > u or abs(x[4] - t_) > u)), (None, None))
+        lo, hi = sorted((rf or p, r["data_ref"]))
+        if (abs(e_ + t_ - qf) > u or abs((r["data_ref"] - (rf or p)).days) > JANELA_IMPOSSIVEL or any(lo < d <= hi for d in evs.get(k, ()))
+                or (t0 is not None and abs(t0 - 2 * t_) <= 2 * u and abs(e0 + t0 - qf) > u)):
+            continue
+        q[i] = e_ + t_
+        if _CORTE_ATUAL is None:
+            _LIQUIDOS.append({**{c_: r[c_] for c_ in ("company_id", "especie", "tipo_doc", "doc_id", "versao", "data_ref", "data_pub")}, "emitidas_no_balanco": e_, "tesouraria": t_,
+                              "emitidas": e_ + t_, "tesouraria_anterior": t0, "fre_doc_id": doc, "fre_data_pub": p, "fre_emitidas": qf})
+    return itr.with_columns(pl.Series("emitidas", q, dtype=itr.schema["emitidas"]))
 
 
 def casos_escala(E, reg_arq, itr):
@@ -2838,6 +2955,8 @@ def cadeia(itr, fre, ev, led, reg_arq, qc, com_pn, itr_arb=None, desc_doc=None):
                                pl.when(sem).then(pl.lit("escala_declarada_no_documento")).otherwise(pl.col("escala_evidencia")).alias("escala_evidencia"))
     if itr_arb is not None:
         itr = itr_arb
+    if _cm_b2.BALANCO_LIQUIDO_DA_TESOURARIA:
+        itr = somar_tesouraria_do_liquido(itr, fre, ev)
     qc_ = qc.cast({k: itr.schema[k] for k in qc.columns}).with_columns(pl.lit(False).alias("escala_corrigida_x1000"), pl.lit("n.a. (documento em unidades)").alias("escala_evidencia"),
                                                                    pl.lit(False).alias("escala_decisoes_divergem"))
     itr = pl.concat([itr, qc_.select(itr.columns)], how="vertical_relaxed")
@@ -3128,6 +3247,10 @@ def main():
                 global _DES_PRINCIPAL
                 _DES_PRINCIPAL = (pl.DataFrame([{k: r_[k] for k in ("company_id", "tipo_doc", "doc_id", "versao")} for r_ in _DESMENTIDOS_D225]).unique()
                                   if _DESMENTIDOS_D225 else pl.DataFrame(schema={"company_id": pl.String, "tipo_doc": pl.String, "doc_id": pl.String, "versao": pl.Int64}))
+        if _cm.BALANCO_LIQUIDO_DA_TESOURARIA:                            # marketdata: balanços com as emitidas já sem a tesouraria
+            E.gravar(pl.DataFrame(_LIQUIDOS, infer_schema_length=None).sort("company_id", "doc_id", "versao", "especie") if _LIQUIDOS
+                     else pl.DataFrame(schema={"company_id": pl.String, "doc_id": pl.String, "especie": pl.String}), "acoes_docs_balanco_liquido")
+            print("balanços com as emitidas líquidas da tesouraria:", len(_LIQUIDOS), "linhas de documento e espécie")
         if _cm.VERSOES_RAD:
             E.gravar(_versoes_rad(E)[2], "acoes_docs_versoes_rad")
         if _cm.DISTRIBUICAO_NO_RAD:                                     # revisão do PR 128 (M1): versões do RAD tiradas pela distribuição, com a prova
@@ -3163,6 +3286,7 @@ def main():
         E.gravar(ipe, "ipe_divulgacoes_capital")
         print("índice do FRE:", ix_fre.height, "entregas;", ix_fre.select(pl.struct("company_id", "dt_refer").n_unique()).item(), "referências | IPE sobre capital:", ipe.height, "documentos")
         tes_fre, tes_cls = tesouraria_fre(E)
+        tes_fre = dividir_tesouraria_fre(tes_fre, tesouraria_fre_curada(E))
         prim_fre = ix_fre.select("company_id", "doc_id", "pub_primeira_fre", "dt_refer").unique(["company_id", "doc_id"])
         tes_fre = tes_fre.join(prim_fre, on=["company_id", "doc_id"], how="left")
         if _cm.TESOURARIA_POSICAO_MAIS_RECENTE:          # fase E, E5h: versão do RAD fora do índice dos dados abertos vale desde a própria entrega
