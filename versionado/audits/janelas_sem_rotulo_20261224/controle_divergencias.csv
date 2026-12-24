@@ -1,0 +1,7 @@
+company_id,formation_date,coluna,na_v17,pela_regra
+BR_CVM_011312,2012-06-30,restituicao_capital_na_janela,false,true
+BR_CVM_015636,2019-09-30,marca_x_sem_fator_na_janela,true,false
+BR_CVM_021091,2021-09-30,marca_x_sem_fator_na_janela,true,false
+BR_CVM_022187,2013-12-31,situacao_especial_na_janela,false,true
+BR_CVM_022187,2013-12-31,bdi58_na_janela,false,true
+BR_CVM_023140,2014-06-30,restituicao_capital_na_janela,false,true

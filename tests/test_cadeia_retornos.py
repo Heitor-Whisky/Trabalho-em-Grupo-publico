@@ -34,7 +34,7 @@ def approved_world(tmp_path_factory):
         mundo.montar(root, capitalizacao=True, retornos=True)
         mundo.capitalization(root / CAP, CHANGE, against=root / OLD_CAP)
         mundo.b3_series(root / "data/research/mercado/precos.parquet", root / NEW / "series_b3.parquet", cash={(B, "2021-08-10"): .12, (C, "2022-02-10"): .2},
-                        breaks={(C, "2022-02-15")})
+                        breaks={(C, "2022-02-15")}, special=(mundo.UNLISTED[0], "2022-02"))
         mundo.exit_registry(root / NEW / "registro.csv")
         mundo.installments(root / NEW / "parcelas.csv")
         raw = json.loads((root / CONFIG).read_text("utf8"))
@@ -100,14 +100,51 @@ def test_a_janela_que_passa_a_b3_ganha_o_rotulo_novo(world):
     base = {n: pl.read_parquet(p / "resultado/base_principal.parquet").with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10))
             for n, p in (("antes", retornos.origin(world)["base"]), ("depois", retornos.base_folder(world)))}
     labels = lambda f, *k: {(r[0], r[1]): r[2:] for r in f.select(*comum.KEY, "return_cross_check", "janela_com_alerta", "provento_repetido_estado").rows()}
-    assert set(labels(base["antes"]).values()) == {("divergencia_1_5pp", True, "nao_se_aplica")}
+    old = labels(base["antes"])
+    assert old.pop(mundo.UNLISTED) == (None, False, None)  # sem linha na tabela: nada foi conferido, e a base dizia sem alerta
+    assert set(old.values()) == {("divergencia_1_5pp", True, "nao_se_aplica")}
     after = labels(base["depois"])
     assert after.pop(KEPT) == ("divergencia_1_5pp", True, "nao_se_aplica")  # a que ficou no Yahoo não muda
     assert after.pop(MOVED[1]) == ("saida_opa_dinheiro", False, "nao_se_aplica")  # não tinha retorno, nem linha nos alertas
+    assert after.pop(mundo.UNLISTED) == ("corrigido_para_b3", True, "nao_testado")  # ganha linha, e com ela o alerta da recuperação judicial
     before = {(r[0], r[1]): r[2:] for r in pl.read_csv(world.O / "retornos/rotulos_novos.csv", infer_schema_length=0).rows()}
     assert before[MOVED[1]] == (None, "saida_opa_dinheiro") and before[MOVED[0]] == ("divergencia_1_5pp", "corrigido_para_b3")
+    assert before[mundo.UNLISTED] == (None, "corrigido_para_b3")
     assert set(after.values()) == {("corrigido_para_b3", False, "nao_testado")}
-    assert json.loads((world.O / "retornos/formacao.json").read_text("utf8"))["janelas_com_rotulo_novo"] > 50
+    receipt = json.loads((world.O / "retornos/formacao.json").read_text("utf8"))
+    assert receipt["janelas_com_rotulo_novo"] > 50 and receipt["janelas_que_ganharam_linha"] == {"corrigido_para_b3": 1, "saida_opa_dinheiro": 1}
+    returns = pl.read_parquet(retornos.folder(world) / "formacao/B/resultado/retornos_formacao.parquet").filter((pl.col("horizon_months") == 3) & pl.col("return_yahoo_adj").is_not_null())
+    assert sum(receipt["janelas_por_rotulo"].values()) >= returns.height
+
+
+def test_toda_janela_com_retorno_ganha_linha_nos_alertas_pela_regra_das_outras(tmp_path):
+    entry, middle, leave = date(2021, 7, 1), date(2021, 8, 10), date(2021, 10, 1)
+    symbols = {"A": "AAAA3.B3", "B": "BBBB3.SA", "C": "CCCC3.SA", "D": "DDDD3.SA", "E": "EEEE3.B3", "F": "FFFF3.SA", "G": "GGGG3.SA"}
+    bars = [dict(provider_symbol=s.replace(".SA", ".B3"), date=d, adjusted_close=p, adjustment_segment=int(c == "B" and d > entry), events="REST CAP DIN" if c == "C" and d == middle else "",
+                 ex_marks="", distribution_changed=False, ratio_event=False, cash_event=False, break_reason="spinoff_or_subscription" if c == "B" and d == middle else None,
+                 bdi_code="08" if c == "A" and d == middle else "02")
+            for c, s in symbols.items() for d, p in ((entry, 10.0), (middle, 10.5), (leave, 11.0))]
+    path = tmp_path / "series.parquet"
+    pl.DataFrame(bars, schema_overrides={"break_reason": pl.String}).write_parquet(path)
+    day = date(2021, 6, 30)
+    returns = pl.DataFrame([dict(company_id=c, formation_date=day, horizon_months=3, provider_symbol=s, entry=entry, exit=leave, return_yahoo_adj=None if c == "G" else 0.1)
+                            for c, s in symbols.items()], schema_overrides={"return_yahoo_adj": pl.Float64})
+    corrections = pl.DataFrame({"company_id": ["D", "E", "G"], "formation_date": [day] * 3, "correction_type": ["b3_series", "b3_series", "suspend"]})
+    alerts = pl.DataFrame({"company_id": ["F"], "formation_date": [day], "return_cross_check": ["yahoo_confirmado"], "situacao_especial_na_janela": [False],
+                           "restituicao_capital_na_janela": [False], "dias": [3], "por_decisao": [True]})
+    assert retornos.unlabeled(alerts, returns)["company_id"].to_list() == list("ABCDE")
+    out, added = retornos.complete_alerts(alerts, returns, corrections, [path])
+    assert out.schema == alerts.schema and out.head(1).equals(alerts) and retornos.unlabeled(out, returns).is_empty()
+    assert dict(added.select("company_id", "return_cross_check").iter_rows()) == {
+        "A": "somente_b3", "B": "sem_comparacao_b3_quebra", "C": "concordante", "D": "corrigido_para_b3", "E": "somente_b3"}  # a suspensa G fica sem linha
+    assert added.filter(pl.col("situacao_especial_na_janela"))["company_id"].to_list() == ["A"]
+    assert added.filter(pl.col("restituicao_capital_na_janela"))["company_id"].to_list() == ["C"]
+    assert not added["por_decisao"].any() and added["dias"].null_count() == 5
+    with pytest.raises(SystemExit, match="sem rótulo previsto"):
+        retornos.complete_alerts(alerts, returns, corrections.with_columns(pl.lit("nova").alias("correction_type")), [path])
+    pl.read_parquet(path).drop("bdi_code").write_parquet(path)
+    with pytest.raises(SystemExit, match="bdi_code"):
+        retornos.complete_alerts(alerts, returns, corrections, [path])
 
 
 def test_o_rotulo_novo_sai_do_tipo_da_correcao():
@@ -116,9 +153,8 @@ def test_o_rotulo_novo_sai_do_tipo_da_correcao():
     delta = pl.DataFrame({"company_id": list("ABCEFG"), "formation_date": [date(2021, 6, 30)] * 6,
                           "correction_type": ["b3_series", "b3_series", "suspend", "opa_cash_exit", "b3_series", "suspend"]})
     out, moved = retornos.relabel_alerts(alerts, delta)
-    assert out["return_cross_check"].to_list() == ["corrigido_para_b3", "somente_b3", "concordante", "divergencia_1_5pp", "saida_opa_dinheiro", "corrigido_para_b3"]
-    assert out.schema == alerts.schema and moved["company_id"].to_list() == ["A", "E", "F"] and moved["rotulo_anterior"].to_list() == ["concordante", None, None]
-    assert out.row(5) == ("F", date(2021, 6, 30), "corrigido_para_b3", False, None)  # a corrigida sem linha ganha uma; a suspensa G, não
+    assert out["return_cross_check"].to_list() == ["corrigido_para_b3", "somente_b3", "concordante", "divergencia_1_5pp", "saida_opa_dinheiro"]
+    assert out.schema == alerts.schema and moved["company_id"].to_list() == ["A", "E"] and moved["rotulo_anterior"].to_list() == ["concordante", None]
     # o teste do provento repetido valia para a série da B3: a que era do Yahoo passa a não testada
     assert retornos.untested(alerts.select("company_id", "formation_date"), moved)["company_id"].to_list() == list("BCDE")
 

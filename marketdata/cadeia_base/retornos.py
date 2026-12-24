@@ -21,7 +21,7 @@ que a tabela ``parcelas`` manda somar (cartão de 23/12/2026): a série montada 
 2. ``formation`` (o motor), A e B.
 3. ``conferir-formacao-retornos``: as colunas do retorno só mudam nas janelas corrigidas, e com o valor da correção; momento e betas, só em formação
    posterior da companhia, ou de quem a sucede, a uma janela cuja correção chega aos sinais (``signal_windows``); todo o resto é igual. Aprovada, grava a
-   marca, os alertas de janela com o rótulo novo (``relabel_alerts``) e a configuração da base.
+   marca, os alertas de janela com o rótulo novo (``relabel_alerts``) e uma linha para toda janela com retorno (``complete_alerts``), e a configuração da base.
 4. ``prepare-estimation`` (o motor).
 5. ``conferir-retornos``: contra a base de que o passo partiu, uma linha só entra na amostra ou sai dela se a janela dela foi corrigida e só por passo de
    retorno; uma célula só muda se a célula da formação de que ela vem mudou; a winsorização é recalculada pelos limites gravados, e um limite só muda em
@@ -288,19 +288,60 @@ def remark(marks: pl.DataFrame, kept: pl.DataFrame, corrected: pl.DataFrame) -> 
     return out, pl.concat([gone, came])
 
 
+def alert_bars(paths, symbols) -> pl.DataFrame:
+    """As barras das séries da B3 que o rótulo da segunda fonte e os alertas da janela leem (``return_crosscheck.classify``)."""
+    from marketdata.services.return_crosscheck import BAR_COLUMNS
+
+    need = [*BAR_COLUMNS, "bdi_code"]
+    for path in paths:
+        if missing := sorted(set(need) - set(pl.read_parquet_schema(path))):
+            raise SystemExit(f"série da B3 sem {missing}, que os alertas da janela leem: {path}")
+    return pl.concat([pl.scan_parquet(p).select(need).filter(pl.col("provider_symbol").is_in(sorted(symbols))).collect() for p in paths])
+
+
+def complete_alerts(alerts: pl.DataFrame, returns: pl.DataFrame, corrections: pl.DataFrame, paths) -> tuple:
+    """(alertas com uma linha para cada janela com retorno, as linhas acrescentadas). A tabela da base anterior só tem as janelas da amostra dela: a que faltava
+    ficava sem rótulo da segunda fonte e, na junção, sem alerta nenhum, como se tivesse sido conferida. A linha nova sai da regra das outras
+    (``return_crosscheck.classify``), com a série canônica do papel no lugar dos pregões da COTAHIST. ``corrections``: toda correção que a formação leu."""
+    from marketdata.services.return_crosscheck import LABEL, classify, windows
+    from marketdata.utils.identifiers import b3_symbol_expr
+
+    dated = lambda f: _keyed(f).with_columns(pl.col("formation_date").str.to_date())
+    fresh = windows(dated(returns), dated(corrections)).join(dated(alerts), on=KEY, how="anti").sort(KEY)
+    loose = fresh.filter(pl.col("correction_type").is_not_null() & ~pl.col("correction_type").is_in(list(LABEL)))
+    if loose.height:
+        raise SystemExit(f"janela com retorno e correção sem rótulo previsto: {loose.select(*KEY, 'correction_type').head(5).rows()}")
+    fresh = fresh.with_columns(pl.coalesce(b3_symbol_expr(), "provider_symbol").alias("_b3"))
+    bars = alert_bars(paths, fresh["_b3"].unique().to_list())
+    # os pregões são os da série do papel, que já emenda os códigos antigos: a linhagem de códigos não se aplica
+    names = fresh.select(*KEY, pl.col("_b3").alias("ticker"), pl.lit(None, pl.String).alias("predecessor_ticker"))
+    days = bars.select(pl.col("provider_symbol").alias("ticker"), pl.col("date").cast(pl.String), "bdi_code")
+    only_b3 = fresh.filter(pl.col("provider_symbol").str.ends_with(".B3") & (pl.col("correction_type") == "b3_series")).select(*KEY, pl.lit("somente_b3").alias("_so"))
+    rows = classify(fresh.drop("_b3"), names, bars, days).join(only_b3, on=KEY, how="left", maintain_order="left")
+    rows = rows.with_columns(pl.coalesce("_so", "return_cross_check").alias("return_cross_check")).drop("_so")
+    # uma coluna da tabela que a regra não calcula vem de decisão por janela: a janela nova não tem nenhuma
+    extra = [pl.lit(False if t == pl.Boolean else None, t).alias(n) for n, t in alerts.schema.items() if n not in rows.columns]
+    rows = rows.with_columns(extra).select(alerts.columns)
+    if alerts.schema["formation_date"] == pl.String:
+        rows = rows.with_columns(pl.col("formation_date").cast(pl.String))
+    return pl.concat([alerts, rows.cast(dict(alerts.schema))]), rows
+
+
+def unlabeled(alerts: pl.DataFrame, returns: pl.DataFrame) -> pl.DataFrame:
+    """As janelas (KEY) com retorno sem rótulo da segunda fonte."""
+    r = returns.filter(pl.col("horizon_months") == 3) if "horizon_months" in returns.columns else returns
+    named = _keyed(alerts).filter(pl.col("return_cross_check").is_not_null())
+    return _keyed(r).filter(pl.col("return_yahoo_adj").is_not_null()).select(KEY).join(named, on=KEY, how="anti").sort(KEY)
+
+
 def relabel_alerts(alerts: pl.DataFrame, delta: pl.DataFrame) -> tuple:
     """(alertas com o rótulo da segunda fonte (``return_cross_check``) da correção nova, as linhas em que ele mudou, com o rótulo de antes e o novo). A tabela
-    vem da base de origem e descreve o retorno que a janela tinha: sem isto, a que passou à B3 seguiria como divergência aberta. A janela corrigida que não tem
-    linha na tabela ganha uma, sem outro alerta. A suspensa fica sem retorno e sem rótulo novo, e a que só tem a B3 segue ``somente_b3`` ao ser refeita."""
+    vem da base de origem e descreve o retorno que a janela tinha: sem isto, a que passou à B3 seguiria como divergência aberta. A suspensa fica sem retorno e
+    sem rótulo novo, e a que só tem a B3 segue ``somente_b3`` ao ser refeita. A janela sem linha na tabela é de ``complete_alerts``."""
     from marketdata.services.return_crosscheck import LABEL
 
     label = pl.col("correction_type").replace_strict(LABEL, default=None, return_dtype=pl.String)
     new = _keyed(delta).select(*KEY, label.alias("_novo")).filter(pl.col("_novo").is_not_null())
-    missing = _keyed(delta).join(new, on=KEY, how="semi").join(_keyed(alerts), on=KEY, how="anti")
-    added = missing.select(KEY).with_columns([pl.lit(False if t == pl.Boolean else None, t).alias(n) for n, t in alerts.schema.items() if n not in KEY])
-    if alerts.schema["formation_date"] != pl.String:
-        added = added.with_columns(pl.col("formation_date").str.to_date().cast(alerts.schema["formation_date"]))
-    alerts = pl.concat([alerts, added.select(alerts.columns)])
     keyed = _keyed(alerts).join(new, on=KEY, how="left", maintain_order="left")
     only_b3 = (pl.col("return_cross_check") == "somente_b3").fill_null(False) & (pl.col("_novo") == LABEL["b3_series"])
     keyed = keyed.with_columns(pl.when(only_b3).then(None).otherwise(pl.col("_novo")).alias("_novo"))
@@ -614,10 +655,18 @@ def conferir_formacao(c) -> dict:
     kept = _keyed(pl.read_parquet(formation / "janelas_no_yahoo.parquet")).select(KEY)
     marks, remarked = remark(pl.read_csv(source["camadas"] / "marcas.csv", infer_schema_length=0), kept, _keyed(delta).select(KEY))
     cfg = read_json(source["base"] / "base.json")
-    labels, relabeled = {}, None
+    labels, relabeled, counts = {}, None, {}
     if "window_alerts" in cfg["inputs"]:
         path = Path(cfg["inputs"]["window_alerts"])
-        table, relabeled = relabel_alerts(pl.read_csv(path) if path.suffix.lower() == ".csv" else pl.read_parquet(path), delta)
+        returns = pl.read_parquet(formation / "resultado" / FORMATION_FILES["returns"])
+        table, added = complete_alerts(pl.read_csv(path) if path.suffix.lower() == ".csv" else pl.read_parquet(path), returns,
+                                       pl.read_parquet(formation / CORRECTIONS_FILE), ligada(c)["series_b3"])
+        table, relabeled = relabel_alerts(table, delta)
+        if (bare := unlabeled(table, returns)).height:
+            raise SystemExit(f"{bare.height} janelas com retorno seguem sem rótulo da segunda fonte: {bare.head(5).rows()}")
+        relabeled = pl.concat([relabeled, _keyed(added).select(*KEY, pl.lit(None, pl.String).alias("rotulo_anterior"), pl.col("return_cross_check").alias("rotulo"))])
+        tally = lambda f: dict(sorted(f.group_by("return_cross_check").len().iter_rows()))
+        counts = {"janelas_por_rotulo": tally(table.filter(pl.col("return_cross_check").is_not_null())), "janelas_que_ganharam_linha": tally(added)}
         labels["window_alerts"] = (out / "alertas/alertas_janela.parquet", table)
         if "v9_window_alerts" in cfg["inputs"]:
             labels["v9_window_alerts"] = (out / "alertas/janelas_testadas_provento_alertas.parquet", untested(pl.read_parquet(cfg["inputs"]["v9_window_alerts"]), relabeled))
@@ -625,6 +674,8 @@ def conferir_formacao(c) -> dict:
         relabeled.sort(KEY).write_csv(c.O / "retornos/rotulos_novos.csv")
     changed = [runs["B"][1], remarked.with_columns(pl.lit(MARK).alias("coluna"))]
     changed += [relabeled.select(*KEY, pl.lit(n).alias("coluna")) for n in LABEL_COLUMNS] if relabeled is not None else []
+    # a janela que não tinha linha muda também nas outras colunas da tabela de alertas
+    changed += [_keyed(added).select(*KEY, pl.lit(n).alias("coluna")) for n in added.columns if n not in (*KEY, *LABEL_COLUMNS)] if relabeled is not None else []
     pl.concat(changed).sort(*KEY, "coluna").write_csv(cells)
     (out / "camadas").mkdir(parents=True)
     if labels:
@@ -643,7 +694,7 @@ def conferir_formacao(c) -> dict:
         new["inputs"][k] = absolute(c, p)
     new["output"] = absolute(c, target / "resultado")
     write_json(target / "base.json", new)
-    receipt |= {"janelas_no_yahoo": kept.height, "janelas_com_rotulo_novo": relabeled.height if relabeled is not None else 0, "origem": rel(c, source["base"] / "base.json"), "origem_sha256": sha(source["base"] / "base.json"),
+    receipt |= {"janelas_no_yahoo": kept.height, "janelas_com_rotulo_novo": relabeled.height if relabeled is not None else 0, **counts, "origem": rel(c, source["base"] / "base.json"), "origem_sha256": sha(source["base"] / "base.json"),
                 "configuracao_sha256": sha(target / "base.json"), "celulas_mudadas_sha256": sha(cells),
                 "trocados": {k: {"antes": cfg["inputs"][k], "depois": new["inputs"][k], "depois_sha256": sha(new["inputs"][k])} for k in swapped}}
     write_json(c.O / "retornos/formacao.json", receipt)
