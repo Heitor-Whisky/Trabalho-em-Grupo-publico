@@ -1,0 +1,158 @@
+{
+ "descricao": "Textos do dicionário que mudam na Base 4.0. A cadeia copia a configuração da base anterior, e com ela os textos da v17, que passam a descrever errado a base nova. 'acrescenta' são entradas que faltam (vão para a chave dictionary da configuração da base); 'substitui' troca campos de entradas que já existem (chave dictionary_overrides, com os mesmos nomes de campo); 'retira' são entradas de colunas que saíram. Nenhum texto tem contagem: as da base saem só com ela pronta. Nada aplica este arquivo ainda (docs/pesquisa/base_4_0/LEIA_ME.md).",
+ "base": {
+  "acrescenta": {
+   "gross_debt_without_leases": {
+    "definition": "Dívida financeira bruta, de curto e longo prazo, sem o arrendamento identificado dentro dela",
+    "formula": "dívida de curto prazo + dívida de longo prazo − arrendamento identificado nas contas de empréstimos",
+    "unit": "BRL nominal",
+    "limitation": "Numerador de debt_assets_pct desde a Base 4.0. financial_debt_identified segue na base, com o arrendamento que a companhia lança nas contas de empréstimos."
+   },
+   "capitalizacao_viva_corrigida": {
+    "definition": "O valor de mercado da linha veio de uma correção da curadoria posterior à v17",
+    "formula": "",
+    "unit": "booleano",
+    "limitation": "Não exclui. A lista das correções é o log da capitalização da base inteira. As marcas antigas (capitalizacao_corrigida, capitalizacao_v17_corrigida e outras) dizem que correção a linha teve naquela versão e não mudam."
+   },
+   "capitalizacao_prova_posterior": {
+    "definition": "O valor de mercado foi corrigido por um documento entregue depois do mês",
+    "formula": "",
+    "unit": "booleano",
+    "limitation": "Não exclui. O número é o certo para o mês, mas quem investia então não o tinha. Um estudo que só aceite o que se sabia na data filtra por esta marca. A data da prova está em erro_provado_data_prova, na tabela da capitalização."
+   },
+   "retorno_yahoo_sem_serie_b3": {
+    "definition": "O retorno ficou com o Yahoo porque a B3 não fecha a conta da janela, e há sinal de que as duas fontes diferem",
+    "formula": "",
+    "unit": "booleano",
+    "limitation": "Não exclui. Marca a janela com diferença acima de 1 ponto percentual entre as fontes ou com provento acima de 5% do preço. Sem série completa e sem esse sinal, a janela fica no Yahoo sem a marca."
+   },
+   "curadoria_pendente": {
+    "definition": "A linha não existia na v17, e as tabelas de curadoria feitas para a v17 nunca a examinaram",
+    "formula": "",
+    "unit": "booleano",
+    "limitation": "Não exclui. As regras gerais valem também nela."
+   },
+   "ttm_perimetro_misto": {
+    "definition": "Os doze meses juntam dois perímetros ou duas apresentações: o comparativo do documento difere mais de 5% do que a companhia publicou um ano antes",
+    "formula": "",
+    "unit": "booleano",
+    "limitation": "Não exclui. Olha receita, lucro líquido e caixa operacional em março, junho e setembro. Dezembro não é marcado, porque os doze meses são a DFP de um documento só."
+   },
+   "exercicio_nao_civil": {
+    "definition": "O exercício social da companhia não termina em dezembro",
+    "formula": "",
+    "unit": "booleano",
+    "limitation": "Não exclui. Trimestres e doze meses seguem o exercício dos documentos, não o ano civil."
+   },
+   "ttm_quebra_apresentacao": {
+    "definition": "A receita mudou de apresentação dentro dos doze meses",
+    "formula": "",
+    "unit": "booleano",
+    "limitation": "Não exclui. O motor trocou a soma dos trimestres pela rota do acumulado ou deixou a célula vazia, com a causa na linhagem."
+   }
+  },
+  "substitui": {
+   "return_future_pct": {
+    "definition": "Retorno futuro percentual absoluto (não relativo a benchmark), pela série de preço da linha: a da B3 sempre que ela está completa na janela; o Yahoo só onde a B3 não fecha a conta; o documento nas saídas da bolsa, nas sucessões de código e nos direitos de subscrição",
+    "limitation": "Não é retorno total auditado nem garantia de execução. A fonte de cada linha está em entry_price_source_3m, e a correção, em return_correction_type_3m."
+   },
+   "price_source": {
+    "limitation": "yahoo_chart_adjusted_close, b3_cotahist_total_return, documental_reconstruction, documental_code_succession, opa_cash_exit, documental_share_exchange (saída da bolsa por troca de ações) ou last_trade_marked (saída sem valor documentado, no último negócio)."
+   },
+   "entry_price_source_3m": {
+    "limitation": "Mesmos valores de price_source."
+   },
+   "return_source": {
+    "limitation": "Série de retorno total da B3, Yahoo (fechamento ajustado) ou reconstrução documental. Na série da B3, o retorno do dia ex é (preço + provento) / preço anterior."
+   },
+   "return_cross_check": {
+    "limitation": "corrigido_para_b3, concordante (até 1 ponto percentual), divergencia_1_5pp, divergente_inconclusivo, yahoo_confirmado, corrigir_nao_aplicado, corrigido_documental, saida_opa_dinheiro, saida_troca_acoes, saida_ultimo_negocio, sem_comparacao_b3_quebra, somente_b3 ou somente_yahoo. Vazio: a tabela de alertas não tem a linha, e a segunda fonte não foi conferida."
+   },
+   "return_correction_type_3m": {
+    "limitation": "b3_series (série de retorno total da B3), documental, succession_documental ou succession_documental_rights (reconstrução com fonte primária), opa_cash_exit (saída em dinheiro), delisting_exchange (saída por troca de ações, com a parte em dinheiro somada), delisting_last_trade (saída sem valor documentado, no último negócio) ou suspend (janela sem retorno, com a causa)."
+   },
+   "target_date": {
+    "definition": "Fim do trimestre seguinte ao da formação",
+    "limitation": "A v17 dizia entrada mais três meses de calendário. O texto estava errado; as datas não mudaram."
+   },
+   "exit_date": {
+    "definition": "Pregão da saída: o da data-alvo ou o primeiro depois dela; sem negócio nele, a saída recua até 3 pregões, ao último negócio",
+    "limitation": "Com a saída recuada, fica antes de target_date (ver exit_roll_sessions)."
+   },
+   "statement_age_days": {
+    "definition": "Dias entre a referência da demonstração e o sinal; limite de 200",
+    "limitation": "A v17 dizia 365. O limite aplicado sempre foi 200 (maximum_statement_age_days)."
+   },
+   "mom_pct": {
+    "limitation": "Preços da B3 em todo mês em que a série está completa; Yahoo só no resto, e o documento onde ele contradiz a série. Papel selecionado na formação, sem histórico de outro emissor. O modo de cada linha está em mom_adjustment."
+   },
+   "mom_adjustment": {
+    "definition": "Como o momento da linha foi montado",
+    "limitation": "b3_completo (as duas pontas na série da B3), b3_mensal (parte dos meses pela B3), janela_corrigida (fator da janela corrigida), segmentos_encadeados (quebra documentada no meio), evento_fora_do_periodo (a janela corrigida não alcança o momento), restrito ou restrito_classe_irma (momento nulo) ou vazio (Yahoo). b3_completo é a regra, não um ajuste."
+   },
+   "beta_months_replaced": {
+    "definition": "Meses da janela do beta com o retorno da série da B3",
+    "limitation": "Desde a Base 4.0, todo mês em que a série está completa. Na v17, só os meses com diferença acima de 5 pontos percentuais: a contagem não se compara entre as duas."
+   },
+   "sinal_mercado_ajustado": {
+    "definition": "O momento ou o beta da linha foi corrigido, restrito ou encadeado por causa de um evento",
+    "limitation": "Desde a Base 4.0 não conta o mês lido da B3, que passou a ser a regra. Marca menos linhas que na v17 por isso. Cenário sem_sinal_mercado_ajustado."
+   },
+   "ln_me": {
+    "limitation": "Capitalização documental da FF3 2.25, refeita na base inteira: ações em circulação do documento conhecido na data, com as regras de unit, direitos econômicos, classe sem negócio, tesouraria e escala iguais para todas as companhias. Correção provada por documento posterior ao mês leva a marca capitalizacao_prova_posterior."
+   },
+   "bm": {
+    "limitation": "Patrimônio dos controladores (2.03 − 2.03.09 no consolidado; 2.03 do individual em escopo individual), conhecido na formação, sobre o valor de mercado da FF3 2.25, que só cobre a controladora. Nulo com patrimônio dos controladores menor ou igual a zero (convenção de Fama-French); o cenário bm_com_pl_negativo mantém o patrimônio negativo; bm_pl_total usa o patrimônio total."
+   },
+   "market_value_reference": {
+    "limitation": "Só para o portão (capitalizacao_referencia); não é gabarito. A série traz erros próprios, e a FF3 2.25 corrige nela os eventos de ações."
+   },
+   "cash": {
+    "definition": "Caixa e equivalentes de caixa",
+    "limitation": "Conta 1.01.01 do balanço. Quando ela só traz o dinheiro em banco, vale o saldo final da DFC (6.05.02), nas companhias e nos períodos em que a nota explicativa chama a aplicação de equivalente de caixa."
+   },
+   "cash_assets_pct": {
+    "limitation": "Caixa como descrito em cash. Zeros são valores divulgados."
+   },
+   "financial_debt_identified": {
+    "definition": "Dívida financeira de curto e longo prazo, com o arrendamento que a companhia lança dentro das contas de empréstimos",
+    "limitation": "Não é passivo total. Deixou de ser o numerador de debt_assets_pct na Base 4.0 (ver gross_debt_without_leases). Soma as subcontas quando a conta-mãe vem zerada e o passivo só fecha com elas, o empréstimo lançado em outras obrigações e, só com a nota lida, o recebível vendido e o banco do próprio grupo. Risco sacado fica fora."
+   }
+  },
+  "retira": [
+   "v10d_ticker"
+  ]
+ },
+ "painel": {
+  "substitui": {
+   "ebitda_ttm": {
+    "definition": "EBITDA de doze meses: EBIT mais D&A da mesma janela. Quando a D&A da DVA e a da DFC divergem, o EBITDA que a companhia divulgou decide qual vale; se não bate com nenhuma das duas, ou se o cálculo fica vazio, vale o próprio divulgado, marcado em ebitda_ttm__source.",
+    "formula": "ebit_ttm + dda_income_ttm; sem valor, ebitda_disclosed_ttm, se o divulgado menos o EBIT ficar entre metade da menor e o dobro da maior D&A das fontes."
+   },
+   "ebitda_estimated_ttm": {
+    "definition": "Como ebitda_ttm e, onde ele fica vazio, com um candidato de D&A da DVA ou, sem ela, da DFC, sob a hipótese de que ele se refere ao mesmo resultado. A ordem é calculado, divulgado, estimado (ver ebitda_estimated_ttm__source)."
+   },
+   "ebitda_ttm__dda_scope": {
+    "definition": "Como o escopo da D&A foi validado: confirmado_pela_dfc quando a D&A da DVA é igual à da DFC; divulgado ou divulgado_sem_par quando o valor é o divulgado pela companhia; validado nos demais; nula sem valor."
+   },
+   "debt_short": {
+    "definition": "Dívida financeira de curto prazo, com o arrendamento que a companhia lança dentro dela.",
+    "formula": "Conta 2.01.04. Soma as subcontas quando ela vem zerada e o passivo só fecha com elas; o empréstimo, financiamento ou título lançado em outras obrigações, sem partes relacionadas; e, só com a nota lida, o recebível vendido e o banco do próprio grupo."
+   },
+   "debt_long": {
+    "definition": "Dívida financeira de longo prazo, com o arrendamento que a companhia lança dentro dela.",
+    "formula": "Conta 2.02.01, com as mesmas regras de debt_short."
+   },
+   "cash": {
+    "definition": "Caixa e equivalentes de caixa.",
+    "formula": "Conta 1.01.01. Vale o saldo final da DFC (6.05.02) nas companhias e nos períodos em que a nota explicativa chama a aplicação financeira de equivalente de caixa."
+   },
+   "capex_ttm": {
+    "formula": "Desembolsos brutos de aquisição de imobilizado + intangível, ou total explícito que abranja ambos, sem somar total e partes. Inclui a obra de concessão lançada como ativo de contrato (ver capex_ttm__concession_works)."
+   },
+   "capex_quarter": {
+    "formula": "Desembolsos brutos de aquisição de imobilizado + intangível, ou total explícito que abranja ambos, sem somar total e partes. Inclui a obra de concessão lançada como ativo de contrato (ver capex_quarter__concession_works)."
+   }
+  }
+ }
+}
