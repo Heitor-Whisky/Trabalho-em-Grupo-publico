@@ -1296,7 +1296,7 @@ def test_a_lista_contra_a_base_so_entra_com_datas_e_valores_que_lhe_deem_razao(t
 def test_a_lista_publicada_confere_com_o_registro_e_a_data_da_linha():
     pasta = ROOT / "versionado/live/capitalizacao"
     reg, dez = cap.ler_erro_provado(pasta), cap.ler_erro_provado_dezembro(pasta)
-    assert cap.ler_contra_base(pasta, reg, dez, cap.ler_erro_provado_datas(pasta, reg, dez)).height == 428
+    assert cap.ler_contra_base(pasta, reg, dez, cap.ler_erro_provado_datas(pasta, reg, dez)).height == 468
     assert (cap.data_da_linha("2024-02", "mensal"), cap.data_da_linha("2024-12", "dezembro_formacao")) == ("2024-02-29", "2025-06-30")
 
 
@@ -1604,11 +1604,12 @@ def test_o_levantamento_b2_tem_documento_em_cada_linha_e_a_conta_fecha():
     for r in regras.iter_rows(named=True):
         assert [r[c] for c in ("documento", "entrega", "sha256")] == [est[r["company_id"]][c] for c in ("documento", "entrega", "sha256")]
     linhas = pl.read_csv(B2_PASTA / "linhas_para_o_registro.csv", infer_schema_length=0)
-    assert dict(linhas.group_by("destino").len().iter_rows()) == {"registro": 40, "registrada": 4, "regra": 4, "fica_com_valor": 1}
+    assert dict(linhas.group_by("destino").len().iter_rows()) == {"ja_na_2_25": 39, "registrada": 4, "regra": 4, "fica_com_valor": 2}
     assert linhas["documento"].null_count() == 0
     indice = {r["documento"]: r for r in pl.read_csv(B2_PASTA / "indice_documentos.csv", infer_schema_length=0).iter_rows(named=True)}
     raw = pl.read_parquet(SAIDA_FF3_20261016).select("company_id", "ano_mes", "finalidade", "me_documental", "p_ON", "q_ON", "doc_ON")
-    j = linhas.filter(pl.col("destino") == "registro").join(raw, on=["company_id", "ano_mes", "finalidade"], how="left")
+    # as 40 que esperavam a FF3 2.25: 39 ela já lê certo, e a 025747 de 2026-02 fica como está
+    j = linhas.filter((pl.col("destino") == "ja_na_2_25") | ((pl.col("company_id") == "BR_CVM_025747") & (pl.col("ano_mes") == "2026-02"))).join(raw, on=["company_id", "ano_mes", "finalidade"], how="left")
     assert j.height == 40
     # nenhuma outra linha lê a mesma quantidade errada do mesmo documento, mensal ou de dezembro (na 025747 o documento está certo, só ficou velho)
     lidas = j.filter(pl.col("doc_ON").is_not_null() & (pl.col("company_id") != "BR_CVM_025747")).select("company_id", "doc_ON", "q_ON").unique()
@@ -1976,10 +1977,12 @@ def test_as_linhas_e_os_documentos_da_conferencia_t2_sao_os_do_pc():
     _, conferidos = _regras()
     conf = {(e["company_id"], e["documento"]): e for e in conferidos[cap.TESOURARIA_CONFERIDA]}
     prop = json.loads((CONFERENCIA_T2_PASTA / "tesouraria_conferida_proposta_t2.json").read_text("utf8"))[cap.TESOURARIA_CONFERIDA]
-    # 111 das conferências T1 e T2 e 66 documentos da FF3 2.25, lidos em 24/12/2026
-    assert len(prop) == 19 and len(conf) == 111 + 66 and all(conf[(e["company_id"], e["documento"])] == e for e in prop)
+    # 111 das conferências T1 e T2 e 66 documentos da FF3 2.25, lidos em 24/12/2026, mais 2 da rodada definitiva
+    assert len(prop) == 19 and len(conf) == 111 + 66 + 2 and all(conf[(e["company_id"], e["documento"])] == e for e in prop)
     de_2_25 = json.loads((ROOT / "versionado/audits/tesouraria_conferida_20261224/tesouraria_conferida.json").read_text("utf8"))
     assert len(de_2_25) == 66 and all(conf[(e["company_id"], e["documento"])] == e for e in de_2_25)
+    definitiva = json.loads((ROOT / "versionado/audits/tesouraria_conferida_20261224/tesouraria_conferida_definitiva.json").read_text("utf8"))
+    assert len(definitiva) == 2 and all(conf[(e["company_id"], e["documento"])] == e for e in definitiva)
     # nenhum documento da CEG nem da Wetzel ficou como conferido
     assert not {c for c, _ in conf} & {"BR_CVM_016616", "BR_CVM_011991"}
 

@@ -1,0 +1,12 @@
+[
+ {
+  "company_id": "BR_CVM_020990",
+  "documento": "mantidas_1451",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 3.341.023 ações, posição de 2009-12-31, e o quadro dos valores mantidos em tesouraria do próprio FRE 1451 traz 3.341.023, a preço médio de R$ 66,66; é a soma das compras dos três exercícios do mesmo FRE (1.353.200 + 1.971.904 + 15.919), e as DFP e os FRE seguintes trazem 3.279.982 e 3.341.023. sha256: 5b1048d805bc5cf3fc48d35c18368b047fa2184d0841cf13ee132bebb792d463"
+ },
+ {
+  "company_id": "BR_CVM_025500",
+  "documento": "notas_109845",
+  "motivo": "tesouraria conferida (nota explicativa do ITR 109845, 24/12/2026): a quantidade está certa como está; classe ON, 2.050.000 ações, posição de 2021-09-30, escrita na nota do próprio documento; custo de R$ 20,55 por ação (conta Ações em Tesouraria do balanço de 2021-09-30, R$ 42.128.000, dividida pela quantidade); com mil vezes menos ações seriam R$ 20.550, e a faixa de preço da companhia vai de R$ 4,26 a 79,83; a DFP seguinte traz 2.304.200. sha256: c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a"
+ }
+]
