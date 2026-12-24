@@ -31,7 +31,7 @@ O valor publicado continua guardado. A correção vale desde a entrega do docume
 | Guararapes | comparativo do 1S24 no ITR 06/2025, 150689 | 3.06.02 Despesas financeiras | 590.454 | −59.978 | o do ITR 06/2024: antes dos impostos, 28.945 |
 | Bioma | ITR 06/2026, 160857 | 3.06.02 Despesas financeiras | 21.803 | −6.173 | lucro, −6.170 |
 | Tenda | ITR 09/2026, 162016 | 3.04.05 Outras despesas | 624.602 | 404.632 | antes dos impostos, 451.771 |
-| Ybyrá | ITR 03/2025 v3, 151873 | 3.04.02 Despesas gerais | 290 | −290 | lucro, −291 |
+| Ybyrá | ITR 03/2025 v1, v2 e v3: 147962, 148153 e 151873 | 3.04.02 Despesas gerais | 290 | −290 | lucro, −291 |
 | Trevisa | comparativo de 2021 na DFP 2022, 124562 | 3.04.05 Outras despesas | 27.574 | 14.388 | lucro, 14.388 |
 | Blau | comparativo de 2024 na DFP 2025 v1 e v2, 155446 e 157378 | 3.04.04 Outras receitas, com saldo de despesa | 245.894 | 213.524 | antes dos impostos, 291.889 |
 | Mahle Metal Leve | comparativo de 9M18 no ITR 09/2019, 89630 | 3.04.03 Perdas de ativos | 235.382 | 225.184 | antes dos impostos, 297.179 |
@@ -53,6 +53,10 @@ Uma regra nova nessas linhas seria a segunda na mesma célula, e os controles a 
 
 Outras oito correções do catálogo também têm prova posterior à entrega. São cópias da correção da versão seguinte para a anterior (documentos 124171 e 109850), e a prova está no anexo da versão seguinte. Ficam como estão.
 
+## A demonstração que fica vazia
+
+**Ybyrá, ITR 09/2025 (153389).** A demonstração dos nove meses repete a do trimestre (prejuízo de R$ 32.340), e a do trimestre repete a do trimestre anterior. O fluxo de caixa do mesmo documento abre com R$ −290.538, o mesmo do ITR 06/2025. Nenhuma conta trocada explica a diferença, e não há prova de qual é o número certo de cada linha. As duas janelas ficam vazias, com causa (`contraditas.csv`, regras `DFC_CONTRADICTS_`), junto com a divisão entre os sócios, que está zerada: sem o total, o motor leria esse zero. É o que já se fez com a demonstração que a DVA desmente. Sem isso, a correção do primeiro trimestre abriria a conta de doze meses de 09/2025 com R$ −47.925, que é errado.
+
 ## Como foi procurado, e o que foi recusado
 
 - **Versões substituídas:** `versionado/audits/auditoria_base40_20261224/procurar_sinal_trocado.py` compara 634 documentos com a versão que sobrou.
@@ -73,7 +77,6 @@ Outras oito correções do catálogo também têm prova posterior à entrega. S�
 - **Kepler Weber, comparativo de 9M25 no ITR 09/2026 (162281).** Tem o mesmo erro (3.04.05 com 23.820, e lucro de 139.372 contra 91.518 no original), mas a correção deixa R$ 214 mil de diferença para o fluxo de caixa, acima da folga de R$ 5 mil. Fica como publicado.
 - **Mahle, o terceiro trimestre isolado de 2018 no mesmo ITR 09/2019.** Traz a conta positiva (1.247), sem fluxo de caixa que a prove. O ITR original está certo.
 - **Versão que não está nos dados abertos.** A busca não a lê. A versão 1 da DFP 2025 da Blau (155446) foi vista nas tabelas da v17, porque a versão 2 tinha o erro.
-- **As versões 1 e 2 do ITR 03/2025 da Ybyrá** (147962 e 148153) não foram lidas.
 - **Erro sem rastro:** se a companhia nunca corrigiu, e o fluxo de caixa começa por um número que também não bate com o dobro de uma linha, a busca não o vê.
 
 ## Conferir
@@ -82,4 +85,4 @@ Outras oito correções do catálogo também têm prova posterior à entrega. S�
 python versionado/audits/sinal_trocado_20261224/gerar_regras.py
 ```
 
-Sem `--gravar`, só confere que as regras do arquivo são as que saem das linhas. `tests/test_sinal_trocado.py` faz o mesmo e passa as linhas corrigidas pelas somas da demonstração. As linhas vêm das tabelas liberadas da v17; as da Tenda, da safra de 07/12/2026, e as da Ybyrá, dos dados abertos, com o mesmo tratamento do preparo (na Bioma, as 2.174 linhas têm o mesmo identificador nas duas fontes).
+Sem `--gravar`, só confere que as regras do arquivo são as que saem das linhas. `tests/test_sinal_trocado.py` faz o mesmo e passa as linhas corrigidas pelas somas da demonstração. As linhas vêm das tabelas liberadas da v17; as da Tenda, da safra de 07/12/2026, e as dos ITR 03/2025 v3, 06/2025 e 09/2025 da Ybyrá, dos dados abertos, com o mesmo tratamento do preparo (na Bioma, as 2.174 linhas têm o mesmo identificador nas duas fontes).
