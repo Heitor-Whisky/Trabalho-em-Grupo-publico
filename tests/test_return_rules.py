@@ -20,25 +20,25 @@ def series(symbol, closes, cash=(0, 0, 0, 0), breaks=(None,) * 4, segments=(0,) 
                          "break_reason": pl.Series(list(breaks), dtype=pl.String), "volume": list(volume), "cash_per_share": [float(c) for c in cash]})
 
 
-def test_divergence_above_one_point_moves_a_complete_window_to_b3():
+def test_every_complete_window_moves_to_b3_whatever_the_difference():
     w = pl.DataFrame([window("A", 0.13), window("B", 0.105, "BBBB3.SA"), window("C", 0.20, "CCCC3.SA", "documental")])
     bars = pl.concat([series("XXXX3.B3", [10.0, 10.5, 10.8, 11.0]), series("BBBB3.B3", [10.0, 10.5, 10.8, 11.0]),
                       series("CCCC3.B3", [10.0, 10.5, 10.8, 11.0])])
     corr, kept = b3_window_corrections(w, bars)
-    assert corr["company_id"].to_list() == ["A"]
+    assert corr["company_id"].to_list() == ["A", "B"]  # C already has a correction
     row = corr.row(0, named=True)
     assert row["return"] == pytest.approx(0.10) and row["correction_type"] == "b3_series"
     assert (row["entry_adjusted"], row["exit_adjusted"], row["entry_segment"], row["exit_segment"]) == (10.0, 11.0, 0, 0)
     assert "divergencia_maior_1pp" in row["evidence"] and kept.height == 0
+    assert "serie_b3_completa" in corr["evidence"][1] and corr["return"][1] == pytest.approx(0.10) and "maior" not in corr["evidence"][1]
 
 
-def test_large_cash_moves_the_window_even_when_returns_agree():
+def test_large_cash_is_named_in_the_evidence_even_when_returns_agree():
     w = pl.DataFrame([window("A", 0.10), window("B", 0.10, "BBBB3.SA")])
     bars = pl.concat([series("XXXX3.B3", [10.0, 10.5, 10.8, 11.0], cash=(0, 0.6, 0, 0)),
                       series("BBBB3.B3", [10.0, 10.5, 10.8, 11.0], cash=(0, 0.4, 0, 0))])
     corr, _ = b3_window_corrections(w, bars)
-    assert corr["company_id"].to_list() == ["A"]
-    assert "provento_maior_5pct" in corr["evidence"][0]
+    assert ["provento_maior_5pct" in e for e in corr["evidence"]] == [True, False]
 
 
 def test_incomplete_b3_series_keeps_the_provider_and_lists_why():
@@ -50,6 +50,12 @@ def test_incomplete_b3_series_keeps_the_provider_and_lists_why():
     assert corr.height == 0
     assert dict(zip(kept["company_id"], kept["situacao_b3"])) == {"A": "quebra_b3", "B": "sem_volume_b3", "C": "sem_extremo_b3"}
 
+
+def test_a_window_b3_cannot_price_is_listed_only_with_a_reason():
+    w = pl.DataFrame([window("A", 0.10), window("B", 0.20, "BBBB3.SA")])
+    bars = pl.concat([series(s, [10.0, 10.5, 10.8, 11.0], volume=(100, 100, 100, 0)) for s in ("XXXX3.B3", "BBBB3.B3")])
+    corr, kept = b3_window_corrections(w, bars)
+    assert corr.height == 0 and kept.select("company_id", "motivo").rows() == [("B", "divergencia_maior_1pp")]
 
 
 def delisting_bars():

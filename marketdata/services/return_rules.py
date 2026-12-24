@@ -5,11 +5,12 @@ Pure functions: frames in, frames out. Their output rows are ``inputs.return_cor
 corrections with these functions and passing the table in its configuration.
 
 - ``b3_window_corrections`` (B3 and B4): a provider (Yahoo) window takes the B3 total return when the B3 series is complete over
-  the window (both ends with an adjusted close and B3 volume, one adjustment segment, no break inside) and either the two sources
-  differ by more than ``AGREE`` (1 p.p., decision B3: "B3 quando a série for completa") or the window holds a B3 cash event above
-  ``CASH_LIMIT`` of the previous close (decision B4: the provider's ex-day formula reinvests the cash, so a large distribution is
-  recomputed with the B3 close and cash; the B3 series must be built with ``cash_formula="canonical"``). Where the B3 series is not
-  complete the window stays on the provider and is listed with the reason (``kept``), marked in the base through ``row_flags``.
+  the window (both ends with an adjusted close and B3 volume, one adjustment segment, no break inside), whatever the difference
+  between the two (decision of 24/12/2026, "B3 sempre que a série for completa", which drops the 1 p.p. floor of decision B3 of
+  08/12/2026). The B3 series must be built with ``cash_formula="canonical"`` (decision B4: the provider's ex-day formula reinvests the
+  cash). The evidence says whether the sources differ by more than ``AGREE`` (1 p.p.) or a B3 cash event passes ``CASH_LIMIT`` of the
+  previous close. Where the B3 series is not complete the window stays on the provider; when one of those two reasons is known in it, it
+  is listed (``kept``) and marked in the base through ``row_flags``.
 - ``delisting_corrections`` (B1): the window in which the share leaves the exchange enters with the value the shareholder received, proved
   by a document listed in a registry (``REGISTRY_COLUMNS``), one rule for every company: cash (tender offer or merger in cash) at the price
   paid (``opa_cash_exit``); share exchange at the documented ratio times the acquirer's value at the window exit, with the acquirer's
@@ -36,6 +37,7 @@ CORRECTION_COLUMNS = ["company_id", "formation_date", "provider_symbol", "entry"
 KEPT_COLUMNS = ["company_id", "formation_date", "provider_symbol", "b3_symbol", "entry", "exit", "return_yahoo_adj", "return_b3", "motivo",
                 "situacao_b3"]
 REASONS = ("divergencia_maior_1pp", "provento_maior_5pct")
+COMPLETE = "serie_b3_completa"  # the reason of a window with neither
 B3_STATES = ("sem_serie_b3", "sem_extremo_b3", "sem_volume_b3", "quebra_b3")
 
 
@@ -77,8 +79,8 @@ def b3_window_states(w, bars):
 def b3_window_corrections(windows, bars, agree=AGREE, cash_limit=CASH_LIMIT):
     """``windows``: KEY, provider_symbol, entry, exit, return_yahoo_adj and optional correction_type (``return_crosscheck.windows``); only
     uncorrected Yahoo windows (``.SA``) are read. ``bars``: B3 total-return series (``BAR_COLUMNS``). Returns (corrections, kept): the
-    ``b3_series`` corrections of the windows the rule moves to the B3, and the windows the rule would move but the B3 series cannot price
-    (``situacao_b3``: no series, no bar at an end, no B3 volume at an end, or a break or a second segment in the window)."""
+    ``b3_series`` corrections of every window the B3 series prices, and the windows it cannot price that hold a known reason to distrust
+    the provider (``situacao_b3``: no series, no bar at an end, no B3 volume at an end, or a break or a second segment in the window)."""
     w = windows
     if "correction_type" in w.columns:
         w = w.filter(pl.col("correction_type").is_null())
@@ -90,12 +92,11 @@ def b3_window_corrections(windows, bars, agree=AGREE, cash_limit=CASH_LIMIT):
     r = r.with_columns(pl.concat_str([pl.when(diverges).then(pl.lit(REASONS[0])), pl.when(big_cash).then(pl.lit(REASONS[1]))],
                                      separator="+", ignore_nulls=True).alias("motivo"))
     # Without a B3 return, divergence cannot be measured: such a window is listed only when a known large cash event is in it.
-    r = r.filter(pl.col("motivo") != "")
-    moved = r.filter(pl.col("situacao_b3").is_null())
-    evidence = pl.format("Regra B3/B4 de dez/2026 (PENDENCIAS 0q): {}; série B3 {} completa na janela; Yahoo {} B3 {}", pl.col("motivo"),
+    kept = r.filter(pl.col("situacao_b3").is_not_null() & (pl.col("motivo") != ""))
+    moved = r.filter(pl.col("situacao_b3").is_null()).with_columns(pl.col("motivo").replace("", COMPLETE))
+    evidence = pl.format("B3 sempre que a série for completa, decisão de dez/2026 (PENDENCIAS 0q): {}; série B3 {} completa na janela; Yahoo {} B3 {}", pl.col("motivo"),
                          pl.col("b3_symbol"), pl.col("return_yahoo_adj").round(6).cast(pl.String), pl.col("return_b3").round(6).cast(pl.String))
     corrections = moved.with_columns(pl.col("return_b3").alias("return"), evidence.alias("evidence"), pl.lit("b3_series").alias("correction_type"))
-    kept = r.filter(pl.col("situacao_b3").is_not_null())
     return corrections.select(CORRECTION_COLUMNS).sort(KEY), kept.select(KEPT_COLUMNS).sort(KEY)
 
 

@@ -5,8 +5,9 @@ A cadeia da base só troca o painel. As decisões do pesquisador sobre o retorno
 - B1 de 08/12/2026 e E1 de 13/12/2026: a janela em que a ação sai da bolsa entra com o valor documentado que o acionista recebeu, pelo registro
   versionado/live/deslistagem (``return_rules.delisting_corrections``). Uma linha do registro substitui a suspensão antiga da mesma janela; qualquer outra
   correção já existente na janela para a etapa.
-- B3 e B4 de 08/12/2026: a janela do Yahoo que diverge da B3 em mais de 1 p.p., ou que tem provento acima de 5% do preço, passa ao retorno da B3 quando a
-  série está completa (``return_rules.b3_window_corrections``); a que a B3 não precifica fica no Yahoo com a marca ``retorno_yahoo_sem_serie_b3``.
+- 24/12/2026, "B3 sempre que a série for completa" (antes, B3 e B4 de 08/12/2026, só com diferença acima de 1 p.p. ou provento acima de 5% do preço): toda
+  janela do Yahoo passa ao retorno da B3 quando a série está completa (``return_rules.b3_window_corrections``). A que a B3 não precifica fica no Yahoo; com
+  diferença ou provento desse tamanho, leva a marca ``retorno_yahoo_sem_serie_b3``.
 - B4 nas janelas que já estavam na B3 (bloqueio B10, 23/12/2026): a corrigida pela série da B3, ou com preço direto dela, cujo retorno difere mais de
   0,1 p.p. do que a série canônica dá é refeita por ela (``redone``), com o retorno anterior na evidência.
 As séries da B3 têm de estar na fórmula do dia-ex decidida em B4, (P + D) / P anterior: a etapa confere cada dia-ex. Também têm de trazer as parcelas iguais
@@ -16,11 +17,11 @@ que a tabela ``parcelas`` manda somar (cartão de 23/12/2026): a série montada 
    mudam ``inputs.return_corrections`` e a saída.
 2. ``formation`` (o motor), A e B.
 3. ``conferir-formacao-retornos``: as colunas do retorno só mudam nas janelas corrigidas, e com o valor da correção; momento e betas, só em formação
-   posterior da companhia da janela, ou de quem a sucede; todo o resto é igual. Aprovada, grava a marca e a configuração da base.
+   posterior da companhia, ou de quem a sucede, a uma janela cuja correção chega aos sinais (``signal_windows``); todo o resto é igual. Aprovada, grava a marca e a configuração da base.
 4. ``prepare-estimation`` (o motor).
 5. ``conferir-retornos``: contra a base de que o passo partiu, uma linha só entra na amostra ou sai dela se a janela dela foi corrigida e só por passo de
    retorno; uma célula só muda se a célula da formação de que ela vem mudou; a winsorização é recalculada pelos limites gravados, e um limite só muda em
-   data com linha que entrou, saiu ou mudou.
+   data com linha que entrou ou saiu, ou em que mudou uma célula de que a variável dele vem.
 
 O mercado estendido entra antes, em passo próprio (``mercado``). As séries refeitas (``supplementary_prices`` e ``signal_reference_series`` na fórmula nova)
 não entram aqui: mudam por outra causa.
@@ -55,6 +56,7 @@ REPLACED = "a base anterior suspendia esta janela: "
 BEFORE = "correção anterior: "
 LAST_TRADE_PCT = [-100]  # o cenário da saída sem valor documentado (B1)
 TOLERANCE = 1e-9
+B3_SOURCED = "b3_sourced_return"  # o código de exclusão do cenário sem os papéis que só têm série na B3 (sem_retornos_b3)
 # colunas da formação que uma correção muda na própria janela
 RETURN_COLUMNS = frozenset(
     [n + "_3m" for n in ("return_yahoo_adj", "entry_adjusted", "exit_adjusted", "technical_available", "entry_traded", "exit_traded", "return_status",
@@ -76,7 +78,8 @@ RETURN_STEPS = frozenset(["return_suspended", "instrument_or_return_unavailable"
 ELIGIBILITY = ("exclusion_reasons", "primary_exclusion", "included_main")
 # colunas que o preparo calcula do retorno e o mapa de colunas liga só a si mesmas (preparation/frame.py, estimation_preparation.py)
 DERIVED_SOURCES = {"return_available": ["return_yahoo_adj_3m", "technical_available_3m"], "horizon_state": ["return_yahoo_adj_3m", "technical_available_3m"],
-                   "return_extreme_review": ["return_yahoo_adj_3m"]}
+                   "return_extreme_review": ["return_yahoo_adj_3m"],
+                   "return_source": ["return_yahoo_adj_3m", "entry_price_source_3m"]}  # a fonte muda mesmo quando a B3 dá o retorno do Yahoo
 COMPANY_COUNTS = ("company_rows_main", "company_rows_common")
 
 
@@ -396,6 +399,17 @@ def later_rows(rows: pl.DataFrame, delta: pl.DataFrame, links: dict, months: int
                                                              & (month("formation_date") - month("_janela") <= months)).select(KEY).unique())
 
 
+def signal_windows(old: pl.DataFrame, new: pl.DataFrame, delta: pl.DataFrame, material_log: float = 0.01) -> pl.DataFrame:
+    """As janelas de ``delta`` (KEY) cuja correção muda momento e betas. ``market_signals.correction_windows`` passa por cima da que difere do provedor em até
+    ``material_log`` (em log); ficam as que passam disso na formação antiga ou na nova, e as sem conta (suspensa, ou sem o retorno do provedor)."""
+    def quiet(frame):
+        typed = pl.col("return_correction_type_3m")
+        k = (1 + pl.col("return_yahoo_adj_3m")) / (1 + pl.col("return_original_3m"))
+        return frame.select(*KEY, (typed.is_null() | ((typed != "suspend") & (k > 0) & (k.log().abs() <= material_log)).fill_null(False)).alias("_quieta"))
+    both = delta.select(KEY).join(quiet(old), on=KEY, how="left").join(quiet(new), on=KEY, how="left", suffix="_b")
+    return both.filter(~(pl.col("_quieta") & pl.col("_quieta_b")).fill_null(False)).select(KEY)
+
+
 def changed_cells(old: pl.DataFrame, new: pl.DataFrame) -> pl.DataFrame:
     """KEY e ``coluna`` de cada célula diferente entre duas tabelas com as mesmas linhas e colunas."""
     both = old.join(new, on=KEY, how="inner", suffix="__b", maintain_order="left")
@@ -403,7 +417,7 @@ def changed_cells(old: pl.DataFrame, new: pl.DataFrame) -> pl.DataFrame:
     return pl.concat(out) if out else pl.DataFrame(schema={k: pl.String for k in (*KEY, "coluna")})
 
 
-def compare_formation(old: pl.DataFrame, new: pl.DataFrame, delta: pl.DataFrame, links: dict, beta_months: int = 60) -> tuple:
+def compare_formation(old: pl.DataFrame, new: pl.DataFrame, delta: pl.DataFrame, links: dict, beta_months: int = 60, material_log: float = 0.01) -> tuple:
     """(resumo, células mudadas) do painel da formação. Toda correção nova está na janela dela com o valor dela; fora disso, só os sinais das posteriores."""
     old, new, delta = _keyed(old), _keyed(new), _keyed(delta)
     out = {"colunas_iguais": old.columns == new.columns, "linhas_iguais": old.select(KEY).equals(new.select(KEY)), "fora": {}}
@@ -411,7 +425,9 @@ def compare_formation(old: pl.DataFrame, new: pl.DataFrame, delta: pl.DataFrame,
         return out | {"ok": False}, pl.DataFrame(schema={k: pl.String for k in (*KEY, "coluna")})
     cells = changed_cells(old, new)
     # a formação do mês m lê preços de m-12 a m-1 no momento e retornos de m-beta_months a m-1 no beta; a janela vai até 3 meses depois da data dela
-    rows = {n: later_rows(old.select(KEY), delta, links, months) for n, months in (("momento", MOMENTUM_MONTHS + 3), ("beta", beta_months + 3))}
+    reaching = signal_windows(old, new, delta, material_log)
+    out["janelas_nos_sinais"] = reaching.height
+    rows = {n: later_rows(old.select(KEY), reaching, links, months) for n, months in (("momento", MOMENTUM_MONTHS + 3), ("beta", beta_months + 3))}
     own = cells.filter(pl.col("coluna").is_in(sorted(RETURN_COLUMNS))).join(delta.select(KEY), on=KEY, how="semi")
     signal = pl.concat([cells.filter(pl.col("coluna").is_in(sorted(names))).join(rows[n], on=KEY, how="semi")
                         for n, names in (("momento", MOMENTUM_COLUMNS), ("beta", SIGNAL_COLUMNS - MOMENTUM_COLUMNS))])
@@ -485,13 +501,25 @@ def _compare_run(c, run: str) -> tuple:
     path = before["inputs"].get("liquidity_successions")
     links = linked_companies(before, pl.read_csv(path, infer_schema_length=0) if path else None)
     panel = pl.read_parquet(new / PANEL_TABLE)
-    out["painel"], cells = compare_formation(pl.read_parquet(old / PANEL_TABLE), panel, delta, links,
-                                               int((before.get("market_signals") or {}).get("beta_max_months", 60)))
+    signals = before.get("market_signals") or {}
+    out["painel"], cells = compare_formation(pl.read_parquet(old / PANEL_TABLE), panel, delta, links, int(signals.get("beta_max_months", 60)),
+                                               float((signals.get("event_corrections") or {}).get("material_log", 0.01)))
     out["derivados"], source_cells = _derived_files(old, new, delta, _keyed(panel), corrections=after["inputs"]["return_corrections"])
     out["manifest"] = _formation_manifest(c, read_json(old / "manifest.json"), read_json(new / "manifest.json"), before["inputs"]["return_corrections"],
                                           after["inputs"]["return_corrections"])
     out["ok"] = not (out["arquivos_so_num_lado"] or out["arquivos_diferentes"] or out["derivados"]) and out["painel"]["ok"] and out["manifest"]["ok"]
     return out, cells if source_cells is None else pl.concat([cells, source_cells])
+
+
+def without_b3_only(cfg: dict, symbols: list) -> dict:
+    """O cenário sem os papéis que não têm série no Yahoo (``B3_SOURCED``) lia a fonte do preço da janela. Com toda janela completa na B3 (24/12/2026), a fonte
+    deixou de dizer isso, e o cenário tiraria quase a amostra inteira: passa a ler o símbolo. ``symbols``: os símbolos da formação."""
+    out, only = json.loads(json.dumps(cfg)), sorted({s for s in symbols if s and s.endswith(".B3")})
+    for _, patch in out.get("sensitivity_scenarios") or []:
+        for flag in patch.get("exclusion_flags") or []:
+            if flag.get("code") == B3_SOURCED:
+                flag |= {"column": "provider_symbol", "values": only}
+    return out
 
 
 def with_scenario(cfg: dict, last_trade: bool) -> dict:
@@ -538,6 +566,7 @@ def conferir_formacao(c) -> dict:
     (out / "camadas/marcas.csv").write_text(marks.write_csv(), encoding="utf8", newline="")
     cfg = read_json(source["base"] / "base.json")
     new = with_scenario(cfg, delta.filter(pl.col("correction_type") == "delisting_last_trade").height > 0)
+    new = without_b3_only(new, pl.read_parquet(formation / "resultado" / PANEL_TABLE, columns=["provider_symbol"])["provider_symbol"].unique().to_list())
     swapped = {**{k: formation / "resultado" / f for k, f in FORMATION_FILES.items() if k in cfg["inputs"]}, "row_flags": out / "camadas/marcas.csv"}
     for k, p in swapped.items():
         new["inputs"][k] = absolute(c, p)
@@ -603,25 +632,44 @@ def table_check(a: pl.DataFrame, b: pl.DataFrame, cfg: dict, cells: pl.DataFrame
     return out
 
 
-def limits_check(a: dict, b: dict, by: str, dates: set) -> list:
-    """Os limites de winsorização que mudaram em data sem linha que entrou, saiu ou teve variável mudada."""
+def limits_check(a: dict, b: dict, by: str, dates: set, own: dict = None) -> list:
+    """Os limites de winsorização que mudaram sem causa. ``dates``: as datas em que qualquer limite pode mudar (linha que entrou ou saiu); ``own``:
+    {variável: as datas em que mudou uma célula de que ela vem}."""
     out, keys = [f"{s}: tabela só num lado" for s in sorted(set(a) ^ set(b))], ["variable"] + ([by] if by else [])
     norm = lambda t: t.select("variable", *([pl.col(by).cast(pl.String).str.slice(0, 10)] if by else []), pl.col("lower").cast(pl.Float64), pl.col("upper").cast(pl.Float64))
     for suffix in sorted(set(a) & set(b)):
         j = norm(a[suffix]).join(norm(b[suffix]), on=keys, how="full", coalesce=True, suffix="_b", nulls_equal=True)
         moved = j.filter(pl.col("lower").ne_missing(pl.col("lower_b")) | pl.col("upper").ne_missing(pl.col("upper_b")))
-        out += [f"{suffix}: {r}" for r in moved.filter(~(pl.col(by).is_in(sorted(dates)) if by else pl.lit(bool(dates)))).select(keys).head(10).rows()]
+        rows = [r for r in moved.select(keys).rows() if (r[1] if by else "todas") not in dates | (own or {}).get(r[0], set())]
+        out += [f"{suffix}: {r}" for r in rows[:10]]
     return out
 
 
-def scenario_limits(cfg: dict, cells: pl.DataFrame, delta: pl.DataFrame) -> dict:
-    """{cenário: quantas linhas ele pode ganhar ou perder}: as janelas corrigidas mais as linhas em que mudou uma coluna que as variáveis dele leem."""
-    corrected, out = _keyed(delta).select(KEY), {}
+def scenario_limits(cfg: dict, cells: pl.DataFrame, moved: pl.DataFrame, before: pl.DataFrame = None) -> dict:
+    """{cenário: quantas linhas ele pode ganhar ou perder}: as linhas com a elegibilidade mudada (``moved``) mais as em que mudou uma coluna que as variáveis e
+    as exclusões dele leem. No cenário ``B3_SOURCED``, também as janelas do Yahoo que a base de origem (``before``) já trazia pela B3: elas voltam a ele."""
+    from marketdata.services.formation_panel import B3_SOURCE
+
+    corrected, out = _keyed(moved).select(KEY), {}
     for name, patch in cfg.get("sensitivity_scenarios") or []:
         features = patch.get("features") or cfg.get("features") or []
         read = {n for f in features for n in (f.get("source"), f.get("denominator"), *(f.get("dependencies") or [])) if n}
-        out[name] = pl.concat([corrected, cells.filter(pl.col("coluna").is_in(sorted(read))).select(KEY)]).unique().height
+        flags = patch.get("exclusion_flags") or []
+        read |= {n for flag in flags for n in ([flag["column"]] if isinstance(flag["column"], str) else flag["column"])}
+        rows = [corrected, cells.filter(pl.col("coluna").is_in(sorted(read))).select(KEY)]
+        if before is not None and any(flag.get("code") == B3_SOURCED for flag in flags):
+            rows.append(_keyed(before).filter((pl.col("price_source") == B3_SOURCE) & ~pl.col("provider_symbol").str.ends_with(".B3")).select(KEY))
+        out[name] = pl.concat(rows).unique().height
     return out
+
+
+def new_or_lost(delta: pl.DataFrame, before: pl.DataFrame) -> pl.DataFrame:
+    """As correções que dão retorno a uma janela sem ele na base de origem, e as suspensões. A troca de um retorno por outro não diz que a ação seguiu
+    negociando (``exit_rows``)."""
+    value = pl.col("return_future_pct").cast(pl.Float64)
+    had = _keyed(before.filter(value.is_not_null() & value.is_not_nan())).select(KEY)
+    delta = _keyed(delta)
+    return pl.concat([delta.filter(pl.col("correction_type") == "suspend"), delta.filter(pl.col("correction_type") != "suspend").join(had, on=KEY, how="anti")])
 
 
 def exit_rows(before, after, audited: pl.DataFrame, delta: pl.DataFrame) -> dict:
@@ -678,6 +726,11 @@ def compare(sides: dict, cfg: dict, cells: pl.DataFrame, delta: pl.DataFrame, ma
     sample = moved.filter(pl.col("entra") | pl.col("sai"))
     touched = pl.concat([sample.select(KEY), cells.filter(~pl.col("coluna").is_in(sorted({*untouched, MARK}))).select(KEY)]).unique()
     day = lambda keys: set(b["observacoes_auditadas"].join(keys, on=KEY, how="semi").select(pl.col(by).cast(pl.String).str.slice(0, 10)).to_series().to_list()) if by else {"todas"} if keys.height else set()
+    from marketdata.cadeia_base.mapa_colunas import column_map
+
+    changed, limited = cells.filter(~pl.col("coluna").is_in(sorted({*untouched, MARK}))), {v for t in B["limites"].values() for v in t["variable"].unique().to_list()}
+    sources = column_map(cfg, sorted(set(a["observacoes_auditadas"].columns) | limited))
+    own = {v: day(changed.filter(pl.col("coluna").is_in(sources.get(v) or [v])).select(KEY).unique()) for v in sorted(limited)}
     winsorized = {v + s for s, t in B["limites"].items() for v in t["variable"].unique().to_list()}
     known = set(sample["formation_date"].to_list())
     tables = {n: table_check(a[n], b[n], cfg, cells, moved, winsorized, known, marks) for n in names}
@@ -688,8 +741,8 @@ def compare(sides: dict, cfg: dict, cells: pl.DataFrame, delta: pl.DataFrame, ma
                              "sem_prova": [list(r) for r in moved.filter(~pl.col("ok")).select(KEY).head(20).rows()]},
            "tabelas": tables, "retorno_fora_da_correcao": wrong_returns(b["observacoes_auditadas"], delta),
            "winsorizacao": {"fora_dos_limites": {k: v for n in names for k, v in winsor_check(b[n], B["limites"], by, bool(w.get("na_inadmissible"))).items()},
-                            "limites_mudados_sem_causa": limits_check(A["limites"], B["limites"], by, day(touched))},
-           "gretl": gretl, "sensibilidade": scenarios(A, B, touched.height, scenario_limits(cfg, cells, delta))}
+                            "limites_mudados_sem_causa": limits_check(A["limites"], B["limites"], by, day(sample.select(KEY)), own)},
+           "gretl": gretl, "sensibilidade": scenarios(A, B, touched.height, scenario_limits(cfg, cells, moved, a["observacoes_auditadas"]))}
     out["tudo_ok"] = (not out["elegibilidade"]["sem_prova"] and all(t["ok"] for t in tables.values()) and not out["retorno_fora_da_correcao"]
                       and not out["winsorizacao"]["fora_dos_limites"] and not out["winsorizacao"]["limites_mudados_sem_causa"] and gretl["ok"] and out["sensibilidade"]["ok"])
     return out
@@ -723,7 +776,7 @@ def conferir(c) -> dict:
                   untouched=mercado.PROVENANCE)
     out["manifest"] = capitalizacao.base_manifest(c, sides["a"]["manifest"], sides["b"]["manifest"], formation["trocados"])
     out["saidas_da_bolsa"] = exit_rows(*(read_extra_rows(s / "resultado") for s in (origin(c)["base"], base_folder(c))), sides["b"]["observacoes_auditadas"],
-                                       pl.read_parquet(folder(c) / "formacao/B/correcoes_novas.parquet"))
+                                       new_or_lost(pl.read_parquet(folder(c) / "formacao/B/correcoes_novas.parquet"), sides["a"]["observacoes_auditadas"]))
     ok = out["tudo_ok"] and out["manifest"]["ok"] and not out["saidas_da_bolsa"]["sem_prova"]
     files = {p.relative_to(result).as_posix(): sha(p) for p in sorted(result.rglob("*")) if p.is_file()}
     summary = {"tudo_ok": ok, "conferencia": out, "sha256": files | {"base.json": sha(target)}, "identidade": identity(c, *modules(*BASE_IDENTITY))}

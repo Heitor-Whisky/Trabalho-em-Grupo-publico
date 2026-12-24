@@ -20,7 +20,7 @@ from marketdata.services.market_signals import event_dates  # noqa: E402
 A, B, C = mundo.COMPANIES[:3]
 GONE = mundo.COMPANIES[-1]
 NEW = "data/research/ret_novo"
-MOVED = [(B, "2021-06-30"), (GONE, "2022-06-30")]  # a janela que passa à B3 e a da saída da bolsa
+MOVED = [(B, "2021-06-30"), (GONE, "2022-06-30")]  # a janela que passa à B3 com outro valor e a da saída da bolsa; as outras passam à B3 com o mesmo
 DECLARED = {"sem_comparacao": {"quebra_b3": 1}, "formula_antiga": {}, "simbolos_sem_serie": []}
 KEPT = (C, "2021-12-31")  # provento grande, mas a série da B3 quebra na janela
 
@@ -76,13 +76,21 @@ def panels(c):
 def test_o_passo_parte_da_capitalizacao_nova_e_corrige_so_as_janelas_das_regras(world):
     assert retornos.origin(world)["base"] == capitalizacao.base_folder(world)
     receipt = json.loads((world.O / "retornos/configuracao.json").read_text("utf8"))
-    assert receipt["B"]["novas_por_tipo"] == {"b3_series": 1, "opa_cash_exit": 1} and receipt["B"]["ficam_no_yahoo"] == {"quebra_b3": 1}
+    kinds = receipt["B"]["novas_por_tipo"]
+    assert set(kinds) == {"b3_series", "opa_cash_exit"} and kinds["opa_cash_exit"] == 1 and kinds["b3_series"] > 50 and receipt["B"]["ficam_no_yahoo"] == {"quebra_b3": 1}
     assert {n: receipt["B"][n]["por_causa"] for n in retornos.DECLARED_FIELDS} | {"simbolos_sem_serie": receipt["B"]["simbolos_sem_serie"]} == DECLARED
     listed = pl.read_csv(world.O / "retornos/janelas_sem_comparacao_B.csv", infer_schema_length=0)
     assert listed.select(*comum.KEY, "causa").rows() == [(*KEPT, "quebra_b3")]
-    _, new = panels(world)
-    rows = new.filter(pl.col("return_correction_type_3m").is_not_null()).select(pl.col("company_id"), pl.col("formation_date").cast(pl.String), "return_correction_type_3m").rows()
-    assert sorted(rows) == sorted([(A, "2021-03-31", "suspend"), (*MOVED[0], "b3_series"), (*MOVED[1], "opa_cash_exit")])  # a suspensão fora do registro fica
+    old, new = panels(world)
+    typed = new.with_columns(pl.col("formation_date").cast(pl.String))
+    rows = typed.filter(pl.col("return_correction_type_3m").is_in(["suspend", "opa_cash_exit"])).select(*comum.KEY, "return_correction_type_3m").rows()
+    assert sorted(rows) == sorted([(A, "2021-03-31", "suspend"), (*MOVED[1], "opa_cash_exit")])  # a suspensão fora do registro fica
+    # toda janela com retorno está na B3, menos a que a série não fecha
+    yahoo = typed.filter(pl.col("return_yahoo_adj_3m").is_not_null() & pl.col("return_correction_type_3m").is_null() & pl.col("provider_symbol").str.ends_with(".SA"))
+    assert yahoo.select(comum.KEY).rows() == [KEPT]
+    # e só a que mudou de valor chega ao momento e aos betas
+    delta = pl.read_parquet(retornos.folder(world) / "formacao/B/correcoes_novas.parquet")
+    assert sorted(retornos.signal_windows(*(retornos._keyed(f) for f in (old, new, delta))).rows()) == sorted(MOVED)
     marks = pl.read_csv(retornos.folder(world) / "camadas/marcas.csv", infer_schema_length=0)
     assert marks.filter(pl.col(retornos.MARK) == "true").select(comum.KEY).rows() == [KEPT]
     assert (marks[capitalizacao.MARK] == "true").sum() == 3  # a marca da capitalização nova segue
@@ -95,9 +103,10 @@ def test_o_controle_da_formacao_reprova_o_que_as_correcoes_nao_explicam(world):
     assert out["ok"], out
     out, _ = retornos.compare_formation(old, new, delta.filter(pl.col("company_id") != B), {})
     assert not out["ok"] and "return_yahoo_adj_3m" in out["fora"]
+    moved = pl.concat_str("company_id", pl.col("formation_date").cast(pl.String)).is_in([a + b for a, b in MOVED])
     out, _ = retornos.compare_formation(old, new.with_columns(pl.col("assets") + 1), delta, {})
     assert not out["ok"] and list(out["fora"]) == ["assets"]
-    out, _ = retornos.compare_formation(old, new, delta.with_columns(pl.col("exit_adjusted") * 1.01), {})
+    out, _ = retornos.compare_formation(old, new, delta.with_columns(pl.when(moved).then(pl.col("exit_adjusted") * 1.01).otherwise(pl.col("exit_adjusted")).alias("exit_adjusted")), {})
     assert not out["ok"] and out["correcoes_sem_o_valor"] == [list(k) for k in MOVED]
     # um sinal só pode mudar depois da janela corrigida, na companhia dela ou em quem a sucede
     def signal(company, day):
@@ -127,7 +136,7 @@ def test_o_controle_da_base_aprova_e_reprova_o_que_as_correcoes_nao_explicam(wor
     assert not out["tudo_ok"] and "return_future_pct_winsor" in out["winsorizacao"]["fora_dos_limites"]
     out = spoiled("limites", lambda t: t | {"_winsor": t["_winsor"].with_columns(pl.col("upper") + 1)})
     assert not out["tudo_ok"] and out["winsorizacao"]["limites_mudados_sem_causa"]
-    out = spoiled("observacoes_auditadas", lambda f: f.with_columns(pl.when(pl.col("company_id") == B).then(pl.col("return_future_pct") + 1).otherwise(pl.col("return_future_pct"))
+    out = spoiled("observacoes_auditadas", lambda f: f.with_columns(pl.when((pl.col("company_id") == B) & (pl.col("formation_date").cast(pl.String).str.slice(0, 10) == MOVED[0][1])).then(pl.col("return_future_pct") + 1).otherwise(pl.col("return_future_pct"))
                                                                      .alias("return_future_pct")))
     assert not out["tudo_ok"] and out["retorno_fora_da_correcao"] == [list(MOVED[0])]
     out = spoiled("sensibilidade", lambda f: f.with_columns(pl.col("observations") + 50))
@@ -194,6 +203,10 @@ def test_as_linhas_do_cenario_das_saidas_saem_com_prova():
     # sai: só com retorno novo na própria janela ou numa posterior
     assert unproven(gone, rows()) == unproven(gone, rows(), (C, "2014-03-31", "b3_series")) == unproven(gone, rows(), (C, "2021-06-30", "suspend")) == one
     assert unproven(gone, rows(), (C, "2021-03-31", "b3_series")) == unproven(gone, rows(), (C, "2021-06-30", "b3_series")) == []
+    # a troca de um retorno por outro não é retorno novo
+    before = pl.DataFrame({"company_id": [B, C], "formation_date": ["2021-03-31"] * 2, "return_future_pct": [4.0, None]})
+    changed = delta((B, "2021-03-31", "b3_series"), (B, "2021-03-31", "suspend"), (C, "2021-03-31", "opa_cash_exit"))
+    assert retornos.new_or_lost(changed, before).rows() == [(B, "2021-03-31", "suspend"), (C, "2021-03-31", "opa_cash_exit")]
     # entra: só com suspensão na própria janela ou numa anterior, ou depois de uma linha que saiu com prova
     assert unproven(rows(), gone) == unproven(rows(), gone, (C, "2021-03-31", "b3_series")) == unproven(rows(), gone, (C, "2021-06-30", "suspend")) == one
     assert unproven(rows(), gone, (C, "2020-12-31", "suspend")) == []
@@ -236,6 +249,26 @@ def test_o_cenario_so_muda_pelas_janelas_corrigidas_e_pelas_variaveis_dele():
     cells = pl.DataFrame({"company_id": [A, B, C], "formation_date": ["2021-06-30"] * 3, "coluna": ["beta_capm", "beta_capm", "mom_12_1"]})
     cfg = {"features": [{"name": "x", "source": "assets"}], "sensitivity_scenarios": [["a", {}], ["b", {"features": [{"name": "beta", "source": "beta_capm"}]}]]}
     assert retornos.scenario_limits(cfg, cells, delta) == {"a": 1, "b": 3}
+
+
+def test_o_cenario_sem_os_papeis_so_da_b3_passa_a_ler_o_simbolo():
+    flag = {"column": "entry_price_source_3m", "values": ["b3_cotahist_total_return"], "code": retornos.B3_SOURCED, "explanation": "papel sem série no Yahoo"}
+    other = {"column": "x", "code": "x", "explanation": "x"}
+    cfg = {"features": [], "sensitivity_scenarios": [["main", {}], ["sem_retornos_b3", {"exclusion_flags": [flag]}], ["outro", {"exclusion_flags": [other]}]]}
+    new = retornos.without_b3_only(cfg, ["AAAA3.SA", "BBBB4.B3", None])
+    assert new["sensitivity_scenarios"][1][1]["exclusion_flags"] == [flag | {"column": "provider_symbol", "values": ["BBBB4.B3"]}]
+    assert new["sensitivity_scenarios"][2] == cfg["sensitivity_scenarios"][2] and retornos.without_b3_only(new, ["CCCC3.B3"])["sensitivity_scenarios"][1][1]["exclusion_flags"][0]["values"] == ["CCCC3.B3"]
+    # a janela do Yahoo que a base de origem já trazia pela B3 volta ao cenário
+    before = pl.DataFrame({"company_id": [B, C], "formation_date": ["2021-03-31"] * 2, "price_source": ["b3_cotahist_total_return"] * 2, "provider_symbol": ["BBBB3.SA", "CCCC4.B3"]})
+    none = pl.DataFrame(schema={"company_id": pl.String, "formation_date": pl.String, "coluna": pl.String})
+    assert retornos.scenario_limits(new, none, none.select(comum.KEY), before) == {"main": 0, "sem_retornos_b3": 1, "outro": 0}
+
+
+def test_o_limite_so_muda_pela_variavel_que_mudou():
+    table = lambda x, y: {"_w": pl.DataFrame({"variable": ["x", "y"], "d": ["2021-03-31"] * 2, "lower": [0.0, 0.0], "upper": [x, y]})}
+    check = lambda new, dates=frozenset(), own=None: retornos.limits_check(table(1.0, 1.0), new, "d", set(dates), own)
+    assert check(table(2.0, 1.0), own={"x": {"2021-03-31"}}) == [] == check(table(2.0, 2.0), {"2021-03-31"})
+    assert len(check(table(2.0, 2.0), own={"x": {"2021-03-31"}})) == 1 and len(check(table(2.0, 1.0), own={"x": {"2021-06-30"}})) == 1
 
 
 def test_as_janelas_que_as_regras_nao_alcancam_saem_contadas_com_a_causa(market):
