@@ -273,14 +273,16 @@ def without_repeated_steps(frame: pl.DataFrame) -> pl.DataFrame:
     return frame.with_columns(pl.col("treatment_timeline").map_elements(_distinct_steps, return_dtype=pl.String))
 
 
-def repeated_steps(frame: pl.DataFrame) -> list:
-    """The rows without_repeated_steps shortens, each with the dates it leaves out."""
-    out = []
-    for name, full, short in zip(frame["canonical_id"], frame["treatment_timeline"], without_repeated_steps(frame)["treatment_timeline"]):
-        if full != short:
-            kept = [step["available_date"] for step in json.loads(short)]
-            out.append({"canonical_id": name, "datas": [step["available_date"] for step in json.loads(full) if step["available_date"] not in kept]})
-    return out
+def repeated_steps(existing: pl.DataFrame, again: pl.DataFrame) -> list:
+    """The rows whose two histories only agree without the repeated steps, each with the dates of the steps of both sides; ``antes`` is None for a row of
+    ``again`` the file does not have. A row with the same history on both sides, repeated steps included, does not enter."""
+    file = dict(existing.select("canonical_id", "treatment_timeline").iter_rows())
+
+    def dates(text: Optional[str]) -> Optional[list]:
+        return None if text is None else [step["available_date"] for step in json.loads(text)]
+
+    return [{"canonical_id": name, "antes": dates(file.get(name)), "refeito": dates(text)} for name, text in again.select("canonical_id", "treatment_timeline").iter_rows()
+            if dates(file.get(name)) != dates(text)]
 
 
 def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list, ledger: Optional[list], basic_config: dict, allowance: dict,
@@ -296,8 +298,9 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
     and the accounts of the equations; that of v17 keeps the sum of the rules since v12 (kept_controls), so the new rows are those the file had, done again,
     plus those a control now touches. A document whose rows differ only in a warning the engine does not read (warnings_only) is done again too, and its
     receipt lists each one in so_aviso_diferente (pesquisador, cartão de 23/12/2026). The proof reads the histories without the steps that repeat the one
-    before (without_repeated_steps): v17 wrote some documents without them (115809 v2, BrasilAgro, in 24/12/2026), and the receipt lists each of those
-    rows, with the dates left out, in passo_repetido. A document already up to date stays. A document missing from the vintage, or one that does not give its rows back, stops the preparation. Returns the new frame and the receipt."""
+    before (without_repeated_steps): v17 wrote some documents without them (115809 v2, BrasilAgro, in 24/12/2026), and the receipt lists each row
+    that differs only by them, with the dates of both sides, in passo_repetido. A document already up to date stays. A document missing
+    from the vintage, or one that does not give its rows back, stops the preparation. Returns the new frame and the receipt."""
     v17 = [r for r in catalog["rules"] if r["rule_id"] not in {x["rule_id"] for x in rules}]
     v17_ids = {r["rule_id"] for r in v17}
     v17_before = v17 if before_catalog is None else [r for r in before_catalog["rules"] if r["rule_id"] in v17_ids]
@@ -336,10 +339,9 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
         again = shaped(before.filter(inside))
         outside, notices, repeated = before.filter(touched() & ~inside), [], []
         if not again.equals(existing) or outside.height:
-            full = pl.concat([again, shaped(outside)])
+            repeated = repeated_steps(existing, pl.concat([again, shaped(outside)]))
             existing, again, outside = (without_repeated_steps(f) for f in (existing, again, outside))
             outside = outside.filter(touched())
-            repeated = repeated_steps(full)
             notices = [] if again.equals(existing) else warnings_only(existing, again)
         if notices is None or outside.height:
             problems.append(f"{name}: as linhas lidas ({source}) não devolvem os controles da rodada anterior")

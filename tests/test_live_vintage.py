@@ -322,13 +322,28 @@ def test_a_step_that_only_repeats_the_one_before_does_not_stop_the_proof(monkeyp
     """BrasilAgro, ITR 03/2022 v2 (24/12/2026): the control done again writes a step at the date of the rule in the rows it does not change, and v17 does not."""
     rule, old = curated("N"), controls_with([])
     monkeypatch.setattr(ingest, "accounting_controls", with_steps({}))
-    listed = [{"canonical_id": name, "datas": ["2026-12-01"]} for name in ("r1", "r2")]
+    one, two = ["2026-11-16"], ["2026-11-16", "2026-12-01"]
     fewer = old.filter(pl.col("canonical_id") != "r2")  # the row the file lacks is touched only by the repeated step
-    for file in (old, fewer):
+    for file, before in ((old, one), (fewer, None)):
+        listed = [{"canonical_id": "r1", "antes": one, "refeito": two}, {"canonical_id": "r2", "antes": before, "refeito": two}]
         out, receipt = vintage.refreshed_controls(file, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
         assert receipt["162721 v1"]["estado"] == "refeito" and receipt["162721 v1"]["passo_repetido"] == listed and rule_ids(out, "r1") == {"N"}
         written = out.filter(pl.col("canonical_id") == "r1")["treatment_timeline"][0]
         assert [step["available_date"] for step in json.loads(written)] == ["2026-11-16", "2026-12-01"]  # the file keeps the history the control wrote
+
+
+def test_the_receipt_lists_only_the_rows_whose_two_histories_differ(monkeypatch):
+    rule, one, two = curated("N"), ["2026-11-16"], ["2026-11-16", "2026-12-01"]
+    repeated = with_steps({})(document_rows(), {"rules": []}, {}, {}).select(FILE_COLUMNS)
+    monkeypatch.setattr(ingest, "accounting_controls", fake_controls)  # only the file has the step
+    out, receipt = vintage.refreshed_controls(repeated, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+    assert receipt["162721 v1"]["passo_repetido"] == [{"canonical_id": name, "antes": two, "refeito": one} for name in ("r1", "r2")]
+    monkeypatch.setattr(ingest, "accounting_controls", with_steps({}))  # both sides have it
+    out, receipt = vintage.refreshed_controls(repeated, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+    assert receipt["162721 v1"]["estado"] == "refeito" and "passo_repetido" not in receipt["162721 v1"]
+    mixed = pl.concat([repeated.filter(pl.col("canonical_id") == "r1"), controls_with([]).filter(pl.col("canonical_id") == "r2")])  # r1 in both, r2 only done again
+    out, receipt = vintage.refreshed_controls(mixed, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+    assert receipt["162721 v1"]["passo_repetido"] == [{"canonical_id": "r2", "antes": one, "refeito": two}]
 
 
 @pytest.mark.parametrize("extras", [({"analytic_value": "9"},), ({"control_restrictions": ["x"]},), ({"quality_status": "x"},), ({"analytical_scale": "MIL"},),
