@@ -1,5 +1,5 @@
 {
- "descricao": "Textos do dicionário que mudam na Base 4.0. A cadeia copia a configuração da base anterior, e com ela os textos da v17, que passam a descrever errado a base nova. 'acrescenta' são entradas que faltam (vão para a chave dictionary da configuração da base); 'substitui' troca campos de entradas que já existem (chave dictionary_overrides, com os mesmos nomes de campo); 'retira' são entradas de colunas que saíram. Nenhum texto tem contagem: as da base saem só com ela pronta. Nada aplica este arquivo ainda (docs/pesquisa/base_4_0/LEIA_ME.md).",
+ "descricao": "Textos do dicionário que mudam na Base 4.0. A cadeia copia a configuração da base anterior, e com ela os textos da v17, que passam a descrever errado a base nova. 'acrescenta' são entradas que faltam (na base, se a variável já tem entrada, o texto dela é trocado); 'substitui' troca campos de entradas que já existem (chave dictionary_overrides, com os mesmos nomes de campo); 'retira' são entradas de colunas que saíram. Nenhum texto tem contagem: as da base saem só com ela pronta. O bloco base entra em configurar-decisoes, e o bloco painel, em atualizar publicar --textos (docs/operacao/ATUALIZACAO.md).",
  "base": {
   "acrescenta": {
    "gross_debt_without_leases": {
