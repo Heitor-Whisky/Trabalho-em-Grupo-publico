@@ -249,3 +249,41 @@ def test_a_marca_antiga_de_valor_mudado_fora_do_log_vai_para_a_lista():
                           "capitalizacao_unit": ["true", "true", "false", "true"], "capitalizacao_corrigida": ["true", "false", "false", "false"]})
     out = capitalizacao.unexplained_marks(changed, marks)
     assert out.select("company_id", "marcas_antigas").rows() == [("X", "capitalizacao_unit|capitalizacao_corrigida")]
+
+
+def test_a_marca_da_prova_posterior_cobre_as_correcoes_da_propria_ff3():
+    """Pesquisador, 24/12/2026, cartão "Marcar todas, numa coluna só": além do registro do erro provado, marca o mês que a FF3 corrigiu com documento
+    entregue depois dele. A coluna da FF3 só marca com a data da prova posterior à data de informação da linha; o FRE só confirmado depois não marca. O FRE mantido por
+    informação posterior marca sempre (revisão independente do PR 213, A1): a data até o mês é de documento que não confirma o número (023574)."""
+    from datetime import date
+    row = lambda month, **k: dict(company_id="X", ano_mes=month, a=date(int(month[:4]), int(month[5:]), 28), finalidade=k.pop("finalidade", "mensal"),
+                                  erro_provado_prova_posterior=k.pop("erro", None), erro_provado_data_prova=k.pop("erro_data", None),
+                                  fre_desmentido_prova_posterior=k.pop("fre", False), fre_desmentido_data_prova=k.pop("fre_data", None),
+                                  tesouraria_prova_posterior_ON=k.pop("tes", False), tesouraria_data_prova_ON=k.pop("tes_data", None),
+                                  fre_mantido_por_informacao_posterior=k.pop("mantido", False), fre_data_informacao_posterior=k.pop("mantido_data", None),
+                                  fre_confirmacao_posterior=k.pop("confirmado", False), fre_data_confirmacao=k.pop("confirmado_data", None))
+    table = pl.DataFrame([row("2020-01"),
+                          row("2020-02", erro=True, erro_data="2020-06-01"),
+                          row("2020-03", fre=True, fre_data=date(2020, 5, 15)),
+                          row("2020-04", fre=True, fre_data=date(2020, 5, 15), tes=True, tes_data=date(2020, 8, 14)),
+                          row("2020-05", mantido=True, mantido_data=date(2019, 11, 12), confirmado=True, confirmado_data=date(2020, 9, 30)),  # a data até o mês não vale: fica a da confirmação
+                          row("2020-10", mantido=True, mantido_data=date(2019, 11, 12)),      # marca, e a data até o mês não é gravada
+                          row("2020-06", mantido=True, mantido_data=date(2020, 9, 13)),
+                          row("2020-07", mantido=True),                                        # sem data identificada: marca, por cautela
+                          row("2020-08", confirmado=True, confirmado_data=date(2020, 12, 1)),  # só confirmado depois: não marca
+                          row("2020-09", fre=True, fre_data=date(2020, 12, 1), finalidade="dezembro_formacao")],
+                         schema_overrides={"erro_provado_prova_posterior": pl.Boolean, "erro_provado_data_prova": pl.String, "fre_desmentido_data_prova": pl.Date,
+                                           "tesouraria_data_prova_ON": pl.Date, "fre_data_informacao_posterior": pl.Date, "fre_data_confirmacao": pl.Date})
+    late = capitalizacao.late_proof(table).sort("ano_mes")
+    assert late.select("ano_mes", "colunas", "data_prova").rows() == [
+        ("2020-02", "erro_provado_prova_posterior", "2020-06-01"),
+        ("2020-03", "fre_desmentido_prova_posterior", "2020-05-15"),
+        ("2020-04", "fre_desmentido_prova_posterior;tesouraria_prova_posterior_ON", "2020-08-14"),
+        ("2020-05", "fre_mantido_por_informacao_posterior", "2020-09-30"),
+        ("2020-06", "fre_mantido_por_informacao_posterior", "2020-09-13"),
+        ("2020-07", "fre_mantido_por_informacao_posterior", None),
+        ("2020-10", "fre_mantido_por_informacao_posterior", None)]
+    report = capitalizacao.proof_columns_report(table, late)
+    assert report["meses_por_coluna"]["fre_desmentido_prova_posterior"] == 2 and "leitura_corrigida_prova_posterior" in report["ausentes_da_tabela"]
+    assert capitalizacao.late_proof(table.drop("erro_provado_prova_posterior")) is None
+    assert "fre_confirmacao_posterior" not in capitalizacao.PROOF_COLUMNS

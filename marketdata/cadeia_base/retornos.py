@@ -73,7 +73,7 @@ RETURN_COLUMNS = frozenset(
 # colunas que leem a janela corrigida numa formação posterior
 SIGNAL_COLUMNS = frozenset(["mom_12_1", "mom_start_date", "mom_end_date", "beta_capm", "beta_ff3_mkt", "beta_ff3_smb", "beta_ff3_hml", "beta_months", "mom_adjustment",
                             "beta_months_replaced", "beta_months_excluded", "signal_adjusted", "mom_12_1_compound", "mom_compound_mark", "ret_capm_3m", "ret_ff3_3m",
-                            "factor_status_3m"])
+                            "factor_status_3m", "beta_months_predecessor", "beta_months_previous_selection"])
 MOMENTUM_COLUMNS = frozenset(["mom_12_1", "mom_start_date", "mom_end_date", "mom_adjustment", "mom_12_1_compound", "mom_compound_mark"])
 MOMENTUM_MONTHS = 12
 DERIVED_FILES = (PANEL_TABLE, "retornos_formacao.parquet", "correcoes_retorno.csv", "por_data.csv", "selecao_instrumentos.csv", "manifest.json")
@@ -201,7 +201,8 @@ def redone(measured: pl.DataFrame, previous: pl.DataFrame, bars: pl.DataFrame) -
 def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame, bars: pl.DataFrame, partial: bool = False,
           rights: pl.DataFrame = None) -> dict:
     """{"tabela": as correções novas inteiras, "delta": as acrescentadas ou trocadas, "yahoo": as que ficam no Yahoo sem série da B3, "sem_janela": as do
-    registro sem janela (só com ``partial``), "substituidas": as suspensões que o registro troca, com o motivo antigo, "refeitas": as que já
+    registro sem janela (só com ``partial``), "sem_papel": as do registro cuja janela existe mas não tem papel escolhido na formação (não há retorno a corrigir),
+    "substituidas": as suspensões que o registro troca, com o motivo antigo, "refeitas": as que já
     estavam na B3 e passam à fórmula decidida do dia-ex, "sem_comparacao" e "formula_antiga": as janelas que as regras não alcançam}. ``rights``: a tabela dos direitos de subscrição, ou None. ``windows``: retornos_formacao da formação de que o passo parte."""
     from marketdata.services.return_rules import KEPT_COLUMNS, b3_window_corrections, b3_window_states, delisting_corrections, rights_corrections
 
@@ -212,6 +213,9 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
     if lost.height and not partial:
         raise SystemExit(f"saída do registro sem janela na formação: {lost.select(KEY).head(5).rows()}")
     registry = registry.join(lost.select(KEY), on=KEY, how="anti")
+    # a janela existe para toda companhia da formação; sem papel escolhido ela não tem retorno, e a correção não teria o que trocar
+    idle = registry.join(w.filter(pl.col("provider_symbol").is_null()).select(KEY), on=KEY, how="semi")
+    registry = registry.join(idle.select(KEY), on=KEY, how="anti")
     exits = delisting_corrections(registry, w, bars)
     done = applied(exits, previous)  # a base anterior já leva esta saída, com o mesmo valor (a cadeia seguinte lê o mesmo registro)
     exits = exits.join(done, on=KEY, how="anti")
@@ -259,7 +263,7 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
         raise SystemExit("as correções de retorno anteriores não têm provider_symbol")
     delta = pl.concat([exits, moved, again], how="diagonal_relaxed").sort(KEY)
     stays = previous.join(delta.select(KEY), on=KEY, how="anti")
-    return {"tabela": pl.concat([stays, delta], how="diagonal_relaxed").sort(KEY), "delta": delta, "yahoo": kept, "sem_janela": lost, "substituidas": replaced,
+    return {"tabela": pl.concat([stays, delta], how="diagonal_relaxed").sort(KEY), "delta": delta, "yahoo": kept, "sem_janela": lost, "sem_papel": idle, "substituidas": replaced,
             "refeitas": again, "sem_comparacao": unmatched.select(*listed, "causa").sort(KEY), "formula_antiga": old_formula.select(*listed, "grupo", "causa").sort(KEY)}
 
 
@@ -436,7 +440,8 @@ def configurar(c) -> dict:
         kinds = lambda t, n: dict(sorted(t.group_by(n).len().iter_rows()))
         summary[run] = {"origem": rel(c, path), "origem_sha256": sha(path), "painel_sha256": sha(result / PANEL_TABLE), "correcoes_antes": rel(c, old),
                         "correcoes_antes_sha256": sha(old), "novas_por_tipo": kinds(tables[run]["delta"], "correction_type"),
-                        "ficam_no_yahoo": kinds(tables[run]["yahoo"], "situacao_b3"), "registro_sem_janela": [list(map(str, r)) for r in tables[run]["sem_janela"].select(KEY).rows()]}
+                        "ficam_no_yahoo": kinds(tables[run]["yahoo"], "situacao_b3"), "registro_sem_janela": [list(map(str, r)) for r in tables[run]["sem_janela"].select(KEY).rows()],
+                        "registro_sem_papel": [list(map(str, r)) for r in tables[run]["sem_papel"].select(KEY).rows()]}
         for name in DECLARED_FIELDS:
             path = c.O / f"retornos/janelas_{name}_{run}.csv"
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -459,7 +464,7 @@ def configurar(c) -> dict:
     result = {"tudo_ok": True, **summary, "retornos": digests, "base_de_origem_sha256": sha(source["base"] / "resultado/base_principal.parquet"),
               "identidade": identity(c, *modules(*IDENTITY))}
     write_json(c.O / "retornos/configuracao.json", result)
-    print(json.dumps({r: {k: summary[r][k] for k in ("novas_por_tipo", "ficam_no_yahoo", "refeitas_na_formula_decidida", "registro_sem_janela", *DECLARED_FIELDS)} for r in configs}, ensure_ascii=False))
+    print(json.dumps({r: {k: summary[r][k] for k in ("novas_por_tipo", "ficam_no_yahoo", "refeitas_na_formula_decidida", "registro_sem_janela", "registro_sem_papel", *DECLARED_FIELDS)} for r in configs}, ensure_ascii=False))
     return result
 
 

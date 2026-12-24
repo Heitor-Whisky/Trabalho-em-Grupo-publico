@@ -4,7 +4,7 @@ O que a base não sabe, não corrige ou só marca. São os limites já conhecido
 
 ## Informação na data
 
-- **Correção provada depois do mês.** O valor de mercado é o certo para o mês, mas parte das correções usa documento entregue depois. Filtre por `capitalizacao_prova_posterior` se o estudo só aceita o que se sabia. Contagem na base: pendente.
+- **Correção provada depois do mês.** O valor de mercado é o certo para o mês, mas parte das correções usa documento entregue depois. Filtre por `capitalizacao_prova_posterior` se o estudo só aceita o que se sabia. Desde 24/12/2026 a marca cobre também as correções da própria FF3 (FRE desmentido, tesouraria pela posição seguinte, leitura corrigida e outras), e não só o registro do erro provado. No ensaio com a FF3 2.25 definitiva são 715 meses de 158 companhias; nas formações da rodada5_base seriam 174 linhas de 104 companhias. Linhas na base: <!--n:linhas_prova_posterior-->pendente<!--/n-->.
 - **Painel lido direto.** Algumas células usam uma versão entregue depois do corte, porque a original não está nos dados abertos. Na v17 são 1.862 células de 58 companhias com `result_known_at_observation_cutoff` falso, por essa causa ou por outra. A leitura com `as_of` respeita a data; quem abre o painel direto tem de olhar `result_available_from`. A regra geral ainda não foi decidida ([detalhe](../pendencias/ebitda_divulgado.md)).
 - **Primeiro divulgado.** A base usa a primeira versão que sobrevive à seleção. Revisão posterior não entra; a linha leva `revisao_conhecida_nao_usada`.
 - **Marcas do passado.** `company_rows_main` e `company_rows_common` contam a amostra inteira e só servem para cenário.
@@ -16,7 +16,6 @@ O que a base não sabe, não corrige ou só marca. São os limites já conhecido
 - **EBITDA divulgado cobre pouco.** A coleta tem 62 exercícios. Fora dela, a divergência entre DVA e DFC continua deixando o EBITDA vazio ([detalhe](../pendencias/ebitda_divulgado.md)).
 - **Risco sacado vazio não é zero.** Muitas companhias só abriram a conta com a regra contábil de 2024. A série não se compara no tempo sem cuidado ([medição](../../../versionado/audits/risco_sacado_20261223/LEIA_ME.md)).
 - **Caixa e dívida que só a nota mostra.** A correção vale onde a nota foi lida. Nas demais, vale a conta do balanço ([medição](../../../versionado/audits/caixa_divida_20261223/LEIA_ME.md)).
-- **IGB (006815) em 2011** mistura escalas na visão da época do painel. A companhia não tem linha na base antes de 2013 ([detalhe](../pendencias/v17_errata_e_antigos.md)).
 - **"Ausente no painel" não é "inexistente na CVM".** O painel começa em 03/2011.
 
 ## Valor de mercado
@@ -30,14 +29,14 @@ O que a base não sabe, não corrige ou só marca. São os limites já conhecido
 
 ## Retornos, momento e betas
 
-- **Janelas que ficam no Yahoo.** Onde a série da B3 quebra, a segunda fonte não confirma o retorno. Na medição sobre a v17 são 206, e 127 delas levam `retorno_yahoo_sem_serie_b3`. Contagem na base: pendente.
-- **Janela sem rótulo de segunda fonte.** Na v17, 771 linhas têm `return_cross_check` vazio, e 232 seguiriam assim ([detalhe](../pendencias/estresse_retornos_cadastro.md)). Contagem na base: pendente.
+- **Janelas que ficam no Yahoo.** Onde a série da B3 quebra, a segunda fonte não confirma o retorno. Na medição sobre a v17 são 206, e 127 delas levam `retorno_yahoo_sem_serie_b3`. Na base ficam <!--n:janelas_yahoo-->pendente<!--/n-->, <!--n:linhas_yahoo_sem_b3-->pendente<!--/n--> com a marca.
+- **Janela sem rótulo de segunda fonte.** Na v17, 771 linhas têm `return_cross_check` vazio, e 232 seguiriam assim ([detalhe](../pendencias/estresse_retornos_cadastro.md)). Linhas na base: <!--n:janelas_sem_rotulo-->pendente<!--/n-->.
 - **Saída da bolsa por valor que não é certo.** Há saídas pelo teto da oferta (Somos), sem a parcela contingente (IGB) ou pela alternativa em dinheiro. A ressalva está na coluna própria do [registro](../../../versionado/live/deslistagem/LEIA_ME.md).
 - **Onze janelas sem a ponta final** e fora do registro. Sete têm documento e esperam preço; as quatro de 2011 ficam antes do período da base ([detalhe](../pendencias/estresse_retornos_cadastro.md)).
 - **Um pregão fora entre janelas.** A saída é o fechamento da formação seguinte, e a entrada, o pregão depois dela. Quem encadeia retornos perde cerca de um pregão por trimestre.
 - **`return_extreme_review` só marca altas** acima de 100%. Quedas grandes ficam sem marca.
 - **TIET em 2017** não tem beta de 06 a 12/2017.
-- **`ret_capm_pct` e `ret_ff3_pct`** só existem até onde vão os fatores do NEFIN. Data final na base: pendente.
+- **`ret_capm_pct` e `ret_ff3_pct`** só existem até onde vão os fatores do NEFIN. A última janela com fator termina em <!--n:fatores_ate-->pendente<!--/n-->, e <!--n:linhas_sem_fator-->pendente<!--/n--> linhas ficam sem ele.
 
 ## Cadastro
 

@@ -84,7 +84,7 @@
                                       "ZERO_E_PASSO", "REINICIO_COM_TESTES", "FRE_TODA_HISTORIA", "PORTAO_FRE_CONFIRMADO", "ANCORA_NA_DATA_EX", "CAPITAL_EM_REAIS_IGNORADO",
                                       "ITR_CONTRA_FRE_ZERO", "EMPATE_ITR_ANTES_DO_FRE"],
   "regras_que_entram_com_os_prs": {"TESOURARIA_POSICAO_MAIS_RECENTE": 114, "FRE_DESMENTIDO_PELO_SEGUINTE": 117, "QUADRO_ANTES_DO_FLUXO": 117, "FRE_SO_O_AUMENTO": 119, "FRE_SO_O_AUMENTO_PELO_17_1": 137, "FLUXO_TOTAL_APOS_O_EVENTO": 137, "CONVERSAO_DESMENTIDA_PELO_BALANCO": 137, "TESOURARIA_BASE_DAS_EMITIDAS": 124, "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": 125, "ANTECIPADO_PELA_QUANTIDADE": 127, "D35_QUADRO_DEPOIS_DA_APROVACAO": 128, "C6_17_3_DO_RAD": 128, "DISTRIBUICAO_NO_RAD": 128, "VIZINHO_COM_QUADRO_DESATUALIZADO": 128, "VERSOES_ENET_COM_17_3_DA_ULTIMA": 130, "TESOURARIA_ESCALA_PELOS_VIZINHOS": 129, "TESOURARIA_NEGATIVA_PELO_MODULO": 129, "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR": 129, "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA": 129, "DISTRIBUICAO_SEM_FLUXO_NO_MEIO": 131, "TESOURARIA_VIZINHA_DISTANTE_IGUAL": 132, "TESOURARIA_ITEM_15_1_CONFIRMA": 132, "MOVIMENTO_SEM_DOCUMENTO_NA": 133, "EMITIDAS_DO_MESMO_DOCUMENTO": 135, "TESOURARIA_DA_SERIE_DAS_EMITIDAS": 134, "TESOURARIA_SEM_O_CANCELADO": 136, "EVENTO_DE_CLASSE_UMA_VEZ": 138, "SUCESSAO_SEM_A_UNIT": 142, "PRECO_COM_EVENTO_DA_CLASSE_PN": 143, "CONVERSAO_PARCIAL_DESFEITA": 144, "ANCORA_COM_QUADRO_ANTERIOR": 145, "QUANTIDADE_DESMENTIDA_DEPOIS": 145, "REAPRESENTACAO_ANTIGA_NAO_CONDENA": 147, "CLASSES_DAS_VERSOES_DO_RAD": 150, "CLASSES_DO_CAPITAL_EMITIDO": 150, "COMPANHIA_PELO_INDICE": 152, "BALANCO_LIQUIDO_DA_TESOURARIA": 152, "D42_UM_SO_ATE_O_QUADRO": 200},
-  "tabela": "capitalizacao_documental.parquet (variante contemporânea), a linha-base da F2"
+  "tabela": "C:/motor_execucoes/ff3_pacote_v2_25/dados/capitalizacao_documental.parquet, a linha-base da F2"
  },
  "f2_capitalizacao": {
   "regras": "versionado/live/capitalizacao",
@@ -92,7 +92,7 @@
   "mes_cobertura": ["<AAAA-MM>"],
   "patrimonio": "rodada6",
   "_patrimonio": "Recomendação do roteiro: rodar a F3 antes da F2, para a parte C ler o patrimônio do painel novo (rodada6) e não o da rodada5. A F3 não depende da F1 nem da F2.",
-  "cotahist": ["<COTAHIST diário de 2010 em diante, de liquidez_classe.ler_cotahist>", "versionado/research/cotahist_b3_2009_20261210/cotacoes.parquet"],
+  "cotahist": ["<COTAHIST diário de 2010 a 11/2026, de liquidez_classe.ler_cotahist>", "versionado/research/cotahist_b3_2009_20261210/cotacoes.parquet"],
   "comparar": "<a capitalização que a formação da rodada5_base leu (inputs.market_capitalization)>"
  },
  "f3_motor": {
@@ -160,7 +160,7 @@
   "preparos": [
    "atualizar preparar rodada6_0 --dicionario versionado/live/dicionario_rodada6.json --juiz-ebitda <catálogo> --quebras-receita --versoes-fora",
    "atualizar preparar rodada6_1 --safra data/raw/safras/<AAAAMMDD> --a-partir rodada6_0 --quebras-receita --versoes-fora",
-   "atualizar preparar rodada6 --versao1 --a-partir rodada6_1 --quebras-receita"
+   "atualizar preparar rodada6 --versao1 --a-partir rodada6_1 --quebras-receita --safra-guardada data/raw/safras/<AAAAMMDD>"
   ],
   "_preparos": "O juiz e o dicionário só entram no preparo completo (o --safra herda as configurações da rodada anterior e recusa --dicionario e --juiz-ebitda); o --versao1 recusa --safra e --dicionario. Por isso são três preparos em cadeia e uma rodada só, inteira. A prova do preparo completo (B1, C3 da revisão do PR 115) está feita.",
   "rodar": "atualizar rodar rodada6 --destacado",
@@ -192,9 +192,9 @@
    "rotulo_base": "rodada6_base",
    "rodada": "C:/motor_execucoes/vivo_rodada6",
    "staging": "C:/motor_execucoes/vivo_rodada6_base",
-   "recibos": "data/audits/rodada6_base_<AAAAMMDD>",
+   "recibos": "data/audits/rodada6_base_20270105",
    "base_anterior": "data/live/bases/viva_20261125_rodada5",
-   "base_nova": "data/live/bases/viva_<último pregão>_rodada6",
+   "base_nova": "data/live/bases/viva_20270104_rodada6",
    "staging_anterior": "C:/motor_execucoes/vivo_rodada5_base",
    "recibos_anterior": "data/audits/rodada5_base_20261212",
    "trava_anterior": "trava_aceitar_com_motivos_proprios.json",
@@ -203,18 +203,23 @@
    "nome_correcoes": "correcoes_valor_rodada6.csv",
    "correcoes_novas": "versionado/live/correcoes_valor/correcoes_notas_20261223.csv",
    "regra_da_trava": "regras_rodada6",
-   "rotulos_da_trava": {"a": "viva_20261125_rodada5", "b": "viva_<último pregão>_rodada6"},
+   "rotulos_da_trava": {"a": "viva_20261125_rodada5", "b": "viva_20270104_rodada6"},
    "capitalizacao_nova": {"tabela": "C:/motor_execucoes/capitalizacao_rodada6/capitalizacao_documental_contemporanea.parquet",
                           "log_marca": "C:/motor_execucoes/capitalizacao_rodada6/log_marca.csv"},
-   "mercado_estendido": {"pasta": "C:/motor_execucoes/mercado_rodada6", "fila_lida": "<fila_mercado.csv com a coluna leitura preenchida>", "outros": {"risk_free": "<CDI até o último pregão da montagem>", "market_factors": "<fatores até o último pregão da montagem>"}},
-   "retornos_novos": {"registro": "versionado/live/deslistagem/registro_deslistagem.csv", "series_b3": ["<séries da B3 com cash_formula canonical, com as ações recebidas nas saídas da bolsa>"], "declaracao": "config/cadeia_base/rodada6_retornos_declaracao.json",
+   "mercado_estendido": {"pasta": "C:/motor_execucoes/mercado_rodada6", "fila_lida": "C:/motor_execucoes/mercado_rodada6/fila_lida.csv", "outros": {"risk_free": "data/research/cdi_bcb_20270105/cdi_diario.parquet", "market_factors": "versionado/research/nefin_20261018/nefin_factors.csv"}, "fatores_ate": "2026-09-08"},
+   "retornos_novos": {"registro": "versionado/live/deslistagem/registro_deslistagem.csv", "series_b3": ["C:/motor_execucoes/series_b3_rodada6/series_b3.parquet"], "declaracao": "config/cadeia_base/rodada6_retornos_declaracao.json",
      "parcelas": "versionado/live/parcelas_b3/parcelas_iguais.csv", "direitos": "versionado/live/direitos_subscricao/direitos_subscricao.csv"},
    "sinais_b3": true,
    "decisoes_da_base": {"debt_without_leases": true, "fca_situation": true},
-   "textos_do_dicionario": "versionado/live/dicionario_base/textos_base_4_0.json"
+   "textos_do_dicionario": "versionado/live/dicionario_base/textos_base_4_0.json",
+   "amostra_principal_esperada": {"linhas": 11704, "companhias": 353},
+   "trava": {"_decisoes": "Heitor, 12/12/2026: 'Aceitar com prova por linha' (12:53 UTC); 026441 e motivos próprios dos cenários (13:49 UTC); herança do índice (15:02 e 15:05 UTC, em recalcular_marcas); nome pela trilha, 'Aceitar, na célula exata' (15:23 UTC)", "so_elegibilidade": "aceitar", "motivos_proprios": true, "nome_pela_trilha": true},
+   "cadeia_antiga": ["vivo_rodada5_base", "data/live/rodada5/", "data/live/rodada5_base/", "vivo_rodada4_base", "data/live/rodada4/", "data/live/rodada4_base/", "vivo_capunica", "data/live/rodada3/", "base_viva_rodada3_20261201"]
   },
   "_fontes_marcas": "Ficam os da rodada5_base: a etapa controle-marcas refaz as marcas dela. O log_marca.csv da base inteira entra por capitalizacao_nova.",
-  "amostra_principal_esperada": "<medir na primeira passada; a rodada5_base tinha 11.704 linhas e 353 companhias>"
+  "_datas": "O mercado (B3, Yahoo, CDI) é coletado uma vez, na manhã de 05/01/2027, com o último pregão em 04/01/2027; as pastas levam a data da coleta. O NEFIN para em 08/09/2026 (fatores_ate). Se um destes mudar, a configuração da cadeia muda antes do preflight, nunca depois.",
+  "mercado": "config/mercado/rodada6.json",
+  "series": "config/fase_f/series_canonicas_rodada6.json"
  },
  "f5_estresse": {
   "quality_gate": "python -m marketdata quality-gate --base <base nova> --painel data/live/rodada6 --saida data/audits/fase_f_<AAAAMMDD>/qualidade --exigir",

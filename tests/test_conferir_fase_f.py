@@ -26,7 +26,7 @@ def test_a_configuracao_da_fase_f_le_e_cita_arquivos_que_existem():
 def test_a_conferencia_roda_sem_o_pc_e_da_um_estado_a_cada_item():
     mod = _modulo()
     rel = mod.conferir(no_pc=False, sha=False)
-    assert set(rel["resumo"].values()) <= {mod.OK, mod.PENDENTE, mod.FORA}
+    assert set(rel["resumo"].values()) <= {mod.OK, mod.PENDENTE, mod.FORA, mod.A_MAO}
     assert rel["itens"]["disco"]["estado"] == mod.FORA
     # todo caminho relativo do registro fora de data/ existe no checkout
     faltando = [l for l in rel["itens"]["insumos"]["linhas"] if l["estado"] == mod.PENDENTE]
@@ -115,3 +115,36 @@ def test_b6_fecha_quando_toda_chave_documental_e_o_id_de_um_registro_do_catalogo
     catalogo.write_text(json.dumps({"records": [registro | {"source": {"local_file": "D:/a.pdf"}}]}), encoding="utf8")
     item = mod.contas_documentais(cfg, no_pc=True)
     assert item["estado"] == mod.PENDENTE and item["configs"][0]["sem_registro"] == 1
+
+
+def test_a_cadeia_e_o_mercado_da_rodada6_estao_prontos_e_dizem_a_mesma_coleta():
+    mod = _modulo()
+    cfg = json.loads((ROOT / "config/fase_f/rodada6.json").read_text("utf8"))
+    cadeia, mercado = mod.cadeia_base_opcoes(cfg), mod.mercado_da_rodada(cfg, no_pc=False)
+    assert cadeia["estado"] == mod.OK, cadeia
+    assert mercado["estado"] == mod.OK, mercado
+
+
+def test_campo_por_preencher_ou_coleta_diferente_deixa_pendente(tmp_path, monkeypatch):
+    mod = _modulo()
+    monkeypatch.setattr(mod, "ROOT", tmp_path)
+    cfg = json.loads((ROOT / "config/fase_f/rodada6.json").read_text("utf8"))
+    f4 = cfg["f4_base"]
+    cadeia = json.loads((ROOT / f4["cadeia"]).read_text("utf8"))
+    for p in (f4["mercado"], f4["series"], f4["cadeia"], cadeia["retornos_novos"]["declaracao"], "marketdata/cadeia_base/decisoes.py"):
+        (tmp_path / p).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / p).write_text((ROOT / p).read_text("utf8"), "utf8")
+    assert mod.mercado_da_rodada(cfg, no_pc=False)["estado"] == mod.OK
+    cadeia["mercado_estendido"]["outros"]["risk_free"] = "data/research/cdi_bcb_20270104/cdi_diario.parquet"
+    cadeia["recibos"] = f4["campos_que_mudam"]["recibos"] = "data/audits/rodada6_base_<AAAAMMDD>"
+    (tmp_path / f4["cadeia"]).write_text(json.dumps(cadeia), "utf8")
+    assert not mod.mercado_da_rodada(cfg, no_pc=False)["testes"]["uma_coleta_so"]
+    item = mod.cadeia_base_opcoes(cfg)
+    assert item["estado"] == mod.PENDENTE and item["cadeia"]["por_preencher"] == ["recibos: data/audits/rodada6_base_<AAAAMMDD>"]
+
+
+def test_a_saida_e_1_com_item_pendente(monkeypatch, capsys):
+    mod = _modulo()
+    for estado, saida in ((mod.PENDENTE, 1), (mod.A_MAO, 0)):
+        monkeypatch.setattr(mod, "conferir", lambda *a: {"resumo": {"x": estado}})
+        assert mod.main([]) == saida
