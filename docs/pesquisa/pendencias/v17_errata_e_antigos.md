@@ -99,6 +99,8 @@ Auditoria do programa, da v17 e da base viva `viva_20261125`, com reprodução p
 - **Visão reapresentada:** o terceiro trimestre de 2023 e os doze meses de 09/2023, 03 e 06/2024 contam os nove meses de 2024 no lugar do trimestre (receita de 06/2024: R$ 7.692 milhões na v17, R$ 5.267 milhões no certo).
 - São 55 células do painel, todas na [lista única](../ERRATA_V17.md). A base didática não tem a CEG.
 
+**Afluente (022179), trimestre e nove meses trocados no ITR 09/2014 (mesma revisão, 24/12/2026).** O ITR 09/2015 traz as duas janelas de 2014 no lugar certo. Na visão da data, erram o terceiro e o quarto trimestre de 2014 (receita de R$ 24.882 mil e R$ 26.224 mil na v17, R$ 8.419 mil e R$ 9.761 mil no certo) e os doze meses de 09/2014 e de 03 a 09/2015, em receita, EBIT, lucro antes do imposto, imposto e lucro. A visão reapresentada está certa. Células na [lista única](../ERRATA_V17.md).
+
 ## 0i. Limitações registradas na v17 (30/10/2026)
 
 - **Smart Fit 2T26 no painel PIT.** A versão 1 do ITR (documento 160180, 05/08/2026) traz a receita individual na coluna consolidada do trimestre, R$ 702,8 mi, e a versão 2 (160235, 06/08/2026) corrigiu para R$ 2.177,1 mi. A regra da v17 é a primeira versão arquivada, então ela lê a versão 1 com o erro: são 59 células da referência 2026-06-30, e `Fundamentals("v17").value` devolve R$ 702,8 mi. A base principal vai até a referência 2026-03-31, então nenhuma regressão usa esse dado; `metadados_regressoras` traz 6 dessas células. A leitura do reapresentado está certa. **Nos releases vivos está resolvido desde a rodada 2:** a versão 1 sai pela lista `versionado/live/versoes_fora.json` ([prova](../../../versionado/audits/versoes_erro_20261130/prova_smartfit.md)).

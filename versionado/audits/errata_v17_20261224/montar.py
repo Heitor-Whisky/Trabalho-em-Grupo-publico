@@ -480,6 +480,43 @@ for fluxo in ["revenue", "ebit", "profit_before_tax", "income_tax", "net_income_
         for referencia in ["2023-09-30", "2024-03-31", "2024-06-30"]:
             corrigir_ceg(nome, referencia, ceg(nome + "_restated", referencia) - (nove_meses - trimestre_2023), reapresentada=True)
 
+# --- painel: Afluente, trimestre e nove meses trocados no ITR 09/2014 ----------------------------------------------
+# O ITR 09/2015 traz as duas janelas de 2014 no lugar certo. Os doze meses certos seguem o acumulado.
+AFLUENTE = "BR_CVM_022179"
+F_AFL = ("docs/pesquisa/pendencias/v17_errata_e_antigos.md, item 0l; ITR 09/2014 (colunas trocadas) e ITR 09/2015 "
+         "(comparativo de 2014)")
+CAUSA_AFL = "O ITR 09/2014 traz os nove meses na coluna do trimestre e o trimestre na coluna dos nove meses."
+
+
+def afluente(coluna: str, referencia: str) -> float:
+    return numero(P.loc[(AFLUENTE, referencia), coluna])
+
+
+def corrigir_afluente(variavel: str, referencia: str, certo: float) -> None:
+    no_painel(AFLUENTE, referencia, variavel, afluente(variavel, referencia), certo, situacao=PROVADO, natureza="erro",
+              unidade="R$", causa=CAUSA_AFL, fonte=F_AFL, observacao=RAZOES)
+
+
+for fluxo in ["revenue", "ebit", "profit_before_tax", "income_tax", "net_income_total"]:
+    nove_meses, ano = afluente(f"{fluxo}_quarter", "2014-09-30"), afluente(f"{fluxo}_ttm", "2014-12-31")
+    trimestre = ano - afluente(f"{fluxo}_quarter", "2014-12-31")  # a v17 tirou do ano o trimestre, achando que eram os nove meses
+    a_mais = nove_meses - trimestre
+    tem_ebitda = fluxo == "ebit"
+    if fluxo in ("revenue", "ebit", "net_income_total"):
+        if not (iguais(nove_meses, afluente(f"{fluxo}_ytd_same_doc_prior_year", "2015-09-30"))
+                and iguais(trimestre, afluente(f"{fluxo}_quarter_same_doc_prior_year", "2015-09-30"))):
+            raise SystemExit(f"Afluente {fluxo}: o ITR 09/2015 não confirma a troca")
+        corrigir_afluente(f"{fluxo}_quarter_same_doc", "2014-09-30", trimestre)
+        corrigir_afluente(f"{fluxo}_ytd_same_doc", "2014-09-30", nove_meses)
+    for nome in [f"{fluxo}_quarter"] + ["ebitda_quarter", "ebitda_estimated_quarter"] * tem_ebitda:
+        corrigir_afluente(nome, "2014-09-30", trimestre)
+        corrigir_afluente(nome, "2014-12-31", ano - nove_meses)
+    for nome in [f"{fluxo}_ttm"] + ["ebitda", "ebitda_ttm", "ebitda_estimated_ttm"] * tem_ebitda:
+        for referencia, vezes in [("2014-09-30", 1), ("2015-03-31", 2), ("2015-06-30", 2), ("2015-09-30", 1)]:
+            if fluxo == "revenue" and referencia != "2015-09-30":
+                continue  # as três já estão na lista, pela prova de receita_apresentacao_20261129
+            corrigir_afluente(nome, referencia, afluente(nome, referencia) - vezes * a_mais)
+
 # --- painel: células que as regras novas mudam, em cadeia --------------------------------------------------------
 cadeia: dict[tuple[str, str, str, str], dict] = {}
 

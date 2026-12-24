@@ -1,6 +1,6 @@
 # Errata da v17, reunida
 
-A v17 é a âncora e não muda. Esta página reúne o que se sabe estar errado nela, com o valor certo e a fonte, até 24/12/2026. A lista completa está em [errata_v17.csv](../../versionado/audits/errata_v17_20261224/errata_v17.csv): 8.770 linhas de 328 companhias. O que a Base 4.0 muda, regra por regra, está em [MUDANCAS.md](base_4_0/MUDANCAS.md).
+A v17 é a âncora e não muda. Esta página reúne o que se sabe estar errado nela, com o valor certo e a fonte, até 24/12/2026. A lista completa está em [errata_v17.csv](../../versionado/audits/errata_v17_20261224/errata_v17.csv): 8.819 linhas de 328 companhias. O que a Base 4.0 muda, regra por regra, está em [MUDANCAS.md](base_4_0/MUDANCAS.md).
 
 **Na base didática, que alimenta as regressões, são 4.132 linhas, numa base de 11.768 formações.** O valor da v17 foi conferido, em todos eles, contra o arquivo entregue.
 
@@ -24,7 +24,7 @@ A v17 é a âncora e não muda. Esta página reúne o que se sabe estar errado n
 
 O arquivo [resumo_por_variavel.csv](../../versionado/audits/errata_v17_20261224/resumo_por_variavel.csv) traz a mesma conta para cada coluna do painel.
 
-**No painel contábil há mais 4.638 células, que a base não lê:** 1.018 na visão da data e 3.620 na reapresentada. Três em cada quatro vêm de uma conta que muda de código entre documentos e foi somada mais de uma vez (capital investido, D&A e EBITDA estimado). Em 3.416 reapresentadas a coluna não está no painel entregue, então o valor da v17 é o da fonte e não pôde ser conferido aqui.
+**No painel contábil há mais 4.687 células, que a base não lê:** 1.067 na visão da data e 3.620 na reapresentada. Três em cada quatro vêm de uma conta que muda de código entre documentos e foi somada mais de uma vez (capital investido, D&A e EBITDA estimado). Em 3.416 reapresentadas a coluna não está no painel entregue, então o valor da v17 é o da fonte e não pôde ser conferido aqui.
 
 ## Como ler a lista
 
