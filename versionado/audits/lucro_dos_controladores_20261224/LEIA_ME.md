@@ -18,7 +18,7 @@ O pesquisador escolheu em 24/12/2026, 23:24 UTC (cartão "Corrigir o lucro que a
 | --- | ---: | ---: | ---: | --- |
 | 2.03.09 zerada em todas as datas do balanço, 3.11.02 igual ao total e lucro individual igual ao total (folga de R$ 2 mil) | 285 | 97 | 22 | O total passa a 3.11.01, e 3.11.02 vira zero (`OWNERS_IN_NCI_LINE_`) |
 | 3.11.02 igual ao total, sem uma das outras provas, e lucro individual diferente de zero | 60 | 30 | 17 | As duas linhas ficam vazias, com causa (`OWNERS_ZERO_CONTRADICTED_`) |
-| Lucro individual zero (Tereos, 03/2013) | 1 | 1 | 1 | Fica: o zero dos controladores é coerente |
+| Lucro individual zero (Tereos, 03/2013) | 1 | 1 | 1 | Fica para o B14: o zero individual é campo em branco, não prova. A DFP 03/2014 traz, na mesma janela, lucro individual e dos controladores de R$ 4 milhões |
 | 3.11.02 diferente do total (BrasilAgro 03/2022, nas duas versões, e Eucatex 03/2024) | 3 | 3 | 2 | Nada: os controles já deixam a divisão vazia |
 | Linha com regra do catálogo da v17 (Cemig 09/2021 e Schlosser, três ITR de 2021 e 2022) | 8 | 4 | 2 | Nada: ver abaixo |
 
@@ -30,9 +30,11 @@ O valor publicado continua guardado. A regra vale desde a entrega do documento. 
 
 ## O que fica de fora
 
-- **Schlosser (104648, 107954 e 115264; prejuízo de R$ 933 mil no maior caso).** O catálogo da v17 multiplica por mil todas as contas desses documentos, e a segunda regra na mesma linha seria conflito, que para o preparo. O zero dos controladores continua errado neles.
+- **Schlosser (104648, 107954 e 115264; prejuízo de R$ 933 mil no maior caso).** O catálogo da v17 multiplica por mil todas as contas desses documentos, e a segunda regra na mesma linha seria conflito, que para o preparo. O zero dos controladores continua errado neles, até o B14.
 - **Cemig 09/2021 (109865).** O catálogo já corrige o lucro e a parte dos controladores nas quatro janelas, pelo anexo do documento.
 - **As duas linhas zeradas com lucro no total.** A política `owners_total_without_nci` já trata: vale o total quando 2.03.09 é zero na data final da janela, e a célula fica vazia sem o balanço da data.
+
+- **Lucro dividido entre os acionistas da própria companhia (revisão independente, O3).** São 252 janelas de 19 companhias, nos dados abertos, em que 3.11.01 traz só a fatia do acionista controlador e 3.11.02 a dos demais acionistas da companhia. O balanço não tem minoritários, e o lucro individual é igual ao total. A busca acima não as vê, porque 3.11.01 não é zero. Exemplo: a CTEEP, na DFP 2010, dá R$ 305 milhões aos controladores, e o lucro é de R$ 812 milhões. Bloqueio B14.
 
 ## Conferir
 
