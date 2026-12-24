@@ -1,5 +1,5 @@
 company_id,nome
-BR_CVM_002577,^ *(fundo de investimentos? em direitos creditorios - fidc) *$
+BR_CVM_002577,^ *(fundos? de investimentos? em (direitos|diretitos) creditorios - fidc) *$
 BR_CVM_003077,^ *(cessao de recebiveis) *$
 BR_CVM_003980,^ *(obrigacoes com fii?dc) *$
 BR_CVM_006173,^ *(adiantamento de recebiveis) *$
@@ -16,10 +16,11 @@ BR_CVM_020087,^ *(dividas com e sem direito de regresso) *$
 BR_CVM_020451,^ *(cessao de recebiveis|clientes coobrigacao) *$
 BR_CVM_020478,^ *(coobrigacao a pagar|coobrigacao na cessao de recebiveis) *$
 BR_CVM_020524,^ *cessao de receb(iveis|ieis) *$
-BR_CVM_020630,^ *(coobrigacao em cessao de creditos imobiliarios) *$
+BR_CVM_020630,^ *((coobrigacao em )?cessao de creditos imobiliarios) *$
 BR_CVM_020702,^ *(coobrigacao na cessao de recebiveis) *$
 BR_CVM_020745,^ *(cessao de credito) *$
 BR_CVM_020915,^ *(passivo de cessao) *$
+BR_CVM_021067,^ *(cessao de recebiveis) *$
 BR_CVM_021148,^ *(cessao de creditos) *$
 BR_CVM_021237,^ *(antecipacao de recebiveis futuros) *$
 BR_CVM_021350,^ *(passivo de cessao) *$

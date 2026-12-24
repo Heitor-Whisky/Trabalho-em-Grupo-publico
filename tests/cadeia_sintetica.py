@@ -267,6 +267,17 @@ def return_corrections(prices: Path, path: Path) -> Path:
     return path
 
 
+def window_alerts(returns: Path, folder: Path) -> dict:
+    """Os insumos dos alertas de janela da base anterior: toda janela com retorno conferida com a B3, e o teste do provento repetido que as leu."""
+    folder.mkdir(parents=True, exist_ok=True)
+    r = pl.read_parquet(returns).filter((pl.col("horizon_months") == 3) & pl.col("return_yahoo_adj").is_not_null())
+    keys = r.select("company_id", "formation_date")
+    keys.with_columns(pl.lit("divergencia_1_5pp").alias("return_cross_check"), pl.lit(None, pl.String).alias("provento_repetido_na_janela")).write_parquet(folder / "alertas.parquet")
+    keys.write_parquet(folder / "testadas.parquet")
+    r.write_parquet(folder / "retornos_testados.parquet")
+    return {"window_alerts": folder / "alertas.parquet", "v9_window_alerts": folder / "testadas.parquet", "v9_returns": folder / "retornos_testados.parquet"}
+
+
 def b3_series(prices: Path, path: Path, cash: dict = None, breaks: dict = None, formula: str = "canonical") -> Path:
     """As séries da B3 das companhias, do fechamento do Yahoo sem ajuste. ``cash``: {(companhia, dia): fração do fechamento anterior paga em dinheiro};
     ``breaks``: {(companhia, dia)} em que a série abre outro segmento."""
@@ -478,7 +489,12 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, cort
               "comparability_alerts": mkt["comparability_alerts"]}
     if fca:
         inputs["fca_archives"] = [fca_archive(raiz / "data/research/fca/fca_cia_aberta_2019.zip")]
+    if retornos:
+        inputs |= window_alerts(inputs["returns"], raiz / "data/research/alertas")
     cfg = base_config(inputs, old_staging / "base/resultado")
+    if retornos:
+        cfg["window_alerts"] = {"neutral_values": ["concordante", "corrigido_para_b3", "saida_opa_dinheiro"]}
+        cfg["quality_flags"]["dividend_test_state"] = True
     if fca:  # a conferência das decisões lê a variável da dívida; aqui, do caixa
         cfg["features"] = cfg["features"] + [{**next(f for f in FEATURES if f["name"] == "cash_assets_pct"), "name": "debt_assets_pct"}]
     if corte:

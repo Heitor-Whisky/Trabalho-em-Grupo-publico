@@ -235,7 +235,7 @@ def test_os_nomes_da_divida_em_outras_obrigacoes_e_a_medicao():
     policy = {**POLICY, **json.loads((folder / "politica.json").read_text("utf8"))}
     read = lambda name: stocks([line("BPP", "2.01.05.02", 10), line("BPP", "2.01.05.02.06", 7, name)], debt_in_other_obligations=policy)["debt_short"].value
     for name in ("Empréstimos e financiamentos, CCI/CRI's e debêntures", "Notas Promissórias", "Obrigação por Emissão de CCB/CCI", "Títulos de dívida", "Bonds", "Financiamentos Braskem Idesa", "Cédula de crédito imobiliário", "Certificados de Recebíveis Imobiliários",
-                 "Encargos sobre empréstimos", "Encargos de dívidas", "Bônus Perpétuo - Juros a Pagar", "Saques Cambiais", "Antecipação de Créditos Imobiliários", "Antecipações de créditos mobiliários", "Anteciapação de Créditos Imobiliários"):
+                 "Encargos sobre empréstimos", "Encargos de dívidas", "Encargos e dívidas", "Encargo das dívidas", "Antecipação de crédito imobiliário", "Bônus Perpétuo - Juros a Pagar", "Saques Cambiais", "Antecipação de Créditos Imobiliários", "Antecipações de créditos mobiliários", "Anteciapação de Créditos Imobiliários"):
         assert read(name) == 7, name
     for name in ("Empréstimos com partes relacionadas", "Mútuo de acionista não controlador na Braskem Idesa", "Financiamentos PESA", "Debêntures participativas", "Dividendos a pagar", "Escritórios a pagar",
                  "Financiamento por arrendamento", "Adiantamento de clientes", "Encargos sociais", "Encargos de dívidas com partes relacionadas",
@@ -362,7 +362,7 @@ def test_a_chave_da_divida_pela_nota_sai_das_leituras():
     assert [r for r in readings if r["ainda_responde"] != "sim" and inside(r["company_id"], r["reference_date"])] == []
     read = {(r["company_id"], r["reference_date"][:4]) for r in readings if r["ainda_responde"] == "sim"} | {(r["company_id"], r["reference_date"][:4]) for r in letters}
     assert {(r["company_id"], r["reference_date"][:4]) for r in lines} <= read
-    assert (len(lines), len({r["company_id"] for r in lines})) == (468, 29)
+    assert (len(lines), len({r["company_id"] for r in lines})) == (482, 29)
     # conta de nome parecido que ninguém leu: nunca em companhia cuja nota já confirma, e sempre na lista do que falta ler (a Pomifrutas está decidida em outra pasta)
     unknown = build.table("sem_leitura.csv")
     missing = {r["company_id"] for r in unknown}

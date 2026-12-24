@@ -57,7 +57,7 @@ ETAPAS = {
     "conferir-mercado": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido"],
     "configurar-retornos": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior",
                             "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
-    "conferir-formacao-retornos": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
+    "conferir-formacao-retornos": ["catalogo", "congelados", "staging", "insumos_da_base_anterior", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
     "conferir-retornos": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
     "configurar-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "capitalizacao_nova",
                             "mercado_estendido", "retornos_novos"],

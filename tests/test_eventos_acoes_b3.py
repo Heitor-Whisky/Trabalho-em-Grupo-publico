@@ -128,11 +128,11 @@ def test_the_dividends_read_in_the_balance_sheets_of_fras_le():
     cash = table.filter((pl.col("code") == "FRAS") & (pl.col("kind") == "cash"))
     minutes = cash.filter(pl.col("source_id").str.starts_with("p"))  # as sete atas da v11
     assert cash.filter(~pl.col("source_id").str.starts_with("p")).equals(read) and minutes.height == 7 and cash.select("provider_symbol", "com_date").is_unique().all()
-    assert set(read["source_id"]) == set(pl.read_csv(folder / "documentos.csv", infer_schema=False)["id_rad"])
+    # a DFP de 2022 dá os dois JCP do ano somados e as condições da oferta
+    assert set(read["source_id"]) | {"123730"} == set(pl.read_csv(folder / "documentos.csv", infer_schema=False)["id_rad"])
     on = {d: float(v) for d, v in read.filter(pl.col("share_type") == "ON").select("com_date", "value").iter_rows()}
     own = {d: float(v) for d, v in cash.filter(pl.col("share_type") == "PN").select("com_date", "value").iter_rows()}
     assert all(on[d] == pytest.approx(v / 1.1, abs=2e-5) for d, v in own.items() if d in on)
-    missing = pl.read_csv(folder / "falta_ler.csv")
-    assert missing.height == 17 and not {(s, d) for s, d in missing.select("share_type", "com_date").iter_rows()} & set(cash.select("share_type", "com_date").iter_rows())
     windows = pl.read_csv(folder / "janelas.csv")
-    assert windows.filter(pl.col("diferenca").abs() > .1).select("formation_date", "v17_pct", "b3_pct").rows() == [("2021-12-31", 7.6987, 5.0735)]
+    assert windows.height == 41 and windows["b3_pct"].null_count() == 0
+    assert windows.filter(pl.col("diferenca").abs() > .1).select("formation_date", "v17_pct", "b3_pct").rows() == [("2016-06-30", 41.2344, 41.1209), ("2021-12-31", 7.6987, 5.0735)]

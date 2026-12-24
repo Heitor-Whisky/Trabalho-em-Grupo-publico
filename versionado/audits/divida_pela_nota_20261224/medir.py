@@ -125,22 +125,23 @@ if __name__ == "__main__":
             if new := unread(rows, [r[0] for r in inside + outside]):
                 value = sum(v for *_, v in new)
                 unknown.append([company, ticker, formation, end, round(100 * value / total, 4), value, show(new)])
-    # os balanços depois da base, que a rodada também lê, e os nomes quase iguais ao de uma conta lida
-    companies, last = {r[0]: r[1] for r in base.sort("formation_date").select("company_id", "ticker").iter_rows()}, base["end"].max()
+    # os balanços que a base não tem e a rodada também lê, antes, no meio ou depois dela, e os nomes quase iguais ao de uma conta lida
+    companies = {r[0]: r[1] for r in base.sort("formation_date").select("company_id", "ticker").iter_rows()}
     read_names = {}
     for (company, end), found in documents.items():
         for kind, scope, rows in found:
             read_names.setdefault(company, set()).update(n for c, n, v in rows if by_name((c, n)) or company in NAMES and re.search(NAMES[company], _plain(n)))
-    dates, typos = {(r[0], r[3]) for r in base.select("company_id", "ticker", "formation_date", "end").iter_rows()}, []
+    dates, typos = {(r[0], r[3]) for r in base.select("company_id", "ticker", "formation_date", "end").iter_rows()}, {}
     for (company, end), found in sorted(documents.items()):
         if company not in companies:
             continue
         kind, scope, rows = max(found)
         total = next(v for c, _, v in rows if c == "2")
         near = misspelled(rows, read_names.get(company, set()))
-        if near and ((company, end) in dates or end > last):
-            typos.append((company, end, [(c, n, round(100 * v / total, 2)) for c, n, v in near]))
-        if end > last:
+        if near:
+            for _, name, value in near:
+                typos.setdefault((company, name), []).append((round(100 * value / total, 2), end))
+        if (company, end) not in dates:
             inside, outside = counted(rows, end, company)
             unclear = [r for r in outside if nearest(company, end)[0] == "data sem leitura"]
             if new := unclear + unread(rows, [r[0] for r in inside + outside]):
@@ -153,7 +154,7 @@ if __name__ == "__main__":
             csv.writer(f, lineterminator="\n").writerows([header.split(), *found])
     print({"linhas": len(lines), "companhias": len({r[0] for r in lines}), "5% do ativo ou mais": sum(r[7] >= 5 for r in lines), "com dívida zero": sum(r[6] < 0.001 for r in lines),
            "chaves repetidas": len(lines) - len({(r[0], r[2]) for r in lines})})
-    print("nome quase igual ao de uma conta lida, sem leitura:", *typos, sep="\n  ")
+    print("nome quase igual ao de uma conta lida, sem leitura (maior % do ativo e data, balanços):", *((*k, max(v), len(v)) for k, v in typos.items()), sep="\n  ")
     causes = sorted({r[6] for r in left})
     print("fora:", {c: (sum(r[6] == c for r in left), len({r[0] for r in left if r[6] == c})) for c in causes})
     read = {(r["company_id"], r["reference_date"][:4]) for r in READINGS if r["ainda_responde"] == "sim"} | {(r["company_id"], r["reference_date"][:4]) for r in build.table("letras_carrefour.csv")}

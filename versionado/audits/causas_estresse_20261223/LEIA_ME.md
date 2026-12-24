@@ -26,8 +26,9 @@ O programa só aceita a causa quando controle, companhia, data e valor batem. O 
   - Conta-mãe da dívida zerada ou menor que as filhas (4), na CESP e na Mosaico.
   - Dívida só na nota (3, por curadoria): Pomifrutas, Tecblu e Blue Tech. A Blue Tech está na base. **Corrigidas para a próxima base**, com a Auren, em [versionado/live/correcoes_valor](../../live/correcoes_valor/LEIA_ME.md).
   - Componente de longo prazo repetido, na Auren (1).
-- **`proventos_errados_no_yahoo.csv` (11).** Em sete falta um provento no Yahoo, em três há provento a mais, e na POMO3 de 2014-09 as duas coisas. A maior é a OIBR3 de 2012-06, com 3,1% do preço.
+- **`proventos_errados_no_yahoo.csv` (14).** Nas onze da v17, em sete falta um provento no Yahoo, em três há provento a mais, e na POMO3 de 2014-09 as duas coisas. A maior é a OIBR3 de 2012-06, com 3,1% do preço.
   **Conferidos com a COTAHIST completa (23/12/2026):** os onze se confirmam. `retorno_b3_pct` traz o retorno certo. O da OIBR3 é 8,60%, e não 1,73%: faltam no Yahoo o dividendo e o resgate de uma ação distribuída no mesmo dia.
+  **Mais três (24/12/2026):** AXIA3 2013-09, BRKM3 2013-12 e CMIG3 2012-09, apontadas quando o controle passou a ler as janelas da B3. O Yahoo ajusta um dia sem marca ex. O retorno da v17 já é o da B3 e está certo.
 - **`quedas_sem_conferencia.csv` (3).** As 107 quedas que esperavam cotação foram refeitas com a COTAHIST completa: 106 são reais e entraram nas causas, sete delas com o grupamento que a B3 não lista ([eventos_acoes_b3_20261223](../eventos_acoes_b3_20261223/LEIA_ME.md)). Restam:
   - TEKA4 2015-12: a base diz −50,91% e o certo é −46,00%. O preço do Yahoo parou em 30/03/2016 (R$ 5,40), e a B3 fechou a R$ 5,94 em 31/03.
   - BHIA3 2023-06: a base diz −66,97% e **o certo é −71,10%**. O Yahoo multiplica os preços até 01/09/2023 por 21,873 e os seguintes por 25, um corte de 12,5% sem evento na B3.
