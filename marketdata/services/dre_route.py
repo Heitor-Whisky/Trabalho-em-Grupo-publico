@@ -108,7 +108,7 @@ def _accepted_metadata(row, calculation):
     row.update(evidence_class='accepted_vintages_continuity_hypothesis', hypothesis_dependent=True,
                component_documents=sorted({x for p in parts for x in p.get('component_documents') or []}))
     cutoff = candidate.get('cutoff')
-    known = [p.get('knowledge_date') for p in parts]
+    known = [p.get('result_available_from') or p.get('knowledge_date') for p in parts]
     if candidate.get('mode') == 'accepted_series_complete' and cutoff and all(known):
         row.update(result_available_from=max(known), result_known_at_observation_cutoff=max(known) <= cutoff,
                    accepted_series_source_scopes=sorted({str(p.get('consolidated')) for p in parts}))

@@ -85,3 +85,26 @@ def test_external_positive_endpoint_policy_is_not_relaxed_by_integration(prior):
     for variable in ['average','ratio']:
         r=out.filter(pl.col('variable')==variable).row(0,named=True)
         assert r['value'] is None and 'nonpositive_component' in r['reasons']
+
+
+def test_result_inherits_the_date_of_a_late_operand_in_both_contracts():
+    # Rede Energia (003190) at 2012-09-30: equity_total only filed on 2014-11-21; v17 dated equity_controlling at 2012-12-21
+    f=frame(dict(total=-289.818,minority=5.789,controlling=None)).with_columns(
+        pl.when(pl.col('variable')=='minority').then(None).otherwise(pl.lit('2025-02-10')).alias('result_available_from'),
+        pl.when(pl.col('variable')=='minority').then(None).otherwise(False).alias('result_known_at_observation_cutoff'))
+    f=f.with_columns(pl.when(pl.col('variable')=='controlling').then(None).otherwise(pl.col('result_available_from')).alias('result_available_from'))
+    first=dict(schema_version=1,version='v1',recipes=[dict(variable='controlling',components=['total','minority'],operation='weighted_sum',weights=[1,-1],formula='total-minority')])
+    out,_=apply_contract(f,first);r=out.filter(pl.col('variable')=='controlling').row(0,named=True)
+    assert r['value']==pytest.approx(-295.607)
+    assert (r['result_available_from'],r['result_known_at_observation_cutoff'])==('2025-02-10',False)
+    second=dict(schema_version=1,version='v2',recipes=[],accepted_quarters=dict(schema_version=1,mode='accepted_series_complete',version='s1',flows=[]))
+    out,_=apply_contract(out,second);r=out.filter(pl.col('variable')=='controlling').row(0,named=True)
+    assert (r['result_available_from'],r['result_known_at_observation_cutoff'])==('2025-02-10',False)
+
+
+def test_operands_known_at_the_cutoff_leave_the_result_as_before():
+    f=frame(dict(flow=20.,average=80.,ratio=.2))
+    dated=f.with_columns(pl.lit('2024-03-01').alias('result_available_from'),pl.lit(True).alias('result_known_at_observation_cutoff'))
+    out,_=apply_contract(dated.with_columns(pl.when(pl.col('variable')=='ratio').then(None).otherwise(pl.col('result_available_from')).alias('result_available_from')),recipe())
+    assert out.filter(pl.col('variable')=='ratio')['result_available_from'][0] is None
+    assert 'result_available_from' not in apply_contract(f,recipe())[0].columns
