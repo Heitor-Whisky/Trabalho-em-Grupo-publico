@@ -30,6 +30,8 @@ LEITURAS = {
     ("008605", None): (REGISTRO, "leitura_da_base", "o FRE que a base lê traz só as ações da emissão nova, sem as antigas"),
     ("008672", ("2018-02",)): (REGISTRO, "leitura_da_base", "a base não tem a conversão das PN em ON, da assembleia de 18/01/2018"),
     ("008672", None): (REGISTRO, "leitura_da_base", "a base desconta de novo a tesouraria que o conselho já tinha cancelado"),
+    ("019569", ("2015-07", "2015-08")): (REGISTRO, "leitura_da_base", "o FRE que a base lê já conta 64.065.611 PN do aumento aprovado em 14/07/2015 e homologado só em 04/09/2015; "
+                                                                       "na data valem 139.318.357 PN"),
     ("019569", None): (ESTRUTURA, "estrutura", "a quantidade da base já é a do documento; falta a fração da ON (1/35 da PN), que a regra da companhia em estruturais.json aplica"),
     ("014664", None): (ESTRUTURA, "estrutura", "falta somar a PN de classe U, que a regra da companhia em estruturais.json aplica"),
     ("016861", None): (BASE, "prova_incompleta", "as duas contam o aumento de 11/11/2011 (715.094.432 ações, metade de cada classe), mas o registro pôs as ações novas a R$ 9,02, a soma "
@@ -38,9 +40,24 @@ LEITURAS = {
 MOTIVOS = {"arredondamento": "a mesma quantidade; a diferença é o arredondamento de milhares",
            "documento_mais_novo": "a base já traz a correção do registro e lê posição mais recente",
            "prova_depois_da_data": "a base já traz a correção pelo documento que havia na data; o documento do registro chegou depois"}
-PROPRIOS = {("021180", "2022-06"): "a base conta o aumento de 54.246.650 ações homologado em 25/03/2022; o ITR do registro ainda trazia o capital de antes",
+PROPRIOS = {("021180", "2022-06"): "a base conta o aumento de 54.246.650 ações homologado em 25/03/2022; o ITR 114969, do registro, ainda trazia o capital de antes",
             ("000094", "2018-11"): "a ata do aumento de 27/11/2018 só foi entregue em 18/12/2018; na data vale a quantidade de antes",
             ("017973", "2012-09"): "a ata do aumento e da conversão de 28/09/2012 só foi entregue em 03/10/2012; na data vale a quantidade de antes"}
+
+
+# O documento que vale, quando não é o que a coluna da base mostra: a linha lê a quantidade curada dele
+DOCUMENTOS = {("021180", "2022-06"): ("FRE 116643, entregue em 2022-05-31, com a ata da homologação (IPE 958971)", "2022-05-31"),
+              **{("005983", m): ("demonstrações contábeis de 31/12/2009 (IPE 276088), entregue em 2011-02-14", "2011-02-14")
+                 for m in ("2010-12", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08")}}
+SAO_JOSE = "005983"  # três motivos: o registro sem valor, a tesouraria que ele não tira (2017) e, no resto, o valor em dobro
+
+
+def motivo_da_sao_jose(depois) -> str:
+    if depois is None:
+        return "o registro deixa a linha vazia, e a base tem documento na data: 4.500.000 ON, 9.000.000 PN e as PN em tesouraria"
+    if depois < 9e6:  # o valor sem erro é de R$ 5,6 a 6,1 milhões; o dobrado passa de 11
+        return "as duas usam a mesma quantidade emitida e o mesmo preço; o registro não tira as PN em tesouraria"
+    return LEITURAS[(SAO_JOSE, None)][2]
 
 
 def desfecho(x: dict) -> tuple:
@@ -49,6 +66,9 @@ def desfecho(x: dict) -> tuple:
     na_data = [(x[p] or "", x[d], x[t]) for p, d, t in (("em_pub", "em_doc", "em_tipo"), ("t_pub", "t_doc", "t_tipo")) if (x[p] or "") <= fim]
     pub, doc, tipo = max(na_data) if na_data else ("", None, None)
     texto, v, depois = f"{tipo} {doc}, entregue em {pub}", x["me_linha_base"], x["depois"]
+    if (cia, mes) in DOCUMENTOS:
+        texto, pub = DOCUMENTOS[(cia, mes)]
+        return BASE, "prova_incompleta", texto, pub, motivo_da_sao_jose(depois) if cia == SAO_JOSE else PROPRIOS[(cia, mes)]
     if v is None:
         return REGISTRO, "base_vazia", texto, pub, "a base deixa a linha sem valor, e o registro tem o valor com documento"
     if depois and abs(v / depois - 1) <= cap.ARREDONDAMENTO:
@@ -56,7 +76,7 @@ def desfecho(x: dict) -> tuple:
     for chave in ((cia, True), (cia, None)):
         for (c, meses), lido in LEITURAS.items():
             if c == cia and (meses is None if chave[1] is None else meses is not None and mes in meses):
-                return lido[0], lido[1], texto, pub, lido[2]
+                return lido[0], lido[1], texto, pub, motivo_da_sao_jose(depois) if cia == SAO_JOSE else lido[2]
     if x["destino_registro"]:
         t = max((p for p in na_data if p[1] == x["t_doc"]), default=(pub, doc, tipo))
         return REGISTRO, "documento_mais_novo", f"{t[2]} {t[1]}, entregue em {t[0]}", t[0], "a tesouraria do documento do registro é mais recente que a do documento da base"
