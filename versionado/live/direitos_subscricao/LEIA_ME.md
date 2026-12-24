@@ -1,8 +1,8 @@
-# Janelas com direito de subscrição (24/12/2026)
+# Janelas com direito de subscrição ou ação de outra companhia (24/12/2026)
 
 Quem tem a ação na véspera do dia ex recebe o direito de comprar ações novas a preço fixo e pode vender esse direito na bolsa. O retorno certo da janela soma o que o direito valia. A série da B3 para no dia ex, porque o preço cai sem que haja provento em dinheiro, e por isso a janela não passa à B3 pela regra da série completa.
 
-`direitos_subscricao.csv` traz as nove janelas que faltavam na tabela herdada da v11 (`versionado/insumos/base/reconstrucoes_subscricoes_e10.csv`): sete a corrigir e duas a suspender. `marketdata.services.return_rules.rights_corrections` a lê, pelo campo opcional `direitos` de `retornos_novos` na configuração da cadeia da base. A v17 não muda.
+`direitos_subscricao.csv` traz as nove janelas de direito que faltavam na tabela herdada da v11 (`versionado/insumos/base/reconstrucoes_subscricoes_e10.csv`): sete a corrigir e duas a suspender. Traz também três em que o acionista recebeu ações de outra companhia, todas a corrigir (seção própria, abaixo). `marketdata.services.return_rules.rights_corrections` a lê, pelo campo opcional `direitos` de `retornos_novos` na configuração da cadeia da base. A v17 não muda.
 
 ## Colunas
 
@@ -39,6 +39,14 @@ Numa cisão ou numa redução de capital paga em ações, o preço cai no dia ex
 - a quebra no dia ex pode ser a de cisão ou a de evento registrado sem razão;
 - o limite do preço mínimo não se aplica; o de 1 ponto, sim.
 
+| Janela | Recebeu, por ação | Ex | v17 | Com a ação |
+|---|---|---|---|---|
+| ENEV3 03/2012 (então MPXE3) | 1 CCXC3 | 25/05/2012 | −16,16% | −24,05% |
+| CSAN3 09/2014 | 1 RLOG3 | 06/10/2014 | −15,98% | −17,52% |
+| BRAP3 09/2021 | 0,332373453 VALE3 | 17/12/2021 | 11,42% | 9,65% |
+
+A ENEV3 ficou também com um direito de subscrição no mesmo dia (MPXE1), que fechou a R$ 0,01: vale 0,003 ponto e não entra na conta. A tabela do E10 mantinha a janela com alerta, porque a proporção da cisão não tinha sido lida. A MRVE3 09/2018 (Log) difere 0,79 ponto e fica como está.
+
 ## Prova
 
-`python versionado/audits/avisos_ipe_20261224/conferir_regra.py <pasta das séries canônicas>` compara a regra com a [medição independente](../../audits/avisos_ipe_20261224/LEIA_ME.md): nas janelas da v17, os sete retornos são iguais até a quarta casa.
+`python versionado/audits/avisos_ipe_20261224/conferir_regra.py <pasta das séries canônicas>` compara a regra com a [medição independente](../../audits/avisos_ipe_20261224/LEIA_ME.md): nas janelas da v17, os dez retornos são iguais até a quarta casa.

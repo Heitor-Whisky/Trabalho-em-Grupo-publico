@@ -1,0 +1,5 @@
+company_id,ticker,formation_date,entry,exit,dia_ex,acoes_recebidas_por_acao,acao_recebida,preco_na_saida,documento,v17_pct,sem_a_acao_pct,com_a_acao_pct,diferenca,decisao
+BR_CVM_021237,ENEV3,2012-03-31,2012-04-02,2012-07-02,2012-05-25,1,CCXC3,4.35,IPE p337316,-16.1592,-33.5146,-24.0539,-7.8947,corrigir
+BR_CVM_019836,CSAN3,2014-09-30,2014-10-01,2015-01-02,2014-10-06,1,RLOG3,2.93,IPE p439732,-15.9806,-25.3152,-17.5226,-1.542,corrigir
+BR_CVM_020915,MRVE3,2018-09-30,2018-10-01,2019-01-02,2018-12-21,0.07215075382,LOGG3,16.85,circular da B3 OC 051-2018-VOP (sem o arquivo),18.5044,7.3867,17.7154,-0.789,manter
+BR_CVM_018724,BRAP3,2021-09-30,2021-10-01,2022-01-03,2021-12-17,0.332373453,VALE3,78,IPE p926814,11.4212,-44.0096,9.6545,-1.7667,corrigir

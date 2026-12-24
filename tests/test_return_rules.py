@@ -254,11 +254,17 @@ def test_shares_of_another_company_are_added_at_their_close_on_the_exit_day():
 def test_the_versioned_table_is_the_reading_of_the_notices():
     read = lambda p: pl.read_csv(ROOT / p, infer_schema_length=0)
     key = ["company_id", "formation_date"]
-    table = read("versionado/live/direitos_subscricao/direitos_subscricao.csv")
+    whole = read("versionado/live/direitos_subscricao/direitos_subscricao.csv")
+    table, shares = whole.filter(pl.col("tipo") == "direito"), whole.filter(pl.col("tipo") == "acao")
     measured = read("versionado/audits/avisos_ipe_20261224/direitos_janelas.csv").filter(pl.col("decisao").is_in(["corrigir", "suspender"])).sort(key)
     same = [*key, "decisao", "dia_ex", "novas_por_acao", "direito", "preco_do_direito", "preco_em"]
     assert table.columns == RIGHTS_COLUMNS and table.sort(key).select(same).equals(measured.select(same)) and table.height == 9
     notices = read("versionado/audits/avisos_ipe_20261224/direitos.csv")
     assert table.join(notices.select(*key, "sha256"), on=[*key, "sha256"], how="semi").height == 9
     e10 = read("versionado/insumos/base/reconstrucoes_subscricoes_e10.csv")
-    assert table.join(e10, on=key, how="semi").is_empty() and table.join(read("versionado/live/deslistagem/registro_deslistagem.csv"), on=key, how="semi").is_empty()
+    assert table.join(e10, on=key, how="semi").is_empty() and whole.join(read("versionado/live/deslistagem/registro_deslistagem.csv"), on=key, how="semi").is_empty()
+    # shares of another company: E10 kept ENEV3 03/2012 with an alert, because the right had no value and nobody had read the spin-off of the same day
+    assert shares.join(e10.filter(pl.col("decisao") != "manter"), on=key, how="semi").is_empty()
+    read_shares = read("versionado/audits/avisos_ipe_20261224/acoes_janelas.csv").filter(pl.col("decisao") == "corrigir").select(
+        *key, "dia_ex", "acoes_recebidas_por_acao", "acao_recebida", "preco_na_saida", pl.col("exit").alias("preco_em"))
+    assert shares.height == 3 and shares.sort(key).select(*key, "dia_ex", "novas_por_acao", "direito", "preco_do_direito", "preco_em").rows() == read_shares.sort(key).rows()
