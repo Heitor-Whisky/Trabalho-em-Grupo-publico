@@ -1,0 +1,59 @@
+grupo,company_id,ticker,conta,linhas,linhas_5pct_ou_mais,mediana_pct_ativo,maximo_pct_ativo,de,ate
+fidc e cessao,BR_CVM_025836,DOTZ3,Obrigação com Cotistas FIDC | Obrigação com cotistas FIDC,4,1,4.0,40.0,2025-06-30,2026-03-31
+fidc e cessao,BR_CVM_025038,LJQQ3,Cotas seniores FIDC Verdecard | Quotas seniores FIDC Verdecard,21,21,23.3,35.0,2020-12-31,2026-03-31
+fidc e cessao,BR_CVM_003077,CEDO4,Cessão de Recebíveis,8,8,14.8,18.5,2020-09-30,2023-12-31
+fidc e cessao,BR_CVM_025658,AGXY3,Obrigações por cessão de crédito,15,12,12.2,17.8,2021-12-31,2025-03-31
+fidc e cessao,BR_CVM_020915,MRVE3,Passivo de Cessão | Passivo de cessão,18,11,8.9,15.8,2021-12-31,2026-03-31
+fidc e cessao,BR_CVM_018414,PDTC3,Obrigações com Cotas Sênior FIDC | Operações com Cotas Senior FIDC,15,6,4.2,13.0,2022-09-30,2026-03-31
+fidc e cessao,BR_CVM_025275,AVLL3,Obrigações com cessões de direitos creditórios,7,3,1.5,12.7,2021-03-31,2026-03-31
+fidc e cessao,BR_CVM_024716,VAMO3,Cessão de direitos creditórios,20,11,5.1,10.8,2021-06-30,2026-03-31
+fidc e cessao,BR_CVM_006173,TASA4,Adiantamento de Recebíveis,19,6,2.6,9.9,2013-03-31,2018-03-31
+fidc e cessao,BR_CVM_020630,FIEI3,Coobrigação em Cessão de Créditos Imobiliários,7,5,8.9,9.4,2013-06-30,2017-09-30
+fidc e cessao,BR_CVM_020451,RDNI3,Cessão de recebíveis | Clientes coobrigação,32,1,1.5,9.2,2011-12-31,2025-06-30
+fidc e cessao,BR_CVM_021350,DIRR3,Passivo de Cessão,15,7,5.0,9.1,2022-09-30,2026-03-31
+fidc e cessao,BR_CVM_020478,PDGR3,Coobrigação a pagar | Coobrigação na Cessão de Recebíveis,44,1,0.5,8.7,2012-03-31,2025-12-31
+fidc e cessao,BR_CVM_020702,VIVR3,Coobrigação na Cessão de Recebíveis,49,3,1.2,7.3,2011-12-31,2026-03-31
+fidc e cessao,BR_CVM_021237,ENEV3,Antecipação de recebíveis futuros,11,7,6.5,7.3,2023-09-30,2026-03-31
+fidc e cessao,BR_CVM_006173,TASA3,Adiantamento de Recebíveis,12,5,4.1,6.9,2012-06-30,2020-06-30
+fidc e cessao,BR_CVM_023825,MOVI3,Cessão de direitos creditórios | Direitos creditórios,16,6,4.2,6.5,2018-03-31,2026-03-31
+fidc e cessao,BR_CVM_002577,CESP6,Fundo de Investimentos em Direitos Creditórios - FIDC,21,8,4.2,6.5,2011-12-31,2017-03-31
+fidc e cessao,BR_CVM_025070,PLPL3,Cessão de direitos sobre recebíveis | Cessão de recebíveis,3,2,6.1,6.3,2025-09-30,2026-03-31
+fidc e cessao,BR_CVM_006505,BHIA3,FIDC's (cotas seniores) | FIDC´s (cotas seniores),2,2,5.5,5.8,2025-12-31,2026-03-31
+fidc e cessao,BR_CVM_025003,SIMH3,Cessão de direitos creditórios,15,0,3.4,4.4,2022-09-30,2026-03-31
+fidc e cessao,BR_CVM_016101,GFSA3,Obrigações com Cessão de Créditos | Obrigações com cessão de créditos,39,0,1.5,4.4,2012-03-31,2021-12-31
+fidc e cessao,BR_CVM_002577,CESP3,Fundo de Investimentos em Direitos Creditórios - FIDC,1,0,3.8,3.8,2014-09-30,2014-09-30
+fidc e cessao,BR_CVM_021431,HYPE3,Cessão de Créditos no País,14,0,2.0,3.7,2022-12-31,2026-03-31
+fidc e cessao,BR_CVM_021440,VSTE3,Cessão de recebíveis com direito de regresso,10,0,1.3,2.9,2021-09-30,2024-06-30
+fidc e cessao,BR_CVM_003980,GGBR3,Obrigações com FIDC,21,0,1.8,2.3,2015-12-31,2021-03-31
+fidc e cessao,BR_CVM_008656,GOAU3,Obrigações com FIDC,22,0,1.8,2.3,2015-12-31,2021-03-31
+fidc e cessao,BR_CVM_019550,NATU3,Obrigações com cotistas sêniores na Natura Pay FIDC,3,0,1.9,2.1,2025-09-30,2026-03-31
+fidc e cessao,BR_CVM_021148,TEND3,Cessão de Créditos,3,0,1.7,1.7,2023-09-30,2026-03-31
+fidc e cessao,BR_CVM_020524,EVEN3,Cessão de recebíveis,12,0,0.3,1.4,2011-12-31,2014-09-30
+fidc e cessao,BR_CVM_024783,NTCO3,Obrigações com cotistas sêniores na Natura Pay FIDC,1,0,1.0,1.0,2024-12-31,2024-12-31
+fidc e cessao,BR_CVM_025291,BRAV3,Antecipação de recebíveis futuros,1,0,1.0,1.0,2024-06-30,2024-06-30
+fidc e cessao,BR_CVM_016993,EMAE4,Fundo de Investimento em Direitos Creditórios - FIDC,3,0,0.3,0.8,2011-12-31,2012-06-30
+fidc e cessao,BR_CVM_022519,TECN3,Cessão de Direitos Creditórios,1,0,0.8,0.8,2021-09-30,2021-09-30
+fidc e cessao,BR_CVM_011312,OIBR3,Cessão de Créditos | Cessão de Créditos - Sistel,8,0,0.3,0.6,2020-09-30,2022-06-30
+fidc e cessao,BR_CVM_025160,SEQL3,Obrigações com quotistas do FIDC Sequoia,2,0,0.3,0.5,2022-09-30,2022-12-31
+fidc e cessao,BR_CVM_019739,RENT3,Cessão de direitos creditórios,7,0,0.2,0.4,2022-12-31,2024-06-30
+fidc e cessao,BR_CVM_024171,CRFB3,Fundo de Investimento em Direitos Creditórios,3,0,0.4,0.4,2022-06-30,2022-12-31
+fidc e cessao,BR_CVM_022020,JSLG3,Cessão de Direitos Creditórios,7,0,0.2,0.3,2017-12-31,2019-06-30
+fidc e cessao,BR_CVM_020745,SLCE3,Cessão de crédito,2,0,0.3,0.3,2021-12-31,2022-03-31
+risco sacado e forfait,BR_CVM_020990,AMER3,Risco Sacado,6,1,1.2,61.4,2024-06-30,2026-03-31
+risco sacado e forfait,BR_CVM_009393,PMAM3,Operações com Forfait e Cartas de Crédito,34,11,2.7,29.0,2016-03-31,2025-12-31
+risco sacado e forfait,BR_CVM_020621,FHER3,Forfait,15,15,7.4,11.7,2015-12-31,2019-09-30
+risco sacado e forfait,BR_CVM_006505,BHIA3,Fornecedores risco sacado (convênio),14,10,5.8,7.2,2022-12-31,2026-03-31
+risco sacado e forfait,BR_CVM_004030,CSNA3,Fornecedores - Risco Sacado | Fornecedores - Risco Sacado e Forfaiting,29,6,2.9,6.7,2019-03-31,2026-03-31
+risco sacado e forfait,BR_CVM_019569,GOLL54,Fornecedores - Risco Sacado | Fornecedores - Risco sacado,20,1,0.3,5.0,2018-03-31,2023-12-31
+risco sacado e forfait,BR_CVM_010456,ALPA3,Risco Sacado,28,0,2.2,4.5,2019-06-30,2026-03-31
+risco sacado e forfait,BR_CVM_024112,AZUL3,Fornecedores - Risco Sacado | Fornecedores - Risco sacado | Fornecedores - risco sacado | Risco sacado,15,0,1.4,4.0,2018-12-31,2023-09-30
+risco sacado e forfait,BR_CVM_014320,USIM3,Títulos a Pagar - Forfaiting | Títulos a pagar - Forfaiting,41,0,2.3,3.9,2016-03-31,2026-03-31
+risco sacado e forfait,BR_CVM_020842,MAGG3,Contas a pagar - Operações de forfaiting | Contas a pagar operações de forfaiting,9,0,2.5,3.6,2014-12-31,2018-06-30
+risco sacado e forfait,BR_CVM_024236,PRNR3,Operações de risco sacado,5,0,1.5,3.4,2022-06-30,2023-06-30
+risco sacado e forfait,BR_CVM_026123,ONCO3,Fornecedores risco sacado,1,0,2.2,2.2,2022-12-31,2022-12-31
+risco sacado e forfait,BR_CVM_018414,PDTC3,Risco Sacado,9,0,0.5,2.1,2020-06-30,2022-09-30
+risco sacado e forfait,BR_CVM_025984,CBAV3,Risco Sacado a pagar | Risco sacado a pagar,13,0,1.0,1.9,2021-12-31,2026-03-31
+risco sacado e forfait,BR_CVM_025585,CMIN3,Fornecedores - Risco Sacado | Fornecedores - Risco Sacado e Forfaiting | Fornecedores Risco Sacado | Fornecedores risco sacado,8,0,0.6,1.6,2024-06-30,2026-03-31
+risco sacado e forfait,BR_CVM_012653,KLBN3,Fornecedor risco sacado florestal,13,0,0.8,1.1,2022-12-31,2026-03-31
+risco sacado e forfait,BR_CVM_025160,SEQL3,Fornecedores e operações de risco sacado,2,0,0.5,0.7,2023-12-31,2024-06-30
+risco sacado e forfait,BR_CVM_020010,EQTL3,Fornecedores - Risco sacado | Fornecedores - Risco sacado (convênio),13,0,0.4,0.4,2022-12-31,2026-03-31

@@ -1,5 +1,5 @@
 {
- "version": "round10-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1-v10d-catalog-v2-ebitda-dfc-20261129-contas-20261130-juiz-ebitda-20261223-divida-filhas-20261223-caixa-dfc-20261223",
+ "version": "round10-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1-v10d-catalog-v2-ebitda-dfc-20261129-contas-20261130-juiz-ebitda-20261223-divida-filhas-20261223-caixa-dfc-20261223-divida-outras-20261223",
  "accounts": [],
  "ratios": [],
  "components": {
@@ -21616,6 +21616,131 @@
     "start": "2026-03-31",
     "end": "2026-03-31",
     "source": "notas_caixa.csv: ITR 2026-03-31 v1 157623"
+   }
+  ]
+ },
+ "debt_in_other_obligations": {
+  "enabled": true,
+  "version": "divida_outras_obrigacoes_20261223",
+  "source": "Decisão do pesquisador, 23/12/2026 22:59 UTC, cartão \"Somar, sem partes relacionadas\": o empréstimo, financiamento ou título de dívida que a companhia lançou em \"Outras obrigações\" soma à dívida do mesmo prazo; medição, notas lidas e exceções em versionado/audits/divida_outras_obrigacoes_20261223",
+  "tolerance": "2000",
+  "words": [
+   "emprest",
+   "financiament",
+   "debentur",
+   "promissoria",
+   "nota comercia",
+   "notas comercia",
+   "\\bcri\\b",
+   "\\bcra\\b",
+   "certificados? (de |dos )?recebive",
+   "credito (imobiliario|bancario)",
+   "encargos (de|da|das|sobre) (divida|emprest|financ)",
+   "\\bcci",
+   "\\bccb",
+   "\\bbonds?\\b",
+   "bonus perpetu",
+   "titulos de divida",
+   "instrumentos de divida",
+   "divida conversiv"
+  ],
+  "exclude_words": [
+   "relacionad",
+   "relac",
+   "ligad",
+   "coligad",
+   "controlador",
+   "acionist",
+   "\\bsocios?\\b",
+   "mutuo",
+   "arrendam",
+   "mercantil",
+   "derivativ",
+   "hedge",
+   "garantia",
+   "\\bpesa\\b",
+   "securitiz",
+   "fornecedor",
+   "fornecimento",
+   "compra de ",
+   "aquisicao",
+   "credores",
+   "tribut",
+   "imposto",
+   "fiscal",
+   "fiscais",
+   "parcelament",
+   "antecipa",
+   "participativ",
+   "provis",
+   "valor justo",
+   "client",
+   "consign",
+   "compuls"
+  ],
+  "denied": [
+   {
+    "company_id": "BR_CVM_020605",
+    "start": "2012-09-30",
+    "end": "2012-09-30",
+    "code": "2.01.05.02.07",
+    "source": "excecoes.csv: RAD 22386 v1, débitos diversos: cotas a integralizar do fundo Catarina Corporate e obrigações contratuais"
+   },
+   {
+    "company_id": "BR_CVM_022454",
+    "start": "2023-06-30",
+    "end": "2023-06-30",
+    "code": "2.01.05.02.07",
+    "source": "excecoes.csv: RAD 129946 v1, derivativo (swap do empréstimo)"
+   },
+   {
+    "company_id": "BR_CVM_022454",
+    "start": "2023-12-31",
+    "end": "2023-12-31",
+    "code": "2.01.05.02.07",
+    "source": "excecoes.csv: RAD 135715 v2, derivativo (swap do empréstimo)"
+   },
+   {
+    "company_id": "BR_CVM_022454",
+    "start": "2025-03-31",
+    "end": "2025-03-31",
+    "code": "2.01.05.02.07",
+    "source": "excecoes.csv: RAD 147721 v1, derivativo (swap do empréstimo)"
+   },
+   {
+    "company_id": "BR_CVM_022454",
+    "start": "2025-06-30",
+    "end": "2025-06-30",
+    "code": "2.01.05.02.07",
+    "source": "excecoes.csv: RAD 151439 v2, derivativo (swap do empréstimo)"
+   },
+   {
+    "company_id": "BR_CVM_022454",
+    "start": "2025-09-30",
+    "end": "2025-09-30",
+    "code": "2.01.05.02.07",
+    "source": "excecoes.csv: RAD 153089 v1, derivativo (swap do empréstimo)"
+   },
+   {
+    "company_id": "BR_CVM_022454",
+    "start": "2025-12-31",
+    "end": "2025-12-31",
+    "code": "2.01.05.02.07",
+    "source": "excecoes.csv: RAD 155712 v1, derivativo (swap do empréstimo)"
+   },
+   {
+    "company_id": "BR_CVM_022454",
+    "start": "2026-03-31",
+    "end": "2026-03-31",
+    "code": "2.01.05.02.07",
+    "source": "excecoes.csv: RAD 157347 v1, derivativo (swap do empréstimo)"
+   },
+   {
+    "company_id": "BR_CVM_022454",
+    "start": "2026-06-30",
+    "end": "2026-06-30",
+    "code": "2.01.05.02.07",
+    "source": "excecoes.csv: RAD 160518 v1, derivativo (swap do empréstimo)"
    }
   ]
  }
