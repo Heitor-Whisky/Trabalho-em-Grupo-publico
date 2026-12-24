@@ -79,7 +79,8 @@ class AdvancedIndicators:
             definitions.setdefault((statement,code),set()).add(label)
         published=row_keys(self.engine,'rows') if definitions else None
         policy=self.dictionary.get('latest_document_lines') or {}
-        repeated,older_only=self.repeated_codes(rule,definitions,end) if definitions and policy.get('enabled') and name in policy['components'] else (set(),set())
+        governed=bool(definitions) and policy.get('enabled') and name in policy['components']
+        repeated=self.repeated_codes(rule,definitions,end) if governed else set()
         superseded=[];older_codes=set()
         def marked(result):
             if superseded:result.calculation['latest_document_lines']={'version':policy['version'],'superseded_codes':sorted(superseded)}
@@ -111,9 +112,10 @@ class AdvancedIndicators:
                 mapping['description_equivalence']=rule['description_equivalence']
                 mapping['names']=sorted(set(mapping['names']) | {rule['description_equivalence']['canonical_description']})
             engine=self.engine
-            if rule['kind']=='stock' and any((statement,code) in older_only for statement in statements):
+            if governed and rule['kind']=='stock':
+                # In a document newer than the line, the code may already name another account: the line is read where it carries the label.
                 engine=copy(self.engine);engine.cache={}
-                engine.rows=[r for r in self.engine.rows if (r['statement_type'],r['account_code']) not in older_only or r['account_name'] in labels]
+                engine.rows=[r for r in self.engine.rows if r['end_date']==end and r['account_code']==code and r['account_name'] in labels]
             cell=(engine.reported(mapping,reported_start,end) if reported_start is not None else
                   engine.ttm(mapping,end) if ttm and rule['kind']=='flow' else engine.quarter(mapping,end))
             if cell.origins:matches.append((code,cell));older_codes |= {code} if older else set()
@@ -137,19 +139,18 @@ class AdvancedIndicators:
         return self.engine.pinned(rows) if self.engine.pins(end) else rows
 
     def repeated_codes(self,rule,definitions,end):
-        """The (statement, code) pairs of a component that only older documents have at ``end``: the repeated ones and the ones that stay.
+        """The (statement, code) pairs of a component whose line, at ``end``, is already in the latest document under another code.
 
         A component found by its label (no fixed code) sums every code that carries the label. When a later document moves the same line
         to another code, the older code would enter the sum too and the line would count once per code it ever had. The latest document is
         the one that already wins each account, by the engine's own candidate rank. An older line leaves when the latest document has it
         (same name or same value, in the same group and window: short-term 2.01 and long-term 2.02 lines share names), or when the latest document has a line that the older document did not have: it is the
-        older line, restated. It stays when every line of the latest document has its pair in the older one: the document stopped showing it, and the
-        code there may already name another account."""
+        older line, restated. It stays when every line of the latest document has its pair in the older one: the document stopped showing it."""
         rows=[r for r in self.rows_at(end) if r['account_name'] in definitions.get((r['statement_type'],r['account_code']),())]
         mode=rule.get('description_normalization')
         label=lambda r:normalized_label(r['account_name'],mode) if mode else r['account_name']
         pair=lambda a,b:a['account_code'][:4]==b['account_code'][:4] and (label(a)==label(b) or (bool(a['analytic_value']) and a['analytic_value']==b['analytic_value']))
-        repeated,stay=set(),set()
+        repeated=set()
         for statement in sorted({r['statement_type'] for r in rows}):
             own=[r for r in rows if r['statement_type']==statement]
             best=max(self.engine.candidate_rank(r) for r in own)
@@ -159,8 +160,8 @@ class AdvancedIndicators:
                 window=[r for r in latest if r['start_date']==old['start_date']]
                 before=[r for r in own if r['document_key']==old['document_key'] and r['start_date']==old['start_date']]
                 leaves=any(pair(old,r) for r in window) or any(r['analytic_value'] and not any(pair(r,b) for b in before) for r in window)
-                (repeated if leaves else stay).add((statement,code))
-        return repeated,stay
+                if leaves:repeated.add((statement,code))
+        return repeated
 
     def left_by_the_latest_document(self,cell,name,end):
         """Whether every line of the component came from a document older than the latest one that publishes the statement at ``end``."""

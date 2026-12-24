@@ -398,6 +398,7 @@ def test_a_linha_antiga_que_fica_nao_depende_das_outras_contas_do_cache():
     old = [line("BPP", "2.01.05.02.05", 7, "Arrendamento", ref=END), line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref=END)]
     new, other = line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref="2024-12-31"), line("BPP", "2.01.05.02.05", 500, "Dividendos", ref="2024-12-31")
     assert leases([*old, new]).value == leases([*old, new, other]).value == 97
+    assert leases([*old, other]).value == 97  # e quando o documento novo não traz linha nenhuma de arrendamento (024112, 017973)
 
 
 def test_na_visao_da_epoca_a_propria_data_le_so_o_proprio_documento():
