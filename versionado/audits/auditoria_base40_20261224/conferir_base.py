@@ -5,6 +5,7 @@ Uso:
       --series-b3 <series_b3.parquet> --saida <pasta> [--metadados <metadados_regressoras.parquet>]
       [--limites <limites_winsorizacao.parquet>] [--repositorio <raiz do repositório>]
       [--referencia <leituras_rodada5.csv>] [--base40]
+      [--catalogo <documentary_accounts_reviewed.json>]
 
 Cada conferência grava <saida>/<nome>.csv com os casos e uma linha em resumo_base.csv. Situações:
   passa      nenhum caso
@@ -14,6 +15,7 @@ Cada conferência grava <saida>/<nome>.csv com os casos e uma linha em resumo_ba
 ``--base40`` liga o que só vale na Base 4.0: retorno e momento pela B3 em toda janela completa e dívida sem arrendamento.
 """
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -21,8 +23,11 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I não põe a pasta do script no caminho
+from arquivo_cvm import Arquivo, codigos_do_indice  # noqa: E402
 from betas_e_quantidade import betas, quantidade_fre  # noqa: E402
 from comum import CHAVE, VER, Relatorio, casos_de, data, perto  # noqa: E402
+from documentos_substituidos import junta_rad, substituidos  # noqa: E402
+from doze_meses import doze_meses  # noqa: E402
 
 REGRESSORAS = ["roa_pct", "equity_assets_pct", "ln_assets", "cfo_assets_pct", "revenue_growth_pct", "debt_assets_pct", "cash_assets_pct",
                "asset_turnover", "ln_me", "bm", "ln_bm", "bm_pl_total", "mom_pct", "beta_capm"]
@@ -136,32 +141,45 @@ def divida_esperada(b, z, notas):
     return total
 
 
-def valores_cvm(b, cvm, r, notas):
-    """O valor da base contra o do próprio documento nos dados abertos (que só trazem a última versão de cada período)."""
+def contas_do_documento(b, cvm, que_sobrou=False):
+    """As contas do documento de cada linha, uma coluna por conta; ou as da versão que sobrou do mesmo documento, qualquer que seja o número dela."""
     c = cvm["contas"]
     o = b["observation_document"].str.split("|", expand=True)
-    x = b[VER].assign(tipo=o[1], versao=o[3].astype(int), ref=o[2], escopo=np.where(b["source_scope_label"].eq("Consolidado"), "con", "ind"))
+    # a companhia que trocou de registro tem o código novo na base e o antigo no documento
+    x = b[VER].assign(cia=codigos_do_indice(cvm["documentos"], b["observation_document"]), tipo=o[1], versao=o[3].astype(int), ref=o[2],
+                      escopo=np.where(b["source_scope_label"].eq("Consolidado"), "con", "ind"))
+    if que_sobrou:
+        ultima = c.groupby(["company_id", "tipo", "DT_REFER"])["VERSAO"].max()
+        x["versao"] = ultima.reindex(pd.MultiIndex.from_frame(x[["cia", "tipo", "ref"]])).to_numpy()
     k = ["company_id", "tipo", "DT_REFER", "VERSAO", "escopo"]
     fim = c[c["DT_FIM_EXERC"] == c["DT_REFER"]]
     saldo = fim[fim["quadro"].isin(["BPA", "BPP", "DMPL"])].drop_duplicates([*k, "CD_CONTA"]).pivot(index=k, columns="CD_CONTA", values="valor")
     # receita acumulada do exercício: a janela que começa primeiro
     receita = fim[fim["CD_CONTA"].eq("3.01")].sort_values("inicio").drop_duplicates(k).set_index(k)["valor"].rename("receita")
-    z = x.merge(saldo.join(receita), left_on=["company_id", "tipo", "ref", "versao", "escopo"], right_index=True, how="left").loc[b.index]
+    return x.merge(saldo.join(receita), left_on=["cia", "tipo", "ref", "versao", "escopo"], right_index=True, how="left").loc[b.index]
+
+
+def pares_da_base(b, z, notas):
+    """{nome: (coluna da base, o que o documento dá)}"""
+    return {
+        "ativo": ("assets", z["1"]), "patrimonio": ("equity_total", z["2.03"]), "patrimonio_controladores": ("equity_controlling", z["2.03"] - z["2.03.09"].fillna(0)),
+        "caixa": ("cash", z["1.01.01"]), "divida": (coluna_da_divida(b), divida_esperada(b, z, notas)),
+        "receita_acumulada": ("revenue_ytd_same_doc", z["receita"]),
+    }
+
+
+def valores_cvm(b, cvm, r, notas):
+    """O valor da base contra o do próprio documento: os dados abertos, que só trazem a última versão de cada período, e os pacotes do RAD já lidos."""
+    z = contas_do_documento(b, cvm)
     nao_ha = z["1"].isna()
     r.grava("sem_documento_para_comparar", "O documento está nos dados abertos na mesma versão e escopo?", len(b), z[nao_ha][VER], grave=False,
-            nota="versão substituída ou escopo ausente: não é defeito, só não se confere aqui")
+            nota="versão substituída sem pacote do RAD, ou escopo ausente: não é defeito, só não se confere aqui")
     # documento que declara unidade e escreve em milhares: a base corrige, e os valores se comparam na escala corrigida
     mil = perto(b["assets"], z["1"] * 1000) & ~nao_ha
     r.grava("escala_corrigida", "Em que documentos a base multiplicou por mil o que a CVM traz como unidade?", len(b), casos_de(z, mil, base=b["assets"], cvm=z["1"]), grave=False)
     numeros = [c for c in z if c[0].isdigit()] + ["receita"]
     z[numeros] = z[numeros].mul(np.where(mil, 1000.0, 1.0), axis=0)
-    nci = z["2.03.09"].fillna(0)
-    pares = {
-        "ativo": ("assets", z["1"]), "patrimonio": ("equity_total", z["2.03"]), "patrimonio_controladores": ("equity_controlling", z["2.03"] - nci),
-        "caixa": ("cash", z["1.01.01"]), "divida": (coluna_da_divida(b), divida_esperada(b, z, notas)),
-        "receita_acumulada": ("revenue_ytd_same_doc", z["receita"]),
-    }
-    for nome, (coluna, esperado) in pares.items():
+    for nome, (coluna, esperado) in pares_da_base(b, z, notas).items():
         tem = ~nao_ha & b[coluna].notna() & esperado.notna()
         ruim = tem & ~perto(b[coluna], esperado, rel=1e-6, abs_=1000)
         if nome == "patrimonio":  # a linha 2.03 às vezes vem errada; o saldo final da mutação é a segunda testemunha
@@ -169,6 +187,18 @@ def valores_cvm(b, cvm, r, notas):
         casos = casos_de(z, ruim, base=b[coluna], cvm=esperado, diferenca=b[coluna] - esperado, sobre_ativo=(b[coluna] - esperado).abs() / z["1"].abs())
         r.grava(f"valor_{nome}", f"{coluna} é o número do documento?", int(tem.sum()), casos, grave=nome in ("ativo", "patrimonio", "receita_acumulada"),
                 nota={"caixa": "a base pode somar as aplicações (1.01.02) ou usar a DFC com nota", "divida": "na 4.0, dívida da CVM menos o arrendamento, mais as linhas das listas de nota e de outras obrigações"}.get(nome, ""))
+
+
+def doze_meses_e_substituidos(b, cvm, r, notas, catalogo):
+    parcelas = []
+    if "janelas" in cvm:
+        cias = codigos_do_indice(cvm["documentos"], b["observation_document"])
+        arq = Arquivo(cvm["documentos"], cvm["janelas"], set(cias), catalogo)
+        parcelas = [arq.id_doc[chave, versao] for _, _, chave, versao in doze_meses(b, arq, cias, r)]
+    else:
+        r.falta("doze_meses_nao_refeito", "O valor de doze meses sai dos documentos entregues até a data?", "janelas.parquet (extrair_janelas.py)")
+    z = contas_do_documento(b, cvm, que_sobrou=True)
+    substituidos(b, cvm, r, {nome: (b[coluna], valor) for nome, (coluna, valor) in pares_da_base(b, z, notas).items()}, parcelas)
 
 
 def contas(b, r, base40):
@@ -323,6 +353,7 @@ def principal(argv=None):
     a.add_argument("--limites")
     a.add_argument("--repositorio", help="raiz do repositório, para as listas de linhas de nota (só na 4.0)")
     a.add_argument("--referencia", help="casos já lidos numa base anterior, com a leitura de cada um")
+    a.add_argument("--catalogo", help="documentary_accounts_reviewed.json: números lidos de anexos, como o quarto trimestre do release")
     a.add_argument("--base40", action="store_true")
     a = a.parse_args(argv)
     base = Path(a.base)
@@ -333,7 +364,7 @@ def principal(argv=None):
         caminho = Path(dado) if dado else pasta / nome
         return pd.read_parquet(caminho) if caminho.exists() else None
 
-    cvm = {p.stem: pd.read_parquet(p) for p in Path(a.cvm).glob("*.parquet")}
+    cvm = junta_rad({p.stem: pd.read_parquet(p) for p in Path(a.cvm).glob("*.parquet")})
     series = pd.read_parquet(a.series_b3, columns=["company_id", "provider_symbol", "share_type", "share_ratio", "date", "close", "volume", "financial_volume", "adjusted_close",
                                                    "adjustment_segment", "event_break", "break_reason"])
     r = Relatorio(a.saida, a.referencia)
@@ -351,6 +382,7 @@ def principal(argv=None):
     futuro(b, r)
     documentos(b, cvm, opcional(a.metadados, "metadados_regressoras.parquet"), r)
     valores_cvm(b, cvm, r, notas)
+    doze_meses_e_substituidos(b, cvm, r, notas, json.loads(Path(a.catalogo).read_text("utf8"))["records"] if a.catalogo else ())
     contas(b, r, a.base40)
     winsor(b, opcional(a.limites, "limites_winsorizacao.parquet"), r)
     retornos(b, series, r, a.base40)

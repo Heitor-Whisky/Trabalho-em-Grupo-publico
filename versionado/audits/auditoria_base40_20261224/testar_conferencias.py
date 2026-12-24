@@ -1,7 +1,7 @@
 """Prova de que cada conferência da auditoria acusa o erro que diz procurar: planta um erro por vez e exige o caso na tabela dela.
 
 Uso: python -I testar_conferencias.py --base <pasta de uma base já conferida> --cvm <pasta do extrair_cvm.py> --series-b3 <series_b3.parquet>
-         --repositorio <raiz> --trabalho <pasta temporária>
+         --repositorio <raiz> --trabalho <pasta temporária> [--catalogo <documentary_accounts_reviewed.json>]
 
 Na base, todos os erros entram numa cópia só, cada um em outra companhia, e o caso plantado tem de sair na conferência esperada. Nos recibos, um
 conjunto certo é inventado (tem de passar inteiro) e cada defeito é plantado sozinho (tem de reprovar a conferência esperada).
@@ -99,17 +99,56 @@ def planta(b):
     return pd.concat([b, b.loc[[i]]], ignore_index=True), feitos
 
 
+def planta_documentos(b, feitos, cvm, nova):
+    """Doze meses e versão substituída: grava em ``nova`` uma cópia dos dados da CVM em que quatro documentos foram substituídos, e erra o valor das linhas deles."""
+    t = {p.stem: pd.read_parquet(p) for p in Path(cvm).glob("*.parquet") if not p.stem.endswith("_rad")}
+    chave = ["company_id", "tipo", "DT_REFER", "VERSAO"]
+    com_contas = set(t["contas"][chave].drop_duplicates().itertuples(index=False, name=None))
+    o = b["observation_document"].str.split("|", expand=True)
+    doc = pd.Series(list(zip(o[0], o[1], o[2], pd.to_numeric(o[3]))), index=b.index)
+    boas = b[doc.isin(com_contas) & b["signal_date"].astype(str).str[:10].between("2021-03-31", "2024-12-31") & b[["revenue_ttm", "net_income_total_ttm", "cfo_ttm"]].notna().all(axis=1)]
+    livres = iter(boas[~boas["company_id"].isin({c for _, c, _ in feitos})].drop_duplicates("company_id").index)
+
+    def erro(conferencias, coluna):
+        i = next(livres)
+        b.at[i, coluna] = b.at[i, coluna] * 1.05 + 5e7
+        feitos.extend((c, b.at[i, "company_id"], str(b.at[i, "signal_date"])[:10]) for c in conferencias)
+        return i
+
+    for coluna in ("revenue_ttm", "net_income_total_ttm", "cfo_ttm"):
+        erro(["doze_meses_nao_refeito"], coluna)
+    b.at[i := next(livres), "cfo_ttm"] = float("nan")
+    feitos.append(("doze_meses_vazio", b.at[i, "company_id"], str(b.at[i, "signal_date"])[:10]))
+
+    def do_documento(tabela, i):
+        return pd.MultiIndex.from_frame(tabela[chave]).isin([doc[i]])
+
+    # substituída, com o pacote do RAD: as mesmas conferências das outras têm de acusar
+    com_pacote = [erro(["valor_ativo"], "assets"), erro(["doze_meses_nao_refeito"], "revenue_ttm")]
+    # substituída, sem o pacote: sobrou a versão seguinte
+    sem_pacote = [erro(["substituido_sem_pacote", "substituido_difere_da_que_sobrou"], "assets"), erro(["substituido_sem_pacote", "doze_meses_versao_substituida"], "revenue_ttm")]
+    for nome in ("contas", "janelas"):
+        rad = [t[nome][do_documento(t[nome], i)] for i in com_pacote]
+        t[f"{nome}_rad"] = pd.concat(rad)
+        for i in com_pacote + sem_pacote:
+            t[nome].loc[do_documento(t[nome], i), "VERSAO"] += 1
+    for nome, tabela in t.items():
+        tabela.to_parquet(nova / f"{nome}.parquet")
+
+
 def prova_base(a, trabalho):
     b = pd.read_parquet(Path(a.base) / "base_principal.parquet").reset_index(drop=True)
     com_erro, feitos = planta(b)
-    pasta = trabalho / "base"
+    pasta, cvm = trabalho / "base", trabalho / "cvm"
     pasta.mkdir(parents=True, exist_ok=True)
+    cvm.mkdir(exist_ok=True)
+    planta_documentos(com_erro, feitos, a.cvm, cvm)
     for c in com_erro.select_dtypes("object"):
         if c.endswith(("_date", "_available_from")):
             com_erro[c] = com_erro[c].map(lambda x: None if x is None else str(x)[:10])
     com_erro.to_parquet(pasta / "base_principal.parquet")
-    conferir_base.principal(["--base", str(pasta), "--cvm", a.cvm, "--series-b3", a.series_b3, "--saida", str(trabalho / "saida_base"), "--repositorio", a.repositorio,
-                             "--metadados", str(Path(a.base) / "metadados_regressoras.parquet"), "--limites", str(Path(a.base) / "limites_winsorizacao.parquet")])
+    conferir_base.principal(["--base", str(pasta), "--cvm", str(cvm), "--series-b3", a.series_b3, "--saida", str(trabalho / "saida_base"), "--repositorio", a.repositorio,
+                             "--metadados", str(Path(a.base) / "metadados_regressoras.parquet"), "--limites", str(Path(a.base) / "limites_winsorizacao.parquet"), *(["--catalogo", a.catalogo] if a.catalogo else [])])
     comparar_bases.principal(["--nova", str(pasta / "base_principal.parquet"), "--anterior", str(Path(a.base) / "base_principal.parquet"), "--saida", str(trabalho / "saida_base")])
     casa = {"valor_ativo", "valor_patrimonio", "valor_receita_acumulada", "valor_caixa", "valor_divida"}
     feitos += [("contabil_mudou_no_mesmo_documento", c, d) for n, c, d in feitos if n in casa]
@@ -215,6 +254,7 @@ def principal(argv=None):
     a = argparse.ArgumentParser()
     for n in ("base", "cvm", "series-b3", "repositorio", "trabalho"):
         a.add_argument(f"--{n}", required=True)
+    a.add_argument("--catalogo")
     a = a.parse_args(argv)
     trabalho = Path(a.trabalho)
     ruins = prova_base(a, trabalho) + prova_recibos(a, trabalho)
