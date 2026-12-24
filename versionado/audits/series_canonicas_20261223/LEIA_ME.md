@@ -92,7 +92,7 @@ No dia em que a ação passa a ser negociada sem direito a um evento, a B3 marca
 
 Vale para toda companhia, só nas séries da fórmula canônica (`carried_marks` em `b3_total_return.total_return`); a leitura da v17 não muda.
 
-As séries foram refeitas com a regra e com os doze eventos em ação que o PR 188 leu nos documentos. `letra_que_sobra/manifest.json` traz os sha256. **São estas as que valem até a safra da rodada.**
+As séries foram refeitas com a regra e com os doze eventos em ação que o PR 188 leu nos documentos. `letra_que_sobra/manifest.json` traz os sha256.
 
 | Item | Antes | Só com os 12 eventos | Com a regra também |
 |---|---|---|---|
@@ -111,6 +111,19 @@ As séries foram refeitas com a regra e com os doze eventos em ação que o PR 1
 - **A fila de leitura ganha quatro dias "sem causa"**, um por símbolo (MWET3 17/07/2018, PRIO3 21/03/2014, TASA3 e TASA4 17/10/2013). É o primeiro pregão depois dos que entraram: antes o retorno dele cobria o intervalo inteiro.
 - **Com eles, duas janelas a mais passam a ter a B3**: TASA3 06/2013 (−10,479%) e TASA4 09/2013 (5,882%), iguais ao Yahoo até a sexta casa. O total final é de **9.769 correções e 167 janelas sem comparação** (`letra_que_sobra/janelas_sem_comparacao.csv`), quatro sem pregão na ponta, e nenhuma outra correção muda.
 - **As saídas agora se repetem byte a byte.** Antes, a soma de proventos do mesmo dia e a ordem dos empates variavam com o número de threads.
+
+## As séries com a Veste e a contagem com as ações recebidas (24/12/2026)
+
+As séries foram refeitas com o grupamento da Veste (PR 192). `com_veste_e_acoes_recebidas/manifest.json` traz os sha256. **São estas as que valem até a safra da rodada.** Os 639 símbolos e os 1.224.917 pregões são os mesmos, e sai uma parada (VSTE3).
+
+A contagem usa também as três ações de outra companhia do PR 197. São **9.773 correções e 163 janelas sem comparação** (159 por parada da série e quatro sem pregão na ponta). Entram quatro correções, e nenhuma das que já existiam muda ou sai:
+
+| Janela | Yahoo | Novo | Por quê |
+|---|---|---|---|
+| ENEV3 03/2012 | −16,16% | −24,05% | recebeu CCXC3 |
+| CSAN3 09/2014 | −15,98% | −17,52% | recebeu RLOG3 |
+| BRAP3 09/2021 | 11,42% | 9,65% | recebeu VALE3 |
+| VSTE3 12/2022 | 8,11% | 8,11% | a série deixou de parar no grupamento |
 
 ## O que falta
 
