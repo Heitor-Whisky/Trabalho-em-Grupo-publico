@@ -88,6 +88,7 @@ No dia em que a ação passa a ser negociada sem direito a um evento, a B3 marca
 - Letra de provento (D, J, R): vale no pregão com bonificação, desdobramento ou grupamento registrado.
 - Letra de cisão ou de subscrição (C, S): vale também no pregão com provento em dinheiro registrado. A série já parou no dia ex da cisão ou da subscrição, e não para de novo.
 - Letra nova, ou pregão sem evento registrado, para como antes.
+- O número da distribuição tem de subir exatamente 1. Subida maior esconde outro evento sem registro, e para como antes (revisão do PR 193; nas séries atuais nada muda, e o arquivo sai com o mesmo sha256).
 
 Vale para toda companhia, só nas séries da fórmula canônica (`carried_marks` em `b3_total_return.total_return`); a leitura da v17 não muda.
 

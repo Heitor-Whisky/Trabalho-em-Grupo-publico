@@ -4,14 +4,14 @@ Uso:
   python -I conferir_base.py --base <pasta da base ou base_principal.parquet> --cvm <pasta do extrair_cvm.py>
       --series-b3 <series_b3.parquet> --saida <pasta> [--metadados <metadados_regressoras.parquet>]
       [--limites <limites_winsorizacao.parquet>] [--repositorio <raiz do repositório>]
-      [--referencia <saída numa base já lida>] [--base40]
+      [--referencia <leituras_rodada5.csv>] [--base40]
 
 Cada conferência grava <saida>/<nome>.csv com os casos e uma linha em resumo_base.csv. Situações:
   passa      nenhum caso
   reprova    há caso que contradiz uma regra decidida: bloqueia até cada um ser lido
   ler        há caso que pode ter causa documentada: cada um se lê antes de concluir
   nao_rodou  faltou insumo (nunca conta como aprovação)
-``--base40`` liga o que só vale na Base 4.0: retorno pela B3 em toda janela completa e dívida sem arrendamento.
+``--base40`` liga o que só vale na Base 4.0: retorno e momento pela B3 em toda janela completa e dívida sem arrendamento.
 """
 import argparse
 import sys
@@ -21,6 +21,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I não põe a pasta do script no caminho
+from betas_e_quantidade import betas, quantidade_fre  # noqa: E402
 from comum import CHAVE, VER, Relatorio, casos_de, data, perto  # noqa: E402
 
 REGRESSORAS = ["roa_pct", "equity_assets_pct", "ln_assets", "cfo_assets_pct", "revenue_growth_pct", "debt_assets_pct", "cash_assets_pct",
@@ -258,7 +259,7 @@ def retornos(b, series, r, base40):
             nota="lista para leitura, com a fonte de cada uma")
 
 
-def momento(b, series, r):
+def momento(b, series, r, base40):
     """Refaz mom_12_1 (do último pregão de 12 meses antes ao do mês anterior) na série da B3, quando ela é completa."""
     s = series.assign(date=data(series["date"]), simbolo=series["provider_symbol"].str.removesuffix(".B3"))
     s = s.sort_values(["simbolo", "date"]).drop_duplicates(["simbolo", "date"])
@@ -268,14 +269,16 @@ def momento(b, series, r):
     completa = pontas[0]["adjusted_close"].notna() & (pontas[0]["adjustment_segment"] == pontas[1]["adjustment_segment"]) & (pontas[0]["quebras_ate"] == pontas[1]["quebras_ate"])
     b3 = 100 * (pontas[1]["adjusted_close"] / pontas[0]["adjusted_close"] - 1)
     tem = completa & b3.notna() & b["mom_pct"].notna()
-    r.grava("momento_longe_da_b3", "O momento fica a até 1 ponto da série da B3?", int(tem.sum()),
-            casos_de(b, tem & ((b["mom_pct"] - b3).abs() > 1), base=b["mom_pct"], b3=b3, diferenca=b["mom_pct"] - b3, ajuste=b.get("mom_adjustment")), grave=False)
+    # na 4.0 o mês completo é da B3 (cartão "B3 em todo mês completo"): o período inteiro completo tem de dar o mesmo número
+    r.grava("momento_longe_da_b3", f"O momento fica a até {'0,01' if base40 else '1'} ponto da série da B3?", int(tem.sum()),
+            casos_de(b, tem & ((b["mom_pct"] - b3).abs() > (0.01 if base40 else 1)), base=b["mom_pct"], b3=b3, diferenca=b["mom_pct"] - b3, ajuste=b.get("mom_adjustment")), grave=base40)
 
 
 def valor_de_mercado(b, cvm, series, r):
     """Ações do quadro de capital da CVM (2020 em diante) vezes o fechamento da B3. Indício, e não prova: a base usa o FRE e os atos."""
     if "capital" not in cvm:
-        return r.falta("valor_de_mercado", "O valor de mercado é compatível com o quadro de capital?", "capital.parquet")
+        r.falta("valor_de_mercado", "O valor de mercado é compatível com o quadro de capital?", "capital.parquet")
+        return None
     s = series.assign(date=data(series["date"]))
     q = cvm["capital"].copy()
     for c in [c for c in q if c.startswith("QT_")]:
@@ -305,9 +308,11 @@ def valor_de_mercado(b, cvm, series, r):
     longe = np.log(opcoes.where(opcoes > 0)).abs()
     razao = pd.Series(np.where(longe.notna().any(axis=1), opcoes.to_numpy()[np.arange(len(b)), longe.fillna(np.inf).to_numpy().argmin(axis=1)], np.nan), b.index)
     tem = razao.notna()
-    casos = casos_de(b, tem & ~razao.between(0.9, 1.1), [*VER, "market_value", "market_value_date"], pelo_quadro=conta, evento=fator, razao=razao)
+    fora = tem & ~razao.between(0.9, 1.1)
+    casos = casos_de(b, fora, [*VER, "market_value", "market_value_date"], pelo_quadro=conta, evento=fator, razao=razao)
     r.grava("valor_de_mercado", "O valor de mercado fica a 10% do quadro de capital da CVM vezes o preço da B3?", int(tem.sum()), casos, grave=False,
-            nota="aumento, desdobramento ou recompra depois do balanço e unit explicam parte")
+            nota="aumento, desdobramento ou recompra depois do balanço e unit explicam parte; quantidade_fre separa os que nenhum documento explica")
+    return fora
 
 
 def principal(argv=None):
@@ -317,7 +322,7 @@ def principal(argv=None):
     a.add_argument("--metadados")
     a.add_argument("--limites")
     a.add_argument("--repositorio", help="raiz do repositório, para as listas de linhas de nota (só na 4.0)")
-    a.add_argument("--referencia", help="saída desta conferência numa base já lida")
+    a.add_argument("--referencia", help="casos já lidos numa base anterior, com a leitura de cada um")
     a.add_argument("--base40", action="store_true")
     a = a.parse_args(argv)
     base = Path(a.base)
@@ -332,8 +337,9 @@ def principal(argv=None):
     series = pd.read_parquet(a.series_b3, columns=["company_id", "provider_symbol", "share_type", "share_ratio", "date", "close", "volume", "financial_volume", "adjusted_close",
                                                    "adjustment_segment", "event_break", "break_reason"])
     r = Relatorio(a.saida, a.referencia)
-    notas = {}
+    notas, fatores = {}, None
     if a.repositorio:
+        fatores = pd.read_csv(Path(a.repositorio) / "versionado/research/nefin_20261018/nefin_factors.csv")
         audits = Path(a.repositorio) / "versionado/audits"
         notas = {"nota": (pd.read_csv(audits / "divida_pela_nota_20261224/linhas.csv"), ["soma"]),
                  "letras": (pd.read_csv(audits / "divida_pela_nota_20261224/letras_carrefour.csv"), ["soma_curto", "soma_longo"]),
@@ -348,8 +354,9 @@ def principal(argv=None):
     contas(b, r, a.base40)
     winsor(b, opcional(a.limites, "limites_winsorizacao.parquet"), r)
     retornos(b, series, r, a.base40)
-    momento(b, series, r)
-    valor_de_mercado(b, cvm, series, r)
+    momento(b, series, r, a.base40)
+    betas(b, series, fatores, r)
+    quantidade_fre(b, cvm, series, r, valor_de_mercado(b, cvm, series, r))
     t = r.fecha("resumo_base.csv")
     return int(t["situacao"].isin(["reprova", "nao_rodou"]).any())
 

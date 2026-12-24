@@ -69,4 +69,8 @@ Nos cinco casos em aberto ([yahoo_b3_completa_20261224](../yahoo_b3_completa_202
 ## Outras leituras
 
 - **RECV3 03/2022 e CVCB3 03/2022.** As ofertas de 04/06/2022 (RECV3, R$ 23,50) e de 14/06/2022 (CVCB3, R$ 7,70) foram públicas, com esforços restritos e prioridade aos acionistas (protocolos 987988, 990898, 990605 e 992790). O Yahoo cortou os preços anteriores por causa delas. A prioridade não se negocia, e a B3 não marca dia ex: vale o retorno da B3.
-- **CSAN3 09/2014.** Cada ação da Cosan recebeu uma da Cosan Logística (protocolos 439732 e 440849, assembleia de 01/10/2014), que fechou a R$ 4,20 no dia ex. A série segue parada ali, porque a ação recebeu outra companhia e não há regra para esse caso. O retorno certo é de cerca de −17,3%, e a v17 diz −15,98%.
+- **Ações de outra companhia.** Em quatro janelas da base o acionista recebeu ações de outra companhia, e a v17 ficou com o fator teórico do Yahoo. A conta é a das cisões que a v17 já corrigiu (E02): o retorno da ação na B3 mais a relação vezes o fechamento da ação recebida, no dia da saída (`acoes_janelas.csv`). Três diferem mais de 1 ponto e entram na [tabela dos direitos](../../live/direitos_subscricao/LEIA_ME.md):
+  - **ENEV3 03/2012** (então MPXE3): uma ação da CCX por ação (protocolos 332182 e 337316), −24,05% contra −16,16%.
+  - **CSAN3 09/2014:** uma da Cosan Logística por ação (protocolos 439732 e 440849, assembleia de 01/10/2014), −17,52% contra −15,98%.
+  - **BRAP3 09/2021:** 0,332373453 da Vale por ação (protocolos 926814 e 915967), 9,65% contra 11,42%.
+  - **MRVE3 09/2018** (Log) difere 0,79 ponto e fica. A relação veio de uma circular da B3 sem arquivo guardado, e por isso não serve de prova.

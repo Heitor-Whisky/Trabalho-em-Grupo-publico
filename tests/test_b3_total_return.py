@@ -257,6 +257,10 @@ def test_spinoff_letter_carried_does_not_break_again_at_a_recorded_dividend():
     spin = "spinoff_or_subscription"
     assert old["break_reason"].to_list() == [None, spin, spin, None, spin]
     assert new["break_reason"].to_list() == [None, spin, None, None, spin]
+    # the number that rises by two holds another event besides the recorded one
+    b = bars([10.0, 8.0, 7.0, 7.0], source_ticker=["XXXX3"] * 4, dist_number=[1, 2, 4, 4], share_spec=["ON", "ON EC", "ON EDC", "ON EDC"])
+    out, _ = total_return(b, c, EMPTY_STOCK, marker_breaks=True, carried_marks=True)
+    assert out["break_reason"].to_list() == [None, spin, spin, None]
     # a letter that was not there the day before is another spin-off or subscription, recorded dividend or not
     b = bars([10.0, 8.0, 7.0], source_ticker=["XXXX3"] * 3, dist_number=[1, 2, 3], share_spec=["ON", "ON EC", "ON EDCS"])
     out, _ = total_return(b, c, EMPTY_STOCK, marker_breaks=True, carried_marks=True)

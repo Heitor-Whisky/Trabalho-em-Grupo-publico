@@ -78,6 +78,18 @@ Optional v17 keys, all absent by default (revision of 30/10/2026); each changes 
     other selected symbols (``sibling_windows``), with k unknown; ``mom_adjustment`` restrito_classe_irma;
   - ``single_window_factor``: a window whose k enters the momentum takes the place of the reconstructed months inside it (k already holds them);
   - ``event_dates_strict``: a yearless dd/mm written as a ratio is not a date (``event_dates``).
+
+Optional key of the ``event_corrections`` block for the bases after v17, false by default (decision of 24/12/2026): ``b3_complete_months``, with the
+canonical B3 series as ``reference``. Without it a month only takes the B3 return when the two sources differ by more than ``divergence``, and a wrong
+month-end close of the provider, which the next month undoes, was replaced in one of the two months only. With it:
+- a month whose two month-end B3 bars lie in one segment of the series takes the B3 return (``b3_first_returns``), whatever the provider says, and also
+  when the provider has no month there; the provider keeps the other months, under the rules above;
+- a momentum whose two month-end B3 bars lie in one segment is the ratio of that series, label b3_completo; otherwise the provider's ratio takes the B3
+  months that have the provider's two bar dates (b3_mensal), and the corrected windows enter as above, without the months that already come from the B3;
+- exception, ``b3_contradicted``: inside a window that the formation corrected by a document, or suspended, whose B3 series is complete and gives another
+  return, the series missed the event, and the rules above hold in those months;
+- a symbol that only has the B3 series (<ticker>.B3) reads its bars from ``reference`` too, so that both follow one formula of the ex day;
+- ``signal_adjusted`` no longer counts the months taken from the B3, which are then the rule: it marks the corrected, restricted or chained signals.
 """
 import re
 from datetime import date
@@ -248,6 +260,43 @@ def corrected_returns(r, reference, windows, divergence=0.05):
     ).drop("_b3", "_in_window", "_b3_only")
 
 
+def b3_name(column="provider_symbol"):
+    """The B3 series of a symbol: <ticker>.B3 for a Yahoo symbol, the symbol itself for one that only has the B3 series."""
+    return pl.coalesce(b3_symbol_expr(column), pl.col(column))
+
+
+def b3_contradicted(windows, bars, material_log=0.01):
+    """The windows corrected by a document whose B3 series (``bars``: daily, one segment from the entry to the exit) gives a
+    return more than ``material_log`` away: provider_symbol, w_entry, w_exit (and w_formation). A suspended window has no return to compare: the chain
+    stops if the series is complete over one (cadeia_base.sinais.suspended)."""
+    w = windows.filter((pl.col("w_type") != "b3_series") & pl.col("w_return").is_not_null()).with_columns(b3_name().alias("_b3"))
+    side = lambda n: bars.select(pl.col("provider_symbol").alias("_b3"), pl.col("date").alias("w_" + n), pl.col("adjusted_close").alias("_p_" + n),
+                                 pl.col("adjustment_segment").cast(pl.Int64).alias("_s_" + n))
+    j = w.join(side("entry"), on=["_b3", "w_entry"], how="inner").join(side("exit"), on=["_b3", "w_exit"], how="inner").filter(pl.col("_s_entry") == pl.col("_s_exit"))
+    apart = ((pl.col("_p_exit") / pl.col("_p_entry")) / (1 + pl.col("w_return"))).log().abs() > material_log
+    return j.filter(apart).select("provider_symbol", "w_entry", "w_exit", *[c for c in ["w_formation"] if c in w.columns]).unique()
+
+
+def b3_first_returns(r, reference, windows, contradicted, symbols):
+    """The monthly returns with ``b3_complete_months``: the columns of ``corrected_returns``, plus ``same_bars`` (the B3 month has the provider's two bar dates).
+    ``r``: the provider's months; ``symbols``: the symbols read; ``reference``: month-end B3 bars; ``contradicted``: see ``b3_contradicted``."""
+    names = pl.DataFrame({"provider_symbol": sorted(symbols)}, schema={"provider_symbol": pl.String}).with_columns(b3_name().alias("_b3"))
+    b3 = (monthly_returns(reference).rename({"provider_symbol": "_b3"}).join(names, on="_b3", how="inner").drop("_b3").select(r.columns))
+    span = lambda f, w: (f.select("provider_symbol", "date", "prev_date").join(w, on="provider_symbol", how="inner")
+                         .filter((pl.col("w_entry") < pl.col("date")) & (pl.col("prev_date") < pl.col("w_exit"))).select("provider_symbol", "date").unique())
+    b3 = b3.join(span(b3, contradicted), on=["provider_symbol", "date"], how="anti")
+    own = r.select("provider_symbol", "month", pl.col("date").alias("_d"), pl.col("prev_date").alias("_p"), pl.col("ret").alias("ret_provider"))
+    b3 = b3.join(own, on=["provider_symbol", "month"], how="left").with_columns(
+        ((pl.col("_d") == pl.col("date")) & (pl.col("_p") == pl.col("prev_date"))).fill_null(False).alias("same_bars"), pl.col("ret").alias("ret_used"),
+        pl.lit(True).alias("replaced"), pl.lit(False).alias("excluded")).drop("_d", "_p")
+    rest = r.join(b3.select("provider_symbol", "month"), on=["provider_symbol", "month"], how="anti")
+    material = span(rest, windows.filter(pl.col("w_material")).select("provider_symbol", "w_entry", "w_exit")).with_columns(pl.lit(True).alias("excluded"))
+    rest = rest.join(material, on=["provider_symbol", "date"], how="left").with_columns(
+        pl.col("ret").alias("ret_provider"), pl.lit(False).alias("same_bars"), pl.lit(False).alias("replaced"), pl.col("excluded").fill_null(False))
+    rest = rest.with_columns(pl.when(~pl.col("excluded")).then(pl.col("ret")).alias("ret_used"))
+    return pl.concat([b3, rest.select(b3.columns)]).sort("provider_symbol", "month")
+
+
 def previous_selections(formation, predecessors=None, strict=False):
     """v15 ``signal_previous_selection``: for each (company, formation date), the instruments the company had selected at its earlier
     formations, most recent first, each once and never the current one, with the occurrence start it had when last selected.
@@ -313,6 +362,9 @@ def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60,
                 # the previous quarter's window was due at this formation date and rolled to the next session (v15)
                 closed = closed | (pl.col("w_formation").dt.offset_by("3mo").dt.month_end() == pl.lit(fd).cast(pl.Date))
             known = {**corrections, "known_at_formation": False, "windows": corrections["windows"].filter(closed)}
+            if corrections.get("b3_complete_months"):
+                series = pl.col("provider_symbol").is_in(sorted({b3_symbol(s) or s for s in symbols}))
+                known |= {"contradicted": corrections["contradicted"].filter(closed), "symbols": symbols, "reference": corrections["reference"].filter(series)}
             parts.append(_momentum_and_beta(g, monthly.filter(pl.col("provider_symbol").is_in(list(symbols))), factors, min_months, max_months, known,
                                             successions, successions_by_date, previous, successions_single_month, previous_gaps))
         return pl.concat(parts)
@@ -358,10 +410,16 @@ def _momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60
     ``corrections`` (v12.2): {"reference": B3 monthly prices or None, "windows": correction_windows(...), "divergence": 0.05}."""
     m = monthly.with_columns(_index("month").alias("_i"))
     r = monthly_returns(monthly)
-    win = {}
+    win, whole, against = {}, {}, {}
     if corrections is not None:
-        r = corrected_returns(r, corrections["reference"], corrections["windows"], corrections.get("divergence", 0.05))
-        r = r.with_columns(pl.col("ret").alias("ret_provider"), pl.col("ret_used").alias("ret"))
+        if corrections.get("b3_complete_months"):
+            r = b3_first_returns(r, corrections["reference"], corrections["windows"], corrections["contradicted"], corrections["symbols"])
+            whole = {k[0]: g for k, g in corrections["reference"].with_columns(_index("month").alias("_i")).partition_by("provider_symbol", as_dict=True).items()}
+            against = {k[0]: g for k, g in corrections["contradicted"].partition_by("provider_symbol", as_dict=True).items()}
+        else:
+            r = corrected_returns(r, corrections["reference"], corrections["windows"], corrections.get("divergence", 0.05))
+            r = r.with_columns(pl.col("ret").alias("ret_provider"))
+        r = r.with_columns(pl.col("ret_used").alias("ret"))
         r = factor_span(r, factors, "prev_date", "date", "f_", exact=False).drop_nulls(["f_rf", "f_mkt", "f_smb", "f_hml"])
         r = r.filter(pl.col("ret").is_not_null() | pl.col("excluded"))
         win = {k[0]: g for k, g in corrections["windows"].filter(pl.col("w_material")).partition_by("provider_symbol", as_dict=True).items()}
@@ -386,6 +444,8 @@ def _momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60
                 if corrections is not None:
                     out |= _corrected_momentum(out, rets.get(symbol), win.get(symbol), corrections.get("event_dates_in_span", False),
                                                corrections.get("single_window_factor", False), corrections.get("event_dates_strict", False))
+        if whole and symbol is not None:
+            out |= _b3_momentum(whole.get(b3_symbol(symbol) or symbol), against.get(symbol), i, start)
         h = rets.get(symbol)
         if h is not None:
             h = h.filter((pl.col("_i") <= i - 1) & (pl.col("_i") > i - 1 - max_months))
@@ -427,6 +487,19 @@ def _momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60
     if previous is not None and previous_gaps:
         schema |= {"beta_months_gap_filled": pl.Int64}
     return pl.DataFrame(rows, schema=schema)
+
+
+def _b3_momentum(bars, contradicted, i, start):
+    """The momentum of ``b3_complete_months`` when the two month-end B3 bars lie in one segment: the ratio of the series. {} otherwise."""
+    if bars is None:
+        return {}
+    first, last = bars.filter(pl.col("_i") == i - 12), bars.filter(pl.col("_i") == i - 1)
+    if not first.height or not last.height or first["segment"][0] != last["segment"][0] or (start is not None and first["date"][0] < start):
+        return {}
+    s, e = first["date"][0], last["date"][0]
+    if contradicted is not None and contradicted.filter((pl.col("w_entry") < e) & (s < pl.col("w_exit"))).height:
+        return {}
+    return {"mom_12_1": last["adjusted_close"][0] / first["adjusted_close"][0] - 1, "mom_start_date": s, "mom_end_date": e, "mom_adjustment": "b3_completo"}
 
 
 def _previous_months(h, rets, chain, start, i, max_months):
@@ -527,6 +600,9 @@ def _corrected_momentum(out, h, windows, dates_in_span=False, single_window_fact
     factor, label, excluded = 1.0, None, None
     if h is not None:
         span = h.filter((pl.col("prev_date") >= s) & (pl.col("date") <= e))
+        if "same_bars" in h.columns:  # b3_complete_months: a B3 month between other dates does not fit in the provider's price ratio, which stays
+            loose = pl.col("replaced") & ~pl.col("same_bars")
+            span = span.with_columns((pl.col("excluded") | loose).alias("excluded"), (pl.col("replaced") & ~loose).alias("replaced"))
         for r in span.filter(pl.col("replaced")).iter_rows(named=True):
             factor *= (1 + r["ret"]) / (1 + r["ret_provider"])
             label = "b3_mensal"
@@ -696,6 +772,21 @@ EVENT_COLUMNS = ["mom_adjustment", "beta_months_replaced", "beta_months_excluded
 COMPOUND_COLUMNS = ["mom_12_1_compound", "mom_compound_mark"]
 
 
+def _b3_only_bars(prices, reference):
+    """``prices`` with the adjusted closes and segments of the symbols that only have the B3 series read from ``reference`` (the last bar on or before each
+    day, as the formation fills its calendar); a symbol that ``reference`` lacks keeps its own."""
+    own = pl.col("provider_symbol").is_in(prices.filter(b3_symbol_expr().is_null())["provider_symbol"].unique().to_list())
+    bars = reference.filter(own).select("provider_symbol", "date", pl.col("adjusted_close").alias("_p"), pl.col("adjustment_segment").alias("_s")).sort("date")
+    if not bars.height:
+        return prices
+    if "adjustment_segment" not in prices.columns:
+        prices = prices.with_columns(pl.lit(0, pl.Int64).alias("adjustment_segment"))
+    held = pl.col("provider_symbol").is_in(bars["provider_symbol"].unique().to_list())
+    read = (prices.filter(held).sort("date").join_asof(bars, on="date", by="provider_symbol", strategy="backward", check_sortedness=False)
+            .with_columns(pl.col("_p").alias("adjusted_close"), pl.col("_s").cast(prices.schema["adjustment_segment"]).alias("adjustment_segment")).select(prices.columns))
+    return pl.concat([prices.filter(~held), read])
+
+
 def add_market_signals(merged, prices, factors, capitalization, options=None, reference=None, successions=None, trades=None):
     """The signals above joined to the formation panel (one row per KEY, nothing else changes). ``reference`` (v12.2): B3 series prices
     for ``options["event_corrections"]``."""
@@ -708,16 +799,23 @@ def add_market_signals(merged, prices, factors, capitalization, options=None, re
         successions = None
     if options.get("signal_b3_trades") and trades is None:
         raise ValueError("market_signals.signal_b3_trades requer os negócios da B3 (inputs.liquidity_volumes)")
-    monthly = monthly_prices(prices, symbols, trades if options.get("signal_b3_trades") else None)
     event = options.get("event_corrections")
+    complete = bool(event and event.get("b3_complete_months"))
+    if complete:
+        if reference is None:
+            raise ValueError("event_corrections.b3_complete_months requer inputs.signal_reference_series")
+        prices = _b3_only_bars(prices, reference)
+    monthly = monthly_prices(prices, symbols, trades if options.get("signal_b3_trades") else None)
     corrections = None
     if event is not None:
-        b3 = {s for s in map(b3_symbol, symbols) if s}
+        b3 = {b3_symbol(s) or s for s in symbols} if complete else {s for s in map(b3_symbol, symbols) if s}
         corrections = {"reference": monthly_prices(reference, b3) if reference is not None else None,
                        "windows": correction_windows(merged, event.get("material_log", 0.01), prices if event.get("provider_return_from_series") else None),
                        "divergence": event.get("divergence", 0.05), "known_at_formation": bool(event.get("known_at_formation")),
                        "known_at_rolled_exit": bool(event.get("known_at_rolled_exit")), "event_dates_in_span": bool(event.get("event_dates_in_span")),
                        "single_window_factor": bool(event.get("single_window_factor")), "event_dates_strict": bool(event.get("event_dates_strict"))}
+        if event.get("b3_complete_months"):
+            corrections |= {"b3_complete_months": True, "symbols": symbols, "contradicted": b3_contradicted(corrections["windows"], reference, event.get("material_log", 0.01))}
         if event.get("sibling_windows"):  # v17
             corrections["windows"] = sibling_windows(corrections["windows"], merged, event["sibling_windows"])
     if options.get("signal_previous_selection_predecessors") and not options.get("signal_previous_selection"):
@@ -741,7 +839,10 @@ def add_market_signals(merged, prices, factors, capitalization, options=None, re
         betas = chained_momentum(betas, merged, prices, corrections["windows"], trades=trades if same and options.get("signal_b3_trades") else None,
                                  occurrence=same)
     if event is not None:
-        betas = betas.with_columns((pl.col("mom_adjustment").is_not_null() | (pl.col("beta_months_replaced").fill_null(0) > 0)
+        adjusted_momentum = pl.col("mom_adjustment").is_not_null()
+        if complete:
+            adjusted_momentum = adjusted_momentum & ~pl.col("mom_adjustment").is_in(["b3_completo", "b3_mensal"]).fill_null(False)
+        betas = betas.with_columns((adjusted_momentum | (pl.lit(not complete) & (pl.col("beta_months_replaced").fill_null(0) > 0))
                                     | (pl.col("beta_months_excluded").fill_null(0) > 0)).alias("signal_adjusted"))
         columns += EVENT_COLUMNS
     if successions is not None:
