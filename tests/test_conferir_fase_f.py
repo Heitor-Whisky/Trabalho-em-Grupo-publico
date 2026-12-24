@@ -167,3 +167,12 @@ def test_o_plano_b_com_o_mercado_estendido_ligado_fica_pendente():
     cadeia = ler("config/cadeia_base/rodada6_base.json")
     item = mod.mercado_parado(ler("config/fase_f/series_canonicas.json"), cadeia, ler(cadeia["retornos_novos"]["declaracao"]))
     assert item["estado"] == mod.PENDENTE and not item["testes"]["a_cadeia_nao_estende_o_mercado"]
+
+
+def test_a_variante_so_b3_esta_desligada_e_so_troca_a_montagem():
+    mod = _modulo()
+    cfg, normal = mod.configuracao(ROOT / "config/fase_f/rodada6_so_b3.json"), mod.configuracao()
+    assert {k for k in normal["f4_base"] if normal["f4_base"][k] != cfg["f4_base"][k]} == {"mercado"} and normal["f4_base"]["mercado"] == "config/mercado/rodada6.json"
+    assert mod.mercado_da_rodada(cfg, no_pc=False)["estado"] == mod.OK
+    a, b = (json.loads((ROOT / f"config/mercado/{n}.json").read_text("utf8")) for n in ("rodada6", "rodada6_so_b3"))
+    assert {k for k in {*a, *b} if a.get(k) != b.get(k)} == {"yahoo", "precos_da_b3"} and a["yahoo"]

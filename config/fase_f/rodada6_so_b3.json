@@ -1,0 +1,6 @@
+{
+ "descricao": "Variante \"só B3\" (24/12/2026), DESLIGADA: só vale se a B3 autorizar, o Yahoo não, e o pesquisador decidir por ela antes do preflight. A cadeia é a mesma da rodada6; muda a montagem do mercado, que segue os preços pela série da B3. Conferir com: python scripts/conferir_fase_f.py --variante config/fase_f/rodada6_so_b3.json",
+ "f4_base": {
+  "mercado": "config/mercado/rodada6_so_b3.json"
+ }
+}

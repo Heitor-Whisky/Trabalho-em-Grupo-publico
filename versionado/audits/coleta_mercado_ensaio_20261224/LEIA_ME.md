@@ -31,7 +31,7 @@ Medido na última janela fechada da v17, a de 30/06/2026, com 223 janelas do Yah
 - a série da B3 é completa em 217 das 223; as outras 6 têm quebra;
 - nas 217, o retorno difere do Yahoo mais de 0,1 ponto percentual em 8 e mais de 1 ponto em 2.
 
-Mesmo assim, com as regras de hoje a janela de 30/09/2026 ficaria toda sem retorno: o calendário da formação conta pregões nos preços do Yahoo (`market_calendar`), e `b3_window_corrections` só lê janela que já tem retorno do Yahoo. Se a regra mudasse, ainda faltaria o Ibovespa de 04/01/2027, de que depende o retorno em excesso ao índice.
+Mesmo assim, com as regras de hoje a janela de 30/09/2026 ficaria toda sem retorno: o calendário da formação conta pregões nos preços do Yahoo (`market_calendar`), e `b3_window_corrections` só lê janela que já tem retorno do Yahoo. A variante [só B3](../so_b3_20261224/LEIA_ME.md), programada depois e desligada, resolve isso trocando a fonte do preço; falta o Ibovespa de 04/01/2027.
 
 ## Fila que o ensaio produziu
 
