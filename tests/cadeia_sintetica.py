@@ -460,12 +460,14 @@ def layers_of(formation_b: Path, trail: Path, lineage: Path, documents: Path, ac
             "equivalencia_escopo_b3_teste.csv": tested, "marcas.csv": marks}
 
 
-def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, corte: date = None, fca: bool = False, sinais: bool = False) -> Path:
+def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, corte: date = None, fca: bool = False, sinais: bool = False,
+           a_antiga: date = None) -> Path:
     """Monta o mundo em ``raiz`` e devolve a configuração da cadeia (config/cadeia_base/sintetica.json, caminhos relativos à raiz e o motor em raiz/motor).
     Com ``capitalizacao``, a formação lê o valor de mercado de uma tabela (data/research/cap_antiga); com ``retornos``, ela lê correções de
     retorno (data/research/ret_antigo); com ``corte``, o mercado da base anterior termina nele e data/research/mercado_novo traz a montagem; com ``fca``,
     a base anterior tem os FCAs de que a decisão fca_situation precisa; com ``sinais`` (e ``capitalizacao``), a formação corrige momento e betas por uma série da
-    B3 sem proventos (data/research/serie_antiga), e a base tem as variáveis deles."""
+    B3 sem proventos (data/research/serie_antiga), e a base tem as variáveis deles; com ``a_antiga``, a formação A da base anterior lê outro mercado, que para
+    nesse dia antes do corte (a cadeia que vem do Bloco 8), e só a B lê o que a montagem estende."""
     raiz = Path(raiz)
     live, motor = raiz / "data/live", raiz / "motor"
     panel, trail, docs, accounts = statements()
@@ -485,10 +487,15 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, cort
         old_series = b3_series(mkt["prices"], raiz / "data/research/serie_antiga/series_b3.parquet")
     if corte:
         cut_market(mkt, corte, raiz / "data/research/mercado_novo", raiz / "data/research/mercado/nefin.csv" if capitalizacao else None, old_series if sinais else None)
+    first = dict(mkt)
+    if a_antiga:
+        first["prices"] = raiz / "data/research/mercado_da_a/precos.parquet"
+        first["prices"].parent.mkdir(parents=True)
+        pl.read_parquet(mkt["prices"]).filter(pl.col("date") <= a_antiga).write_parquet(first["prices"])
     old_staging = motor / f"vivo_{OLD_BASE_LABEL}"
     old_panel = live / OLD_BASE_LABEL / "painel_fundamentos.parquet"
     for run in ("A", "B"):
-        cfg = formation_config(mkt, old_panel, old_staging / f"formacao/{run}/resultado")
+        cfg = formation_config(first if run == "A" else mkt, old_panel, old_staging / f"formacao/{run}/resultado")
         if capitalizacao:
             cfg["inputs"] |= value_inputs
             cfg["market_signals"] = {}

@@ -208,6 +208,16 @@ def _roll_endpoints(f, bars, calendar, trades, roll):
     return f.drop("_rr", "_ientry", "_iexit", "_entry_t", "_ientry_t", "_exit_t", "_iexit_t")
 
 
+def rolled_b3_corrections(rolled, corrections):
+    """Whether each row of ``rolled`` (windows after ``_roll_endpoints``) has a ``b3_series`` correction measured on its own rolled dates (researcher's
+    decision of 24/12/2026, "B3, nas datas roladas"): that window keeps the roll. Any other corrected window goes back to the scheduled sessions, so a
+    correction with neither pair of dates still stops in ``apply_return_corrections``. Without ``correction_type`` every correction is of the B3 series."""
+    c = corrections.filter(pl.col("correction_type") == "b3_series") if "correction_type" in corrections.columns else corrections
+    c = c.select(KEY + [pl.col("entry").alias("_c_entry"), pl.col("exit").alias("_c_exit")]).unique(KEY)
+    own = rolled.select(KEY + ["entry", "exit"]).join(c, on=KEY, how="left", maintain_order="left")
+    return own.select(((pl.col("_c_entry") == pl.col("entry")) & (pl.col("_c_exit") == pl.col("exit"))).fill_null(False).alias("_own"))["_own"]
+
+
 def _benchmark_asof(f, index, end, days):
     """v17 ``benchmark_asof_days``: ``benchmark_<end>_adjusted`` from the last positive index close on or before ``end``, within ``days``;
     ``_bdate_<end>`` is that close's date."""
@@ -237,7 +247,8 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
 
     ``roll`` (v15, key ``endpoint_roll_sessions``): an end without a trade moves to the nearest traded session within that many sessions
     (``_roll_endpoints``); 0 keeps the exact sessions. ``fixed`` (KEY rows): windows with a reviewed return correction, priced on the
-    scheduled sessions, keep them (the correction checks its own entry and exit dates).
+    scheduled sessions, keep them (the correction checks its own entry and exit dates). With the dates of the correction (``entry``, ``exit`` and
+    ``correction_type``), a ``b3_series`` one measured on the rolled dates keeps the roll (``rolled_b3_corrections``).
 
     ``benchmark_asof_days`` (v17): the provider has no ^BVSP close on 2012-01-02 (an empty bar), so every window starting that session lost its
     benchmark; an end without a close takes the last one within that many days before it, and ``benchmark_filled`` marks the windows."""
@@ -254,6 +265,8 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
             keep = (f.join(fixed.select(KEY).unique().with_columns(pl.lit(True).alias("_fixed")), on=KEY, how="left")
                     .join(scheduled, on=KEY, how="left"))
             hold = pl.col("_fixed").fill_null(False)
+            if {"entry", "exit"} <= set(fixed.columns):
+                hold &= ~rolled_b3_corrections(keep, fixed)
             f = keep.with_columns(pl.when(hold).then(pl.col("_entry0")).otherwise(pl.col("entry")).alias("entry"),
                                   pl.when(hold).then(pl.col("_exit0")).otherwise(pl.col("exit")).alias("exit"),
                                   pl.when(hold).then(0).otherwise(pl.col("entry_roll_sessions")).alias("entry_roll_sessions"),
@@ -506,7 +519,7 @@ def _apply_b3_series(returns, corrections, source=None, strict=True):
     """Replace quarter-ahead returns by corrected B3 total returns, keyed by (company, formation date).
 
     Runs on the output of ``build_returns`` (unsuffixed columns) and never changes the provider symbol.
-    A correction must carry the window's own entry and exit dates, one B3 adjustment segment over the
+    A correction must carry the window's own entry and exit dates (the scheduled sessions, or the rolled ones: ``rolled_b3_corrections``), one B3 adjustment segment over the
     window, B3 volume at both ends, positive prices (and, when given, a ``return`` equal to their ratio)
     and its evidence; the window must have an observed provider return to correct. The provider of a ``.B3`` symbol is the supplementary
     B3 series itself: its correction is the same window on the series rebuilt with the ex-day formula decided on 08/12/2026 (B4). The return, the
@@ -991,7 +1004,7 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
         if liquidity_volumes is None:
             raise ValueError("endpoint_b3_trades requer inputs.liquidity_volumes")
         trades = liquidity_volumes.filter(pl.col("quantity") > 0).select("provider_symbol", "date")
-    fixed = corrections.select(KEY) if corrections is not None else None
+    fixed = corrections.select(KEY + [n for n in ("entry", "exit", "correction_type") if n in corrections.columns]) if corrections is not None else None
     returns, renames = build_returns(formation, prices, calendar, sources, benchmark=benchmark, risk_free=risk_free, trades=trades,
                                      roll=endpoint_roll_sessions, fixed=fixed, benchmark_asof_days=benchmark_asof_days)
     if corrections is not None:
@@ -1004,8 +1017,11 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
     merged = formation.join(returns.select(KEY + list(renames)).rename(renames), on=KEY, how="left", validate="1:1")
     if alternative is not None:
         frame = formation.select(KEY + ["next_formation_date"]).join(alternative.select(KEY + ["instrument_id", "provider_symbol"]), on=KEY, how="left")
+        # a correction is of the main symbol: where the alternative is another one, its own window is not corrected and keeps its roll
+        same = formation.select(KEY + ["provider_symbol"]).join(frame.select(KEY + [pl.col("provider_symbol").alias("_alt")]), on=KEY).filter(
+            pl.col("provider_symbol") == pl.col("_alt")).select(KEY)
         alt_returns, alt_names = build_returns(frame, prices, calendar, benchmark=benchmark, trades=trades, roll=endpoint_roll_sessions,
-                                               fixed=fixed, benchmark_asof_days=benchmark_asof_days)
+                                               fixed=fixed.join(same, on=KEY, how="semi") if fixed is not None else None, benchmark_asof_days=benchmark_asof_days)
         if corrections is not None:
             # Same window of the same security: the alternative carries the corrected return too.
             main = formation.select(KEY + [pl.col("provider_symbol").alias("_main")])

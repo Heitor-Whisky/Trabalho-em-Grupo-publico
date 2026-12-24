@@ -16,6 +16,7 @@ from arquivo_cvm import Parcela, fim_de_mes
 from comum import VER, data
 
 CONTAS_TTM = {"revenue_ttm": "3.01", "net_income_total_ttm": "3.11", "cfo_ttm": "6.01"}
+DISPONIVEL = {"revenue_ttm": "asset_turnover", "net_income_total_ttm": "roa_pct", "cfo_ttm": "cfo_assets_pct"}  # a regressora que diz desde quando há a conta
 CONTAS = ("anual", "comparativo", "acumulado", "trimestres")
 FOLGA = 5000.0  # reais: cada parcela em milhares arredonda até mil
 
@@ -118,7 +119,9 @@ def tabela_de_doze_meses(b, arq, cias):
     escopos = np.where(b["source_scope_label"].eq("Consolidado"), "con", "ind")
     linhas, faltam = [], []
     for coluna, conta in CONTAS_TTM.items():
-        for i, cia, ref, versao, dia, escopo, base in zip(b.index, cias, partes[2], partes[3], dias, escopos, b[coluna].astype(float)):
+        declarada = b.get(f"{DISPONIVEL[coluna]}_available_from")
+        declarados = dias if declarada is None else data(declarada).dt.strftime("%Y-%m-%d").fillna("")
+        for i, cia, ref, versao, dia, declarado, escopo, base in zip(b.index, cias, partes[2], partes[3], dias, declarados, escopos, b[coluna].astype(float)):
             ref = fim_de_mes(ref)
             contas = refazer(arq, cia, ref, int(versao), dia, conta, escopo)
             if escopo == "ind":  # deixou de consolidar: os trimestres de antes podem vir do consolidado da época
@@ -130,12 +133,15 @@ def tabela_de_doze_meses(b, arq, cias):
             outra = {p.documento for _, ps in contas.values() for p in ps if not p.exata}
             faltam += [(i, coluna, *d) for d in outra]
             revisto = por_reapresentacao(arq, cia, ref, dia, conta, escopo, base) if contas and base == base and not batem else None
+            # a base completa a célula com documento entregue depois do balanço e declara a data; dado_posterior_ao_sinal confere se ela é anterior à formação
+            depois = refazer(arq, cia, ref, int(versao), declarado, conta, escopo) if base == base and not batem and declarado > dia else {}
+            completado = declarado if any(igual(base, v) and all(p.exata for p in ps) for v, ps in depois.values()) else None
             linhas.append({"i": i, "variavel": coluna, "base": base, **{k: valores.get(k) for k in CONTAS}, "bate_com": "+".join(batem), "bate_na_data": any(exatas[k] for k in batem),
                            "todas_na_data": all(exatas.values()), "contas": len(contas), "maior_distancia": max(valores.values()) - min(valores.values()) if valores else np.nan,
                            "diferenca": min((abs(v - base) for v in valores.values()), default=np.nan) / max(abs(base), 1.0),
-                           "escopo_misto": any(p.mista for _, ps in contas.values() for p in ps), "numeros_existem_desde": revisto})
+                           "escopo_misto": any(p.mista for _, ps in contas.values() for p in ps), "numeros_existem_desde": revisto, "completado_em": completado})
     t = pd.DataFrame(linhas).reindex(columns=["i", "variavel", "base", *CONTAS, "bate_com", "bate_na_data", "todas_na_data", "contas",
-                                              "maior_distancia", "diferenca", "escopo_misto", "numeros_existem_desde"])
+                                              "maior_distancia", "diferenca", "escopo_misto", "numeros_existem_desde", "completado_em"])
     marcas = [c for c in ("ttm_perimetro_misto", "ttm_quebra_apresentacao", "cfo_ponte_substituida", "cfo_ponte_na") if c in b]
     return b[[*VER, "observation_document", "knowledge_date", *marcas]].merge(t, left_index=True, right_on="i").reset_index(drop=True), faltam
 
@@ -146,6 +152,8 @@ def doze_meses(b, arq, cias, r):
     tem, refeito, bate = t["base"].notna(), t["contas"] > 0, t["bate_com"] != ""
     com = tem & refeito
     ja_publicado = t["numeros_existem_desde"].notna() & (t["numeros_existem_desde"] <= data(t["knowledge_date"]).dt.strftime("%Y-%m-%d"))
+    completado = com & ~bate & ~ja_publicado & t["completado_em"].notna()
+    ja_publicado |= completado
     pergunta = "O valor de doze meses sai dos documentos entregues até a data?"
     r.grava("doze_meses_nao_refeito", pergunta, int((com & (t["todas_na_data"] | t["bate_na_data"])).sum()), t[com & ~bate & ~ja_publicado & t["todas_na_data"]].drop(columns="i"),
             nota="todas as parcelas são da versão em vigor na data, e nenhuma conta dá o valor; numeros_existem_desde diz quando a CVM passou a ter os números que o dariam")
@@ -154,7 +162,9 @@ def doze_meses(b, arq, cias, r):
             t[com & ~bate & ~ja_publicado & ~t["todas_na_data"]].drop(columns="i"), grave=False, 
             nota=f"outras {int(so_da_que_sobrou.sum())} células só batem com a versão que sobrou, entregue depois da data: também não estão provadas; só o pacote do RAD decide (pacotes_do_rad.csv)")
     r.grava("doze_meses_trimestre_revisto", "O valor usa um trimestre revisto, tirado do comparativo ou do release de documento já entregue?", int(com.sum()),
-            t[com & ~bate & ja_publicado].drop(columns="i"), grave=False, nota="nada é posterior à data: só mistura trimestre original e revisto")
+            t[com & ~bate & ja_publicado & ~completado].drop(columns="i"), grave=False, nota="nada é posterior à data: só mistura trimestre original e revisto")
+    r.grava("doze_meses_completado_depois", "O valor usa documento entregue depois do balanço, na data que a própria base declara?", int(com.sum()), t[completado].drop(columns="i"),
+            grave=False, nota="a conta fecha com as versões em vigor na data declarada (completado_em); dado_posterior_ao_sinal confere se ela é anterior à formação")
     r.grava("doze_meses_vazio", "O valor falta na base, e os documentos permitem a conta?", int((~tem).sum()), t[~tem & refeito].drop(columns="i"), grave=False)
     r.grava("doze_meses_sem_documento", "Há documento para refazer a conta?", len(t), t[tem & ~refeito].drop(columns="i"), grave=False)
     t.drop(columns="i").to_parquet(r.saida / "doze_meses_todas.parquet")  # cada conta possível de cada célula, também das que batem
