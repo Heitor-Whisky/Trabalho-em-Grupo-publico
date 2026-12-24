@@ -2,7 +2,6 @@ company_id,ticker,formation_date,reference_date,pct_ativo,valor,contas
 BR_CVM_019658,FRTA3,2019-09-30,2019-06-30,29.1761,10216000.0,2.02.02.02.03 Financiamentos Securitizados
 BR_CVM_019658,FRTA3,2019-12-31,2019-09-30,26.0034,8921000.0,2.02.02.02.04 Financiamentos Securitizados
 BR_CVM_019658,FRTA3,2020-03-31,2019-09-30,26.0034,8921000.0,2.02.02.02.04 Financiamentos Securitizados
-BR_CVM_019550,NATU3,,2024-12-31,1.74,353489000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
 BR_CVM_019658,FRTA3,,2016-12-31,32.7633,30383000.0,2.02.02.02.03 Financiamentos Securitizados
 BR_CVM_019658,FRTA3,,2017-03-31,28.0627,29392000.0,2.02.02.02.04 Financimanentos Securitizados
 BR_CVM_019658,FRTA3,,2017-06-30,29.1131,26752000.0,2.02.02.02.04 Financiamentos Securitizados
@@ -13,11 +12,5 @@ BR_CVM_019658,FRTA3,,2018-06-30,46.1892,19617000.0,2.02.02.02.03 Financiamentos 
 BR_CVM_019658,FRTA3,,2018-09-30,44.9844,17736000.0,2.02.02.02.03 Financiamentos Securitizados
 BR_CVM_019658,FRTA3,,2018-12-31,49.0384,17721000.0,2.02.02.02.03 Financiamentos Securitizados
 BR_CVM_019658,FRTA3,,2019-03-31,27.0213,10230000.0,2.02.02.02.03 Financiamentos Securitizados
-BR_CVM_020630,FIEI3,,2020-03-31,0.0467,80000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
-BR_CVM_020630,FIEI3,,2020-06-30,0.0488,68000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
-BR_CVM_020630,FIEI3,,2020-09-30,0.0496,66000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
-BR_CVM_020630,FIEI3,,2020-12-31,0.038,46000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
-BR_CVM_024783,NTCO3,,2025-03-31,1.0388,365224000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
-BR_CVM_024783,NTCO3,,2025-06-30,1.0089,351763000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
-BR_CVM_025658,AGXY3,,2020-03-31,11.6936,183062000.0,2.01.07.01.01 Obrigações por cessão de crédito
-BR_CVM_025658,AGXY3,,2020-12-31,6.3205,269307000.0,2.01.05.02.08 Obrigações por cessão de crédito
+BR_CVM_020630,FIEI3,,2021-03-31,0.0135,16000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_020630,FIEI3,,2021-06-30,0.0077,9000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários

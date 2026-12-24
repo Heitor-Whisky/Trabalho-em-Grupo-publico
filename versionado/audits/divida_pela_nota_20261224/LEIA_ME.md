@@ -12,15 +12,15 @@ python versionado/audits/divida_pela_nota_20261224/montar_chave.py --gravar
 
 ## Medição na base da v17
 
-`linhas.csv`: **482 linhas de 29 companhias.** Em 125 a soma passa de 5% do ativo. Em nove a base dizia dívida zero (Emae, CR2 e Enjoei). As que mais mudam, pela mediana do ativo: Quero-Quero (23%), Padtec (19%), TOTVS (18%), Cedro (16%), AgroGalaxy (12%) e MRV (10%). A Dotz chega a 40% em 03/2026.
+`linhas.csv`: **490 linhas de 29 companhias.** Em 125 a soma passa de 5% do ativo. Em nove a base dizia dívida zero (Emae, CR2 e Enjoei). As que mais mudam, pela mediana do ativo: Quero-Quero (23%), Padtec (19%), TOTVS (18%), Cedro (16%), AgroGalaxy (12%) e MRV (10%). A Dotz chega a 40% em 03/2026.
 
 A medição lê a última versão de cada documento, e a base usa a conhecida na data. O ensaio do motor achou a diferença em quatro linhas da MRV: em 12/2021 e 03/2022 só a versão 2 abre a conta "Passivo de cessão", e em 06 e 09/2022 as versões 1 trazem valor menor. Nas DFPs de 2024 e 2025 da Padtec, o arquivo da CVM diz "unidade" para números em milhares. A coluna `soma` repete o erro; `soma_pct` e o motor estão certos.
 
 ## Quando a nota mostra que a companhia ainda responde
 
-`leituras.csv` traz 327 leituras, com o número do RAD, a versão e o sha256 do arquivo da companhia. A resposta é `sim` com qualquer uma destas provas, iguais para todas:
+`leituras.csv` traz 341 leituras, com o número do RAD, a versão e o sha256 do arquivo da companhia. A resposta é `sim` com qualquer uma destas provas, iguais para todas:
 
-1. A nota fala em coobrigação, direito de regresso contra a companhia ou obrigação de recompra (PDG, Viver, Gafisa, RNI até 2015, CR2 até 2019, AVLL, Veste, Padtec, Cedro, Enjoei).
+1. A nota fala em coobrigação, direito de regresso contra a companhia ou obrigação de recompra (PDG, Viver, Gafisa, RNI até 2015, CR2 até 2020, AVLL, Veste, Padtec, Cedro, Enjoei).
 2. A companhia não baixou o recebível do ativo porque reteve os riscos (MRV, Direcional, Tenda, Even, AgroGalaxy, Embraer, Moura Dubeux), ou garante ao fundo a rentabilidade mínima (Gerdau e Metalúrgica Gerdau).
 3. O fundo está no balanço da companhia, e o que aparece no passivo são as cotas de terceiros, com prioridade sobre as dela (Quero-Quero, Dotz, Natura, Casas Bahia, Sequoia, CESP, Emae, TOTVS).
 
@@ -57,12 +57,11 @@ Leituras em que a prova é menos direta:
 
 ## O que fica fora
 
-`fora.csv` lista as 180 linhas da base com conta de recebível vendido que não somam:
+`fora.csv` lista as 172 linhas da base com conta de recebível vendido que não somam:
 
 - **A nota diz que a companhia não responde (100 linhas, 7 companhias):** Eneva, Movida, Vamos, Simpar, JSL, Localiza e Taurus até 2013.
 - **A nota não diz (52 linhas, 7 companhias):** Taurus desde 2014, RNI desde 2022 (o relatório de 2022 fala em "True Sale", "eliminando risco de inadimplência", e a nota não diz por que o valor fica no passivo), Oi, Plano & Plano, 3R, Technos e Vibra (2019: cessão ao fundo da Petrobras, até 0,1% do ativo; o relatório a põe na dívida bruta, mas não diz quem responde).
 - **É risco sacado (20 linhas, 3 companhias):** Hypera, SLC e o fundo da BIG no Carrefour. Ver [risco_sacado](../risco_sacado_20261223/LEIA_ME.md).
-- **Data sem leitura (8 linhas, 2 companhias):** Gerdau e Metalúrgica Gerdau, de 06/2021 a 03/2022, até 0,1% do ativo. Esperam a nota.
 
 **A Taurus mudou de lado.** O cartão a citava como quem já põe a venda de recebíveis na nota de empréstimos. Ela põe, com taxa, mas a nota de 2012 diz que é "mesmo sem haver direito de regresso", a pedido dos debenturistas. Pela regra escolhida, fica fora (até 9,9% do ativo, em 2013).
 
@@ -81,16 +80,19 @@ As que estavam aqui e a nota mostrou serem outra coisa foram para a regra certa:
 - **"Antecipação de créditos imobiliários" (Taurus, ALL/Rumo e Cosan Logística)** é um CRI, título de dívida. Soma pelo nome, em [divida_outras_obrigacoes](../divida_outras_obrigacoes_20261223/LEIA_ME.md).
 - **"Fornecedores - FIDC" e "Passivos com cotistas seniores" (RD Saúde e Ecorodovias)** são risco sacado: o fundo paga o fornecedor, e a companhia paga o fundo. Ficam fora da dívida, em [risco_sacado](../risco_sacado_20261223/LEIA_ME.md).
 
-## Falta ler antes da rodada
+## Lidas em 24/12/2026, depois da primeira versão
 
-`ler_antes_da_rodada.csv`, 12 documentos de sete companhias, nenhum no Drive em tamanho que a nuvem baixe. Os da Cedro já somam pela regra do período, e a nota do meio só confirma:
+O PC baixou os 12 documentos que faltavam e mais dois da Enjoei. Os 14 confirmam:
 
-- **Cedro, 2024 a 03/2026** (2% a 8% do ativo). As notas de 2023 e de 06 e 09/2026 dizem o mesmo: o fundo pode pedir a recompra, e os riscos não foram transferidos. As de 2026 trazem também o saldo de 31/12/2025; sem saldo em nota ficam 2024 e os trimestres de 2025.
+- **Cedro, 2024 a 03/2026** (2% a 8% do ativo). A mesma frase das outras notas: o fundo pode pedir a recompra, e os riscos não foram transferidos. Já somava pela regra do período.
+- **AgroGalaxy, 2020** (12% do ativo em 03/2020 e 6% em 12/2020). A companhia mantém no ativo as duplicatas cedidas e fica com as cotas subordinadas do CRA, que absorvem as primeiras perdas. A nota diz que não conta essa obrigação na dívida líquida, porque os clientes a pagam. A regra escolhida olha quem responde se o cliente não pagar, e aí é a companhia.
+- **Natura, 12/2024, e Natura &Co, 03 e 06/2025** (1% a 2%). Cotas sêniores de terceiros num fundo consolidado, a CDI + 1,35%. A própria nota diz que elas compõem a dívida bruta.
+- **Gerdau e Metalúrgica Gerdau, 06/2021 a 03/2022** (até 0,1%). A rentabilidade mínima ao fundo continua. São as oito linhas novas da base.
+- **CR2, 2020** (até 0,05%). A cessão segue com coobrigação.
+- **Enjoei, 03 e 06/2021.** O direito de regresso continua; já somava pela regra do período.
 
 A AVLL de 12/2020 não precisa de leitura: a nota do ITR de 03/2021 traz a coluna de 31/12/2020 (R$ 91.412 mil no curto prazo e R$ 153.523 mil no longo), com a totalidade dos créditos cedidos coobrigada.
 
-Sem a nota, estas não somam:
+## Falta ler
 
-- **AgroGalaxy, 2020** (12% do ativo em 03/2020 e 6% em 12/2020).
-- **Natura, 12/2024 a 06/2025** (1% a 2%), com o fundo já lido em outras datas.
-- **Gerdau e Metalúrgica Gerdau, 06/2021 a 03/2022**, e **CR2, 2020** (até 0,05%). As notas da CR2 de 06 e 09/2026 foram lidas e não falam mais da cessão: a conta (até 0,2% do ativo) fica fora.
+`ler_antes_da_rodada.csv`: a CR2 de 03 e 06/2021, R$ 16 mil e R$ 9 mil (0,01% do ativo). Sem a nota, não somam. Não vale segurar a rodada por elas. As notas da CR2 de 06 e 09/2026 não falam mais da cessão, e a conta (até 0,2% do ativo) fica fora.

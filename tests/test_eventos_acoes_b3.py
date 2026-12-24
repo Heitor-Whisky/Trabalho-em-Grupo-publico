@@ -136,3 +136,23 @@ def test_the_dividends_read_in_the_balance_sheets_of_fras_le():
     windows = pl.read_csv(folder / "janelas.csv")
     assert windows.height == 41 and windows["b3_pct"].null_count() == 0
     assert windows.filter(pl.col("diferenca").abs() > .1).select("formation_date", "v17_pct", "b3_pct").rows() == [("2016-06-30", 41.2344, 41.1209), ("2021-12-31", 7.6987, 5.0735)]
+
+
+def test_the_ratios_and_the_rights_read_in_the_notices():
+    folder = ROOT / "versionado/audits/avisos_ipe_20261224"
+    new = pl.read_csv(folder / "eventos.csv", infer_schema=False)
+    table = pl.read_csv(ROOT / "versionado/live/eventos_documentados/eventos_documentados.csv", infer_schema=False)
+    assert new.height == 12 and table.tail(12).equals(new) and table.filter(pl.col("kind") == "stock").select("provider_symbol", "com_date", "action").is_unique().all()
+    windows = pl.read_csv(folder / "janelas.csv")
+    assert windows.height == 6 and windows["return_b3_pct"].null_count() == 0 and windows["difference"].abs().max() < .25  # a razão errada daria outro retorno
+
+    spec = importlib.util.spec_from_file_location("avisos_ipe", folder / "medir.py")
+    notices = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(notices)
+    rights = pl.read_csv(folder / "direitos_janelas.csv")
+    for r in rights.iter_rows(named=True):
+        theoretical = abs(r["sem_o_direito_pct"] - r["v17_pct"]) > .05
+        assert r["decisao"] == notices.decide(float(r["novas_por_acao"] or 0), r["preco_do_direito"], r["banda_um_tique"], r["diferenca"] or 0, theoretical, r["outra_quebra"])
+    assert rights.filter(pl.col("decisao") == "corrigir").select("ticker", "formation_date").rows() == [
+        ("RSID3", "2012-09-30"), ("PFRM3", "2015-12-31"), ("PFRM3", "2016-12-31"), ("PDGR3", "2017-12-31"), ("PFRM3", "2017-12-31"), ("PDGR3", "2020-12-31"), ("JALL3", "2023-06-30")]
+    assert rights.filter(pl.col("decisao") == "suspender")["ticker"].to_list() == ["PDGR3", "REDE3", "IFCM3"]
