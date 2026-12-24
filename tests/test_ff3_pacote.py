@@ -209,6 +209,25 @@ def test_vigia_para_insumo_nao_declarado(tmp_path):
     assert resumo["modo"] == "so_registrar" and resumo["fora"] == 1 and not resumo["limpa"]
 
 
+def test_curados_do_checkout_sao_declarados(tmp_path):
+    """O curado que a configuração cita é insumo declarado: a cadeia estrita o lê sem parar, o sha256 fica no registro da rodada (fora do método) e o ``declarar`` não o
+    repete. Toda chave da 2.25 que aponta para um CSV curado do checkout está em CURADOS."""
+    from marketdata.ff3.config import CURADOS
+    arquivo = _mundo(tmp_path, declarar_v22=False)
+    v22 = tmp_path / "raiz" / "ff3" / "ff3_v2_2" / "dados" / "continuidade_v22.parquet"
+    arquivo.write_text(json.dumps(json.loads(arquivo.read_text("utf8")) | {"conversoes_curadas": str(v22)}), encoding="utf8")   # o arquivo que a etapa abre e o CSV não declara
+    c = load(arquivo)
+    assert executar.rodar(c, ["e05_sucessoes"]) == 0
+    assert json.loads((c.saida / "aberturas" / "e05_sucessoes.json").read_text("utf8"))["limpa"]
+    registro = json.loads((c.saida / "codigo_da_rodada.json").read_text("utf8"))
+    assert set(registro["curados"]["e05_sucessoes"]) == {"continuidade_v22.parquet"} and "curados" not in registro["etapas"]["e05_sucessoes"]
+    with open(executar.declarar(c)["arquivo"], encoding="utf8", newline="") as f:
+        assert not [r for r in csv.DictReader(f) if r["caminho"].endswith("continuidade_v22.parquet")]
+    v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
+    assert {k for k, v in v25.items() if isinstance(v, str) and v.startswith("versionado/") and v.endswith(".csv")} == set(CURADOS)
+    assert all(p.is_file() for p in load(ROOT / "config/ff3/v2_25_pacote.json").curados())
+
+
 def test_conferir_compara_com_a_referencia(tmp_path):
     arquivo = _mundo(tmp_path)
     c = load(arquivo)
@@ -1947,6 +1966,10 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     seguidos = (("2014-05-30", 99781567.0), ("2013-12-31", 98105660.0))
     assert confere("2014-06-23", 99782000.0, 2135697.0, seguidos) == fica and confere("2014-06-25", 99782000.0, 2135697.0, seguidos) == (fre, 2135697.0, False)
     assert confere("2014-06-23", 101917264.0, 2135697.0, seguidos) == ("2014-06-23", 0.0, False)
+    # a âncora igual à soma já trazia outro aumento, de tamanho parecido e ainda sem documento (_r67, 020060 02/2019): 369.542 não é 375.225; em milhares, é
+    outro = (("2014-05-30", 15853203.0),)
+    assert confere("2014-06-23", 16222745.0, 375225.0, outro) == fica
+    assert confere("2014-06-23", 16228000.0, 375225.0, outro) == ("2014-06-23", 0.0, False)
     # o aumento entra na base da âncora, com o evento no meio (020354, 021482: a âncora certa não leva marca)
     split = [(D("2014-08-01"), "ON", 0.1, D("2014-07-01"))]
     assert confere("2014-09-15", 14.0, eventos=split) == fica
@@ -2349,7 +2372,7 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
         especies.setdefault((r["company_id"], r["doc_id"]), []).append(r["especie"])
     assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069", "BR_CVM_015423", "BR_CVM_020702",
                                        "BR_CVM_006505", "BR_CVM_023310", "BR_CVM_025160", "BR_CVM_007811", "BR_CVM_003050", "BR_CVM_023485",
-                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990", "BR_CVM_020044", "BR_CVM_022020", "BR_CVM_024228", "BR_CVM_020141", "BR_CVM_024058", "BR_CVM_025135", "BR_CVM_025496", "BR_CVM_021130", "BR_CVM_003050", "BR_CVM_004030", "BR_CVM_025690", "BR_CVM_025763", "BR_CVM_019909", "BR_CVM_025836", "BR_CVM_019739", "BR_CVM_022608", "BR_CVM_023825", "BR_CVM_024848", "BR_CVM_026034", "BR_CVM_020346", "BR_CVM_024384", "BR_CVM_023248", "BR_CVM_014176", "BR_CVM_020540", "BR_CVM_020702", "BR_CVM_020907", "BR_CVM_023310", "BR_CVM_024821", "BR_CVM_019445", "BR_CVM_021881", "BR_CVM_016306", "BR_CVM_025011", "BR_CVM_020931") else ["ON", "PN"]) for (c, _), e in especies.items())
+                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990", "BR_CVM_020044", "BR_CVM_022020", "BR_CVM_024228", "BR_CVM_020141", "BR_CVM_024058", "BR_CVM_025135", "BR_CVM_025496", "BR_CVM_021130", "BR_CVM_003050", "BR_CVM_004030", "BR_CVM_025690", "BR_CVM_025763", "BR_CVM_019909", "BR_CVM_025836", "BR_CVM_019739", "BR_CVM_022608", "BR_CVM_023825", "BR_CVM_024848", "BR_CVM_026034", "BR_CVM_020346", "BR_CVM_024384", "BR_CVM_023248", "BR_CVM_014176", "BR_CVM_020540", "BR_CVM_020702", "BR_CVM_020907", "BR_CVM_023310", "BR_CVM_024821", "BR_CVM_019445", "BR_CVM_021881", "BR_CVM_016306", "BR_CVM_025011", "BR_CVM_020931", "BR_CVM_026123", "BR_CVM_021040") else ["ON", "PN"]) for (c, _), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
@@ -2407,7 +2430,7 @@ def test_cancelamentos_curados_da_2_25():
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert v25["cancelamentos_curados"] == "versionado/insumos/ff3/cancelamentos_curados_2_25.csv" and "cancelamentos_curados" not in v24
     linhas = list(csv.DictReader((ROOT / v25["cancelamentos_curados"]).read_text("utf8").splitlines()))
-    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 96
+    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 98
     for r in linhas:
         q = int(r["quantidade_cancelada"])
         assert q > 0 and r["especie"] in ("ON", "PN") and r["trecho_literal"], r["company_id"]

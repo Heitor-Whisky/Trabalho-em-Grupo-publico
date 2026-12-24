@@ -39,7 +39,7 @@ def ambiente(c, etapa: str, exigir: bool) -> dict:
     env.pop("FF3_CRITERIO", None)  # o critério vem da configuração
     env["MARKETDATA_FF3_CAMINHOS"] = json.dumps(c.caminhos(), ensure_ascii=False)
     conf_rad = [c.caminhos()["rad_conferencia"] + "/"] if c.dados.get("rad_conferencia") else []     # curada no checkout
-    vigia = {"declarados": c.declarados() + [str(c.arquivo), str(c.saida) + "/"] + conf_rad, "codigo": [str(PASTA.parent)],
+    vigia = {"declarados": c.declarados() + [str(c.arquivo), str(c.saida) + "/"] + conf_rad + [str(p) for p in c.curados()], "codigo": [str(PASTA.parent)],
              "registro": str(c.saida / "aberturas" / f"{etapa}.csv"), "exigir": exigir}
     arquivo = c.saida / "aberturas" / f"{etapa}.vigia.json"
     arquivo.parent.mkdir(parents=True, exist_ok=True)
@@ -85,10 +85,10 @@ def _sha256(p: Path) -> str:
 def declarar(c) -> dict:
     """Etapa ``declarar``: a lista de insumos que a rodada de fato leu (``<saída>/aberturas/*.csv``), com sha256 e bytes, no formato de ``insumos_declarados``
     (``<saída>/insumos/declarados_da_rodada.csv``). Serve para declarar uma versão que ainda não tem a lista (a 2.25 nunca rodou inteira): roda-se a cadeia
-    com uma declaração larga (pastas) e ``--so-registrar``, e a lista lida vira a declaração da rodada seguinte. Fora: a saída, a configuração e pastas."""
+    com uma declaração larga (pastas) e ``--so-registrar``, e a lista lida vira a declaração da rodada seguinte. Fora: a saída, a configuração, os curados do checkout e pastas."""
     raiz = Path(c.dados["raiz"]).resolve()
     espelhos = sorted(((Path(d).resolve(), pre) for pre, d in c.dados.get("espelhos", {}).items()), key=lambda x: -len(str(x[0])))
-    saida = c.saida.resolve()
+    saida, curados = c.saida.resolve(), {p.resolve() for p in c.curados()}
     lidos = set()
     for arq in sorted((c.saida / "aberturas").glob("*.csv")):
         with open(arq, encoding="utf8", newline="") as f:
@@ -96,7 +96,7 @@ def declarar(c) -> dict:
     linhas = []
     for texto in sorted(lidos):
         p = Path(texto).resolve()
-        if not p.is_file() or p == c.arquivo or saida in p.parents:
+        if not p.is_file() or p == c.arquivo or p in curados or saida in p.parents:
             continue
         rel = None
         for destino, pre in espelhos:
@@ -118,16 +118,20 @@ def declarar(c) -> dict:
 
 def registrar_codigo(c, etapa: str, feita: bool = True) -> None:
     """``<saída>/codigo_da_rodada.json``: o código do pacote e as regras com que cada etapa rodou, lidos por ``live/capitalizacao``. ``completa`` diz que toda etapa
-    da cadeia tem registro. ``feita`` falso retira o registro: antes de a etapa rodar, para a que falha não ficar com o da vez anterior."""
+    da cadeia tem registro. ``feita`` falso retira o registro: antes de a etapa rodar, para a que falha não ficar com o da vez anterior.
+    ``curados``, à parte porque é dado e não método, traz por etapa o sha256 (com fim de linha LF) dos curados do checkout que ela podia ler."""
     arquivo = c.saida / "codigo_da_rodada.json"
-    etapas = json.loads(arquivo.read_text("utf8"))["etapas"] if arquivo.is_file() else {}
+    antes = json.loads(arquivo.read_text("utf8")) if arquivo.is_file() else {}
+    etapas, curados = antes.get("etapas", {}), antes.get("curados", {})
     etapas.pop(etapa, None)
+    curados.pop(etapa, None)
     h = hashlib.sha256()
     for p in sorted(PASTA.rglob("*.py"), key=lambda p: p.relative_to(PASTA).as_posix()):
         h.update(p.relative_to(PASTA).as_posix().encode() + b"\0" + p.read_bytes().replace(b"\r\n", b"\n") + b"\0")
     if feita:
         etapas[etapa] = {"codigo": h.hexdigest(), "regras": c.dados["regras"], "criterio": c.dados["criterio"]}
-    arquivo.write_text(json.dumps({"completa": set(etapas) >= set(NOMES), "etapas": etapas}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+        curados[etapa] = {p.name: hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest() for p in c.curados()}
+    arquivo.write_text(json.dumps({"completa": set(etapas) >= set(NOMES), "etapas": etapas, "curados": curados}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
 
 
 def rodar(c, etapas: list, exigir: bool = True) -> int:
