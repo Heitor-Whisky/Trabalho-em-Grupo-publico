@@ -13,6 +13,7 @@ other with importlib and patched module globals (paths of the runs). The rules a
 Run: python -m marketdata release-panel <config.json> (see examples/release_panel_v11_2.json for the keys).
 Optional v12 keys, absent by default (the v11.2 release is unchanged without them):
 - ``dictionary_supplement``: CSV with the dictionary's columns appended to the previous dictionary (no variable may repeat);
+- ``dictionary_texts``: {variable: {column: text}} replaces those columns of the dictionary for variables it already has;
 - ``csv_outputs``: {"parquet_only": [table names]} writes those tables only in Parquet (e.g. the restated panel);
 - ``allowed_columns``: {column: cause} changes of a column documented for every company (e.g. policy identifiers);
 - ``renamed_keys``: [{"company_id", "from", "to", "motivo"}] previous keys whose reference date changed (documented), mapped before the
@@ -402,6 +403,16 @@ def classify_gate(gate: pl.DataFrame, explained_ids: list, cells: pl.DataFrame) 
         .otherwise(pl.lit("inesperada")).alias("classe")).drop("explained")
 
 
+def replace_texts(dictionary: pl.DataFrame, texts: dict) -> pl.DataFrame:
+    """The dictionary with the ``texts`` ({variable: {column: text}}) in place of the previous ones, same rows and order; a variable or a column it lacks stops."""
+    absent = sorted(set(texts) - set(dictionary["variable"].to_list()))
+    unknown = sorted({c for fields in texts.values() for c in fields} - (set(dictionary.columns) - {"variable"}))
+    if absent or unknown:
+        raise ValueError(f"textos do dicionário para variável ({absent[:5]}) ou coluna ({unknown}) que ele não tem")
+    rows = [row | texts.get(row["variable"], {}) for row in dictionary.iter_rows(named=True)]
+    return pl.DataFrame(rows, schema=dictionary.schema)
+
+
 def deliver(config_path) -> dict:
     """Build the delivery described by the configuration; returns the manifest. Fails on unexpected changes or gap-lock failures."""
     config_path = Path(config_path).resolve()
@@ -506,6 +517,8 @@ def deliver(config_path) -> dict:
         if repeated or supplement["variable"].is_duplicated().any():
             raise ValueError(f"suplemento do dicionário com variável repetida: {repeated[:5]}")
         dictionary = pl.concat([dictionary, supplement])
+    if cfg.get("dictionary_texts"):
+        dictionary = replace_texts(dictionary, cfg["dictionary_texts"])
     dictionary_dropped = []
     if dropped:  # the dictionary describes the delivered columns: a dropped column leaves it too
         dictionary_dropped = sorted(set(dictionary.filter(pl.col("variable").is_in(dropped))["variable"].to_list()))

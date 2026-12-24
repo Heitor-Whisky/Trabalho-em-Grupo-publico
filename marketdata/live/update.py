@@ -1558,6 +1558,8 @@ def run(args) -> None:
         raise SystemExit("--cadeia só vale em base")
     if getattr(args, "regra", None) and args.acao not in ("publicar", "atribuir"):
         raise SystemExit("--regra só vale em publicar e atribuir")
+    if getattr(args, "textos", None) is not None and args.acao != "publicar":
+        raise SystemExit("--textos só vale em publicar")
     misplaced = [flag for name, flag in EBITDA_FLAGS.items() if getattr(args, name, None) is not None and args.acao != "ebitda-divulgado"]
     if misplaced:
         raise SystemExit(f"{', '.join(misplaced)} só vale em ebitda-divulgado")
@@ -1604,7 +1606,7 @@ def run(args) -> None:
     elif args.acao == "publicar":
         from marketdata.live import release
 
-        receipt = release.publish(args.rotulo, args.anterior, only_build=args.so_montar, rules=getattr(args, "regra", None))
+        receipt = release.publish(args.rotulo, args.anterior, only_build=args.so_montar, rules=getattr(args, "regra", None), texts=getattr(args, "textos", None))
         print(json.dumps({k: v for k, v in receipt.items() if k not in ("companhias_com_entrada_nova", "sha256")}, ensure_ascii=False, indent=1, default=str))
     elif args.acao == "mercado":
         from marketdata.live import release
