@@ -139,9 +139,40 @@ def changed_projection(old: dict, new: dict) -> list:
     return [p for p in projection(new) if p not in before]
 
 
-def component_rows(paths: list, rules: dict, lines=()) -> pl.DataFrame:
-    """Released rows that a component rule reads (and the ``lines`` of ``changed_projection``), with the filter of prepare() (no equity column of the DMPL), one per
-    canonical_id: the same projection as AdvancedResearch.prepare for these rules."""
+def reading_documents(paths: list, dictionary: dict) -> dict:
+    """{prefix: document_ids} where a balance reading of ``dictionary`` can act, for the lines of ``changed_projection``. Whole, the two sections of the liabilities
+    are 9 million rows, four times the candidates: the preparation passed 12 GB (24/12/2026). The conditions are those of the readings themselves
+    (balance_evidence): a debt parent at zero with a filled line below it, a line of the other obligations with the name of a debt, a company with the note read."""
+    from marketdata.analytics import balance_evidence as reading
+
+    debt, other, cash = (dictionary.get(k) if reading.enabled(dictionary, k) else None for k in (reading.DEBT, reading.OTHER, reading.CASH))
+    code, value, keys = pl.col("account_code"), pl.col("analytic_value"), ["document_id", "consolidated", "end_date", "section"]
+    below = lambda parents: pl.any_horizontal([code.str.starts_with(p + ".") for p in parents])
+    parents, others = list(reading.DEBT_PARENTS), [p for group in reading.OTHER_PARENTS.values() for p in group]
+    zero, filled, named, companies = [], [], [], []
+    for path in paths:
+        rows = pl.scan_parquet(path).with_columns(pl.col("document_id").cast(pl.String))
+        if cash:
+            companies.append(rows.filter(pl.col("company_id").is_in(sorted({n["company_id"] for n in cash.get("notes") or []}))).select("document_id").unique().collect())
+        if debt or other:
+            lines = rows.filter(pl.col("statement_type").eq("BPP") & value.ne(0)).with_columns(code.str.slice(0, 4).alias("section"))
+        if debt:
+            zero.append(rows.filter(pl.col("statement_type").eq("BPP") & code.is_in(parents) & value.eq(0)).with_columns(code.str.slice(0, 4).alias("section")).select(keys).unique().collect())
+            filled.append(lines.filter(below(parents)).select(keys).unique().collect())
+        if other:
+            found = lines.filter(below(others) & value.gt(0)).select("document_id", "section", "account_name").unique().collect()
+            names = [n for n in found["account_name"].unique().to_list() if reading.named_as_debt(other, n)]
+            named.append(found.filter(pl.col("account_name").is_in(names)).select("document_id", "section"))
+    sections = [pl.concat(zero).join(pl.concat(filled), on=keys, how="semi").select("document_id", "section")] if debt else []
+    sections = pl.concat(sections + named).unique() if debt or other else pl.DataFrame(schema={"document_id": pl.String, "section": pl.String})
+    out = {s: sorted(sections.filter(pl.col("section") == s)["document_id"].to_list()) for s in reading.OTHER_PARENTS}
+    held = sorted(pl.concat(companies)["document_id"].unique().to_list()) if cash else []
+    return out | {reading.FINAL_BALANCE: held, reading.INVESTMENTS: held}
+
+
+def component_rows(paths: list, rules: dict, lines=(), documents: Optional[dict] = None) -> pl.DataFrame:
+    """Released rows that a component rule reads (and the ``lines`` of ``changed_projection``, only of ``documents`` by prefix when given), with the filter of prepare()
+    (no equity column of the DMPL), one per canonical_id: the same projection as AdvancedResearch.prepare for these rules."""
     from marketdata.analytics.account_labels import enabled, normalized_label, normalized_label_expression
     from marketdata.services.quarterly_research import document_key_expr
 
@@ -158,7 +189,8 @@ def component_rows(paths: list, rules: dict, lines=()) -> pl.DataFrame:
         predicate |= term
     for statements, prefix in lines:
         code = pl.col("account_code")
-        predicate |= pl.col("statement_type").is_in(list(statements)) & ((code == prefix) | code.str.starts_with(prefix + "."))
+        term = pl.col("statement_type").is_in(list(statements)) & ((code == prefix) | code.str.starts_with(prefix + "."))
+        predicate |= term if documents is None else term & pl.col("document_id").cast(pl.String).is_in(documents[prefix])
     parts = [pl.scan_parquet(p).filter(predicate & pl.col("equity_column").fill_null("").eq("")).with_columns(pl.col("document_id").cast(pl.String), document_key_expr()).collect() for p in paths]
     rows = pl.concat(parts, how="diagonal_relaxed")
     if rows.unique(["canonical_id", "analytic_value", "quality_status"]).height != rows["canonical_id"].n_unique():

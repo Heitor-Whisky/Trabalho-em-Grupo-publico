@@ -21,6 +21,7 @@ CASH, DEBT, OTHER = "cash_from_cash_flow", "debt_from_children", "debt_in_other_
 CASH_FLOW, FINAL_BALANCE, INVESTMENTS = ("DFC_MD", "DFC_MI"), "6.05.02", "1.01.02"
 MAX_LINES, MAX_SUM = 24, 3
 DEBT_PARTS = ("debt", "loans", "debentures", "lease_inside")
+DEBT_PARENTS = ("2.01.04", "2.02.01")
 OTHER_PARENTS = {"2.01": ("2.01.05.02", "2.01.06.02"), "2.02": ("2.02.02.02", "2.02.04.02")}
 
 
@@ -126,6 +127,12 @@ def _plain(name):
     return "".join(c for c in unicodedata.normalize("NFKD", name or "") if not unicodedata.combining(c)).casefold()
 
 
+def named_as_debt(policy, name):
+    """Whether the name of a line is of a loan or a debt security (``words``) and not of something else (``exclude_words``)."""
+    plain = _plain(name)
+    return any(re.search(w, plain) for w in policy["words"]) and not any(re.search(w, plain) for w in policy["exclude_words"])
+
+
 def debt_in_other_obligations(engine, cell, code, policy):
     """``cell`` (account ``code``, the financial debt of one term) plus the lines of the other obligations of that term whose name is of a loan or a debt security.
     A line below another that counts is part of it; a line with the value of an account below the debt parent repeats it and stays out, and so does everything when
@@ -138,7 +145,7 @@ def debt_in_other_obligations(engine, cell, code, policy):
     limit = Decimal(str(policy["tolerance"]))
     company, end = engine.observation["company_id"], str(next(iter(lines.values()))["end_date"])[:10]
     denied = {d["code"] for d in policy.get("denied") or [] if d["company_id"] == company and d["start"] <= end <= d["end"]}
-    named = lambda r: r["account_code"] not in denied and any(re.search(w, _plain(r["account_name"])) for w in policy["words"]) and not any(re.search(w, _plain(r["account_name"])) for w in policy["exclude_words"])
+    named = lambda r: r["account_code"] not in denied and named_as_debt(policy, r["account_name"])
     inside = {r["analytic_value"] for c, r in lines.items() if c.startswith(code + ".")}
     chosen = []
     for parent in OTHER_PARENTS[code[:4]]:

@@ -22,8 +22,8 @@ Uma linha das 12 que a v17 guarda dele difere, e só no aviso. É o lucro consol
 
 Com `vintage.warnings_only`, o documento é refeito e o recibo lista a linha em `so_aviso_diferente`. Diferença em valor, situação, restrição, regra, escala, data ou no aviso que o motor lê (`owners_equal_total_no_nci_proven`) continua parando o preparo.
 
-## O que falta no PC
+## Repetido com as 205 tabelas (24/12/2026)
 
-O ensaio leu 51 das 205 tabelas, as que contêm os 61 documentos. A conferência de que nenhuma outra tabela traz a mesma linha com outro conteúdo precisa das 205: rodar `provar_b1.py` pelo `conferir` antes da F3.
+O primeiro ensaio leu 51 das 205 tabelas, as que contêm os 61 documentos. Em 24/12/2026 as 205 foram copiadas do PC, só leitura, e a prova rodou com todas. O resultado é o mesmo: 61 documentos, 7.121 regras, o aviso do 110237 v1 e os mesmos 22 sem linha, e o arquivo de controles escrito é igual byte a byte ao do primeiro ensaio. Nenhuma outra tabela traz a mesma linha com outro conteúdo. A prova não precisa mais do PC: o preparo da rodada a repete sozinho.
 
-O recibo completo e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`); `resumo.json` guarda os estados.
+Os recibos (`prova_b1.json`, `prova_b1_205.json`) e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`); `prova_b1.json`, aqui, é o recibo das 205, que `conferir_fase_f.py` lê para fechar o B1.

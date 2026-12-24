@@ -289,6 +289,28 @@ def test_a_balance_reading_turned_on_brings_the_lines_of_its_proof(tmp_path):
     assert sorted(ingest.component_rows([path], {}, lines)["canonical_id"]) == ["a", "b"]
 
 
+def test_a_balance_reading_brings_the_lines_only_of_the_documents_where_it_can_act(tmp_path):
+    """The two sections of the liabilities whole are 9 million rows (24/12/2026): the debt parent at zero with a filled line below it, the debt named in the other
+    obligations and the company with the note read say which documents the readings can change."""
+    policy = {"cash_from_cash_flow": {"enabled": True, "notes": [{"company_id": "N"}]}, "debt_from_children": {"enabled": True},
+              "debt_in_other_obligations": {"enabled": True, "words": ["emprest"], "exclude_words": ["relacionad"]}}
+    rows = [("1", "A", "2.01.04", "Empréstimos", 0, True), ("1", "A", "2.01.04.01", "Bancos", 5, True), ("1", "A", "2.02", "Não circulante", 9, True),  # soma das filhas no curto prazo
+            ("2", "A", "2.01.04", "Empréstimos", 0, True), ("2", "A", "2.01.04.01", "Bancos", 0, True),  # sem dívida
+            ("3", "A", "2.01.04", "Empréstimos", 0, False), ("3", "A", "2.01.04.01", "Bancos", 5, True),  # escopos diferentes
+            ("4", "A", "2.02.02.02.03", "Empréstimo de terceiros", 7, True), ("4", "A", "2.02.01", "Empréstimos", 3, True),
+            ("5", "A", "2.02.02.02.03", "Empréstimo de partes relacionadas", 7, True), ("6", "A", "2.02.02.02.03", "Empréstimo de terceiros", 0, True),
+            ("7", "A", "2.02.01.03", "Empréstimo", 7, True), ("8", "N", "1.01.02", "Aplicações", 4, True), ("9", "A", "1.01.02", "Aplicações", 4, True)]
+    path = tmp_path / "released.parquet"
+    pl.DataFrame([{"canonical_id": f"{d}|{c}", "statement_type": "BPA" if c[0] == "1" else "BPP", "account_code": c, "account_name": n, "document_id": d, "company_id": e, "document_type": "ITR",
+                   "reference_date": "2026-06-30", "end_date": "2026-06-30", "consolidated": s, "filing_version": 1, "equity_column": None, "analytic_value": v, "quality_status": "ok"}
+                  for d, e, c, n, v, s in rows], schema_overrides={"equity_column": pl.String}).write_parquet(path)
+    documents = ingest.reading_documents([path], policy)
+    assert documents == {"2.01": ["1"], "2.02": ["4"], "6.05.02": ["8"], "1.01.02": ["8"]}
+    found = ingest.component_rows([path], {}, ingest.changed_projection({}, policy), documents)
+    assert sorted(found["canonical_id"]) == ["1|2.01.04", "1|2.01.04.01", "4|2.02.01", "4|2.02.02.02.03", "8|1.01.02"]
+    assert ingest.reading_documents([path], {}) == {"2.01": [], "2.02": [], "6.05.02": [], "1.01.02": []}
+
+
 def test_the_new_dictionary_differs_from_v10d_only_in_the_dfc_rule():
     root = Path(__file__).resolve().parents[1]
     old = json.loads((root / update.CURRENT_DICTIONARY).read_text("utf8"))
