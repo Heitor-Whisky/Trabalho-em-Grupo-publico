@@ -711,7 +711,7 @@ def test_sha256_dados_de_insumo_que_nao_se_normaliza_fica_null_com_causa(tmp_pat
 def test_as_linhas_da_curadoria_do_mes_novo_tem_documento_sha256_e_valor():
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     cur = reg.filter(pl.col("camada") == CURADORIA_MES_NOVO)
-    assert cur.height == 6 and reg.height == 1062  # + 36 da E5d (posição superada em 6 documentos de tesouraria, 14/12/2026); + 17 da GOL (13 do desdobro de 2015 e 4 de 2025-07 a 2025-10) e 1 da Bombril 2020-04 (E6d, 14/12/2026); + 17 da E6b (entrega das ações novas, 14/12/2026); + 87 da E6 e − 1 da CVC 2021-08 (regra da entrega, 13/12/2026); + 74 da E8 (São José e Veste, 13/12/2026); + 1 da Kroton 2012-09 (E7, 13/12/2026); + 6 da Renova, 4 da regra A e 4 da 008605 (conferência Q1, 11/12/2026); + 227 da tesouraria (T2); + 128 do caso inverso (Q2, 12/12/2026)
+    assert cur.height == 6 and reg.height == 1061  # + 36 da E5d (posição superada em 6 documentos de tesouraria, 14/12/2026); + 17 da GOL (13 do desdobro de 2015 e 4 de 2025-07 a 2025-10) e 1 da Bombril 2020-04 (E6d, 14/12/2026); + 17 da E6b (entrega das ações novas, 14/12/2026); + 87 da E6 e − 1 da CVC 2021-08 (regra da entrega, 13/12/2026); + 74 da E8 (São José e Veste, 13/12/2026); + 1 da Kroton 2012-09 (E7, 13/12/2026); + 6 da Renova, 4 da regra A e 4 da 008605 (conferência Q1, 11/12/2026); + 227 da tesouraria (T2); + 128 do caso inverso (Q2, 12/12/2026)
     assert sorted(cur.select("company_id", "ano_mes").rows()) == [
         ("BR_CVM_016101", "2026-10"), ("BR_CVM_020478", "2026-11"), ("BR_CVM_023574", "2026-10"), ("BR_CVM_023574", "2026-11"),
         ("BR_CVM_025534", "2026-10"), ("BR_CVM_027650", "2026-11")]
@@ -1241,6 +1241,63 @@ def test_base_inteira_para_quando_o_registro_nao_bate_com_a_base_nem_tem_a_linha
     with pytest.raises(cap.ErroProvadoDivergente) as e:
         cap.calcular_base_inteira(_bi_tabela(), reg, {"regras": [], "pendentes": []}, _regras()[0], _regras()[1], [], [], None, None)
     assert e.value.divergentes.height == 2
+
+
+def _bi_lista(*linhas):
+    return pl.DataFrame([dict(zip(cap.CONTRA_BASE_COLUNAS, x)) for x in linhas], schema={c: pl.String for c in cap.CONTRA_BASE_COLUNAS} | {"me_linha_base": pl.Float64})
+
+
+def test_o_terceiro_valor_segue_o_desfecho_lido_enquanto_a_base_nao_muda():
+    """Pesquisador, 24/12/2026, "O documento mais novo na data": a divergência lida não para a base; a não lida, ou lida sobre outro valor da base, para."""
+    reg = _bi_reg((CID, "2026-08", "90", "150"), (CID, "2026-09", "190", "210"), (CID, "2026-10", "1", "2"))
+    doc = ("ITR 1, entregue em 2026-08-10", "2026-08-10", "m")
+    lista = _bi_lista((CID, "2026-08", "mensal", 100.0, "linha_base", "documento_mais_novo", *doc), (CID, "2026-09", "mensal", 200.0, "registro", "leitura_da_base", *doc),
+                      (CID, "2026-10", "mensal", 299.0, "linha_base", "documento_mais_novo", *doc))
+    fix, ja, div, _ = cap.erro_provado_base_inteira(_bi_tabela(), reg, contra_base=lista)
+    assert fix.select("ano_mes", "@antes", "@depois", "@correcao").rows() == [("2026-09", 200.0, 210.0, "A:erro_provado:curadoria_202612")]
+    assert ja.select("ano_mes", "me_linha_base", "caso").rows() == [("2026-08", 100.0, "vale_a_linha_base")]
+    assert div.select("ano_mes", "me_linha_base").rows() == [("2026-10", 300.0)]  # lida sobre 299: a base mudou desde então
+    assert cap.contagem_contra_base(lista, _bi_tabela())["base_mudou_desde_a_leitura"] == [f"{CID} 2026-10 mensal"]
+    # a linha que espera a regra de estrutura, e a regra não alcança
+    espera = _bi_lista((CID, "2026-08", "mensal", 100.0, "estrutura", "estrutura", *doc))
+    with pytest.raises(SystemExit, match="esperam a regra"):
+        cap.calcular_base_inteira(_bi_tabela(), reg.head(1), {"regras": [], "pendentes": []}, _regras()[0], _regras()[1], [], [], None, None, contra_base=espera)
+
+
+def test_onde_vale_a_base_a_dezembro_nao_herda_e_a_suspeita_da_tesouraria_continua(monkeypatch):
+    tab = _mt(_mn("2026-12", date(2026, 12, 30), 100.0), _mn("2026-12", date(2026, 12, 30), 90.0, finalidade="dezembro_formacao")).drop("correcao_v17", "me_documental_antes_v17")
+    reg, vistos = _bi_reg((CID, "2026-12", "90", "150")), []
+    monkeypatch.setattr(cap, "conferir_tesouraria_escala", lambda t, r, c: vistos.append(r.height))
+    monkeypatch.setattr(cap, "estruturais_base_inteira", lambda b, e, decididas, p: (_ for _ in ()).throw(StopIteration(decididas)))
+    for vale, causa, herdeiras, registro in (("linha_base", "documento_mais_novo", set(), 0), ("registro", "leitura_da_base", {(CID, "2026-12", "mensal"), (CID, "2026-12", "dezembro_formacao")}, 1)):
+        with pytest.raises(StopIteration) as e:
+            cap.calcular_base_inteira(tab, reg, {}, {}, {}, [], [], None, None, contra_base=_bi_lista((CID, "2026-12", "mensal", 100.0, vale, causa, "ITR 1", "2026-08-10", "m")))
+        assert e.value.value == herdeiras and vistos[-1] == registro
+
+
+@pytest.mark.parametrize("troca,erro", [
+    ({}, None), ({"ano_mes": "2026-07"}, "fora do registro"), ({"causa": "base_vazia"}, "não é um desfecho"), ({"motivo": ""}, "sem documento ou motivo"),
+    ({"me_linha_base": None}, "com a base em None"), ({"causa": "arredondamento"}, "passa do arredondamento"), ({"causa": "arredondamento", "me_linha_base": "150.001"}, None),
+    ({"data_documento": "2026-09-01"}, "depois da data da linha"), ({"data_documento": "2026-08-01"}, "e a prova de 2026-08-05"), ({"causa": "prova_depois_da_data"}, "a prova é de"),
+    ({"vale": "registro"}, "e a prova de 2026-08-05"), ({"vale": "registro", "data_documento": "2026-08-01"}, None)])
+def test_a_lista_contra_a_base_so_entra_com_datas_e_valores_que_lhe_deem_razao(tmp_path, troca, erro):
+    reg = _bi_reg((CID, "2026-08", "90", "150"))
+    datas = pl.DataFrame([{"arquivo": cap.ERRO_PROVADO, "company_id": CID, "ano_mes": "2026-08", "camada": "curadoria_202612", "data_prova": "2026-08-05"}])
+    linha = dict(zip(cap.CONTRA_BASE_COLUNAS, (CID, "2026-08", "mensal", "100", "linha_base", "documento_mais_novo", "ITR 2", "2026-08-10", "m"))) | troca
+    assert cap.ler_contra_base(tmp_path, reg, _bi_reg(), datas).height == 0  # sem o arquivo, a base para em toda divergência, como antes
+    pl.DataFrame([linha]).write_csv(tmp_path / cap.ERRO_PROVADO_CONTRA_BASE)
+    if erro is None:
+        assert cap.ler_contra_base(tmp_path, reg, _bi_reg(), datas).height == 1
+    else:
+        with pytest.raises(SystemExit, match=erro):
+            cap.ler_contra_base(tmp_path, reg, _bi_reg(), datas)
+
+
+def test_a_lista_publicada_confere_com_o_registro_e_a_data_da_linha():
+    pasta = ROOT / "versionado/live/capitalizacao"
+    reg, dez = cap.ler_erro_provado(pasta), cap.ler_erro_provado_dezembro(pasta)
+    assert cap.ler_contra_base(pasta, reg, dez, cap.ler_erro_provado_datas(pasta, reg, dez)).height == 428
+    assert (cap.data_da_linha("2024-02", "mensal"), cap.data_da_linha("2024-12", "dezembro_formacao")) == ("2024-02-29", "2025-06-30")
 
 
 def test_registro_de_dezembro_corrige_so_a_linha_da_formacao_e_nao_bloqueia_a_mensal(tmp_path):
@@ -1875,7 +1932,9 @@ def test_as_linhas_da_conferencia_q2_sao_as_do_pc():
     fonte = pl.read_csv(CONFERENCIA_Q2_PASTA / "erro_provado_lotetodos.csv", infer_schema_length=0)
     # CVC 2021-08 saiu (13/12/2026, cartão "Contar desde a entrega"): o preço do mês é de antes da entrega das ações novas (E9e)
     fonte = fonte.filter(~((pl.col("company_id") == "BR_CVM_023310") & (pl.col("ano_mes") == "2021-08")))
-    assert p.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and p.height == 127 and p["company_id"].n_unique() == 35
+    # 022500 2016-01 saiu pela mesma regra (24/12/2026): homologação em 29/01 às 18h e primeiro pregão das ações novas em 02/02/2016
+    fonte = fonte.filter(~((pl.col("company_id") == "BR_CVM_022500") & (pl.col("ano_mes") == "2016-01")))
+    assert p.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and p.height == 126 and p["company_id"].n_unique() == 35
     assert (p["depois"].cast(pl.Float64) > p["antes"].cast(pl.Float64)).all()  # sempre faltavam ações
     cap.validar_erro_provado(reg)
 
