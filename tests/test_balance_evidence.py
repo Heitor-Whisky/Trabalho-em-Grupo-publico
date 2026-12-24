@@ -575,10 +575,15 @@ def test_o_codigo_que_no_acumulado_anterior_e_de_outra_conta_nao_entra_na_conta(
 
 def test_os_doze_meses_vazios_levam_a_causa_do_trimestre_sem_prova(monkeypatch):
     """020974: a soma dos quatro trimestres falha porque um deles ficou vazio, e a célula diz qual."""
-    rows = [("2023-09-30", "6.01.01.03", 180), ("2023-09-30", "6.01.01.19", 120), ("2023-12-31", "6.01.01.03", 400), ("2024-03-31", "6.01.01.03", 90)]
-    dva = [("2023-09-30", 300), ("2023-12-31", 900), ("2024-03-31", 90)]
-    out = with_witness(rows, dva, "2024-03-31", monkeypatch)(ttm=True)
-    assert out.value is None and out.reasons >= {"line_only_in_another_accumulation_without_proof", "known_DVA_DFC_scope_divergence"}
+    rows = [(stop, code, value) for stop, one, two in (("2023-03-31", 60, 40), ("2023-06-30", 120, 80), ("2023-09-30", 180, 120))
+            for code, value in (("6.01.01.03", one), ("6.01.01.19", two))] + [("2023-12-31", "6.01.01.03", 400), ("2024-03-31", "6.01.01.19", 90)]  # em março só a linha 19: os 12 meses por código falham
+    dva = lambda year: [("2023-03-31", 100), ("2023-06-30", 200), ("2023-09-30", 300), ("2023-12-31", year), ("2024-03-31", 90)]
+    causes = {"line_only_in_another_accumulation_without_proof", "known_DVA_DFC_scope_divergence"}
+    out = with_witness(rows, dva(900), "2024-03-31", monkeypatch)(ttm=True)
+    assert out.value is None and out.reasons >= causes
     assert out.calculation["lines_only_before"]["version"] == "t2" and list(out.calculation["lines_only_before"]["quarters"]) == ["2023-12-31"]
-    proved = with_witness(rows, [("2023-09-30", 300), ("2023-12-31", 400), ("2024-03-31", 90)], "2024-03-31", monkeypatch)(ttm=True)
-    assert proved.value is None and "lines_only_before" not in proved.calculation
+    proved = with_witness(rows, dva(400), "2024-03-31", monkeypatch)(ttm=True)  # o trimestre provado não deixa causa; a soma dos quatro é feita depois
+    assert not proved.reasons & causes and "lines_only_before" not in proved.calculation
+    # Outro trimestre vazio por outra causa (013773): a soma já não existia, e a divergência antiga não passa a bloquear o EBITDA.
+    other = with_witness([r for r in rows if r[0] != "2023-06-30"], dva(900), "2024-03-31", monkeypatch)(ttm=True)
+    assert other.value is None and not other.reasons & causes and "lines_only_before" not in other.calculation

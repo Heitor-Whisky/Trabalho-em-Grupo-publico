@@ -257,12 +257,19 @@ class AdvancedIndicators:
         return result
 
     def carry_unproved_quarters(self,name,witness,cell,end):
-        """Twelve months without a value take the causes of the quarters that ``proved_by`` left empty: the sum of the four quarters fails because of them."""
-        causes={UNPROVED_LINE,DVA_DFC_DIVERGENCE};quarters={}
-        for offset in range(4):
-            finish=quarter_end(end,-offset);found=self.component(name,finish).reasons & causes
-            if UNPROVED_LINE in found:quarters[finish]=sorted(found);cell.reasons |= found
-        if quarters:cell.calculation['lines_only_before']={'version':witness['version'],'witness':witness['component'],'selected':None,'quarters':quarters}
+        """Twelve months without a value take the causes of the quarters that ``proved_by`` left empty.
+
+        Only when every other quarter has a value: otherwise the sum fails for a cause that already existed,
+        and an old divergent quarter would newly block an EBITDA that never compared that sum with the DVA.
+        """
+        quarters={}
+        for finish in (quarter_end(end,-offset) for offset in range(4)):
+            part=self.component(name,finish)
+            if UNPROVED_LINE in part.reasons:quarters[finish]=sorted(part.reasons & {UNPROVED_LINE,DVA_DFC_DIVERGENCE})
+            elif part.value is None:return
+        if not quarters:return
+        cell.reasons.update(*quarters.values())
+        cell.calculation['lines_only_before']={'version':witness['version'],'witness':witness['component'],'selected':None,'quarters':quarters}
 
     def divergent_reading(self,name,cell,proof,extra,end,ttm,limit):
         """The reading of an empty ``cell`` to compare with ``proof``: the one that ``extra`` explains, or the sum by code. Other cells return as they are."""
