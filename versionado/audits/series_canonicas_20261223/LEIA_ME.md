@@ -56,7 +56,7 @@ São poucas. Pelo roteiro, refazem-se: é aplicar a elas a fórmula que o pesqui
 
 ## As séries refeitas com os eventos do PR 174
 
-O PR 174 pôs em `eventos_documentados.csv` 273 desdobramentos, grupamentos e bonificações que a B3 não devolve mais. As séries foram refeitas no mesmo dia, com os mesmos 639 símbolos e 1.224.862 pregões; `com_273_eventos/manifest.json` traz os sha256. **São estas as que valem até a safra da rodada.**
+O PR 174 pôs em `eventos_documentados.csv` 273 desdobramentos, grupamentos e bonificações que a B3 não devolve mais. As séries foram refeitas no mesmo dia, com os mesmos 639 símbolos e 1.224.862 pregões; `com_273_eventos/manifest.json` traz os sha256. Depois delas vieram as da seção seguinte.
 
 | Item | Antes | Agora |
 |---|---|---|
@@ -68,6 +68,16 @@ O PR 174 pôs em `eventos_documentados.csv` 273 desdobramentos, grupamentos e bo
 | Saídas da bolsa que passam em `medir_saida.py` | 60 de 60 | 60 de 60, com o mesmo retorno |
 
 As seis correções novas estão em `com_273_eventos/correcoes_novas.csv`: CMIG3 2012-03 (de 4,8% para 6,7%), OIBR3 2012-06 (1,7% para 8,6%) e 2012-12 (−18,3% para −16,4%), TEKA4 2015-12 (−50,9% para −46,0%), ROMI3 2020-09 e TRIS3 2025-09, estas duas abaixo de 0,3 ponto. Nenhuma correção que já existia muda.
+
+## As séries refeitas com os proventos da Fras-le (PRs 181 e 186)
+
+Em 24/12/2026 os PRs 181 e 186 puseram em `eventos_documentados.csv` 49 proventos da Fras-le lidos nos balanços e a bonificação de 50% da ação ordinária, de 04/2010. As séries foram refeitas com eles, com os mesmos símbolos e pregões; `com_proventos_fras_le/manifest.json` traz os sha256. **São estas as que valem até a safra da rodada.**
+
+- **Só a FRAS3 e a FRAS4 mudam.** Comparadas linha a linha com as anteriores, as outras 637 séries são iguais.
+- **A Fras-le fica sem nenhum dia parado** (eram 41). As paradas por dinheiro sem registro, na base inteira, caem de 143 para 102.
+- **A FRAS3 quase não negociava em 2010 e 2011.** Os eventos de 04/2010 a 12/2011 entram juntos no pregão de 07/12/2011, o primeiro depois deles.
+- **Janelas do Yahoo sem comparação com a B3: de 225 para 201** (`com_proventos_fras_le/janelas_sem_comparacao.csv`), 119 delas com divergência maior que 1 ponto. As 24 que saem são da FRAS3.
+- **Correções de `retornos_novos`:** eram 531 pela regra antiga. Pela regra do PR 184 (a B3 em toda janela com a série completa) são 9.735, das quais 9.675 pela série da B3 e 60 por saída da bolsa.
 
 ## O que falta
 
