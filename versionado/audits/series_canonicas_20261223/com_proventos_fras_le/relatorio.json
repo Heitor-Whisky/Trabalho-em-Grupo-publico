@@ -15,15 +15,15 @@
   "lineage_exchange": 7,
   "recorded_event_without_ratio": 29,
   "spinoff_or_subscription": 684,
-  "unrecorded_cash_event": 117,
+  "unrecorded_cash_event": 102,
   "unrecorded_stock_event": 21
  },
  "quebras_que_mudam": {
-  "sai": 273
+  "sai": 288
  },
  "dias_que_mudam": {
   "formula": 8373,
-  "provento": 288
+  "provento": 290
  },
  "codigos_conferidos": 275,
  "codigo_trocado_antes_do_corte": [],

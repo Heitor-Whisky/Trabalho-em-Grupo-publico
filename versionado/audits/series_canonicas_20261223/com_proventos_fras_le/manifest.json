@@ -124,7 +124,7 @@
   "marketdata/analytics/account_labels.py": "c17ceadb383b817467fb0f238b75ad9debeedbc11feacc283302e0f946defb89",
   "marketdata/analytics/accounting_basis.py": "0ff6a7c702da04c37de180be94da9e7c23ea3269a05a1c880bc47b2d3f584120",
   "marketdata/analytics/advanced_indicators.py": "e818e47aa30069338124a3593bb07dd762cdaf94efd2150053633040160ee6e9",
-  "marketdata/analytics/balance_evidence.py": "a231a7cd6e5c8ac55cc070f62223f6050ae00bf3ccd989a8172170fbd25a1ff1",
+  "marketdata/analytics/balance_evidence.py": "1b997d66aa44eb4f5d1b4ef2e201ae24d769fb6ae89833d4a32dd09a4a15107e",
   "marketdata/analytics/comparability_policy.py": "7dd2c9cda6a44bb41ea2b48d4c18e56362188f3e1ca5c4e86270408fc77a4b6a",
   "marketdata/analytics/concession_works.py": "71547f423c66205b2027eeb84d3aa83d330a0ef3911fc046088f3f2365f5ba57",
   "marketdata/analytics/deferred_knowledge.py": "582667a77dc378d70c259a4e98e08fa9908abfe2810f663b3e8fd2657b473431",
@@ -152,11 +152,11 @@
   "marketdata/cadeia_base/copiar.py": "d55d62e12beb0bec94490879c2d66a9fe8f1cce4283189054ecb7de7399e3854",
   "marketdata/cadeia_base/decisoes.py": "b842a29c30888cf6f35ddb809eb761ff766c2d2109305a04cb2dd8e454d09fb0",
   "marketdata/cadeia_base/formacao.py": "b3bbbb16c2e00f3c568ef3efc9c9f0ac208905a35216c998275086adee23ae25",
-  "marketdata/cadeia_base/insumos.py": "e7c0a2417f3b815ed99109837d1f496d4fa086ea803b746b0be160d0a7a8d2a8",
+  "marketdata/cadeia_base/insumos.py": "5d416d50f813434d614c7a73c67c47c62922ded29e8a2091ec0764e271354b89",
   "marketdata/cadeia_base/mapa_colunas.py": "f8c8090f651c8a7218a5ffcefb1f0749ee5df122af5a2384d21c24cb1b56a7db",
   "marketdata/cadeia_base/mercado.py": "c0aaabca10997fcb4630574652f9e4120b1fad9af79ec7168e18d7481754dcc6",
   "marketdata/cadeia_base/recalcular_marcas.py": "61c6dd5ebada2dc691dd886600b4c5fb6450d71ec39ceb196f282e779c1e2b03",
-  "marketdata/cadeia_base/retornos.py": "e021c499395513cb2a9fcee81f491e25827472fc023877eb13d0a4b1d07500d2",
+  "marketdata/cadeia_base/retornos.py": "8218be376a2b69e917f2d48e204009c37c437c08d5469b9121d802c98f321aad",
   "marketdata/cadeia_base/trava.py": "25d1d60481625fedb23dc5e9ea1be6222c306f5c6675db7ce0e52cb661bd7c4d",
   "marketdata/config.py": "6694d1ad048613672c3790d964f28ba5750c2dca68841f444c1b66d1dff1d739",
   "marketdata/database/duckdb.py": "4a5699312d9854d892f47d38b8a1fd1344f5c6467837ec8d278856e83c202c96",
@@ -239,7 +239,7 @@
   "marketdata/services/panel_release.py": "92d97a8d108d620b7513baf5e4b80fee2c35f23ac1820de2ce7f1d1d7fe0a62c",
   "marketdata/services/preparation/__init__.py": "6a84ad670dfc458897273adc31b0b9934a61974c52c41e4fe886bc42e3933948",
   "marketdata/services/preparation/common.py": "21bbfc06eca01fe91aa2af8088388ba58f01012b310a2fc6ad605a2f7e665d2d",
-  "marketdata/services/preparation/dictionary.py": "e8f2522b45a8e80d1679bfb14c807aec2af87e2e1505fdf1d4d7b7744e8f5b82",
+  "marketdata/services/preparation/dictionary.py": "77f884b7f2572d86b3667b3aa51d327eef84f9e6807746aab79ca18d92ff00a3",
   "marketdata/services/preparation/frame.py": "7a348772936950d7000f05a7eb287342f264fe8c3737060345c487849aba35ad",
   "marketdata/services/preparation/panel_inputs.py": "0d9e0413e3ca75e20b658c12e7a9d2269146bdf276c9d8f2d02ac6015f1f8874",
   "marketdata/services/preparation/scenarios.py": "b8def2f65e63cd9fa6b393f526d4b966b389679888f49ad658280875f091f4bd",
@@ -252,7 +252,8 @@
   "marketdata/services/reported_fundamentals.py": "319c30c2fa595dbbb24bb024be48c4f506d9fd21a57fbc7e3907b318bda51660",
   "marketdata/services/research_conventions.py": "1f0bd5a7ac1075345f31915fbe9462e231fca251461f52c4bd6ac2d813fe7a76",
   "marketdata/services/research_preparation.py": "839ef9f772987437d66f2963665b294b160219fb9b60ff53b079c05ce98d2fa0",
-  "marketdata/services/return_rules.py": "8e4845f05da4ddc0d6f60bc2887cee4993b7bbed4f97a4f6f02a6f9979ed003d",
+  "marketdata/services/return_crosscheck.py": "02ca4753a9f26bb89ab07e5003e8a44e032062cb3f4365d5d12389fa4e273da6",
+  "marketdata/services/return_rules.py": "5e8849a013d77af30cbd3093ec2ba370e881ace09f15b87d005450ed79ed251c",
   "marketdata/services/sector_history.py": "32da86e41b76f361a21a6d40a575886dfb85a39eb74ae1891d6a7f83d3b84630",
   "marketdata/services/update_service.py": "ca608c3edf1606b5dd35803fe8702d5520a6350edac310df13e7c94a75a95e60",
   "marketdata/services/vehicle_stock.py": "7e6e540647b886eef1a4267c5c822678959414e1850368fc0811bd6631a4a593",
@@ -285,7 +286,7 @@
   "marketdata/validation/delivery_lock.py": "0b7b0bdc5acb06713f16042a23d2fe7b90e63c10d727be9810b1c2ecd2ad3de7",
   "marketdata/validation/prices.py": "7d790c5f9af3709904c004ef7e9a50ec6f8ef8ea356685cfba6f6ff3bd0d2d46",
   "marketdata/validation/research_gate.py": "957ea13a5915077b417009b23c1dca4e064dfed4366bc08b816b23031bbaa236",
-  "marketdata/validation/stress_controls.py": "a9e3478e8a766ce4eec2478ab0273f04170f3406274a5885927efe788ea0f6c1",
+  "marketdata/validation/stress_controls.py": "da3d73ab8a08aa6de20e0401ccc3ed913a6df52731a4f38145bb7e6fed300b84",
   "marketdata/validation/yahoo_quality.py": "c9773be9eac59f1ab0a343c979d75c67c05bdfb4a99ef5476e4c5d6b20ac6a6e"
  },
  "corte_das_series": "2026-10-01",
@@ -365,7 +366,7 @@
   },
   "documentados": {
    "arquivo": "versionado/live/eventos_documentados/eventos_documentados.csv",
-   "sha256": "34d7bb92eb7989b107ef50d17d6204a196e42c3c0b954bf8d9e00e1dd1480a5d"
+   "sha256": "2a81393daf0f153626d9813732e3528e93ff72b4fbc7a2e4a927fdbd14cb52ae"
   },
   "deslistagem": {
    "arquivo": "versionado/live/deslistagem/registro_deslistagem.csv",
@@ -443,27 +444,27 @@
  "saidas": {
   "series_b3.parquet": {
    "linhas": 1224862,
-   "sha256": "4f5e5bf9a23a92c41553d0fabebda7cace30fac5205ed21b1bf02e09b160fb72"
+   "sha256": "5a91c16ef13e736090f9905bb0efa2f2398b858bad5b9f64f7e0cd513ae30ad2"
   },
   "eventos_vinculados.parquet": {
-   "linhas": 11274,
-   "sha256": "c56867b211ebff04e7a0bcf078d5c13deaf572424e458de9039b38ef94927d36"
+   "linhas": 11294,
+   "sha256": "3088c2a6a019c8218ed8beafd8d182ec0da6281b1831dfc7a960112b91c1ecf8"
   },
   "quebras.csv": {
-   "linhas": 858,
-   "sha256": "6659c39dd9c6e517467ebf4fa86a74cb3563ee79925534e4fcf9b825006f69e0"
+   "linhas": 843,
+   "sha256": "52c944af020acf86830587b6d6c40653ef502d95ac66a0071a3f758597f59129"
   },
   "quebras_que_mudam.csv": {
-   "linhas": 273,
-   "sha256": "91ef7ae7f26626879eb520321cc173879ea2c476b73569cde481e9a8c7f04ab5"
+   "linhas": 288,
+   "sha256": "4fc57c53bfa363dbf263cbc02c626bb1b05bd781e4b341f741b782f8d1d785e5"
   },
   "dias_que_mudam.csv": {
-   "linhas": 8661,
-   "sha256": "f86d4bc2a272ace3f10282b4760fe167ed2630ac2f1dc9b3ad742a338bc3070b"
+   "linhas": 8663,
+   "sha256": "9f053bfc618a30d9ca5263585788e2d40a145c14229862d31f3939d63e56a1c7"
   },
   "fila_series.csv": {
    "linhas": 191,
-   "sha256": "1404e15e38c8daa493ed01b7f5cbe1cb7227bb8c6a7ef16287a18faa11731eeb"
+   "sha256": "e25cc8bd31b25cc39640cf23d0ae301ed711895962164d1615b18421113feb8e"
   }
  }
 }

@@ -69,14 +69,15 @@ O PR 174 pôs em `eventos_documentados.csv` 273 desdobramentos, grupamentos e bo
 
 As seis correções novas estão em `com_273_eventos/correcoes_novas.csv`: CMIG3 2012-03 (de 4,8% para 6,7%), OIBR3 2012-06 (1,7% para 8,6%) e 2012-12 (−18,3% para −16,4%), TEKA4 2015-12 (−50,9% para −46,0%), ROMI3 2020-09 e TRIS3 2025-09, estas duas abaixo de 0,3 ponto. Nenhuma correção que já existia muda.
 
-## As séries refeitas com os proventos da Fras-le (PR 181)
+## As séries refeitas com os proventos da Fras-le (PRs 181 e 186)
 
-Em 24/12/2026 o PR 181 pôs em `eventos_documentados.csv` 30 proventos da Fras-le lidos nos balanços. As séries foram refeitas com eles, com os mesmos símbolos e pregões; `com_proventos_fras_le/manifest.json` traz os sha256. **São estas as que valem até a safra da rodada.**
+Em 24/12/2026 os PRs 181 e 186 puseram em `eventos_documentados.csv` 49 proventos da Fras-le lidos nos balanços e a bonificação de 50% da ação ordinária, de 04/2010. As séries foram refeitas com eles, com os mesmos símbolos e pregões; `com_proventos_fras_le/manifest.json` traz os sha256. **São estas as que valem até a safra da rodada.**
 
 - **Só a FRAS3 e a FRAS4 mudam.** Comparadas linha a linha com as anteriores, as outras 637 séries são iguais.
-- **As paradas por dinheiro sem registro caem de 143 para 117.** As da Fras-le caem de 41 para 15, e as 15 esperam documento.
-- **Os 30 proventos caem em 27 dias**, porque entre a data do primeiro, 09/12/2010, e 07/12/2011 a FRAS3 não teve negócio: quatro proventos entram juntos no pregão de 07/12/2011.
-- **Janelas do Yahoo sem comparação com a B3: de 225 para 214** (`com_proventos_fras_le/janelas_sem_comparacao.csv`), 130 delas com divergência maior que 1 ponto. As 531 correções de `retornos_novos` seguem em 531, pela regra de hoje.
+- **A Fras-le fica sem nenhum dia parado** (eram 41). As paradas por dinheiro sem registro, na base inteira, caem de 143 para 102.
+- **A FRAS3 quase não negociava em 2010 e 2011.** Os eventos de 04/2010 a 12/2011 entram juntos no pregão de 07/12/2011, o primeiro depois deles.
+- **Janelas do Yahoo sem comparação com a B3: de 225 para 201** (`com_proventos_fras_le/janelas_sem_comparacao.csv`), 119 delas com divergência maior que 1 ponto. As 24 que saem são da FRAS3.
+- **Correções de `retornos_novos`:** eram 531 pela regra antiga. Pela regra do PR 184 (a B3 em toda janela com a série completa) são 9.735, das quais 9.675 pela série da B3 e 60 por saída da bolsa.
 
 ## O que falta
 
