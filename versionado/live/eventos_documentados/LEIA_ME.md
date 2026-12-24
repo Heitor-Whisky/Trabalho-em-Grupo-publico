@@ -1,6 +1,6 @@
 # Eventos documentados para as séries novas da B3 (23/12/2026)
 
-`eventos_documentados.csv` é o arquivo da v15 (`../../research/eventos_documentados_v15_20261024/`, que não muda) com 324 linhas a mais, no mesmo formato: as 21 da tabela abaixo, os 30 proventos da Fras-le lidos nos balanços ([proventos_fras_le](../../audits/proventos_fras_le_20261224/LEIA_ME.md)) e, no fim, as 273 de desdobramentos, grupamentos e bonificações que a B3 não devolve mais ([eventos_acoes_b3_20261223](../../audits/eventos_acoes_b3_20261223/LEIA_ME.md)). É ele que as séries da B3 da base 4.0 devem ler (`marketdata.live.market.documented_records`). A prova do Bloco 8 segue com o da v15.
+`eventos_documentados.csv` é o arquivo da v15 (`../../research/eventos_documentados_v15_20261024/`, que não muda) com 344 linhas a mais, no mesmo formato: as 21 da tabela abaixo, as 50 da Fras-le lidas nos balanços ([proventos_fras_le](../../audits/proventos_fras_le_20261224/LEIA_ME.md): 49 proventos e a bonificação de 50% da ON em 04/2010) e, no fim, as 273 de desdobramentos, grupamentos e bonificações que a B3 não devolve mais ([eventos_acoes_b3_20261223](../../audits/eventos_acoes_b3_20261223/LEIA_ME.md)). É ele que as séries da B3 da base 4.0 devem ler (`marketdata.live.market.documented_records`). A prova do Bloco 8 segue com o da v15.
 
 | Papel | Data com | O que falta na coleta da B3 | Efeito sem a linha |
 |---|---|---|---|
