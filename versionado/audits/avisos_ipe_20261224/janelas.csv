@@ -1,0 +1,7 @@
+company_id,ticker,formation_date,entry_date,exit_date,price_source,return_future_pct,return_b3_pct,difference,ex_dates
+BR_CVM_020745,SLCE3,2023-03-31,2023-04-03,2023-06-30,yahoo_chart_adjusted_close,-1.303,-1.5488,-0.2458,2023-05-09
+BR_CVM_020770,EZTC3,2019-03-31,2019-04-01,2019-07-01,yahoo_chart_adjusted_close,16.515,16.3858,-0.1292,2019-04-29
+BR_CVM_020770,EZTC3,2016-03-31,2016-04-01,2016-06-30,yahoo_chart_adjusted_close,10.2977,10.3959,0.0982,2016-05-02
+BR_CVM_020125,SAUD3,2022-03-31,2022-04-01,2022-06-30,yahoo_chart_adjusted_close,-15.9587,-15.9516,0.0071,2022-04-05
+BR_CVM_016101,GFSA3,2022-06-30,2022-07-01,2022-09-30,yahoo_chart_adjusted_close,-16.9753,-16.9753,-0.0,2022-09-23
+BR_CVM_021636,RNEW3,2018-09-30,2018-10-01,2019-01-02,yahoo_chart_adjusted_close,-13.9326,-13.9326,-0.0,2018-11-22

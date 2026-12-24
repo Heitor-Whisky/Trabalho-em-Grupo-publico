@@ -37,9 +37,9 @@ O símbolo também tira 43 linhas `.B3` com outra fonte: 26 reconstruções docu
 
 **O controle `provento_fora_da_janela` passa a ler também as janelas da B3.** Série completa quer dizer sem quebra de preço ou de quantidade. Não prova que todos os proventos estão nela, como a Fras-le mostrou. O controle agora aponta, na janela da B3, o provento que o Yahoo ajusta e a B3 não registra. Na v17 acrescenta três janelas que já estavam na B3: AXIA3 09/2013 (17,2%), BRKM3 12/2013 (4,5%) e CMIG3 09/2012 (3,6%).
 
-## Falta ler
+## Avisos lidos
 
-Avisos de que depende saber se o Yahoo contou o provento duas vezes ou se falta uma parcela na B3 (achado da revisão). O RAD recusa a nuvem. Até a leitura, a regra não muda.
+Deles dependia saber se o Yahoo contou o provento duas vezes ou se faltava uma parcela na B3 (achado da revisão). Lidos em 24/12/2026: nas cinco linhas a B3 está completa, e o Yahoo ajustou a mais ([avisos_ipe_20261224](../avisos_ipe_20261224/LEIA_ME.md)). A regra não muda.
 
 | Papel | Dia ex | Yahoo | B3 | B3 menos Yahoo no retorno |
 |---|---|---|---|---|

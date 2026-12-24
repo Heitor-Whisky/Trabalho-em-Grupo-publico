@@ -1,0 +1,6 @@
+visao,company_id,reference_date,variable,antes,depois
+pit,BR_CVM_002429,2016-03-31,capex_extended_ttm,52376000,62780000
+pit,BR_CVM_002429,2016-06-30,capex_extended_ttm,55639000,66043000
+pit,BR_CVM_002429,2016-09-30,capex_extended_ttm,67067000,77471000
+restated,BR_CVM_002429,2016-06-30,capex_extended_ttm,55639000,66043000
+restated,BR_CVM_002429,2016-09-30,capex_extended_ttm,67067000,77471000
