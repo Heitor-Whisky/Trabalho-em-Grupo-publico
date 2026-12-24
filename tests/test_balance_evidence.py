@@ -10,7 +10,7 @@ import pytest
 
 from marketdata.analytics import balance_evidence
 from marketdata.analytics.advanced_indicators import AdvancedIndicators
-from marketdata.analytics.knowledge_quarters import KnowledgeQuarters
+from marketdata.analytics.knowledge_quarters import Cell, KnowledgeQuarters
 from marketdata.services.advanced_research import balance_evidence as projected
 from test_knowledge_quarters import docs, row
 
@@ -342,7 +342,7 @@ def test_o_risco_sacado_fica_fora_da_divida_em_coluna_propria():
 LATEST = {"enabled": True, "version": "t", "source": "t", "components": ["lease_outside"]}
 
 
-def leases(lines, on=True, restated=False):
+def leases(lines, on=True, restated=False, stocks=None):
     """O arrendamento fora da dívida, achado pelo nome, com um documento por data de referência em ``lines`` (o segundo traz END como comparativo)."""
     debt = [line("BPP", "2.01.04", 100, "emprestimos", ref=r) for r in sorted({x["reference_date"] for x in lines})]
     for r in debt + lines:
@@ -352,6 +352,15 @@ def leases(lines, on=True, restated=False):
                       **({"latest_document_lines": LATEST} if on else {}))
     documents = docs(debt + lines)
     observation = max(documents, key=lambda d: d["reference_date"]) | ({"vintage_mode": "latest_known"} if restated else {})
+    if stocks:
+        fixed = lambda code: dict(kind="stock", statements=["BPP"], source="s", names=["emprestimos"], code=code)
+        dictionary["components"] |= {n: fixed(f"x.{n}") for n in ("debt_long", "lease_inside_short", "lease_inside_long", "cash", "equity", "loans_short", "loans_long", "debentures_short", "debentures_long")}
+        dictionary["components"]["debt_short"] = fixed("2.01.04")
+        calculator = AdvancedIndicators(KnowledgeQuarters(debt + lines, documents, observation), dictionary | stocks)
+        component = calculator.component
+        zero = lambda name: Cell(Decimal(0), signatures=component("debt_short", END).signatures)
+        calculator.component = lambda name, end, *a, **k: component(name, end) if name in ("debt_short", "lease_outside") else zero(name)
+        return calculator.stocks(END)
     return AdvancedIndicators(KnowledgeQuarters(debt + lines, documents, observation), dictionary).component("lease_outside", END)
 
 
@@ -371,10 +380,16 @@ def test_sem_mudanca_de_codigo_a_leitura_nao_muda_nem_leva_a_marca():
     assert out.value == 90 == leases(both, on=False).value and "latest_document_lines" not in out.calculation
 
 
-def test_o_documento_mais_recente_sem_a_linha_nao_herda_a_do_anterior():
-    old, new = line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref=END), line("BPP", "2.02.02.02.10", 5, "Provisões", ref="2024-12-31")
-    out = leases([old, new])
-    assert out.value is None and out.calculation["latest_document_lines"]["superseded_codes"] == ["2.02.02.02.09"]
+def test_a_linha_que_o_documento_mais_recente_nao_traz_so_sai_com_a_prova_da_ausencia():
+    absence = {"enabled": True, "version": "t", "hypothesis": "zero", "statements": ["BPP"], "prefix": "2.", "exclude_prefixes": ["2.01.04", "2.02.01"], "pattern": "arrendament"}
+    old = [line("BPP", code, 90, "Arrendamento", ref=ref) for code, ref in (("2.02.02.02.09", END), ("2.02.02.02.11", "2024-03-31"))]
+    renamed, gone = (line("BPP", "2.02.02.02.10", 90, name, ref="2024-12-31") for name in ("Arrendamentos diversos", "Provisões"))
+    assert leases(old + [renamed]).value == 90  # um documento só, o mais recente com a linha; antes, 180
+    dictionary = dict(restricted_cash_words=["restrito"], principal_debt_variant="with_leases", lease_outside_absence=absence)
+    assert leases(old + [renamed], stocks=dictionary)["lease_outside"].value == 90
+    out = leases(old + [gone], stocks=dictionary)["lease_outside"]
+    assert out.value == 0 and out.calculation["latest_document_lines"]["superseded_codes"] == ["2.02.02.02.11"]
+    assert leases(old + [gone], on=False, stocks=dictionary)["lease_outside"].value == 180
 
 
 def test_a_chave_da_linha_repetida_da_rodada6_tem_a_marca_da_regra_de_publicacao():

@@ -78,7 +78,7 @@ class AdvancedIndicators:
             definitions.setdefault((statement,code),set()).add(label)
         published=row_keys(self.engine,'rows') if definitions else None
         policy=self.dictionary.get('latest_document_lines') or {}
-        latest=self.latest_document_keys(rule['statements'],end) if definitions and policy.get('enabled') and name in policy['components'] else None
+        latest=self.latest_document_keys(definitions,end) if definitions and policy.get('enabled') and name in policy['components'] else None
         superseded=[];older_codes=set()
         def marked(result):
             if superseded:result.calculation['latest_document_lines']={'version':policy['version'],'superseded_codes':sorted(superseded)}
@@ -126,20 +126,26 @@ class AdvancedIndicators:
         if rule.get('nonnegative'):cell=nonnegative(cell,'unexpected_component_sign:'+name)
         return marked(cell)
 
-    def latest_document_keys(self,statements,end):
-        """The (statement, code, label, date) keys of the lines that the document chosen for each statement at ``end`` publishes.
+    def latest_document_keys(self,definitions,end):
+        """The (statement, code, label, date) keys of a component's own lines in the latest document that publishes any of them at ``end``.
 
         A component found by its label (no fixed code) sums every code that carries the label. When a later document moves the same line
         to another code, the older code would enter the sum too and the line would count once per code it ever had. With the dictionary's
-        ``latest_document_lines`` the codes come only from the document that already wins each account: the engine's own candidate rank.
-        A stock line that the latest document no longer publishes is not inherited from the older one; the document's absence rules answer for it."""
-        rows=[r for r in self.engine.rows if r['end_date']==end and r['statement_type'] in statements]
+        ``latest_document_lines`` the codes come from one document per statement: the one that already wins each account, by the engine's
+        own candidate rank."""
+        rows=[r for r in self.engine.rows if r['end_date']==end and r['account_name'] in definitions.get((r['statement_type'],r['account_code']),())]
         best={}
-        for r in rows:
-            rank=self.engine.candidate_rank(r);statement=r['statement_type']
-            if statement not in best or rank>best[statement]:best[statement]=rank
+        for r in rows:best[r['statement_type']]=max(best.get(r['statement_type'],('','')),self.engine.candidate_rank(r))
         return {(r['statement_type'],r['account_code'],r['account_name'],end) for r in rows
                 if self.engine.candidate_rank(r)==best[r['statement_type']]}
+
+    def left_by_the_latest_document(self,cell,name,end):
+        """Whether every line of the component came from a document older than the latest one that publishes the statement at ``end``."""
+        policy=self.dictionary.get('latest_document_lines') or {}
+        if not policy.get('enabled') or name not in policy['components'] or not cell.origins:return False
+        rows=[r for r in self.engine.rows if r['end_date']==end and r['statement_type'] in self.rules[name]['statements']]
+        used=[self.engine.candidate_rank(r) for r in rows if r['canonical_id'] in cell.origins]
+        return bool(used) and max(used)<max(self.engine.candidate_rank(r) for r in rows)
 
     def absent_in_documents(self,anchor,policy,end):
         """Opt-in absence evidence: no line matching ``policy['pattern']`` in the
@@ -286,9 +292,13 @@ class AdvancedIndicators:
                 # Opt-in, labeled: no lease-like line anywhere in the liabilities
                 # (outside the debt parents) of the document supplying the debt.
                 zero=self.absent_in_documents(out['gross_debt_reported'],self.dictionary.get('lease_outside_absence') or {},end)
-                if zero is not None:
-                    if 'latest_document_lines' in outside.calculation:zero.calculation['latest_document_lines']=outside.calculation['latest_document_lines']
-                    outside=zero
+                if zero is not None:outside=zero
+        elif self.left_by_the_latest_document(outside,'lease_outside',end):
+            # The latest document dropped the line: its own absence evidence answers; without the evidence the older line stays.
+            zero=self.absent_in_documents(out['gross_debt_reported'],self.dictionary.get('lease_outside_absence') or {},end)
+            if zero is not None:
+                zero.calculation['latest_document_lines']={'version':self.dictionary['latest_document_lines']['version'],'superseded_codes':sorted(outside.calculation.get('codes',[]))}
+                outside=zero
         out['lease_outside']=outside
         out['lease_total']=arithmetic([out['lease_inside'],outside],[1,1],'inside_plus_outside_leases')
         out['gross_debt_with_leases']=arithmetic([out['gross_debt_reported'],outside],[1,1],'reported_parents_plus_external_leases_only')
