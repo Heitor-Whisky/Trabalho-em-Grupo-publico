@@ -34,7 +34,10 @@ O valor publicado continua guardado. A regra vale desde a entrega do documento. 
 - **Cemig 09/2021 (109865).** O catálogo já corrige o lucro e a parte dos controladores nas quatro janelas, pelo anexo do documento.
 - **As duas linhas zeradas com lucro no total.** A política `owners_total_without_nci` já trata: vale o total quando 2.03.09 é zero na data final da janela, e a célula fica vazia sem o balanço da data.
 
-- **Lucro dividido entre os acionistas da própria companhia (revisão independente, O3).** São 252 janelas de 19 companhias, nos dados abertos, em que 3.11.01 traz só a fatia do acionista controlador e 3.11.02 a dos demais acionistas da companhia. O balanço não tem minoritários, e o lucro individual é igual ao total. A busca acima não as vê, porque 3.11.01 não é zero. Exemplo: a CTEEP, na DFP 2010, dá R$ 305 milhões aos controladores, e o lucro é de R$ 812 milhões. Bloqueio B14.
+- **DRE que divide o lucro de outro jeito que a mutação do patrimônio (bloqueio B14).** A mutação do patrimônio (DMPL) do mesmo documento também divide o lucro entre controladores e minoritários. Comparada com a DRE, ela mostra companhias que dividiram o próprio lucro entre os acionistas delas (a CTEEP, na DFP 2010, dá R$ 305 milhões aos controladores, e o lucro é de R$ 812 milhões) e linhas trocadas (Hapvida 09/2017). São até 639 janelas de 86 companhias nos dados abertos, já com as desta pasta. A Inepar e a Lix da Cunha têm minoritários na DMPL, com o balanço zerado: a divisão publicada está certa.
+- **Equatorial 2010 (5913, 6178, 21893 e 21904).** A parte dos controladores, R$ 188,9 milhões, está certa. O total publicado também é só ela: a DMPL dá R$ 286,1 milhões, com R$ 97,2 milhões de minoritários. O total e os minoritários se corrigem no B14.
+
+**Conferido pela DMPL dos dados abertos (revisão independente):** das 285 janelas corrigidas, 171 não têm minoritários no lucro da DMPL, as 4 da Equatorial têm, e 110 não trazem a linha. Essas 110 se conferem pela DMPL das tabelas da v17, no B14.
 
 ## Conferir
 
