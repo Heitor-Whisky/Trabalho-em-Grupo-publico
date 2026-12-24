@@ -324,3 +324,101 @@ def test_chained_momentum_follows_the_occurrence_start_with_the_same_bar_rules(t
     same = ms.add_market_signals(frame, broken, f, CAP, {"event_corrections": base | {"chain_same_bar_rules": True}}).filter(
         pl.col("formation_date") == FD).row(0, named=True)
     assert same["mom_adjustment"] == "segmentos_encadeados"  # with the occurrence before the span nothing changes
+
+
+# --- the B3 series in every complete month (decision of 24/12/2026) -------------------------------------------------------------------------------------
+
+COMPLETE = {"event_corrections": {"b3_complete_months": True}}
+
+
+def b3_of(p, break_at=None):
+    """The B3 series of the prices ``p``, with a new adjustment segment from ``break_at`` on."""
+    broken = (pl.col("date") >= break_at) if break_at else pl.lit(False)
+    return p.with_columns(pl.lit("AAAA3.B3").alias("provider_symbol"), broken.cast(pl.Int64).alias("adjustment_segment"))
+
+
+def signals(frame, prices, f, options=None, reference=None):
+    return ms.add_market_signals(frame, prices, f, CAP, options, reference=reference).filter(pl.col("formation_date") == FD).row(0, named=True)
+
+
+QUIET = (date(2018, 1, 2), date(2018, 3, 29), "b3_series", 0.1, 0.1)  # an immaterial window outside the momentum span
+
+
+def test_every_complete_month_takes_the_b3_return(tmp_path):
+    f = factors(tmp_path / "f.csv")
+    true = prices_from(f, beta=1.1)
+    p = jump(true, date(2019, 10, 15), 1.03)  # below the 5-point cut: the former rule keeps the provider
+    ref = signals(with_window(*QUIET), true, f)
+    old = signals(with_window(*QUIET), p, f, {"event_corrections": {}}, b3_of(true))
+    new = signals(with_window(*QUIET), p, f, COMPLETE, b3_of(true))
+    assert old["mom_12_1"] == pytest.approx((1 + ref["mom_12_1"]) * 1.03 - 1) and old["beta_months_replaced"] == 0
+    assert new["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-12) and new["mom_adjustment"] == "b3_completo"
+    assert new["beta_months_replaced"] == new["beta_months"] == 60 and new["beta_capm"] == pytest.approx(ref["beta_capm"], abs=1e-9)
+    assert (new["mom_start_date"], new["mom_end_date"]) == (ref["mom_start_date"], ref["mom_end_date"])
+    assert not new["signal_adjusted"]  # taking the B3 is the rule, not a correction
+
+
+def test_a_wrong_month_end_of_the_provider_leaves_both_months(tmp_path):
+    f = factors(tmp_path / "f.csv")
+    true = prices_from(f, beta=1.1)
+    last = true.filter(pl.col("date") < date(2019, 11, 1))["date"].max()
+    p = true.with_columns(pl.when(pl.col("date") == last).then(pl.col("adjusted_close") * 1.0515).otherwise(pl.col("adjusted_close")).alias("adjusted_close"))
+    ref = signals(with_window(*QUIET), true, f)
+    old = signals(with_window(*QUIET), p, f, {"event_corrections": {}}, b3_of(true))
+    new = signals(with_window(*QUIET), p, f, COMPLETE, b3_of(true))
+    assert abs(old["mom_12_1"] - ref["mom_12_1"]) > 0.04  # one of the two months was replaced, and the span kept the other error
+    assert new["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-12)
+
+
+def test_a_break_in_the_span_keeps_the_provider_only_in_its_month(tmp_path):
+    f = factors(tmp_path / "f.csv")
+    true = prices_from(f, beta=1.1)
+    p = jump(jump(true, date(2019, 10, 15), 1.03), date(2020, 2, 14), 1.02)  # the first error in a complete month, the second in the month of the break
+    new = signals(with_window(*QUIET), p, f, COMPLETE, b3_of(true, date(2020, 2, 10)))
+    ref = signals(with_window(*QUIET), true, f)
+    assert new["mom_adjustment"] == "b3_mensal" and new["mom_12_1"] == pytest.approx((1 + ref["mom_12_1"]) * 1.02 - 1)
+    assert new["beta_months"] == 60 and new["beta_months_replaced"] == 59
+
+
+def test_a_corrected_window_inside_b3_months_does_not_enter_twice(tmp_path):
+    f = factors(tmp_path / "f.csv")
+    true = prices_from(f, beta=1.2)
+    p = jump(true, date(2020, 2, 14), 3.0)
+    close = lambda d: true.filter(pl.col("date") == d)["adjusted_close"][0]
+    corrected = close(date(2020, 3, 31)) / close(date(2020, 1, 2)) - 1
+    frame = with_window(date(2020, 1, 2), date(2020, 3, 31), "documental", 3.0 * (1 + corrected) - 1, corrected)
+    ref = signals(frame, true, f)
+    # the break outside the window: the span is not complete, the months of the window are
+    out = signals(frame, p, f, COMPLETE, b3_of(true, date(2019, 9, 10)))
+    assert out["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-9) and out["beta_months_excluded"] == 0
+    # the break inside the window: February goes through the correction, whose k holds the whole window
+    out = signals(frame, p, f, COMPLETE, b3_of(true, date(2020, 2, 14)))
+    assert out["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-9) and out["mom_adjustment"] == "janela_corrigida"
+    assert out["beta_months_excluded"] == 1 and out["beta_months"] == 59
+
+
+def test_the_document_prevails_over_a_b3_series_that_missed_the_event(tmp_path):
+    f = factors(tmp_path / "f.csv")
+    true = prices_from(f, beta=1.2)
+    p = jump(true, date(2020, 2, 14), 1.2)  # both sources miss the event of the window
+    close = lambda d: true.filter(pl.col("date") == d)["adjusted_close"][0]
+    corrected = close(date(2020, 3, 31)) / close(date(2020, 1, 2)) - 1
+    frame = with_window(date(2020, 1, 2), date(2020, 3, 31), "documental", 1.2 * (1 + corrected) - 1, corrected)
+    out, ref = signals(frame, p, f, COMPLETE, b3_of(p)), signals(frame, true, f)
+    assert out["mom_adjustment"] == "janela_corrigida" and out["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-9)
+    assert out["beta_months_excluded"] == 3 and out["beta_months"] == 57 and out["signal_adjusted"]
+
+
+def test_a_symbol_that_only_has_the_b3_series_reads_the_reference(tmp_path):
+    f = factors(tmp_path / "f.csv")
+    true = b3_of(prices_from(f, beta=1.1))
+    own = jump(true, date(2019, 10, 15), 1.004)  # the same bars in the former ex-day formula
+    frame = with_window(*QUIET).with_columns(pl.lit("AAAA3.B3").alias("provider_symbol"))
+    out, ref = signals(frame, own, f, COMPLETE, true), signals(frame, true, f)
+    assert out["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-12) and out["beta_capm"] == pytest.approx(ref["beta_capm"], abs=1e-12)
+
+
+def test_the_option_needs_the_reference_series(tmp_path):
+    f = factors(tmp_path / "f.csv")
+    with pytest.raises(ValueError, match="signal_reference_series"):
+        signals(with_window(*QUIET), prices_from(f, beta=1.0), f, COMPLETE)

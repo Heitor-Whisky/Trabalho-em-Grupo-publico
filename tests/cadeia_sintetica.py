@@ -200,6 +200,12 @@ VALUE_FEATURES = [
 ]
 
 
+SIGNAL_FEATURES = [
+    dict(source="mom_12_1", name="mom_pct", transform="percent", required=False, definition="momento", formula="", unit="pp", limitation=""),
+    dict(source="beta_capm", name="beta", transform="identity", required=False, definition="beta", formula="", unit="", limitation=""),
+]
+
+
 def capitalization(path: Path, change=None, base_line=None, against=None, late=()) -> Path:
     """Uma tabela de capitalização mensal (e uma linha de dezembro, que a formação não lê), com o log da marca, a lista das diferenças contra ``against`` e o
     manifest ao lado, como a base inteira os grava. ``change``: {(companhia, mês): valor novo, None = vazio}, as linhas que a curadoria mudou, que são também
@@ -244,7 +250,7 @@ def with_value(cfg: dict) -> dict:
     cfg["features"] = cfg["features"] + VALUE_FEATURES
     cfg["feature_sets"] = {**cfg["feature_sets"], "mercado": ["roa_pct", "ln_me", "bm"]}
     cfg["winsorization"]["columns"] = [*cfg["winsorization"]["columns"], "bm"]
-    cfg["market_columns"] = {"market_value": "market_value_date"}
+    cfg["market_columns"] = {**cfg.get("market_columns", {}), "market_value": "market_value_date"}
     cfg["export_columns"] = [*cfg["export_columns"], "market_value", "market_value_date"]
     cfg["gretl_export"]["columns"] = {**cfg["gretl_export"]["columns"], "ln_me": "ln_me", "bm_winsor": "bm_w", "complete_mercado": "complete_market"}
     return cfg
@@ -334,9 +340,9 @@ def subscription_rights(path: Path, **change) -> Path:
 
 # --- o mercado estendido (montar(..., corte=dia)): a base anterior lê o mercado até o corte, e a montagem traz o resto ---------------------------------
 
-def cut_market(mkt: dict, cut: date, target: Path, extra: Path = None) -> Path:
+def cut_market(mkt: dict, cut: date, target: Path, extra: Path = None, signal: Path = None) -> Path:
     """Corta os arquivos do mercado em ``cut`` e grava em ``target`` a montagem que os estende até o fim, como live/mercado_estendido a grava (o arquivo
-    anterior primeiro), com o CDI e os fatores inteiros ao lado e a fila de curadoria com um ponto."""
+    anterior primeiro), com o CDI e os fatores inteiros ao lado e a fila de curadoria com um ponto. ``signal``: a série da B3 dos sinais, que a montagem não muda."""
     target.mkdir(parents=True, exist_ok=True)
     full = pl.read_parquet(mkt["prices"])
     old, tail = full.filter(pl.col("date") <= cut), full.filter(pl.col("date") > cut)
@@ -350,7 +356,7 @@ def cut_market(mkt: dict, cut: date, target: Path, extra: Path = None) -> Path:
         rows.write_csv(target / "nefin.csv")
         rows.filter(pl.col("Date") <= str(cut)).write_csv(extra)
     pl.DataFrame({"tipo": ["sem_barra_nova"], "item": ["CO63.B3"], "data": [str(cut)], "achado": ["vivo no corte"]}).write_csv(target / "fila_mercado.csv")
-    write_json(target / "insumos.json", {"prices": "precos.parquet", "signal_reference_series": []})
+    write_json(target / "insumos.json", {"prices": "precos.parquet", "signal_reference_series": [{"sem_mudanca": signal.as_posix()}] if signal else []})
     write_json(target / "manifest.json", {"codigo": {"y.py": "1"}, "corte": str(cut), "fim": str(full["date"].max()), "fontes": {"prices": {"sha256": sha(mkt["prices"])}},
                                           "saidas": {n: {"sha256": sha(target / n)} for n in ("precos.parquet", "fila_mercado.csv")}})
     return target
@@ -446,11 +452,12 @@ def layers_of(formation_b: Path, trail: Path, lineage: Path, documents: Path, ac
             "equivalencia_escopo_b3_teste.csv": tested, "marcas.csv": marks}
 
 
-def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, corte: date = None, fca: bool = False) -> Path:
+def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, corte: date = None, fca: bool = False, sinais: bool = False) -> Path:
     """Monta o mundo em ``raiz`` e devolve a configuração da cadeia (config/cadeia_base/sintetica.json, caminhos relativos à raiz e o motor em raiz/motor).
     Com ``capitalizacao``, a formação lê o valor de mercado de uma tabela (data/research/cap_antiga); com ``retornos``, ela lê correções de
     retorno (data/research/ret_antigo); com ``corte``, o mercado da base anterior termina nele e data/research/mercado_novo traz a montagem; com ``fca``,
-    a base anterior tem os FCAs de que a decisão fca_situation precisa."""
+    a base anterior tem os FCAs de que a decisão fca_situation precisa; com ``sinais`` (e ``capitalizacao``), a formação corrige momento e betas por uma série da
+    B3 sem proventos (data/research/serie_antiga), e a base tem as variáveis deles."""
     raiz = Path(raiz)
     live, motor = raiz / "data/live", raiz / "motor"
     panel, trail, docs, accounts = statements()
@@ -466,8 +473,10 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, cort
     if capitalizacao:
         value_inputs = {"market_factors": factors(raiz / "data/research/mercado/nefin.csv").as_posix(),
                         "market_capitalization": capitalization(raiz / "data/research/cap_antiga/capitalizacao_documental.parquet").as_posix()}
+    if sinais:
+        old_series = b3_series(mkt["prices"], raiz / "data/research/serie_antiga/series_b3.parquet")
     if corte:
-        cut_market(mkt, corte, raiz / "data/research/mercado_novo", raiz / "data/research/mercado/nefin.csv" if capitalizacao else None)
+        cut_market(mkt, corte, raiz / "data/research/mercado_novo", raiz / "data/research/mercado/nefin.csv" if capitalizacao else None, old_series if sinais else None)
     old_staging = motor / f"vivo_{OLD_BASE_LABEL}"
     old_panel = live / OLD_BASE_LABEL / "painel_fundamentos.parquet"
     for run in ("A", "B"):
@@ -475,6 +484,9 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, cort
         if capitalizacao:
             cfg["inputs"] |= value_inputs
             cfg["market_signals"] = {}
+        if sinais:
+            cfg["inputs"]["signal_reference_series"] = [old_series.as_posix()]
+            cfg["market_signals"] = {"event_corrections": {}}
         if retornos:
             cfg["inputs"]["return_corrections"] = return_corrections(mkt["prices"], raiz / "data/research/ret_antigo/correcoes_retorno.parquet").as_posix()
         write_json(old_staging / f"formacao/{run}/formacao.json", cfg)
@@ -509,6 +521,9 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, cort
         cfg["quality_flags"]["dividend_test_state"] = True
     if fca:  # a conferência das decisões lê a variável da dívida; aqui, do caixa
         cfg["features"] = cfg["features"] + [{**next(f for f in FEATURES if f["name"] == "cash_assets_pct"), "name": "debt_assets_pct"}]
+    if sinais:
+        cfg["features"] = cfg["features"] + SIGNAL_FEATURES
+        cfg["market_columns"] = {"mom_12_1": "mom_end_date", "beta_capm": "formation_date"}
     if corte:
         cfg["market_coverage_end"] = str(corte)
     write_json(old_staging / "base/base.json", with_value(cfg) if capitalizacao else cfg)

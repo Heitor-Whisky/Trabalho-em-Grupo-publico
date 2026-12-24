@@ -51,3 +51,7 @@ Bateria só de leitura sobre o painel e a base da v17, o instantâneo do Yahoo d
 Na v17, 106 janelas que já usavam a B3 diferem mais de 0,1 ponto percentual do retorno pela fórmula decidida em B4; 99 estão na base principal. Em 97 a causa é a fórmula; em 9, uma parcela de provento que a série contou menos vezes. A v17 não muda. A base 4.0 as refaz no passo `retornos_novos` ([medição](../../../versionado/audits/b10_formula_dia_ex_20261223/LEIA_ME.md)).
 
 A janela da JSLG3 de 2020-06 era uma troca, uma ação por uma SIMH3 da Simpar (RAD 793186), e a v17 a mediu pelo último fechamento da JSLG3 (14,9%, sem volume na saída, fora da base principal). Pela troca o retorno é −3,9%, e a linha está no registro da deslistagem.
+
+## Momento e betas pelo corte de 5 pontos (24/12/2026)
+
+Na v17, o mês do momento e dos betas só passa do Yahoo à B3 com diferença acima de 5 pontos. Um fechamento errado de fim de mês atinge dois meses, e a troca de um só deixa o outro no momento. Com a B3 em todo mês completo, 565 momentos mudam mais de 1 ponto, 69 mais de 5, e 176 vazios ganham valor. A v17 não muda; a base 4.0 aplica a regra no passo `sinais_b3` ([medição](../../../versionado/audits/sinais_b3_20261224/LEIA_ME.md)).

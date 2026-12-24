@@ -17,14 +17,15 @@ from marketdata.cadeia_base.insumos import ETAPAS, vigiar
 
 
 def _etapas():
-    from marketdata.cadeia_base import base, camadas, capitalizacao, celulas_painel, copiar, decisoes, formacao, mercado, preflight, recalcular_marcas, recontar_cenarios, retornos, trava
+    from marketdata.cadeia_base import base, camadas, capitalizacao, celulas_painel, copiar, decisoes, formacao, mercado, preflight, recalcular_marcas, recontar_cenarios, retornos, sinais, trava
     return {"preflight": preflight.main, "celulas-painel": celulas_painel.main, "configurar-formacao": formacao.configurar,
             "comparar-formacao": formacao.comparar, "controle-marcas": camadas.controle, "camadas": camadas.main, "configurar-base": base.main,
             "recontar-cenarios": recontar_cenarios.main, "recalcular-marcas": recalcular_marcas.main, "trava": trava.main,
             "configurar-capitalizacao": capitalizacao.configurar, "conferir-formacao-capitalizacao": capitalizacao.conferir_formacao,
             "conferir-capitalizacao": capitalizacao.conferir, "configurar-mercado": mercado.configurar,
             "conferir-formacao-mercado": mercado.conferir_formacao, "conferir-mercado": mercado.conferir, "configurar-retornos": retornos.configurar,
-            "conferir-formacao-retornos": retornos.conferir_formacao, "conferir-retornos": retornos.conferir, "configurar-decisoes": decisoes.configurar,
+            "conferir-formacao-retornos": retornos.conferir_formacao, "conferir-retornos": retornos.conferir, "configurar-sinais": sinais.configurar,
+            "conferir-formacao-sinais": sinais.conferir_formacao, "conferir-sinais": sinais.conferir, "configurar-decisoes": decisoes.configurar,
             "conferir-decisoes": decisoes.conferir, "copiar": copiar.main}
 
 
@@ -33,8 +34,8 @@ def ordem(c, config: Path) -> list:
     etapas das decisões (marketdata/cadeia_base/decisoes.py) e o preparo da base com elas; com ``capitalizacao_nova``, antes delas, as da capitalização
     (marketdata/cadeia_base/capitalizacao.py), com as duas formações e o preparo;
     com ``mercado_estendido`` e com ``retornos_novos``, entre as duas e nessa ordem, as do mercado (marketdata/cadeia_base/mercado.py) e as dos
-    retornos (marketdata/cadeia_base/retornos.py), do mesmo jeito."""
-    from marketdata.cadeia_base import capitalizacao, decisoes, mercado, retornos
+    retornos (marketdata/cadeia_base/retornos.py), do mesmo jeito; com ``sinais_b3``, depois dos retornos, as do momento e dos betas (sinais.py)."""
+    from marketdata.cadeia_base import capitalizacao, decisoes, mercado, retornos, sinais
     step = lambda e: f"python -m marketdata cadeia-base {config.as_posix()} {e}"
     formations = lambda root: [f"python -m marketdata formation {(root / 'formacao' / r / 'formacao.json').as_posix()}" for r in ("A", "B")]
     own = lambda module, name: ([step(f"configurar-{name}"), *formations(module.folder(c)), step(f"conferir-formacao-{name}"),
@@ -46,7 +47,7 @@ def ordem(c, config: Path) -> list:
             step("comparar-formacao"), step("controle-marcas"), step("camadas"), step("configurar-base"),
             f"python -m marketdata prepare-estimation {(c.RUN_BASE / 'base.json').as_posix()}",
             step("recontar-cenarios") + " --lado a", step("recontar-cenarios") + " --lado b", step("recalcular-marcas"), step("trava"),
-            *own(capitalizacao, "capitalizacao"), *own(mercado, "mercado"), *own(retornos, "retornos"),
+            *own(capitalizacao, "capitalizacao"), *own(mercado, "mercado"), *own(retornos, "retornos"), *own(sinais, "sinais"),
             *([step("configurar-decisoes"), f"python -m marketdata prepare-estimation {(decisoes.folder(c) / 'base.json').as_posix()}", step("conferir-decisoes")]
               if decisoes.ligadas(c) else []),
             step("copiar")]

@@ -59,6 +59,10 @@ ETAPAS = {
                             "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
     "conferir-formacao-retornos": ["catalogo", "congelados", "staging", "insumos_da_base_anterior", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
     "conferir-retornos": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
+    "configurar-sinais": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior",
+                          "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
+    "conferir-formacao-sinais": ["catalogo", "congelados", "staging", "insumos_da_base_anterior", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
+    "conferir-sinais": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
     "configurar-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "capitalizacao_nova",
                             "mercado_estendido", "retornos_novos"],
     "conferir-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior",
@@ -66,10 +70,11 @@ ETAPAS = {
     "copiar": ["catalogo", "congelados", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "saida_da_copia", "capitalizacao_nova",
                "mercado_estendido", "retornos_novos"],
 }
-# as etapas que só rodam com a chave delas na configuração da cadeia (capitalizacao_nova, mercado_estendido, retornos_novos, decisoes_da_base)
+# as etapas que só rodam com a chave delas na configuração da cadeia (capitalizacao_nova, mercado_estendido, retornos_novos, sinais_b3, decisoes_da_base)
 ETAPAS_CAPITALIZACAO = ("configurar-capitalizacao", "conferir-formacao-capitalizacao", "conferir-capitalizacao")
 ETAPAS_MERCADO = ("configurar-mercado", "conferir-formacao-mercado", "conferir-mercado")
 ETAPAS_RETORNOS = ("configurar-retornos", "conferir-formacao-retornos", "conferir-retornos")
+ETAPAS_SINAIS = ("configurar-sinais", "conferir-formacao-sinais", "conferir-sinais")
 ETAPAS_DECISOES = ("configurar-decisoes", "conferir-decisoes")
 
 

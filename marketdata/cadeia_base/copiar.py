@@ -17,9 +17,9 @@ import time
 from pathlib import Path
 
 from marketdata.cadeia_base.base import approved_base_config
-from marketdata.cadeia_base import capitalizacao as _capitalizacao, decisoes as _decisoes, mercado as _mercado, retornos as _retornos, trava as _trava
+from marketdata.cadeia_base import capitalizacao as _capitalizacao, decisoes as _decisoes, mercado as _mercado, retornos as _retornos, sinais as _sinais, trava as _trava
 from marketdata.cadeia_base.comum import LAYER_OUTPUTS, PANEL_TABLE, START, absolute, approved_preflight, assert_writable, guard_published, identity, lookup, modules, read_json, sha, write_json
-from marketdata.cadeia_base.insumos import ETAPAS, ETAPAS_CAPITALIZACAO, ETAPAS_DECISOES, ETAPAS_MERCADO, ETAPAS_RETORNOS, registros, vigia_limpa
+from marketdata.cadeia_base.insumos import ETAPAS, ETAPAS_CAPITALIZACAO, ETAPAS_DECISOES, ETAPAS_MERCADO, ETAPAS_RETORNOS, ETAPAS_SINAIS, registros, vigia_limpa
 
 def start(c, source: Path, recorded: dict) -> dict:
     """A partida da cadeia seguinte (comum.previous_approval): o sha256 da base copiada e da formação e das camadas do último passo com formação, que é a pasta que ela
@@ -27,8 +27,7 @@ def start(c, source: Path, recorded: dict) -> dict:
     from marketdata.live.versao import step_method
 
     before = read_json(c.OLD_CHAIN / START) if (c.OLD_CHAIN / START).exists() else {}
-    last = _retornos.folder(c) if _retornos.ligada(c) else None
-    where = {"formacao": last / "formacao", "camadas": last / "camadas"} if last else _mercado.result(c)
+    where = _sinais.result(c)
     read = read_json(source / "manifest.json")["inputs"]
     used = {where["formacao"] / "B/resultado" / PANEL_TABLE, where["camadas"] / "marcas.csv"}
     wrong = [str(p) for p in used if lookup(c, read, p) != sha(p)]
@@ -88,7 +87,7 @@ def main(c, so_conferir_trava: str = None):
         raise SystemExit("configuração de prova: a cópia não roda (a base já está registrada)")
     summary = approved_lock(c)
     skip = {"copiar"} | (set() if _decisoes.ligadas(c) else set(ETAPAS_DECISOES)) | (set() if _capitalizacao.ligada(c) else set(ETAPAS_CAPITALIZACAO))
-    skip |= (set() if _mercado.ligada(c) else set(ETAPAS_MERCADO)) | (set() if _retornos.ligada(c) else set(ETAPAS_RETORNOS))
+    skip |= (set() if _mercado.ligada(c) else set(ETAPAS_MERCADO)) | (set() if _retornos.ligada(c) else set(ETAPAS_RETORNOS)) | (set() if _sinais.ligada(c) else set(ETAPAS_SINAIS))
     dirty = vigia_limpa(c, registros([e for e in ETAPAS if e not in skip]))
     if dirty:
         sys.exit(f"a vigia dos insumos não aprovou todas as etapas (aberturas/<etapa>.json): {dirty}")
@@ -102,7 +101,7 @@ def main(c, so_conferir_trava: str = None):
         sys.exit(f"a base em {c.RUN_BASE} não é a que a trava aprovou: rode a trava de novo")
     base_dir = c.RUN_BASE
     if _capitalizacao.ligada(c) or _mercado.ligada(c) or _retornos.ligada(c):  # a base do último passo próprio, só com a conferência dele aprovada
-        base_dir, recorded = _retornos.current(c)
+        base_dir, recorded = _sinais.current(c)
         source = base_dir / "resultado"
     if _decisoes.ligadas(c):  # B3 da fase F (cartão de 19/12/2026, "Dois passos"): vai a base com as decisões, só com a conferência delas aprovada
         decided = _decisoes.approved_decisions(c)

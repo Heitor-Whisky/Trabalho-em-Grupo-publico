@@ -94,13 +94,13 @@ def other_features_changed(before: dict, after: dict) -> bool:
 
 def configurar(c):
     """Etapa ``configurar-decisoes``: <staging>/base_decisoes/base.json, da configuração que a trava aprovou, com as decisões ligadas."""
-    from marketdata.cadeia_base.retornos import current
+    from marketdata.cadeia_base.sinais import current
 
     guard_published(c)
     decisions = ligadas(c)
     if not decisions:
         raise SystemExit("a configuração da cadeia não liga decisão da base (decisoes_da_base): a cópia leva a base da trava")
-    origin, recorded = current(c)  # a base da trava ou, com capitalizacao_nova ou retornos_novos, a que a conferência do último passo aprovou
+    origin, recorded = current(c)  # a base da trava ou, com um passo próprio ligado, a que a conferência do último passo aprovou
     source = origin / "base.json"
     if sha(source) != recorded.get("base.json"):
         raise SystemExit("a configuração da base não é a que a trava aprovou: rode a trava de novo")
@@ -436,7 +436,7 @@ def conferir(c):
     target = folder(c) / "base.json"
     if sha(target) != config["configuracao_sha256"]:
         raise SystemExit("a configuração das decisões mudou depois de configurar-decisoes: rode de novo")
-    from marketdata.cadeia_base.retornos import current
+    from marketdata.cadeia_base.sinais import current
 
     result_a, result_b = current(c)[0] / "resultado", folder(c) / "resultado"
     manifest = read_json(result_b / "manifest.json")
