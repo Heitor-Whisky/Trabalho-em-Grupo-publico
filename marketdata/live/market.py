@@ -237,7 +237,8 @@ def extend_b3_series(frozen: pl.DataFrame, quotes: pl.DataFrame, cash: pl.DataFr
     if not new_bars.height:
         return frozen.head(0), report
     bars = bars.join(extended.select("provider_symbol"), on="provider_symbol", how="semi")
-    series, _ = total_return(bars, cash, stock, marker_breaks=marker_breaks, junction_break_log=junction_break_log, cash_formula=cash_formula)
+    series, _ = total_return(bars, cash, stock, marker_breaks=marker_breaks, junction_break_log=junction_break_log, cash_formula=cash_formula,
+                             carried_cash_marks=cash_formula == "canonical")
     series = series.with_columns(pl.lit(B3_PRICE_SOURCE).alias("price_source"),
                                  gross_return(pl.col("close").shift(1).over("provider_symbol"), cash_formula).log().alias("log_gross"))
     anchor = series.join(last.select("provider_symbol", pl.col("_last").alias("date")), on=["provider_symbol", "date"], how="inner")

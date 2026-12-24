@@ -230,3 +230,19 @@ def test_cash_mark_with_recorded_cash_does_not_break():
     b = bars([10.0, 9.0, 9.1], source_ticker=["XXXX3"] * 3, dist_number=[1, 2, 2], share_spec=["ON", "ON ED", "ON ED"])
     out, _ = total_return(b, cash([dict(valueCash="1,0", lastDatePriorEx="02/03/2020")]), EMPTY_STOCK, marker_breaks=True)
     assert out["break_reason"].to_list() == [None, None, None] and out["cash_per_share"].to_list()[1] == pytest.approx(1.0)
+
+
+def test_cash_mark_carried_from_an_earlier_dividend_does_not_break_at_a_bonus():
+    # Bar 1: recorded dividend; bar 3: bonus, with the D of bar 1 still on the paper; bar 5: split with a new J, which nobody recorded.
+    b = bars([10.0, 9.0, 9.0, 4.5, 4.5, 2.25], source_ticker=["XXXX3"] * 6, dist_number=[1, 2, 2, 3, 3, 4],
+             share_spec=["ON", "ON ED", "ON ED", "ON EDB", "ON EDB", "ON EDJB"])
+    c = cash([dict(valueCash="1,0", lastDatePriorEx="02/03/2020")])
+    s = stock([dict(label="BONIFICACAO", factor="100,0", lastDatePrior="04/03/2020"), dict(label="DESDOBRAMENTO", factor="100,0", lastDatePrior="06/03/2020")])
+    old, _ = total_return(b, c, s, marker_breaks=True)
+    new, _ = total_return(b, c, s, marker_breaks=True, carried_cash_marks=True)
+    assert old["break_reason"].to_list() == [None, None, None, "unrecorded_cash_event", None, "unrecorded_cash_event"]
+    assert new["break_reason"].to_list() == [None, None, None, None, None, "unrecorded_cash_event"]
+    # a new distribution number with the same letter and no ratio event is another dividend: it still breaks
+    b = bars([10.0, 9.0, 8.0], source_ticker=["XXXX3"] * 3, dist_number=[1, 2, 3], share_spec=["ON", "ON ED", "ON ED"])
+    out, _ = total_return(b, c, EMPTY_STOCK, marker_breaks=True, carried_cash_marks=True)
+    assert out["break_reason"].to_list() == [None, None, "unrecorded_cash_event"]

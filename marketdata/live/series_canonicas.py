@@ -9,7 +9,8 @@ uma só, ``b3_total_return.total_return``, sobre a história inteira: nada é em
 A configuração (JSON) traz exatamente:
 - ``formacao``: a formacao.json das séries de referência; ``cotahist``: a pasta da safra; ``eventos``: a lista das pastas, da mais antiga à mais nova
   (b3_total_return.union_records); ``documentados``: o csv dos eventos documentados; ``parcelas``: a tabela das parcelas iguais, ou null para contar cada
-  repetição uma vez; ``formula_dia_ex``: canonical ou reinvest;
+  repetição uma vez; ``formula_dia_ex``: canonical ou reinvest (canonical também não quebra na letra de provento que
+  sobra de dias antes numa bonificação ou num desdobramento: b3_total_return, carried_cash_marks);
 - ``series``: para cada série de referência, pelo fim do caminho dela, {"bdi": "v1" ou "v2", "alerta": [...]};
 - ``acrescentados``: {símbolo: {"tipo": ON, PN, ..., "company_id": código ou null, "bdi": [...], "desde": data, "ate": data ou null}}, os papéis do
   registro da deslistagem que nenhuma série tem (a ação recebida, ou a que saiu e só aparece na linhagem da sucessora). Sem ``company_id`` o emissor é o do
@@ -242,7 +243,8 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
     cash, stock = market.b3_events(raw["eventos_dinheiro"], raw["eventos_acoes"], codes, *documented, installments=installments)
     if left := undeclared_final(registry, bars, cash, end):
         raise SystemExit(f"provento com data com no último pregão da ação que saiu, sem provento_final igual no registro: {left}")
-    series, bound = total_return(bars, cash, stock, marker_breaks=True, junction_break_log=market.JUNCTION, cash_formula=cfg["formula_dia_ex"])
+    series, bound = total_return(bars, cash, stock, marker_breaks=True, junction_break_log=market.JUNCTION, cash_formula=cfg["formula_dia_ex"],
+                                 carried_cash_marks=cfg["formula_dia_ex"] == "canonical")
     series = series.with_columns(pl.lit(market.B3_PRICE_SOURCE).alias("price_source"),
                                  gross_return(pl.col("close").shift(1).over("provider_symbol"), cfg["formula_dia_ex"]).log().alias("log_gross")).drop("share_spec")
 
@@ -250,8 +252,9 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
     breaks, days = changes(series, frozen)
     listed = series.filter(pl.col("break_reason").is_not_null()).select(
         "provider_symbol", "date", "source_ticker", "break_reason", "events", "ex_marks", "cash_per_share", "close", "log_gross", "adjustment_segment")
-    outputs = {"series_b3.parquet": series, "eventos_vinculados.parquet": bound, "quebras.csv": listed, "quebras_que_mudam.csv": breaks, "dias_que_mudam.csv": days,
-               "fila_series.csv": queue(series, cash, disagree, breaks, days, fewer, cut)}
+    outputs = {"series_b3.parquet": series, "eventos_vinculados.parquet": bound.sort(bound.columns, nulls_last=True), "quebras.csv": listed,
+               "quebras_que_mudam.csv": breaks, "dias_que_mudam.csv": days,
+               "fila_series.csv": queue(series, cash, disagree, breaks, days, fewer, cut).sort("tipo", "item", "data", "achado")}
     count = lambda f, c: dict(sorted(f.group_by(c).len().iter_rows()))
     report = {"corte_das_series": cut.isoformat(), "fim": end.isoformat(), "simbolos": series["provider_symbol"].n_unique(), "barras": series.height,
               "acrescentados": sorted(cfg["acrescentados"]), "quebras": count(listed, "break_reason"), "quebras_que_mudam": count(breaks, "mudanca"),

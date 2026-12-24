@@ -71,13 +71,34 @@ As seis correções novas estão em `com_273_eventos/correcoes_novas.csv`: CMIG3
 
 ## As séries refeitas com os proventos da Fras-le (PRs 181 e 186)
 
-Em 24/12/2026 os PRs 181 e 186 puseram em `eventos_documentados.csv` 49 proventos da Fras-le lidos nos balanços e a bonificação de 50% da ação ordinária, de 04/2010. As séries foram refeitas com eles, com os mesmos símbolos e pregões; `com_proventos_fras_le/manifest.json` traz os sha256. **São estas as que valem até a safra da rodada.**
+Em 24/12/2026 os PRs 181 e 186 puseram em `eventos_documentados.csv` 49 proventos da Fras-le lidos nos balanços e a bonificação de 50% da ação ordinária, de 04/2010. As séries foram refeitas com eles, com os mesmos símbolos e pregões; `com_proventos_fras_le/manifest.json` traz os sha256. Valeram até a correção da seção seguinte.
 
 - **Só a FRAS3 e a FRAS4 mudam.** Comparadas linha a linha com as anteriores, as outras 637 séries são iguais.
 - **A Fras-le fica sem nenhum dia parado** (eram 41). As paradas por dinheiro sem registro, na base inteira, caem de 143 para 102.
 - **A FRAS3 quase não negociava em 2010 e 2011.** Os eventos de 04/2010 a 12/2011 entram juntos no pregão de 07/12/2011, o primeiro depois deles.
 - **Janelas do Yahoo sem comparação com a B3: de 225 para 201** (`com_proventos_fras_le/janelas_sem_comparacao.csv`), 119 delas com divergência maior que 1 ponto. As 24 que saem são da FRAS3.
 - **Correções de `retornos_novos`:** eram 531 pela regra antiga. Pela regra do PR 184 (a B3 em toda janela com a série completa) são 9.735, das quais 9.675 pela série da B3 e 60 por saída da bolsa.
+
+## A letra de provento que sobra, e os doze eventos do PR 188
+
+No dia em que a ação passa a ser negociada sem direito a um provento, a B3 marca o papel com uma letra (D de dividendo, J de juros, R de rendimento) e muda o número da distribuição. A letra fica no papel por mais alguns pregões. Se nesses pregões sai uma bonificação ou um desdobramento, o número muda de novo, e a montagem lia a letra velha como um segundo provento, sem registro. A série parava ali, embora não faltasse nada.
+
+**A regra agora:** num pregão com bonificação, desdobramento ou grupamento registrado, letras de provento iguais às do pregão anterior não param a série. Letra nova, ou pregão sem evento em ação registrado, para como antes. Vale para toda companhia, só nas séries da fórmula canônica (`carried_cash_marks` em `b3_total_return.total_return`); a leitura da v17 não muda.
+
+As séries foram refeitas com a regra e com os doze eventos em ação que o PR 188 leu nos documentos. `letra_que_sobra/manifest.json` traz os sha256. **São estas as que valem até a safra da rodada.**
+
+| Item | Antes | Só com os 12 eventos | Com a regra também |
+|---|---|---|---|
+| Paradas por evento em ação sem registro | 21 | 9 | 9 |
+| Paradas por dinheiro sem registro | 102 | 103 | 66 |
+| Correções de `retornos_novos` | 9.735 | 9.740 | 9.758 |
+| Janelas do Yahoo sem comparação com a B3 | 201 | 196 | 178 |
+
+- **As 37 paradas que saem** (`letra_que_sobra/quebras_que_saem.csv`) são todas em dia de bonificação ou desdobramento registrado. O retorno do dia, já com o evento, fica entre −6,7% e +3,6% (em logaritmo), ou seja, o evento explica o preço.
+- **As 23 janelas novas** (`letra_que_sobra/correcoes_novas.csv`) ficam a no máximo 0,55 ponto do Yahoo, que é a prova de fora: cinco vêm dos eventos e 18 da regra.
+- **Nenhuma correção que já existia muda ou sai**, e as 60 saídas da bolsa dão o mesmo retorno.
+- **A GFSA3 de 23/03/2017 continua parada**, porque a marca é da cisão da Tenda.
+- **As saídas agora se repetem byte a byte.** Antes, a soma de proventos do mesmo dia e a ordem dos empates variavam com o número de threads; três montagens, com 1, 2 e 4, dão os mesmos arquivos.
 
 ## O que falta
 
