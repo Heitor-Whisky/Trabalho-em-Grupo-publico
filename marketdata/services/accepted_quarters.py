@@ -595,6 +595,12 @@ def apply_accepted_quarters(index, settings):
     return changes
 
 
+def _route_availability(row, cutoff):
+    """When a route the engine computed for this cell was known: its cutoff, or the later one a deferred cell was completed at."""
+    known_from = max(cutoff or '', row.get('result_available_from') or '') or None
+    return {'result_available_from': known_from, 'result_known_at_observation_cutoff': bool(cutoff) and known_from <= cutoff}
+
+
 def accept_key(company, end, group, part, settings):
     """Accepted-quarter TTMs of one observation; ``part(date, variable)`` returns a quarterly row.
 
@@ -745,7 +751,7 @@ def accept_key(company, end, group, part, settings):
                               'lineage_sha256': p['__lineage_sha256'] if '__lineage_sha256' in p else
                               hashlib.sha256((p.get('calculation_json') or '{}').encode()).hexdigest()}
                           # a quarter only known after its own cutoff says so; the others keep the same text
-                          | ({'result_available_from': p['result_available_from']} if (p.get('result_available_from') or '') > p['knowledge_date'] else {})
+                          | ({'result_available_from': p['result_available_from']} if (p.get('result_available_from') or '') > (p.get('knowledge_date') or '9999') else {})
                           for p in original_parts]}
         if contradicted_parts:
             candidate['contradicted_rows'] = dict(sorted(contradicted_parts.items()))
@@ -820,8 +826,7 @@ def accept_key(company, end, group, part, settings):
                 target['canonical_components'] = sorted(accumulated['origins'])
             if complete:
                 # the engine computed the route at this cell's cutoff, from documents known by then
-                target.update(result_available_from=cutoff, result_known_at_observation_cutoff=bool(cutoff),
-                              accepted_series_source_scopes=sorted({str(target.get('consolidated'))}))
+                target.update(_route_availability(target, cutoff), accepted_series_source_scopes=sorted({str(target.get('consolidated'))}))
             target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | set(alerts) | {PRESENTATION_BREAK})
             target['hypotheses_json'] = json.dumps(json.loads(target.get('hypotheses_json') or '[]') + [{
                 'hypothesis': 'prior_annual_comparable_to_current_year_to_date_across_presentation_break', 'contract_version': settings['version'],
@@ -837,8 +842,7 @@ def accept_key(company, end, group, part, settings):
             if conflict_route.get('origins'):
                 target['canonical_components'] = sorted(conflict_route['origins'])
             if complete:
-                target.update(result_available_from=cutoff, result_known_at_observation_cutoff=bool(cutoff),
-                              accepted_series_source_scopes=sorted({str(target.get('consolidated'))}))
+                target.update(_route_availability(target, cutoff), accepted_series_source_scopes=sorted({str(target.get('consolidated'))}))
             target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | set(alerts) | {CONFLICT_ROUTE})
             target['hypotheses_json'] = json.dumps(json.loads(target.get('hypotheses_json') or '[]') + [{
                 'hypothesis': 'accumulated_route_preferred_over_disagreeing_quarter_sum', 'contract_version': settings['version'],
@@ -859,8 +863,7 @@ def accept_key(company, end, group, part, settings):
             if confirmed.get('origins'):
                 target['canonical_components'] = sorted(confirmed['origins'])
             if complete:
-                target.update(result_available_from=cutoff, result_known_at_observation_cutoff=bool(cutoff),
-                              accepted_series_source_scopes=sorted({str(target.get('consolidated'))}))
+                target.update(_route_availability(target, cutoff), accepted_series_source_scopes=sorted({str(target.get('consolidated'))}))
             target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | set(alerts) | {CONFIRMED_ROUTE})
             target['hypotheses_json'] = json.dumps(json.loads(target.get('hypotheses_json') or '[]') + [{
                 'hypothesis': 'accumulated_route_over_quarter_sums_that_read_row_contradicted_by_own_document', 'contract_version': settings['version'],

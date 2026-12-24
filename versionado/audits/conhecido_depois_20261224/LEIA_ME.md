@@ -14,7 +14,7 @@ O painel da época mostra, em cada demonstrativo, o que se sabia no dia da entre
 | O documento tardio é uma primeira entrega atrasada | 738 | 18 |
 | É uma reapresentação (versão 2 ou posterior) | 1.116 | 42 |
 | A data é de uma versão que os dados abertos não guardam (027650) | 8 | 1 |
-| Sem a marca, por defeito do motor | 26 | 7 |
+| Sem a marca, por defeito do motor | 26 (22 com valor) | 7 (6 com valor) |
 
 O atraso mediano é de 38 dias e o maior, de 829. Uma companhia pode estar em mais de um motivo. O detalhe por demonstrativo, com o documento, está em `demonstrativos.csv`. A coluna `documentos` traz todos os documentos que a companhia entregou naquela data, e não só o que a célula usou.
 
@@ -33,9 +33,11 @@ Na 003190 (Rede Energia), a versão 1 do ITR 3T12 não tem a coluna do período 
 
 ## O defeito das 26 células
 
-`equity_controlling` e as contas derivadas dela saem do patrimônio total por um contrato que não está no modo `accepted_series_complete`. Só esse modo datava o resultado. Sem data, a etapa seguinte assumia a do próprio demonstrativo e a célula dizia que já era conhecida. Lista em `sem_data_no_motor.csv`.
+`equity_controlling` e as contas derivadas dela saem do patrimônio total por um contrato que não está no modo `accepted_series_complete`. Só esse modo datava o resultado. Sem data, a etapa seguinte assumia a do próprio demonstrativo e a célula dizia que já era conhecida. Lista em `sem_data_no_motor.csv`. Das 26, quatro estão vazias no painel e entram só porque a leitura data as derivadas do patrimônio sem olhar se há valor: `equity_noncontrolling_gate_average` da 014311, 023426 e 024848, e `equity_noncontrolling_gate_prior_year_at_current_cutoff` da 027650.
 
-A correção (`inherit_late_availability`, em `marketdata/services/analytical_contract.py`, também usada nos trimestres aceitos) faz o resultado herdar a data do componente mais tardio. Nenhum valor muda, só a data e a marca. Com as linhas reais da 003190, as quatro células de 2012 passam de 21/12/2012 e 30/04/2013 para 21/11/2014. As outras 22 só se confirmam na rodada: contra a rodada anterior, a mudança esperada é de data e marca, nunca de valor.
+A correção (`inherit_late_availability`, em `marketdata/services/analytical_contract.py`, também usada nos trimestres aceitos) faz o resultado herdar a data do componente mais tardio. Nenhum valor muda, só a data e a marca. Com as linhas reais da 003190, as quatro células de 2012 passam de 21/12/2012 e 30/04/2013 para 21/11/2014. As outras 18 com valor só se confirmam na rodada: contra a rodada anterior, a mudança esperada é de data e marca, nunca de valor.
+
+A revisão independente do PR 202 achou mais dois caminhos em que a data tardia se perdia, corrigidos junto: a conta da DRE que muda de rota recebia a data da conta irmã (`profit_identity._switch`), e as três rotas do acumulado gravavam a data do demonstrativo mesmo na célula completada depois (`accepted_quarters`). Na v17, 7 demonstrativos (14 células) têm contas da DRE tardias ao lado de irmãs já conhecidas; quantas mudam de rota, só a rodada diz. A mesma revisão passou o código antigo e o novo por 242.788 células: nenhum valor mudou.
 
 ## Escala da IGB (006815) em 2011
 

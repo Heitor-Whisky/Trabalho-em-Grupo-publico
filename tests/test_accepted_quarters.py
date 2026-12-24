@@ -1021,3 +1021,35 @@ def test_the_ttm_names_the_quarter_left_without_proof_only_when_nothing_else_is_
         return set(r['reasons'])
     assert reasons(m03=causes) == causes | {'missing_or_restricted_component'}
     assert reasons(m03=causes, m06={'account_period_not_available_at_cutoff'}) == {'missing_or_restricted_component'}
+
+
+def _late_route(kind):
+    if kind == 'break':
+        rows, c = _break_fixture({'value': '75', 'reasons': [], 'origins': ['a', 'b', 'c'], 'formula': ACCUMULATED})
+    elif kind == 'conflict':
+        rows, c = _conflict_fixture()
+    else:
+        rows, c = _contradicted_fixture(value=60, selected=QUARTER_SUM, quarter_alone='2023-06-30', verdicts=[['2023-10-01', 'quarter_alone_wrong', 'N']])
+        _quarter_route(rows, origins=('2023-06-30', 'b'))
+    for r in rows:
+        r.update(result_available_from=None, result_known_at_observation_cutoff=None)
+    return rows, c
+
+
+@pytest.mark.parametrize('kind', ['break', 'conflict', 'confirmed'])
+@pytest.mark.parametrize('own, expected, known', [('2024-02-01', '2024-02-01', False), (None, '2023-11-01', True)])
+def test_an_accumulated_route_of_a_cell_completed_later_keeps_the_later_date(kind, own, expected, known):
+    # deferred_knowledge computes the routes at the later cutoff: the observation's own is not when they were known
+    rows, c = _late_route(kind)
+    rows[-3].update(result_available_from=own, result_known_at_observation_cutoff=known if own else None)
+    r = last(apply_contract(pl.DataFrame(rows, infer_schema_length=None), c)[0])
+    assert r['value'] == 75 and r['formula'].startswith('accumulated_route')
+    assert r['result_available_from'] == expected and r['result_known_at_observation_cutoff'] is known
+
+
+def test_a_quarter_without_a_delivery_date_restricts_the_cell_and_does_not_stop_the_contract():
+    rows, c = fixture()
+    for r in rows:
+        r['result_available_from'] = None
+    rows[0].update(knowledge_date=None, result_available_from='2023-03-01')
+    assert last(apply_contract(pl.DataFrame(rows, infer_schema_length=None), c)[0])['value'] is None
