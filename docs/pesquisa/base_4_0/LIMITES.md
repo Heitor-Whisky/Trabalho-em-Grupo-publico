@@ -1,0 +1,44 @@
+# Base 4.0: limites conhecidos
+
+O que a base não sabe, não corrige ou só marca. São os limites já conhecidos em 24/12/2026. A lista final é **pendente**: a auditoria independente e os controles de estresse da base pronta podem acrescentar outros. O que ainda está aberto e deve fechar antes da base está em [PENDENCIAS](../PENDENCIAS_PROXIMA_VERSAO.md), e não aqui.
+
+## Informação na data
+
+- **Correção provada depois do mês.** O valor de mercado é o certo para o mês, mas parte das correções usa documento entregue depois. Filtre por `capitalizacao_prova_posterior` se o estudo só aceita o que se sabia. Contagem na base: pendente.
+- **Painel lido direto.** Algumas células usam uma versão entregue depois do corte, porque a original não está nos dados abertos. Na v17 são 1.862 células de 58 companhias com `result_known_at_observation_cutoff` falso, por essa causa ou por outra. A leitura com `as_of` respeita a data; quem abre o painel direto tem de olhar `result_available_from`. A regra geral ainda não foi decidida ([detalhe](../pendencias/ebitda_divulgado.md)).
+- **Primeiro divulgado.** A base usa a primeira versão que sobrevive à seleção. Revisão posterior não entra; a linha leva `revisao_conhecida_nao_usada`.
+- **Marcas do passado.** `company_rows_main` e `company_rows_common` contam a amostra inteira e só servem para cenário.
+
+## Demonstrações
+
+- **Vazio com causa.** Onde as rotas da DRE discordam e nada desempata, a célula fica vazia. O lucro dos controladores fica vazio em cerca de 520 células do painel ([medição de dezembro](../pendencias/dre_rota_unica.md)). A causa está na linhagem.
+- **Desempate pelo ITR seguinte.** Se o ITR seguinte repete o erro, ele confirma o número errado. O terceiro trimestre não tem ITR seguinte no exercício ([detalhe](../pendencias/dre_acumulado_e_trimestres.md)).
+- **EBITDA divulgado cobre pouco.** A coleta tem 62 exercícios. Fora dela, a divergência entre DVA e DFC continua deixando o EBITDA vazio ([detalhe](../pendencias/ebitda_divulgado.md)).
+- **Risco sacado vazio não é zero.** Muitas companhias só abriram a conta com a regra contábil de 2024. A série não se compara no tempo sem cuidado ([medição](../../../versionado/audits/risco_sacado_20261223/LEIA_ME.md)).
+- **Caixa e dívida que só a nota mostra.** A correção vale onde a nota foi lida. Nas demais, vale a conta do balanço ([medição](../../../versionado/audits/caixa_divida_20261223/LEIA_ME.md)).
+- **IGB (006815) em 2011** mistura escalas na visão da época do painel. A companhia não tem linha na base antes de 2013 ([detalhe](../pendencias/v17_errata_e_antigos.md)).
+- **"Ausente no painel" não é "inexistente na CVM".** O painel começa em 03/2011.
+
+## Valor de mercado
+
+- **Antes de 2020 a quantidade é menos conferida.** Os dados abertos de DFP e ITR não trazem a composição do capital de 2011 a 2019. Ali a prova vem do FRE, das atas e dos saltos entre formações.
+- **Aumentos sem ata.** 324 eventos não estão no quadro do FRE nem têm ata no índice ([lista](../pendencias/quantidade_de_acoes.md)).
+- **Aumento em companhia com mais de uma classe.** 23 linhas ficam vazias, porque o FRE diz só "preferenciais" e não separa PNA de PNB.
+- **Tesouraria sem confirmação.** Uma posição acima de 10% das emitidas espera um documento que a confirme, e a linha fica vazia até lá. Eram 41 linhas de 12 companhias na última prova; recontar na rodada definitiva ([detalhe](../pendencias/capitalizacao_no_pacote.md)).
+- **CTAX11** segue a regra geral de units, embora a composição do FRE erre o preço em 2,5%.
+- **Documentos que só o RAD tem.** Sem eles, a linha fica como está ou vazia, com a causa ([lista única](../pendencias/documentos_so_no_rad.md)).
+
+## Retornos, momento e betas
+
+- **Janelas que ficam no Yahoo.** Onde a série da B3 quebra, a segunda fonte não confirma o retorno. Na medição sobre a v17 são 206, e 127 delas levam `retorno_yahoo_sem_serie_b3`. Contagem na base: pendente.
+- **Janela sem rótulo de segunda fonte.** Na v17, 771 linhas têm `return_cross_check` vazio, e 232 seguiriam assim ([detalhe](../pendencias/estresse_retornos_cadastro.md)). Contagem na base: pendente.
+- **Saída da bolsa por valor que não é certo.** Há saídas pelo teto da oferta (Somos), sem a parcela contingente (IGB) ou pela alternativa em dinheiro. A ressalva está na coluna própria do [registro](../../../versionado/live/deslistagem/LEIA_ME.md).
+- **Onze janelas sem a ponta final** e fora do registro. Sete têm documento e esperam preço; as quatro de 2011 ficam antes do período da base ([detalhe](../pendencias/estresse_retornos_cadastro.md)).
+- **Um pregão fora entre janelas.** A saída é o fechamento da formação seguinte, e a entrada, o pregão depois dela. Quem encadeia retornos perde cerca de um pregão por trimestre.
+- **`return_extreme_review` só marca altas** acima de 100%. Quedas grandes ficam sem marca.
+- **TIET em 2017** não tem beta de 06 a 12/2017.
+- **`ret_capm_pct` e `ret_ff3_pct`** só existem até onde vão os fatores do NEFIN. Data final na base: pendente.
+
+## Cadastro
+
+- **O nome e a situação da tabela de companhias são os de hoje,** em todos os anos. Para a data, use as três colunas do FCA.
