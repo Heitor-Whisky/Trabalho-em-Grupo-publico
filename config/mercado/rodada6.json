@@ -1,0 +1,47 @@
+{
+ "formacao": "C:/motor_execucoes/vivo_rodada5_base/formacao/B/formacao.json",
+ "corte": "2026-11-25",
+ "cotahist": "data/research/cotahist_b3_20270105",
+ "eventos": [
+  "data/research/eventos_b3_20261126",
+  "data/research/eventos_b3_20270105"
+ ],
+ "yahoo": "data/research/precos_yahoo_20270105",
+ "documentados": "versionado/live/eventos_documentados/eventos_documentados.csv",
+ "parcelas": "versionado/live/parcelas_b3/parcelas_iguais.csv",
+ "formula_dia_ex": "reinvest",
+ "series": {
+  "serie_b3_v15_20261024__serie_b3_20261002.parquet": {
+   "bdi": "v1",
+   "alerta": [],
+   "documentados": true
+  },
+  "serie_b3_recuperadas_20261003.parquet": {
+   "bdi": "v1",
+   "alerta": [
+    "58"
+   ],
+   "documentados": false
+  },
+  "serie_b3_v15_20261024__serie_b3_v11_20261004.parquet": {
+   "bdi": "v1",
+   "alerta": [],
+   "documentados": true
+  },
+  "serie_b3_sucessoes_v11_20261004.parquet": {
+   "bdi": "v1",
+   "alerta": [
+    "58"
+   ],
+   "documentados": false
+  },
+  "serie_b3_fictor_v11_20261004/series_b3.parquet": null,
+  "serie_b3_smiles_v11_2_20261005/series_b3.parquet": null,
+  "serie_b3_v15_20261024__serie_b3_v12_20261017.parquet": {
+   "bdi": "v1",
+   "alerta": [],
+   "documentados": true
+  },
+  "serie_b3_v12_1_20261017/series_b3.parquet": null
+ }
+}

@@ -7,9 +7,8 @@ painel, base nem rodada, então pode rodar no contêiner e no PC fora de rodada 
     python scripts/conferir_fase_f.py --pc --sha256           # no PC: também disco livre e sha256 dos insumos de config/insumos.json
     python scripts/conferir_fase_f.py --saida <arquivo.json>  # grava o relatório
 
-O relatório diz, por item, ``ok`` (pronto), ``pendente`` (falta trabalho conhecido, com a causa) ou ``fora`` (não dá para conferir nesta máquina).
-A rodada só começa com todos os itens da etapa em ``ok``; os bloqueios B1 a B10 de config/fase_f/rodada6.json ficam ``pendente`` até alguém fechar
-e trocar o teste aqui.
+O relatório diz, por item, ``ok`` (pronto), ``pendente`` (falta trabalho conhecido, com a causa), ``fora`` (não dá para conferir nesta máquina) ou
+``a_mao`` (o script não tem como saber: PR no GitHub, bloqueio sem teste, campo do dia). Com algum ``pendente`` a saída é 1, e a rodada não começa.
 """
 from __future__ import annotations
 
@@ -32,7 +31,8 @@ LIVE = ROOT / "versionado/live"
 RELEASE_RULES = LIVE / "regras_release"
 DOCUMENTOS = [ROOT / "versionado/insumos/motor/documents_v16.parquet", ROOT / "versionado/insumos/motor/documents_v16_reapresentado.parquet"]
 CAPITALIZACAO_PRE_V15_3 = ROOT / "versionado/audits/capitalizacao_base_inteira_20261208"
-OK, PENDENTE, FORA = "ok", "pendente", "fora"
+OK, PENDENTE, FORA, A_MAO = "ok", "pendente", "fora", "a_mao"
+NAO_LIDOS = {"v17_rodada_motor": "a rodada não lê a pasta da rodada da v17 no motor (conferido em 24/12/2026): pode ter saído do disco"}
 # arquivos de versionado/live que não são regra de contrato nem do motor (registros, provas, catálogos)
 NAO_REGRA = {"causas_controles_estresse.json", "curadoria_decisoes.json", "dicionario_rodada6.json", "politica_controles_provas.json", "versoes_base.json", "versoes_fora.json"}
 
@@ -94,6 +94,8 @@ def insumos_registrados(no_pc: bool, sha: bool) -> dict:
             else:
                 estado = OK if existe else PENDENTE
             linha = {"insumo": chave, "caminho": texto, "estado": estado, "onde": onde}
+            if not existe and chave in NAO_LIDOS:
+                linha |= {"estado": OK, "porque": NAO_LIDOS[chave]}
             if existe and alvo.is_file() and relativo.startswith("versionado/"):
                 linha["rastreado"] = relativo in rastreados
                 if not linha["rastreado"]:
@@ -208,10 +210,41 @@ def capitalizacao_pre_v15_3() -> dict:
     return _item(PENDENTE if falta else OK, "B2: correções anteriores à v15.3 com documento (capitalização da base inteira)", **out)
 
 
+def por_preencher(valor) -> list:
+    """Os campos (sem os comentários) que ainda têm '<...>'."""
+    return [f"{chave}: {texto}" for chave, texto in _caminhos(valor) if "<" in texto and not chave.endswith("descricao")]
+
+
+def mercado_da_rodada(cfg: dict, no_pc: bool) -> dict:
+    """O mercado da rodada tem quatro arquivos que precisam dizer a mesma coleta: a configuração da montagem, a das séries da B3, a declaração dos retornos e a da cadeia."""
+    from marketdata.cadeia_base.retornos import DECLARED_FIELDS, SYMBOLS
+    from marketdata.live import mercado_estendido
+
+    f4, ler = cfg["f4_base"], lambda p: json.loads((ROOT / p).read_text("utf8"))
+    montagem, series, cadeia = mercado_estendido.validate(ler(f4["mercado"])), ler(f4["series"]), ler(f4["cadeia"])
+    declaracao, retornos = ler(cadeia["retornos_novos"]["declaracao"]), cadeia["retornos_novos"]
+    dia = lambda p: p.rstrip("/").rsplit("_", 1)[-1]
+    coletas = {"cotahist": dia(montagem["cotahist"]), "eventos": dia(montagem["eventos"][-1]), "yahoo": dia(montagem["yahoo"]), "cotahist das séries": dia(series["cotahist"]),
+               "eventos das séries": dia(series["eventos"][-1]), "cdi": dia(str(Path(cadeia["mercado_estendido"]["outros"]["risk_free"]).parent.as_posix()))}
+    testes = {
+        "uma_coleta_so": len(set(coletas.values())) == 1,
+        "series_na_formula_decidida": series["formula_dia_ex"] == "canonical",
+        "mesmas_parcelas": series["parcelas"] == retornos["parcelas"] == montagem["parcelas"],
+        "mesmo_registro_de_saidas": series["deslistagem"] == retornos["registro"],
+        "mesmos_eventos_documentados": series["documentados"] == montagem["documentados"],
+        "declaracao_completa": set(declaracao) == {*DECLARED_FIELDS, SYMBOLS},
+        "nada_por_preencher": not por_preencher([montagem, series, declaracao]),
+    }
+    if no_pc:
+        testes["a_formacao_de_partida_existe"] = Path(montagem["formacao"]).is_file()
+    return _item(OK if all(testes.values()) else PENDENTE, "Mercado da rodada: montagem, séries da B3, declaração e cadeia dizem a mesma coleta", coletas=coletas, testes=testes)
+
+
 def cadeia_base_opcoes(cfg: dict = None) -> dict:
     """B3: a cadeia-base sabe ligar a dívida sem arrendamento e a situação do FCA na data, e a configuração da cadeia da rodada6 liga as decisões que o
-    roteiro pede (``f4_base.decisoes_da_base``; revisão do PR 116, A5: a configuração da cadeia é que decide, e ela ainda é escrita no dia) e a capitalização da F2 e os
-    retornos novos (``f4_base.capitalizacao_nova``, ``mercado_estendido``, ``retornos_novos``, ``sinais_b3`` e ``textos_do_dicionario``)."""
+    roteiro pede (``f4_base.decisoes_da_base``; revisão do PR 116, A5: a configuração da cadeia é que decide, e ela ainda é escrita no dia) e
+    todos os outros campos de ``f4_base.campos_que_mudam``. A configuração entra na identidade de cada recibo e não muda depois do preflight: campo com
+    '<...>' por preencher também deixa o item pendente."""
     texto = "\n".join(p.read_text("utf8") for p in sorted((ROOT / "marketdata/cadeia_base").glob("*.py")))
     tem = {"debt_without_leases": "debt_without_leases" in texto, "fca_situation": "fca_situation" in texto}
     f4 = (cfg or {}).get("f4_base") or {}
@@ -224,9 +257,10 @@ def cadeia_base_opcoes(cfg: dict = None) -> dict:
     else:
         escrito = json.loads(caminho.read_text("utf8"))
         gravado = escrito.get("decisoes_da_base")
-        passos = {f"{k}_igual": escrito.get(k) == pedidos.get(k) for k in ("capitalizacao_nova", "mercado_estendido", "retornos_novos", "sinais_b3", "textos_do_dicionario")}
-        cadeia = {"arquivo": f4["cadeia"], "decisoes_da_base": gravado, "esperado": esperado, "igual": gravado == esperado, **passos}
-        estado = OK if gravado == esperado and esperado and all(passos.values()) else PENDENTE
+        passos = {f"{k}_igual": escrito.get(k) == pedidos[k] for k in pedidos if k != "decisoes_da_base"}
+        vazios = por_preencher(escrito)
+        cadeia = {"arquivo": f4["cadeia"], "decisoes_da_base": gravado, "esperado": esperado, "igual": gravado == esperado, "por_preencher": vazios, **passos}
+        estado = OK if gravado == esperado and esperado and all(passos.values()) and not vazios else PENDENTE
     if not all(tem.values()):
         estado = PENDENTE
     return _item(estado, "B3: decisões da base na cadeia-base (arrendamento fora da dívida, situação do FCA) e ligadas na configuração da rodada6", cadeia=cadeia, **tem)
@@ -301,11 +335,13 @@ def conferir(no_pc: bool = False, sha: bool = False, ano_minimo_da_safra: int = 
         "B1_regras_curadas": regras_curadas_em_documento_antigo(ano_minimo_da_safra),
         "B2_capitalizacao_pre_v15_3": capitalizacao_pre_v15_3(),
         "B3_cadeia_base": cadeia_base_opcoes(cfg),
+        "mercado_da_rodada": mercado_da_rodada(cfg, no_pc),
+        "campos_do_dia": _item(A_MAO, "Campos da configuração da fase F que se preenchem no dia", campos=por_preencher({k: v for k, v in cfg.items() if k != "portao"})),
         "dicionario": dicionario(cfg, no_pc),
         "B6_contas_documentais": contas_documentais(cfg, no_pc),
         "disco": disco(cfg["pc"]["disco_livre_minimo_gb"]) if no_pc else _item(FORA, "Disco livre no C:", causa="rode com --pc"),
-        "prs": _item(PENDENTE, "PRs que precisam entrar antes", prs=cfg["portao"]["prs"], causa="conferir no GitHub: este script não consulta a rede"),
-        "bloqueios_sem_teste": _item(PENDENTE, "Bloqueios conferidos à mão no roteiro",
+        "prs": _item(A_MAO, "PRs que precisam entrar antes", prs=cfg["portao"]["prs"], causa="conferir no GitHub: este script não consulta a rede"),
+        "bloqueios_sem_teste": _item(A_MAO, "Bloqueios conferidos à mão no roteiro",
                                      bloqueios=[b for b in cfg["portao"]["bloqueios"] if b["id"] not in ("B1", "B2", "B3", "B6")]),
     }
     return {"config": str(CONFIG.relative_to(ROOT)), "resumo": {k: v["estado"] for k, v in itens.items()}, "itens": itens}
@@ -323,7 +359,7 @@ def main(argv=None) -> int:
     if args.saida:
         Path(args.saida).write_text(texto, encoding="utf8")
     print(json.dumps(relatorio["resumo"], ensure_ascii=False, indent=1))
-    return 0
+    return int(PENDENTE in relatorio["resumo"].values())
 
 
 if __name__ == "__main__":

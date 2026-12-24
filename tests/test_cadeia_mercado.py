@@ -28,7 +28,7 @@ def approved_world(tmp_path_factory):
     root = tmp_path_factory.mktemp("mundo")
     with pytest.MonkeyPatch.context() as m:
         _environment(m, root)
-        mundo.montar(root, capitalizacao=True, retornos=True, corte=CUT)
+        mundo.montar(root, capitalizacao=True, retornos=True, corte=CUT, a_antiga=date(2024, 1, 31))
         mundo.capitalization(root / CAP, CHANGE, against=root / OLD_CAP)
         mundo.b3_series(root / NEW / "precos.parquet", root / RET / "series_b3.parquet", cash={(A, "2024-03-05"): .2})  # provento grande na janela nova
         mundo.exit_registry(root / RET / "registro.csv")
@@ -81,6 +81,15 @@ def test_so_a_janela_aberta_no_corte_ganha_retorno(world):
     assert receipt["datas_da_configuracao"]["market_coverage_end"] == ["2024-02-15", "2024-04-30"]
 
 
+def test_a_formacao_a_do_bloco_8_fica_com_o_mercado_dela(world):
+    """Na cadeia que vem do Bloco 8 só a B lê o mercado que a montagem estende: a A segue com o seu, e o passo não a recusa por isso."""
+    config, receipt = (comum.read_json(world.O / f"mercado/{n}.json") for n in ("configuracao", "formacao"))
+    assert config["A"]["mercado_mantido"] and config["A"]["trocados"] == [] and not config["B"]["mercado_mantido"] and "prices" in config["B"]["trocados"]
+    assert receipt["A"]["painel"]["ok"]
+    old, new = [pl.read_parquet(p / "A/resultado/painel_formacao.parquet") for p in (mercado.origin(world)["formacao"], mercado.folder(world) / "formacao")]
+    assert old.equals(new)
+
+
 def test_o_controle_da_formacao_reprova_o_que_a_janela_aberta_nao_explica(world):
     old, new = panels(world)
     check = lambda frame, b=None: mercado.compare_formation(old, frame, bars(world) if b is None else b)[0]
@@ -95,6 +104,22 @@ def test_o_controle_da_formacao_reprova_o_que_a_janela_aberta_nao_explica(world)
     out = check(new, bars(world).with_columns(pl.col("adjusted_close") * pl.when(pl.col("date") > str(CUT)).then(1.01).otherwise(1.0)))
     assert not out["ok"] and out["retornos_fora_dos_precos"]
     assert not mercado.compare_formation(new, old, bars(world))[0]["ok"]  # um retorno não pode sumir
+
+
+def test_o_nefin_novo_preenche_so_o_ajuste_a_risco_da_janela_que_o_esperava(world):
+    old, new = panels(world)
+    day = lambda d: pl.col("formation_date").cast(pl.String) == d
+    closed = day("2023-06-30")
+    waiting = old.with_columns(pl.when(closed).then(pl.lit("nefin_sem_cobertura")).otherwise(pl.col("factor_status_3m")).alias("factor_status_3m"),
+                               pl.when(closed).then(None).otherwise(pl.col("ret_ff3_3m")).alias("ret_ff3_3m"))
+    done = new.with_columns(pl.when(closed).then(pl.lit("ok")).otherwise(pl.col("factor_status_3m")).alias("factor_status_3m"),
+                            pl.when(closed).then(0.01).otherwise(pl.col("ret_ff3_3m")).alias("ret_ff3_3m"))
+    out = mercado.compare_formation(waiting, done, bars(world))[0]
+    assert out["ok"] and out["janelas_que_ganham_fatores"] == old.filter(closed).height
+    out = mercado.compare_formation(waiting, done.with_columns(pl.when(closed).then(0.5).otherwise(pl.col("beta_capm")).alias("beta_capm")), bars(world))[0]
+    assert not out["ok"] and list(out["fora"]) == ["beta_capm"]
+    out = mercado.compare_formation(old, done, bars(world))[0]
+    assert not out["ok"] and "ret_ff3_3m" in out["fora"]  # sem a causa, o ajuste a risco não muda
 
 
 def test_o_controle_da_base_aprova_e_reprova(world):
@@ -124,6 +149,26 @@ def test_a_montagem_que_nao_partiu_do_arquivo_da_formacao_ou_mudou_uma_barra_par
         mercado.swapped_inputs(c, cfg, recorded, manifest | {"fontes": {}}, swaps)
     with pytest.raises(SystemExit, match="antes do último pregão"):
         mercado.swapped_inputs(c, cfg, recorded, manifest | {"fim": "2025-01-31"}, swaps)
+    raw = c.raw["mercado_estendido"]
+    last = str(pl.read_csv(mercado.ligada(c)["outros"]["market_factors"])["Date"].max())[:10]
+    short = tmp_path / "nefin_curto.csv"  # o NEFIN publica com atraso: o arquivo que a formação leu, com um dia a mais, termina antes da montagem
+    read, longer = (pl.read_csv(p, infer_schema_length=0) for p in (cfg["inputs"]["market_factors"], mercado.ligada(c)["outros"]["market_factors"]))
+    longer.head(read.height + 1).write_csv(short)
+    day = longer["Date"][read.height][:10]
+    assert read["Date"].max()[:10] < day < manifest["fim"] <= last
+    declare = lambda **more: setattr(c, "raw", c.raw | {"mercado_estendido": raw | {"outros": raw["outros"] | {"market_factors": short.as_posix()}} | more})
+    declare()
+    with pytest.raises(SystemExit, match="fatores_ate"):
+        mercado.swapped_inputs(c, cfg, recorded, manifest, swaps)
+    declare(fatores_ate="2020-01-01")
+    with pytest.raises(SystemExit, match="declara 2020-01-01"):
+        mercado.swapped_inputs(c, cfg, recorded, manifest, swaps)
+    declare(fatores_ate=day)
+    assert mercado.swapped_inputs(c, cfg, recorded, manifest, swaps)["market_factors"].endswith("nefin_curto.csv")
+    c.raw = c.raw | {"mercado_estendido": raw | {"fatores_ate": last}}
+    with pytest.raises(SystemExit, match="declara"):  # a declaração que não vale mais também para
+        mercado.swapped_inputs(c, cfg, recorded, manifest, swaps)
+    c.raw = c.raw | {"mercado_estendido": raw}
     with pytest.raises(SystemExit, match="séries de sinal"):
         mercado.swapped_inputs(c, cfg, recorded, manifest, swaps | {"signal_reference_series": ["x"]})
     changed = pl.read_parquet(cfg["inputs"]["prices"])

@@ -105,6 +105,19 @@ def test_winsorizacao_e_divida_recalculadas_e_limites_so_onde_a_populacao_mudou(
     assert not out["ok"] and out["fora_do_painel"] == 1
 
 
+def test_a_divida_da_celula_com_correcao_documentada_se_confere_contra_a_correcao():
+    panel = pl.DataFrame({"company_id": ["A", "B"], "reference_date": ["2019-12-31"] * 2, "gross_debt_without_leases": [8.0, 0.0], "assets": [100.0, 100.0]})
+    fix = lambda **k: pl.DataFrame([{"company_id": "B", "reference_date": "2019-12-31", "variable": "gross_debt_without_leases", "action": "documented_value", "new_value": "20.0"} | k])
+    frame = _side([8.0, 20.0])["base_principal"]
+    assert decisoes.debt_value_check(frame, panel)["fora_do_painel"] == 1
+    assert decisoes.debt_value_check(frame, decisoes.corrected_panel(panel, fix()))["ok"]
+    # a correção não cobre outro valor, outra data nem coluna que o painel conferido não tem
+    for other in (fix(new_value="21.0"), fix(reference_date="2020-12-31"), fix(variable="net_debt"), fix(action="na", new_value=None)):
+        assert decisoes.debt_value_check(frame, decisoes.corrected_panel(panel, other))["fora_do_painel"] == 1
+    with pytest.raises(SystemExit, match="repetida"):
+        decisoes.corrected_panel(panel, pl.concat([fix(), fix()]))
+
+
 def test_gretl_sensibilidade_filtros_e_manifest():
     a = _side([10.0, 20.0], new=False)
     b = _side([8.0, 20.0], limits=(0.0, 40.0))
