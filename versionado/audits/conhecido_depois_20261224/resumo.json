@@ -1,0 +1,60 @@
+{
+ "celulas_marcadas": 1862,
+ "companhias": 58,
+ "motivos": {
+  "primeira entrega tardia": {
+   "celulas": 738,
+   "companhias": 18
+  },
+  "reapresentacao": {
+   "celulas": 1116,
+   "companhias": 42
+  },
+  "versao fora dos dados abertos": {
+   "celulas": 8,
+   "companhias": 1
+  }
+ },
+ "celulas_sem_data_no_motor": 26,
+ "celulas_em_linhas_da_base": 221,
+ "ja_publicas_na_formacao": 96,
+ "ainda_nao_publicas_na_formacao": 125,
+ "regressores_com_data_tardia": {
+  "roa_pct": [
+   {
+    "company_id": "BR_CVM_019836",
+    "reference_date": "2024-03-31",
+    "usada": true
+   }
+  ],
+  "cfo_assets_pct": [
+   {
+    "company_id": "BR_CVM_019836",
+    "reference_date": "2024-03-31",
+    "usada": true
+   },
+   {
+    "company_id": "BR_CVM_020036",
+    "reference_date": "2022-12-31",
+    "usada": false
+   },
+   {
+    "company_id": "BR_CVM_020036",
+    "reference_date": "2023-03-31",
+    "usada": true
+   },
+   {
+    "company_id": "BR_CVM_022799",
+    "reference_date": "2021-12-31",
+    "usada": true
+   }
+  ],
+  "asset_turnover": [
+   {
+    "company_id": "BR_CVM_019836",
+    "reference_date": "2024-03-31",
+    "usada": true
+   }
+  ]
+ }
+}

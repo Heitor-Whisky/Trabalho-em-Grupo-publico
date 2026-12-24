@@ -13,7 +13,7 @@ Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). Revisto em 24/
 | CTAX11 | A composição do FRE (1 ON + 4 PN) reprova no preço em 2,5%, e o desvio muda de sinal em 2015 | Curadoria; vale a regra geral até lá |
 | Leituras que sobraram da triagem A4: BR Properties ITR 2T17, Brookfield ITR 3T12, Movida FRE 05/2020 e Suzano FRE 05/2026 | Suspeita de escala. Grendene, T4F e TAM já foram ao registro (T1) | Conferir na saída final da FF3 2.25, no computador |
 | Data do ato atrasada no quadro 17.1 | Na Lupatech e na Bombril, a data era a da reforma do estatuto, e não a da homologação. Nas outras propostas da E6, o atraso só cortaria meses | Limite, não medido |
-| 215 células da 003190 com hipótese de versão posterior | A base só usa a célula depois de `result_available_from`; falta a rastreabilidade no painel | Ver [v17_errata_e_antigos.md](v17_errata_e_antigos.md) |
+| 215 células da 003190 com hipótese de versão posterior | A base só usa a célula depois de `result_available_from`; falta a rastreabilidade no painel | Ver [ebitda_divulgado.md](ebitda_divulgado.md) |
 
 ### Decisões do pesquisador que valem
 

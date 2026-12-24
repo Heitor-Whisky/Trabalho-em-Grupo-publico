@@ -147,6 +147,19 @@ def _complete_series_row(r, series_settings, digest):
         if r.get('result_available_from') and r.get('knowledge_date') else None)
 
 
+def inherit_late_availability(result, operands):
+    """Outside the complete series mode, date a result by an operand only known after the observation's cutoff.
+
+    That mode dates every result. The v17 integration contract is not in it, so its derived cells (equity_controlling, from
+    equity_total) left without a date, and the next contract read the missing date as the observation's own: 26 cells of the v17 say
+    they were known before their operand was filed. Only a late operand writes here, and a date never moves earlier: with every operand
+    known at the cutoff, the result is the same as before."""
+    cutoff = result.get('knowledge_date')
+    dates = [r.get('result_available_from') for r in [*operands, result] if r.get('result_available_from')]
+    if result.get('value') is not None and cutoff and dates and max(dates) > cutoff:
+        result.update(result_available_from=max(dates), result_known_at_observation_cutoff=False)
+
+
 def _recipes_for_key(key, group, changed, contract, complete_series, original_text=None, predecessors=None, flows=frozenset()):
     """Apply every recipe to one observation's rows; return its change records.
 
@@ -244,6 +257,8 @@ def _recipes_for_key(key, group, changed, contract, complete_series, original_te
             result['result_known_at_observation_cutoff'] = available <= result['knowledge_date'] if available and result.get('knowledge_date') else None
             result['accepted_series_source_scopes'] = sorted({s for r in components for s in
                 (r.get('accepted_series_source_scopes') or [str(r.get('consolidated'))])})
+        else:
+            inherit_late_availability(result, components)
         # Evidence follows the operands actually used; the discarded ratio
         # remains an alternative, not an input to the new result.
         fields = ['variable','value','value_decimal','formula','canonical_components','component_documents','evidence_class']

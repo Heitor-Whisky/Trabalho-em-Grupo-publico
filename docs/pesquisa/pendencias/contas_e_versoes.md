@@ -10,7 +10,6 @@ Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). Revisto em 24/
 | --- | --- |
 | Conferir a obra de concessão na rodada: quantas das 408 células o motor soma, as da 015539 de 2019-03 a 2019-09 (acréscimos esperados de 933,0, 2.029,7 e 3.073,8 milhões), quantas param por leitura de documentos diferentes, e a marca nas células preenchidas pelos trimestres aceitos | Fase F, computador |
 | Rodar os geradores das regras do comparativo zerado e do copiado com a safra nova (`scripts/gerar_regras_comparativo.py`) e contar por classe as marcas `MECHANICAL_ZERO_WINDOW_` novas | Fase F, computador (B5) |
-| ITR 2T11 da 006815 (IGB): o arquivo diz unidade, com os números em milhares, e o ativo salta de R$ 128,5 para 804 milhões no trimestre seguinte | Conferir no documento; só o painel usa. Está em [v17_errata_e_antigos.md](v17_errata_e_antigos.md) |
 | O zero desmentido que deixa de disparar a regra da companhia-veículo não deixa marca na célula | Menor, sem efeito em valor. Fica para depois da Base 4.0, porque o módulo está no fecho de imports da rodada |
 | "Ausente no painel" não é "inexistente na CVM": o painel começa em 2011-03 | Limite. O balanço da janela cobre quando existe |
 

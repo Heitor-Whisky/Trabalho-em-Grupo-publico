@@ -201,3 +201,16 @@ def test_the_registered_rule_is_valid_and_follows_the_decisions():
     rule = dr.validate(json.loads((Path(__file__).parents[1] / update.DRE_ROUTE).read_text('utf8')))
     assert rule['routes'] == ['R', 'Q', 'A', 'S'] and rule['followers']['net_income_owners_ttm'] == 'net_income_total_ttm'
     assert update.DRE_ROUTE in update.CONTRACT_RULES
+
+
+@pytest.mark.parametrize('own, expected, known', [('2024-08-20', '2024-08-20', False), ('2024-05-15', '2024-05-15', True), (None, '2024-05-15', True)])
+def test_an_account_that_changes_route_keeps_its_own_late_date(own, expected, known):
+    # its routes were computed at the later cutoff that completed the cell: the donor's date does not cover them
+    group = _line()
+    for r in group.values():
+        r.update(knowledge_date='2024-05-15', result_available_from='2024-05-15', result_known_at_observation_cutoff=True)
+    group['income_tax_ttm'].update(result_available_from=own, result_known_at_observation_cutoff=known)
+    dr.apply('C', END, group, RULE, 'v')
+    tax = group['income_tax_ttm']
+    assert tax['value'] == -45.0 and tax['formula'] == pi.ROUTE_NAMES['Q']
+    assert tax['result_available_from'] == expected and tax['result_known_at_observation_cutoff'] is known
