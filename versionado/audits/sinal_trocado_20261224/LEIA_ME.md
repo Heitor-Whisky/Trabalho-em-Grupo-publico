@@ -104,6 +104,19 @@ Outras oito correções do catálogo também têm prova posterior à entrega. S�
 - **Versão que não está nos dados abertos.** A busca não a lê. A versão 1 da DFP 2025 da Blau (155446) foi vista nas tabelas da v17, porque a versão 2 tinha o erro. Nos casos da soma das partes, as outras versões dos mesmos períodos que a v17 tem (Bardella 151335; Viver 155865 e 155982) já trazem a conta certa. A versão 1 do ITR 06/2026 da Rossi não está nem na v17 nem na safra de 07/12/2026.
 - **Erro sem rastro:** se a companhia nunca corrigiu, e o fluxo de caixa começa por um número que também não bate com o dobro de uma linha, a busca não o vê.
 
+## O que muda no motor
+
+Em 24/12/2026, na nuvem, o motor rodou com e sem as regras nas doze companhias, nas duas visões (a Ybyrá, antes de entrarem as versões 1 e 2 do ITR 03/2025 e a do ITR 09/2025).
+
+| Visão | Células | Mudam |
+| --- | ---: | ---: |
+| Da época | 114.240 | 568 |
+| Reapresentada | 121.920 | 504 |
+
+São 201 células que ganham valor e 25 que o perdem, todas em `motor_perdidas.csv`, com a causa: 18 razões que não se calculam com lucro negativo (Padtec, São Carlos e Guararapes), 6 da Mahle (a parte dos controladores, dividida sobre o lucro errado, e um `roic_proxy`) e 1 da BrasilAgro, que estava errada. A revisão independente refez pelos dados abertos os 112 valores novos de doze meses, e todos batem.
+
+**Uma célula fica errada até a correção seguinte:** BrasilAgro 03/2022, `net_income_owners_ttm`, com 806.635 em vez de 616.872. A companhia lançou o lucro dos controladores na linha dos minoritários; é o bloqueio B12 de `config/fase_f/rodada6.json`.
+
 ## Conferir
 
 ```
