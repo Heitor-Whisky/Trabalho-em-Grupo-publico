@@ -31,16 +31,41 @@ São dois dicionários, e nenhum se escreve à mão: o do painel e o da base sae
 
 ## O que fica pendente até a base sair
 
-| O que | De onde sai |
-| --- | --- |
-| Linhas e companhias da amostra principal e de cada conjunto (`complete_*`) | `dicionario`, `sensibilidade` e manifesto da base; na 3.0 são 11.704 linhas e 353 companhias |
-| Último pregão, fim do CDI e dos fatores do NEFIN (usado em `ret_capm_pct` e `ret_ff3_pct`) | Montagem do mercado estendido |
-| Quantas linhas leva cada marca | Base pronta, `marcas.csv` |
-| Quantas janelas ficam no Yahoo, na B3 e no documento, e quantas sem segunda fonte | `entry_price_source_3m` e `return_cross_check` |
-| Quantas células do painel cada regra mudou contra a 3.0 | `atualizar atribuir rodada6` |
-| Quantos valores de mercado mudaram, e por quê | `diferencas_vigente.csv` da capitalização |
-| Células preenchidas pelo EBITDA divulgado e pela obra de concessão | `ebitda_ttm__source` e `capex_ttm__concession_works` |
-| Efeito nas hipóteses do estudo | Nova estimação, se houver |
-| Parecer da auditoria independente | [auditoria_base40_20261224](../../../versionado/audits/auditoria_base40_20261224/LEIA_ME.md) |
+| O que | Número na Base 4.0 | De onde sai |
+| --- | --- | --- |
+| Linhas e companhias da amostra principal | <!--n:linhas-->pendente<!--/n--> linhas e <!--n:companhias-->pendente<!--/n--> companhias (na 3.0, 11.704 e 353) | Base |
+| Conjuntos básico, ampliado, opcional, mercado e mercado anterior | <!--n:conjunto_basico-->pendente<!--/n-->, <!--n:conjunto_ampliado-->pendente<!--/n-->, <!--n:conjunto_opcional-->pendente<!--/n-->, <!--n:conjunto_mercado-->pendente<!--/n--> e <!--n:conjunto_mercado_anterior-->pendente<!--/n--> linhas (na 3.0, 11.704, 11.434, 11.366, 9.458 e 9.460) | Base |
+| Último pregão do mercado | <!--n:ultimo_pregao-->pendente<!--/n--> | Mercado estendido |
+| Fim da última janela, do CDI e dos fatores do NEFIN nas janelas da base | <!--n:ultima_saida-->pendente<!--/n-->, <!--n:cdi_ate-->pendente<!--/n--> e <!--n:fatores_ate-->pendente<!--/n--> | Base |
+| Janelas no Yahoo, na B3 e em outra fonte (documento, sucessão ou saída da bolsa) | <!--n:janelas_yahoo-->pendente<!--/n-->, <!--n:janelas_b3-->pendente<!--/n--> e <!--n:janelas_documento-->pendente<!--/n--> (na 3.0, 9.364, 2.222 e 118) | Base |
+| Janelas sem rótulo de segunda fonte | <!--n:janelas_sem_rotulo-->pendente<!--/n--> | Base |
+| Valores de mercado que mudaram contra a 3.0 | <!--n:valores_de_mercado-->pendente<!--/n--> linhas, <!--n:valores_de_mercado_5-->pendente<!--/n--> delas em mais de 5% | Comparação das duas bases |
+| Desses, os que a lista da capitalização não explica | <!--n:valores_de_mercado_sem_motivo-->pendente<!--/n--> | `diferencas_vigente.csv` da capitalização |
+| Células do painel que mudaram contra a 3.0 | <!--n:celulas_pit-->pendente<!--/n--> na visão da época e <!--n:celulas_restated-->pendente<!--/n--> na reapresentada; <!--n:celulas_sem_causa-->pendente<!--/n--> sem causa | `atualizar atribuir rodada6` |
+| EBITDA de doze meses que vale o divulgado | <!--n:ebitda_divulgado-->pendente<!--/n--> linhas do painel | `ebitda_ttm__source` |
+| Capex de doze meses com obra de concessão | <!--n:capex_com_obra-->pendente<!--/n--> linhas do painel | `capex_ttm__concession_works` |
+| Balanços com risco sacado em coluna própria | <!--n:risco_sacado-->pendente<!--/n--> linhas do painel | `supplier_finance_short` e `supplier_finance_long` |
+| Efeito nas hipóteses do estudo | pendente, à mão | Nova estimação, se houver |
+| Parecer da auditoria independente | pendente, à mão | [auditoria_base40_20261224](../../../versionado/audits/auditoria_base40_20261224/LEIA_ME.md) |
 
-Quando a base sair, este arquivo recebe os números, os três documentos passam de "deve" a "é", e o texto de [ln_me](REGRAS.md#valor-de-mercado) e dos fatores ganha a data final de cada fonte.
+### Como preencher
+
+[documentar_base.py](../../../scripts/documentar_base.py) mede os números, escreve cada um no lugar marcado destes documentos e gera `RESUMO_CONTRA_A_3_0.md`: linhas e companhias que entraram e saíram, valores por variável, valor de mercado por motivo, marcas e células do painel por regra.
+
+```powershell
+python -m marketdata conferir --esperar scripts/documentar_base.py --nova data/live/bases/viva_20270104_rodada6 --anterior data/live/bases/viva_20261125_rodada5 --auditadas `
+    --atribuicao C:/motor_execucoes/vivo_rodada6/atribuicao_rodada5 --capitalizacao C:/motor_execucoes/capitalizacao_rodada6 `
+    --mercado C:/motor_execucoes/mercado_rodada6 --painel <release>/painel_fundamentos.parquet --saida C:/motor_execucoes/documentacao_rodada6
+```
+
+Sem `--gravar`, os documentos preenchidos ficam na pasta de saída, para leitura. Com ele, vão para esta pasta, e só se a base for mesmo a 4.0. O número sem insumo volta a ser `pendente`, com o que faltou em `numeros.json`.
+
+**O que foi provado em 24/12/2026.** Com a Base 3.0 contra a v17, os dados reais que existem: as contagens da tabela batem com os dois manifestos, as 73 linhas que saíram e os 167 valores de mercado que mudaram são os da [errata da v17](../../../versionado/audits/errata_v17_20261224/LEIA_ME.md), e nas outras variáveis só faltam 13 diferenças menores que uma parte em um milhão, que a comparação não conta.
+
+**O que não foi provado**, porque só a rodada6 gera, e tem só teste sintético: as células por regra, o motivo dos valores de mercado, as colunas novas da base e do painel, o último pregão e os motivos das linhas que saem.
+
+### À mão, quando a base sair
+
+- Tirar o aviso de rascunho do começo e pôr a situação da 4.0 na tabela das versões.
+- Trocar "deve" por "é" nos três documentos e ligar o resumo neste índice.
+- Rever o que [MUDANCAS.md](MUDANCAS.md) mediu na v17 contra o número da base.
