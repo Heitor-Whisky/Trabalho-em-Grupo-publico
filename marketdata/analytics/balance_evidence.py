@@ -15,7 +15,7 @@
   ``{company_id, start, end, name, source}``, com o nome da conta (expressão regular) e o período que a leitura cobre. ``amounts`` ({prazo: valor}) é para a
   conta que mistura naturezas: entra só o valor que a nota separa naquela data, e só quando uma única conta do prazo tem aquele nome.
 - ``supplier_finance``: o risco sacado (o banco paga o fornecedor e a companhia paga o banco) fica fora da dívida, em ``supplier_finance_short`` e ``_long``: a
-  soma das contas do passivo com esse nome, em fornecedores ou em outras obrigações. Sem conta com esse nome o valor é ausente, e não zero; a conta
+  soma das contas do passivo com esse nome, em fornecedores ou em outras obrigações (``supplier_words``: nomes comuns demais, que só valem em fornecedores). Sem conta com esse nome o valor é ausente, e não zero; a conta
   que só aparece zerada também fica ausente, com causa própria, porque o zero às vezes convive com outra conta que mistura fornecedores e risco sacado.
 
 Tudo sai do documento e da data que deram a célula: nada posterior entra. Medição: versionado/audits/caixa_divida_20261223.
@@ -145,6 +145,11 @@ def name_matches(name, policy):
     return any(re.search(w, name) for w in policy["words"]) and not any(re.search(w, name) for w in policy.get("exclude_words") or [])
 
 
+def is_supplier_finance(code, name, policy):
+    """Whether the line is supplier finance: by ``words`` in any account, or by ``supplier_words``, names too common elsewhere, only among the suppliers (2.01.02)."""
+    return name_matches(name, policy) or (code.startswith("2.01.02.") and name_matches(name, {**policy, "words": policy.get("supplier_words") or []}))
+
+
 def _outermost(rows):
     """The rows without those below another of them: the detail is part of the line above."""
     return [r for r in rows if not any(r["account_code"].startswith(o["account_code"] + ".") for o in rows)]
@@ -215,7 +220,7 @@ def supplier_finance(engine, cell, code, policy):
     lines = document_lines(engine, cell, ("BPP",), code[:4])
     if not lines:
         return unavailable("supplier_finance_document_unresolved", [cell])
-    named = [r for c, r in sorted(lines.items()) if not c.startswith(code) and name_matches(r["account_name"], policy)]
+    named = [r for c, r in sorted(lines.items()) if not c.startswith(code) and is_supplier_finance(c, r["account_name"], policy)]
     rows = _outermost([r for r in named if r["analytic_value"] > 0])
     if not rows:
         return unavailable("supplier_finance_shown_as_zero" if named else "supplier_finance_not_shown_in_balance", [cell])
