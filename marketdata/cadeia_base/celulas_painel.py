@@ -31,6 +31,14 @@ def day(frame: pl.DataFrame) -> pl.DataFrame:
     return frame.with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
 
 
+def new_column_rule(column: str, rules: list):
+    """A regra que cria a coluna nova, ou None. A regra com marcas só responde pelo nome exato: algumas têm ``colunas`` ["*"], limitado pelas marcas de cada
+    célula, e uma coluna nova não tem célula antiga em que ler a marca (revisão do PR 203, A1). A regra sem marcas responde como sempre."""
+    name = rule_files.base_name(column)
+    exact = next((r["id"] for r in rules if rule_files.marked(r) and name in r["colunas"]), None)
+    return exact or rule_files.rule_of(column, rules, "colunas")
+
+
 def main(c):
     approved_preflight(c)
     old, new = day(pl.read_parquet(c.OLD_PANEL)), day(pl.read_parquet(c.PANEL))
@@ -80,7 +88,7 @@ def main(c):
     receipt = read_json(c.RECEIPT)
     rules = rule_files.load([Path(r["arquivo"]) for r in receipt.get("regras") or []], c.ROOT)
     dictionary = set(pl.read_parquet(c.DICTIONARY, columns=["variable"])["variable"].to_list())
-    result["colunas_novas_com_regra"] = {col: rule_files.rule_of(col, rules, "colunas") for col in result["colunas_novas"]}
+    result["colunas_novas_com_regra"] = {col: new_column_rule(col, rules) for col in result["colunas_novas"]}
     result["colunas_novas_no_dicionario"] = {col: col in dictionary for col in result["colunas_novas"]}
     if result["colunas_retiradas"] or not all(result["colunas_novas_com_regra"].values()) or not all(result["colunas_novas_no_dicionario"].values()):
         result["tudo_ok"] = False

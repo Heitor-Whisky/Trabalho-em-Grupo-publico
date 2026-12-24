@@ -386,6 +386,16 @@ def test_build_carries_the_previous_queue_and_writes_the_curation_receipt(tmp_pa
     assert json.loads((staging / "release.json").read_text("utf8"))["files"]["curation"] == str(staging / "curadoria_pendente.parquet")
 
 
+def test_build_hands_the_new_texts_of_the_dictionary_to_the_delivery_and_records_the_file(tmp_path, monkeypatch):
+    root = _build_fixture(tmp_path, monkeypatch)
+    (root / "textos.json").write_text(json.dumps({"painel": {"substitui": {"cash": {"definition": "pela DFC"}}}}), encoding="utf8")
+    receipt = release.build("r2", root=root, texts=Path("textos.json"))
+    assert receipt["textos_do_dicionario"]["variaveis"] == ["cash"] and len(receipt["textos_do_dicionario"]["sha256"]) == 64
+    config = json.loads((update.Run(receipt["rodada"], root).work / "publicacao/release_panel.json").read_text("utf8"))
+    assert config["dictionary_texts"] == {"cash": {"definition": "pela DFC"}}
+    assert "textos_do_dicionario" not in release.build("r2", root=root)
+
+
 def test_build_dates_cells_by_a_replaced_version_the_pit_lineage_cites_and_lists_it_in_the_receipt(tmp_path, monkeypatch):
     root = _build_fixture(tmp_path, monkeypatch)
     replaced = [{"chave": "A|DFP|2025-12-31|1|v1", "entrega": "2026-04-04", "substituta": "A|DFP|2025-12-31|2|v2"}]

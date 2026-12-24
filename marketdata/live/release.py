@@ -56,7 +56,7 @@ from typing import Optional
 import polars as pl
 
 from marketdata.fundamentals.release import ANCHOR, ANCHORS, LIVE_CATALOG, RELEASE_FILE, open_release, project_root
-from marketdata.live import incremental, ingest, rules as rule_files, tables, update, versao, versions
+from marketdata.live import dictionary_texts, incremental, ingest, rules as rule_files, tables, update, versao, versions
 from marketdata.live.symbols import MARKET, read_market
 from marketdata.utils.files import atomic_write_bytes, compute_file_sha256
 from marketdata.utils.insumos import insumo
@@ -179,6 +179,7 @@ def release_config(label: str, run: update.Run, previous: dict, staging: Path, g
     pit = json.loads(run.config("run_pit").read_text("utf8"))
     previous_panel = pl.read_parquet(previous["entrega"] / "painel_fundamentos.parquet", columns=["company_id"])
     current_accounts = next(stage["accounts"] for stage in pit["stages"] if stage["name"] == "current")
+    cfg.pop("dictionary_texts", None)
     cfg.pop("dictionary_supplement", None)  # its rows are in the v17 dictionary, which the previous release carries
     cfg.update({
         "release": label,
@@ -303,9 +304,11 @@ def _slim_lineage(source: Path, target: Path, documents: Optional[Path] = None, 
     return replaced
 
 
-def build(label: str, after: str = "latest", root: Optional[Path] = None, rules: Optional[list] = None) -> dict:
-    """The release in the staging folder, with release.json for the reader, before any check. Returns the receipt. ``rules`` are rule files (marketdata/live/rules.py)."""
+def build(label: str, after: str = "latest", root: Optional[Path] = None, rules: Optional[list] = None, texts: Optional[Path] = None) -> dict:
+    """The release in the staging folder, with release.json for the reader, before any check. Returns the receipt. ``rules`` are rule files (marketdata/live/rules.py);
+    ``texts`` the file of the dictionary's new texts (marketdata/live/dictionary_texts.py, block ``painel``)."""
     root = Path(root or project_root())
+    new_texts = dictionary_texts.read(root / texts, "painel")["substitui"] if texts else {}
     rules = rule_files.load(rules, root)
     if label in RESERVED or label in ANCHORS:
         raise PublishError(f"rótulo reservado: {label}")
@@ -360,6 +363,8 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
         if supplement is not None:
             cfg["dictionary_supplement"] = os.path.relpath(supplement, work).replace("\\", "/")
         cfg["guide"]["orientacao"] += f" Mudança de regra para todas as companhias: {rule_files.cause(rules)}; veja regras em release.json."
+    if new_texts:
+        cfg["dictionary_texts"] = new_texts
     (work / "release_panel.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf8")
     counts = wide.group_by("company_id").agg(pl.len().cast(pl.UInt32).alias("observations"))  # the previous sheet counts the previous panel's rows
     company_sheet(pl.read_parquet(previous["empresas"]), counts, pl.read_parquet(root / ingest.REFERENCE)).write_parquet(staging / f"empresas_{label}.parquet")
@@ -422,6 +427,8 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
                "chaves_novas": new_keys.height, "linhas": manifest["rows"], "companhias": manifest["companies"],
                "curadoria_pendente": queue.height, "curadoria": carried, "curadoria_decisoes": decisions_receipt(root, decisions), "companhias_propostas": proposed, "celulas_conhecidas_depois": known.height, "celulas_com_valor": cells.height,
                "arquivos": files, "mercado": previous["mercado"], "mercado_de": previous["mercado_de"]}
+    if new_texts:
+        receipt["textos_do_dicionario"] = {"arquivo": Path(texts).as_posix(), "sha256": compute_file_sha256(root / texts), "variaveis": sorted(new_texts)}
     receipt["versao"] = release_version(root, previous["nome"], "painel", versao.panel_method(run.work, root), [r["id"] for r in rule_receipt or []])
     _write_release_file(staging, receipt, absolute=True)
     return receipt
@@ -531,10 +538,11 @@ def register(label: str, root: Path) -> None:
     atomic_write_bytes(catalog_path, json.dumps(catalog, ensure_ascii=False, indent=1).encode("utf8"))
 
 
-def publish(label: str, after: str = "latest", root: Optional[Path] = None, only_build: bool = False, rules: Optional[list] = None) -> dict:
+def publish(label: str, after: str = "latest", root: Optional[Path] = None, only_build: bool = False, rules: Optional[list] = None,
+            texts: Optional[Path] = None) -> dict:
     """build, check, copy to data/live and register. only_build stops after the checks, with nothing outside the run folder: this is how a release is tried."""
     root = Path(root or project_root())
-    receipt = build(label, after, root, rules)
+    receipt = build(label, after, root, rules, texts)
     return _check_and_register(label, receipt, update.Run(label, root).work / "publicacao" / "release", root, only_build)
 
 

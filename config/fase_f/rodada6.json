@@ -164,7 +164,7 @@
   ],
   "_preparos": "O juiz e o dicionário só entram no preparo completo (o --safra herda as configurações da rodada anterior e recusa --dicionario e --juiz-ebitda); o --versao1 recusa --safra e --dicionario. Por isso são três preparos em cadeia e uma rodada só, inteira. A prova do preparo completo (B1, C3 da revisão do PR 115) está feita.",
   "rodar": "atualizar rodar rodada6 --destacado",
-  "publicar": "atualizar publicar rodada6 --anterior rodada5 --regra <cada arquivo de regras_release novo desde a rodada5>",
+  "publicar": "atualizar publicar rodada6 --anterior rodada5 --regra <cada arquivo de regras_release novo desde a rodada5> --textos versionado/live/dicionario_base/textos_base_4_0.json",
   "regras_release_novas": [
    "versionado/live/regras_release/veiculo_20261213b.json",
    "versionado/live/regras_release/conflito_rotas_desempate_20261213.json",
@@ -209,7 +209,8 @@
    "retornos_novos": {"registro": "versionado/live/deslistagem/registro_deslistagem.csv", "series_b3": ["<séries da B3 com cash_formula canonical, com as ações recebidas nas saídas da bolsa>"], "declaracao": "config/cadeia_base/rodada6_retornos_declaracao.json",
      "parcelas": "versionado/live/parcelas_b3/parcelas_iguais.csv", "direitos": "versionado/live/direitos_subscricao/direitos_subscricao.csv"},
    "sinais_b3": true,
-   "decisoes_da_base": {"debt_without_leases": true, "fca_situation": true}
+   "decisoes_da_base": {"debt_without_leases": true, "fca_situation": true},
+   "textos_do_dicionario": "versionado/live/dicionario_base/textos_base_4_0.json"
   },
   "_fontes_marcas": "Ficam os da rodada5_base: a etapa controle-marcas refaz as marcas dela. O log_marca.csv da base inteira entra por capitalizacao_nova.",
   "amostra_principal_esperada": "<medir na primeira passada; a rodada5_base tinha 11.704 linhas e 353 companhias>"
