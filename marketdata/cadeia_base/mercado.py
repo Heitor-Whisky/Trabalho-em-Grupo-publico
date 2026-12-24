@@ -23,7 +23,10 @@ As datas de formação não mudam: uma data nova pede painel, capitalização e 
 Liga-se com ``mercado_estendido`` na configuração da cadeia: {"pasta": <a saída da montagem>, "fila_lida": <csv>, "outros": {"risk_free": <parquet>,
 "market_factors": <csv>}}. ``fila_lida`` é a fila_mercado.csv com a coluna ``leitura`` preenchida em toda linha (a leitura vale para aquele achado: se a montagem refeita
 muda o achado do ponto, ele volta à fila); ``outros`` traz o CDI e os fatores até o
-último pregão novo, que não vêm da montagem: sem eles o retorno em excesso da janela nova ficaria vazio. A pasta <staging>/base_mercado tem o formato do
+último pregão novo, que não vêm da montagem: sem eles o retorno em excesso da janela nova ficaria vazio. O NEFIN publica os fatores com meses de atraso: se o
+arquivo dele termina antes do último pregão novo, a configuração diz em que dia ele termina em ``fatores_ate`` (opcional), e só o retorno ajustado a risco
+(``ret_capm_3m``, ``ret_ff3_3m``) das janelas além desse dia fica vazio, com a causa ``nefin_sem_cobertura``. Um arquivo de fatores mais novo preenche também o das
+janelas que já tinham fechado sem ele. A pasta <staging>/base_mercado tem o formato do
 staging de uma cadeia (formacao/, camadas/, base/).
 """
 import json
@@ -42,6 +45,9 @@ BASE_IDENTITY = (*IDENTITY, "decisoes", "mapa_colunas")
 FIELDS = ("pasta", "fila_lida", "outros")
 OPTIONAL = "sem_fechar"  # as datas de formação que continuam abertas depois da extensão
 OTHERS = ("risk_free", "market_factors")
+FACTORS_END = "fatores_ate"  # o último dia do arquivo de fatores, declarado quando ele termina antes do último pregão novo
+UNCOVERED = "nefin_sem_cobertura"  # market_signals: a janela termina depois do último dia dos fatores
+FACTOR_COLUMNS = frozenset(["ret_capm_3m", "ret_ff3_3m", "factor_rf_3m", "factor_mkt_3m", "factor_smb_3m", "factor_hml_3m", "factor_status_3m"])
 TABLES = ("prices", "liquidity_volumes", "supplementary_prices")
 SERIES = "signal_reference_series"
 QUEUE_KEY = ["tipo", "item", "data", "achado"]
@@ -62,12 +68,13 @@ def ligada(c) -> dict:
     if raw is None:
         return {}
     text = lambda v: isinstance(v, str) and bool(v)
-    if not (isinstance(raw, dict) and set(raw) - {OPTIONAL} == set(FIELDS) and text(raw["pasta"]) and text(raw["fila_lida"]) and isinstance(raw["outros"], dict)
+    if not (isinstance(raw, dict) and set(raw) - {OPTIONAL, FACTORS_END} == set(FIELDS) and text(raw["pasta"]) and text(raw["fila_lida"]) and isinstance(raw["outros"], dict)
             and set(raw["outros"]) <= set(OTHERS) and all(text(v) for v in raw["outros"].values())
-            and isinstance(raw.get(OPTIONAL, []), list) and all(text(v) for v in raw.get(OPTIONAL, []))):
-        raise SystemExit(f"mercado_estendido pede exatamente {list(FIELDS)}, com o caminho de cada um; em outros, só {list(OTHERS)}; {OPTIONAL} é opcional, uma lista de datas")
+            and isinstance(raw.get(OPTIONAL, []), list) and all(text(v) for v in raw.get(OPTIONAL, [])) and text(raw.get(FACTORS_END, "-"))):
+        raise SystemExit(f"mercado_estendido pede exatamente {list(FIELDS)}, com o caminho de cada um; em outros, só {list(OTHERS)}; {OPTIONAL} (uma lista de datas) e "
+                         f"{FACTORS_END} (uma data) são opcionais")
     return {"pasta": c.path(raw["pasta"]), "fila_lida": c.path(raw["fila_lida"]), "outros": {k: c.path(v) for k, v in raw["outros"].items()},
-            OPTIONAL: sorted(raw.get(OPTIONAL, []))}
+            OPTIONAL: sorted(raw.get(OPTIONAL, [])), FACTORS_END: raw.get(FACTORS_END)}
 
 
 def folder(c) -> Path:
@@ -166,10 +173,21 @@ def swapped_inputs(c, cfg: dict, recorded: dict, manifest: dict, swaps: dict) ->
         if lookup(c, recorded, inputs[name]) != sha(inputs[name]) or not begins_with(path, inputs[name]):
             raise SystemExit(f"{path} não começa pelo {name} que a formação leu ({inputs[name]})")
         last = str(_read(path).select(pl.col("date" if name == "risk_free" else "Date").cast(pl.String).str.slice(0, 10).max()).item())
-        if last < end.isoformat():
-            raise SystemExit(f"{name} termina em {last}, antes do último pregão da montagem ({end})")
+        declared = files[FACTORS_END] if name == "market_factors" else None
+        if last < end.isoformat() and declared is None:
+            raise SystemExit(f"{name} termina em {last}, antes do último pregão da montagem ({end})" + (
+                f"; se o NEFIN ainda não publicou o resto, declare mercado_estendido.{FACTORS_END}" if name == "market_factors" else ""))
+        if declared is not None and (declared != last or last >= end.isoformat()):
+            raise SystemExit(f"mercado_estendido.{FACTORS_END} declara {declared}, e {name} termina em {last} (último pregão da montagem: {end})")
         out[name] = absolute(c, path)
     return out
+
+
+def other_market(cfg: dict, manifest: dict) -> bool:
+    """A formação lê outro mercado que o da montagem, em todas as tabelas. É a A da cadeia que vem do Bloco 8 (26/11/2026): ela lê o mercado da v17, até
+    01/10/2026, para isolar as causas, e a B lê o emendado, de que a montagem parte. A A fica com o mercado dela; a base só lê a B."""
+    sources = {s["sha256"] for s in manifest["fontes"].values()}
+    return not any(sha(cfg["inputs"][n]) in sources for n in TABLES if n in cfg["inputs"])
 
 
 def _digests(c) -> dict:
@@ -198,11 +216,13 @@ def configurar(c) -> dict:
         path = source["formacao"] / run / "formacao.json"
         cfg = read_json(path)
         new = json.loads(json.dumps(cfg))
-        new["inputs"] |= swapped_inputs(c, cfg, read_json(source["formacao"] / run / "resultado/manifest.json")["inputs"], manifest, swaps)
+        kept = run == "A" and other_market(cfg, manifest)
+        if not kept:
+            new["inputs"] |= swapped_inputs(c, cfg, read_json(source["formacao"] / run / "resultado/manifest.json")["inputs"], manifest, swaps)
         new["output"] = absolute(c, out / "formacao" / run / "resultado")
         configs[run] = new
         summary[run] = {"origem": rel(c, path), "origem_sha256": sha(path), "painel_sha256": sha(source["formacao"] / run / "resultado" / PANEL_TABLE),
-                        "trocados": sorted(k for k in new["inputs"] if new["inputs"][k] != cfg["inputs"][k])}
+                        "trocados": sorted(k for k in new["inputs"] if new["inputs"][k] != cfg["inputs"][k]), "mercado_mantido": kept}
     for run, new in configs.items():
         write_json(out / "formacao" / run / "formacao.json", new)
         summary[run]["configuracao_sha256"] = sha(out / "formacao" / run / "formacao.json")
@@ -250,7 +270,8 @@ def bars_of(cfg: dict, calendar: pl.DataFrame) -> pl.DataFrame:
 
 def compare_formation(old: pl.DataFrame, new: pl.DataFrame, bars: pl.DataFrame, declared: list = ()) -> tuple:
     """(resumo, células mudadas) do painel da formação: só a janela aberta no corte muda, e o retorno novo é o dos preços do arquivo novo.
-    ``declared``: as datas que a configuração diz que continuam abertas; têm de ser exatamente as que continuam."""
+    ``declared``: as datas que a configuração diz que continuam abertas; têm de ser exatamente as que continuam. A janela já fechada que esperava os fatores do
+    NEFIN (``nefin_sem_cobertura``) e passa a tê-los muda só no retorno ajustado a risco."""
     from marketdata.cadeia_base.retornos import _keyed, changed_cells
 
     old, new = _keyed(old), _keyed(new)
@@ -259,6 +280,11 @@ def compare_formation(old: pl.DataFrame, new: pl.DataFrame, bars: pl.DataFrame, 
         return out | {"ok": False}, pl.DataFrame(schema={k: pl.String for k in (*KEY, "coluna")})
     cells, still_open = changed_cells(old, new), open_windows(old)
     inside = cells.filter(pl.col("coluna").str.ends_with(WINDOW)).join(still_open, on=KEY, how="semi")
+    if "factor_status_3m" in old.columns:
+        covered = old.filter(pl.col("factor_status_3m") == UNCOVERED).select(KEY).join(new.filter(pl.col("factor_status_3m") == "ok").select(KEY), on=KEY, how="semi").join(
+            still_open, on=KEY, how="anti")
+        out["janelas_que_ganham_fatores"] = covered.height
+        inside = pl.concat([inside, cells.filter(pl.col("coluna").is_in(sorted(FACTOR_COLUMNS))).join(covered, on=KEY, how="semi")])
     loose = cells.join(inside, on=[*KEY, "coluna"], how="anti")
     out["fora"] = dict(sorted(loose.filter(~pl.col("coluna").is_in(sorted(LAST_BAR))).group_by("coluna").len().iter_rows())) | backwards(old, new)
     rows = new.join(still_open, on=KEY, how="semi").filter(pl.col("return_yahoo_adj_3m").is_not_null())
@@ -353,7 +379,9 @@ def _compare_run(c, run: str) -> tuple:
            "arquivos_diferentes": sorted(n for n in names[0] & names[1] if n not in derived and sha(old / n) != sha(new / n)),
            "candidatos_fora": candidates_check(old / CANDIDATES, new / CANDIDATES), "calendario_so_cresce": begins_with(new / "calendario.parquet", old / "calendario.parquet")}
     origin_panel, panel = (pl.read_parquet(d / PANEL_TABLE) for d in (old, new))
-    out["painel"], cells = compare_formation(origin_panel, panel, bars_of(after, pl.read_parquet(new / "calendario.parquet")), ligada(c)[OPTIONAL])
+    kept = before["inputs"] == after["inputs"]  # só a A, com o mercado dela (other_market): nada muda, e as datas abertas continuam abertas
+    declared = open_windows(_keyed(origin_panel))["formation_date"].unique().sort().to_list() if kept else ligada(c)[OPTIONAL]
+    out["painel"], cells = compare_formation(origin_panel, panel, bars_of(after, pl.read_parquet(new / "calendario.parquet")), declared)
     out["derivados"], source_cells = _derived_files(old, new, open_windows(_keyed(origin_panel)), _keyed(panel), PROVENANCE)
     loose = provenance_check(*(_keyed(pl.read_parquet(p / FORMATION_FILES["returns"])) for p in (old, new)))
     if loose:
