@@ -200,6 +200,18 @@ def test_a_cash_event_missing_on_one_side_or_in_the_next_window_is_a_case():
     assert _dividend_cases({"2020-03-20": [0.3], "2020-04-20": [0.2]}, {"2020-04-21": 0.02}) == {"2019-12-31": "falta_no_yahoo"}
 
 
+def test_a_window_on_b3_is_a_case_only_by_the_payment_b3_does_not_record():
+    """24/12/2026: with the B3 series the source of every complete window, the payment Yahoo has and B3 lacks is missing from the return."""
+    def cases(events, steps, symbol="ABCD3.B3", bars=None):
+        base, *inputs = _dividend_inputs(events, steps, bars)
+        base = base.with_columns(pl.lit(symbol).alias("provider_symbol"), pl.lit(sc.B3_SOURCE).alias("price_source"))
+        return dict(sc.base_cases(sc.dividend_windows(base, *inputs), "provento_fora_da_janela").select("reference_date", "motivo").iter_rows())
+    assert cases({}, {"2020-05-11": 0.03}) == cases({}, {"2020-05-11": 0.03}, "ABCD3.SA") == {"2020-03-31": "falta_na_b3"}
+    assert cases({"2020-02-10": [0.3]}, {}) == {}  # the event is in the return
+    assert cases({"2020-03-30": [0.3]}, {"2020-04-02": 0.03}) == {}
+    assert cases({}, {"2020-05-11": 0.03}, "ZZZZ3.B3") == cases({}, {}, bars=[date(2020, 3, 2)]) == {}  # no Yahoo series: nothing to compare
+
+
 def test_the_ex_date_control_without_its_inputs_did_not_run():
     base, cash, issuers, yahoo = _dividend_inputs({"2020-02-10": [0.3]}, {})
     check = lambda frame: next(c for c in sc.base_checks(base, [], None, frame)[0] if c["checagem"] == "provento_fora_da_janela")
@@ -217,6 +229,6 @@ def test_the_ex_date_cases_of_the_published_base():
     base = pl.read_parquet(localizar("versionado/exports/mestrado_didatico_v17_20261030/base_principal.parquet"))
     cases = sc.base_cases(sc.dividend_windows(base, pl.read_parquet(events / "eventos_dinheiro.parquet"), pl.read_parquet(events / "emissores.parquet"),
                                               pl.read_parquet(localizar("versionado/research/precos_yahoo_v12_20261017/precos.parquet"))), "provento_fora_da_janela")
-    assert dict(cases["motivo"].value_counts().iter_rows()) == {"falta_no_yahoo": 7, "falta_na_b3": 27, "falta_na_b3+falta_no_yahoo": 1}
+    assert dict(cases["motivo"].value_counts().iter_rows()) == {"falta_no_yahoo": 7, "falta_na_b3": 30, "falta_na_b3+falta_no_yahoo": 1}  # 27 on Yahoo and 3 already on B3
     found = set(cases.select("ticker", "reference_date").iter_rows())
     assert ("OIBR3", "2012-06-30") in found and not found & {("NATU3", "2015-06-30"), ("LIGT3", "2012-03-31")}
