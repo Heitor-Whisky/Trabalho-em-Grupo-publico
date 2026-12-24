@@ -1,0 +1,42 @@
+{
+ "corte_das_series": "2026-10-01",
+ "fim": "2026-11-25",
+ "simbolos": 639,
+ "barras": 1224917,
+ "pregoes_pulados": {
+  "MWET3.B3": 2,
+  "PRIO3.B3": 15,
+  "TASA3.B3": 16,
+  "TASA4.B3": 22
+ },
+ "acrescentados": [
+  "AUAU3.B3",
+  "BPAN12.B3",
+  "BPAN4.B3",
+  "EVTC31.B3",
+  "JBSS32.B3",
+  "RUMO3.B3"
+ ],
+ "quebras": {
+  "lineage_exchange": 6,
+  "recorded_event_without_ratio": 29,
+  "spinoff_or_subscription": 679,
+  "unrecorded_cash_event": 66,
+  "unrecorded_stock_event": 9
+ },
+ "quebras_que_mudam": {
+  "sai": 342
+ },
+ "dias_que_mudam": {
+  "formula": 8373,
+  "provento": 290,
+  "sem_causa": 4
+ },
+ "codigos_conferidos": 275,
+ "codigo_trocado_antes_do_corte": [],
+ "fila": {
+  "dia_sem_causa": 4,
+  "provento_repetido_sem_prova": 156,
+  "salto_sem_evento": 35
+ }
+}

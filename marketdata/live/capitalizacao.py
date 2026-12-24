@@ -52,6 +52,7 @@ A base inteira (decisão do pesquisador de 07/12/2026, refazer a base sem congel
   B3 de --cotahist; marketdata/live/liquidez_classe.py), B (ESCOPO_B) e C (fontes do mês novo) em todos os meses, nessa ordem; ver a seção
   "base inteira" abaixo.
 """
+import calendar
 import csv
 import hashlib
 import io
@@ -2216,7 +2217,8 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
 # A linha-base nova do FF3 cobre todos os meses, e as regras valem em todos eles, de uma vez, iguais para todas as companhias. Ordem (cada passo vê
 # o resultado dos anteriores, e uma linha é decidida uma vez só):
 #   1. erro provado (D5, erro_provado.csv), toda linha cujo mês a base traz: o valor da base igual ao antes aplica o depois; igual ao depois, a base
-#      já traz a correção e a linha só é listada (erro_provado_ja_na_base); um terceiro valor, ou a companhia e o mês fora da base, é divergência:
+#      já traz a correção e a linha só é listada (erro_provado_ja_na_base); num terceiro valor, vale o desfecho lido em
+#      erro_provado_contra_base.csv ("O documento mais novo na data"); sem ele, ou com a companhia e o mês fora da base, é divergência:
 #      a execução grava a lista ao lado da saída e para (ERRO_PROVADO_DIVERGENTE). A linha de mês depois do fim da base ainda não se aplica;
 #   2. estrutura (D3, estruturais.json), nas linhas mensais e dezembro_formacao sem erro provado e com a >= entrega do documento que prova a
 #      estrutura (o campo entrega, obrigatório aqui; na dezembro_formacao, ver _vigencia); antes dela, a linha que já mostra a estrutura vai para a curadoria (estrutura_antes_da_prova), sem mudar valor;
@@ -2241,6 +2243,85 @@ DIVERGENCIA_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "camada": p
                       "me_linha_base": pl.Float64, "caso": pl.String}
 
 
+# o registro contra a FF3 nova (pesquisador, 24/12/2026, cartão "O documento mais novo na data"): na linha em que a base dá um terceiro valor, vale a
+# quantidade do documento mais recente entregue até a data da linha, seja da base ou da prova antiga. Cada linha fica escrita aqui, com o valor da base que foi
+# lido, o documento e o motivo; a linha que não está na lista, ou cuja base mudou desde a leitura, continua parando a execução (ERRO_PROVADO_DIVERGENTE).
+ERRO_PROVADO_CONTRA_BASE = "erro_provado_contra_base.csv"
+CONTRA_BASE_COLUNAS = ["company_id", "ano_mes", "finalidade", "me_linha_base", "vale", "causa", "documento", "data_documento", "motivo"]
+VALE_BASE, VALE_REGISTRO, VALE_ESTRUTURA = "linha_base", "registro", "estrutura"
+CAUSAS_CONTRA_BASE = {
+    VALE_BASE: ("arredondamento",  # a mesma quantidade, até ARREDONDAMENTO
+                "documento_mais_novo",  # o documento da base não é mais antigo que o da prova
+                "prova_depois_da_data",  # o documento da prova chegou depois da data da linha, e a base já lê certo o que havia
+                "prova_incompleta"),  # a prova corrigiu só uma parte da linha, ou a conta dela erra; a base corrige o resto (o motivo diz qual)
+    VALE_REGISTRO: ("documento_mais_novo",  # o documento da prova é mais recente que o da base
+                    "leitura_da_base",  # a base lê errado o documento que usa (escala, classe, preço pela unit)
+                    "base_vazia"),
+    VALE_ESTRUTURA: ("estrutura",)}  # a base já tem a quantidade certa, e falta a regra de estruturais.json, que o passo 2 aplica
+ARREDONDAMENTO = 1e-4
+
+
+def data_da_linha(ano_mes: str, finalidade: str) -> str:
+    """O último dia em que um documento ainda conta para a linha: o fim do mês, ou 30 de junho do ano seguinte na dezembro_formacao, que entra na formação de junho."""
+    ano, mes = map(int, ano_mes.split("-"))
+    return f"{ano + 1}-06-30" if finalidade == "dezembro_formacao" else f"{ano}-{mes:02d}-{calendar.monthrange(ano, mes)[1]}"
+
+
+def ler_contra_base(pasta, erro_provado: pl.DataFrame, erro_provado_dezembro: pl.DataFrame, datas: pl.DataFrame) -> pl.DataFrame:
+    """erro_provado_contra_base.csv (opcional): o desfecho, lido um a um, das linhas em que o registro e a FF3 nova diferem. Confere o que dá para conferir sem a
+    base: a linha está no registro, a causa é uma das listadas, o arredondamento cabe em ARREDONDAMENTO e as datas dão razão a quem vale."""
+    vazio = pl.DataFrame(schema={c: pl.String for c in CONTRA_BASE_COLUNAS} | {"me_linha_base": pl.Float64})
+    caminho = Path(pasta) / ERRO_PROVADO_CONTRA_BASE
+    if not caminho.is_file():
+        return vazio
+    lista = pl.read_csv(caminho, infer_schema_length=0)
+    if lista.columns != CONTRA_BASE_COLUNAS:
+        raise SystemExit(f"{ERRO_PROVADO_CONTRA_BASE}: colunas {lista.columns}, esperado {CONTRA_BASE_COLUNAS}")
+    lista = lista.with_columns(pl.col("me_linha_base").cast(pl.Float64))
+    if lista.select(KEY).is_duplicated().any():
+        raise SystemExit(f"{ERRO_PROVADO_CONTRA_BASE}: linha repetida (companhia, mês e finalidade)")
+    ultimo, prova = {}, {}
+    for arquivo, finalidade, reg in ((ERRO_PROVADO, "mensal", erro_provado), (ERRO_PROVADO_DEZEMBRO, "dezembro_formacao", erro_provado_dezembro)):
+        quando = {(c, m, camada): d for c, m, camada, d in datas.filter(pl.col("arquivo") == arquivo).select("company_id", "ano_mes", "camada", "data_prova").iter_rows()}
+        for linhas in _cadeias(reg.with_row_index("@o").with_columns(pl.col("antes", "depois").cast(pl.Float64))):
+            x = linhas[-1]
+            ultimo[(x["company_id"], x["ano_mes"], finalidade)] = x["depois"]
+            prova[(x["company_id"], x["ano_mes"], finalidade)] = quando[(x["company_id"], x["ano_mes"], x["camada"])]
+    erros = []
+    for x in lista.iter_rows(named=True):
+        chave, vale, causa = (x["company_id"], x["ano_mes"], x["finalidade"]), x["vale"], x["causa"]
+        fim, data = data_da_linha(x["ano_mes"], x["finalidade"]), x["data_documento"] or ""
+        if chave not in ultimo:
+            erros.append(f"{chave}: fora do registro")
+        elif causa not in CAUSAS_CONTRA_BASE.get(vale, ()):
+            erros.append(f"{chave}: {vale} por {causa} não é um desfecho")
+        elif not (x["motivo"] or "").strip() or not (x["documento"] or "").strip():
+            erros.append(f"{chave}: sem documento ou motivo")
+        elif causa != "base_vazia" and x["me_linha_base"] is None or causa == "base_vazia" and x["me_linha_base"] is not None:
+            erros.append(f"{chave}: {causa} com a base em {x['me_linha_base']}")
+        elif causa == "arredondamento" and (ultimo[chave] is None or not math.isclose(x["me_linha_base"], ultimo[chave], rel_tol=ARREDONDAMENTO)):
+            erros.append(f"{chave}: a diferença passa do arredondamento")
+        elif not re.fullmatch(r"\d{4}-\d{2}-\d{2}", data):
+            erros.append(f"{chave}: data_documento {data!r}")
+        elif vale == VALE_BASE and causa != "arredondamento" and data > fim:
+            erros.append(f"{chave}: o documento da base ({data}) chegou depois da data da linha")
+        elif causa == "documento_mais_novo" and not (data >= prova[chave] if vale == VALE_BASE else data <= prova[chave] <= fim):
+            erros.append(f"{chave}: {vale} pelo documento mais novo, com o da base de {data} e a prova de {prova[chave]}")
+        elif causa == "prova_depois_da_data" and prova[chave] <= fim:
+            erros.append(f"{chave}: a prova é de {prova[chave]}, e não depois da data da linha")
+    if erros:
+        raise SystemExit(f"{ERRO_PROVADO_CONTRA_BASE}: {len(erros)} linhas: " + "; ".join(erros[:10]))
+    return lista
+
+
+def contagem_contra_base(lista: pl.DataFrame, base: pl.DataFrame) -> dict:
+    """Para o manifest: as linhas por desfecho e causa, e as que a base já não tem no valor lido (o desfecho não se aplica: a base mudou desde a leitura)."""
+    j = lista.join(base.select(*KEY, pl.col("me_documental").cast(pl.Float64)), on=KEY, how="left")
+    mudou = [f"{x['company_id']} {x['ano_mes']} {x['finalidade']}" for x in j.iter_rows(named=True) if not _igual(x["me_linha_base"], x["me_documental"], TOL)]
+    return {"linhas": lista.height, "por_desfecho": {f"{v}|{c}": n for v, c, n in lista.group_by("vale", "causa").len().sort("vale", "causa").iter_rows()},
+            "base_mudou_desde_a_leitura": mudou}
+
+
 CAMADAS_ORDEM = ("correcao_v12_3", "correcao_v15", "correcao_v15_3", "correcao_v17", "correcao_bloco8", "correcao_auditoria", "unica_A")
 
 
@@ -2258,11 +2339,13 @@ def _cadeias(reg: pl.DataFrame) -> list:
     return out
 
 
-def erro_provado_base_inteira(tabela: pl.DataFrame, erro_provado: pl.DataFrame, finalidade: str = "mensal"):
+def erro_provado_base_inteira(tabela: pl.DataFrame, erro_provado: pl.DataFrame, finalidade: str = "mensal", contra_base: Optional[pl.DataFrame] = None):
     """O registro do erro provado contra a linha-base nova inteira (passo 1). As linhas da mesma companhia e mês formam uma cadeia (_cadeias): a base
     igual a um antes da cadeia: vale o último depois a partir dali; senão, igual ao último depois, já traz a correção (só lista); outro valor, ou sem a
     linha na base, é divergência (decisão de 08/12/2026: para, com a lista). Devolve (fix, ja_na_base, divergentes, ainda_nao_aplicavel).
-    finalidade: as linhas da base que o registro corrige; "dezembro_formacao" com erro_provado_dezembro.csv (o caso diz a finalidade)."""
+    finalidade: as linhas da base que o registro corrige; "dezembro_formacao" com erro_provado_dezembro.csv (o caso diz a finalidade).
+    contra_base (ler_contra_base): o desfecho lido da linha que daria divergência, só enquanto a base tiver o valor lido; onde vale a base ou a estrutura, a linha
+    fica com o valor da base e segue para os passos seguintes, e o caso diz (vale_a_linha_base, vale_a_estrutura)."""
     mensal = tabela.filter(pl.col("finalidade") == "mensal")
     fim = mensal["ano_mes"].max()
     reg = erro_provado.with_row_index("@o").with_columns(pl.col("antes", "depois").cast(pl.Float64))
@@ -2270,6 +2353,7 @@ def erro_provado_base_inteira(tabela: pl.DataFrame, erro_provado: pl.DataFrame, 
     linhas_base = tabela.filter(pl.col("finalidade") == finalidade)
     base = {(c, m): v for c, m, v in linhas_base.select("company_id", "ano_mes", pl.col("me_documental").cast(pl.Float64)).iter_rows()}
     rotulo = "" if finalidade == "mensal" else finalidade + ":"
+    lido = {} if contra_base is None else {(x["company_id"], x["ano_mes"]): x for x in contra_base.filter(pl.col("finalidade") == finalidade).iter_rows(named=True)}
     fix, ja, div = [], [], []
     for linhas in _cadeias(reg.filter(pl.col("ano_mes") <= fim)):
         cid, mes, ultimo = linhas[0]["company_id"], linhas[0]["ano_mes"], linhas[-1]
@@ -2283,6 +2367,12 @@ def erro_provado_base_inteira(tabela: pl.DataFrame, erro_provado: pl.DataFrame, 
         if k is None and _igual(v, ultimo["depois"], TOL):
             ja.append(reg_linha | {"me_linha_base": v, "caso": rotulo + "ja_na_base"})
             continue
+        desfecho = lido.get((cid, mes)) if k is None else None
+        if desfecho is not None and _igual(v, desfecho["me_linha_base"], TOL):
+            if desfecho["vale"] != VALE_REGISTRO:
+                ja.append(reg_linha | {"me_linha_base": v, "caso": f"{rotulo}vale_a_{desfecho['vale']}"})
+                continue
+            k = 0
         if k is None:
             div.append(reg_linha | {"me_linha_base": v, "caso": rotulo + "valor_da_base_nao_e_antes_nem_depois"})
             continue
@@ -2425,7 +2515,8 @@ def diferencas_vigente(tabela: pl.DataFrame, vigente: pl.DataFrame) -> pl.DataFr
 
 def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estruturais: dict, regras: dict, conferidos: dict, fre_lido: list,
                           fre_documentos: list, eventos: pl.DataFrame, emissores: pl.DataFrame, capital=None, patrimonio=None,
-                          precos_unit: Optional[dict] = None, liquidez=None, erro_provado_dezembro: Optional[pl.DataFrame] = None) -> dict:
+                          precos_unit: Optional[dict] = None, liquidez=None, erro_provado_dezembro: Optional[pl.DataFrame] = None,
+                          contra_base: Optional[pl.DataFrame] = None) -> dict:
     """Os passos 1 a 4 sobre a linha-base nova inteira, em memória. liquidez: (regra, cotações diárias, linhas liberadas da trava[, composição das units]) da liquidez da classe
     (marketdata/live/liquidez_classe.py), aplicada depois da estrutura e antes de B, só nas linhas ainda não decididas. Sem capital e patrimonio, C não roda (quem chama diz por quê). Para (SystemExit)
     na divergência do erro provado, com a lista em 'divergentes' da exceção (ErroProvadoDivergente)."""
@@ -2438,21 +2529,29 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
     if base.select(KEY).is_duplicated().any():
         raise SystemExit("linha-base nova com linha repetida (company_id, ano_mes, finalidade)")
     conferir_data_de_conhecimento(base)
-    tes_resolvida = conferir_tesouraria_escala(base, erro_provado, conferidos)
-    fix_a, ja, div, futuro = erro_provado_base_inteira(base, erro_provado)
+    # onde vale a base, a linha do registro não a corrige: não resolve a suspeita da tesouraria dela nem passa à dezembro_formacao
+    vale_a_base = None if contra_base is None else contra_base.filter((pl.col("finalidade") == "mensal") & (pl.col("vale") != VALE_REGISTRO))
+    corrige = erro_provado if vale_a_base is None else erro_provado.join(vale_a_base, on=["company_id", "ano_mes"], how="anti")
+    tes_resolvida = conferir_tesouraria_escala(base, corrige, conferidos)
+    fix_a, ja, div, futuro = erro_provado_base_inteira(base, erro_provado, contra_base=contra_base)
     if erro_provado_dezembro is not None and erro_provado_dezembro.height:
         # as linhas dezembro_formacao têm registro próprio, que vence a estrutura; a liquidez e B só tratam a mensal, então não entram em decididas
-        fix_d, ja_d, div_d, futuro_d = erro_provado_base_inteira(base, erro_provado_dezembro, "dezembro_formacao")
+        fix_d, ja_d, div_d, futuro_d = erro_provado_base_inteira(base, erro_provado_dezembro, "dezembro_formacao", contra_base)
         ja, div = pl.concat([ja, ja_d]), pl.concat([div, div_d])
         futuro = pl.concat([futuro, futuro_d.with_columns((pl.lit("dezembro_formacao:") + pl.col("camada")).alias("camada"))])
     else:
         fix_d = pl.DataFrame(schema=BI_SCHEMA)
     if DEZEMBRO_HERDA_MENSAL:
-        fix_d = pl.concat([fix_d, dezembro_herda_mensal(base, erro_provado, set(fix_d.select("company_id", "ano_mes").iter_rows()))])
+        fix_d = pl.concat([fix_d, dezembro_herda_mensal(base, corrige, set(fix_d.select("company_id", "ano_mes").iter_rows()))])
     if div.height and ERRO_PROVADO_DIVERGENTE == "parar":
         raise ErroProvadoDivergente(div)
     decididas = set(fix_a.select("company_id", "ano_mes").iter_rows())
     fix_e, antes_da_prova = estruturais_base_inteira(base, estruturais, set(pl.concat([fix_a, fix_d]).select(KEY).iter_rows()), precos_unit)
+    espera = ja.filter(pl.col("caso").str.ends_with(f"vale_a_{VALE_ESTRUTURA}")).select(
+        "company_id", "ano_mes", pl.when(pl.col("caso").str.starts_with("dezembro")).then(pl.lit("dezembro_formacao")).otherwise(pl.lit("mensal")).alias("finalidade"))
+    sem_regra = espera.join(fix_e.select(KEY), on=KEY, how="anti")
+    if sem_regra.height:
+        raise SystemExit(f"{ERRO_PROVADO_CONTRA_BASE}: linhas que esperam a regra de {ESTRUTURAIS}, e ela não as alcança: {sem_regra.rows()[:5]}")
     decididas |= set(fix_e.filter(pl.col("finalidade") == "mensal").select("company_id", "ano_mes").iter_rows())  # a liquidez e B só tratam a mensal
     decisoes = pl.concat([fix_a, fix_d, fix_e])
     liquidez_saida = None
@@ -2530,6 +2629,7 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
     erro_provado = ler_erro_provado(regras_pasta)
     erro_provado_dezembro = ler_erro_provado_dezembro(regras_pasta)
     datas_prova = ler_erro_provado_datas(regras_pasta, erro_provado, erro_provado_dezembro)
+    contra_base = ler_contra_base(regras_pasta, erro_provado, erro_provado_dezembro, datas_prova)
     regra_liquidez = liquidez_classe.ler_regra(regras_pasta)
     if not meses_cobertura:
         raise SystemExit("capitalizacao pede o mês da formação da trava de cobertura (--mes-cobertura AAAA-MM)")
@@ -2585,7 +2685,7 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
                                     ler_cotacoes_unit(arquivos["cotacoes_unit"], estruturais) if "cotacoes_unit" in arquivos else None,
                                     (regra_liquidez, liquidez_classe.ler_cotacoes([arquivos["cotahist" if i == 0 else f"cotahist_{i + 1}"] for i in range(len(cotahist))]), liquidez_classe.ler_conferidas(regras_pasta),
                                      liquidez_classe.ler_units(regras_pasta))
-                                    if cotahist is not None else None, erro_provado_dezembro)
+                                    if cotahist is not None else None, erro_provado_dezembro, contra_base)
     except ErroProvadoDivergente as e:
         lista = saida.with_name(saida.name + ".erro_provado_divergente.csv")
         lista.parent.mkdir(parents=True, exist_ok=True)
@@ -2633,6 +2733,7 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
     regras_arquivos += (liquidez_classe.CONFERIDAS,) if (regras_pasta / liquidez_classe.CONFERIDAS).is_file() else ()
     regras_arquivos += (ERRO_PROVADO_DEZEMBRO,) if (regras_pasta / ERRO_PROVADO_DEZEMBRO).is_file() else ()
     regras_arquivos += (ERRO_PROVADO_DATAS,)
+    regras_arquivos += (ERRO_PROVADO_CONTRA_BASE,) if (regras_pasta / ERRO_PROVADO_CONTRA_BASE).is_file() else ()
     regras_arquivos += (liquidez_classe.UNITS,) if regra_liquidez is not None and (regras_pasta / liquidez_classe.UNITS).is_file() else ()
     manifest = {"rotulo": rotulo, "modo": "base_inteira", "linhas": tabela.height,
                 "codigo": code_identity("marketdata.live.capitalizacao"), "codigo_ff3": codigo_da_ff3(arquivos["base"]),
@@ -2645,6 +2746,7 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
                 "erro_provado_divergente": ERRO_PROVADO_DIVERGENTE,
                 "correcoes_por_tipo_e_mudanca": {f"{c}|{k}": n for c, k, n in correcoes.group_by("correcao", "mudanca").len().sort("correcao", "mudanca").iter_rows()},
                 "erro_provado_ja_na_base": out["erro_provado_ja_na_base"].height,
+                "erro_provado_contra_base": contagem_contra_base(contra_base, nova),
                 "erro_provado_dezembro": erro_provado_dezembro.height,
                 "erro_provado_prova_posterior": {f: tabela.filter((pl.col("finalidade") == f) & pl.col(COLUNAS_DATA_PROVA[1]).fill_null(False)).height
                                                  for f in ("mensal", "dezembro_formacao")},
