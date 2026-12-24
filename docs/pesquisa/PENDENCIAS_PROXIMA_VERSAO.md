@@ -10,7 +10,7 @@ As melhorias pausadas em 12/12/2026 foram retomadas pelo [plano de implementaç�
 
 | Item | Trava a Base 4.0? | Quem e onde |
 | --- | --- | --- |
-| **FF3 2.25 definitiva.** Faltam a leitura das 16 linhas com quantidade antiga e a tesouraria contraditória | Sim | Computador; [quantidade](pendencias/ff3_2_25_quantidade.md) e [alertas](pendencias/ff3_2_25_alertas.md) |
+| **FF3 2.25 definitiva.** Faltam a tesouraria contraditória e a prova, na rodada, das 11 linhas corrigidas pelas atas | Sim | Computador; [quantidade](pendencias/ff3_2_25_quantidade.md) e [alertas](pendencias/ff3_2_25_alertas.md) |
 | **O `antes` do registro do erro provado** sobre a saída definitiva da 2.25 (as 17 linhas da GOL, as 40 com documento, 021148, 014320 e 023485) | Sim, logo depois da 2.25 | Computador e nuvem; [capitalização](pendencias/capitalizacao_no_pacote.md) |
 | **Séries da B3 refeitas** com os 357 eventos documentados e as parcelas iguais | Sim | Computador; [retornos](pendencias/estresse_retornos_cadastro.md) |
 | **Contagens que só a rodada dá:** obra de concessão, marcas novas de zero, janelas sem segunda fonte, memória da etapa `camadas` | São controles da fase F | Computador; [contas e versões](pendencias/contas_e_versoes.md) e [rodada](pendencias/rodada_e_publicacao.md) |
