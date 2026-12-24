@@ -58,10 +58,21 @@ O release anual não preenche esses 12 meses. Eles só fecham pela soma de quatr
 | `documentos_trimestres.csv` | 1.759 releases | 1.351 | 4,3 GB | RAD da CVM |
 
 - **O que ficou de fora.** A primeira lista já não tem os 133 exercícios da 6a. O release em inglês só entra quando não há em português, e a demonstração anual, só quando não há release. A amostra principal vem primeiro.
-- **O que o PC está baixando.** A lista anterior, de 921 PDFs, feita antes do painel publicado. Ela contém todos os 887 desta.
+- **O que já foi baixado.** O PC baixou em 24/12/2026 a lista anterior, de 921 PDFs, feita antes do painel publicado; ela contém todos os 887 desta. Vieram 912. Oito links não devolveram PDF e um veio cortado; esses nove estão na lista nova.
 - **O tamanho** usa a média dos arquivos da 6a: 2,44 MB por release e 3,83 MB por demonstração.
 - **O download é pelo PC.** Em 24/12/2026 o RAD entregou quatro PDFs à nuvem e recusou o quinto pedido com HTTP 403. O programa parou ali, sem nova tentativa.
 - **`baixar.py`** baixa um por vez, com pausa, guarda o sha256, retoma de onde parou e para na primeira recusa.
+
+## Tamanho da leitura
+
+Contado no texto dos PDFs (`contar_mencoes.py`, que procura EBITDA ou LAJIDA e não lê valor):
+
+| | PDFs | Falam em EBITDA | Páginas com a sigla |
+|---|---|---|---|
+| Releases | 562 | 524 | 6.017 |
+| Demonstrações anuais | 325 | 180 | 599 |
+
+Dos 800 exercícios da lista, **645 têm EBITDA em algum documento (470 na amostra principal)**, 143 não têm e não precisam de leitura, e em 12 não dá para saber, porque o PDF não veio ou não tem texto. A sigla pode vir só como imagem, então os 143 são "sem menção no texto", não prova de que a companhia não divulgou.
 
 ## Quando ler
 
@@ -75,4 +86,4 @@ A leitura segue a 6a: duas leituras independentes por exercício, um comparador 
 python medir_vazias.py --painel <painel> --base <base_principal> --documentos <documentos.parquet> --ipe <pasta dos ipe_cia_aberta_AAAA.zip> --saida <pasta> [--linhagem <linhagem_pit>]
 ```
 
-`documentos.parquet` é a saída de `extrair_cvm.py` da auditoria da Base 4.0. Os números estão em `resumo.json`.
+`contar_mencoes.py` traz o próprio uso no cabeçalho. `documentos.parquet` é a saída de `extrair_cvm.py` da auditoria da Base 4.0. Os números estão em `resumo.json`.
