@@ -2,7 +2,13 @@
  "corte_das_series": "2026-10-01",
  "fim": "2026-11-25",
  "simbolos": 639,
- "barras": 1224862,
+ "barras": 1224917,
+ "pregoes_pulados": {
+  "MWET3.B3": 2,
+  "PRIO3.B3": 15,
+  "TASA3.B3": 16,
+  "TASA4.B3": 22
+ },
  "acrescentados": [
   "AUAU3.B3",
   "BPAN12.B3",
@@ -23,11 +29,13 @@
  },
  "dias_que_mudam": {
   "formula": 8373,
-  "provento": 290
+  "provento": 290,
+  "sem_causa": 4
  },
  "codigos_conferidos": 275,
  "codigo_trocado_antes_do_corte": [],
  "fila": {
+  "dia_sem_causa": 4,
   "provento_repetido_sem_prova": 156,
   "salto_sem_evento": 35
  }

@@ -27,7 +27,9 @@
   "series": {
    "serie_b3_v15_20261024/serie_b3_20261002/series_b3.parquet": {
     "bdi": "v1",
-    "alerta": []
+    "alerta": [
+     "58"
+    ]
    },
    "serie_b3_recuperadas_20261003/series_b3.parquet": {
     "bdi": "v1",
@@ -37,7 +39,9 @@
    },
    "serie_b3_v15_20261024/serie_b3_v11_20261004/series_b3.parquet": {
     "bdi": "v1",
-    "alerta": []
+    "alerta": [
+     "58"
+    ]
    },
    "serie_b3_sucessoes_v11_20261004/series_b3.parquet": {
     "bdi": "v1",
@@ -47,19 +51,27 @@
    },
    "serie_b3_fictor_v11_20261004/series_b3.parquet": {
     "bdi": "v1",
-    "alerta": []
+    "alerta": [
+     "58"
+    ]
    },
    "serie_b3_smiles_v11_2_20261005/series_b3.parquet": {
     "bdi": "v1",
-    "alerta": []
+    "alerta": [
+     "58"
+    ]
    },
    "serie_b3_v15_20261024/serie_b3_v12_20261017/series_b3.parquet": {
     "bdi": "v1",
-    "alerta": []
+    "alerta": [
+     "58"
+    ]
    },
    "serie_b3_v12_1_20261017/series_b3.parquet": {
     "bdi": "v1",
-    "alerta": []
+    "alerta": [
+     "58"
+    ]
    }
   },
   "acrescentados": {
@@ -193,7 +205,7 @@
   "marketdata/live/next_document.py": "698ea971d1d6cf50eb3b862f15790568c7ebd70bc7e5cd195ecaaf22e2fd1f28",
   "marketdata/live/release.py": "b7501b7ea675797fdabd12108165e06d48f00d11eee13385c8e2d21f9785ba52",
   "marketdata/live/rules.py": "70132f77a656fdeaeb1c2306070b98f446c1c46593dcb929297ca4a360510d5c",
-  "marketdata/live/series_canonicas.py": "85e6a0370ae8be23e7669206f66a125012866d40d148e63b52dadc1e7d2605a7",
+  "marketdata/live/series_canonicas.py": "08a567dcdefc0ea664ce03502e219a32a744947957af364646ef30032af76ac8",
   "marketdata/live/superseded.py": "639599a6cb007fc2503847f542a4c4c22bc5364305a9798017273c25f0f91564",
   "marketdata/live/symbols.py": "0f7599d6540aa7e86dc521595aee0b26036bb6fc6d5b9d9f2ea8bdab14c346e8",
   "marketdata/live/tables.py": "4c662ff3a500d2f82e263901f088517f23c5d0254143c396f670b2edcad4fd19",
@@ -443,12 +455,12 @@
  },
  "saidas": {
   "series_b3.parquet": {
-   "linhas": 1224862,
-   "sha256": "318f21b02793947f47b73152cadf77110a85271102596076283239e0ef6dd6f9"
+   "linhas": 1224917,
+   "sha256": "ad44c84fff4b668cf8ec378c1c1bc021261b2d13a433bf11f9cf1b8e2e3406e0"
   },
   "eventos_vinculados.parquet": {
    "linhas": 11306,
-   "sha256": "69a06aaca860ac574cbd25ca870da3dfe3733871717cee9e4a57f2aa3e22ab4d"
+   "sha256": "cc02d56a1c9dcf1a4ebcb0d241fe689c56408bccaa0dcfe9ba8409d5c66c4e4d"
   },
   "quebras.csv": {
    "linhas": 790,
@@ -459,12 +471,12 @@
    "sha256": "4c9c1bafd7b38f0ca6104631eaf6a3be9b885fd423ee3e6ad14c57cec9a09a2c"
   },
   "dias_que_mudam.csv": {
-   "linhas": 8663,
-   "sha256": "f60c9cf62ffc8a89728a7dacac0c192748c3d18ba0c6e8c961215b5e7988d7dd"
+   "linhas": 8667,
+   "sha256": "09b4a703045d38c6559a37f2314340190a65f05735fdb41be4d086d4882a2948"
   },
   "fila_series.csv": {
-   "linhas": 191,
-   "sha256": "b4184595402885fd4f88829f6fe1bc171fb330e3ac24fc55c059d5c5ae9a97cb"
+   "linhas": 195,
+   "sha256": "69aafe027a4f3e25abc3011219e904abd0fe0fca1325deb7a0d2e607d134c5f3"
   }
  }
 }
