@@ -10,9 +10,9 @@ Decisão do pesquisador (24/12/2026, cartão): **"O documento mais novo na data"
 |---|---|---|---|
 | FF3 2.25 | a mesma quantidade, com arredondamento de milhares (até 0,01%) | 194 | 33 |
 | FF3 2.25 | lê documento igual ou mais novo que o da prova | 64 | 20 |
-| FF3 2.25 | a prova chegou depois da data, e a FF3 já lê certo o que havia | 47 | 14 |
+| FF3 2.25 | a prova chegou depois da data, e a FF3 já lê certo o que havia | 40 | 12 |
 | FF3 2.25 | a prova corrigiu só parte da linha, ou a conta dela erra | 108 | 6 |
-| registro | a FF3 não tem o preço pela unit, um aumento ou uma conversão já entregues | 10 | 3 |
+| registro | a FF3 não tem o preço pela unit, um aumento, uma conversão ou uma tesouraria já entregues | 17 | 5 |
 | registro | a prova é mais nova que a tesouraria da FF3 | 20 | 9 |
 | registro | a FF3 deixa a linha vazia (GOL de 03/2015) | 1 | 1 |
 | estrutura | a quantidade já está certa e falta a regra de `estruturais.json` (GOL e Schulz) | 24 | 2 |
@@ -30,7 +30,7 @@ As datas são conferidas pela leitura da lista (`capitalizacao.ler_contra_base`)
 
 - **47 linhas novas.** 46 só diferem por arredondamento (40 da 016616 e 6 da 019100), porque a FF3 passou a ler certo a tesouraria delas. A outra é a 023485 de 12/2017: o FRE 70535 traz 518.650 ações em tesouraria, e a FF3 usa a posição do fim de 2016, 869.900. Vale o registro.
 - **7 linhas deixaram de divergir:** 008605 (11 e 12/2022), 008672 (03 e 04/2017), 020788 (09/2025) e 022500 (06 e 09/2012).
-- **12 linhas que a FF3 deixava vazias agora têm valor.** Em 022187 (03/2023) e 021148 (09/2026) vale o registro: o quadro do documento mais novo traz a tesouraria dez ou mil vezes maior que a nota dele, e a FF3 recua ao documento anterior. Em 017973 (11/2012), 019615 (10/2019 a 01/2020) e 022349 (12/2020 a 02/2021), a prova chegou depois da data, e vale a FF3; a diferença vai de 0,01% a 0,36%. As outras duas são arredondamento.
+- **12 linhas que a FF3 deixava vazias agora têm valor.** Em 022187 (03/2023) e 021148 (09/2026) vale o registro: o quadro do documento mais novo traz a tesouraria dez ou mil vezes maior que a nota dele, e a FF3 recua ao documento anterior. Em 019615 (10/2019 a 01/2020) e 022349 (12/2020 a 02/2021) também vale o registro (achado da revisão independente): o ITR de setembro resolve sozinho a dúvida do quadro, pelo balanço (ITR 88803: R$ 956 mil, R$ 7,35 por ação com 130 mil ações) ou pela nota (ITR 98404: 3.679 ações), e a FF3 recua ao de junho. Em 017973 (11/2012) vale a FF3, com tesouraria mais recente que a do registro. As outras duas são arredondamento.
 - **As 33 linhas da 016616 que esperavam o registro** passaram a arredondamento, e a 023485 de 06/2016 também.
 
 ## Ensaio da base inteira

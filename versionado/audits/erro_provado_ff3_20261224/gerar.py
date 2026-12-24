@@ -27,6 +27,9 @@ LEITURAS = {
     ("021636", ("2013-08",)): (REGISTRO, "leitura_da_base", "a base não tem o aumento de 12/08/2013 nem o preço pela unit"),
     ("021636", None): (REGISTRO, "leitura_da_base", "a mesma quantidade; só a unit negociava, e a base não usa o preço dela nesta linha"),
     ("008672", ("2018-02",)): (REGISTRO, "leitura_da_base", "a base não tem a conversão das PN em ON, da assembleia de 18/01/2018"),
+    ("019615", ("2019-10", "2019-11", "2019-12", "2020-01")): (REGISTRO, "leitura_da_base", "o ITR de 30/09/2019 traz 130 mil ações em tesouraria em escala trocada, e o balanço dele, R$ 956 mil, "
+                                                                                          "mostra a certa (R$ 7,35 por ação); a base recua ao ITR de junho, sem nenhuma"),
+    ("022349", ("2020-12", "2021-01", "2021-02")): (REGISTRO, "leitura_da_base", "a nota 18.2 do ITR de 30/09/2020 traz 3.679 ações em tesouraria; a base ainda tira as 65.000 do ITR de junho"),
     ("019569", None): (ESTRUTURA, "estrutura", "a quantidade da base já é a do documento; falta a fração da ON (1/35 da PN), que a regra da companhia em estruturais.json aplica"),
     ("014664", None): (ESTRUTURA, "estrutura", "falta somar a PN de classe U, que a regra da companhia em estruturais.json aplica"),
     ("016861", None): (BASE, "prova_incompleta", "as duas contam o aumento de 11/11/2011 (715.094.432 ações, metade de cada classe), mas o registro pôs as ações novas a R$ 9,02, a soma "
@@ -39,16 +42,16 @@ PROPRIOS = {("021180", "2022-06"): "a base conta o aumento de 54.246.650 ações
             ("000094", "2018-11"): "a ata do aumento de 27/11/2018 só foi entregue em 18/12/2018; na data vale a quantidade de antes",
             ("017973", "2012-09"): "a ata do aumento e da conversão de 28/09/2012 só foi entregue em 03/10/2012; na data vale a quantidade de antes",
             ("017973", "2012-11"): "as duas contam 364.549.255 ON e 575.914.320 PN; a base tira a tesouraria do ITR de setembro, e o registro ficou com uma mais antiga",
-            ("023485", "2017-06"): "o registro conta as 368.046.576 ações da homologação entregue em 23/05/2017, e a base para em 366.490.593, do ITR de maio",
-            **{("022349", m): "as duas contam 99.631.414 ações; a base ainda tira as 65.000 em tesouraria do ITR de junho" for m in ("2020-12", "2021-01", "2021-02")},
-            **{("019615", m): "a base não tira tesouraria, pelo ITR de junho; o de setembro traz 130 mil ações em escala trocada, confirmada só pelo FRE de 08/09/2020"
-               for m in ("2019-10", "2019-11", "2019-12", "2020-01")}}
+            ("023485", "2017-06"): "o registro conta as 368.046.576 ações da homologação entregue em 23/05/2017, e a base para em 366.490.593, do ITR de maio"}
 
 
 # O documento que vale, quando não é o que a coluna da base mostra: a linha lê a quantidade curada dele
 DOCUMENTOS = {("021180", "2022-06"): ("FRE 116643, entregue em 2022-05-31, com a ata da homologação (IPE 958971)", "2022-05-31"),
               **{("005983", m): ("demonstrações contábeis de 31/12/2009 (IPE 276088), entregue em 2011-02-14", "2011-02-14")
                  for m in ("2010-12", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08")}}
+# O documento da leitura, quando a base recua a um mais antigo que ele
+LIDOS = {**{("019615", m): ("ITR 88803, entregue em 2019-10-24", "2019-10-24") for m in ("2019-10", "2019-11", "2019-12", "2020-01")},
+         **{("022349", m): ("ITR 98404, entregue em 2020-11-12", "2020-11-12") for m in ("2020-12", "2021-01", "2021-02")}}
 SAO_JOSE = "005983"  # três motivos: o registro sem valor, a tesouraria que ele não tira (2017) e, no resto, o valor em dobro
 
 
@@ -76,6 +79,7 @@ def desfecho(x: dict) -> tuple:
     for chave in ((cia, True), (cia, None)):
         for (c, meses), lido in LEITURAS.items():
             if c == cia and (meses is None if chave[1] is None else meses is not None and mes in meses):
+                texto, pub = LIDOS.get((cia, mes), (texto, pub))
                 return lido[0], lido[1], texto, pub, motivo_da_sao_jose(depois) if cia == SAO_JOSE else lido[2]
     if x["destino_registro"]:
         t = max((p for p in na_data if p[1] == x["t_doc"]), default=(pub, doc, tipo))
