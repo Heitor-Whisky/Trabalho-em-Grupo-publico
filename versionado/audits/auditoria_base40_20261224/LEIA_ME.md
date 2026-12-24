@@ -11,6 +11,8 @@ A F6 ([roteiro da fase F](../../../docs/pesquisa/FASE_F_RODADA_INTEIRA.md)) pede
 | `betas_e_quantidade.py` | 6 | Os betas refeitos com a B3 e os fatores do NEFIN, e o valor de mercado contra as ações do FRE, também antes de 2020 (parte de `conferir_base.py`) |
 | `doze_meses.py`, com `arquivo_cvm.py` | 4, 6 | A receita, o lucro e o caixa de doze meses refeitos com os documentos entregues até a data (parte de `conferir_base.py`) |
 | `documentos_substituidos.py` | 4, 6 | As linhas de documento substituído: conferidas pelo pacote do RAD, ou listadas em `pacotes_do_rad.csv` (parte de `conferir_base.py`) |
+| `procurar_sinal_trocado.py` | 6 | Nas versões substituídas, o lucro que mudou com o resto do documento igual, e o que é despesa com sinal trocado ([achado](SINAL_TROCADO.md)) |
+| `ler_resultado_do_pacote.py` | 6 | A DRE e o lucro que abre o fluxo de caixa de um pacote do RAD: a prova dentro do documento |
 | `comparar_bases.py` | 3, 6 | O que mudou contra a base anterior, com causa vista de fora |
 | `casos_conhecidos.py` | 7 | Os casos de borda, com o valor que o documento dá (`casos_conhecidos.json`) |
 | `conferir_recibos.py` | 1, 2, 3, 5, 8, 9 | Os recibos da rodada contra a configuração e as regras do commit (`esperado.json`) |
@@ -23,7 +25,7 @@ A F6 ([roteiro da fase F](../../../docs/pesquisa/FASE_F_RODADA_INTEIRA.md)) pede
 - `ler`: há caso que pode ter causa documentada.
 - `nao_rodou`: faltou insumo. Nunca conta como aprovação, e a saída do script é 1.
 
-Com `--referencia leituras_rodada5.csv`, cada caso já lido na rodada5_base vem com a leitura feita, e a leitura da 4.0 começa pelos que saem com `novo` verdadeiro. São 2.869 leituras. A coluna `na_4_0` diz o que esperar:
+Com `--referencia leituras_rodada5.csv`, cada caso já lido na rodada5_base vem com a leitura feita, e a leitura da 4.0 começa pelos que saem com `novo` verdadeiro. São 2.876 leituras. A coluna `na_4_0` diz o que esperar:
 
 - `fica`: o caso tem causa que a 4.0 não muda.
 - `pode ficar`: há motivo compatível com a diferença, mas ele não foi provado caso a caso. Vale para os betas, a maior parte dessa lista.
@@ -37,12 +39,13 @@ Com `--referencia leituras_rodada5.csv`, cada caso já lido na rodada5_base vem 
 | --- | --- | --- |
 | documento recebido até a formação, linha e componentes | nenhum caso em 11.704 linhas e 180.891 componentes | nenhum |
 | ativo, PL, receita acumulada iguais aos do documento | nenhum caso em cerca de 11.150 linhas | nenhum |
-| `doze_meses_nao_refeito` | 3 de 32.673 células: Cemig 12/2021 e Mills 12/2013 e 12/2018, as três lidas e certas | as mesmas; qualquer outra se lê antes de publicar |
-| `doze_meses_versao_substituida` | 352 de 2.569 células não saem da versão que sobrou; outras 1.965 só batem com ela, entregue depois da data, e também não estão provadas | perto de nenhuma, com os pacotes do RAD |
+| `doze_meses_nao_refeito` | 6 de 34.984 células, todas lidas: Cemig 12/2021 e Mills 12/2013 e 12/2018 estão certas; Cemig 12/2018 e 03/2019 e Vulcabras 09/2017 têm defeito pequeno ([pendência](../../../docs/pesquisa/pendencias/contas_e_versoes.md)) | as mesmas; qualquer outra se lê antes de publicar |
+| `doze_meses_versao_substituida` | 2 de 6 células, as duas da Equatorial Pará (155695, o pacote que falta); outras 4 só batem com a versão que sobrou. Sem os pacotes eram 352 de 2.569, e 1.965 | nenhuma, com o pacote que falta |
+| `doze_meses_completado_depois` | 2 células da Smart Fit 06/2023: a conta usa a DFP corrigida, entregue depois do balanço e antes da formação, na data que a base declara | as mesmas, mais as de outra versão retirada |
 | `doze_meses_trimestre_revisto` | 15 de 34.990: 12 pelo release do quarto trimestre, 3 pelo comparativo de documento já entregue | as mesmas |
 | `doze_meses_vazio` | 122 células vazias em que os documentos permitem alguma conta: 108 trazem a marca do motivo, 12 têm contas que não concordam, e 2 (caixa da 024929, 09 e 12/2022) ainda não têm motivo lido | pode mudar com as regras novas |
-| `substituido_sem_pacote` | 552 linhas de 540 documentos | nenhuma, com os pacotes do RAD |
-| `substituido_difere_da_que_sobrou` | 158 de 552: a reapresentação mudou a conta, e só o pacote mostra se a base está certa | nenhuma, com os pacotes do RAD |
+| `substituido_sem_pacote` | 1 de 552 (155695). As outras 551 batem com o documento da época em ativo, patrimônio, caixa, dívida e receita acumulada | nenhuma, com os pacotes do RAD |
+| `substituido_difere_da_que_sobrou` | nenhuma. Sem os pacotes eram 158 de 552, e todas estavam certas | nenhuma, com os pacotes do RAD |
 | dívida | igual à da CVM em 11.152 linhas | igual à da CVM menos o arrendamento, mais as linhas das listas de nota, das letras do Carrefour e de outras obrigações. As listas foram medidas nas linhas da v17: um balanço que só entra agora aparece como caso, e se lê |
 | caixa | igual em 11.150 | casos só onde vale o saldo da DFC (`cash_from_cash_flow`) |
 | `conta_nao_fecha` e `winsorizacao` | nenhum caso | nenhum |
@@ -66,8 +69,9 @@ A dívida sem arrendamento foi testada com a coluna do painel da v17: igual à c
 
 ## Limites
 
-- Os dados abertos trazem as contas só da última versão de cada documento. Na rodada5, 552 linhas usam documento substituído, e outras contas de doze meses usam uma parcela dele: são 635 documentos em `pacotes_do_rad.csv`, 95 só como parcela. Sem o pacote, a data de entrega se confere e o valor não. Isso vale também para as 1.965 células de doze meses que só batem com a versão que sobrou: ela foi entregue depois da data, e daqui não se distingue reapresentação que não mexeu na conta de uso de número posterior. Com as versões 1 do RAD o número sobe na 4.0. (Eram 574 linhas; 22 são de companhia que trocou de registro na CVM, e agora se acham pelo número do documento.)
-- O RAD recusa pedidos da nuvem. O leitor dos pacotes foi provado em pacotes reais, sem diferença: 216 contas do período iguais às dos dados abertos. Dois são do formato novo (DFP 113904 e ITR 115427). Falta um ITR de segundo ou terceiro trimestre no formato novo, em que o trimestre e o acumulado diferem. `extrair_rad.py` repete essa prova em todo pacote cuja versão está nos dois lados.
+- Os dados abertos trazem as contas só da última versão de cada documento. Na rodada5, 552 linhas usam documento substituído, e outras contas de doze meses usam uma parcela dele: são 635 documentos. O PC leu 634 em 24/12/2026, e falta o 155695 (`pacotes_do_rad.csv`). Na 4.0, com as versões 1 do RAD, a lista muda: gerar de novo.
+- Bater com o documento da época não acha erro que está no próprio documento. Para isso, `procurar_sinal_trocado.py` compara com a versão seguinte: cinco lucros da rodada5 têm uma despesa com sinal trocado ([SINAL_TROCADO.md](SINAL_TROCADO.md)). O documento que a companhia nunca corrigiu fica fora dessa busca.
+- O RAD recusa pedidos da nuvem. O leitor dos pacotes foi provado em pacotes reais, sem diferença: 216 contas do período iguais às dos dados abertos. Dois são do formato novo (DFP 113904 e ITR 115427). Falta um ITR de segundo ou terceiro trimestre no formato novo, em que o trimestre e o acumulado diferem. `extrair_rad.py` repete essa prova em todo pacote cuja versão está nos dois lados. Nos 634 do PC nenhuma está, e a prova deles é outra: o ativo é igual ao passivo nos 634, e 551 linhas da base, lidas pelo motor com outro leitor, dão os mesmos números.
 - O quadro de capital só existe de 2020 em diante. Antes disso a quantidade se confere pelo FRE, que traz a data da aprovação do capital e não a da entrega das ações: é indício a 10%, e não prova. O FRE de anos depois reescreve a quantidade pela base nova, por isso só valem o do ano, o anterior e o seguinte.
 - Nos doze meses, quando houve reapresentação no meio da janela, mais de uma conta é defensável. A conferência aceita qualquer uma das que se fazem com documentos entregues até a data, e `doze_meses_todas.parquet` guarda todas. Ela acusa valor que nenhum documento da data dá; não julga qual das contas a regra devia escolher.
 - O catálogo documental (`--catalogo`) traz números lidos do release por pessoa. A conferência usa o número e a data dele, e não relê o PDF.
@@ -88,7 +92,7 @@ python -I $A/casos_conhecidos.py --base <base>/base_principal.parquet --painel <
 python -I $A/conferir_recibos.py --repositorio . --saida <saida> --preparos <rodada6_0>/preparo.json <rodada6_1>/preparo.json <rodada6>/preparo.json --ff3 <ff3>/codigo_da_rodada.json --atribuicao <atribuicao_...> --recibos-base <recibos da cadeia> --base <base> --qualidade <qualidade.json> --release <release.json> --segunda <manifest.json da segunda execução>
 ```
 
-**Documentos substituídos, em dois passos.** A primeira passada de `conferir_base.py` grava `pacotes_do_rad.csv`. No PC, `extrair_rad.py` lê esses pacotes de `C:/motor_execucoes/rad_versoes_20261024/pacotes`, sem baixar nada, e grava `contas_rad.parquet`, `janelas_rad.parquet` e `pacotes_rad.csv`. Com os três na pasta `<cvm>`, a segunda passada confere essas linhas com o mesmo rigor das outras. O que não estiver na pasta do PC se pede ao RAD, com cartão do pesquisador. A pasta e a cobertura dela ainda não foram conferidas com esta lista.
+**Documentos substituídos, em dois passos.** A primeira passada de `conferir_base.py` grava `pacotes_do_rad.csv`. No PC, `extrair_rad.py` lê esses pacotes de `C:/motor_execucoes/rad_versoes_20261024/pacotes`, sem baixar nada, e grava `contas_rad.parquet`, `janelas_rad.parquet` e `pacotes_rad.csv`. Com os três na pasta `<cvm>`, a segunda passada confere essas linhas com o mesmo rigor das outras. O que não estiver na pasta do PC se pede ao RAD, com cartão do pesquisador. Em 24/12/2026 a pasta tinha 634 dos 635 da rodada5.
 
 **Arquivos que saem do PC:** `contas_rad.parquet`, `janelas_rad.parquet` e `pacotes_rad.csv`; `documentary_accounts_reviewed.json`; `base_principal`, `observacoes_auditadas`, `universo_amostra`, `metadados_regressoras` e `limites_winsorizacao` (parquet) com o `manifest.json` da base; os dois painéis e o `release.json`; os três `preparo.json`; `codigo_da_rodada.json` da FF3; a pasta de `atribuir`; os recibos da cadeia; `qualidade.json`; a série da B3 usada na rodada; e o manifesto da segunda execução.
 
