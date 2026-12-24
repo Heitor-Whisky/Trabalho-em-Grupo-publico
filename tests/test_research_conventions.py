@@ -158,6 +158,18 @@ def test_cash_with_investments_adds_line_1_01_02_only_when_the_dictionary_asks_a
     assert out['net_debt_identified'].value==25
 
 
+def test_cash_taken_from_the_cash_flow_does_not_count_the_investments_twice(monkeypatch):
+    from marketdata.analytics import balance_evidence
+    a,values=stock_engine();a.dictionary['features']['cash_with_investments']=True
+    values['short_term_investments']=7;before=a.calculate('2023-12-31')
+    swap=lambda engine,dictionary,rules,cells,end:cells|{'cash':Cell(cells['cash'].value+7,set(),cells['cash'].origins,cells['cash'].signatures,balance_evidence.CASH,
+        {'method':balance_evidence.CASH})}
+    monkeypatch.setattr(balance_evidence,'apply',swap);out=a.calculate('2023-12-31')
+    assert out['cash'].value==12 and out['net_debt_identified'].value==18
+    assert out['cash_and_investments'].value==before['cash_and_investments'].value==12
+    assert out['net_debt_identified_with_investments'].value==before['net_debt_identified_with_investments'].value==18
+
+
 def test_the_dictionary_of_30_11_reads_the_fixed_line_1_01_02():
     import json
     from pathlib import Path

@@ -162,7 +162,7 @@ def test_versioned_registry_is_complete():
     from marketdata.services.return_rules import REGISTRY, registry_pending
     from marketdata.utils.paths import localizar
     reg = pl.read_csv(localizar(REGISTRY), infer_schema=False)
-    assert reg.height == 59 and reg["sha256"].str.len_chars().eq(64).all()
+    assert reg.height == 60 and reg["sha256"].str.len_chars().eq(64).all()
     assert registry_pending(reg).height == 0
     # what the value of an offer the v17 suspended does not prove, and the default option of an exit with a choice (23/12/2026)
     noted = reg.filter(pl.col("ressalva").is_not_null() & (pl.col("ressalva") != ""))

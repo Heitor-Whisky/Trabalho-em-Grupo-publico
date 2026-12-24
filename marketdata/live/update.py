@@ -904,8 +904,11 @@ def _dictionary_rows(run: Run, table: dict, cut: list, inputs: Path, cut_inputs:
     paths = released_paths(run.root)
     if len(paths) != RELEASED_FILES:
         raise ValueError(f"accounting_released: {len(paths)} arquivos, esperados {RELEASED_FILES}")
-    rows = ingest.component_rows(paths, changed, lines)
+    documents = ingest.reading_documents(paths, new) if lines else None
+    rows = ingest.component_rows(paths, changed, lines, documents)
     receipt["liberadas"] = rows.height
+    if documents:
+        receipt["documentos_das_leituras"] = {prefix: len(ids) for prefix, ids in documents.items()}
     for variant, suffix in VARIANTS.items():
         name = f"current_candidate_accounts_v17{suffix}.parquet"
         source = inputs / name if cut_inputs else run.anchor(name)

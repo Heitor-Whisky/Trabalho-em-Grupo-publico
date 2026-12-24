@@ -1003,3 +1003,21 @@ def test_a_pair_with_the_implied_value_and_without_its_date_or_values_is_refused
         rows, c = _implied_fixture(**bad)
         with pytest.raises(ValueError):
             apply_contract(pl.DataFrame(rows), c)
+
+
+def test_the_ttm_names_the_quarter_left_without_proof_only_when_nothing_else_is_missing():
+    from marketdata.analytics.advanced_indicators import DVA_DFC_DIVERGENCE, UNPROVED_LINE
+    from marketdata.services import accepted_quarters
+    assert accepted_quarters.UNPROVED_LINE == UNPROVED_LINE
+    causes = {DVA_DFC_DIVERGENCE, UNPROVED_LINE}
+
+    def reasons(**empty):
+        rows, contract = fixture()
+        for r in rows:
+            if r['variable'] == 'flow_quarter' and (why := empty.get('m' + r['reference_date'][5:7])):
+                r.update(value=None, value_decimal=None, reasons=sorted(why))
+        r = last(apply_contract(pl.DataFrame(rows), contract)[0])
+        assert r['value'] is None
+        return set(r['reasons'])
+    assert reasons(m03=causes) == causes | {'missing_or_restricted_component'}
+    assert reasons(m03=causes, m06={'account_period_not_available_at_cutoff'}) == {'missing_or_restricted_component'}

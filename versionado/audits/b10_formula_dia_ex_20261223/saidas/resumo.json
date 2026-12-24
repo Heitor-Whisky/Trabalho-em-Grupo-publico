@@ -1,0 +1,19 @@
+{
+ "refeitas": 106,
+ "aplicadas_pela_formacao": 106,
+ "por_causa": {
+  "formula": 97,
+  "provento_ou_preco": 9
+ },
+ "corrigidas_antes": 29,
+ "acima_de": {
+  "0.001": 106,
+  "0.005": 21,
+  "0.01": 10,
+  "0.05": 2
+ },
+ "sobem": 49,
+ "sem_conta": {
+  "sem_conta_sem_extremo_b3": 4
+ }
+}

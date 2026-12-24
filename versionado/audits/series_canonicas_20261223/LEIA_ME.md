@@ -19,7 +19,7 @@ As duas coletas da B3 não bastam. Entram também as de 04/10 e 17/10/2026, copi
 ### A fila (`saidas/fila_series.csv`)
 
 - 156 proventos repetidos sem prova, contados uma vez, como manda a decisão de 23/12/2026.
-- 35 saltos depois de 01/10/2026, medidos contra a mediana do dia. Nenhum tem evento registrado; 18 são de 26/10/2026, em que o Ibovespa caiu 13,88% segundo a imprensa (conferido na revisão do PR 170). **Os outros 17 ainda não foram lidos.**
+- 35 saltos depois de 01/10/2026, medidos contra a mediana do dia. Nenhum tem evento registrado; 18 são de 26/10/2026, em que o Ibovespa caiu 13,88% segundo a imprensa (conferido na revisão do PR 170). Os outros 17 (14 papéis) foram lidos em seguida: o índice de documentos da CVM (IPE de 2026, entregas até 18/12) não traz, de 25 dias antes a 12 dias depois de cada um, grupamento, desdobramento ou bonificação que a série não tenha. Os grupamentos da Sequoia (03/11) e da Contax (31/07) já estão nela, e a PDG homologou um aumento de capital em 05/10, dias antes da queda. Seis são de papel que quase não negocia (CEDO3, GPAR3, TXRX3, ESTR4, CEGR3, GSHP3). Ficam como preço de mercado, sem correção. A leitura foi pelos assuntos do índice, não pelo texto de cada documento.
 
 ## O registro da saída da bolsa
 
@@ -52,7 +52,22 @@ A PARD3 já trazia o dela somado. Os três entram em `valor_dinheiro` e ficam de
 - 5 não têm pregão numa das pontas (SCLO4, IGBR3, TCNO4 duas vezes, JSLG3) e nenhum provento na janela: a fórmula não as muda.
 - 302 janelas do Yahoo a B3 não compara: 296 por quebra na série e 6 sem pregão numa ponta (`janelas_sem_comparacao.csv`).
 
-São poucas. Pelo roteiro, refazem-se: é aplicar a elas a fórmula que o pesquisador já decidiu em 08/12/2026 (B4). Fica para um PR próprio.
+São poucas. Pelo roteiro, refazem-se: é aplicar a elas a fórmula que o pesquisador já decidiu em 08/12/2026 (B4). Feito no mesmo dia, em `versionado/audits/b10_formula_dia_ex_20261223`: o passo refaz as 106 e, desde então, `contar_formula.py` só lista as quatro sem pregão na ponta (a quinta, JSLG3, era uma troca e foi ao registro). As saídas desta pasta são da contagem anterior a isso.
+
+## As séries refeitas com os eventos do PR 174
+
+O PR 174 pôs em `eventos_documentados.csv` 273 desdobramentos, grupamentos e bonificações que a B3 não devolve mais. As séries foram refeitas no mesmo dia, com os mesmos 639 símbolos e 1.224.862 pregões; `com_273_eventos/manifest.json` traz os sha256. **São estas as que valem até a safra da rodada.**
+
+| Item | Antes | Agora |
+|---|---|---|
+| Quebras por evento em ação sem registro | uma sai | 247 saem, nenhuma entra |
+| Janelas do Yahoo sem comparação com a B3 | 302 | 225 (`com_273_eventos/janelas_sem_comparacao.csv`) |
+| Delas, com divergência maior que 1 ponto | 204 | 136 |
+| Janelas que `retornos_novos` corrige | 525 | 531 |
+| Janelas do B10 | 106 | as mesmas 106, com o mesmo valor |
+| Saídas da bolsa que passam em `medir_saida.py` | 60 de 60 | 60 de 60, com o mesmo retorno |
+
+As seis correções novas estão em `com_273_eventos/correcoes_novas.csv`: CMIG3 2012-03 (de 4,8% para 6,7%), OIBR3 2012-06 (1,7% para 8,6%) e 2012-12 (−18,3% para −16,4%), TEKA4 2015-12 (−50,9% para −46,0%), ROMI3 2020-09 e TRIS3 2025-09, estas duas abaixo de 0,3 ponto. Nenhuma correção que já existia muda.
 
 ## O que falta
 

@@ -92,7 +92,7 @@ def b3_window_corrections(windows, bars, agree=AGREE, cash_limit=CASH_LIMIT):
     # Without a B3 return, divergence cannot be measured: such a window is listed only when a known large cash event is in it.
     r = r.filter(pl.col("motivo") != "")
     moved = r.filter(pl.col("situacao_b3").is_null())
-    evidence = pl.format("Regra B3/B4 de 08/12/2026 (PENDENCIAS 0q): {}; série B3 {} completa na janela; Yahoo {} B3 {}", pl.col("motivo"),
+    evidence = pl.format("Regra B3/B4 de dez/2026 (PENDENCIAS 0q): {}; série B3 {} completa na janela; Yahoo {} B3 {}", pl.col("motivo"),
                          pl.col("b3_symbol"), pl.col("return_yahoo_adj").round(6).cast(pl.String), pl.col("return_b3").round(6).cast(pl.String))
     corrections = moved.with_columns(pl.col("return_b3").alias("return"), evidence.alias("evidence"), pl.lit("b3_series").alias("correction_type"))
     kept = r.filter(pl.col("situacao_b3").is_not_null())
@@ -118,7 +118,8 @@ EXTERNAL_LAG_DAYS = 7  # the foreign close is the last one on or before the wind
 EXIT_KINDS = {"dinheiro": "opa_cash_exit", "dinheiro_alternativo": "opa_cash_exit", "troca": "delisting_exchange",
               "sem_valor": "delisting_last_trade", "sem_documento": "suspend"}
 REGISTRY = "versionado/live/deslistagem/registro_deslistagem.csv"
-RULE = "Regra B1 de 08/12/2026 com as decisões E1 de 13/12/2026 (PENDENCIAS 0q)"
+# the month only: market_signals.event_dates would read a full date as an event of a window that is open in December 2026
+RULE = "Regra B1 de dez/2026 com as decisões E1 do mesmo mês (PENDENCIAS 0q)"
 
 
 def _bar(bars, symbol, day):

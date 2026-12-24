@@ -139,9 +139,45 @@ def changed_projection(old: dict, new: dict) -> list:
     return [p for p in projection(new) if p not in before]
 
 
-def component_rows(paths: list, rules: dict, lines=()) -> pl.DataFrame:
-    """Released rows that a component rule reads (and the ``lines`` of ``changed_projection``), with the filter of prepare() (no equity column of the DMPL), one per
-    canonical_id: the same projection as AdvancedResearch.prepare for these rules."""
+def reading_documents(paths: list, dictionary: dict) -> dict:
+    """{prefix: document_ids} where a balance reading of ``dictionary`` can act, for the lines of ``changed_projection``. Whole, the two sections of the liabilities
+    are 9 million rows, four times the candidates: the preparation passed 12 GB (24/12/2026). The conditions are those of the readings themselves
+    (balance_evidence): a debt parent at zero with a filled line below it, a line of the other obligations with the name of a debt, a line with the name of supplier
+    finance (also at zero, which has its own cause), a company with the note read. The debt line itself is a candidate already, so the other documents keep their cause."""
+    from marketdata.analytics import balance_evidence as reading
+
+    policy = {k: dictionary[k] for k in (reading.CASH, reading.DEBT, reading.OTHER, reading.NOTE, reading.SUPPLIER) if reading.enabled(dictionary, k)}
+    code, value, keys = pl.col("account_code"), pl.col("analytic_value"), ["document_id", "consolidated", "end_date", "section"]
+    below = lambda parents: pl.any_horizontal([code.str.starts_with(p + ".") for p in parents])
+    others = [p for group in reading.OTHER_PARENTS.values() for p in group]
+    noted = lambda rows, key: rows.filter(pl.col("company_id").is_in(sorted({n["company_id"] for n in policy[key].get("notes") or []}))).select("document_id").unique().collect()
+    held, acting, zero, filled = [], [], [], []
+    for path in paths:
+        rows = pl.scan_parquet(path).with_columns(pl.col("document_id").cast(pl.String), code.str.slice(0, 4).alias("section"))
+        liabilities = rows.filter(pl.col("statement_type").eq("BPP") & pl.col("section").is_in(list(reading.OTHER_PARENTS)))
+        if reading.CASH in policy:
+            held.append(noted(rows, reading.CASH))
+        if reading.NOTE in policy:
+            acting += [noted(rows, reading.NOTE).with_columns(pl.lit(s).alias("section")) for s in reading.OTHER_PARENTS]
+        if reading.DEBT in policy:
+            zero.append(liabilities.filter(code.is_in(list(reading.DEBT_PARENTS)) & value.eq(0)).select(keys).unique().collect())
+            filled.append(liabilities.filter(below(reading.DEBT_PARENTS) & value.ne(0)).select(keys).unique().collect())
+        for key, where in ((reading.OTHER, below(others) & value.gt(0)), (reading.SUPPLIER, pl.lit(True))):
+            if key in policy:
+                found = liabilities.filter(where).select("document_id", "section", "account_name").unique().collect()
+                names = [n for n in found["account_name"].unique().to_list() if reading.name_matches(n, policy[key])]
+                acting.append(found.filter(pl.col("account_name").is_in(names)).select("document_id", "section"))
+    if zero:
+        acting.append(pl.concat(zero).join(pl.concat(filled), on=keys, how="semi").select("document_id", "section"))
+    acting = pl.concat(acting) if acting else pl.DataFrame(schema={"document_id": pl.String, "section": pl.String})
+    out = {s: sorted(acting.filter(pl.col("section") == s)["document_id"].unique().to_list()) for s in reading.OTHER_PARENTS}
+    held = sorted(pl.concat(held)["document_id"].unique().to_list()) if held else []
+    return out | {reading.FINAL_BALANCE: held, reading.INVESTMENTS: held}
+
+
+def component_rows(paths: list, rules: dict, lines=(), documents: Optional[dict] = None) -> pl.DataFrame:
+    """Released rows that a component rule reads (and the ``lines`` of ``changed_projection``, only of ``documents`` by prefix when given), with the filter of prepare()
+    (no equity column of the DMPL), one per canonical_id: the same projection as AdvancedResearch.prepare for these rules."""
     from marketdata.analytics.account_labels import enabled, normalized_label, normalized_label_expression
     from marketdata.services.quarterly_research import document_key_expr
 
@@ -158,7 +194,8 @@ def component_rows(paths: list, rules: dict, lines=()) -> pl.DataFrame:
         predicate |= term
     for statements, prefix in lines:
         code = pl.col("account_code")
-        predicate |= pl.col("statement_type").is_in(list(statements)) & ((code == prefix) | code.str.starts_with(prefix + "."))
+        term = pl.col("statement_type").is_in(list(statements)) & ((code == prefix) | code.str.starts_with(prefix + "."))
+        predicate |= term if documents is None else term & pl.col("document_id").cast(pl.String).is_in(documents[prefix])
     parts = [pl.scan_parquet(p).filter(predicate & pl.col("equity_column").fill_null("").eq("")).with_columns(pl.col("document_id").cast(pl.String), document_key_expr()).collect() for p in paths]
     rows = pl.concat(parts, how="diagonal_relaxed")
     if rows.unique(["canonical_id", "analytic_value", "quality_status"]).height != rows["canonical_id"].n_unique():
