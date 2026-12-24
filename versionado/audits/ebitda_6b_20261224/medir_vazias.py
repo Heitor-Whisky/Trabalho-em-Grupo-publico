@@ -79,12 +79,17 @@ def escolher(d):
     return d.filter(((pl.col("fonte") == "release") | ~pl.col("tem_rel")) & (~pl.col("ingles") | ~pl.col("pt")))
 
 
-def taxas(w, docs):
+def discordam(medida="ttm"):
+    a, b = pl.col(f"dda_dva_{medida}"), pl.col(f"dda_dfc_candidate_{medida}")
+    return ((a - b).abs() / pl.max_horizontal(a.abs(), b.abs()) > 0.01).fill_null(False)
+
+
+def taxas(w, docs, nome="divergencia"):
     """Na 6a, nas linhas do grupo: quantas deram valor sem ajuste, com e sem release, e quantos desses valores entram pela regra (o par a 1% ou a
     faixa de metade da menor a dobro da maior D&A)."""
     c = pl.read_csv(COLETA_6A, infer_schema=False).select("company_id", reference_date=pl.col("exercicio") + "-12-31",
                                                           valor=pl.col("cvm_valor_reais").cast(float, strict=False))
-    x = c.join(w.filter(pl.col("grupo") == "divergencia"), on=K).join(docs.filter(pl.col("fonte") == "release").select(K).unique().with_columns(release=pl.lit(True)), on=K, how="left")
+    x = c.join(w.filter(pl.col("grupo") == nome), on=K).join(docs.filter(pl.col("fonte") == "release").select(K).unique().with_columns(release=pl.lit(True)), on=K, how="left")
     x = x.with_columns(pl.col("release").fill_null(False), implicita=pl.col("valor") - pl.col("ebit_ttm"))
     fontes = ["dda_dva_ttm", "dda_dfc_candidate_ttm"]
     par = pl.any_horizontal([((pl.col("implicita") - pl.col(f)).abs() <= 0.01 * pl.col("valor").abs()).fill_null(False) for f in fontes])
@@ -126,7 +131,14 @@ def main():
     if args.linhagem:
         r["divergencia_como_causa_da_celula"] = conta(vazias.filter("causa_divergencia"))
         r["divergencia_como_causa_dezembro"] = conta(vazias.filter(pl.col("causa_divergencia") & pl.col("dezembro")))
+        provada = vazias.filter(pl.col("causa_divergencia") | ((pl.col("grupo") == "divergencia") & discordam()))
+        r["divergencia_provada"], r["divergencia_provada_dezembro"] = conta(provada), conta(provada.filter("dezembro"))
+        # o que sobra do grupo: ou as fontes diferem e outra causa foi gravada antes, ou a divergência não está provada
+        resto = dv.filter(~pl.col("causa_divergencia"))
+        for nome, q in (("outra_causa_e_fontes_diferem", resto.filter(discordam())), ("divergencia_nao_provada", resto.filter(~discordam()))):
+            r[nome], r[nome + "_dezembro"] = conta(q), conta(q.filter("dezembro"))
     dz = dv.filter("dezembro")
+    lidas = pl.read_csv(COLETA_6A, infer_schema=False).select("company_id", reference_date=pl.col("exercicio") + "-12-31")
     docs = candidatos(dz, i)
     r["taxas_6a"] = taxas(w, docs)
     por = docs.group_by(K).agg(release=(pl.col("fonte") == "release").any(), release_conhecido=((pl.col("fonte") == "release") & pl.col("conhecido")).any(),
@@ -140,11 +152,15 @@ def main():
                                  "release_ate_a_dfp": int(rel["release_conhecido"].sum()), "demonstracao_ate_a_dfp": int(sem["df_conhecida"].sum()),
                                  "ganho_esperado": round(t["com_release"] * rel.height + t["sem_release"] * sem.height),
                                  "ganho_esperado_na_epoca": round(t["com_release"] * rel["release_conhecido"].sum() + t["sem_release"] * sem["df_conhecida"].sum())}
+    # o último recurso também preenche a célula que hoje só tem estimativa: quanto a mais haveria para ler em dezembro
+    so = w.filter((pl.col("grupo") == "so_estimado") & pl.col("dezembro"))
+    docs_so = candidatos(so, i)
+    r["so_estimado_dezembro"] = conta(so) | {"com_release": docs_so.filter(pl.col("fonte") == "release").select(K).n_unique(), "documentos": escolher(docs_so.join(lidas, on=K, how="anti")).height,
+                                             "taxas_6a": taxas(w, docs_so, "so_estimado")}
     s = soma_de_quatro(w, i)
     r["mar_jun_set_com_os_quatro_trimestres_ao_alcance"] = conta(s)
     saida = Path(args.saida)
     saida.mkdir(parents=True, exist_ok=True)
-    lidas = pl.read_csv(COLETA_6A, infer_schema=False).select("company_id", reference_date=pl.col("exercicio") + "-12-31")
     fase1 = escolher(docs.join(lidas, on=K, how="anti"))
     tri = w.filter((pl.col("grupo_tri") == "divergencia") & ~pl.col("dezembro"))
     fase2 = escolher(candidatos(tri, i))
