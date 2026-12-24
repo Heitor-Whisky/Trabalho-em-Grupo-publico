@@ -210,7 +210,7 @@ def _write_json(path: Path, body: dict) -> None:
     path.write_text(json.dumps(body, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf8")
 
 
-YEAR_END = (12, 20)  # a year whose last session is before this day is not whole
+YEAR_END = (12, 27)  # a year whose last session is before this day is not whole (the last one of 2010 to 2025 falls on the 28th or later)
 
 
 def _last_session(path: Path) -> date:
