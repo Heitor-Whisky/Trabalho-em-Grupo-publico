@@ -458,9 +458,11 @@ for chave, valores in {
     ("BR_CVM_018139", "2012-03-31", "revenue_ttm"): (1_200_395e3, PROVADO, "O 1T11 e o 2T11 entraram com a receita bruta, sem as deduções.", F_ERR),
     ("BR_CVM_006815", "2011-03-31", "revenue_ttm"): (76e3, PROVADO, ESCALA, A + "conhecido_depois_20261224/LEIA_ME.md"),
     ("BR_CVM_006815", "2011-03-31", "net_income_total_ttm"): (103.0e6, PROVADO, ESCALA + " Valor certo arredondado na fonte.", A + "conhecido_depois_20261224/LEIA_ME.md"),
-    ("BR_CVM_006815", "2011-06-30", "revenue_ttm"): (np.nan, DEPENDE, ESCALA, F_ERR),
+    ("BR_CVM_006815", "2011-06-30", "revenue_ttm"): (
+        -38e3, PROVADO, ESCALA + " Fica negativa porque o acumulado de 2010 é maior que o ano, no próprio documento.", A + "conhecido_depois_20261224/LEIA_ME.md"),
     ("BR_CVM_006815", "2011-06-30", "net_income_total_ttm"): (np.nan, DEPENDE, ESCALA, F_ERR),
-    ("BR_CVM_006815", "2011-09-30", "revenue_ttm"): (np.nan, DEPENDE, ESCALA, F_ERR),
+    ("BR_CVM_006815", "2011-09-30", "revenue_ttm"): (
+        -41e3, PROVADO, ESCALA + " Fica negativa porque o acumulado de 2010 é maior que o ano, no próprio documento.", A + "conhecido_depois_20261224/LEIA_ME.md"),
     ("BR_CVM_006815", "2011-09-30", "net_income_total_ttm"): (np.nan, DEPENDE, ESCALA, F_ERR),
     ("BR_CVM_024260", "2026-06-30", "revenue_quarter"): (2_177_084e3, PROVADO,
         "A versão 1 do ITR traz a receita individual na coluna do consolidado; a versão 2, do dia seguinte, corrige.",
