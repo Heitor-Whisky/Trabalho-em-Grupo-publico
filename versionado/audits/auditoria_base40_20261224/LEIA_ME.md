@@ -5,8 +5,12 @@ A F6 ([roteiro da fase F](../../../docs/pesquisa/FASE_F_RODADA_INTEIRA.md)) pede
 | Script | Itens da F6 | O que faz |
 | --- | --- | --- |
 | `extrair_cvm.py` | insumo | Lê os zips de DFP, ITR e FRE dos dados abertos: índice de entregas, contas do período, quadro de capital e história do capital do FRE |
+| `extrair_janelas.py` | insumo | Lê dos mesmos zips todas as janelas das contas da auditoria, com o comparativo de cada documento |
+| `extrair_rad.py` | insumo | Lê dos pacotes do RAD as versões substituídas, que os dados abertos não guardam, e se prova contra as versões que estão nos dois lados |
 | `conferir_base.py` | 4, 6 | A base contra os documentos, as datas de entrega, as contas da própria linha e a série da B3 |
 | `betas_e_quantidade.py` | 6 | Os betas refeitos com a B3 e os fatores do NEFIN, e o valor de mercado contra as ações do FRE, também antes de 2020 (parte de `conferir_base.py`) |
+| `doze_meses.py`, com `arquivo_cvm.py` | 4, 6 | A receita, o lucro e o caixa de doze meses refeitos com os documentos entregues até a data (parte de `conferir_base.py`) |
+| `documentos_substituidos.py` | 4, 6 | As linhas de documento substituído: conferidas pelo pacote do RAD, ou listadas em `pacotes_do_rad.csv` (parte de `conferir_base.py`) |
 | `comparar_bases.py` | 3, 6 | O que mudou contra a base anterior, com causa vista de fora |
 | `casos_conhecidos.py` | 7 | Os casos de borda, com o valor que o documento dá (`casos_conhecidos.json`) |
 | `conferir_recibos.py` | 1, 2, 3, 5, 8, 9 | Os recibos da rodada contra a configuração e as regras do commit (`esperado.json`) |
@@ -19,7 +23,7 @@ A F6 ([roteiro da fase F](../../../docs/pesquisa/FASE_F_RODADA_INTEIRA.md)) pede
 - `ler`: há caso que pode ter causa documentada.
 - `nao_rodou`: faltou insumo. Nunca conta como aprovação, e a saída do script é 1.
 
-Com `--referencia leituras_rodada5.csv`, cada caso já lido na rodada5_base vem com a leitura feita, e a leitura da 4.0 começa pelos que saem com `novo` verdadeiro. São 2.736 leituras. A coluna `na_4_0` diz o que esperar:
+Com `--referencia leituras_rodada5.csv`, cada caso já lido na rodada5_base vem com a leitura feita, e a leitura da 4.0 começa pelos que saem com `novo` verdadeiro. São 2.869 leituras. A coluna `na_4_0` diz o que esperar:
 
 - `fica`: o caso tem causa que a 4.0 não muda.
 - `pode ficar`: há motivo compatível com a diferença, mas ele não foi provado caso a caso. Vale para os betas, a maior parte dessa lista.
@@ -32,9 +36,15 @@ Com `--referencia leituras_rodada5.csv`, cada caso já lido na rodada5_base vem 
 | Conferência | Na rodada5_base (11.704 linhas, 353 companhias) | Na 4.0 |
 | --- | --- | --- |
 | documento recebido até a formação, linha e componentes | nenhum caso em 11.704 linhas e 180.891 componentes | nenhum |
-| ativo, PL, receita acumulada iguais aos do documento | nenhum caso em cerca de 11.130 linhas | nenhum |
-| dívida | igual à da CVM em 11.130 linhas | igual à da CVM menos o arrendamento, mais as linhas das listas de nota, das letras do Carrefour e de outras obrigações. As listas foram medidas nas linhas da v17: um balanço que só entra agora aparece como caso, e se lê |
-| caixa | igual em 11.128 | casos só onde vale o saldo da DFC (`cash_from_cash_flow`) |
+| ativo, PL, receita acumulada iguais aos do documento | nenhum caso em cerca de 11.150 linhas | nenhum |
+| `doze_meses_nao_refeito` | 3 de 32.673 células: Cemig 12/2021 e Mills 12/2013 e 12/2018, as três lidas e certas | as mesmas; qualquer outra se lê antes de publicar |
+| `doze_meses_versao_substituida` | 352 de 2.569 células não saem da versão que sobrou; outras 1.965 só batem com ela, entregue depois da data, e também não estão provadas | perto de nenhuma, com os pacotes do RAD |
+| `doze_meses_trimestre_revisto` | 15 de 34.990: 12 pelo release do quarto trimestre, 3 pelo comparativo de documento já entregue | as mesmas |
+| `doze_meses_vazio` | 122 células vazias em que os documentos permitem alguma conta: 108 trazem a marca do motivo, 12 têm contas que não concordam, e 2 (caixa da 024929, 09 e 12/2022) ainda não têm motivo lido | pode mudar com as regras novas |
+| `substituido_sem_pacote` | 552 linhas de 540 documentos | nenhuma, com os pacotes do RAD |
+| `substituido_difere_da_que_sobrou` | 158 de 552: a reapresentação mudou a conta, e só o pacote mostra se a base está certa | nenhuma, com os pacotes do RAD |
+| dívida | igual à da CVM em 11.152 linhas | igual à da CVM menos o arrendamento, mais as linhas das listas de nota, das letras do Carrefour e de outras obrigações. As listas foram medidas nas linhas da v17: um balanço que só entra agora aparece como caso, e se lê |
+| caixa | igual em 11.150 | casos só onde vale o saldo da DFC (`cash_from_cash_flow`) |
 | `conta_nao_fecha` e `winsorizacao` | nenhum caso | nenhum |
 | `balanco_mais_novo_ignorado` | 14 | 2: Smart Fit 03/2023 (versão fora) e Celesc 12/2021 (3T21 fora da visão da época) |
 | `yahoo_com_serie_completa` (só com `--base40`) | 9.172 janelas do Yahoo com a série da B3 completa | nenhuma |
@@ -56,9 +66,11 @@ A dívida sem arrendamento foi testada com a coluna do painel da v17: igual à c
 
 ## Limites
 
-- Os dados abertos trazem as contas só da última versão de cada documento. Em 574 linhas da rodada5 o documento usado foi substituído, e o valor não se confere aqui (a data de entrega, sim). Com as versões 1 do RAD esse número sobe: conferir essas linhas contra os pacotes do RAD.
+- Os dados abertos trazem as contas só da última versão de cada documento. Na rodada5, 552 linhas usam documento substituído, e outras contas de doze meses usam uma parcela dele: são 635 documentos em `pacotes_do_rad.csv`, 95 só como parcela. Sem o pacote, a data de entrega se confere e o valor não. Isso vale também para as 1.965 células de doze meses que só batem com a versão que sobrou: ela foi entregue depois da data, e daqui não se distingue reapresentação que não mexeu na conta de uso de número posterior. Com as versões 1 do RAD o número sobe na 4.0. (Eram 574 linhas; 22 são de companhia que trocou de registro na CVM, e agora se acham pelo número do documento.)
+- O RAD recusa pedidos da nuvem. O leitor dos pacotes foi provado em pacotes reais, sem diferença: 216 contas do período iguais às dos dados abertos. Dois são do formato novo (DFP 113904 e ITR 115427). Falta um ITR de segundo ou terceiro trimestre no formato novo, em que o trimestre e o acumulado diferem. `extrair_rad.py` repete essa prova em todo pacote cuja versão está nos dois lados.
 - O quadro de capital só existe de 2020 em diante. Antes disso a quantidade se confere pelo FRE, que traz a data da aprovação do capital e não a da entrega das ações: é indício a 10%, e não prova. O FRE de anos depois reescreve a quantidade pela base nova, por isso só valem o do ano, o anterior e o seguinte.
-- A receita, o lucro e o caixa das operações de doze meses não são refeitos daqui: conferem-se pela razão (`conta_nao_fecha`), pelos componentes e por `atribuir`.
+- Nos doze meses, quando houve reapresentação no meio da janela, mais de uma conta é defensável. A conferência aceita qualquer uma das que se fazem com documentos entregues até a data, e `doze_meses_todas.parquet` guarda todas. Ela acusa valor que nenhum documento da data dá; não julga qual das contas a regra devia escolher.
+- O catálogo documental (`--catalogo`) traz números lidos do release por pessoa. A conferência usa o número e a data dele, e não relê o PDF.
 - Os betas saem só da série da B3. Onde a base usa a antecessora ou tira o mês de um evento, os meses diferem, e a comparação é só indício.
 
 ## Como rodar quando a base sair
@@ -68,13 +80,17 @@ Da raiz do repositório, no commit da rodada. No PC, cada script vai por `python
 ```
 A=versionado/audits/auditoria_base40_20261224
 python -I $A/extrair_cvm.py <pasta dos zips> <cvm>
-python -I $A/conferir_base.py --base <base> --cvm <cvm> --series-b3 <series_b3.parquet da rodada> --saida <saida> --repositorio . --referencia $A/leituras_rodada5.csv --base40
+python -I $A/extrair_janelas.py <pasta dos zips> <cvm> 4
+python -I $A/conferir_base.py --base <base> --cvm <cvm> --series-b3 <series_b3.parquet da rodada> --saida <saida> --repositorio . --referencia $A/leituras_rodada5.csv --catalogo <documentary_accounts_reviewed.json> --base40
+python -I $A/extrair_rad.py <pasta dos pacotes do RAD> <cvm> <saida>/pacotes_do_rad.csv   # e conferir_base.py de novo
 python -I $A/comparar_bases.py --nova <base>/base_principal.parquet --anterior <rodada5_base>/base_principal.parquet --auditadas <base>/observacoes_auditadas.parquet --universo <base>/universo_amostra.parquet --repositorio . --saida <saida>
 python -I $A/casos_conhecidos.py --base <base>/base_principal.parquet --painel <release>/painel_fundamentos.parquet --reapresentado <release>/painel_reapresentado.parquet --saida <saida>
 python -I $A/conferir_recibos.py --repositorio . --saida <saida> --preparos <rodada6_0>/preparo.json <rodada6_1>/preparo.json <rodada6>/preparo.json --ff3 <ff3>/codigo_da_rodada.json --atribuicao <atribuicao_...> --recibos-base <recibos da cadeia> --base <base> --qualidade <qualidade.json> --release <release.json> --segunda <manifest.json da segunda execução>
 ```
 
-**Arquivos que saem do PC:** `base_principal`, `observacoes_auditadas`, `universo_amostra`, `metadados_regressoras` e `limites_winsorizacao` (parquet) com o `manifest.json` da base; os dois painéis e o `release.json`; os três `preparo.json`; `codigo_da_rodada.json` da FF3; a pasta de `atribuir`; os recibos da cadeia; `qualidade.json`; a série da B3 usada na rodada; e o manifesto da segunda execução.
+**Documentos substituídos, em dois passos.** A primeira passada de `conferir_base.py` grava `pacotes_do_rad.csv`. No PC, `extrair_rad.py` lê esses pacotes de `C:/motor_execucoes/rad_versoes_20261024/pacotes`, sem baixar nada, e grava `contas_rad.parquet`, `janelas_rad.parquet` e `pacotes_rad.csv`. Com os três na pasta `<cvm>`, a segunda passada confere essas linhas com o mesmo rigor das outras. O que não estiver na pasta do PC se pede ao RAD, com cartão do pesquisador. A pasta e a cobertura dela ainda não foram conferidas com esta lista.
+
+**Arquivos que saem do PC:** `contas_rad.parquet`, `janelas_rad.parquet` e `pacotes_rad.csv`; `documentary_accounts_reviewed.json`; `base_principal`, `observacoes_auditadas`, `universo_amostra`, `metadados_regressoras` e `limites_winsorizacao` (parquet) com o `manifest.json` da base; os dois painéis e o `release.json`; os três `preparo.json`; `codigo_da_rodada.json` da FF3; a pasta de `atribuir`; os recibos da cadeia; `qualidade.json`; a série da B3 usada na rodada; e o manifesto da segunda execução.
 
 ## Achados ao preparar
 
@@ -88,4 +104,4 @@ python -I $A/conferir_recibos.py --repositorio . --saida <saida> --preparos <rod
 
 ## Prova
 
-`testar_conferencias.py` na rodada5_base: os 48 erros plantados foram acusados, 34 na base e na comparação e 14 nos recibos. O conjunto certo de recibos passou inteiro. A parte dos recibos roda também em `tests/test_auditoria_base40.py`.
+`testar_conferencias.py` na rodada5_base: os 59 erros plantados foram acusados, 45 na base e na comparação e 14 nos recibos. Onze são dos doze meses e dos documentos substituídos, com quatro documentos transformados em versão substituída, dois com o pacote do RAD e dois sem. O conjunto certo de recibos passou inteiro. A parte dos recibos, a conta dos doze meses e o leitor do RAD rodam também em `tests/test_auditoria_base40.py`.
