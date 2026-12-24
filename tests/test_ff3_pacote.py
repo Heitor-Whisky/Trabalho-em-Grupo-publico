@@ -1943,6 +1943,10 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     grup = [(D("2015-12-01"), "ON", 0.02, D("2015-11-01"))]
     assert confere("2015-12-31", 363051086.0 / 50, 106666667.0, ja, eventos=grup) == fica
     assert confere("2014-09-15", 100.0, docs=(("2014-05-30", 100.0), ("2013-12-31", 80.0))) == (fre, 40.0, False)
+    # aumentos seguidos de tamanho parecido (_r66, 015636): 98.105.660 + 2.135.697 cai a 0,5% da âncora, mas a mudança anterior (1.675.907) não é este aumento
+    seguidos = (("2014-05-30", 99781567.0), ("2013-12-31", 98105660.0))
+    assert confere("2014-06-23", 99782000.0, 2135697.0, seguidos) == fica and confere("2014-06-25", 99782000.0, 2135697.0, seguidos) == (fre, 2135697.0, False)
+    assert confere("2014-06-23", 101917264.0, 2135697.0, seguidos) == ("2014-06-23", 0.0, False)
     # o aumento entra na base da âncora, com o evento no meio (020354, 021482: a âncora certa não leva marca)
     split = [(D("2014-08-01"), "ON", 0.1, D("2014-07-01"))]
     assert confere("2014-09-15", 14.0, eventos=split) == fica
@@ -2345,7 +2349,7 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
         especies.setdefault((r["company_id"], r["doc_id"]), []).append(r["especie"])
     assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069", "BR_CVM_015423", "BR_CVM_020702",
                                        "BR_CVM_006505", "BR_CVM_023310", "BR_CVM_025160", "BR_CVM_007811", "BR_CVM_003050", "BR_CVM_023485",
-                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990", "BR_CVM_020044", "BR_CVM_022020", "BR_CVM_024228", "BR_CVM_020141", "BR_CVM_024058", "BR_CVM_025135", "BR_CVM_025496", "BR_CVM_021130", "BR_CVM_003050", "BR_CVM_004030", "BR_CVM_025690", "BR_CVM_025763", "BR_CVM_019909", "BR_CVM_025836") else ["ON", "PN"]) for (c, _), e in especies.items())
+                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990", "BR_CVM_020044", "BR_CVM_022020", "BR_CVM_024228", "BR_CVM_020141", "BR_CVM_024058", "BR_CVM_025135", "BR_CVM_025496", "BR_CVM_021130", "BR_CVM_003050", "BR_CVM_004030", "BR_CVM_025690", "BR_CVM_025763", "BR_CVM_019909", "BR_CVM_025836", "BR_CVM_019739", "BR_CVM_022608", "BR_CVM_023825", "BR_CVM_024848", "BR_CVM_026034", "BR_CVM_020346", "BR_CVM_024384", "BR_CVM_023248", "BR_CVM_014176", "BR_CVM_020540", "BR_CVM_020702", "BR_CVM_020907", "BR_CVM_023310", "BR_CVM_024821", "BR_CVM_019445", "BR_CVM_021881", "BR_CVM_016306", "BR_CVM_025011", "BR_CVM_020931") else ["ON", "PN"]) for (c, _), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
