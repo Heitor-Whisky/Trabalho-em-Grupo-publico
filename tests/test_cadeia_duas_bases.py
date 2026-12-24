@@ -61,6 +61,7 @@ def second_config(root: Path) -> dict:
     log = "data/research/cap_nova/log_marca.csv"
     raw.pop("mercado_estendido")
     raw.pop("decisoes_da_base")
+    raw.pop("textos_do_dicionario")  # como as decisões, a segunda os herda pela configuração
     raw |= {"rotulo": "r3", "anterior": "r2_base", "rotulo_base": "r3_base", "rodada": (motor / "vivo_r3").as_posix(), "staging": (motor / "vivo_r3_base").as_posix(),
             "recibos": "data/audits/r3_base", "base_anterior": raw["base_nova"], "base_nova": "data/live/bases/viva_r3",
             "staging_anterior": (motor / "vivo_r2_base/base_sinais").as_posix(), "recibos_anterior": raw["recibos"], "rodada_anterior": raw["rodada"],
@@ -89,6 +90,9 @@ def first_base(tmp_path_factory):
         raw = steps(json.loads((root / CONFIG).read_text("utf8")), CAP, "series_b3.parquet", "declaracao.json")
         raw["mercado_estendido"] = {"pasta": MARKET, "fila_lida": f"{MARKET}/fila_lida.csv", "outros": {"risk_free": f"{MARKET}/cdi.parquet", "market_factors": f"{MARKET}/nefin.csv"}}
         raw["decisoes_da_base"] = {"fca_situation": True}  # como a 4.0; a segunda a herda pela configuração
+        raw["textos_do_dicionario"] = "data/research/textos.json"
+        mundo.write_json(root / raw["textos_do_dicionario"], {"base": {"substitui": {"return_future_pct": {"definition": "Retorno pela B3 em todo mês completo"}},
+                                                                       "acrescenta": {"assets": {"definition": "Ativo total", "unit": "BRL nominal"}}}})
         mundo.write_json(root / CONFIG, raw)
         m.chdir(root)
         cadeia.run(cli.ordem(load(CONFIG), CONFIG))
@@ -120,6 +124,16 @@ def test_o_painel_igual_devolve_a_primeira_base_na_trava(world):
     assert KEPT in marks(c.LAYERS) and marks(c.LAYERS) == marks(c.OLD_BASE)
     assert comum.read_json(c.O / "camadas/controle.json")["marcas_de_passo_proprio"] == [capitalizacao.PROOF, retornos.MARK]
     assert comum.previous_approval(c)["fonte"] == comum.START
+
+
+def test_os_textos_novos_do_dicionario_entram_na_primeira_e_a_segunda_os_herda(world):
+    c, second = load(CONFIG), load(CONFIG2)
+    check = comum.read_json(c.O / "decisoes/conferencia.json")["conferencia"]["dicionario"]
+    assert check["ok"] and check["textos"] == 2 and check["entradas"]["depois"] >= check["entradas"]["antes"] + 1
+    for folder in (c.NEW_BASE, second.RUN_BASE / "resultado"):
+        text = {r["variable"]: r for r in pl.read_parquet(folder / "dicionario.parquet").iter_rows(named=True)}
+        assert text["return_future_pct"]["definition"] == "Retorno pela B3 em todo mês completo" and text["return_future_pct"]["unit"] == "pontos percentuais"
+        assert (text["assets"]["definition"], text["assets"]["unit"]) == ("Ativo total", "BRL nominal")
 
 
 def test_so_o_que_e_novo_entra_nos_passos_da_segunda(world):

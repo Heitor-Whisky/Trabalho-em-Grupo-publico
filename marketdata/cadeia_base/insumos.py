@@ -64,9 +64,9 @@ ETAPAS = {
     "conferir-formacao-sinais": ["catalogo", "congelados", "staging", "insumos_da_base_anterior", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
     "conferir-sinais": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
     "configurar-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "capitalizacao_nova",
-                            "mercado_estendido", "retornos_novos"],
+                            "mercado_estendido", "retornos_novos", "textos_do_dicionario"],
     "conferir-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior",
-                          "capitalizacao_nova", "mercado_estendido", "retornos_novos"],
+                          "capitalizacao_nova", "mercado_estendido", "retornos_novos", "textos_do_dicionario"],
     "copiar": ["catalogo", "congelados", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "saida_da_copia", "capitalizacao_nova",
                "mercado_estendido", "retornos_novos"],
 }
@@ -149,6 +149,7 @@ def grupos(c) -> dict:
         "capitalizacao_nova": (_capitalizacao_nova(c), []),
         "mercado_estendido": (_mercado_estendido(c), []),
         "retornos_novos": (_retornos_novos(c), []),
+        "textos_do_dicionario": ([c.path(c.raw["textos_do_dicionario"])] if c.raw.get("textos_do_dicionario") else [], []),
     }
     pre = c.O / "preflight.json"
     frozen = list(read_json(pre).get("checagens", {}).get("congelados", {}).get("sha256", {})) if pre.exists() else []

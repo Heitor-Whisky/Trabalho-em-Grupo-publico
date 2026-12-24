@@ -53,6 +53,7 @@ def update_arguments(parser):
     parser.add_argument("--a-partir", dest="a_partir", help="rodada anterior: reaproveita as companhias sem mudança, e em reescrita e atribuir é a rodada de referência")
     parser.add_argument("--ate", help="em preparar, tira os documentos entregues depois desta data")
     parser.add_argument("--regra", type=Path, action="append", help="em publicar, um arquivo de mudança de regra (marketdata/live/rules.py): aceita as mudanças que a regra cobre em todas as companhias; repita para mais de uma; em atribuir, cada regra nova desde a rodada anterior")
+    parser.add_argument("--textos", type=Path, help="em publicar, o arquivo dos textos novos do dicionário (versionado/live/dicionario_base/<arquivo>.json, bloco painel): troca o texto de variáveis que o dicionário já tem")
     parser.add_argument("--dicionario", type=Path, help="em preparar, o dicionário da etapa current no lugar do v10d da v17; a rodada é inteira")
     parser.add_argument("--quebras-receita", dest="quebras_receita", action="store_true", help="em preparar, põe nos contratos a trava das quebras de apresentação da receita (5a): o TTM somado que cruza uma quebra usa a rota do acumulado, marcada, ou fica vazio")
     parser.add_argument("--contratos-v17", dest="contratos_v17", action="store_true", help="em preparar sem --quebras-receita, confirma os contratos da v17: as regras de contrato registradas em versionado/live (companhia-veículo, identidade do lucro, conflito de rotas) ficam desligadas; sem esta opção nem --quebras-receita, o preparo para")
