@@ -456,3 +456,16 @@ def test_the_release_configuration_reads_the_run_relative_to_its_folder(tmp_path
     assert (cfg["output"], cfg["universe"], cfg["documents"], cfg["runs"]["pit"], cfg["runs"]["pit_gaps"]) == (
         "release", "u.parquet", "../insumos/d.parquet", "../pit/reintegrado", "lacunas")
     assert cfg["selection"] == str(tmp_path / "s.parquet") and cfg["previous_delivery"] == str(previous["entrega"])
+
+
+def test_the_first_versions_are_those_of_the_preparation_that_the_previous_release_lacked(tmp_path, monkeypatch):
+    run = update.Run("r9", tmp_path)
+    monkeypatch.setattr(type(run), "work", property(lambda self: tmp_path / "r9"), raising=False)
+    (tmp_path / "r9").mkdir()
+    keys = lambda *k: pl.DataFrame({"document_key": list(k)})
+    keys("S|ITR|2021-09-30|2|51", "S|ITR|2021-09-30|1|50", "S|ITR|2021-06-30|1|40", "S|ITR|2026-09-30|1|90").write_parquet(tmp_path / "agora.parquet")
+    keys("S|ITR|2021-09-30|2|51", "S|ITR|2021-06-30|1|40").write_parquet(tmp_path / "antes.parquet")
+    monkeypatch.setattr(release, "pit_documents", lambda r: str(tmp_path / "agora.parquet"))
+    assert release.first_versions(run, tmp_path / "antes.parquet") == []  # a run prepared without --versao1
+    (tmp_path / "r9/preparo.json").write_text(json.dumps({"por_versao": {"50": {}, "40": {}, "77": {}}}), encoding="utf8")
+    assert release.first_versions(run, tmp_path / "antes.parquet") == ["S|ITR|2021-09-30|1|50"]

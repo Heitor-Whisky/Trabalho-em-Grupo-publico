@@ -7,7 +7,9 @@ b3: the COTAHIST of the year (data/research/cotahist_b3_<date>: the ZIP, its spo
 cotahist_vista_v11_20261004 and a manifest) and the B3 events of every issuer code of the reference series of the formation, plus every
 code traded in the spot market after the series end that the FCA maps to one company (data/research/eventos_b3_<date>: the responses as
 they came, by marketdata.sources.b3.listed_companies, with the issuer rule of every collection since v8). The trading names come from the
-spot market under BDI v1, the old years from cotahist_vista_v11_20261004 and this year from the new file.
+spot market under BDI v1, the old years from cotahist_vista_v11_20261004 and this year from the new file. A year that the old folder has only in
+part (2026, up to 01/10) is downloaded again with the vintage once it is over: in January the file of the new year alone would leave October to
+December of 2026 out of every series.
 yahoo: the daily chart of every symbol the formation's Yahoo collection observed, with the same start and the same ISIN binding as that
 collection (data/research/precos_yahoo_<date>: workspace/, precos.parquet, fontes.csv and cobertura.csv in the columns of
 precos_yahoo_v12_20261017). The end is the last session of the newest COTAHIST vintage, never today: a bar of an open session would
@@ -208,8 +210,29 @@ def _write_json(path: Path, body: dict) -> None:
     path.write_text(json.dumps(body, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf8")
 
 
+YEAR_END = (12, 20)  # a year whose last session is before this day is not whole
+
+
+def _last_session(path: Path) -> date:
+    return date.fromisoformat(str(pl.scan_parquet(path).select(pl.col("date").cast(pl.String).str.slice(0, 10).max()).collect().item()))
+
+
+def _year_of(path: Path) -> int:
+    return int(path.stem.rsplit("_", 1)[1])
+
+
+def years_to_complete(root: Path, year: int) -> list:
+    """The years before ``year`` that the old folder has only in part, or does not have after its last one."""
+    old = {_year_of(p): p for p in buscar(root, OLD_VISTA, "COTAHIST_VISTA_*.parquet")}
+    if not old:
+        return []
+    partial = [y for y, p in old.items() if y < year and _last_session(p) < date(y, *YEAR_END)]
+    return sorted({*partial, *range(max(old) + 1, year)})
+
+
 def renew_cotahist(root: Optional[Path] = None, today: Optional[date] = None, year: Optional[int] = None, downloader=None) -> dict:
-    """The COTAHIST ZIP of ``year`` (default: this year) and its spot-market parquet, in data/research/cotahist_b3_<today>."""
+    """The COTAHIST ZIP of ``year`` (default: this year) and its spot-market parquet, in data/research/cotahist_b3_<today>, with the earlier years the
+    old folder lacks (``years_to_complete``) under ``anos_anteriores`` of the manifest."""
     from marketdata.config import load_config
     from marketdata.sources.base import BaseDownloader
 
@@ -220,17 +243,21 @@ def renew_cotahist(root: Optional[Path] = None, today: Optional[date] = None, ye
     config = load_config()
     downloader = downloader or BaseDownloader(timeout=config.network.timeout * 2, retries=config.network.retries,
                                               backoff_factor=config.network.backoff_factor, user_agent=config.network.user_agent)
-    url = config.sources.b3_cotahist_pattern.format(year=year)
-    archive = partial / f"COTAHIST_A{year}.ZIP"
-    result = downloader.download_file(url, archive, force=True, is_zip=True)
-    if not result.success:
-        shutil.rmtree(partial)
-        raise RuntimeError(f"COTAHIST_A{year}: {result.error_message}")
-    parsed = market.parse_cotahist_vista(archive, partial / "vista" / f"COTAHIST_VISTA_{year}.parquet")
-    manifest = {"url": url, "baixado_em": today.isoformat(), "ano": year, "arquivo": archive.name, "sha256": parsed["source_sha256"],
-                "vista": {"arquivo": f"vista/COTAHIST_VISTA_{year}.parquet", "sha256": parsed["target_sha256"], "linhas": parsed["rows"],
+
+    def fetch(y: int) -> dict:
+        url = config.sources.b3_cotahist_pattern.format(year=y)
+        archive = partial / f"COTAHIST_A{y}.ZIP"
+        result = downloader.download_file(url, archive, force=True, is_zip=True)
+        if not result.success:
+            shutil.rmtree(partial)
+            raise RuntimeError(f"COTAHIST_A{y}: {result.error_message}")
+        parsed = market.parse_cotahist_vista(archive, partial / "vista" / f"COTAHIST_VISTA_{y}.parquet")
+        return {"url": url, "baixado_em": today.isoformat(), "ano": y, "arquivo": archive.name, "sha256": parsed["source_sha256"],
+                "vista": {"arquivo": f"vista/COTAHIST_VISTA_{y}.parquet", "sha256": parsed["target_sha256"], "linhas": parsed["rows"],
                           "primeiro_pregao": parsed["first"], "ultimo_pregao": parsed["last"],
                           "linhas_de_outro_mercado_com_tamanho_errado": parsed["other_market_lines_of_wrong_length"]}}
+    earlier = [fetch(y) for y in years_to_complete(root, year)]
+    manifest = fetch(year) | ({"anos_anteriores": earlier} if earlier else {})
     _write_json(partial / "manifest.json", manifest)
     _promote(partial, target)
     return manifest | {"safra": str(target)}
@@ -245,11 +272,15 @@ def latest_cotahist(root: Path) -> Path:
 
 
 def vintage_vista(root: Path, vintage: Optional[Path] = None) -> list:
-    """The spot-market files of a COTAHIST vintage: the old years of cotahist_vista_v11_20261004 and the vintage's year."""
+    """The spot-market files of a COTAHIST vintage: the old years of cotahist_vista_v11_20261004 and the vintage's own (``anos_anteriores`` and its
+    year). Stops when a year before the vintage's is there only in part or is missing: the sessions in between would be lost without a sign."""
     vintage = Path(vintage or latest_cotahist(root))
     manifest = json.loads(localizar(vintage / "manifest.json", root).read_text(encoding="utf8"))
-    old = [p for p in buscar(root, OLD_VISTA, "COTAHIST_VISTA_*.parquet") if int(p.stem.rsplit("_", 1)[1]) < manifest["ano"]]
-    return old + [localizar(vintage / manifest["vista"]["arquivo"], root)]
+    own = {m["ano"]: localizar(vintage / m["vista"]["arquivo"], root) for m in [*manifest.get("anos_anteriores", []), manifest]}
+    old = [p for p in buscar(root, OLD_VISTA, "COTAHIST_VISTA_*.parquet") if _year_of(p) < manifest["ano"] and _year_of(p) not in own]
+    if lacking := [y for y in years_to_complete(root, manifest["ano"]) if y not in own]:
+        raise ValueError(f"a safra {vintage.name} não traz o COTAHIST de {lacking}, que a pasta antiga só tem em parte: baixe a safra de novo (fontes b3)")
+    return sorted(old, key=_year_of) + [own[y] for y in sorted(own)]
 
 
 def renew_events(root: Optional[Path] = None, today: Optional[date] = None, config: Path = FORMATION, safra: Optional[Path] = None, **client_args) -> dict:

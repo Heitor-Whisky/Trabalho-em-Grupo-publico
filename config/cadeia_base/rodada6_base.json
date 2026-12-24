@@ -1,0 +1,91 @@
+{
+ "descricao": "A Base 4.0 (release rodada6_base): a base viva sobre o painel da rodada6, refeita da rodada5_base, com a capitalização da base inteira, o mercado estendido até 04/01/2027, os retornos e os sinais da B3 e as decisões da base, cada um em passo com controle próprio. Este arquivo entra na identidade de cada recibo: não se muda depois do preflight. O roteiro está em docs/pesquisa/FASE_F_RODADA_INTEIRA.md.",
+ "rotulo": "rodada6",
+ "anterior": "rodada5",
+ "rotulo_base": "rodada6_base",
+ "motor": "C:/motor_execucoes",
+ "rodada": "C:/motor_execucoes/vivo_rodada6",
+ "staging": "C:/motor_execucoes/vivo_rodada6_base",
+ "recibos": "data/audits/rodada6_base_20270105",
+ "base_anterior": "data/live/bases/viva_20261125_rodada5",
+ "base_nova": "data/live/bases/viva_20270104_rodada6",
+ "staging_anterior": "C:/motor_execucoes/vivo_rodada5_base",
+ "recibos_anterior": "data/audits/rodada5_base_20261212",
+ "rodada_anterior": "C:/motor_execucoes/vivo_rodada5",
+ "rotulo_rodada_anterior": "rodada5",
+ "configuracao_da_linhagem": "examples/prepare_didactic_panel_v17.json",
+ "fontes_marcas": {
+  "fixed": "versionado/audits/didatico_v12_4_20261018/marcas_v12_4.csv",
+  "units": "versionado/research/ff3_capitalizacao_v12_4_20261018/correcoes_capitalizacao_v12_4.csv",
+  "capitalization_v15": "versionado/research/ff3_capitalizacao_v15_20261024/correcoes_capitalizacao_v15.csv",
+  "capitalization_v15_3": "versionado/research/ff3_capitalizacao_v15_3_20261027/correcoes_capitalizacao_v15_3.csv",
+  "capitalization_v17": "versionado/research/ff3_capitalizacao_v17_20261030/correcoes_capitalizacao_v17.csv",
+  "cfo_levels": "versionado/audits/didatico_v17_20261030/niveis_fco_v17.csv",
+  "successions": "versionado/insumos/formacao/bloco8/sucessoes_liquidez.csv",
+  "anchor": "versionado/audits/formacao_v17_20261030/resultado/painel_formacao.parquet",
+  "live_capitalization": [
+   "versionado/research/ff3_capitalizacao_bloco8_20261126/correcoes_capitalizacao_bloco8.csv"
+  ]
+ },
+ "log_auditoria": "versionado/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
+ "log_marca": "versionado/audits/base_capunica_20261204/marcas/log_marca.csv",
+ "nome_correcoes": "correcoes_valor_rodada6.csv",
+ "correcoes_v17": "so_sobre_valor_corrigido",
+ "amostra_principal_esperada": {
+  "linhas": 11704,
+  "companhias": 353
+ },
+ "regra_da_trava": "regras_rodada6",
+ "rotulos_da_trava": {
+  "a": "viva_20261125_rodada5",
+  "b": "viva_20270104_rodada6"
+ },
+ "trava": {
+  "_decisoes": "Heitor, 12/12/2026: 'Aceitar com prova por linha' (12:53 UTC); 026441 e motivos próprios dos cenários (13:49 UTC); herança do índice (15:02 e 15:05 UTC, em recalcular_marcas); nome pela trilha, 'Aceitar, na célula exata' (15:23 UTC)",
+  "so_elegibilidade": "aceitar",
+  "motivos_proprios": true,
+  "nome_pela_trilha": true
+ },
+ "colunas_retiradas_da_formacao": [],
+ "cadeia_antiga": [
+  "vivo_rodada5_base",
+  "data/live/rodada5/",
+  "data/live/rodada5_base/",
+  "vivo_rodada4_base",
+  "data/live/rodada4/",
+  "data/live/rodada4_base/",
+  "vivo_capunica",
+  "data/live/rodada3/",
+  "base_viva_rodada3_20261201"
+ ],
+ "trava_anterior": "trava_aceitar_com_motivos_proprios.json",
+ "correcoes_novas": "versionado/live/correcoes_valor/correcoes_notas_20261223.csv",
+ "capitalizacao_nova": {
+  "tabela": "C:/motor_execucoes/capitalizacao_rodada6/capitalizacao_documental_contemporanea.parquet",
+  "log_marca": "C:/motor_execucoes/capitalizacao_rodada6/log_marca.csv"
+ },
+ "mercado_estendido": {
+  "pasta": "C:/motor_execucoes/mercado_rodada6",
+  "fila_lida": "C:/motor_execucoes/mercado_rodada6/fila_lida.csv",
+  "outros": {
+   "risk_free": "data/research/cdi_bcb_20270105/cdi_diario.parquet",
+   "market_factors": "versionado/research/nefin_20261018/nefin_factors.csv"
+  },
+  "fatores_ate": "2026-09-08"
+ },
+ "retornos_novos": {
+  "registro": "versionado/live/deslistagem/registro_deslistagem.csv",
+  "series_b3": [
+   "C:/motor_execucoes/series_b3_rodada6/series_b3.parquet"
+  ],
+  "declaracao": "config/cadeia_base/rodada6_retornos_declaracao.json",
+  "parcelas": "versionado/live/parcelas_b3/parcelas_iguais.csv",
+  "direitos": "versionado/live/direitos_subscricao/direitos_subscricao.csv"
+ },
+ "sinais_b3": true,
+ "decisoes_da_base": {
+  "debt_without_leases": true,
+  "fca_situation": true
+ },
+ "textos_do_dicionario": "versionado/live/dicionario_base/textos_base_4_0.json"
+}
