@@ -1160,6 +1160,41 @@ def test_e02_balanco_antigo_reapresentado_nao_condena_documento_novo(tmp_path, m
     assert triar(True, [itr, ("ITR", 1, "2024-09-30", "2024-11-14", 2e6), velho, ("ITR", 1, "2025-03-31", "2025-05-10", 5e8)])[1] == ok
 
 
+def test_e02_balanco_liquido_da_tesouraria(tmp_path, monkeypatch):
+    """Ensaio do PR 152 (chave BALANCO_LIQUIDO_DA_TESOURARIA; 006211 03/2015): as emitidas do balanço já vêm sem a tesouraria, e a soma dá as do último FRE entregue."""
+    D, S = date.fromisoformat, pl.String
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"BALANCO_LIQUIDO_DA_TESOURARIA": True})
+    sem_ev = pl.DataFrame(schema={"company_id": S, "especie": S, "data_ex": pl.Date, "razao": pl.Float64})
+
+    def corrigir(emitidas, tesouraria, fres=(("2015-04-23", 124973750.0),), ev=sem_ev, pub="2015-05-14", antes=()):
+        l_ = [("2015-03-31", pub, emitidas, tesouraria), *antes]
+        itr = pl.DataFrame({"company_id": ["006211"] * len(l_), "especie": ["ON"] * len(l_), "tipo_doc": ["ITR"] * len(l_), "doc_id": [str(46925 - i) for i in range(len(l_))],
+                            "versao": [1] * len(l_), "data_ref": [D(x[0]) for x in l_], "data_pub": [D(x[1]) for x in l_], "emitidas": [x[2] for x in l_], "tesouraria": [x[3] for x in l_]})
+        fre = pl.DataFrame([{"company_id": "006211", "especie": "ON", "doc_id": str(i), "versao": 1, "data_ref": D(p), "data_pub": D(p), "emitidas": q} for i, (p, q) in enumerate(fres)])
+        pac._LIQUIDOS.clear()
+        r = pac.somar_tesouraria_do_liquido(itr, fre, ev)
+        assert r.drop("emitidas").equals(itr.drop("emitidas")) and sum(x["doc_id"] == "46925" for x in pac._LIQUIDOS) == (r["emitidas"][0] != emitidas)
+        return r["emitidas"][0]
+
+    assert corrigir(121974000.0, 3000000.0) == 124974000.0
+    assert corrigir(124974000.0, 3000000.0) == 124974000.0                       # já traz as emitidas
+    assert corrigir(121970000.0, 3000000.0) == 121970000.0                       # a soma não fecha com o FRE
+    assert corrigir(124972000.0, 2000.0) == 124972000.0                          # tesouraria do tamanho do arredondamento
+    assert corrigir(124973339.0, 411.0) == 124973750.0 and corrigir(124973340.0, 412.0) == 124973340.0   # em unidades, a tolerância é de uma ação
+    assert corrigir(121974000.0, 3000000.0, pub="2015-04-22") == 121974000.0     # FRE ainda não entregue
+    assert corrigir(121974000.0, 3000000.0, fres=(("2014-01-02", 124973750.0),)) == 121974000.0          # FRE distante
+    # revisão do PR 152 (M1): metade da tesouraria cancelada e metade mantida (008087 03/2014), também quando o balanço seguinte repete o quadro
+    dez, mar = ("2014-12-31", "2015-03-20", 124974000.0, 6001000.0), ("2015-02-28", "2015-04-30", 121974000.0, 3000000.0)
+    assert corrigir(121974000.0, 3000000.0, antes=[dez]) == corrigir(121974000.0, 3000000.0, antes=[mar, dez]) == 121974000.0
+    # o anterior também é líquido, tem outra tesouraria, ou ainda não foi entregue; e o cancelamento que só vem no FRE seguinte (020974 06/2011) não impede a soma
+    assert corrigir(121974000.0, 3000000.0, antes=[("2014-12-31", "2015-03-20", 118974000.0, 6000000.0)]) == 124974000.0
+    assert corrigir(121974000.0, 3000000.0, antes=[("2014-12-31", "2015-03-20", 124974000.0, 2800000.0)]) == 124974000.0
+    assert corrigir(121974000.0, 3000000.0, antes=[("2014-12-31", "2015-06-20", 124974000.0, 6000000.0)]) == 124974000.0
+    assert corrigir(121974000.0, 3000000.0, fres=(("2015-04-23", 124973750.0), ("2015-06-01", 121973750.0))) == 124974000.0
+    ev = pl.DataFrame({"company_id": ["006211"], "especie": ["ON"], "data_ex": [D("2015-04-10")], "razao": [2.0]})
+    assert corrigir(121974000.0, 3000000.0, ev=ev) == 121974000.0
+
+
 def test_e02_distribuicao_quadro_adiantado_fica(tmp_path, monkeypatch):
     """Revisão do PR 128 (B2; 010960 FRE 57136): o quadro (2.529.419) já está na base do grupamento 0,02 com data ex em 01/06/2016, um dia depois da
     entrega, e a distribuição é a de antes (126,5 mi); o balanço levado até depois da data ex bate com o quadro, e a versão fica."""
@@ -1179,6 +1214,26 @@ def test_e02_distribuicao_quadro_adiantado_fica(tmp_path, monkeypatch):
         pac._RAD_CACHE["ruins"] = [dict(pac._RAD_CACHE["ruins"][0])] if pac._RAD_CACHE["ruins"] else [{"company_id": "010960", "ano_fre": "2016", "ID_Documento": "57136",
                                    "Versao": "1", "entrega": D("2016-05-31"), "Quantidade_Total_Acoes": 2529419.0, "total_implicito": 126471030.0, "dif_log_distribuicao": -3.9}]
         assert pac._distribuicao_confirmada(itr) == sai
+
+
+def test_e02_distribuicao_nao_tira_documento_com_leitura_curada(tmp_path, monkeypatch):
+    """Ensaio do PR 152 (014524 FRE 69050): o quadro traz só a emissão, e um balanço novo confirma a distribuição; com leitura ou descarte curado das emitidas, a
+    versão fica para a curadoria corrigir; o descarte só da tesouraria não a protege, e o FRE de outra companhia com o mesmo número continua julgado."""
+    D, S = date.fromisoformat, pl.String
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"DISTRIBUICAO_NO_RAD": True})
+    itr = pl.DataFrame({"company_id": ["014524"], "tipo_doc": ["ITR"], "doc_id": ["73441"], "versao": [1], "data_ref": [D("2017-09-30")], "especie": ["ON"], "emitidas": [204011012.0]})
+    fre_rad = pl.DataFrame({"company_id": ["014524"], "especie": ["ON"], "doc_id": ["69050"], "versao": [1]}, schema={"company_id": S, "especie": S, "doc_id": S, "versao": pl.Int64})
+    ruim = {"company_id": "014524", "ano_fre": "2017", "ID_Documento": "69050", "Versao": "1", "entrega": D("2017-10-10"), "Quantidade_Total_Acoes": 15833674.0,
+            "total_implicito": 204011012.0, "dif_log_distribuicao": -2.56}
+    curado = tmp_path / "curado.csv"
+    pac._EV_D225 = {}
+    for chave, companhia, campos, sai in ((None, None, "", True), ("LEITURAS_CURADAS", "014524", None, False), ("DESCARTES_CURADOS", "014524", "emitidas;tesouraria", False),
+                                          ("DESCARTES_CURADOS", "014524", "tesouraria", True), ("LEITURAS_CURADAS", "000001", None, True)):
+        for k in ("LEITURAS_CURADAS", "DESCARTES_CURADOS"):
+            monkeypatch.setattr(sys.modules["comum"], k, curado if k == chave else None)
+        curado.write_text("company_id,doc_id" + (f"\n{companhia},69050" if campos is None else f",campos\n{companhia},69050,{campos}") + "\n", "utf8")
+        pac._RAD_CACHE.update({"r": (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None), "dsd": [], "ruins": [dict(ruim)]})
+        assert pac._distribuicao_confirmada(itr) == ({("014524", "69050", 1)} if sai else set())
 
 
 def test_e02_versao_enet_com_17_3_da_ultima(tmp_path, monkeypatch):
@@ -1504,8 +1559,8 @@ def test_e04_tesouraria_sem_o_cancelado(tmp_path, monkeypatch):
         q, c = e04.tesouraria_sem_o_cancelado(em, "ON", anc_q, fre, ta, [itr, fre], curados, a, d)
         return (round(q) if q is not None else None), (c["doc"] if isinstance(c, dict) else c)
 
-    def ato(q, ref="2021-03-31", doc_="ato", entrega="2021-05-10"):
-        return {"ref": D(ref), "q": q, "doc": doc_, "entrega": D(entrega)}
+    def ato(q, ref="2021-03-31", doc_="ato", entrega="2021-05-10", ate=None):
+        return {"ref": D(ref), "q": q, "doc": doc_, "entrega": D(entrega), "ate": D(ate) if ate else None}
     assert regra(960e6, 50e6, [ato(40e6)]) == (10e6, "ato")
     # a quantidade do ato bate a 0,5%; a tesouraria cai o mesmo que as emitidas, e a circulação é a do documento da tesouraria (950 mi)
     assert regra(960e6, 50e6, [ato(40.1e6)]) == (10e6, "ato")
@@ -1520,9 +1575,17 @@ def test_e04_tesouraria_sem_o_cancelado(tmp_path, monkeypatch):
     assert regra(960e6, 50e6, []) == regra(960e6, 50e6, [ato(40e6, ref="2020-12-31")]) == (None, "sem_ato")
     # dois cancelamentos sobre a mesma posição: vale o total que bate com a queda
     assert regra(960e6, 50e6, [ato(15e6, doc_="so_o_primeiro"), ato(40e6, doc_="os_dois"), ato(45e6, doc_="maior")]) == (10e6, "os_dois")
-    # queda um pouco acima da tesouraria (arredondamento) não a deixa negativa; queda que não cabe nela, aumento ou diferença de até 1% não são cancelamento de tesouraria
+    # queda um pouco acima da tesouraria (arredondamento) não a deixa negativa; sem ato, a queda que não cabe nela, o aumento e a diferença de até 1% não levam marca
     assert regra(960e6, 39.9e6, [ato(40e6)]) == (0, "ato")
-    assert regra(960e6, 30e6, [ato(40e6)]) == regra(1040e6, 50e6, [ato(40e6)]) == regra(992e6, 50e6, [ato(8e6)]) == (None, None)
+    assert regra(960e6, 30e6, []) == regra(1040e6, 50e6, [ato(40e6)]) == regra(992e6, 50e6, []) == (None, None)
+    # revisão do PR 152 (M2): o ato igual à queda vale abaixo de 1% e também quando a companhia comprou mais antes de cancelar tudo (023825 05/2025)
+    assert regra(992e6, 50e6, [ato(8e6)]) == (42e6, "ato") and regra(960e6, 30e6, [ato(40e6)]) == (0, "ato")
+    # e vale para a tesouraria de posição posterior à curada e anterior ao ato (022020 05/2016), nunca para a de depois dele nem para a anterior à curada
+    assert regra(960e6, 50e6, [ato(40e6, ref="2020-12-31", ate="2021-05-10")]) == (10e6, "ato")
+    assert regra(960e6, 50e6, [ato(40e6, ref="2020-12-31", ate="2021-03-31")]) == regra(960e6, 50e6, [ato(40e6, ref="2021-04-30", ate="2021-05-10")]) == (None, "sem_ato")
+    # M3 e M4: ato maior que a queda vale abaixo de 1% se a queda é pelo menos metade dele (020990 12/2022); a marca alcança a queda de até 1,25 vez a tesouraria (022020 08/2015)
+    assert regra(992e6, 50e6, [ato(9e6)]) == (41e6, "ato") and regra(992e6, 50e6, [ato(17e6)]) == (None, None)
+    assert regra(960e6, 35e6, []) == regra(960e6, 32e6, []) == (None, "sem_ato") and regra(960e6, 31.9e6, []) == (None, None)
     # desdobramento de 2 para 1 entre a tesouraria e a linha: o curado está na base da referência da tesouraria, e a posição devolvida também
     assert regra(1920e6, 50e6, [ato(40e6)], [(D("2021-04-15"), "ON", 2.0, D("2021-04-10"))]) == (10e6, "ato")
 
@@ -2246,6 +2309,31 @@ def test_leituras_curadas_da_2_25():
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["nota"])
 
 
+def test_tesouraria_fre_curada_da_2_25(tmp_path, monkeypatch):
+    """Tesouraria do FRE que soma ON e PN na linha das ON: a divisão do próprio documento fecha a soma e entra em cada espécie; a data sem divisão sai; a 2.24 não lê."""
+    v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
+    assert "tesouraria_fre_curada" not in v24
+    linhas = list(csv.DictReader((ROOT / v25["tesouraria_fre_curada"]).read_text("utf8").splitlines()))
+    assert len({r["caso"] for r in linhas}) == len({(r["doc_id"], r["data_ref"]) for r in linhas}) == len(linhas) == 48
+    for r in linhas:
+        assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and r["trecho_literal"] and r["nota"] and date.fromisoformat(r["data_ref"])
+        assert bool(r["on_certa"]) == bool(r["pn_certa"]) and (not r["on_certa"] or int(r["on_certa"]) + int(r["pn_certa"]) == int(r["on_lida"])), r["caso"]
+    m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
+    D = date
+    df = pl.DataFrame({"company_id": ["A", "A", "A", "B"], "doc_id": ["1", "1", "1", "1"], "especie": ["ON", "PN", "ON", "ON"],
+                       "data_ref": [D(2010, 12, 31), D(2010, 12, 31), D(2009, 12, 31), D(2010, 12, 31)], "tesouraria": [30.0, 0.0, 20.0, 30.0]})
+    assert m.dividir_tesouraria_fre(df, {}).equals(df)
+    tc = {("A", "1", "2010-12-31"): (30.0, 10.0, 20.0), ("A", "1", "2009-12-31"): (20.0, None, None)}
+    assert m.dividir_tesouraria_fre(df, tc).select("company_id", "especie", "tesouraria").rows() == [("A", "ON", 10.0), ("A", "PN", 20.0), ("B", "ON", 30.0)]
+    with pytest.raises(SystemExit, match="já não traz"):
+        m.dividir_tesouraria_fre(df, {("A", "1", "2010-12-31"): (31.0, 10.0, 21.0)})
+    with pytest.raises(SystemExit, match="sem a leitura"):
+        m.dividir_tesouraria_fre(df, {**tc, ("C", "9", "2010-12-31"): (3.0, 1.0, 2.0)})
+    outro = df.filter(pl.col("company_id") == "A", pl.col("especie") == "ON").with_columns(pl.lit("2").alias("doc_id"))
+    with pytest.raises(SystemExit, match="fora do arquivo"):
+        m.dividir_tesouraria_fre(pl.concat([df, outro]), tc)
+
+
 def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
     """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 020710, a 021148, a 022799, a 026069 e as lidas em 22/12/2026 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
@@ -2257,12 +2345,14 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
         especies.setdefault((r["company_id"], r["doc_id"]), []).append(r["especie"])
     assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069", "BR_CVM_015423", "BR_CVM_020702",
                                        "BR_CVM_006505", "BR_CVM_023310", "BR_CVM_025160", "BR_CVM_007811", "BR_CVM_003050", "BR_CVM_023485",
-                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990") else ["ON", "PN"]) for (c, _), e in especies.items())
+                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990", "BR_CVM_020044", "BR_CVM_022020", "BR_CVM_024228", "BR_CVM_020141", "BR_CVM_024058", "BR_CVM_025135", "BR_CVM_025496", "BR_CVM_021130", "BR_CVM_003050", "BR_CVM_004030", "BR_CVM_025690", "BR_CVM_025763", "BR_CVM_019909", "BR_CVM_025836") else ["ON", "PN"]) for (c, _), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
+        if r["doc_id"] in ("462773", "339220", "809031", "814600", "1461427", "281254"):           # o ato traz só a mudança (da tesouraria ou das emitidas); o total de emitidas é o do FRE que a observação cita
+            no_trecho |= {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["observacao"])}
         assert not r["mudanca_possivel_desde"] or r["company_id"] == "BR_CVM_009989", r["caso"]      # só a mudança sem data provada: com ela preenchida, a linha de antes fica NA
-        assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] == "Q_014524_580662_PN"}, r["caso"]
+        assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] in ("Q_014524_580662_PN", "Q_004537_598798_ON", "Q_004537_598798_PN")} | {a * 1000 for a in no_trecho if r["company_id"] == "BR_CVM_005983"}, r["caso"]      # a 005983 escreve "4.500 mil"
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["caso"]
     m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
 
@@ -2273,7 +2363,7 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
     monkeypatch.setattr(sys.modules["comum"], "QUANTIDADES_CURADAS", ROOT / v25["quantidades_curadas"])
     depois = m.quantidades_curadas(Etapa())
     assert depois.height == antes.height + len(linhas) and depois.schema == antes.schema
-    assert depois.tail(1).select("doc_id", "emitidas", "tesouraria").row(0) == (linhas[-1]["doc_id"], float(linhas[-1]["emitidas"]), None)
+    assert depois.tail(1).select("doc_id", "emitidas", "tesouraria").row(0) == (linhas[-1]["doc_id"], float(linhas[-1]["emitidas"]), float(linhas[-1]["tesouraria"]) if linhas[-1]["tesouraria"] else None)
 
 
 def test_fluxos_curados_da_2_25():
@@ -2286,7 +2376,7 @@ def test_fluxos_curados_da_2_25():
     for r in linhas:
         # o FRE do modelo novo (2023 em diante) não traz o quadro 17.2: sem quantidade a comparar, só "substitui"
         q, fre = float(r["quantidade_documento_especie"]), abs(float(r["delta_fre"] or 0))
-        assert fre > 0 or (r["efeito"] == "substitui" and (r["data_fluxo"] >= "2023-06-01" or (r["company_id"] == "BR_CVM_017892" and "sem fluxo do 17.2" in r["observacao"]))) or r["efeito"] == "sucessao", r["company_id"]
+        assert fre > 0 or (r["efeito"] == "substitui" and (r["data_fluxo"] >= "2023-06-01" or (r["company_id"] in ("BR_CVM_017892", "BR_CVM_007595", "BR_CVM_020265", "BR_CVM_012572") and "sem fluxo do 17.2" in r["observacao"]))) or r["efeito"] == "sucessao", r["company_id"]
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"], r["company_id"]
         if r["efeito"] == "nao_ocorreu":
             assert q == 0 and fre > 0 and r["observacao"], r["company_id"]
@@ -2313,7 +2403,7 @@ def test_cancelamentos_curados_da_2_25():
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert v25["cancelamentos_curados"] == "versionado/insumos/ff3/cancelamentos_curados_2_25.csv" and "cancelamentos_curados" not in v24
     linhas = list(csv.DictReader((ROOT / v25["cancelamentos_curados"]).read_text("utf8").splitlines()))
-    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 65
+    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 96
     for r in linhas:
         q = int(r["quantidade_cancelada"])
         assert q > 0 and r["especie"] in ("ON", "PN") and r["trecho_literal"], r["company_id"]
@@ -2321,17 +2411,19 @@ def test_cancelamentos_curados_da_2_25():
             assert all(re.fullmatch(r"[0-9a-f]{64}", h) for h in r["sha256"].split(";")) and len(r["sha256"].split(";")) == len(r["numProtocolo"].split(";")), r["company_id"]
         else:       # lido nas tabelas do FRE, sem PDF: o documento é o id do FRE
             assert re.fullmatch(r"FRE:\d+", r["numProtocolo"]) and not r["sha256"], r["company_id"]
-        assert date.fromisoformat(r["documento_data_entrega"]) > date.fromisoformat(r["ref_tesouraria"]), r["company_id"]
+        # o balanço de posição posterior ao ato só entra quando ainda traz as ações canceladas (017949 09/2023), dito na observação
+        assert date.fromisoformat(r["documento_data_entrega"]) > date.fromisoformat(r["ref_tesouraria"]) or "ainda traz as ações" in r["observacao"], r["company_id"]
+        assert all(date.fromisoformat(x) for x in r["data_deliberacao"].split(";") if x), r["company_id"]
         assert r["efeito"] in ("cancelamento_aprovado", "movimentacao_fre", "reducao_fre", "item_15_1_fre"), r["company_id"]
         nums = [int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])] + [int(float(x)) for x in re.findall(r"\d{6,}\.0", r["trecho_literal"])]
-        # 011592 (PNA + PNB) e 020745 (base antes da bonificação): a conta está na observação
+        # 011592 e 017949 (PNA + PNB) e 020745 (base antes da bonificação): a conta está na observação
         assert q in nums or sum(nums) == q or f"{q:,}".replace(",", ".") in r["observacao"] or r["company_id"] == "BR_CVM_011592", (r["company_id"], q, nums)
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["company_id"]
 
 
 def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fre():
     """Fase E (E5o): a cópia versionada de conversoes_curadas.csv (chave "conversoes_curadas" da 2.25) é o arquivo do FF3 com o comprovado_em da 017892 preenchido e
-    as conversões PN->ON 1:1 da 014826 (2020) e da 002429 (2020), provadas pelos FRE (ON + PN antes = ON depois), mais as da 015458 (2017), 019100 (2016), provadas
+    as conversões PN->ON 1:1 da 014826 (2020) e da 002429 (2020), provadas pelos FRE (ON + PN antes = ON depois), mais as da 015458 (2017 e 2018), 008672 (2018), 019100 (2016), provadas
     pelo ato, a criação da PN da 006505 (2013), provada pela conta exata das quantidades, e a ON->PN da 021636 (2020) e a PNC->ON da 002437 (10/2026), pelos comunicados do IPE; a 2.24 lê o original."""
     orig = (FONTE / "fontes_cadeia/ff3_v2_24/fontes/reorganizacoes/conversoes_curadas.csv").read_text("utf8").splitlines()
     nova = (ROOT / "versionado/insumos/ff3/conversoes_curadas.csv").read_text("utf8").splitlines()
@@ -2343,7 +2435,8 @@ def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fr
         ("BR_CVM_015458", "PN", "ON", "2017-07-03", "1.0", "2017-07-13"), ("BR_CVM_019100", "PN", "ON", "2016-04-21", "1.0", "2016-04-20"),
         ("BR_CVM_006505", "ON", "PN", "2013-11-28", "1.0", "2013-11-25"), ("BR_CVM_004723", "PN", "ON", "2022-06-03", "1.0", "2022-05-31"),
         ("BR_CVM_021636", "ON", "PNA", "2020-03-24", "1.0", "2020-03-25"),
-        ("BR_CVM_002437", "PNC", "ON", "2026-10-29", "1.0", "2026-10-29")]
+        ("BR_CVM_002437", "PNC", "ON", "2026-10-29", "1.0", "2026-10-29"),
+        ("BR_CVM_015458", "PN", "ON", "2018-12-12", "1.0", "2018-12-06"), ("BR_CVM_008672", "PN", "ON", "2018-03-01", "0.9", "2018-02-22")]
     assert (124040 + 248079) * 5 == 1860595
     assert 322687786 * 4 == 659164518 + 631586626
     v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
@@ -2537,9 +2630,9 @@ def test_item_15_1_curado_e_a_leitura_da_e5a():
         (int(r["cd_cvm"]), r["classe"], r["id"], r["entregue"][:10], r["quantidade"], r["sha256"]) for r in orig}
     w = {(r["especie"], float(r["quantidade"])) for r in cur if r["company_id"] == "BR_CVM_011991" and r["data_entrega"] >= "2019"}
     assert w == {("ON", 107.0), ("PN", 217.0)}
-    for r in cur:                                      # o próprio item prova a escala: quantidade / total da classe = percentual do XML (até 0,001 ponto)
+    for r in cur:                                      # o próprio item prova a escala: quantidade / total da classe = percentual do XML (até 0,001 ponto; 0,005 quando a companhia o escreve com duas casas)
         if float(r["capital_classe"] or 0) > 0:
-            assert abs(100 * float(r["quantidade"]) / float(r["capital_classe"]) - float(r["percentual_xml"])) <= 0.001, r
+            assert abs(100 * float(r["quantidade"]) / float(r["capital_classe"]) - float(r["percentual_xml"])) <= (0.005 if r["percentual_xml"].endswith("0000") else 0.001), r
 
 
 def test_documentos_extra_da_2_25_sao_as_10_dfp_declaradas():
@@ -2548,7 +2641,7 @@ def test_documentos_extra_da_2_25_sao_as_10_dfp_declaradas():
     v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
     v24 = json.loads((ROOT / "config/ff3/v2_24_pacote.json").read_text("utf8"))
     assert "documentos_extra" not in v24
-    pasta = v25["documentos_extra"]
+    pasta = v25["documentos_extra"][0]
     with open(ROOT / "config/ff3/insumos_v2_25.csv", encoding="utf8", newline="") as f:
         dec = [r for r in csv.DictReader(f) if r["caminho"].startswith(pasta + "/")]
     nomes = sorted(r["caminho"].rsplit("/", 1)[1] for r in dec)
@@ -2556,6 +2649,43 @@ def test_documentos_extra_da_2_25_sao_as_10_dfp_declaradas():
     assert {n.split("_")[-1][:-4] for n in nomes} == {"35957", "34636", "25161", "5891", "53954", "5365", "6769", "8800", "8617", "9688"}
     assert all(len(r["sha256"]) == 64 and int(r["bytes"]) > 0 for r in dec)
     assert all(r["caminho"].startswith(pasta + "/docs/") for r in dec)
+
+
+def test_balancos_ausentes_da_2_25_declarados_um_a_um():
+    """Os 11.982 balanços das duas listas (cartões de 23/12/2026) estão declarados nas pastas de documentos_extra, um arquivo por documento, com sha256 e bytes."""
+    pastas = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))["documentos_extra"][1:]
+    with open(ROOT / "config/ff3/insumos_v2_25.csv", encoding="utf8", newline="") as f:
+        dec = [r for r in csv.DictReader(f) if r["caminho"].startswith(tuple(p + "/" for p in pastas))]
+    lista = [r["doc_id"] for n in ("lista_7687", "lista_4295")
+             for r in csv.DictReader((ROOT / f"versionado/audits/ff3_balancos_ausentes_20261223/{n}.csv").read_text("utf8").splitlines())]
+    assert len(dec) == len(lista) == 11982
+    assert {re.search(r"_(\d+)\.zip$", r["caminho"]).group(1) for r in dec} == set(lista)
+    assert all(re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and int(r["bytes"]) > 0 for r in dec)
+
+
+@pytest.mark.parametrize("ligada", [False, True])
+def test_companhia_do_documento_pelo_indice(tmp_path, monkeypatch, ligada):
+    """Chave COMPANHIA_PELO_INDICE: o ITR da Dommo Energia traz o registro antigo (023493) e o índice da CVM o liga, pelo CNPJ, à 027740; fora do índice, vale o XML."""
+    import zipfile
+    from types import SimpleNamespace
+    e02 = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"COMPANHIA_PELO_INDICE": ligada})
+    docs = tmp_path / "extra" / "docs"
+    docs.mkdir(parents=True)
+    for nome in ("027740_2015-08-13_ITR_49776", "027740_2015-11-16_ITR_1"):
+        with zipfile.ZipFile(docs / f"{nome}.zip", "w") as z:
+            z.writestr("FormularioDemonstracaoFinanceiraITR.xml", "<CodigoCvm>02349-3</CodigoCvm><DataReferenciaDocumento>2015-06-30T00:00:00</DataReferenciaDocumento>")
+            z.writestr("ComposicaoCapitalSocialDemonstracaoFinanceiraNegocios.xml", "<C><CodigoEscalaQuantidade>1</CodigoEscalaQuantidade><QuantidadeAcaoOrdinariaCapitalIntegralizado>100"
+                       "</QuantidadeAcaoOrdinariaCapitalIntegralizado><QuantidadeAcaoOrdinariaTesouraria>0</QuantidadeAcaoOrdinariaTesouraria></C>")
+    monkeypatch.setattr(sys.modules["comum"], "DOCUMENTOS_EXTRA", [docs.parent])
+    indice = pl.DataFrame({"ID_DOC": ["49776"], "company_id": ["BR_CVM_027740"], "DT_RECEB": [date(2015, 8, 13)], "versao": [2], "CD_CVM": ["023493"]})
+    E = SimpleNamespace(ler_v2=lambda _: indice, ler_bytes=lambda p: Path(p).read_bytes())
+    linhas, reg = e02.itr_dfp_arquivados(E, set())
+    assert ("codigo_cvm_xml" in reg.columns) is ligada
+    assert dict(linhas.filter(pl.col("especie") == "ON").select("doc_id", "company_id").iter_rows()) == {"49776": "BR_CVM_027740" if ligada else "BR_CVM_023493", "1": "BR_CVM_023493"}
+    multilaser = {"75031": ("BR_CVM_026034", 902123)}
+    assert [e02._companhia_pelo_indice(x, "75031", multilaser) for x in ("902123", "090212", "026034")] == ["BR_CVM_026034"] * 3
+    with pytest.raises(SystemExit, match="023493"):         # companhia de fato diferente não é trocada calada
+        e02._companhia_pelo_indice("023493", "75031", multilaser)
 
 
 def _antecipado(tmp_path, monkeypatch, ligada):

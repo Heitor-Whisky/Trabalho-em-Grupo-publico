@@ -103,6 +103,10 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "CONVERSAO_PARCIAL_DESFEITA": bool,
           # fase E (E5av, 027626 02/2025), triagem do e02: o ITR/DFP reapresentado de uma data antiga não condena documento com referência posterior
           "REAPRESENTACAO_ANTIGA_NAO_CONDENA": bool,
+          # e02 (Dommo Energia, 023493 e 027740; Multilaser, 902123 e 026034): a companhia do ITR/DFP arquivado é a do índice da CVM, que liga os dois registros pelo CNPJ
+          "COMPANHIA_PELO_INDICE": bool,
+          # e02 (006211, 010880, 021016 e outras): ITR/DFP com as emitidas já sem a tesouraria, provado pela soma igual à do último FRE: a tesouraria não sai duas vezes
+          "BALANCO_LIQUIDO_DA_TESOURARIA": bool,
           # e02 (002437 10/2026): os dados abertos só guardam a última versão do FRE de cada ano; a divisão das classes de PN vem também das versões do RAD
           "CLASSES_DAS_VERSOES_DO_RAD": bool,
           # e02 (004782): a divisão das classes sai de um quadro só do FRE (integralizado, emitido ou subscrito), sem o capital autorizado
@@ -164,6 +168,8 @@ class Config:
             out["fluxos_curados"] = str(self.do_projeto(d["fluxos_curados"]))
         if d.get("descartes_curados"):     # leituras de documento provadamente erradas, com a data da prova: curado e versionado no checkout
             out["descartes_curados"] = str(self.do_projeto(d["descartes_curados"]))
+        if d.get("tesouraria_fre_curada"):   # tesouraria do FRE que soma ON e PN na linha das ON, dividida pelo próprio documento: curado e versionado no checkout
+            out["tesouraria_fre_curada"] = str(self.do_projeto(d["tesouraria_fre_curada"]))
         if d.get("leituras_curadas"):      # leituras de documento corrigidas pela quantidade provada, com a data da prova: curado e versionado no checkout
             out["leituras_curadas"] = str(self.do_projeto(d["leituras_curadas"]))
         if d.get("quantidades_curadas"):   # total de ações escrito em ata, proposta ou aviso, quando não há FRE nem ITR/DFP da época: curado e versionado no checkout
@@ -175,7 +181,8 @@ class Config:
         if d.get("cancelamentos_curados"):  # fase E (E5ad): cancelamentos de ações em tesouraria provados por ato ou FRE, curados e versionados no checkout
             out["cancelamentos_curados"] = str(self.do_projeto(d["cancelamentos_curados"]))
         if d.get("documentos_extra"):      # fase E (E5t/E5u): pasta de ITR/DFP baixados do RAD fora das fontes do FF3 (docs/<código>_<data>_<ITR|DFP>_<ID>.zip), declarados arquivo a arquivo
-            out["documentos_extra"] = str(self.caminho(d["documentos_extra"]))
+            pastas = d["documentos_extra"]     # uma pasta ou uma lista delas
+            out["documentos_extra"] = [str(self.caminho(p)) for p in ([pastas] if isinstance(pastas, str) else pastas)]
         for chave in ("constantes", "constantes_camada", "datados"):
             out[chave] = {k: ([str(self.caminho(x)) for x in v] if isinstance(v, list) else str(self.caminho(v))) for k, v in d.get(chave, {}).items()}
         # o eB2 lê a COTAHIST com o parser do MarketData; no FF3, o do projeto de origem (PROJ/marketdata). No pacote, o do próprio checkout: o
