@@ -1,12 +1,14 @@
 """Os textos novos do dicionário (24/12/2026): na base, pelo passo das decisões; no painel, por ``publicar --textos``."""
 import argparse
 import json
+from pathlib import Path
 
 import polars as pl
 import pytest
 
 from marketdata.cadeia_base import decisoes
-from marketdata.live import dictionary_texts, update
+from marketdata.cadeia_base.celulas_painel import new_column_rule
+from marketdata.live import dictionary_texts, rules, update
 from marketdata.services.panel_release import replace_texts
 
 
@@ -55,6 +57,9 @@ def test_a_conferencia_do_dicionario_reprova_o_que_o_arquivo_nao_explica():
     assert check([_entry("ret", "novo", "mudou"), *good[1:]])["mudou_sem_explicacao"] == ["ret"]
     assert check([good[0], _entry("bm", "mudou"), *good[2:]])["mudou_sem_explicacao"] == ["bm"]
     assert check([good[0], *good[2:]])["saiu_sem_explicacao"] == ["bm"]
+    assert check([*good[:3], _entry("nova", "n", "inventada", "u", "")])["campo_nao_declarado"] == ["nova"]
+    listed = check(good)["das_decisoes"]
+    assert set(listed) == {"gross_debt_without_leases"} and listed["gross_debt_without_leases"]["definition"] == ["", "outra"]
     assert check([*good, _entry("solta")])["entrou_sem_explicacao"] == ["solta"]
     assert check([*good, _entry("bm")])["repetidas"] == ["bm"]
     assert check([*good, _entry("velha")])["retirada_que_ficou"] == ["velha"]
@@ -76,3 +81,12 @@ def test_o_dicionario_do_painel_troca_so_os_campos_nomeados(tmp_path):
 def test_textos_so_vale_em_publicar():
     with pytest.raises(SystemExit, match="publicar"):
         update.run(argparse.Namespace(acao="rodar", textos="x.json"))
+
+
+def test_as_colunas_novas_da_rodada6_saem_com_a_regra_que_as_cria_e_a_solta_para():
+    root = Path(__file__).resolve().parents[1]
+    listed = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))["f3_motor"]["regras_release_novas"]
+    loaded = rules.load([Path(p) for p in listed], root)
+    created = {name: new_column_rule(name, loaded) for name in ("supplier_finance_short", "ebitda_ttm__source", "capex_ttm__concession_works", "coluna_solta")}
+    assert created == {"supplier_finance_short": "risco_sacado_20261223", "ebitda_ttm__source": "juiz_ebitda_divulgado_20261208",
+                       "capex_ttm__concession_works": "capex_obra_concessao_20261209b", "coluna_solta": None}

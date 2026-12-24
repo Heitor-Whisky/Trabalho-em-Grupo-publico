@@ -443,19 +443,25 @@ def gretl_check(A: dict, B: dict, main: dict, cfg: dict) -> dict:
 
 def dictionary_check(a: pl.DataFrame, b: pl.DataFrame, texts, decisions: list) -> dict:
     """O dicionário da base com as decisões contra o da trava: os textos do arquivo (``texts``, None sem ele) como ele diz e, fora deles e das variáveis das
-    decisões, entrada por entrada, nada muda, entra ou sai."""
+    decisões, entrada por entrada, nada muda, entra ou sai. Na entrada nova, o campo que o arquivo não declara fica vazio. O texto das variáveis das decisões
+    muda por elas, e ``das_decisoes`` lista o antes e o depois de cada campo (revisão do PR 203, M1 e M2)."""
     A, B = ({r["variable"]: r for r in t.iter_rows(named=True)} for t in (a, b))
     texts = texts or {"acrescenta": {}, "substitui": {}, "retira": []}
     written = {**texts["acrescenta"], **texts["substitui"]}
     own = lambda v: ("debt_without_leases" in decisions and (is_debt(v) or v == DEBT_NEW)) or ("fca_situation" in decisions and v in FCA_COLUMNS)
+    text = lambda row, k: (row or {}).get(k) or ""
+    by_decision = {v: {k: [text(A.get(v), k), text(B.get(v), k)] for k in (*TEXT_FIELDS, "gretl_name") if text(A.get(v), k) != text(B.get(v), k)}
+                   for v in sorted(set(A) | set(B)) if own(v)}
     out = {"repetidas": sorted(set(b["variable"].filter(b["variable"].is_duplicated()).to_list())),
            "texto_fora_do_arquivo": sorted(v for v, f in written.items() if v not in B or any((B[v].get(k) or "") != t for k, t in f.items())),
+           "campo_nao_declarado": sorted(v for v, f in texts["acrescenta"].items() if v in B and v not in A and any(text(B[v], k) for k in TEXT_FIELDS if k not in f)),
            "retirada_que_ficou": sorted(set(texts["retira"]) & set(B)),
            "mudou_sem_explicacao": sorted(v for v in set(A) & set(B) if not own(v)
                                           and any((A[v].get(k) or "") != (B[v].get(k) or "") for k in (*TEXT_FIELDS, "gretl_name") if k not in written.get(v, {}))),
            "entrou_sem_explicacao": sorted(v for v in set(B) - set(A) if not own(v) and v not in texts["acrescenta"]),
            "saiu_sem_explicacao": sorted(v for v in set(A) - set(B) if v not in texts["retira"])}
-    return {"ok": not any(out.values()), "textos": len(written) + len(texts["retira"]), "entradas": {"antes": a.height, "depois": b.height}, **out}
+    return {"ok": not any(out.values()), "textos": len(written) + len(texts["retira"]), "entradas": {"antes": a.height, "depois": b.height}, **out,
+            "das_decisoes": {v: f for v, f in by_decision.items() if f}}
 
 
 def scenarios_check(A: dict, B: dict, main: dict) -> dict:

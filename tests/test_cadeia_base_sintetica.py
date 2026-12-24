@@ -105,9 +105,9 @@ def test_a_panel_cell_without_a_cause_in_the_release_stops_the_chain(world):
         run(STEPS[2:3])
 
 
-@pytest.mark.parametrize("columns, covered", [(["supplier_*"], True), (["outra"], False)])
+@pytest.mark.parametrize("columns, covered", [(["supplier_finance_short"], True), (["*"], False), (["supplier_*"], False)])
 def test_a_new_panel_column_is_covered_by_a_rule_with_marks(world, columns, covered):
-    """A pergunta da coluna nova é só qual regra a nomeia: uma regra com marcas também a cobre (24/12/2026)."""
+    """Uma regra com marcas cobre a coluna nova só pelo nome exato: com curinga, quem a limita são as marcas das células, que a coluna nova não tem."""
     c = load(CONFIG)
     pl.read_parquet(c.PANEL).with_columns(pl.lit(1.0).alias("supplier_finance_short")).write_parquet(c.PANEL)
     pl.concat([pl.read_parquet(c.DICTIONARY), pl.DataFrame({"variable": ["supplier_finance_short"]})]).write_parquet(c.DICTIONARY)
