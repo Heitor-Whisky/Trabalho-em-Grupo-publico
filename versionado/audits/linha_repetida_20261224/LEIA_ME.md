@@ -17,39 +17,51 @@ Chave `latest_document_lines` do dicionário. O código antigo sai só quando o 
 1. já traz a linha em outro código, com o mesmo nome ou o mesmo valor, no mesmo grupo de contas (2.01 ou 2.02) e na mesma janela; ou
 2. traz uma linha com valor que não tem par no documento antigo: é a linha antiga reapresentada.
 
-Nos demais casos o código antigo fica. A primeira versão, que tirava todo código fora do documento mais recente, apagava valor certo: a exaustão da 005770, que o documento novo deixou de abrir, e o arrendamento da 025070, que mudou de nome. Cada caso virou teste.
+3. tem a mesma soma do documento antigo, no mesmo grupo e na mesma janela: juntou duas linhas numa só, com o nome de uma delas (016292 em 12/2024: 2.006.113 mais 1.518.391 viram 3.524.504); ou
+4. mostra o mesmo valor em arrendamento dentro da dívida do mesmo prazo: a parcela já conta lá (025470).
+
+Os itens 3 e 4 vieram da revisão independente. Nos demais casos o código antigo fica. A primeira versão, que tirava todo código fora do documento mais recente, apagava valor certo: a exaustão da 005770, que o documento novo deixou de abrir, e o arrendamento da 025070, que mudou de nome. Cada caso virou teste.
 
 Dois cuidados: na visão da época, a observação do próprio período lê só o documento dela, como já era. E se o arrendamento de fora sumiu porque passou para dentro da dívida, ele vira zero só quando o documento mais recente mostra arrendamento na dívida e nenhum fora dela.
+
+Se o documento novo juntou as linhas só no acumulado do ano, o trimestre tira do acumulado anterior todas as linhas, não só a que manteve o nome. Na 020257 em 12/2023, 17.924 menos 10.473 e 2.321 dá 5.130, o valor da DVA; sem isso saía 7.451.
 
 Quando um código antigo sai, a célula leva em `calculation_json` a versão da chave e os códigos que saíram.
 
 ## O que muda
 
-Estado A (sem chaves) contra L (só esta), célula a célula, nas 161 companhias em que a repetição do arrendamento foi achada ou que estão na prova das chaves. Todas as companhias em que o arrendamento se repete estão entre elas; a repetição da D&A fora das 161 não foi medida.
+Estado A (sem chaves) contra L (só esta), célula a célula, em 185 companhias: as 114 da prova das chaves, 47 em que o arrendamento se repete e 24 em que o documento novo juntou linhas. Todas as companhias da base com arrendamento repetido estão entre elas. A repetição da D&A é mais larga: a revisão independente a achou em 222 companhias dos arquivos abertos da CVM.
 
-**Visão da época:** 183 células de 60 companhias, em 93 datas. Só duas variáveis, sempre para menos, nenhuma fica vazia.
+**Visão da época:** 187 células de 61 companhias, em 95 datas. Só duas variáveis, sempre para menos, nenhuma fica vazia.
 
 | Variável | Células | Companhias | Mudança mediana | Acima de 10% |
 | --- | --- | --- | --- | --- |
-| Capital investido do ano anterior | 93 | 60 | 1,9% | 17 |
-| Capital investido médio | 90 | 57 | 0,8% | 10 |
+| Capital investido do ano anterior | 95 | 61 | 1,9% | 17 |
+| Capital investido médio | 92 | 58 | 0,7% | 10 |
 
 As maiores, em R$ mil: 024112 em 12/2021, de 15.188.573 para 2.667.761; 019569 em 12/2021, de 16.982.645 para 3.131.269; 013986 em 12/2021, de 88.977.483 para 78.593.963.
 
-**Visão reapresentada:** 2.812 células de 98 companhias, em 466 datas.
+**Visão reapresentada:** 3.661 células de 123 companhias, em 606 datas.
 
 | Variável | Células | Companhias | O que muda |
 | --- | --- | --- | --- |
-| Arrendamento fora da dívida | 94 | 61 | cai pela metade na mediana |
-| Dívida líquida com arrendamento | 93 | 60 | 3,4% na mediana, 24 acima de 10% |
-| D&A da DFC, 12 meses | 110 | 46 | 83 caem mais de 10%; 21 vazias ganham valor |
-| D&A da DFC, trimestre | 226 | 59 | cai pela metade na mediana |
-| EBITDA de 12 meses | 40 | 26 | 33 vazias ganham valor |
-| EBITDA estimado de 12 meses | 107 | 33 | 98 vazias ganham valor, 1 fica vazia |
+| Arrendamento fora da dívida | 98 | 63 | cai pela metade na mediana |
+| Dívida líquida com arrendamento | 97 | 62 | 3,4% na mediana, 25 acima de 10% |
+| D&A da DFC, 12 meses | 155 | 65 | 111 caem mais de 10%; 28 vazias ganham valor |
+| D&A da DFC, trimestre | 323 | 84 | 187 caem mais de 10%; 102 vazias ganham valor |
+| EBITDA de 12 meses | 61 | 40 | 50 vazias ganham valor, 1 fica vazia |
+| EBITDA estimado de 12 meses | 160 | 48 | 145 vazias ganham valor, 3 ficam vazias |
 
-**Prova por outra fonte.** A DVA publica a D&A por conta própria, com código fixo, e não sofre do defeito. Das 82 células de D&A da DFC em 12 meses que tinham e continuam com valor e têm DVA, 2 concordavam com ela a 5% antes da correção e 72 concordam depois; 81 ficam mais perto. A que se afasta (019313 em 09/2011) está certa: o documento de 2012 traz a depreciação e a amortização numa linha só, e a v17 somava de novo a amortização do documento de 2011. É essa concordância que devolve o EBITDA às células que estavam vazias por divergência entre DVA e DFC.
+**Prova por outra fonte.** A DVA publica a D&A por conta própria, com código fixo, e não sofre do defeito. Concordância a 5% nas células de D&A da DFC que mudaram:
 
-**Células que ficam vazias: 54**, todas de D&A e EBITDA da visão reapresentada, com causa. Em 45, a soma dobrada deixava a D&A da DFC do trimestre negativa, portanto vazia, e a estimativa usava só a DVA; corrigida, a DFC tem valor, difere da DVA, e vale a regra de sempre para duas fontes que divergem. Nas outras 9, o trimestre sai negativo porque só o acumulado seguinte foi reapresentado, como na 018465 em 12/2020: o ano reapresentado tem R$ 838.201 mil, menos que os R$ 940.510 mil dos nove meses.
+| | Com valor antes e depois | Concordavam | Concordam | Vazias que ganharam valor | Concordam |
+| --- | --- | --- | --- | --- | --- |
+| 12 meses | 117 | 4 | 104 | 27 | 26 |
+| Trimestre | 207 | 11 | 186 | 102 | 85 |
+
+É essa concordância que devolve o EBITDA às células vazias por divergência entre DVA e DFC. Dez células se afastam da DVA. Li os documentos delas, e o valor novo é o da DFC em todas menos uma: na 018970 em 09/2019 sobra R$ 1,3 milhão, porque o acumulado de junho foi reapresentado com outra soma e nada prova a junção.
+
+**Células que ficam vazias: 84**, todas de D&A e EBITDA da visão reapresentada, com causa. Em 9, o trimestre sai negativo porque só o acumulado seguinte foi reapresentado, como na 018465 em 12/2020: o ano reapresentado tem R$ 838.201 mil, menos que os R$ 940.510 mil dos nove meses. Em 8, da 025836 em 12/2024, a soma dobrada (29.566) coincidia com a DVA; a DFC dos dois documentos soma 29.199, e a diferença de R$ 367 mil fica à vista. Nas outras 67, a DFC corrigida passa a ter valor, difere da DVA, e vale a regra de sempre para duas fontes que divergem; antes, a soma dobrada deixava a DFC vazia e a estimativa usava só a DVA.
 
 `roic` e `roic_proxy` vêm da etapa antiga, com dicionário próprio, e não mudam. A base didática e as regressões não leem nenhuma destas contas.
 

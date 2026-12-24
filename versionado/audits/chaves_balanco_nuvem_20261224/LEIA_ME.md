@@ -32,6 +32,7 @@ As 114 companhias são as da medição de cada chave e 30 de controle, em que ne
 | S contra A | da época | 65 | 6.432 | 65 | 28 |
 | L contra A | da época | 114 | 54 | 20 | 0 |
 | L contra A | da época | 47 | 129 | 40 | 0 |
+| L contra A | da época | 9 | 4 | 1 | 0 |
 | G contra A | da época | 114 | 32.364 | 114 | 4 |
 | F contra E | da época | 11 | 4 | 2 | 2 |
 | FL contra EL | da época | 11 | 0 | 0 | 0 |
@@ -42,16 +43,19 @@ As 114 companhias são as da medição de cada chave e 30 de controle, em que ne
 | E contra A | reapresentada | 114 | 20.897 | 74 | 133 |
 | S contra A | reapresentada | 24 | 2.680 | 24 | 32 |
 | S contra A | reapresentada | 65 | 7.077 | 65 | 156 |
-| L contra A | reapresentada | 114 | 1.384 | 55 | 33 |
-| L contra A | reapresentada | 47 | 1.428 | 43 | 21 |
+| L contra A | reapresentada | 114 | 1.418 | 58 | 33 |
+| L contra A | reapresentada | 47 | 1.463 | 43 | 21 |
+| L contra A | reapresentada | 9 | 194 | 9 | 4 |
+| L contra A | reapresentada | 15 | 586 | 13 | 26 |
+| G contra A | reapresentada | 114 | 34.253 | 114 | 35 |
 | F contra E | reapresentada | 11 | 24 | 2 | 14 |
 | FL contra EL | reapresentada | 11 | 0 | 0 | 0 |
 | SL contra L | reapresentada | 24 | 2.644 | 24 | 0 |
 
-S e L aparecem em duas linhas por visão porque rodaram em dois grupos: as companhias das 114 e outras 65 (S) ou 47 (L).
+S e L aparecem em mais de uma linha por visão porque rodaram em grupos: as companhias das 114, outras 65 (S) e outras 47, 9 e 15 (L).
 
 - **B, C e D mudam só o que deviam.** B: a dívida e o que se calcula dela. C: o caixa, a dívida líquida e o capital investido, só nos períodos de `notas_caixa.csv`; a soma "caixa mais aplicações" não muda. D: a dívida total, que nunca diminui, e as parcelas ficam como estavam. Nenhum controle muda.
-- **Valor que fica vazio.** Em D e em E são quase todos o defeito da chave L: as linhas a mais mostravam que o código antigo já dava nome a outra conta, e o arrendamento ficava sem definição. Na visão da época, com todas as chaves (G), sobram 4 células, todas da 011258: o caixa maior deixa o capital investido negativo em 2014 e 2015, e a média fica vazia com essa causa.
+- **Valor que fica vazio.** Em D e em E são quase todos o defeito da chave L: as linhas a mais mostravam que o código antigo já dava nome a outra conta, e o arrendamento ficava sem definição. Na visão da época, com todas as chaves (G), sobram 4 células, todas da 011258: o caixa maior deixa o capital investido negativo em 2014 e 2015, e a média fica vazia com essa causa. Na reapresentada sobram 35: 2 da mesma 011258 e as 33 da própria chave L, de D&A e EBITDA, explicadas na medição dela.
 - **D alcança nove companhias fora das 25 da medição** (001570, 011398, 014176, 014605, 019100, 019313, 019658, 021334 e 021393), porque a medição só olhou as datas da base. As linhas são todas de dívida pelo nome.
 - **As três juntas são a soma de cada uma**, salvo na 020931, em que C e D mudam a mesma célula.
 - **S só acrescenta as duas colunas dela** quando a L está ligada. Sozinha, também esvaziava arrendamento, pelo mesmo defeito.

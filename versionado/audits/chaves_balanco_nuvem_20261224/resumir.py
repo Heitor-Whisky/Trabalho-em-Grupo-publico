@@ -24,7 +24,7 @@ if __name__ == "__main__":
     resumo, repetida = {}, []
     for visao in SUF:
         for estado, base in BASES.items():
-            for pasta in ("out", "extra", "extra2"):
+            for pasta in ("out", "extra", "extra2", "extra3", "extra4"):
                 r = comparar(pasta, estado, base, visao)
                 if r is None:
                     continue
