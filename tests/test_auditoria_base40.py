@@ -131,6 +131,37 @@ def test_parcela_de_versao_substituida_pede_o_pacote(modulos, tmp_path):
     assert situacoes == {"versao_substituida"} and {x[2:] for x in falta} == {((CIA, "DFP", "2020-12-31"), 1)}
 
 
+def test_comparativo_da_versao_seguinte_leva_a_data_dela(modulos, tmp_path):
+    import pandas as pd
+
+    # a versão 2 do ITR de 06/2021, de 12/2021, muda o comparativo de seis meses para 150: a linha usa a versão 1, e 470 só existe com a 2
+    d, j = cvm_inventada()
+    v2 = j[j["DT_REFER"].eq("2021-06-30")].assign(VERSAO=2)
+    v2.loc[v2["ordem"].eq("PEN") & v2["inicio"].eq("2020-01-01"), "valor"] = 150e6
+    d = pd.concat([d[d["ID_DOC"] == "6"].assign(VERSAO=2, DT_RECEB="2021-12-01", ID_DOC="77"), d], ignore_index=True)
+    j = pd.concat([j, v2], ignore_index=True)
+    assert confere_doze_meses(tmp_path, 440, "2021-06-30", d, j)[0] == set()
+    assert confere_doze_meses(tmp_path, 470, "2021-06-30", d, j)[0] == {"nao_refeito"}
+    assert pd.read_csv(tmp_path / "doze_meses_nao_refeito.csv")["numeros_existem_desde"].tolist() == ["2021-12-01"]
+
+
+def test_valor_da_dfp_posterior_so_reprova_com_o_pacote(modulos, tmp_path, monkeypatch):
+    import comum
+    import pandas as pd
+
+    # 400 usa a versão 2 da DFP (390), de 09/2021, numa linha de 05/2021
+    d, j = cvm_inventada()
+    dfp = j["tipo"].eq("DFP")
+    d = pd.concat([d, d[d["tipo"].eq("DFP")].assign(VERSAO=2, DT_RECEB="2021-09-01", ID_DOC="99")], ignore_index=True)
+    v2 = j[dfp].assign(VERSAO=2, valor=390e6)
+    notas = []
+    grava = comum.Relatorio.grava
+    monkeypatch.setattr(comum.Relatorio, "grava", lambda self, nome, *a, **k: (notas.append((nome, k.get("nota", ""))), grava(self, nome, *a, **k))[1])
+    assert confere_doze_meses(tmp_path, 400, documentos=d, janelas=pd.concat([j[~dfp], v2], ignore_index=True))[0] == set()
+    assert "outras 1 células" in dict(notas)["doze_meses_versao_substituida"]
+    assert confere_doze_meses(tmp_path, 400, documentos=d, janelas=pd.concat([j, v2], ignore_index=True))[0] == {"nao_refeito"}
+
+
 def test_documento_em_milhares_que_declara_unidade(modulos):
     import pandas as pd
     from arquivo_cvm import Arquivo

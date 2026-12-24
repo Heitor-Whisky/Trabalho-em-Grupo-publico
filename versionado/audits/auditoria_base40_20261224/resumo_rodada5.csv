@@ -22,7 +22,7 @@ valor_caixa,cash é o número do documento?,passa,11150,0,0,a base pode somar as
 valor_divida,financial_debt_identified é o número do documento?,passa,11152,0,0,"na 4.0, dívida da CVM menos o arrendamento, mais as linhas das listas de nota e de outras obrigações"
 valor_receita_acumulada,revenue_ytd_same_doc é o número do documento?,passa,11150,0,0,
 doze_meses_nao_refeito,O valor de doze meses sai dos documentos entregues até a data?,reprova,32673,3,0,"todas as parcelas são da versão em vigor na data, e nenhuma conta dá o valor; numeros_existem_desde diz quando a CVM passou a ter os números que o dariam"
-doze_meses_versao_substituida,O valor de doze meses com parcela de documento substituído sai da versão que sobrou?,ler,2569,352,352,só o pacote do RAD decide: ver pacotes_do_rad.csv
+doze_meses_versao_substituida,O valor de doze meses com parcela de documento substituído sai da versão que sobrou?,ler,2569,352,352,"outras 1965 células só batem com a versão que sobrou, entregue depois da data: também não estão provadas; só o pacote do RAD decide (pacotes_do_rad.csv)"
 doze_meses_trimestre_revisto,"O valor usa um trimestre revisto, tirado do comparativo ou do release de documento já entregue?",ler,34990,15,0,nada é posterior à data: só mistura trimestre original e revisto
 doze_meses_vazio,"O valor falta na base, e os documentos permitem a conta?",ler,122,122,2,
 doze_meses_sem_documento,Há documento para refazer a conta?,passa,35112,0,0,

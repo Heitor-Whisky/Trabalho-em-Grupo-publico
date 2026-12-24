@@ -79,13 +79,15 @@ def janela_publicada(arq, cia, ref, tamanho, dia, conta, escopo):
     um ano depois, vem com a data em que foi entregue, que pode ser posterior ao dia."""
     achados = {}
     if (x := acumulado(arq, cia, ref, dia, conta, escopo, tamanho=tamanho)) is not None:
-        achados[x[0].valor] = arq.recebido[x[0].documento]
+        chave, _ = x[0].documento
+        achados[x[0].valor] = arq.recebido[chave, arq.tabela(chave, dia, conta, escopo)[1]]  # a entrega da versão lida, que pode ser a que sobrou
     seguinte = fim_de_mes(ref, -12)
     for tipo in ("ITR", "DFP"):
-        entrega = min((d for _, d in arq.versoes.get((cia, tipo, seguinte), [])), default=None)
-        lido = arq.tabela((cia, tipo, seguinte), "9999", conta, escopo) if entrega else None
-        if lido and (valor := lido[0].get(("PEN", ref, tamanho))) is not None:
-            achados[valor] = min(entrega, achados.get(valor, "9999"))
+        chave = (cia, tipo, seguinte)
+        for versao in arq.contas.get(chave, {}):  # o comparativo muda de uma versão para outra: cada número tem a data da versão que o trouxe
+            lido, entrega = arq.tabela(chave, dia, conta, escopo, versao), arq.recebido.get((chave, versao))
+            if entrega and lido and (valor := lido[0].get(("PEN", ref, tamanho))) is not None:
+                achados[valor] = min(entrega, achados.get(valor, "9999"))
     for valor, entrega in arq.catalogo.get((cia, conta, ref, tamanho), []):
         achados[valor] = min(entrega, achados.get(valor, "9999"))
     return achados
@@ -147,8 +149,10 @@ def doze_meses(b, arq, cias, r):
     pergunta = "O valor de doze meses sai dos documentos entregues até a data?"
     r.grava("doze_meses_nao_refeito", pergunta, int((com & (t["todas_na_data"] | t["bate_na_data"])).sum()), t[com & ~bate & ~ja_publicado & t["todas_na_data"]].drop(columns="i"),
             nota="todas as parcelas são da versão em vigor na data, e nenhuma conta dá o valor; numeros_existem_desde diz quando a CVM passou a ter os números que o dariam")
+    so_da_que_sobrou = com & bate & ~t["bate_na_data"].astype(bool)
     r.grava("doze_meses_versao_substituida", "O valor de doze meses com parcela de documento substituído sai da versão que sobrou?", int((com & ~t["todas_na_data"]).sum()),
-            t[com & ~bate & ~ja_publicado & ~t["todas_na_data"]].drop(columns="i"), grave=False, nota="só o pacote do RAD decide: ver pacotes_do_rad.csv")
+            t[com & ~bate & ~ja_publicado & ~t["todas_na_data"]].drop(columns="i"), grave=False, 
+            nota=f"outras {int(so_da_que_sobrou.sum())} células só batem com a versão que sobrou, entregue depois da data: também não estão provadas; só o pacote do RAD decide (pacotes_do_rad.csv)")
     r.grava("doze_meses_trimestre_revisto", "O valor usa um trimestre revisto, tirado do comparativo ou do release de documento já entregue?", int(com.sum()),
             t[com & ~bate & ja_publicado].drop(columns="i"), grave=False, nota="nada é posterior à data: só mistura trimestre original e revisto")
     r.grava("doze_meses_vazio", "O valor falta na base, e os documentos permitem a conta?", int((~tem).sum()), t[~tem & refeito].drop(columns="i"), grave=False)
