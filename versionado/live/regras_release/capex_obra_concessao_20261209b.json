@@ -7,6 +7,7 @@
   "versionado/live/capex_obra_concessao.json",
   "docs/pesquisa/FASE_F_RODADA_INTEIRA.md"
  ],
+ "dicionario": "versionado/live/regras_release/dicionario_capex_obra_concessao_20261209.csv",
  "variaveis": [
   "capex",
   "capex_quarter",
