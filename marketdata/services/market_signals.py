@@ -267,14 +267,15 @@ def b3_name(column="provider_symbol"):
 
 def b3_contradicted(windows, bars, material_log=0.01):
     """The windows corrected by a document whose B3 series (``bars``: daily, one segment from the entry to the exit) gives a
-    return more than ``material_log`` away: provider_symbol, w_entry, w_exit (and w_formation). A suspended window has no return to compare: the chain
-    stops if the series is complete over one (cadeia_base.sinais.suspended)."""
-    w = windows.filter((pl.col("w_type") != "b3_series") & pl.col("w_return").is_not_null()).with_columns(b3_name().alias("_b3"))
+    return more than ``material_log`` away, and the suspended windows with a complete series: provider_symbol, w_entry, w_exit (and w_formation). A
+    suspended window says an event has no measured value, so its months cannot come from the series either; the chain stops on one whose document was
+    not read (cadeia_base.sinais.suspended)."""
+    w = windows.filter((pl.col("w_type") == "suspend") | ((pl.col("w_type") != "b3_series") & pl.col("w_return").is_not_null())).with_columns(b3_name().alias("_b3"))
     side = lambda n: bars.select(pl.col("provider_symbol").alias("_b3"), pl.col("date").alias("w_" + n), pl.col("adjusted_close").alias("_p_" + n),
                                  pl.col("adjustment_segment").cast(pl.Int64).alias("_s_" + n))
     j = w.join(side("entry"), on=["_b3", "w_entry"], how="inner").join(side("exit"), on=["_b3", "w_exit"], how="inner").filter(pl.col("_s_entry") == pl.col("_s_exit"))
     apart = ((pl.col("_p_exit") / pl.col("_p_entry")) / (1 + pl.col("w_return"))).log().abs() > material_log
-    return j.filter(apart).select("provider_symbol", "w_entry", "w_exit", *[c for c in ["w_formation"] if c in w.columns]).unique()
+    return j.filter(apart | (pl.col("w_type") == "suspend")).select("provider_symbol", "w_entry", "w_exit", *[c for c in ["w_formation"] if c in w.columns]).unique()
 
 
 def b3_first_returns(r, reference, windows, contradicted, symbols):

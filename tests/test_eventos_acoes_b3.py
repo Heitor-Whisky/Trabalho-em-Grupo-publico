@@ -142,7 +142,8 @@ def test_the_ratios_and_the_rights_read_in_the_notices():
     folder = ROOT / "versionado/audits/avisos_ipe_20261224"
     new = pl.read_csv(folder / "eventos.csv", infer_schema=False)
     table = pl.read_csv(ROOT / "versionado/live/eventos_documentados/eventos_documentados.csv", infer_schema=False)
-    assert new.height == 12 and table.tail(12).equals(new) and table.filter(pl.col("kind") == "stock").select("provider_symbol", "com_date", "action").is_unique().all()
+    after = pl.read_csv(ROOT / "versionado/audits/distribuicao_sem_marca_20261224/eventos.csv", infer_schema=False).height
+    assert new.height == 12 and table.slice(table.height - after - 12, 12).equals(new) and table.filter(pl.col("kind") == "stock").select("provider_symbol", "com_date", "action").is_unique().all()
     windows = pl.read_csv(folder / "janelas.csv")
     assert windows.height == 6 and windows["return_b3_pct"].null_count() == 0 and windows["difference"].abs().max() < .25  # a razão errada daria outro retorno
 
@@ -154,11 +155,34 @@ def test_the_ratios_and_the_rights_read_in_the_notices():
         theoretical = abs(r["sem_o_direito_pct"] - r["v17_pct"]) > .05
         prices, ratios = ([float(x) for x in (r[c] or "").split(";") if x] for c in ("preco_do_direito", "novas_por_acao"))
         measured = len(prices) == len(ratios) > 0 and all(notices.usable(k, p, r["banda_um_tique"]) for k, p in zip(ratios, prices))
-        assert r["decisao"] == notices.decide(measured, r["diferenca"] or 0, theoretical, r["outra_quebra"])
+        floor = any(notices.at_floor(k, p, r["banda_um_tique"]) for k, p in zip(ratios, prices))
+        assert r["decisao"] == notices.decide(measured, r["diferenca"] or 0, theoretical, r["outra_quebra"], floor)
     # preço mínimo com um tique que vale pouco mede; com um tique de mais de 1 ponto, não; acima do mínimo, a banda não impede (VIVR3 03/2020 no E10)
     assert notices.usable(.2, .01, .02) and not notices.usable(.9, .01, 1.56) and notices.usable(.9, .02, 1.56) and not notices.usable(.9, None, .1)
     two = rights.filter(pl.col("dia_ex").str.contains(";")).row(0, named=True)
     assert (two["ticker"], two["preco_do_direito"], two["com_o_direito_pct"], two["decisao"]) == ("IFCM3", "0.01;0.25", -23.6956, "manter")
     assert rights.filter(pl.col("decisao") == "corrigir").select("ticker", "formation_date").rows() == [
         ("RSID3", "2012-09-30"), ("PFRM3", "2015-12-31"), ("PFRM3", "2016-12-31"), ("PDGR3", "2017-12-31"), ("PFRM3", "2017-12-31"), ("PDGR3", "2020-12-31"), ("JALL3", "2023-06-30")]
-    assert rights.filter(pl.col("decisao") == "suspender")["ticker"].to_list() == ["PDGR3", "REDE3"]
+    assert rights.filter(pl.col("decisao") == "suspender")["ticker"].to_list() == ["PDGR3", "REDE3", "PDGR3", "PDGR3"]
+
+
+def test_the_other_class_gets_the_event_it_missed_without_a_trade_on_the_ex_date():
+    """A classe sem negócio no dia ex volta sem a marca da B3: a linha cai no pregão em que ela volta, e o retorno do dia perde o salto da mudança de quantidade."""
+    folder = ROOT / "versionado/audits/distribuicao_sem_marca_20261224"
+    new = pl.read_csv(folder / "eventos.csv", infer_schema=False)
+    checked = pl.read_csv(folder / "conferencia.csv", try_parse_dates=True)
+    path = ROOT / "versionado/live/eventos_documentados/eventos_documentados.csv"
+    table = pl.read_csv(path, infer_schema=False)
+    assert new.height == 16 and table.tail(16).equals(new) and new.select("provider_symbol", "com_date").rows() == checked.select("provider_symbol", pl.col("com_date").cast(pl.String)).rows()
+    # a outra classe da companhia já tinha o mesmo ato, ou as duas entram aqui
+    acts = table.filter(pl.col("kind") == "stock").group_by("company_id", "approved_on", "action").agg(pl.col("share_type").n_unique().alias("n"))
+    alone = new.join(acts, on=["company_id", "approved_on", "action"]).filter(pl.col("n") < 2)["provider_symbol"].to_list()
+    assert alone == ["MTIG4.B3"]  # a ON não tem pregão depois do grupamento de 2016
+    for e, c in zip(new.iter_rows(named=True), checked.iter_rows(named=True)):
+        bars = pl.DataFrame({"provider_symbol": [e["provider_symbol"]] * 2, "company_id": [e["company_id"]] * 2, "share_type": [e["share_type"]] * 2, "isin": ["I"] * 2,
+                             "date": [c["pregao_anterior"], c["pregao"]], "close": [c["fechamento_anterior"], c["fechamento"]]})
+        _, stock = market.documented_records(path, bars)
+        cash = cash_events([{"company_id": "X", "typeStock": "ON", "corporateAction": "DIVIDENDO", "lastDatePriorEx": "01/01/2020", "valueCash": "1", "quotedPerShares": "1", "dateApproval": "01/01/2020"}])
+        s, _ = total_return(bars, cash, stock_events(stock), cash_formula="canonical")
+        assert 100 * (s["adjusted_close"][1] / s["adjusted_close"][0] - 1) == pytest.approx(c["retorno_com_evento_pct"], abs=1e-3), e["provider_symbol"]
+        assert abs(c["retorno_com_evento_pct"]) < 30 and (e["action"] == "BONIFICACAO" or c["retorno_sem_evento_pct"] > 300)

@@ -234,7 +234,8 @@ def rights_corrections(rights, windows, bars):
     ``tipo`` ``acao``: the shareholder received shares of another company (a spin-off, or a distribution in kind), the E02 rule of the corrections
     v17 inherited: the same return, plus shares received per share × their close on the exit day, which must be the one
     of their own B3 series. The lowest price limit is of the rights only.
-    - ``suspender``: NA with the cause (``motivo``): the provider applied a theoretical factor and the right has no usable price.
+    - ``suspender``: NA with the cause (``motivo``): the right closed at the lowest price and one tick of it is worth more than 1 point (whatever the provider
+      did, and whether or not the series breaks on the ex day), or it has no price and the provider applied a theoretical factor.
     ``windows``: KEY, provider_symbol, entry, exit, return_yahoo_adj; ``bars``: as in ``delisting_corrections``."""
     missing = [c for c in RIGHTS_COLUMNS if c not in rights.columns]
     if missing:

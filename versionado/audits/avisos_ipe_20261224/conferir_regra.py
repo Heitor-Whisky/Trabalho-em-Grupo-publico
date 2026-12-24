@@ -20,7 +20,9 @@ if __name__ == "__main__":
     shares = pl.read_csv(HERE / "acoes_janelas.csv", infer_schema_length=0).with_columns(day("formation_date"), pl.col("com_a_acao_pct").alias("com_o_direito_pct"))
     windows = pl.concat([windows, shares.select("company_id", "formation_date", (pl.col("ticker") + ".SA").alias("provider_symbol"), day("entry"), day("exit"),
                                                 (pl.col("v17_pct").cast(pl.Float64) / 100).alias("return_yahoo_adj"))])
-    found = rights_corrections(pl.read_csv(TABLE, infer_schema_length=0), windows, pl.read_parquet(Path(sys.argv[1]) / "series_b3.parquet"))
+    # a IFCM3 09/2024 não está nestes avisos: a leitura dela está em distribuicao_sem_marca_20261224
+    table = pl.read_csv(TABLE, infer_schema_length=0).filter((pl.col("company_id") != "BR_CVM_025747") | (pl.col("formation_date") != "2024-09-30"))
+    found = rights_corrections(table, windows, pl.read_parquet(Path(sys.argv[1]) / "series_b3.parquet"))
     measured = pl.read_csv(HERE / "direitos_janelas.csv", infer_schema_length=0).with_columns(day("formation_date"))
     used = [*KEY, "ticker", "decisao", "com_o_direito_pct"]
     measured = pl.concat([measured.select(used), shares.select(used)]).with_columns(pl.col("com_o_direito_pct").cast(pl.Float64))
