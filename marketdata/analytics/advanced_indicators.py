@@ -3,6 +3,7 @@
 No company names, tax rates or research-specific account labels are embedded.
 """
 from copy import copy
+from datetime import date
 from decimal import Decimal
 import hashlib
 import json
@@ -81,7 +82,8 @@ class AdvancedIndicators:
         published=row_keys(self.engine,'rows') if definitions else None
         policy=self.dictionary.get('latest_document_lines') or {}
         governed=bool(definitions) and policy.get('enabled') and name in policy['components']
-        repeated=self.repeated_codes(rule,definitions,end,(policy.get('related') or {}).get(name)) if governed else set()
+        related=(policy.get('related') or {}).get(name)
+        repeated=self.repeated_codes(rule,definitions,end,related) if governed else set()
         superseded=[];older_codes=set()
         def marked(result):
             if superseded:result.calculation['latest_document_lines']={'version':policy['version'],'superseded_codes':sorted(superseded)}
@@ -94,14 +96,7 @@ class AdvancedIndicators:
             invariant=(getattr(self.engine,'method_invariant',False) and rule['kind']=='flow' and statement in CASH_FLOW_METHODS and code in CASH_FLOW_TOTALS)
             group=groups.setdefault(('DFC',code) if invariant else (statement,code),{'statements':set(),'labels':set()})
             group['statements'].add(statement);group['labels'] |= labels
-        for (family,code),group in groups.items():
-            statements=sorted(group['statements']);labels=group['labels']
-            if not any((statement,code,label,end) in published for statement in statements for label in labels):
-                continue
-            older=any((statement,code) in repeated for statement in statements)
-            if older and rule['kind']=='stock':
-                superseded.append(code)
-                continue
+        def locator(code,statements,labels):
             # Approved synonyms share one code; the temporal engine still checks
             # definition changes between quarters through its signatures.
             key=[statements[0],code,sorted(labels)] if len(statements)==1 else [statements,code,sorted(labels)]
@@ -112,20 +107,34 @@ class AdvancedIndicators:
             if rule.get('description_equivalence'):
                 mapping['description_equivalence']=rule['description_equivalence']
                 mapping['names']=sorted(set(mapping['names']) | {rule['description_equivalence']['canonical_description']})
+            return mapping
+        for (family,code),group in groups.items():
+            statements=sorted(group['statements']);labels=group['labels']
+            if not any((statement,code,label,end) in published for statement in statements for label in labels):
+                continue
+            older=any((statement,code) in repeated for statement in statements)
+            if older and rule['kind']=='stock':
+                superseded.append(code)
+                continue
+            mapping=locator(code,statements,labels)
             engine=self.engine
             if governed and rule['kind']=='stock':
                 # In a document newer than the line, the code may already name an unrelated account: it says nothing about the line. A related name
                 # that nobody approved still competes, and leaves the cell without a verified definition.
-                related=re.compile(policy['related'][name])
                 engine=copy(self.engine);engine.cache={}
                 engine.rows=[r for r in self.engine.rows if r['end_date']==end and r['account_code']==code and (
-                    r['account_name'] in labels or related.search(normalized_label(r['account_name'],'nfd_lower_accent_whitespace_v2')))]
+                    r['account_name'] in labels or re.search(related,normalized_label(r['account_name'],'nfd_lower_accent_whitespace_v2')))]
             cell=(engine.reported(mapping,reported_start,end) if reported_start is not None else
                   engine.ttm(mapping,end) if ttm and rule['kind']=='flow' else engine.quarter(mapping,end))
             if cell.origins:matches.append((code,cell));older_codes |= {code} if older else set()
         # A flow's window may still depend on the older code (the difference of two accumulations): it leaves only when the latest document's lines have a value.
         if older_codes and any(cell.value is not None for code,cell in matches if code not in older_codes):
-            matches=[(code,cell) for code,cell in matches if code not in older_codes];superseded += older_codes
+            matches=[(code,cell) for code,cell in matches if code not in older_codes]
+            if not ttm and reported_start is None and {cell.formula for _,cell in matches} <= {'compatible_ytd_difference','annual_minus_nine_months'}:
+                remaining={code for code,_ in matches}
+                lines=[(code,sorted(group['statements']),locator(code,sorted(group['statements']),group['labels'])) for (_,code),group in groups.items() if code not in remaining]
+                matches += self.counted_before(rule,definitions,end,related,lines)
+            superseded += older_codes
         if not matches:return marked(unavailable('mapping_or_source_unavailable:'+name))
         codes=[k for k,_ in matches]
         if len(codes)!=len(set(codes)) or any(a!=b and b.startswith(a+'.') for a in codes for b in codes):
@@ -177,6 +186,19 @@ class AdvancedIndicators:
                     leaves=leaves or any(group(r)==group(old) and r['analytic_value']==old['analytic_value'] for r in inside)
                 if leaves:repeated.add((statement,code))
         return repeated
+
+    def counted_before(self,rule,definitions,end,related,lines):
+        """What the lines absent at ``end`` still add to the accumulation of the previous quarter, with the sign that takes it out.
+
+        A quarter of the cash-flow statement is this accumulation minus the previous one. When the latest document merged two lines only in this
+        accumulation, the merged line minus its own previous value would still hold the other line's previous quarters (020257, 12/2023)."""
+        if date.fromisoformat(end).month==3:return []
+        previous=quarter_end(end,-1);repeated=self.repeated_codes(rule,definitions,previous,related);out=[]
+        for code,statements,mapping in lines:
+            if any((statement,code) in repeated for statement in statements):continue
+            cell=self.engine.reported(mapping,f'{end[:4]}-01-01',previous)
+            if cell.origins and cell.value != 0:out.append((code,arithmetic([cell],[-1],'previous_accumulation_of_a_merged_line')))
+        return out
 
     def left_by_the_latest_document(self,cell,name,end):
         """Whether every line of the component came from a document older than the latest one that publishes the statement at ``end``."""

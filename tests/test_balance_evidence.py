@@ -471,3 +471,15 @@ def test_o_codigo_antigo_do_fluxo_nao_sai_quando_o_novo_nao_fecha_o_trimestre():
     rows = [line_("6.01.01.02", "2023-03-31", "2023-03-31", 10), line_("6.01.01.02", "2023-06-30", "2023-06-30", 25), line_("6.01.01.05", "2024-06-30", "2023-06-30", 25)]
     out, before = (depreciation(rows, on, "2023-06-30") for on in (True, False))
     assert out.origins == before.origins and "latest_document_lines" not in out.calculation  # as duas ficam à vista, como antes
+
+
+def test_o_trimestre_da_linha_juntada_so_no_acumulado_do_ano_tira_as_duas_linhas_do_anterior(monkeypatch):
+    """020257, 12/2023: a DFP seguinte junta as duas linhas, e o acumulado de nove meses continua com as duas: 17.924 menos 10.473 e 2.321."""
+    line_ = lambda code, ref, end, value, name: row(end, "2023-01-01", value, ref=ref, account_code=code, account_name=name)
+    rows = [line_("6.01.01.03", ref, "2023-09-30", 10473, "Depreciação") for ref in ("2023-09-30", "2024-09-30")]
+    rows += [line_("6.01.01.19", "2023-09-30", "2023-09-30", 2321, "Amortização"), line_("6.01.01.18", "2024-09-30", "2023-09-30", 2321, "Amortização")]
+    rows += [line_("6.01.01.03", "2023-12-31", "2023-12-31", 15248, "Depreciação"), line_("6.01.01.19", "2023-12-31", "2023-12-31", 2676, "Amortização")]
+    rows += [line_("6.01.01.03", "2024-12-31", "2023-12-31", 17924, "Depreciação")]
+    monkeypatch.setattr(KnowledgeQuarters, "check_basis", lambda self, mapping, cells, derived: derived)  # as linhas de prova da base contábil não estão aqui
+    out = depreciation(rows, end="2023-12-31")
+    assert out.value == 5130 and out.calculation["latest_document_lines"]["superseded_codes"] == ["6.01.01.19"]
