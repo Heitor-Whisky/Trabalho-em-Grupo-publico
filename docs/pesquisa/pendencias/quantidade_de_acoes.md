@@ -8,7 +8,7 @@ Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). Revisto em 24/
 
 | Item | Por que fica | Quem resolve |
 | --- | --- | --- |
-| 23 linhas de aumento em companhia com mais de uma classe (de 32; 8 foram ao registro) e a Taesa em 2012-07 | O FRE diz só "preferenciais", e a linha separa PNA de PNB. Ficam NA, com causa. A Taesa tem documento e entra com as 16 linhas de [ff3_2_25_quantidade.md](ff3_2_25_quantidade.md) | Taesa: tópico da FF3. As 23: limite |
+| 23 linhas de aumento em companhia com mais de uma classe (de 32; 8 foram ao registro) e a Taesa em 2012-07 | O FRE diz só "preferenciais", e a linha separa PNA de PNB. Ficam NA, com causa. A Taesa já está curada pela ata ([ff3_2_25_quantidade.md](ff3_2_25_quantidade.md)) | Taesa: prova na rodada da FF3. As 23: limite |
 | 324 eventos de aumento sem prova | O quadro 17.1 do FRE não os traz e não há ata no índice | Limite; reabrir só se um controle apontar a linha |
 | CTAX11 | A composição do FRE (1 ON + 4 PN) reprova no preço em 2,5%, e o desvio muda de sinal em 2015 | Curadoria; vale a regra geral até lá |
 | Leituras que sobraram da triagem A4: BR Properties ITR 2T17, Brookfield ITR 3T12, Movida FRE 05/2020 e Suzano FRE 05/2026 | Suspeita de escala. Grendene, T4F e TAM já foram ao registro (T1) | Conferir na saída final da FF3 2.25, no computador |
