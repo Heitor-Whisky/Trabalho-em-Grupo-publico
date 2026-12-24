@@ -16,12 +16,13 @@ from marketdata.services.b3_total_return import BREAK_MARKS, bind_events, cash_e
 
 HERE = Path(__file__).resolve().parent
 BASE = Path("versionado/exports/mestrado_didatico_v17_20261030/base_principal.parquet")
+NO_CASH = [{"company_id": "", "typeStock": "ON", "corporateAction": "DIVIDENDO", "lastDatePriorEx": "01/01/2000", "valueCash": "1", "quotedPerShares": "1", "dateApproval": "01/01/2000"}]  # só o formato
 
 
 def with_events(series, events_csv=HERE / "eventos.csv"):
     """A série com o ln do retorno diário depois dos eventos novos (``ln``), se ela ainda quebra no dia (``broken``) e se o evento é novo (``new``)."""
     cash, stock = documented_records(events_csv, series)
-    bound = bind_events(series.select("provider_symbol", "date", "close", "company_id", "share_type", "isin"), cash_events(cash), stock_events(stock))
+    bound = bind_events(series.select("provider_symbol", "date", "close", "company_id", "share_type", "isin"), cash_events(cash or NO_CASH).head(len(cash)), stock_events(stock))
     assert bound.select("provider_symbol", "bar", "kind").is_unique().all()
     bound = bound.group_by("provider_symbol", "date").agg(pl.col("share_ratio").filter(pl.col("kind") == "stock").first().alias("ratio"),
                                                           pl.col("value_per_share").filter(pl.col("kind") == "cash").sum().alias("new_cash"))

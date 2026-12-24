@@ -89,7 +89,7 @@ class AdvancedIndicators:
         governed=bool(definitions) and policy.get('enabled') and name in policy['components']
         related=(policy.get('related') or {}).get(name)
         repeated=self.repeated_codes(rule,definitions,end,related) if governed else set()
-        witness=(policy.get('lines_only_before') or {}).get(name) if governed else None  # component whose own source proves the choice
+        witness=self.lost_line_proof(policy,name,end,ttm) if governed else None  # what proves the choice when a line only exists in another accumulation
         superseded=[];older_codes=set()
         def marked(result):
             if superseded:result.calculation['latest_document_lines']={'version':policy['version'],'superseded_codes':sorted(superseded)}
@@ -229,16 +229,32 @@ class AdvancedIndicators:
         if ttm:return [] if month==12 or 'reported_exact_twelve_months' in formulas else [(f'{int(end[:4])-1}-12-31',1),(quarter_end(end,-4),-1)]
         return [(quarter_end(end,-1),-1)] if month!=3 and formulas<={'compatible_ytd_difference','annual_minus_nine_months'} else []
 
+    def lost_line_proof(self,policy,name,end,ttm):
+        """What decides, for ``name``, a line that only exists in another accumulation of the window: a witness ``component``, for every company, or the
+        ``documents`` read for one company, valid only in the dates and in the window they cover. None: the sum by code stays."""
+        proof=(policy.get('lines_only_before') or {}).get(name)
+        if not proof or 'documents' not in proof:return proof
+        window='ttm' if ttm else 'quarter'
+        read=[d for d in proof['documents'] if d['company_id']==self.engine.observation['company_id'] and d['window']==window and d['start']<=end<=d['end']]
+        return proof | {'documents':read} if read else None
+
     def proved_by(self,name,witness,cell,lost,windows,end,ttm):
         """``cell``, the sum by code, or the same window from the component's whole accumulations: the nearer to the ``witness`` component.
 
         The accumulations alone do not say whether the ``lost`` line was merged into another one (it has to be in the whole) or the document
         stopped showing it (the whole would be short of it: 005770, 06/2025, would be negative). Two readings within the tolerance of each other
-        need no choice; when they differ and neither is within the tolerance of the witness, the cell is empty, with the cause."""
-        tolerance=Decimal(witness['tolerance_relative'])
+        need no choice; when they differ and neither is within the tolerance of the witness, the cell is empty, with the cause. When the documents
+        were read instead (``documents``: each one's investing lines close with its own total without the ``lost`` line, so it is zero there), the
+        whole accumulations are the value."""
+        tolerance=Decimal(witness.get('tolerance_relative','0'))  # documents read leave no margin: any difference is the lost line
         parts=[self.component(name,at,reported_start=f'{at[:4]}-01-01') for at in (end,*(at for at,_ in windows))]
         whole=arithmetic(parts,[1,*(weight for _,weight in windows)],'difference_of_whole_accumulations')
         if whole.value is not None and abs(whole.value-cell.value)<=tolerance*abs(cell.value):return cell
+        if 'documents' in witness:
+            whole.calculation.update({k:cell.calculation[k] for k in ('mapping_source','codes')})
+            whole.calculation['lines_only_before']={'version':witness['version'],'documents':[d['source'] for d in witness['documents']],'selected':'whole_accumulations',
+                'codes':sorted(lost),'by_code':str(cell.value),'whole_accumulations':str(whole.value) if whole.value is not None else None}
+            return whole
         proof=self.component(witness['component'],end,ttm)
         near=[] if proof.value is None else [(abs(c.value-proof.value),i) for i,c in enumerate((cell,whole))
                                               if c.value is not None and abs(c.value-proof.value)<=tolerance*abs(proof.value)]
