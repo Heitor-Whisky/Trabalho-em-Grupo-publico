@@ -11,6 +11,7 @@
 - [Consistência das séries e rota de trimestres aceitos](consistencia_das_series.md).
 - [Herança de escopo individual](heranca_de_escopo.md).
 - [Plano da v17](PLANO_V17.md): a entrega única que consolida a revisão geral e a auditoria independente da v16.2 e depois congela a base.
+- [Errata da v17](ERRATA_V17.md): a lista única dos valores errados da âncora, com o tamanho por variável.
 - [Documentação da Base 4.0](base_4_0/LEIA_ME.md): regras, mudanças em relação à v17 e à rodada5, limites e dicionário. Rascunho até a base sair.
 - [Pendências e decisões abertas](PENDENCIAS_PROXIMA_VERSAO.md): a ordem da retomada e o índice dos temas; o conteúdo fica em
   [pendencias/](pendencias/), um arquivo por tema (DRE, liquidez, quantidade, capitalização, EBITDA, retornos, publicação, errata da v17).

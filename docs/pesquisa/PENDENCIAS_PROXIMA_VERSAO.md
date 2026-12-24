@@ -37,4 +37,6 @@ As melhorias pausadas em 12/12/2026 foram retomadas pelo [plano de implementaç�
 | [rodada_e_publicacao.md](pendencias/rodada_e_publicacao.md) | Rodada5 e a publicação por regra; curadoria e ordem do preparo; cadeia e curadoria que continuam | 0r, 0n, 2, 3 |
 | [v17_errata_e_antigos.md](pendencias/v17_errata_e_antigos.md) | Revisão do Bloco 6, Bloco 8, errata da v17, limitações da v17 e itens antigos | 0j, 0k, 0l, 0i, 4 |
 
+A errata da v17 valor a valor, reunida de todos os temas e auditorias, está em [ERRATA_V17.md](ERRATA_V17.md).
+
 O que foi feito até a v17 está em [PENDENCIAS_FEITAS_ATE_V17.md](PENDENCIAS_FEITAS_ATE_V17.md). O registro do que foi feito depois fica nos commits e nos LEIA_ME; um item resolvido sai do arquivo do tema.
