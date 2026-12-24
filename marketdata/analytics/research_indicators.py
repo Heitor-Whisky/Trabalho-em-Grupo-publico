@@ -1,7 +1,7 @@
 """Explicit research conventions; no issuer-specific rules or tax-rate defaults."""
 from decimal import Decimal
 from marketdata.analytics import balance_evidence
-from marketdata.analytics.advanced_indicators import AdvancedIndicators,arithmetic,ratio,unavailable
+from marketdata.analytics.advanced_indicators import DVA_DFC_DIVERGENCE,AdvancedIndicators,arithmetic,ratio,unavailable
 from marketdata.analytics.knowledge_quarters import Cell,quarter_end,quarter_start
 import json
 from copy import deepcopy
@@ -360,6 +360,10 @@ class ResearchIndicators(AdvancedIndicators):
                 if judged is None:return unavailable('known_DVA_DFC_scope_divergence',[dda,dfc,rou])
                 if judged[0]!='DVA':return judged[1]
                 comparison='disclosed_EBITDA_judge_selected_DVA';judge=judged[1]
+        elif DVA_DFC_DIVERGENCE in dfc.reasons:
+            alternative=self.dfc_alternative_agrees(dda,lambda name:self.component(name,end,ttm))
+            if alternative is None:return unavailable(DVA_DFC_DIVERGENCE,[dda,dfc,rou])
+            comparison='DFC_alternative_reading_within_limit';rejected_dfc=dfc
         elif dfc.origins:
             # Do not hide known disagreements in available YTD source values
             # behind a missing quarter in the redundant DFC time series.

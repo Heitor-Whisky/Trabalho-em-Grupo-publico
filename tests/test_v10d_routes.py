@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 from marketdata.analytics.advanced_indicators import AdvancedIndicators, unavailable
 from marketdata.analytics.comparability_policy import ComparabilityPolicy, result_metadata
+from marketdata.analytics.estimated_ebitda import estimate_dda
 from marketdata.analytics.knowledge_quarters import Cell, KnowledgeQuarters
 from marketdata.analytics.research_indicators import ResearchIndicators
 from test_knowledge_quarters import M, docs, row
@@ -153,6 +154,20 @@ def test_other_dva_retentions_released_only_when_opted_in_and_dfc_equals_dva():
 
 
 ALTERNATIVES = {'dda_dfc_alternatives': ['single', ['single', 'rou_single']]}
+
+
+def test_an_empty_dfc_that_disagrees_with_the_dva_in_every_reading_still_blocks():
+    empty = unavailable('line_only_in_another_accumulation_without_proof'); empty.reasons.add('known_DVA_DFC_scope_divergence')
+    base = construction_values(dva_own_construction=0, dda_dfc_candidate=None)
+    assert dda_engine(base).result_dda('2023-03-31', False).value == 5  # vazia sem divergência conhecida: a DVA vale
+    for extra, policy, value in ((dict(), {}, None), (dict(single=5), ALTERNATIVES, 5)):
+        engine = dda_engine(base | extra, **policy); read = engine.component
+        engine.component = lambda name, end, ttm=False: empty if name == 'dda_dfc_candidate' else read(name, end, ttm)
+        engine.engine.reconciliation_limit = lambda cells: Decimal('.01')
+        cell = engine.result_dda('2023-03-31', False)
+        assert cell.value == value and (value or 'known_DVA_DFC_scope_divergence' in cell.reasons)
+        estimated = estimate_dda(engine, '2023-03-31', False, unavailable('outra_trava'), dict(version='t', source_priority=['dda_dva', 'dda_dfc_candidate']))
+        assert estimated.value == value and (value or 'estimated_DDA_known_DVA_DFC_disagreement' in estimated.reasons)
 
 
 def test_dfc_blocks_only_when_no_reading_agrees_with_dva():

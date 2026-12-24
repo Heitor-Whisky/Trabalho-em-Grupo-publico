@@ -59,4 +59,4 @@ A versão 1 do RAD (`versionado/live/versao1.json`) não tem arquivo: os documen
 
 ## Linha que mudou de código (24/12/2026)
 
-- `linha_documento_recente_20261224.json`: a chave `latest_document_lines` do dicionário da rodada. Corrige um defeito, sem regra nova: a conta achada pelo nome que mudou de código entre dois documentos passa a contar uma vez ([medição](../../audits/linha_repetida_20261224/LEIA_ME.md)). A marca é a versão da chave, gravada só na célula em que um código antigo saiu e no que se calcula dela.
+- `linha_documento_recente_20261224.json`: a chave `latest_document_lines` do dicionário da rodada. Corrige um defeito, sem regra nova: a conta achada pelo nome que mudou de código entre dois documentos passa a contar uma vez ([medição](../../audits/linha_repetida_20261224/LEIA_ME.md)). Na D&A da DFC, a linha que só existe em outro acumulado da janela entra no trimestre e nos 12 meses quando a DVA o prova ([medição](../../audits/linha_so_no_acumulado_20261224/LEIA_ME.md)). A marca é a versão da chave, gravada só na célula em que um código antigo saiu ou em que a DVA decidiu, e no que se calcula dela.

@@ -1,6 +1,6 @@
 """Optional EBITDA estimate; does not replace validated or disclosed measures."""
 from copy import deepcopy
-from marketdata.analytics.advanced_indicators import arithmetic, ratio, unavailable
+from marketdata.analytics.advanced_indicators import DVA_DFC_DIVERGENCE, arithmetic, ratio, unavailable
 from marketdata.analytics.knowledge_quarters import quarter_end
 
 
@@ -50,6 +50,10 @@ def estimate_dda(calculator, end, ttm, validated, policy):
     for finish, annual in periods:
         a=calculator.component('dda_dva',finish,annual)
         b=calculator.component('dda_dfc_candidate',finish,annual)
+        if a.value is not None and DVA_DFC_DIVERGENCE in b.reasons:
+            agrees=getattr(calculator,'dfc_alternative_agrees',lambda *args,**kw:None)
+            if agrees(a,lambda name:calculator.component(name,finish,annual),engine.reconciliation_limit) is None:
+                return unavailable('estimated_DDA_known_DVA_DFC_disagreement',[a,b])
         if a.value is None or b.value is None:
             checks.append({'end':finish,'ttm':annual,'comparison':'not_verifiable'});continue
         if operand_scope(a) != operand_scope(b):
