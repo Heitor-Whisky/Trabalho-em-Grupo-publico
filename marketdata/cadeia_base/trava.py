@@ -12,6 +12,7 @@ retirada reprova.
 
 Causas, na ordem em que a trava-mestra as tenta (a primeira que admite a célula dentro do limite fica com ela). Toda causa chega à coluna da base pelo column_map da v17
 (o do Bloco 8, mais EXTRA_SOURCES):
+- correcoes_novas: as correções documentadas que esta base acrescenta (chave correcoes_novas da configuração); vem antes das outras (with_added_corrections);
 - painel_regra e painel_documento_novo: as células da formação B que diferem da da rodada4_base, cópias fiéis de células do painel com causa no release
   (formacao/celulas_B.csv). Limite 2,0 relativo (não limita: são cópias provadas);
 - camadas_linhagem, camadas_escopo (classe regra ou documento_novo) e camadas_marcas (classe herdada ou documento_novo), de camadas/diferencas_camadas.csv;
@@ -43,7 +44,7 @@ import polars as pl
 from marketdata.cadeia_base import base as _base, comum, formacao as _formacao, mapa_colunas
 from marketdata.cadeia_base.celulas_painel import IDENTITY as CELLS_IDENTITY
 from marketdata.cadeia_base.comum import (KEY, LAYER_INHERITED, LAYER_META, LAYER_NEW_DOCS, LAYER_ORDER, LAYER_RULE, NEW_DOCS, NOISE, PANEL_TABLE, PK,
-                                          REMOVED_CORRECTIONS, RULE, module, modules, read_json, sha, strings, write_json)
+                                          ADDED_CORRECTIONS, REMOVED_CORRECTIONS, RULE, module, modules, read_json, sha, strings, write_json)
 from marketdata.live.base import LIVE_MARKS, PLAN_MARKS
 from marketdata.services.preparation.common import return_steps
 from marketdata.services.preparation.winsor import admissible
@@ -77,7 +78,7 @@ BLOCO8 = SimpleNamespace(cause=cause, day=day, TOLERANCE={"relative": 1e-12, "ab
 
 # o que a trava lia de comum.py e definia a partir da pasta dos recibos: preenchido por _bind com a configuração da cadeia
 _C = None
-O = B_O = OUT = CAUSES = B = CELLS = LAYER_DIFF = REMOVED = SCEN = RECALC = None
+O = B_O = OUT = CAUSES = B = CELLS = LAYER_DIFF = REMOVED = ADDED = SCEN = RECALC = None
 OLD_BASE = RUN_BASE = LAYERS = PANEL = DOCUMENTS = CHANGES = PUBLICATION = None
 BASE_LABEL = LABEL = RULE_ID = None
 FORMATION_DROPPED, STALE, EXPECTED_SAMPLE, LOCK_LABELS = [], (), {}, {}
@@ -85,7 +86,7 @@ TRAIL_NAMES = True  # chave do nome pela marca na trilha (main)
 
 
 def _bind(c) -> None:
-    global _C, O, B_O, OUT, CAUSES, B, CELLS, LAYER_DIFF, REMOVED, SCEN, RECALC, OLD_BASE, RUN_BASE, LAYERS, PANEL, DOCUMENTS, CHANGES, PUBLICATION
+    global _C, O, B_O, OUT, CAUSES, B, CELLS, LAYER_DIFF, REMOVED, ADDED, SCEN, RECALC, OLD_BASE, RUN_BASE, LAYERS, PANEL, DOCUMENTS, CHANGES, PUBLICATION
     global BASE_LABEL, LABEL, RULE_ID, FORMATION_DROPPED, STALE, EXPECTED_SAMPLE, LOCK_LABELS
     _C = c
     O = B_O = c.O
@@ -96,6 +97,7 @@ def _bind(c) -> None:
     CELLS = B_O / "formacao/celulas_B.csv"
     LAYER_DIFF = B_O / "camadas/diferencas_camadas.csv"
     REMOVED = B_O / "base" / REMOVED_CORRECTIONS
+    ADDED = B_O / "base" / ADDED_CORRECTIONS
     SCEN, RECALC = B_O / "cenarios", B_O / "recalculo_marcas"
     BASE_LABEL, LABEL, RULE_ID = c.BASE_LABEL, c.LABEL, c.RULE_ID
     FORMATION_DROPPED, STALE, EXPECTED_SAMPLE, LOCK_LABELS = list(c.FORMATION_DROPPED), tuple(c.STALE), dict(c.EXPECTED_SAMPLE), dict(c.LOCK_LABELS)
@@ -159,8 +161,13 @@ def gretl_changed(old_columns: list, new_columns: list, removed: list, added: li
             "ok": gone == sorted(c for c in removed if c in old_columns) and set(new) <= set(added)}
 
 def column_map(m, cfg: dict, columns: list) -> dict:
-    """O mapa de colunas da trava (mapa_colunas.column_map: o da v17 pelo Bloco 8, mais as fontes extras da rodada)."""
-    return mapa_colunas.column_map(cfg, columns)
+    """O mapa de colunas da trava (mapa_colunas.column_map: o da v17 pelo Bloco 8, mais as fontes extras da rodada). A coluna value_corrections, que cita a
+    variável corrigida, vem também das variáveis das correções que esta base retira e acrescenta (a v17 só corrigia três)."""
+    origin = mapa_colunas.column_map(cfg, columns)
+    if "value_corrections" in origin:
+        own = [v for f in (REMOVED, ADDED) if f is not None and f.exists() for v in pl.read_csv(f, infer_schema_length=0)["variable"].to_list()]
+        origin["value_corrections"] = list(dict.fromkeys([*origin["value_corrections"], *own]))
+    return origin
 
 
 def write(frame: pl.DataFrame, name: str) -> Path:
@@ -222,6 +229,19 @@ def causes(m) -> tuple:
     if corrections is not None:
         by_statement = pl.concat([by_statement, pl.read_csv(corrections, infer_schema_length=0).select(*PK, pl.col("variable").alias("@origem"), pl.lit("forte").alias("tipo"))])
     return out, {"por_linha": by_row.unique(), "por_demonstracao": by_statement.unique(), "retiradas": removed.height}
+
+
+def with_added_corrections(m, out: list, extras: dict) -> tuple:
+    """As causas e as origens de ``causes`` mais as correções documentadas que esta base acrescenta (base/correcoes_valor_acrescentadas.csv): a causa vem primeiro,
+    porque é a da própria célula. Sem a chave ``correcoes_novas`` na configuração, nada muda."""
+    added = pl.read_csv(ADDED, infer_schema_length=0) if ADDED.exists() else None
+    if added is None or not added.height:
+        return out, extras
+    r = added.select(*PK, "variable")
+    file = write(pl.concat([r, r.select(PK).unique(maintain_order=True).join(pl.DataFrame({"variable": ["value_corrections"]}), how="cross")]), "correcoes_novas.csv")
+    cells = pl.read_csv(file, infer_schema_length=0).select(*PK, pl.col("variable").alias("@origem"), pl.lit("forte").alias("tipo"))
+    return ([m.cause("correcoes_novas", long(file, PK, None, "variable"), limit=2.0), *out],
+            extras | {"por_demonstracao": pl.concat([extras["por_demonstracao"], cells]).unique(), "acrescentadas": added.height})
 
 
 def strong_rows(extras: dict, rows: pl.DataFrame) -> pl.DataFrame:
@@ -1207,7 +1227,7 @@ def main(c, variante: str = None, motivos_proprios: bool = None, nome_pela_trilh
     added_dict = [c for c in dictionary_b if c not in dictionary and c in allowed_new]
     stale_dict = [c for c in FORMATION_DROPPED if c in dictionary_b and c not in columns]
     map_ = column_map(m, cfg, columns)
-    causes_, extras = causes(m)
+    causes_, extras = with_added_corrections(m, *causes(m))
     base = m.day(pl.read_parquet(B / "base_principal.parquet", columns=[*KEY, "reference_date", "signal_date"]))
     strong = strong_rows(extras, base)
     names = rule_names()
@@ -1274,7 +1294,7 @@ def main(c, variante: str = None, motivos_proprios: bool = None, nome_pela_trilh
            "limites": {"mudados": proofs.height, "provados": proven.height, "sem_prova": proofs.filter(~pl.col("provada")).head(30).rows() if proofs.height else [],
                        "excecoes_passadas_a_mestra": winsor_exceptions},
            "cenarios": {"mudados": scen.height, "provados": len(scenario_exceptions), "sem_prova": scen.filter(~pl.col("provada")).rows()},
-           "correcoes_v17_retiradas": extras["retiradas"], "linhas_da_base_com_causa_forte": strong.height,
+           "correcoes_v17_retiradas": extras["retiradas"], "correcoes_novas": extras.get("acrescentadas", 0), "linhas_da_base_com_causa_forte": strong.height,
            "configuracao_da_base": {"configuracao_sha256": base_config["configuracao_sha256"]}}
     res["marcas"] = {"base_principal": marks_match(m.day(pl.read_parquet(B / "base_principal.parquet")), layer, "base_principal"),
                      "observacoes_auditadas": marks_match(m.day(pl.read_parquet(B / "observacoes_auditadas.parquet")), layer, "observacoes_auditadas")}

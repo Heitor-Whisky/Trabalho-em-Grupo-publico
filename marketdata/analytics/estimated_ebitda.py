@@ -50,6 +50,8 @@ def estimate_dda(calculator, end, ttm, validated, policy):
     for finish, annual in periods:
         a=calculator.component('dda_dva',finish,annual)
         b=calculator.component('dda_dfc_candidate',finish,annual)
+        reading=getattr(calculator,'divergent_reading',None)
+        if reading:b=reading('dda_dfc_candidate',b,a,calculator.component('dda_rou_candidate',finish,annual),finish,annual,engine.reconciliation_limit)
         if a.value is None or b.value is None:
             checks.append({'end':finish,'ttm':annual,'comparison':'not_verifiable'});continue
         if operand_scope(a) != operand_scope(b):

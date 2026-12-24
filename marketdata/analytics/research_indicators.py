@@ -1,6 +1,7 @@
 """Explicit research conventions; no issuer-specific rules or tax-rate defaults."""
 from decimal import Decimal
-from marketdata.analytics.advanced_indicators import AdvancedIndicators,arithmetic,ratio,unavailable
+from marketdata.analytics import balance_evidence
+from marketdata.analytics.advanced_indicators import DVA_DFC_DIVERGENCE,AdvancedIndicators,arithmetic,ratio,unavailable
 from marketdata.analytics.knowledge_quarters import Cell,quarter_end,quarter_start
 import json
 from copy import deepcopy
@@ -222,6 +223,11 @@ class ResearchIndicators(AdvancedIndicators):
             disclosed=older_than_statements(disclosed,self._filed([ebit,dda,dfc]))
             if disclosed.value is None:return 'none',unavailable('disclosed_EBITDA_judge_unusable',[blocked,disclosed])
         limit=tolerance*abs(disclosed.value)
+        # The DFC cell that was left without proof has a second reading. It is heard only when neither the DVA nor the sum by code fits:
+        # it must not make ambiguous a choice that the disclosed value already made.
+        misfit=lambda r:abs(ebit.value+r.value-disclosed.value)
+        if min(misfit(dda),misfit(dfc))>limit:
+            dfc=min((r for r in self.unproved_readings.get(('dda_dfc_candidate',end,ttm),()) if misfit(r)<=limit),key=misfit,default=dfc)
         distance={side:abs(ebit.value+cell.value-disclosed.value) for side,cell in (('DVA',dda),('DFC',dfc))}
         fits=[side for side,d in distance.items() if d<=limit]
         record={'policy_version':policy['version'],'tolerance_relative':str(tolerance),'window':[start,end],
@@ -341,7 +347,9 @@ class ResearchIndicators(AdvancedIndicators):
                     return unavailable('nonzero_or_unknown_discontinued_quarter',[dda,part])
         # DFC is a diagnostic, not a universal prerequisite. A known divergence
         # is still blocking unless an externally reviewed scope explains it.
-        dfc=self.component('dda_dfc_candidate',end,ttm);rou=self.component('dda_rou_candidate',end,ttm)
+        unproved=self.component('dda_dfc_candidate',end,ttm);rou=self.component('dda_rou_candidate',end,ttm)
+        # An empty DFC whose readings all disagree with the DVA goes through the same explanations as a divergent value.
+        dfc=self.divergent_reading('dda_dfc_candidate',unproved,dda,rou,end,ttm,self.comparison_limit)
         comparison='DFC_not_available_as_independent_confirmation'
         # v12 operand scope: a DFC read from an individual-equivalent operand is not an independent confirmation that can
         # block a DVA built from consolidated rows only; the divergent DFC stays in the lineage.
@@ -356,7 +364,7 @@ class ResearchIndicators(AdvancedIndicators):
                 comparison='DFC_alternative_reading_within_limit';rejected_dfc=dfc
             else:
                 judged=self._disclosed_ebitda_judge(dda,dfc,rou,end,ttm)
-                if judged is None:return unavailable('known_DVA_DFC_scope_divergence',[dda,dfc,rou])
+                if judged is None:return unavailable(DVA_DFC_DIVERGENCE,[dda,unproved,rou])
                 if judged[0]!='DVA':return judged[1]
                 comparison='disclosed_EBITDA_judge_selected_DVA';judge=judged[1]
         elif dfc.origins:
@@ -443,7 +451,9 @@ class ResearchIndicators(AdvancedIndicators):
         if features.get('cash_with_investments'):
             # 5e (28/11/2026 plan): cash plus the short-term financial investments of the fixed BPA line 1.01.02; a missing line is not zero
             out['short_term_investments']=self.component('short_term_investments',end)
-            out['cash_and_investments']=arithmetic([out['eligible_cash'],out['short_term_investments']],[1,1],'eligible_cash_plus_short_term_investments')
+            # cash taken from the cash-flow statement already holds these investments: the sum starts from the balance-sheet line, or it counts them twice
+            cash=self.component('cash',end) if balance_evidence.from_cash_flow(out['eligible_cash']) else out['eligible_cash']
+            out['cash_and_investments']=arithmetic([cash,out['short_term_investments']],[1,1],'eligible_cash_plus_short_term_investments')
             out['net_debt_identified_with_investments']=arithmetic([out['financial_debt_identified'],out['cash_and_investments']],[1,-1],
                 'defined_financial_debt_parents_minus_cash_and_short_term_investments')
         for variant in ['with_leases','without_leases','identified']:

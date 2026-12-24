@@ -40,6 +40,7 @@ from marketdata.utils.files import compute_file_sha256
 BDI_V1 = ("02", "05", "06", "07", "08")  # round5 price policy: the 277 of v8 and the companies added in v11 and v12
 BDI_V2 = ("02", "05", "06", "07", "08", "58")  # recovered companies (58 with an alert) and the liquidity volumes
 STALE_DAYS = 366
+SAME_EVENT_DAYS = 30  # com dates of one stock event in two sources; the nearest true pair (company 015423, two reverse splits of 2016) is 53 days apart
 JUNCTION = 0.3  # |log gross return| at a lineage junction above this breaks the series (every B3 series recipe)
 B3_PRICE_SOURCE = "b3_cotahist_total_return"
 YAHOO_COLUMNS = ["provider_symbol", "isin", "date", "open", "high", "low", "close", "adjusted_close", "adjusted_close_returned", "volume",
@@ -110,10 +111,25 @@ def company_codes(*series: pl.DataFrame) -> pl.DataFrame:
 def b3_events(cash_raw: pl.DataFrame, stock_raw: pl.DataFrame, codes: pl.DataFrame, extra_cash=(), extra_stock=(), installments=None):
     """Cash and stock events of the B3 responses (eventos_dinheiro / eventos_acoes) of the companies in ``codes``, plus records already
     in the response format (documented events), through ``cash_events`` and ``stock_events``. ``installments``: the table of equal
-    installments (``cash_events``)."""
+    installments (``cash_events``). Stops when a documented stock event is also in the responses under another date, label or ratio
+    (``counted_twice``)."""
     cash = cash_raw.join(codes, on="code", how="inner").to_dicts() + list(extra_cash)
     stock = stock_raw.join(codes, on="code", how="inner").to_dicts() + list(extra_stock)
+    if twice := counted_twice(stock_events(list(extra_stock)), stock_events(stock)) if extra_stock else []:
+        raise SystemExit(f"evento em ações documentado e também na B3, as razões se multiplicariam: {twice}; tirar a linha documentada ou corrigi-la")
     return cash_events(cash, installments), stock_events(stock)
+
+
+def counted_twice(documented: pl.DataFrame, events: pl.DataFrame, days: int = SAME_EVENT_DAYS) -> list:
+    """Pairs of a documented stock event and another event of ``events`` for the same share (company and class of the ISIN) with com dates up
+    to ``days`` apart, both changing the quantity. The exact copy of an event is one row of ``stock_events`` and binds once."""
+    def changes(e):
+        return e.filter(pl.col("share_ratio").is_not_null() & ((pl.col("share_ratio") - 1).abs() > 1e-12)).select(
+            "company_id", pl.col("isin").str.slice(6, 5).alias("share"), "com_date", "label", "share_ratio").unique()
+    pairs = changes(documented).join(changes(events), on=["company_id", "share"], suffix="_b3").filter(
+        ((pl.col("com_date") - pl.col("com_date_b3")).dt.total_days().abs() <= days)
+        & pl.any_horizontal(pl.col(c) != pl.col(f"{c}_b3") for c in ("com_date", "label", "share_ratio")))
+    return [" ".join(str(v) for v in r) for r in pairs.sort("company_id", "share", "com_date").rows()]
 
 
 def documented_records(events_csv: Path, series: pl.DataFrame):

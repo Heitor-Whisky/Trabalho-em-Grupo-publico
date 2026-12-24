@@ -7,6 +7,8 @@ A cadeia da base só troca o painel. As decisões do pesquisador sobre o retorno
   correção já existente na janela para a etapa.
 - B3 e B4 de 08/12/2026: a janela do Yahoo que diverge da B3 em mais de 1 p.p., ou que tem provento acima de 5% do preço, passa ao retorno da B3 quando a
   série está completa (``return_rules.b3_window_corrections``); a que a B3 não precifica fica no Yahoo com a marca ``retorno_yahoo_sem_serie_b3``.
+- B4 nas janelas que já estavam na B3 (bloqueio B10, 23/12/2026): a corrigida pela série da B3, ou com preço direto dela, cujo retorno difere mais de
+  0,1 p.p. do que a série canônica dá é refeita por ela (``redone``), com o retorno anterior na evidência.
 As séries da B3 têm de estar na fórmula do dia-ex decidida em B4, (P + D) / P anterior: a etapa confere cada dia-ex. Também têm de trazer as parcelas iguais
 que a tabela ``parcelas`` manda somar (cartão de 23/12/2026): a série montada sem ela para a etapa.
 
@@ -23,8 +25,7 @@ que a tabela ``parcelas`` manda somar (cartão de 23/12/2026): a série montada 
 O mercado estendido entra antes, em passo próprio (``mercado``). As séries refeitas (``supplementary_prices`` e ``signal_reference_series`` na fórmula nova)
 não entram aqui: mudam por outra causa.
 O que a regra não alcança para ``configurar-retornos`` até ser declarado (revisão do PR 155): a janela livre do Yahoo que a B3 não compara, com a causa
-(``sem_comparacao``), e a janela já corrigida pela série da B3, ou com preço direto da B3, cujo retorno difere mais de 0,1 p.p. do que a série canônica dá
-(``formula_antiga``). As listas ficam em retornos/janelas_{sem_comparacao,formula_antiga}_{A,B}.csv, gravadas antes da parada.
+(``sem_comparacao``), e a janela que já está na B3 e que a série canônica não deixa refazer, também com a causa (``formula_antiga``). As listas ficam em retornos/janelas_{sem_comparacao,formula_antiga}_{A,B}.csv, gravadas antes da parada.
 
 Liga-se com ``retornos_novos`` na configuração da cadeia: {"registro": <csv>, "series_b3": [<parquet>, ...], "declaracao": <json>,
 "parcelas": <versionado/live/parcelas_b3/parcelas_iguais.csv>}. A declaração
@@ -51,6 +52,7 @@ FORMULA_LIMIT = 0.001  # 0,1 p.p.
 (MARK,) = CARRIED_MARKS  # retorno_yahoo_sem_serie_b3
 CORRECTIONS_FILE = "correcoes_retorno.parquet"
 REPLACED = "a base anterior suspendia esta janela: "
+BEFORE = "correção anterior: "
 LAST_TRADE_PCT = [-100]  # o cenário da saída sem valor documentado (B1)
 TOLERANCE = 1e-9
 # colunas da formação que uma correção muda na própria janela
@@ -167,10 +169,28 @@ def ex_days_off_formula(bars: pl.DataFrame, formula: str = "canonical") -> pl.Da
     return x.filter(~((pl.col("adjusted_close") / pl.col("_a") - expected).abs() <= 1e-6 * expected).fill_null(False)).select("provider_symbol", "date")
 
 
+def redone(measured: pl.DataFrame, previous: pl.DataFrame, bars: pl.DataFrame) -> pl.DataFrame:
+    """As correções ``b3_series`` das janelas de ``measured`` (já na B3, medidas na série canônica) pela fórmula decidida em B4. O retorno que a janela tinha
+    e a evidência da correção que ela já levava ficam na evidência, com os dias-ex: é por eles que ``market_signals`` sabe se o evento cai no período do
+    momento. A data da decisão vai só com o mês, para não ser lida como dia-ex."""
+    from marketdata.services.return_rules import CORRECTION_COLUMNS
+
+    days = (measured.select(*KEY, "b3_symbol", "entry", "exit").join(bars.filter(pl.col("cash_per_share") > 0).select("provider_symbol", "date"),
+                                                                     left_on="b3_symbol", right_on="provider_symbol", how="inner")
+            .filter((pl.col("date") > pl.col("entry")) & (pl.col("date") <= pl.col("exit"))).sort("date")
+            .group_by(KEY, maintain_order=True).agg(pl.col("date").cast(pl.String).str.join(", ").alias("_dias")))
+    text = pl.format("Decisão B4 de dez/2026: dia-ex por (P + D) / P anterior, série B3 {} completa na janela; dias-ex {}; retorno anterior {}, refeito {}",
+                     "b3_symbol", pl.col("_dias").fill_null("nenhum"), pl.col("return_yahoo_adj").round(6).cast(pl.String), pl.col("return_b3").round(6).cast(pl.String))
+    old = previous.select(*KEY, pl.col("evidence").cast(pl.String).alias("_antes"))
+    return (measured.join(old, on=KEY, how="left").join(days, on=KEY, how="left").with_columns(
+        pl.concat_str(text, pl.lit("; " + BEFORE), "_antes", ignore_nulls=False).fill_null(text).alias("evidence"),
+        pl.col("return_b3").alias("return"), pl.lit("b3_series").alias("correction_type")).select(CORRECTION_COLUMNS).sort(KEY))
+
+
 def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame, bars: pl.DataFrame, partial: bool = False) -> dict:
     """{"tabela": as correções novas inteiras, "delta": as acrescentadas ou trocadas, "yahoo": as que ficam no Yahoo sem série da B3, "sem_janela": as do
-    registro sem janela (só com ``partial``), "substituidas": as suspensões que o registro troca, com o motivo antigo, "sem_comparacao" e
-    "formula_antiga": as janelas que as regras não alcançam}. ``windows``: retornos_formacao da formação de que o passo parte."""
+    registro sem janela (só com ``partial``), "substituidas": as suspensões que o registro troca, com o motivo antigo, "refeitas": as que já
+    estavam na B3 e passam à fórmula decidida do dia-ex, "sem_comparacao" e "formula_antiga": as janelas que as regras não alcançam}. ``windows``: retornos_formacao da formação de que o passo parte."""
     from marketdata.services.return_rules import KEPT_COLUMNS, b3_window_corrections, b3_window_states, delisting_corrections
 
     w = windows.filter(pl.col("horizon_months") == 3) if "horizon_months" in windows.columns else windows
@@ -199,19 +219,20 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
     on_b3 = pl.concat([free.filter(pl.col("provider_symbol").str.ends_with(".B3")).with_columns(pl.lit("preco_direto_b3").alias("grupo")),
                        w.join(previous.filter(pl.col("correction_type") == "b3_series").select(KEY), on=KEY, how="semi").with_columns(pl.lit("b3_series").alias("grupo"))],
                       how="diagonal_relaxed")
-    # volume at the ends is a condition to move a window to the B3, not to read the return of a window that is already there
-    unread = pl.col("situacao_b3").is_not_null() & (pl.col("situacao_b3") != "sem_volume_b3")
     apart = ((pl.col("return_b3") - pl.col("return_yahoo_adj")).abs() > FORMULA_LIMIT).fill_null(False)
-    old_formula = (measured(on_b3).join(on_b3.select(*KEY, "grupo"), on=KEY, how="left").filter(unread | apart).with_columns(
-        pl.when(unread).then(pl.concat_str(pl.lit("sem_conta_"), "situacao_b3")).when(pl.col("_cash_max") > 0).then(pl.lit("provento_na_janela"))
-        .otherwise(pl.lit("sem_provento")).alias("causa")))
+    read = pl.col("situacao_b3").is_null()
+    on_b3 = measured(on_b3).join(on_b3.select(*KEY, "grupo"), on=KEY, how="left")
+    again = redone(on_b3.filter(read & apart), previous, bars)
+    # without volume at an end the return is still read: the window is listed only when it differs, because the correction needs the volume
+    old_formula = on_b3.filter(~read & ((pl.col("situacao_b3") != "sem_volume_b3") | apart)).with_columns(
+        pl.concat_str(pl.lit("sem_conta_"), "situacao_b3").alias("causa"))
     listed = [n for n in KEPT_COLUMNS if n not in ("motivo", "situacao_b3")]
     if previous.schema.get("provider_symbol") is None:
         raise SystemExit("as correções de retorno anteriores não têm provider_symbol")
-    delta = pl.concat([exits, moved], how="diagonal_relaxed").sort(KEY)
-    stays = previous.join(exits.select(KEY), on=KEY, how="anti")
+    delta = pl.concat([exits, moved, again], how="diagonal_relaxed").sort(KEY)
+    stays = previous.join(delta.select(KEY), on=KEY, how="anti")
     return {"tabela": pl.concat([stays, delta], how="diagonal_relaxed").sort(KEY), "delta": delta, "yahoo": kept, "sem_janela": lost, "substituidas": replaced,
-            "sem_comparacao": unmatched.select(*listed, "causa").sort(KEY), "formula_antiga": old_formula.select(*listed, "grupo", "causa").sort(KEY)}
+            "refeitas": again, "sem_comparacao": unmatched.select(*listed, "causa").sort(KEY), "formula_antiga": old_formula.select(*listed, "grupo", "causa").sort(KEY)}
 
 
 def applied(exits: pl.DataFrame, previous: pl.DataFrame) -> pl.DataFrame:
@@ -310,6 +331,7 @@ def configurar(c) -> dict:
             tables[run][name].write_csv(path)
             summary[run][name] = {"por_causa": kinds(tables[run][name], "causa"), "arquivo": rel(c, path), "sha256": sha(path)}
         summary[run][SYMBOLS] = tables[run]["sem_comparacao"].filter(pl.col("causa") == "sem_serie_b3")["b3_symbol"].unique().sort().to_list()
+        summary[run]["refeitas_na_formula_decidida"] = tables[run]["refeitas"].height
         summary[run]["suspensoes_substituidas"] = tables[run]["substituidas"].with_columns(pl.col("formation_date").cast(pl.String)).to_dicts()
     # only the formation the base reads has to be declared; the counts of A stay in the receipt
     loose = undeclared({**{n: summary["B"][n]["por_causa"] for n in DECLARED_FIELDS}, SYMBOLS: summary["B"][SYMBOLS]}, declaration(files["declaracao"]))
@@ -325,7 +347,7 @@ def configurar(c) -> dict:
     result = {"tudo_ok": True, **summary, "retornos": digests, "base_de_origem_sha256": sha(source["base"] / "resultado/base_principal.parquet"),
               "identidade": identity(c, *modules(*IDENTITY))}
     write_json(c.O / "retornos/configuracao.json", result)
-    print(json.dumps({r: {k: summary[r][k] for k in ("novas_por_tipo", "ficam_no_yahoo", "registro_sem_janela", *DECLARED_FIELDS)} for r in configs}, ensure_ascii=False))
+    print(json.dumps({r: {k: summary[r][k] for k in ("novas_por_tipo", "ficam_no_yahoo", "refeitas_na_formula_decidida", "registro_sem_janela", *DECLARED_FIELDS)} for r in configs}, ensure_ascii=False))
     return result
 
 

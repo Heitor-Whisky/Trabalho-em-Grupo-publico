@@ -195,6 +195,28 @@ FULL_WAY_OUT = ("preparo completo: regra curada ou política dos controles nova 
                 "rodada anterior a usar: o caso vai ao pesquisador, com o documento, antes de preparar (revisão do PR 115, C3): ")
 
 
+ENGINE_WARNINGS = {"owners_equal_total_no_nci_proven"}  # the only control warning the engine reads (knowledge_quarters); the others only go to the lineage
+
+
+def warnings_only(existing: pl.DataFrame, again: pl.DataFrame) -> Optional[list]:
+    """The rows of ``existing`` that ``again`` gives back except for warnings the engine does not read, each with the two lists of warnings; None when
+    anything else differs (value, status, restriction, rule, scale, date, or a row). Both frames have the columns of the controls, in the order of canonical_id."""
+    if existing.columns != again.columns or existing["canonical_id"].to_list() != again["canonical_id"].to_list():
+        return None
+    if not existing.drop("treatment_timeline").equals(again.drop("treatment_timeline")):
+        return None
+    out = []
+    for name, a, b in zip(existing["canonical_id"], existing["treatment_timeline"], again["treatment_timeline"]):
+        if a == b:
+            continue
+        steps = [json.loads(x or "[]") for x in (a, b)]
+        warnings = [[sorted(step.pop("control_warnings", None) or []) for step in side] for side in steps]
+        if steps[0] != steps[1] or any((set(x) ^ set(y)) & ENGINE_WARNINGS for x, y in zip(*warnings)):
+            return None
+        out.append({"canonical_id": name, "antes": warnings[0], "refeito": warnings[1]})
+    return out
+
+
 def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list, ledger: Optional[list], basic_config: dict, allowance: dict,
                        before_live: Optional[dict] = None, way_out: str = VINTAGE_WAY_OUT, source: str = "a safra") -> tuple:
     """The controls of documents of the earlier run done again with the current curated rules and control policy. ``rows`` holds the released rows of each
@@ -205,7 +227,8 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
     rows show, and the earlier policy) must give back, column by column, every row the file has of it, and touch no row the file lacks: only then do the rows
     of the vintage prove to be those the file was written from, and only the rules or the policy change. The file of a run keeps the rows a control touched
     and the accounts of the equations; that of v17 keeps the sum of the rules since v12 (kept_controls), so the new rows are those the file had, done again,
-    plus those a control now touches. A document already up to date stays. A document missing from the vintage, or one that does not give its rows back,
+    plus those a control now touches. A document whose rows differ only in a warning the engine does not read (warnings_only) is done again too, and its
+    receipt lists each one in so_aviso_diferente (pesquisador, cartão de 23/12/2026). A document already up to date stays. A document missing from the vintage, or one that does not give its rows back,
     stops the preparation. Returns the new frame and the receipt."""
     v17 = [r for r in catalog["rules"] if r["rule_id"] not in {x["rule_id"] for x in rules}]
     v17_ids = {r["rule_id"] for r in v17}
@@ -241,12 +264,14 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
         else:
             earlier = ledger
         before = ingest.accounting_controls(frame, catalog | {"rules": v17 + earlier}, basic_config, allowance, live=before_live)
-        if not shaped(before.filter(inside)).equals(existing) or before.filter(touched() & ~inside).height:
+        again = shaped(before.filter(inside))
+        notices = [] if again.equals(existing) else warnings_only(existing, again)
+        if notices is None or before.filter(touched() & ~inside).height:
             problems.append(f"{name}: as linhas lidas ({source}) não devolvem os controles da rodada anterior")
             continue
         replaced[key] = (ids, new)
         receipt[name] = {"estado": "refeito", "linhas": {"antes": existing.height, "depois": new.height},
-                         "regras": sorted(r["rule_id"] for r in rules if rule_document(r) == key)}
+                         "regras": sorted(r["rule_id"] for r in rules if rule_document(r) == key)} | ({"so_aviso_diferente": notices} if notices else {})
     if problems:
         raise RuntimeError(way_out + "; ".join(problems))
     if not replaced:

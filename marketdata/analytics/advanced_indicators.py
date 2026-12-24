@@ -2,12 +2,15 @@
 
 No company names, tax rates or research-specific account labels are embedded.
 """
+from copy import copy
+from datetime import date
 from decimal import Decimal
 import hashlib
 import json
+import re
 from marketdata.analytics.knowledge_quarters import Cell, quarter_end
 from marketdata.services.quarterly_research import ratio as base_ratio
-from marketdata.analytics.account_labels import label_matches, scope_account_names
+from marketdata.analytics.account_labels import label_matches, normalized_label, scope_account_names
 from marketdata.analytics.accounting_basis import row_keys
 from marketdata.analytics import balance_evidence, concession_works
 
@@ -40,6 +43,10 @@ def arithmetic(cells, weights, formula):
                 {'method':formula,'weights':weights,'inputs':[c.calculation for c in cells]})
 
 
+DVA_DFC_DIVERGENCE='known_DVA_DFC_scope_divergence'
+UNPROVED_LINE='line_only_in_another_accumulation_without_proof'
+
+
 def nonnegative(cell, reason):
     return unavailable(reason,[cell]) if cell.value is not None and cell.value<0 else cell
 
@@ -51,6 +58,7 @@ class AdvancedIndicators:
 
     def __init__(self, engine, dictionary):
         self.engine=engine;self.dictionary=dictionary;self.rules=dictionary['components']
+        self.unproved_readings={}  # (component, end, ttm) -> the readings of a cell left empty because the witness disagrees with all of them
         self.catalog={}
         for r in engine.rows:
             key=(r['statement_type'],r['account_code'],r['account_name'])
@@ -77,6 +85,15 @@ class AdvancedIndicators:
             if not label_matches(label,target_names,rule):continue
             definitions.setdefault((statement,code),set()).add(label)
         published=row_keys(self.engine,'rows') if definitions else None
+        policy=self.dictionary.get('latest_document_lines') or {}
+        governed=bool(definitions) and policy.get('enabled') and name in policy['components']
+        related=(policy.get('related') or {}).get(name)
+        repeated=self.repeated_codes(rule,definitions,end,related) if governed else set()
+        witness=(policy.get('lines_only_before') or {}).get(name) if governed else None  # component whose own source proves the choice
+        superseded=[];older_codes=set()
+        def marked(result):
+            if superseded:result.calculation['latest_document_lines']={'version':policy['version'],'superseded_codes':sorted(superseded)}
+            return result
         groups={}
         from marketdata.analytics.knowledge_quarters import CASH_FLOW_METHODS,CASH_FLOW_TOTALS
         for (statement,code),labels in definitions.items():
@@ -85,10 +102,7 @@ class AdvancedIndicators:
             invariant=(getattr(self.engine,'method_invariant',False) and rule['kind']=='flow' and statement in CASH_FLOW_METHODS and code in CASH_FLOW_TOTALS)
             group=groups.setdefault(('DFC',code) if invariant else (statement,code),{'statements':set(),'labels':set()})
             group['statements'].add(statement);group['labels'] |= labels
-        for (family,code),group in groups.items():
-            statements=sorted(group['statements']);labels=group['labels']
-            if not any((statement,code,label,end) in published for statement in statements for label in labels):
-                continue
+        def locator(code,statements,labels):
             # Approved synonyms share one code; the temporal engine still checks
             # definition changes between quarters through its signatures.
             key=[statements[0],code,sorted(labels)] if len(statements)==1 else [statements,code,sorted(labels)]
@@ -99,19 +113,160 @@ class AdvancedIndicators:
             if rule.get('description_equivalence'):
                 mapping['description_equivalence']=rule['description_equivalence']
                 mapping['names']=sorted(set(mapping['names']) | {rule['description_equivalence']['canonical_description']})
-            cell=(self.engine.reported(mapping,reported_start,end) if reported_start is not None else
-                  self.engine.ttm(mapping,end) if ttm and rule['kind']=='flow' else self.engine.quarter(mapping,end))
-            if cell.origins:matches.append((code,cell))
-        if not matches:return unavailable('mapping_or_source_unavailable:'+name)
+            return mapping
+        def absent_lines(present):
+            return [(code,sorted(group['statements']),locator(code,sorted(group['statements']),group['labels']))
+                    for (_,code),group in groups.items() if code not in present]
+        for (family,code),group in groups.items():
+            statements=sorted(group['statements']);labels=group['labels']
+            if not any((statement,code,label,end) in published for statement in statements for label in labels):
+                continue
+            older=any((statement,code) in repeated for statement in statements)
+            if older and rule['kind']=='stock':
+                superseded.append(code)
+                continue
+            mapping=locator(code,statements,labels)
+            engine=self.engine
+            if governed and rule['kind']=='stock':
+                # In a document newer than the line, the code may already name an unrelated account: it says nothing about the line. A related name
+                # that nobody approved still competes, and leaves the cell without a verified definition.
+                engine=copy(self.engine);engine.cache={}
+                engine.rows=[r for r in self.engine.rows if r['end_date']==end and r['account_code']==code and (
+                    r['account_name'] in labels or re.search(related,normalized_label(r['account_name'],'nfd_lower_accent_whitespace_v2')))]
+            cell=(engine.reported(mapping,reported_start,end) if reported_start is not None else
+                  engine.ttm(mapping,end) if ttm and rule['kind']=='flow' else engine.quarter(mapping,end))
+            if cell.origins:matches.append((code,cell));older_codes |= {code} if older else set()
+        # A flow's window may still depend on the older code (the difference of two accumulations): it leaves only when the latest document's lines have a value.
+        if older_codes and any(cell.value is not None for code,cell in matches if code not in older_codes):
+            matches=[(code,cell) for code,cell in matches if code not in older_codes]
+            if not witness and not ttm and reported_start is None and {cell.formula for _,cell in matches} <= {'compatible_ytd_difference','annual_minus_nine_months'}:
+                remaining={code for code,_ in matches}
+                matches += self.counted_before(rule,definitions,end,related,absent_lines(remaining))
+            superseded += older_codes
+        if not matches:return marked(unavailable('mapping_or_source_unavailable:'+name))
         codes=[k for k,_ in matches]
         if len(codes)!=len(set(codes)) or any(a!=b and b.startswith(a+'.') for a in codes for b in codes):
-            return unavailable('ambiguous_total_components_or_definitions:'+name,[c for _,c in matches])
+            return marked(unavailable('ambiguous_total_components_or_definitions:'+name,[c for _,c in matches]))
         if len(matches)>1 and not rule.get('sum_disjoint',False):
-            return unavailable('multiple_unapproved_candidates:'+name,[c for _,c in matches])
+            return marked(unavailable('multiple_unapproved_candidates:'+name,[c for _,c in matches]))
         cell=arithmetic([c for _,c in matches],[rule.get('sign',1)]*len(matches),'mapped:'+name)
         cell.calculation['mapping_source']=rule['source'];cell.calculation['codes']=codes
         if rule.get('nonnegative'):cell=nonnegative(cell,'unexpected_component_sign:'+name)
-        return cell
+        if witness and cell.value is not None and reported_start is None:
+            windows=self.other_accumulations(end,ttm,{c.formula for _,c in matches})
+            lost={code for at,_ in windows for code in self.counted_at(rule,definitions,at,related,absent_lines(set(codes)))}
+            if lost:cell=self.proved_by(name,witness,cell,lost,windows,end,ttm)
+        return marked(cell)
+
+    def rows_at(self,end):
+        """The rows of ``end`` that the engine lets compete: point-in-time, the observation's own date comes only from its own document."""
+        rows=[r for r in self.engine.rows if r['end_date']==end]
+        return self.engine.pinned(rows) if self.engine.pins(end) else rows
+
+    def repeated_codes(self,rule,definitions,end,related=None):
+        """The (statement, code) pairs of a component whose line, at ``end``, is already in the latest document under another code.
+
+        A component found by its label (no fixed code) sums every code that carries the label. When a later document moves the same line
+        to another code, the older code would enter the sum too and the line would count once per code it ever had. The latest document is
+        the one that already wins each account, by the engine's own candidate rank. An older line leaves when the latest document has it
+        (same name or same value, in the same group and window: short-term 2.01 and long-term 2.02 lines share names), or when the latest document
+        has a line that the older document did not have: it is the older line, restated. It also leaves when both documents' lines have the same
+        sum, so the latest one merged them under one of the names, and when the latest document shows the same value inside the excluded parents
+        (``related`` names a lease there, already counted as debt). It stays when every line of the latest document has its pair in the older one
+        and the sums differ: the document stopped showing it."""
+        rows=[r for r in self.rows_at(end) if r['account_name'] in definitions.get((r['statement_type'],r['account_code']),())]
+        mode=rule.get('description_normalization')
+        label=lambda r:normalized_label(r['account_name'],mode) if mode else r['account_name']
+        group=lambda r:r['account_code'][:4]
+        total=lambda lines,line:sum(r['analytic_value'] or 0 for r in lines if group(r)==group(line))
+        pair=lambda a,b:group(a)==group(b) and (label(a)==label(b) or (bool(a['analytic_value']) and a['analytic_value']==b['analytic_value']))
+        repeated=set()
+        for statement in sorted({r['statement_type'] for r in rows}):
+            own=[r for r in rows if r['statement_type']==statement]
+            best=max(self.engine.candidate_rank(r) for r in own)
+            latest=[r for r in own if self.engine.candidate_rank(r)==best]
+            documents={r['document_key'] for r in latest}
+            inside=[r for r in self.rows_at(end) if related and r['statement_type']==statement and r['document_key'] in documents and r['account_code'].startswith(tuple(rule.get('exclude_prefixes',())))
+                    and re.search(related,normalized_label(r['account_name'],'nfd_lower_accent_whitespace_v2'))]
+            for code in sorted({r['account_code'] for r in own}-{r['account_code'] for r in latest}):
+                old=max((r for r in own if r['account_code']==code),key=lambda r:(self.engine.candidate_rank(r),r['canonical_id']))
+                window=[r for r in latest if r['start_date']==old['start_date']]
+                before=[r for r in own if r['document_key']==old['document_key'] and r['start_date']==old['start_date']]
+                leaves=any(pair(old,r) for r in window) or any(r['analytic_value'] and not any(pair(r,b) for b in before) for r in window)
+                if old['analytic_value']:
+                    leaves=leaves or bool(window) and total(before,old)==total(window,old)
+                    leaves=leaves or any(group(r)==group(old) and r['analytic_value']==old['analytic_value'] for r in inside)
+                if leaves:repeated.add((statement,code))
+        return repeated
+
+    def counted_before(self,rule,definitions,end,related,lines):
+        """What the lines absent at ``end`` still add to the accumulation of the previous quarter, with the sign that takes it out.
+
+        A quarter of the cash-flow statement is this accumulation minus the previous one. When the latest document merged two lines only in this
+        accumulation, the merged line minus its own previous value would still hold the other line's previous quarters (020257, 12/2023)."""
+        if date.fromisoformat(end).month==3:return []
+        counted=self.counted_at(rule,definitions,quarter_end(end,-1),related,lines)
+        return [(code,arithmetic([cell],[-1],'previous_accumulation_of_a_merged_line')) for code,cell in counted.items()]
+
+    def counted_at(self,rule,definitions,at,related,lines):
+        """The nonzero accumulations, from January to ``at``, of the ``lines`` that count there (not already in the latest document under another code)."""
+        repeated=self.repeated_codes(rule,definitions,at,related);published=row_keys(self.engine,'rows');out={}
+        for code,statements,mapping in lines:
+            # Without the line at ``at``, the code may name an unrelated account there: it says nothing about the line.
+            if not any((statement,code,label,at) in published for statement in statements for label in definitions.get((statement,code),())):continue
+            if any((statement,code) in repeated for statement in statements):continue
+            cell=self.engine.reported(mapping,f'{at[:4]}-01-01',at)
+            if cell.origins and cell.value != 0:out[code]=cell
+        return out
+
+    def other_accumulations(self,end,ttm,formulas):
+        """The accumulations, besides the one of ``end``, that make up the window, with their signs.
+
+        The quarter subtracts the previous accumulation; the twelve months of March, June and September add the previous year and subtract its
+        accumulation up to the same month. The sum by code only reads there the codes that are also at ``end`` (023248, 12/2025)."""
+        month=date.fromisoformat(end).month
+        if month not in (3,6,9,12):return []
+        if ttm:return [] if month==12 or 'reported_exact_twelve_months' in formulas else [(f'{int(end[:4])-1}-12-31',1),(quarter_end(end,-4),-1)]
+        return [(quarter_end(end,-1),-1)] if month!=3 and formulas<={'compatible_ytd_difference','annual_minus_nine_months'} else []
+
+    def proved_by(self,name,witness,cell,lost,windows,end,ttm):
+        """``cell``, the sum by code, or the same window from the component's whole accumulations: the nearer to the ``witness`` component.
+
+        The accumulations alone do not say whether the ``lost`` line was merged into another one (it has to be in the whole) or the document
+        stopped showing it (the whole would be short of it: 005770, 06/2025, would be negative). Two readings within the tolerance of each other
+        need no choice; when they differ and neither is within the tolerance of the witness, the cell is empty, with the cause."""
+        tolerance=Decimal(witness['tolerance_relative'])
+        parts=[self.component(name,at,reported_start=f'{at[:4]}-01-01') for at in (end,*(at for at,_ in windows))]
+        whole=arithmetic(parts,[1,*(weight for _,weight in windows)],'difference_of_whole_accumulations')
+        if whole.value is not None and abs(whole.value-cell.value)<=tolerance*abs(cell.value):return cell
+        proof=self.component(witness['component'],end,ttm)
+        near=[] if proof.value is None else [(abs(c.value-proof.value),i) for i,c in enumerate((cell,whole))
+                                              if c.value is not None and abs(c.value-proof.value)<=tolerance*abs(proof.value)]
+        chosen,result=((('by_code',cell),('whole_accumulations',whole))[min(near)[1]] if near else
+                       (None,unavailable(UNPROVED_LINE,[cell,whole])))
+        # Both readings disagree with a known DVA: the empty cell must keep blocking the EBITDA, as the divergent value did.
+        if chosen is None and proof.value is not None:
+            result.reasons.add(DVA_DFC_DIVERGENCE)
+            self.unproved_readings[name,end,ttm]=[c for c in (cell,whole) if c.value is not None]
+        if result is not cell:result.calculation.update({k:cell.calculation[k] for k in ('mapping_source','codes')})
+        result.calculation['lines_only_before']={'version':witness['version'],'witness':witness['component'],
+            'tolerance_relative':witness['tolerance_relative'],'selected':chosen,'codes':sorted(lost),
+            **{k:str(c.value) if c.value is not None else None for k,c in (('by_code',cell),('whole_accumulations',whole),('proof',proof))}}
+        return result
+
+    def divergent_reading(self,name,cell,proof,extra,end,ttm,limit):
+        """The reading of an empty ``cell`` to compare with ``proof``: the one that ``extra`` explains, or the sum by code. Other cells return as they are."""
+        readings=self.unproved_readings.get((name,end,ttm)) if cell.value is None else None
+        if not readings or proof.value is None:return cell
+        return next((r for r in readings if extra.value is not None and abs(proof.value-r.value-extra.value)<=limit([proof,r,extra])),readings[0])
+
+    def left_by_the_latest_document(self,cell,name,end):
+        """Whether every line of the component came from a document older than the latest one that publishes the statement at ``end``."""
+        policy=self.dictionary.get('latest_document_lines') or {}
+        if not policy.get('enabled') or name not in policy['components'] or not cell.origins:return False
+        rows=[r for r in self.rows_at(end) if r['statement_type'] in self.rules[name]['statements']]
+        used=[self.engine.candidate_rank(r) for r in rows if r['canonical_id'] in cell.origins]
+        return bool(used) and max(used)<max(self.engine.candidate_rank(r) for r in rows)
 
     def absent_in_documents(self,anchor,policy,end):
         """Opt-in absence evidence: no line matching ``policy['pattern']`` in the
@@ -259,6 +414,13 @@ class AdvancedIndicators:
                 # (outside the debt parents) of the document supplying the debt.
                 zero=self.absent_in_documents(out['gross_debt_reported'],self.dictionary.get('lease_outside_absence') or {},end)
                 if zero is not None:outside=zero
+        elif self.left_by_the_latest_document(outside,'lease_outside',end):
+            # The latest document moved the lease into the debt parents, so the older line would count it again. Without a lease there, the older
+            # line is the only evidence of the liability and stays.
+            zero=self.absent_in_documents(out['gross_debt_reported'],self.dictionary.get('lease_outside_absence') or {},end) if out['lease_inside'].value else None
+            if zero is not None:
+                zero.calculation['latest_document_lines']={'version':self.dictionary['latest_document_lines']['version'],'superseded_codes':sorted(outside.calculation.get('codes',[]))}
+                outside=zero
         out['lease_outside']=outside
         out['lease_total']=arithmetic([out['lease_inside'],outside],[1,1],'inside_plus_outside_leases')
         out['gross_debt_with_leases']=arithmetic([out['gross_debt_reported'],outside],[1,1],'reported_parents_plus_external_leases_only')

@@ -1,0 +1,29 @@
+# Prova do B1 na nuvem: as regras curadas nos documentos antigos (23/12/2026)
+
+O preparo da rodada inteira refaz os controles dos documentos que as regras curadas alcançam. Antes de trocar um documento, ele prova que as linhas liberadas da v17 devolvem os controles que a v17 gravou. Este ensaio roda essa prova (`versionado/audits/fase_f_20261219/provar_b1.py`) com cópias das tabelas do PC, conferidas pelo sha256 de `preparar_v17.json` no caso dos controles e do catálogo.
+
+## Resultado
+
+| Item | Esperado | Achado |
+|---|---|---|
+| Documentos alcançados | 61 | 61 |
+| Regras na rodada | 7.121 | 7.121 |
+| Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
+| Documentos fora da rodada | 162684 v1 e 162721 v1 | os mesmos (47 regras, que chegam com a safra) |
+| Documentos sem diferença da v17 | 61 | 60: 38 devolvem as linhas gravadas e 22 não têm linha no arquivo da v17 |
+
+Nos 22 sem linha, a prova só mostra que as regras antigas não tocariam nada, como a v17 já dizia; `provar_b1.py` os lista em `sem_linha_na_v17`.
+
+A prova levou 5 minutos, com pico de 1,7 GB.
+
+## O documento que não devolve: 110237 v1 (código CVM 000701, ITR 3T21)
+
+Uma linha das 12 que a v17 guarda dele difere, e só no aviso. É o lucro consolidado do 3T20 (conta 3.11, R$ -20.194 mil). A parte dos controladores (R$ -20.377 mil) mais a dos minoritários (R$ 181 mil) dá R$ -20.196 mil, R$ 2 mil a menos. A v17 traz o aviso `income_attribution_unresolved_total_supported_by_same_document_dre`; o código de hoje aceita diferença de até quatro unidades da escala (R$ 4 mil, decisão de 26/09/2026) e não põe aviso. O valor, a situação e as restrições são iguais, e o motor não lê esse aviso: ele só vai para a linhagem. O mais provável, não provado, é que a linha tenha sido escrita antes da tolerância. A fase E achou a mesma linha pelo zip da CVM (`fase_e_20261213/pc/parte_e9j`).
+
+Com `vintage.warnings_only`, o documento é refeito e o recibo lista a linha em `so_aviso_diferente`. Diferença em valor, situação, restrição, regra, escala, data ou no aviso que o motor lê (`owners_equal_total_no_nci_proven`) continua parando o preparo.
+
+## Repetido com as 205 tabelas (24/12/2026)
+
+O primeiro ensaio leu 51 das 205 tabelas, as que contêm os 61 documentos. Em 24/12/2026 as 205 foram copiadas do PC, só leitura, e a prova rodou com todas. O resultado é o mesmo: 61 documentos, 7.121 regras, o aviso do 110237 v1 e os mesmos 22 sem linha, e o arquivo de controles escrito é igual byte a byte ao do primeiro ensaio. Nenhuma outra tabela traz a mesma linha com outro conteúdo. A prova não precisa mais do PC: o preparo da rodada a repete sozinho.
+
+Os recibos (`prova_b1.json`, `prova_b1_205.json`) e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`); `prova_b1.json`, aqui, é o recibo das 205, que `conferir_fase_f.py` lê para fechar o B1.
