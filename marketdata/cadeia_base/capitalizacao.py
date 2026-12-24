@@ -27,7 +27,7 @@ entregue depois do mês. O número é o certo para o mês, mas quem investia ent
 (``erro_provado_prova_posterior``), as correções que a própria FF3 faz com documento posterior ao mês (PROOF_COLUMNS: FRE desmentido ou mantido por
 informação posterior, distribuição do RAD, leitura descartada ou corrigida, tesouraria pela posição ou pela versão posterior, mudança sem data, conversão
 desmentida, movimento que não houve). Uma coluna da FF3 só marca a linha se a data da prova dela é posterior à data de informação da linha (``a``) ou está
-vazia. O FRE só confirmado depois (``fre_confirmacao_posterior`` sem ``fre_mantido_por_informacao_posterior``) não marca: o documento posterior repete um
+vazia; o FRE mantido por informação posterior marca sempre (ALWAYS), e a data dele nunca é até ``a``. O FRE só confirmado depois (``fre_confirmacao_posterior`` sem ``fre_mantido_por_informacao_posterior``) não marca: o documento posterior repete um
 número que já era público e que a seleção da época já usaria. A lista ``capitalizacao/prova_posterior.csv`` traz, por linha da formação, as colunas que
 marcaram e a data da prova mais tardia. A tabela sem a coluna do erro provado não dá a marca.
 
@@ -66,6 +66,10 @@ PROOF_COLUMNS = {PROOF_COLUMN: "erro_provado_data_prova",
                  "mudanca_sem_data_prova_posterior": "mudanca_sem_data_data_prova",
                  "conversao_desmentida_prova_posterior": "conversao_desmentida_data_prova",
                  "movimento_que_nao_houve_prova_posterior": "movimento_que_nao_houve_data_prova"}
+# colunas da FF3 que marcam sempre, sem o teste da data (revisão independente do PR 213, A1): a coluna só é verdadeira quando o registro refeito com os
+# documentos entregues até o corte tiraria o FRE; uma data até ``a`` na coluna da data é de documento que não confirma o número (023574, 11/2019 a 03/2020:
+# a versão 2 do ITR de 12/11/2019 repete o número antigo e só a DFP de 30/03/2020 confirma o do FRE). Valor: as colunas de data que valem na falta da própria.
+ALWAYS = {"fre_mantido_por_informacao_posterior": ("fre_data_confirmacao",)}
 OLD_MARKS = ("capitalizacao_unit", "capitalizacao_unit_alupar", "capitalizacao_direitos_economicos", "capitalizacao_quantidade_documental",
              "capitalizacao_corrigida", "capitalizacao_v17_corrigida")
 FIELDS = ("tabela", "log_marca")
@@ -317,7 +321,8 @@ def mark_rows(formation: pl.DataFrame, log: pl.DataFrame) -> pl.DataFrame:
 def late_proof(table: pl.DataFrame) -> pl.DataFrame | None:
     """Os meses da tabela cujo valor depende de documento entregue depois do mês, ou None na tabela sem a coluna do erro provado. Colunas: company_id,
     ano_mes, ``colunas`` (as de PROOF_COLUMNS que marcaram, separadas por ";") e ``data_prova`` (a mais tardia, AAAA-MM-DD, ou vazia). A coluna do erro
-    provado vale como a tabela a traz; uma coluna da FF3 só marca se a data da prova dela é posterior à data de informação da linha (``a``) ou está vazia."""
+    provado vale como a tabela a traz; uma coluna da FF3 só marca se a data da prova dela é posterior à data de informação da linha (``a``) ou está vazia,
+    menos as de ALWAYS, que marcam sempre e nunca gravam data até ``a`` (a data da confirmação quando posterior, senão vazia)."""
     if PROOF_COLUMN not in table.columns:
         return None
     hits, dates = [], []
@@ -326,7 +331,11 @@ def late_proof(table: pl.DataFrame) -> pl.DataFrame | None:
             continue
         on = pl.col(flag).cast(pl.Boolean).fill_null(False)
         day = pl.col(date).cast(pl.String).str.slice(0, 10) if date in table.columns else pl.lit(None, pl.String)
-        if flag != PROOF_COLUMN and "a" in table.columns:
+        if flag in ALWAYS and "a" in table.columns:
+            after = lambda d: pl.when(d > pl.col("a").cast(pl.String).str.slice(0, 10)).then(d)
+            other = [after(pl.col(k).cast(pl.String).str.slice(0, 10)) for k in ALWAYS[flag] if k in table.columns]
+            day = pl.coalesce([after(day), *other])
+        elif flag != PROOF_COLUMN and "a" in table.columns:
             on = on & (day.is_null() | (day > pl.col("a").cast(pl.String).str.slice(0, 10)))
         hits.append(pl.when(on).then(pl.lit(flag)))
         dates.append(pl.when(on).then(day))

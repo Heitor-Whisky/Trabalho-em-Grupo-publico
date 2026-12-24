@@ -88,10 +88,10 @@ Fora dela, também não apagar: `vivo_rodada5_base/formacao` e `camadas`, `data/
 
 ## Arquivos
 
-Nesta pasta: `pc_lido_pela_fase_f.md`, `janelas_ponta_rolada.csv`, `exp_v1_gate.py`, `prova_posterior_ensaio_ff3_2_25.csv` (os 710 meses que a marca ampliada cobre no ensaio da base inteira com a FF3 2.25 definitiva, com as colunas que marcaram e a data da prova) e `fre_so_confirmado_depois_sem_marca.csv` (os 6 meses em que um documento posterior só confirma o FRE, sem marca). Os demais arquivos de trabalho estão em `/mnt/project-files/auditoria_programa_20261224`.
+Nesta pasta: `pc_lido_pela_fase_f.md`, `janelas_ponta_rolada.csv`, `exp_v1_gate.py`, `prova_posterior_ensaio_ff3_2_25.csv` (os 715 meses que a marca ampliada cobre no ensaio da base inteira com a FF3 2.25 definitiva, com as colunas que marcaram e a data da prova) e `fre_so_confirmado_depois_sem_marca.csv` (os 3 meses, da 020990 de 01 a 03/2022, em que um documento posterior só confirma o FRE e nada entregue até o mês o desmentia: ficam sem marca). Os demais arquivos de trabalho estão em `/mnt/project-files/auditoria_programa_20261224`.
 
 ## Decisões do pesquisador (cartões de 24/12/2026, 21:32 e 21:33 UTC)
 
-- D1: "Marcar todas, numa coluna só". Feito em `marketdata/cadeia_base/capitalizacao.py` (`PROOF_COLUMNS`).
+- D1: "Marcar todas, numa coluna só". Feito em `marketdata/cadeia_base/capitalizacao.py` (`PROOF_COLUMNS`). O FRE mantido por informação posterior marca sempre (`ALWAYS`; revisão independente do PR 213, A1): os 5 meses da 023574, de 11/2019 a 03/2020, entram.
 - A7: "B3, nas datas roladas". No PR do tópico da fase F.
 - D2: "Aplicar, pelo preço da líquida". Em PR próprio.
