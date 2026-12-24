@@ -199,10 +199,14 @@ def apply(company, end, group, settings, contract_version):
 
 
 def _switch(row, value, origins, route, donor, info):
+    # the engine's routes of a cell completed at a later cutoff (deferred_knowledge) read a document filed then: the donor's date does not cover it
+    own = row.get('result_available_from') if route != 'S' and row.get('formula') != ROUTE_NAMES['S'] else None
     row.update(value=float(value), value_decimal=str(value), reasons=[], status='available', formula=ROUTE_NAMES[route],
                calculation_route=ROUTE_NAMES[route], canonical_components=origins)
     for field in COPIED:
         if field in donor:
             row[field] = donor[field]
+    if own and own > (row.get('result_available_from') or row.get('knowledge_date') or ''):
+        row.update(result_available_from=own, result_known_at_observation_cutoff=own <= (row.get('knowledge_date') or ''))
     row['calculation_warnings'] = sorted(set(row.get('calculation_warnings') or []) | {WARNING})
     _note(row, info)
