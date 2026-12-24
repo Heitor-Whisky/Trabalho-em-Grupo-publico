@@ -28,7 +28,7 @@ import json
 
 import polars as pl
 
-from marketdata.cadeia_base.comum import approved, assert_writable, exact_differs, guard_published, identity, modules, read_json, sha, write_json
+from marketdata.cadeia_base.comum import approved, assert_writable, exact_differs, guard_published, identity, modules, read_json, real, sha, write_json
 
 IDENTITY = ("comum", "config", "decisoes")
 DECISOES = ("debt_without_leases", "fca_situation")
@@ -302,6 +302,24 @@ def limits_changed(limits_a: dict, limits_b: dict, by: str, allowed_dates: set) 
     return out
 
 
+def corrected_panel(panel: pl.DataFrame, corrections: pl.DataFrame) -> pl.DataFrame:
+    """O painel da rodada com as correções documentadas de valor que a base lê (``inputs.value_corrections``), como ``apply_value_corrections`` as aplica: toda linha
+    daquele balanço recebe ``new_value``, ou fica vazia com ``na``. A base não segue o painel nessas células, e a conferência não pode cobrá-la por isso. Só as colunas do painel."""
+    names = [n for n in panel.columns if n not in ("company_id", "reference_date")]
+    c = corrections.filter(pl.col("variable").is_in(names))
+    if not c.height:
+        return panel
+    if c.select(pl.struct("company_id", "reference_date", "variable").is_duplicated().any()).item():
+        raise SystemExit("correção de valor repetida para a mesma companhia, data e variável")
+    out = panel.with_columns(pl.col("company_id").cast(pl.String), pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+    value = pl.when(pl.col("action") == "documented_value").then(pl.col("new_value").cast(pl.Float64)).alias("_novo")
+    for name in names:
+        mine = c.filter(pl.col("variable") == name).select(pl.col("company_id").cast(pl.String), pl.col("reference_date").cast(pl.String).str.slice(0, 10), value, pl.lit(True).alias("_tem"))
+        out = out.join(mine, on=["company_id", "reference_date"], how="left", maintain_order="left").with_columns(
+            pl.when(pl.col("_tem").fill_null(False)).then(pl.col("_novo")).otherwise(pl.col(name).cast(pl.Float64)).alias(name)).drop("_novo", "_tem")
+    return out
+
+
 def debt_value_check(frame: pl.DataFrame, panel: pl.DataFrame = None) -> dict:
     """Revisão do PR 116, A3: a dívida da base com a decisão é 100 × gross_debt_without_leases / assets, linha a linha, e as duas parcelas são as do painel
     da rodada na data de referência da linha (quando o painel é dado)."""
@@ -532,6 +550,9 @@ def conferir(c):
         if missing:
             raise SystemExit(f"debt_without_leases: o painel da rodada não tem {missing}")
         panel = pl.read_parquet(c.PANEL, columns=need)
+        corrections = (read_json(target)["inputs"] or {}).get("value_corrections")
+        if corrections:
+            panel = corrected_panel(panel, pl.read_csv(real(corrections), infer_schema_length=0))
     texts_path = texts_file(c)
     if (sha(texts_path) if texts_path else None) != config.get("textos_sha256"):
         raise SystemExit("os textos do dicionário mudaram depois de configurar-decisoes: rode de novo")

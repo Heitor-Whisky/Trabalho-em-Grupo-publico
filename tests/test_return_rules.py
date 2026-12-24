@@ -257,10 +257,13 @@ def test_the_versioned_table_is_the_reading_of_the_notices():
     whole = read("versionado/live/direitos_subscricao/direitos_subscricao.csv")
     table, shares = whole.filter(pl.col("tipo") == "direito"), whole.filter(pl.col("tipo") == "acao")
     measured = read("versionado/audits/avisos_ipe_20261224/direitos_janelas.csv").filter(pl.col("decisao").is_in(["corrigir", "suspender"])).sort(key)
+    late = (pl.col("company_id") == "BR_CVM_025747") & (pl.col("formation_date") == "2024-09-30")
     same = [*key, "decisao", "dia_ex", "novas_por_acao", "direito", "preco_do_direito", "preco_em"]
-    assert table.columns == RIGHTS_COLUMNS and table.sort(key).select(same).equals(measured.select(same)) and table.height == 9
+    assert table.columns == RIGHTS_COLUMNS and table.filter(~late).sort(key).select(same).equals(measured.select(same)) and table.height == 12
+    # IFCM3 09/2024 was not in the reading of the notices: the B3 did not mark its ex day, and the shares come from the ITR
+    assert table.filter(late)["formation_date"].to_list() == ["2024-09-30"] and sorted(table.filter(pl.col("preco_do_direito") == "0.01")["decisao"]) == ["suspender"] * 4
     notices = read("versionado/audits/avisos_ipe_20261224/direitos.csv")
-    assert table.join(notices.select(*key, "sha256"), on=[*key, "sha256"], how="semi").height == 9
+    assert table.join(notices.select(*key, "sha256"), on=[*key, "sha256"], how="semi").height == 11
     e10 = read("versionado/insumos/base/reconstrucoes_subscricoes_e10.csv")
     assert table.join(e10, on=key, how="semi").is_empty() and whole.join(read("versionado/live/deslistagem/registro_deslistagem.csv"), on=key, how="semi").is_empty()
     # shares of another company: E10 kept ENEV3 03/2012 with an alert, because the right had no value and nobody had read the spin-off of the same day

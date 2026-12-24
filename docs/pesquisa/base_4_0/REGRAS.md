@@ -45,7 +45,7 @@ Quantidade de ações vezes preço, por classe. A quantidade vem da FF3 2.25 e p
 | **Aumento de capital** conta desde a homologação entregue à CVM, e desde a entrega das ações novas quando o preço do mês é anterior a ela ([detalhe](../pendencias/quantidade_de_acoes.md)) | FF3 2.25 e registro do erro provado | 4.0 |
 | **Classe quase sem negócio.** Com negócio em menos de 9 dos 11 meses anteriores, vale pelo preço da classe mais líquida ou da unit. Alta acima de 20% ou queda acima de 50% espera documento ([detalhe](../pendencias/liquidez_da_classe.md)) | [liquidez_classe.json](../../../versionado/live/capitalizacao/liquidez_classe.json) | 4.0 |
 | **Giro mínimo.** Abaixo de 0,001% em doze meses, a linha fica sem valor ([detalhe](../pendencias/quantidade_de_acoes.md)) | A mesma pasta | 4.0 |
-| **Erro provado.** A correção fica no mês, mesmo com documento entregue depois, e a linha leva `capitalizacao_prova_posterior` ([detalhe](../pendencias/auditoria_e_lucro_20261208.md)) | [erro_provado.csv](../../../versionado/live/capitalizacao/erro_provado.csv) | 4.0 |
+| **Prova posterior.** A correção fica no mês, mesmo com documento entregue depois, e a linha leva `capitalizacao_prova_posterior`. Vale para o registro do erro provado e para as correções da própria FF3 (pesquisador, 24/12/2026, "Marcar todas, numa coluna só") ([detalhe](../pendencias/auditoria_e_lucro_20261208.md)) | [erro_provado.csv](../../../versionado/live/capitalizacao/erro_provado.csv) | 4.0 |
 
 ## Retornos, momento e betas
 

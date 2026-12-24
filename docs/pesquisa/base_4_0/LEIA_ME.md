@@ -53,7 +53,7 @@ São dois dicionários, e nenhum se escreve à mão: o do painel e o da base sae
 [documentar_base.py](../../../scripts/documentar_base.py) mede os números, escreve cada um no lugar marcado destes documentos e gera `RESUMO_CONTRA_A_3_0.md`: linhas e companhias que entraram e saíram, valores por variável, valor de mercado por motivo, marcas e células do painel por regra.
 
 ```powershell
-python -m marketdata conferir --esperar scripts/documentar_base.py --nova data/live/bases/<base nova> --anterior data/live/bases/viva_20261125_rodada5 --auditadas `
+python -m marketdata conferir --esperar scripts/documentar_base.py --nova data/live/bases/viva_20270104_rodada6 --anterior data/live/bases/viva_20261125_rodada5 --auditadas `
     --atribuicao C:/motor_execucoes/vivo_rodada6/atribuicao_rodada5 --capitalizacao C:/motor_execucoes/capitalizacao_rodada6 `
     --mercado C:/motor_execucoes/mercado_rodada6 --painel <release>/painel_fundamentos.parquet --saida C:/motor_execucoes/documentacao_rodada6
 ```

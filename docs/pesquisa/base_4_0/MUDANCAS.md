@@ -25,7 +25,7 @@ Tamanho da base principal: 11.768 linhas e 352 companhias na v17; 11.771 e 353 n
 | Fórmula do dia ex nas janelas que já eram da B3 ([medição](../../../versionado/audits/b10_formula_dia_ex_20261223/LEIA_ME.md)) | 106 janelas mudam mais de 0,1 ponto, 99 delas na base principal |
 | Momento e betas pela B3 ([medição](../../../versionado/audits/sinais_b3_20261224/LEIA_ME.md)) | 565 momentos mudam mais de 1 ponto; 176 vazios ganham valor |
 | Última janela de quem saiu da bolsa ([registro](../../../versionado/live/deslistagem/LEIA_ME.md)) | 60 linhas no registro |
-| Direitos de subscrição e ações de outra companhia ([tabela](../../../versionado/live/direitos_subscricao/LEIA_ME.md)) | 12 janelas: 10 corrigidas e 2 suspensas |
+| Direitos de subscrição e ações de outra companhia ([tabela](../../../versionado/live/direitos_subscricao/LEIA_ME.md)) | 15 janelas: 10 corrigidas e 5 suspensas |
 | Proventos iguais que a v17 contou uma vez só ([medição](../../../versionado/audits/parcelas_b3_20261223/LEIA_ME.md)) | 18 janelas, de 0,3 a 9,5 pontos |
 
 ### Demonstrações
