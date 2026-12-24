@@ -744,3 +744,26 @@ def test_window_with_a_reviewed_correction_keeps_its_scheduled_endpoints():
     assert a3["entry"] == date(2022, 10, 3) and a3["entry_roll_sessions"] == 0 and a3["return_status"] == "observed_without_volume_at_endpoint"
     other = pl.col("formation_date") != date(2022, 9, 30)
     assert kept.filter(other).sort(KEY).equals(rolled.filter(other).sort(KEY))
+
+
+def test_a_b3_correction_measured_on_the_rolled_dates_keeps_the_roll():
+    """Decision of 24/12/2026 ("B3, nas datas roladas"): the correction of the B3 series carries the dates the source formation rolled to; the window
+    keeps them. Any other type, or a correction on the scheduled sessions, holds the scheduled ones, and dates that are neither still stop the run."""
+    p = prices()
+    calendar = market_calendar(p, minimum_symbols=2)
+    formation = select_statements(panel(), [date(2022, 3, 31), date(2022, 6, 30), date(2022, 9, 30)], 365)
+    at = (pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 9, 30))
+    rolled = build_returns(formation, p, calendar, roll=3)[0]
+    exit_ = rolled.filter(at)["exit"][0]
+    fixed = lambda entry, kind: pl.DataFrame({"company_id": ["A"], "formation_date": [date(2022, 9, 30)], "entry": [entry], "exit": [exit_], "correction_type": [kind]})
+    window = lambda entry, kind="b3_series": build_returns(formation, p, calendar, roll=3, fixed=fixed(entry, kind))[0]
+    assert window(date(2022, 10, 4)).sort(KEY).equals(rolled.sort(KEY))
+    assert window(date(2022, 10, 3)).filter(at)["entry"][0] == date(2022, 10, 3)
+    assert window(date(2022, 10, 4), "documental").filter(at)["entry"][0] == date(2022, 10, 3)
+    correction = lambda entry: fixed(entry, "b3_series").with_columns(
+        provider_symbol=pl.lit("AAA3.SA"), entry_adjusted=pl.lit(10.0), exit_adjusted=pl.lit(11.0), entry_volume=pl.lit(1.0), exit_volume=pl.lit(1.0),
+        entry_segment=pl.lit(0), exit_segment=pl.lit(0), evidence=pl.lit("série B3"))
+    done = apply_return_corrections(window(date(2022, 10, 4)), correction(date(2022, 10, 4))).filter(at).row(0, named=True)
+    assert done["entry"] == date(2022, 10, 4) and done["entry_roll_sessions"] == 1 and done["return_yahoo_adj"] == pytest.approx(0.1)
+    with pytest.raises(ValueError, match="datas de entrada e saída"):
+        apply_return_corrections(window(date(2022, 10, 5)), correction(date(2022, 10, 5)))

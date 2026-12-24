@@ -35,7 +35,7 @@ IDENTITY = ("comum", "config", "capitalizacao", "mercado", "retornos", "sinais")
 BASE_IDENTITY = (*IDENTITY, "decisoes", "mapa_colunas")
 FLAG = "sinais_b3"
 SERIES, OPTION, LABEL = "signal_reference_series", "b3_complete_months", "b3_completo"
-SIGNAL_COLUMNS = retornos.SIGNAL_COLUMNS | {"beta_months_predecessor", "beta_months_previous_selection"}
+SIGNAL_COLUMNS = retornos.SIGNAL_COLUMNS
 MEASURES = ("mom_12_1", "beta_capm", "beta_ff3_mkt", "beta_ff3_smb", "beta_ff3_hml")
 MANIFEST_FIELDS = (f"config.inputs.{SERIES}", f"config.market_signals.event_corrections.{OPTION}", f"market_signals.options.event_corrections.{OPTION}",
                    "config.output", "market_signals.filled", "market_signals.factor_status_3m")
