@@ -1,11 +1,11 @@
-"""O desfecho das linhas em que o registro do erro provado e a FF3 2.25 (rodada d91bc286) dão valores diferentes, pela regra do pesquisador de 24/12/2026 ("O documento
+"""O desfecho das linhas em que o registro do erro provado e a FF3 2.25 (rodada definitiva, e8307ebf) dão valores diferentes, pela regra do pesquisador de 24/12/2026 ("O documento
 mais novo na data"). Lê a tabela da rodada e o registro, acha a divergência com o próprio passo 1 da capitalização e escreve o desfecho de cada linha lida em
 versionado/live/capitalizacao/erro_provado_contra_base.csv. Só as linhas de documentos_da_base.csv (os documentos que a rodada leu em cada uma) foram lidas; uma divergência fora dela vai a
 nao_lidas.csv, e segue parando a base inteira.
 
 A causa sai das datas e das quantidades; os casos que elas não decidem estão em LEITURAS, um a um.
 
-Uso, na raiz do repositório: python versionado/audits/erro_provado_ff3_20261224/gerar.py <linhas_e04_final.csv.gz>
+Uso, na raiz do repositório: python versionado/audits/erro_provado_ff3_20261224/gerar.py <linhas_e04_final3.csv.gz>, depois de montar_documentos.py
 """
 import sys
 from pathlib import Path
@@ -23,13 +23,10 @@ LEITURAS = {
     ("011991", None): (BASE, "prova_incompleta", "o registro corrigiu só a tesouraria da ON (107 ações, e não 107 mil) e deixou a PN fora do valor; a base corrige as duas e soma a PN"),
     ("020788", ("2017-01",)): (BASE, "prova_incompleta", "as duas contam o aumento homologado em 26/01/2017; o registro ainda desconta 509.301 ações em tesouraria, e o ITR de 30/09/2016 tem 1.281"),
     ("021334", ("2011-12",)): (BASE, "prova_incompleta", "as duas contam 5.217.268 ON em 31/12/2011; o registro não descontou as 5.000 em tesouraria da DFP de 2011"),
-    ("016616", None): (REGISTRO, "leitura_da_base", "a base lê 12.206 ações em tesouraria como 12.206 mil"),
     ("021490", None): (REGISTRO, "leitura_da_base", "a mesma quantidade; só a unit negociava, e a base não usa o preço dela nesta linha"),
     ("021636", ("2013-08",)): (REGISTRO, "leitura_da_base", "a base não tem o aumento de 12/08/2013 nem o preço pela unit"),
     ("021636", None): (REGISTRO, "leitura_da_base", "a mesma quantidade; só a unit negociava, e a base não usa o preço dela nesta linha"),
-    ("008605", None): (REGISTRO, "leitura_da_base", "o FRE que a base lê traz só as ações da emissão nova, sem as antigas"),
     ("008672", ("2018-02",)): (REGISTRO, "leitura_da_base", "a base não tem a conversão das PN em ON, da assembleia de 18/01/2018"),
-    ("008672", None): (REGISTRO, "leitura_da_base", "a base desconta de novo a tesouraria que o conselho já tinha cancelado"),
     ("019569", None): (ESTRUTURA, "estrutura", "a quantidade da base já é a do documento; falta a fração da ON (1/35 da PN), que a regra da companhia em estruturais.json aplica"),
     ("014664", None): (ESTRUTURA, "estrutura", "falta somar a PN de classe U, que a regra da companhia em estruturais.json aplica"),
     ("016861", None): (BASE, "prova_incompleta", "as duas contam o aumento de 11/11/2011 (715.094.432 ações, metade de cada classe), mas o registro pôs as ações novas a R$ 9,02, a soma "

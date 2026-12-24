@@ -3,7 +3,7 @@
 Só entra a linha já lida: a que estava no arquivo anterior, a que difere só por arredondamento e as de NOVAS, lidas uma a uma nesta rodada. As outras saem na tela e, em gerar.py, vão a
 nao_lidas.csv. A linha que já estava lida e mudou de documento ou de quantidade também sai na tela, para ser conferida de novo.
 
-Uso, na raiz do repositório: python versionado/audits/erro_provado_ff3_20261224/montar_documentos.py <pasta tabelas da rodada> <sufixo dos arquivos, como final ou final2>
+Uso, na raiz do repositório: python versionado/audits/erro_provado_ff3_20261224/montar_documentos.py <pasta tabelas da rodada> <sufixo dos arquivos, como final ou final3>
 """
 import sys
 from pathlib import Path
