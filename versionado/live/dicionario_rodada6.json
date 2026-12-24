@@ -21635,7 +21635,7 @@
    "\\bcra\\b",
    "certificados? (de |dos )?recebive",
    "credito (imobiliario|bancario)",
-   "encargos (de|da|das|sobre) (divida|emprest|financ)",
+   "encargos? (de|da|das|e|sobre) (divida|emprest|financ)",
    "\\bcci",
    "\\bccb",
    "\\bbonds?\\b",
@@ -21644,7 +21644,7 @@
    "instrumentos de divida",
    "divida conversiv",
    "saques? cambia",
-   "(antecipac|anteciapac)(ao|oes) de creditos i?mobiliarios"
+   "(antecipac|anteciapac)(ao|oes) de creditos? i?mobiliarios?"
   ],
   "exclude_words": [
    "relacionad",
@@ -21672,7 +21672,7 @@
    "fiscal",
    "fiscais",
    "parcelament",
-   "antecipa(?!(cao|coes) de creditos i?mobiliarios)",
+   "antecipa(?!(cao|coes) de creditos? i?mobiliarios?)",
    "participativ",
    "provis",
    "valor justo",
@@ -21805,17 +21805,17 @@
   "notes": [
    {
     "company_id": "BR_CVM_002577",
-    "start": "2011-01-01",
+    "start": "2010-01-01",
     "end": "2017-03-31",
-    "name": "^ *(fundo de investimentos? em direitos creditorios - fidc) *$",
-    "source": "leituras.csv: RAD DFP 15266 v1 a ITR 65604 v1"
+    "name": "^ *(fundos? de investimentos? em (direitos|diretitos) creditorios - fidc) *$",
+    "source": "leituras.csv: RAD DFP 6343 v2 a ITR 65604 v1"
    },
    {
     "company_id": "BR_CVM_003077",
-    "start": "2020-01-01",
+    "start": "2015-01-01",
     "end": "2023-12-31",
     "name": "^ *(cessao de recebiveis) *$",
-    "source": "leituras.csv: RAD ITR 98573 v1 a DFP 135275 v1"
+    "source": "leituras.csv: RAD DFP 54877 v2 a DFP 135275 v1"
    },
    {
     "company_id": "BR_CVM_003980",
@@ -21847,10 +21847,10 @@
    },
    {
     "company_id": "BR_CVM_016993",
-    "start": "2011-01-01",
+    "start": "2010-01-01",
     "end": "2012-06-30",
     "name": "^ *(fundo de investimento em direitos creditorios - fidc) *$",
-    "source": "leituras.csv: RAD DFP 15265 v1 a ITR 20442 v1"
+    "source": "leituras.csv: RAD DFP 6081 v1 a ITR 20442 v1"
    },
    {
     "company_id": "BR_CVM_018414",
@@ -21875,45 +21875,45 @@
    },
    {
     "company_id": "BR_CVM_020087",
-    "start": "2011-01-01",
+    "start": "2010-01-01",
     "end": "2021-06-30",
     "name": "^ *(dividas com e sem direito de regresso) *$",
-    "source": "leituras.csv: RAD DFP 15398 v3 a ITR 107744 v1"
+    "source": "leituras.csv: RAD DFP 5552 v1 a ITR 107744 v1"
    },
    {
     "company_id": "BR_CVM_020451",
-    "start": "2011-01-01",
-    "end": "2016-12-31",
+    "start": "2010-01-01",
+    "end": "2017-12-31",
     "name": "^ *(cessao de recebiveis|clientes coobrigacao) *$",
-    "source": "leituras.csv: RAD DFP 15227 v1 a DFP 63240 v1"
+    "source": "leituras.csv: RAD DFP 5196 v1 a DFP 72309 v1"
    },
    {
     "company_id": "BR_CVM_020478",
-    "start": "2012-03-31",
+    "start": "2010-01-01",
     "end": "2026-09-30",
     "name": "^ *(coobrigacao a pagar|coobrigacao na cessao de recebiveis) *$",
-    "source": "leituras.csv: RAD ITR 17574 v1 a ITR 162589 v1"
+    "source": "leituras.csv: RAD DFP 6307 v3 a ITR 162589 v1"
    },
    {
     "company_id": "BR_CVM_020524",
-    "start": "2011-01-01",
-    "end": "2014-09-30",
+    "start": "2010-01-01",
+    "end": "2017-03-31",
     "name": "^ *cessao de receb(iveis|ieis) *$",
-    "source": "leituras.csv: RAD DFP 15479 v3 a ITR 42366 v2"
+    "source": "leituras.csv: RAD DFP 5829 v2 a ITR 65645 v1"
    },
    {
     "company_id": "BR_CVM_020630",
     "start": "2013-01-01",
-    "end": "2017-09-30",
-    "name": "^ *(coobrigacao em cessao de creditos imobiliarios) *$",
-    "source": "leituras.csv: RAD ITR 30521 v1 a ITR 69825 v1"
+    "end": "2019-12-31",
+    "name": "^ *((coobrigacao em )?cessao de creditos imobiliarios) *$",
+    "source": "leituras.csv: RAD ITR 30521 v1 a DFP 92214 v2"
    },
    {
     "company_id": "BR_CVM_020702",
-    "start": "2011-01-01",
+    "start": "2010-01-01",
     "end": "2026-09-30",
     "name": "^ *(coobrigacao na cessao de recebiveis) *$",
-    "source": "leituras.csv: RAD DFP 15850 v1 a ITR 162648 v1"
+    "source": "leituras.csv: RAD DFP 5773 v1 a ITR 162648 v1"
    },
    {
     "company_id": "BR_CVM_020915",
@@ -21921,6 +21921,13 @@
     "end": "2026-09-30",
     "name": "^ *(passivo de cessao) *$",
     "source": "leituras.csv: RAD DFP 128797 v2 a ITR 162323 v1"
+   },
+   {
+    "company_id": "BR_CVM_021067",
+    "start": "2026-09-30",
+    "end": "2026-09-30",
+    "name": "^ *(cessao de recebiveis) *$",
+    "source": "leituras.csv: RAD ITR 162054 v1"
    },
    {
     "company_id": "BR_CVM_021148",
@@ -21959,10 +21966,10 @@
    },
    {
     "company_id": "BR_CVM_025038",
-    "start": "2020-01-01",
+    "start": "2019-01-01",
     "end": "2026-09-30",
     "name": "^ *(cotas seniores fidc verdecard|quotas seniores fidc verdecard) *$",
-    "source": "leituras.csv: RAD DFP 100629 v1 a ITR 162052 v1"
+    "source": "leituras.csv: RAD DFP 90882 v1 a ITR 162052 v1"
    },
    {
     "company_id": "BR_CVM_025160",
@@ -21973,17 +21980,17 @@
    },
    {
     "company_id": "BR_CVM_025259",
-    "start": "2021-09-30",
+    "start": "2019-01-01",
     "end": "2021-09-30",
     "name": "^ *(antecipacoes de recebiveis) *$",
-    "source": "leituras.csv: RAD ITR 110120 v2"
+    "source": "leituras.csv: RAD DFP 96761 v1 a ITR 110120 v2"
    },
    {
     "company_id": "BR_CVM_025275",
-    "start": "2021-01-01",
+    "start": "2019-01-01",
     "end": "2026-03-31",
     "name": "^ *(obrigacoes com cessoes de direitos creditorios) *$",
-    "source": "leituras.csv: RAD ITR 104149 v1 a ITR 157419 v1"
+    "source": "leituras.csv: RAD DFP 96113 v1 a ITR 157419 v1"
    },
    {
     "company_id": "BR_CVM_025658",

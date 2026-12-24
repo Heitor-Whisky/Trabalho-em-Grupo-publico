@@ -2,9 +2,34 @@ company_id,ticker,formation_date,reference_date,pct_ativo,valor,contas
 BR_CVM_019658,FRTA3,2019-09-30,2019-06-30,29.1761,10216000.0,2.02.02.02.03 Financiamentos Securitizados
 BR_CVM_019658,FRTA3,2019-12-31,2019-09-30,26.0034,8921000.0,2.02.02.02.04 Financiamentos Securitizados
 BR_CVM_019658,FRTA3,2020-03-31,2019-09-30,26.0034,8921000.0,2.02.02.02.04 Financiamentos Securitizados
+BR_CVM_003077,CEDO4,,2024-03-31,5.9667,52025000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,,2024-06-30,6.9304,61741000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,,2024-09-30,2.4734,22274000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,,2024-12-31,1.8827,17774000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,,2025-03-31,4.9058,47654000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,,2025-06-30,5.0374,48388000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,,2025-09-30,5.2961,50661000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,,2025-12-31,4.765,43949000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,,2026-03-31,8.3599,77734000.0,2.01.05.02.05 Cessão de Recebíveis
 BR_CVM_003077,CEDO4,,2026-06-30,9.8947,87477000.0,2.01.05.02.05 Cessão de Recebíveis
 BR_CVM_003077,CEDO4,,2026-09-30,12.0734,102999000.0,2.01.05.02.05 Cessão de Recebíveis
-BR_CVM_020630,FIEI3,,2026-06-30,0.1626,172000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários
-BR_CVM_020630,FIEI3,,2026-09-30,0.0891,94000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_019550,NATU3,,2024-12-31,1.74,353489000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
+BR_CVM_019658,FRTA3,,2016-12-31,32.7633,30383000.0,2.02.02.02.03 Financiamentos Securitizados
+BR_CVM_019658,FRTA3,,2017-03-31,28.0627,29392000.0,2.02.02.02.04 Financimanentos Securitizados
+BR_CVM_019658,FRTA3,,2017-06-30,29.1131,26752000.0,2.02.02.02.04 Financiamentos Securitizados
+BR_CVM_019658,FRTA3,,2017-09-30,28.6715,21112.0,2.02.02.02.04 Financiamentos Securitizados
+BR_CVM_019658,FRTA3,,2017-12-31,32.6533,21112000.0,2.02.02.02.03 Financiamentos Securitizados
+BR_CVM_019658,FRTA3,,2018-03-31,32.3331,20332000.0,2.02.02.02.03 Financiamentos Securitizados
+BR_CVM_019658,FRTA3,,2018-06-30,46.1892,19617000.0,2.02.02.02.03 Financiamentos Securitizados
+BR_CVM_019658,FRTA3,,2018-09-30,44.9844,17736000.0,2.02.02.02.03 Financiamentos Securitizados
+BR_CVM_019658,FRTA3,,2018-12-31,49.0384,17721000.0,2.02.02.02.03 Financiamentos Securitizados
+BR_CVM_019658,FRTA3,,2019-03-31,27.0213,10230000.0,2.02.02.02.03 Financiamentos Securitizados
+BR_CVM_020630,FIEI3,,2020-03-31,0.0467,80000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_020630,FIEI3,,2020-06-30,0.0488,68000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_020630,FIEI3,,2020-09-30,0.0496,66000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_020630,FIEI3,,2020-12-31,0.038,46000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
 BR_CVM_021067,MDNE3,,2026-06-30,2.1428,146921000.0,2.01.05.02.06 Cessão de recebíveis | 2.02.02.02.03 Cessão de recebíveis
-BR_CVM_021067,MDNE3,,2026-09-30,2.2196,151101000.0,2.01.05.02.09 Cessão de recebíveis | 2.02.02.02.03 Cessão de recebíveis
+BR_CVM_024783,NTCO3,,2025-03-31,1.0388,365224000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
+BR_CVM_024783,NTCO3,,2025-06-30,1.0089,351763000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
+BR_CVM_025658,AGXY3,,2020-03-31,11.6936,183062000.0,2.01.07.01.01 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,,2020-12-31,6.3205,269307000.0,2.01.05.02.08 Obrigações por cessão de crédito
