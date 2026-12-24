@@ -1,0 +1,2 @@
+company_id,signal_date,ticker,reference_date,documento,recebido,sinal,ref_cvm,versao,versao_cvm,cnpj_cvm,cnpj,tipo,conhecido,versao_mais_recente
+BR_CVM_022055,2024-06-30,AMAR3,2023-12-31,BR_CVM_022055|DFP|2023-12-31|1|134807,2024-03-17,2024-06-30,2023-12-31,1,1,61189288000189,61189288000189,DFP,2024-03-17,2.0

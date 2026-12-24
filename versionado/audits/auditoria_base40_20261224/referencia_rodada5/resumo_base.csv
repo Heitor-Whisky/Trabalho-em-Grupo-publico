@@ -1,0 +1,32 @@
+conferencia,pergunta,situacao,conferidos,casos,novos,nota
+chave_repetida,Uma linha por companhia e data de formação?,passa,11704,0,0,
+identidade_dupla,"CNPJ, código da CVM e companhia andam juntos?",passa,353,0,0,
+data_de_formacao,Toda formação é fim de trimestre civil?,passa,11704,0,0,
+idade_do_balanco,"Balanço de até 200 dias, e anterior à formação?",passa,11704,0,0,
+presenca_minima,Presença de 90% ou mais nos pregões (a liquidez flexível tem janela de 6 meses)?,passa,11704,0,0,
+dado_posterior_ao_sinal,Alguma variável usada só ficou disponível depois da formação?,passa,220246,0,0,
+janela_fora_de_ordem,"Formação, entrada e saída em ordem, com a saída a até 8 dias do alvo?",passa,11704,0,0,
+documento_fora_do_indice,O documento da linha está no índice da CVM?,passa,11704,0,0,
+documento_recebido_depois,A CVM recebeu o documento até a formação?,passa,11704,0,0,
+documento_trocado,"CNPJ, referência, versão e data de entrega batem com o índice da CVM?",passa,11704,0,0,
+versao_velha,"Na primeira formação da referência, vale a última versão já entregue?",ler,11599,1,1,
+balanco_mais_novo_ignorado,Havia balanço de período mais novo já entregue?,ler,11704,14,14,
+componente_fora_do_indice,Todo documento componente está no índice da CVM?,passa,180891,0,0,
+componente_recebido_depois,Cada documento que compõe a variável foi recebido até a formação?,passa,180891,0,0,
+sem_documento_para_comparar,O documento está nos dados abertos na mesma versão e escopo?,ler,11704,574,574,"versão substituída ou escopo ausente: não é defeito, só não se confere aqui"
+escala_corrigida,Em que documentos a base multiplicou por mil o que a CVM traz como unidade?,ler,11704,4,4,
+valor_ativo,assets é o número do documento?,passa,11130,0,0,
+valor_patrimonio,equity_total é o número do documento?,passa,11130,0,0,
+valor_patrimonio_controladores,equity_controlling é o número do documento?,ler,11129,3,3,
+valor_caixa,cash é o número do documento?,passa,11128,0,0,a base pode somar as aplicações (1.01.02) ou usar a DFC com nota
+valor_divida,financial_debt_identified é o número do documento?,passa,11130,0,0,"na 4.0, dívida da CVM menos o arrendamento, mais as linhas das listas de nota e de outras obrigações"
+valor_receita_acumulada,revenue_ytd_same_doc é o número do documento?,passa,11128,0,0,
+conta_nao_fecha,Cada razão sai dos operandos da própria linha?,passa,205501,0,0,
+denominador_nao_positivo,Ativo e valor de mercado positivos?,passa,11704,0,0,
+winsorizacao,Cada coluna _winsor é o valor cortado nos limites da data?,passa,203867,0,0,
+pregao_de_entrada_e_saida,Entrada no 1º pregão depois da formação e saída no 1º a partir do alvo?,ler,11704,131,131,a ponta pode rolar até 3 pregões
+retorno_b3_nao_bate,A janela que a base diz ser da B3 tem o retorno da série da B3?,ler,2222,97,97,
+yahoo_longe_da_b3,Janela do Yahoo a mais de 1 ponto da B3?,ler,9172,115,115,
+retorno_sem_conferencia,Janela que a série da B3 não confere?,ler,11704,297,297,"lista para leitura, com a fonte de cada uma"
+momento_longe_da_b3,O momento fica a até 1 ponto da série da B3?,ler,10192,474,474,
+valor_de_mercado,O valor de mercado fica a 10% do quadro de capital da CVM vezes o preço da B3?,ler,5877,162,162,"aumento, desdobramento ou recompra depois do balanço e unit explicam parte"
