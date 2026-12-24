@@ -156,7 +156,7 @@ def test_subscription_right_of_the_asset_received_is_valued_as_in_e10():
 
 
 @pytest.mark.parametrize("change, series, message", [
-    ({k: None for k in RIGHT if k.startswith("direito")}, received(), "quebra entre a troca"),
+    ({k: None for k in RIGHT if k.startswith("direito")}, received(), "quebra entre o primeiro pregão"),
     ({}, received("unrecorded_stock_event"), "sem quebra de subscrição"),
     ({"direito_data_ex": str(DAYS[2])}, received(), "sem quebra de subscrição"),
     ({"direito_data_preco": "2020-02-01"}, received(), "preço de depois da saída"),

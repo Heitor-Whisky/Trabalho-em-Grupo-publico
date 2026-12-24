@@ -13,7 +13,6 @@ As melhorias pausadas em 12/12/2026 foram retomadas pelo [plano de implementaç�
 | **FF3 2.25 definitiva.** Faltam a leitura das 16 linhas com quantidade antiga e a tesouraria contraditória | Sim | Computador; [quantidade](pendencias/ff3_2_25_quantidade.md) e [alertas](pendencias/ff3_2_25_alertas.md) |
 | **O `antes` do registro do erro provado** sobre a saída definitiva da 2.25 (as 17 linhas da GOL, as 40 com documento, 021148, 014320 e 023485) | Sim, logo depois da 2.25 | Computador e nuvem; [capitalização](pendencias/capitalizacao_no_pacote.md) |
 | **Séries da B3 refeitas** com os 357 eventos documentados e as parcelas iguais | Sim | Computador; [retornos](pendencias/estresse_retornos_cadastro.md) |
-| **Janelas com direito de subscrição** na cadeia da base (nove janelas) | Sim; regra em revisão | Nuvem; [retornos](pendencias/estresse_retornos_cadastro.md) |
 | **Contagens que só a rodada dá:** obra de concessão, marcas novas de zero, janelas sem segunda fonte, memória da etapa `camadas` | São controles da fase F | Computador; [contas e versões](pendencias/contas_e_versoes.md) e [rodada](pendencias/rodada_e_publicacao.md) |
 | **Documentos que só o RAD tem** fora do pedido já autorizado | Não: ficam NA ou como estão | Computador; [lista única](pendencias/documentos_so_no_rad.md) |
 | **CTAX11, 23 linhas de mais de uma classe e 324 aumentos sem ata** | Não: limite registrado | [Quantidade](pendencias/quantidade_de_acoes.md) |
