@@ -1,0 +1,332 @@
+[
+ {
+  "company_id": "BR_CVM_002437",
+  "documento": "137316",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 6.842.000 ações, posição de 2024-03-31, e o próprio documento traz 6.842.000; custo de R$ 37,32 por ação (conta Ações em Tesouraria do balanço de 2024-03-31, R$ 2.114.256.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 37.320, e o maior preço da companhia na tabela é R$ 62,50. sha256: e393ae6838683d4c750f6bbc27ae37d2fb6d57e52a64ccde080798f23b872b6b"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "11711",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2011-06-30, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2011-06-30, R$ 1.439.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.518, e o maior preço da companhia na tabela é R$ 1,22. sha256: 7e19735d8ef44b6b26baca1da6983a3720c9b6f7d0a0d5b2178f527f64d66d59"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "12995",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2011-09-30, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2011-09-30, R$ 1.439.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.518, e o maior preço da companhia na tabela é R$ 1,22. sha256: 327ab5daa696019c505d4e6397e73a28ce3f5e5849ae5b575abf34afd4660eb6"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "16594",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2012-03-31, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2012-03-31, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: d3f9fbfc80f30b15b73de9a768efc2555ca58e28ae40c3203e1e235f0f8089c2"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "19992",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2012-06-30, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2012-06-30, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: 61cf975e55558fdf7cfa949b5c8407aeab4e59f23f7befb978d27e34fda4a605"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "21972",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2012-09-30, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2012-09-30, R$ 1.439.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.518, e o maior preço da companhia na tabela é R$ 1,22. sha256: 5bcbf7a23a6fb410b02a979f0996b7378344b49fe0321c4c78bc67dccc425fc2"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "26338",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2013-03-31, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2013-03-31, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: e0ba68615d684c34b5ae6d638530770e4dcb7fa2b12c6a4bc953b0b0e25730b8"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "276088",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.117 ações, posição de 2009-12-31, e IPE 276088 traz 948.117; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2009-12-31, R$ 1.439.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.518, e o maior preço da companhia na tabela é R$ 1,22. sha256: 97fb0c6cd54ea8da91a9a284c1022f66a035b790226cbc3dfd1f3323fa43a2d5"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "29981",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2013-06-30, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2013-06-30, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: 6acf5c668067347b1066d5adf7929035126d403b64260b1c9772817971e03eb6"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "300320",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.117 ações, posição de 2010-12-31, e IPE 300320 traz 948.117; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2010-12-31, R$ 1.439.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.518, e o maior preço da companhia na tabela é R$ 1,22. sha256: e6cc6d50d54f68b567ed1d89fda8ed988d9b098377dcf5bdf93326f6f24d6f6f"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "32165",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2013-09-30, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2013-09-30, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: d33a0d2295b125725ab350f603f0e613b226c2761cde0203a4ff442946aad528"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "35876",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2013-12-31, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2013-12-31, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: 71678d0e99cfd779fc3acbf4113ce3a34fdb4340e17933a21fd1fa72fc4e4a69"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "36540",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2014-03-31, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2014-03-31, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: 912c379d364b573b7e4511f2b4eee5b86a0c0aeb2e35c8aafa04355cd0e6d26c"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "40455",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2014-06-30, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2014-06-30, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: 250235e4f04baca3817db722fb53431926039ed8e03c6b95d61bd6177dd6ddbf"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "42463",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2014-09-30, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2014-09-30, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: 7ccc9fb37d2c6b1a4891fc8b721a05e4d47a754019edf6997bd17a91d2b7ae09"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "45738",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2014-12-31, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2014-12-31, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: e348e7bcb15339bd0da160fbd37b482aad9a29727896df745e06a3c730e68c72"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "46280",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2015-03-31, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2015-03-31, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: 773fc6713093e5a4dfee0d3e249f27b5413e53eeb16d882ef3dc51d13aecc73d"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "49911",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2015-06-30, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2015-06-30, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: 89251070fbfb5c9cf163de4f4ed37d15d543300b978b10c4f70b28939dd85003"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "51972",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2015-09-30, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2015-09-30, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: 673d9e00b9fccfe8d60ba531a25be3fd7a387fbbcb98bc01e773ff99e2268442"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "56781",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2016-03-31, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2016-03-31, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: 43e0f327eac991db2ce126a7ca0767dc4676731cddf9785be67ecaec03c73f80"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "58928",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2016-06-30, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2016-06-30, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: e5586e577b4d0a81421769c93ce6e460d5cc4befddb75d9414dc1cd4748c455a"
+ },
+ {
+  "company_id": "BR_CVM_005983",
+  "documento": "60444",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 948.000 ações, posição de 2016-09-30, e o próprio documento traz 948.000; custo de R$ 1,52 por ação (conta Ações em Tesouraria do balanço de 2016-09-30, R$ 1.438.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 1.517, e o maior preço da companhia na tabela é R$ 1,22. sha256: b20be63977adb1a7e5a9d9c737cb3f263de098b87a1dd7084ad6ffd726707796"
+ },
+ {
+  "company_id": "BR_CVM_008753",
+  "documento": "1556",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 235.517 ações, posição de 2009-12-31, e o próprio documento traz 235.517; custo de R$ 23,98 por ação (preço médio do quadro da tesouraria do FRE); com mil vezes menos ações seriam R$ 23.980, e o maior preço da companhia na tabela é R$ 79,00. sha256: 72defb6a4d3b4a76064ae76f08b988d14f858e603e4908b5296ddb5f3ec064b2"
+ },
+ {
+  "company_id": "BR_CVM_011312",
+  "documento": "462773",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 55.859.872 ações, posição de 2015-03-30, e IPE 462773 traz 55.859.872; custo de R$ 35,00 por ação (conta Ações em Tesouraria do balanço de 2015-03-31, R$ 5.531.092.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 35.005, e o maior preço da companhia na tabela é R$ 20,27. sha256: 9b3614735fb6bbde3c3961943a100e3db93fe27ef942a03ec823a0be365e6066"
+ },
+ {
+  "company_id": "BR_CVM_011312",
+  "documento": "46551",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 55.860.000 ações, posição de 2015-03-31, e o próprio documento traz 55.860.000; custo de R$ 35,00 por ação (conta Ações em Tesouraria do balanço de 2015-03-31, R$ 5.531.092.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 35.004, e o maior preço da companhia na tabela é R$ 20,27. sha256: ad95a412fa6109b21238e84384eb3646b378b124dc52b9cc0b29d2b76548177e"
+ },
+ {
+  "company_id": "BR_CVM_011312",
+  "documento": "486359",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 148.282.004 ações, posição de 2015-10-08, e IPE 486359 traz 148.282.004; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2015-12-31, R$ 5.531.092.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.851, e o maior preço da companhia na tabela é R$ 20,27. sha256: cac79a57178278e0e099d05c2004b46cd6008de4e60baa891d61c0ed009c6d98"
+ },
+ {
+  "company_id": "BR_CVM_011312",
+  "documento": "49762",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 55.860.000 ações, posição de 2015-06-30, e o próprio documento traz 55.860.000; custo de R$ 35,00 por ação (conta Ações em Tesouraria do balanço de 2015-06-30, R$ 5.531.092.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 35.004, e o maior preço da companhia na tabela é R$ 20,27. sha256: 4284883c739023e753f36ad2adfdba77fb88b694104aac0f6f95a6c666cee909"
+ },
+ {
+  "company_id": "BR_CVM_011312",
+  "documento": "54404",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 148.282.000 ações, posição de 2015-12-31, e o próprio documento traz 148.282.000; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2015-12-31, R$ 5.531.092.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.851, e o maior preço da companhia na tabela é R$ 20,27. sha256: bac1e5eb5725c352d21874b96b29058f7ce6f2588531e106579d99adaa38e0da"
+ },
+ {
+  "company_id": "BR_CVM_011312",
+  "documento": "56100",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 148.282.000 ações, posição de 2016-03-31, e o próprio documento traz 148.282.000; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2016-03-31, R$ 5.531.092.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.851, e o maior preço da companhia na tabela é R$ 20,27. sha256: b491c3eb5680c4b07be084aa50e14ec81180969f1c2eeb5676ded282efdca622"
+ },
+ {
+  "company_id": "BR_CVM_011312",
+  "documento": "65114",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 148.282.000 ações, posição de 2017-03-31, e o próprio documento traz 148.282.000; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2017-03-31, R$ 5.531.092.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.851, e o maior preço da companhia na tabela é R$ 20,27. sha256: 725d9ad77cdb9446df303a638a69f90459ff99274665c16591df6d30be5e6ac9"
+ },
+ {
+  "company_id": "BR_CVM_011312",
+  "documento": "75156",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 148.282.000 ações, posição de 2018-03-31, e o próprio documento traz 148.282.000; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2018-03-31, R$ 5.531.092.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.851, e o maior preço da companhia na tabela é R$ 20,27. sha256: afa5912ffece0411abcf5dfdf6c5450176de583e29e211ee5d45a0dae53eff1d"
+ },
+ {
+  "company_id": "BR_CVM_011312",
+  "documento": "77084",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 148.282.000 ações, posição de 2018-06-30, e o próprio documento traz 148.282.000; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2018-06-30, R$ 5.531.092.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.851, e o maior preço da companhia na tabela é R$ 20,27. sha256: f891bbb367f54411fd55eaa31aa0ed3066a16285aeecb8e95df87fe833a64243"
+ },
+ {
+  "company_id": "BR_CVM_014460",
+  "documento": "17575",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 12.336.000 ações, posição de 2012-03-31, e o próprio documento traz 12.336.000; custo de R$ 13,12 por ação (conta Ações em Tesouraria do balanço de 2012-03-31, R$ 161.874.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 13.122, e o maior preço da companhia na tabela é R$ 35,73. sha256: 6e8a93d5685bda41eb50c0e47450ed635aa43b8368a66565d90fe54a06e7c5da"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "51285",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 11.895.356 ações, posição de 2015-09-30, e o próprio documento traz 11.895.356; custo de R$ 33,20 por ação (conta Ações em Tesouraria do balanço de 2015-09-30, R$ 394.880.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 33.196, e o maior preço da companhia na tabela é R$ 105,20. sha256: 54ecf3e85b4d99ddba25a898120af060cd91e20ffb22c67d7a327b0b97484d35"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "53442",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 13.321.356 ações, posição de 2015-12-31, e o próprio documento traz 13.321.356; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2015-12-31, R$ 490.881.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.849, e o maior preço da companhia na tabela é R$ 105,20. sha256: e565bf036a4bc65753497617cc8048aa0a3ff36dd3dd684f531d84456ff50eaf"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "56085",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 13.131.356 ações, posição de 2016-03-31, e o próprio documento traz 13.131.356; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2016-03-31, R$ 483.879.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.849, e o maior preço da companhia na tabela é R$ 105,20. sha256: 70296f62e77babfa443de2425dbdab90ce3fc8a6cae9ef3bf2436dfca8f76ecd"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "58716",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 13.131.356 ações, posição de 2016-06-30, e o próprio documento traz 13.131.356; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2016-06-30, R$ 483.879.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.849, e o maior preço da companhia na tabela é R$ 105,20. sha256: 959831277eb8de8147e737df9d7e70c8c72daef34edaf08379ce0f719edc14d5"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "60569",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 13.131.356 ações, posição de 2016-09-30, e o próprio documento traz 13.131.356; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2016-09-30, R$ 483.879.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.849, e o maior preço da companhia na tabela é R$ 105,20. sha256: 7789ba40050f96b17e24bac832c5e8f14ba9d7bd973abf2bcb2c132041409a1a"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "62729",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 13.131.356 ações, posição de 2016-12-31, e o próprio documento traz 13.131.356; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2016-12-31, R$ 483.879.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.849, e o maior preço da companhia na tabela é R$ 105,20. sha256: bde812892d6cddbf7a7588eaae210373d164fd474ea849b7b9dfcdc9c4b67a92"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "65117",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 13.031.356 ações, posição de 2017-03-31, e o próprio documento traz 13.031.356; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2017-03-31, R$ 480.194.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.849, e o maior preço da companhia na tabela é R$ 105,20. sha256: c8e0e48352ad09dd2bf845fd3f674e275320a3eba675f19c7e85afd42e80cb21"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "67659",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 13.031.356 ações, posição de 2017-06-30, e o próprio documento traz 13.031.356; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2017-06-30, R$ 480.194.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.849, e o maior preço da companhia na tabela é R$ 105,20. sha256: 83c2b423668db1a77e12957f0d561a3be7ce867e8ffce4bfe2be370b131187b2"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "69583",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 13.031.356 ações, posição de 2017-09-30, e o próprio documento traz 13.031.356; custo de R$ 36,85 por ação (conta Ações em Tesouraria do balanço de 2017-09-30, R$ 480.194.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.849, e o maior preço da companhia na tabela é R$ 105,20. sha256: 0c7b7fe5fb5f5a8c1ddfc632a54c71ce5287ce4a3192826b8330b3584e237464"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "71663",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 13.041.356 ações, posição de 2017-12-31, e o próprio documento traz 13.041.356; custo de R$ 36,98 por ação (conta Ações em Tesouraria do balanço de 2017-12-31, R$ 482.260.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.979, e o maior preço da companhia na tabela é R$ 105,20. sha256: 65bbf50c2856a81b4c1c52641340c811120f7025e33ae2f020ec7a66b5892078"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "73675",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 13.174.689 ações, posição de 2018-03-31, e o próprio documento traz 13.174.689; custo de R$ 36,61 por ação (conta Ações em Tesouraria do balanço de 2018-03-31, R$ 482.260.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.605, e o maior preço da companhia na tabela é R$ 105,20. sha256: a24338b9f2c834485b394030fbaf4086b7c82f24a853ce5e589a3e2f61f69860"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "76626",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 13.301.355 ações, posição de 2018-06-30, e o próprio documento traz 13.301.355; custo de R$ 36,39 por ação (conta Ações em Tesouraria do balanço de 2018-06-30, R$ 484.085.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.394, e o maior preço da companhia na tabela é R$ 105,20. sha256: 625dc0072d27e30d4811fbb0b27edb6a365e9c103d5fd36dc827e43683da589d"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "78770",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 13.311.355 ações, posição de 2018-09-30, e o próprio documento traz 13.311.355; custo de R$ 36,38 por ação (conta Ações em Tesouraria do balanço de 2018-09-30, R$ 484.230.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.377, e o maior preço da companhia na tabela é R$ 105,20. sha256: 33dd151f7acfb9d9fc75f4f9eb380aa62bf9146486dc25b2f78e914e3676b266"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "80786",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 13.390.149 ações, posição de 2018-12-31, e o próprio documento traz 13.390.149; custo de R$ 36,25 por ação (conta Ações em Tesouraria do balanço de 2018-12-31, R$ 485.383.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 36.249, e o maior preço da companhia na tabela é R$ 105,20. sha256: 2b4672b5958ae795753e516195c00e3a8f3f862dbf15651499ea4c45c8a8531a"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "83756",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 26.780.298 ações, posição de 2019-03-31, e o próprio documento, vezes 2 do desdobramento de 18/04/2019, traz 26.780.298; custo de R$ 18,12 por ação (conta Ações em Tesouraria do balanço de 2019-03-31, R$ 485.383.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 18.125, e o maior preço da companhia na tabela é R$ 105,20. sha256: 2fa64c1033939eaacb12976d6b2b03a7dab15d02aa6c09ee98874fd30e9c6799"
+ },
+ {
+  "company_id": "BR_CVM_018465",
+  "documento": "91597",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 26.780.298 ações, posição de 2019-12-31, e o próprio documento traz 26.780.298; custo de R$ 18,12 por ação (conta Ações em Tesouraria do balanço de 2019-12-31, R$ 485.383.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 18.125, e o maior preço da companhia na tabela é R$ 105,20. sha256: 49848004f0879c6a69e10f95511d1fd67574370fb38912dc6e14d38e3c5a759d"
+ },
+ {
+  "company_id": "BR_CVM_019100",
+  "documento": "2284",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 676.880 ações, posição de 2009-12-31, e o próprio documento, vezes 4 do desdobramento de 18/01/2010, traz 676.880; custo de R$ 15,82 por ação (preço médio do quadro da tesouraria do FRE); com mil vezes menos ações seriam R$ 15.818, e o maior preço da companhia na tabela é R$ 32,50. sha256: 8340ab9589155cc161fa68c34722609fa857b29f8f1d31ab2851c7da5177096b"
+ },
+ {
+  "company_id": "BR_CVM_019100",
+  "documento": "3051",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 676.880 ações, posição de 2009-12-31, e o próprio documento, vezes 4 do desdobramento de 18/01/2010, traz 676.880; custo de R$ 15,82 por ação (preço médio do quadro da tesouraria do FRE); com mil vezes menos ações seriam R$ 15.818, e o maior preço da companhia na tabela é R$ 32,50. sha256: bbac841fb9a6b53a7314d23ab21d71be8edb49f2b102cdd474382b17bbe73d1c"
+ },
+ {
+  "company_id": "BR_CVM_019100",
+  "documento": "3525",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 676.880 ações, posição de 2009-12-31, e o próprio documento, vezes 4 do desdobramento de 18/01/2010, traz 676.880; custo de R$ 15,82 por ação (preço médio do quadro da tesouraria do FRE); com mil vezes menos ações seriam R$ 15.818, e o maior preço da companhia na tabela é R$ 32,50. sha256: 7ea15c3745edac27fa5be37fc7244cbfdaf1b7f18fe3dd3657399b200b49c5c6"
+ },
+ {
+  "company_id": "BR_CVM_019100",
+  "documento": "3714",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 676.880 ações, posição de 2009-12-31, e o próprio documento, vezes 4 do desdobramento de 18/01/2010, traz 676.880; custo de R$ 15,82 por ação (preço médio do quadro da tesouraria do FRE); com mil vezes menos ações seriam R$ 15.818, e o maior preço da companhia na tabela é R$ 32,50. sha256: 29d774dcd08b3679ae74196f2875f9c303f7178e6f221625a6c6e10c4f438b1d"
+ },
+ {
+  "company_id": "BR_CVM_019100",
+  "documento": "4056",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 676.880 ações, posição de 2009-12-31, e o próprio documento, vezes 4 do desdobramento de 18/01/2010, traz 676.880; custo de R$ 15,82 por ação (preço médio do quadro da tesouraria do FRE); com mil vezes menos ações seriam R$ 15.818, e o maior preço da companhia na tabela é R$ 32,50. sha256: fa6b2bd313d803bd8055b283c2139eda319d330f98853604a40a67b8899a103d"
+ },
+ {
+  "company_id": "BR_CVM_019100",
+  "documento": "51975",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 5.472.524 ações, posição de 2015-09-30, e o próprio documento traz 5.472.524; custo de R$ 2,94 por ação (conta Ações em Tesouraria do balanço de 2015-09-30, R$ 20.097.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 2.938, e o maior preço da companhia na tabela é R$ 32,50. sha256: fca6e183dd731da32459a1709de1327f22ed8b24dc3ef082a58436c5c6a79a30"
+ },
+ {
+  "company_id": "BR_CVM_019100",
+  "documento": "54443",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe PN, 5.463.880 ações, posição de 2015-12-31, e o próprio documento traz 5.463.880; custo de R$ 2,94 por ação (conta Ações em Tesouraria do balanço de 2015-12-31, R$ 20.097.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 2.943, e o maior preço da companhia na tabela é R$ 32,50. sha256: ede704e9a5ebf07f9002bb83814964e4725b83fa1148a0e900e0b852951dd519"
+ },
+ {
+  "company_id": "BR_CVM_020990",
+  "documento": "10697",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 3.279.982 ações, posição de 2011-06-30, e o próprio documento traz 3.279.982; custo de R$ 60,98 por ação (conta Ações em Tesouraria do balanço de 2011-06-30, R$ 200.000.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 60.976, e o maior preço da companhia na tabela é R$ 119,32. sha256: 1aef5cd5ce9832c0e708a08c583fce3717290abad9891b1a113327ff2d0dcb15"
+ },
+ {
+  "company_id": "BR_CVM_020990",
+  "documento": "12614",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 3.279.982 ações, posição de 2011-09-30, e o próprio documento traz 3.279.982; custo de R$ 60,98 por ação (conta Ações em Tesouraria do balanço de 2011-09-30, R$ 200.000.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 60.976, e o maior preço da companhia na tabela é R$ 119,32. sha256: 9fae4c5937adc7fe0fb434185074b70b8ffdfda97a1d9a6c4da0add86fbfecfb"
+ },
+ {
+  "company_id": "BR_CVM_020990",
+  "documento": "5481",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 3.279.982 ações, posição de 2010-12-31, e o próprio documento traz 3.279.982; custo de R$ 60,98 por ação (conta Ações em Tesouraria do balanço de 2010-12-31, R$ 200.000.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 60.976, e o maior preço da companhia na tabela é R$ 119,32. sha256: 9cdca0ac3b4e9d0f1fb1a7bcee8561ac5f8ac1b2a2ae72c82eeb37a854689674"
+ },
+ {
+  "company_id": "BR_CVM_020990",
+  "documento": "7236",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 3.279.982 ações, posição de 2011-03-31, e o próprio documento traz 3.279.982; custo de R$ 60,98 por ação (conta Ações em Tesouraria do balanço de 2011-03-31, R$ 200.000.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 60.976, e o maior preço da companhia na tabela é R$ 119,32. sha256: 0fa18a6b99c00f8660c7eb708d993efd59a5558baedf14573f81b1053ddf6aca"
+ },
+ {
+  "company_id": "BR_CVM_020990",
+  "documento": "9725",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 3.279.982 ações, posição de 2011-03-31, e o próprio documento traz 3.279.982; custo de R$ 60,98 por ação (conta Ações em Tesouraria do balanço de 2011-03-31, R$ 200.000.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 60.976, e o maior preço da companhia na tabela é R$ 119,32. sha256: 7623b561095bf3720e7d66002f46428a138d694bb1c2c29e9db35156f4e97e42"
+ },
+ {
+  "company_id": "BR_CVM_022454",
+  "documento": "37043",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 1.472.000 ações, posição de 2014-03-31, e o próprio documento traz 1.472.000; custo de R$ 4,75 por ação (conta Ações em Tesouraria do balanço de 2014-03-31, R$ 6.998.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 4.754, e o maior preço da companhia na tabela é R$ 17,42. sha256: cdd41be06b9975bb795eadec177e1cfe904e754f5f40c726c8acff5bf1d228c8"
+ },
+ {
+  "company_id": "BR_CVM_022454",
+  "documento": "40226",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 1.472.000 ações, posição de 2014-06-30, e o próprio documento traz 1.472.000; custo de R$ 4,92 por ação (conta Ações em Tesouraria do balanço de 2014-06-30, R$ 7.240.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 4.918, e o maior preço da companhia na tabela é R$ 17,42. sha256: 6423c8689a14fd2c2a741c75651b51e4979a8b99d0383145a51442f6219ba4d5"
+ },
+ {
+  "company_id": "BR_CVM_022454",
+  "documento": "44451",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 1.842.000 ações, posição de 2014-12-31, e o próprio documento traz 1.842.000; custo de R$ 4,71 por ação (conta Ações em Tesouraria do balanço de 2014-12-31, R$ 8.672.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 4.708, e o maior preço da companhia na tabela é R$ 17,42. sha256: 3e5e575e2584a79581ac91d738ec81a36a46592bf523297cf7759f8b7b76d40a"
+ },
+ {
+  "company_id": "BR_CVM_022454",
+  "documento": "46827",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 1.996.000 ações, posição de 2015-03-31, e o próprio documento traz 1.996.000; custo de R$ 4,53 por ação (conta Ações em Tesouraria do balanço de 2015-03-31, R$ 9.044.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 4.531, e o maior preço da companhia na tabela é R$ 17,42. sha256: 9b08b5faf5ed5cb2c5906389bcbff9feab05092b9ce0537e547f2dd9b3c37c2c"
+ },
+ {
+  "company_id": "BR_CVM_025070",
+  "documento": "126708",
+  "motivo": "tesouraria conferida (leitura no RAD, 24/12/2026): a quantidade está certa como está; classe ON, 6.000.000 ações, posição de 2023-03-31, e o próprio documento traz 6.000.000; custo de R$ 3,20 por ação (conta Ações em Tesouraria do balanço de 2023-03-31, R$ 19.184.000, dividida pela quantidade das duas classes); com mil vezes menos ações seriam R$ 3.197, e o maior preço da companhia na tabela é R$ 17,07. sha256: ca345edc4f922380dec3af9cc71c5bba4fc38fa99550649a8c662c6fda86bf86"
+ }
+]

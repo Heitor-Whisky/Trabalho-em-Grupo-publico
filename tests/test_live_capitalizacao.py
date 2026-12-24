@@ -1976,7 +1976,10 @@ def test_as_linhas_e_os_documentos_da_conferencia_t2_sao_os_do_pc():
     _, conferidos = _regras()
     conf = {(e["company_id"], e["documento"]): e for e in conferidos[cap.TESOURARIA_CONFERIDA]}
     prop = json.loads((CONFERENCIA_T2_PASTA / "tesouraria_conferida_proposta_t2.json").read_text("utf8"))[cap.TESOURARIA_CONFERIDA]
-    assert len(prop) == 19 and len(conf) == 111 and all(conf[(e["company_id"], e["documento"])] == e for e in prop)
+    # 111 das conferências T1 e T2 e 66 documentos da FF3 2.25, lidos em 24/12/2026
+    assert len(prop) == 19 and len(conf) == 111 + 66 and all(conf[(e["company_id"], e["documento"])] == e for e in prop)
+    de_2_25 = json.loads((ROOT / "versionado/audits/tesouraria_conferida_20261224/tesouraria_conferida.json").read_text("utf8"))
+    assert len(de_2_25) == 66 and all(conf[(e["company_id"], e["documento"])] == e for e in de_2_25)
     # nenhum documento da CEG nem da Wetzel ficou como conferido
     assert not {c for c, _ in conf} & {"BR_CVM_016616", "BR_CVM_011991"}
 

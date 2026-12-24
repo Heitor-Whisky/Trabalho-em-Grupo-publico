@@ -32,7 +32,7 @@ Feito na nuvem com a saída inteira da etapa e04 (`capitalizacao_documental.parq
 - O passo do registro passa, sem divergência fora da lista.
 - As regras de estrutura alcançam as companhias esperadas e as 24 linhas da lista que as esperam.
 - Das 40 linhas do B2, 39 já saem com o valor documentado (diferença de até 0,7%). Falta a 025747 de 2026-02, 7,3% abaixo.
-- **O controle da tesouraria em escala trocada para em 199 linhas mensais (66 documentos, dez companhias)**, que ainda não estão em `tesouraria_conferida`. O ensaio passou por cima dele só para ver o resto.
+- O controle da tesouraria em escala trocada parou primeiro em 199 linhas mensais (66 documentos, dez companhias). Lidas nos documentos, estão certas ([auditoria](../tesouraria_conferida_20261224/LEIA_ME.md)). Com elas em `tesouraria_conferida`, a base inteira passa com todos os controles ligados, e a saída é igual à do ensaio sem o controle.
 
 ## Como refazer
 
