@@ -209,6 +209,25 @@ def test_vigia_para_insumo_nao_declarado(tmp_path):
     assert resumo["modo"] == "so_registrar" and resumo["fora"] == 1 and not resumo["limpa"]
 
 
+def test_curados_do_checkout_sao_declarados(tmp_path):
+    """O curado que a configuração cita é insumo declarado: a cadeia estrita o lê sem parar, o sha256 fica no registro da rodada (fora do método) e o ``declarar`` não o
+    repete. Toda chave da 2.25 que aponta para um CSV curado do checkout está em CURADOS."""
+    from marketdata.ff3.config import CURADOS
+    arquivo = _mundo(tmp_path, declarar_v22=False)
+    v22 = tmp_path / "raiz" / "ff3" / "ff3_v2_2" / "dados" / "continuidade_v22.parquet"
+    arquivo.write_text(json.dumps(json.loads(arquivo.read_text("utf8")) | {"conversoes_curadas": str(v22)}), encoding="utf8")   # o arquivo que a etapa abre e o CSV não declara
+    c = load(arquivo)
+    assert executar.rodar(c, ["e05_sucessoes"]) == 0
+    assert json.loads((c.saida / "aberturas" / "e05_sucessoes.json").read_text("utf8"))["limpa"]
+    registro = json.loads((c.saida / "codigo_da_rodada.json").read_text("utf8"))
+    assert set(registro["curados"]["e05_sucessoes"]) == {"continuidade_v22.parquet"} and "curados" not in registro["etapas"]["e05_sucessoes"]
+    with open(executar.declarar(c)["arquivo"], encoding="utf8", newline="") as f:
+        assert not [r for r in csv.DictReader(f) if r["caminho"].endswith("continuidade_v22.parquet")]
+    v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
+    assert {k for k, v in v25.items() if isinstance(v, str) and v.startswith("versionado/") and v.endswith(".csv")} == set(CURADOS)
+    assert all(p.is_file() for p in load(ROOT / "config/ff3/v2_25_pacote.json").curados())
+
+
 def test_conferir_compara_com_a_referencia(tmp_path):
     arquivo = _mundo(tmp_path)
     c = load(arquivo)

@@ -113,6 +113,9 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "CLASSES_DO_CAPITAL_EMITIDO": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
+# arquivos curados e versionados no checkout (caminho relativo a ele): são insumo declarado, porque a configuração os cita e o git guarda os bytes
+CURADOS = ("conversoes_curadas", "fluxos_curados", "descartes_curados", "tesouraria_fre_curada", "leituras_curadas", "quantidades_curadas", "eventos_sem_quantidade",
+           "eventos_data_ex", "cancelamentos_curados")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")
 
 
@@ -189,6 +192,10 @@ class Config:
         # marketdata/sources/b3/cotahist.py daqui é o mesmo arquivo da 2.24 (sha256 com CRLF igual ao do manifesto; teste em test_ff3_pacote.py).
         out["constantes"].setdefault("MARKETDATA", str(CODE_ROOT / "marketdata"))
         return out
+
+    def curados(self) -> list:
+        """Os arquivos curados do checkout que a configuração cita (``CURADOS``). O sha256 de cada um fica em ``codigo_da_rodada.json``."""
+        return [self.do_projeto(self.dados[k]) for k in CURADOS if self.dados.get(k)]
 
     def declarados_csv(self) -> list:
         """As linhas do CSV declarado: caminho (relativo a ``raiz``), sha256 e bytes esperados."""
