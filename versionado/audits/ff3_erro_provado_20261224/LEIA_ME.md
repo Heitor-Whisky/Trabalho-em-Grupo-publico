@@ -1,6 +1,6 @@
 # Erro provado que a FF3 2.25 ainda não lia (24/12/2026)
 
-A comparação do registro de erro provado com a rodada final da FF3 2.25 (commit d91bc286) deixou 76 linhas de 21 companhias em que o registro tem documento melhor. Foram corrigidas em duas partes. **Mudam 109 linhas, 101 mensais e 8 de formação.** A primeira parte tem oito companhias e 99 linhas: 48 da lista e outras 51 com a mesma causa. A segunda tem outras cinco companhias e mais duas linhas da 022500, e está na seção própria. Nada foi baixado do RAD: as provas são dos arquivos abertos da CVM e dos PDFs já guardados.
+A comparação do registro de erro provado com a rodada final da FF3 2.25 (commit d91bc286) deixou 76 linhas de 21 companhias em que o registro tem documento melhor. Foram corrigidas em duas partes. **Mudam 110 linhas, 102 mensais e 8 de formação**, já com a da Azul, que veio depois da lista (terceira parte). A primeira parte tem oito companhias e 99 linhas: 48 da lista e outras 51 com a mesma causa. A segunda tem outras cinco companhias e mais duas linhas da 022500, e está na seção própria. Nada foi baixado do RAD: as provas são dos arquivos abertos da CVM e dos PDFs já guardados.
 
 `valores_esperados.csv` traz cada linha antes e depois. **A rodada ainda não foi feita:** o `depois` é a conta, e a prova é a rodada no computador. O preço é o da própria linha ou, na linha vazia, o do registro ou o da outra série da rodada. A `data_da_prova` posterior ao fim do mês marca a linha, como nas outras curadorias.
 
@@ -35,6 +35,16 @@ A comparação do registro de erro provado com a rodada final da FF3 2.25 (commi
 - **017973, 11/2012:** o valor usa o preço da linha de 10/2012, como o registro. Fica 0,36% acima dele porque a tesouraria do ITR de 30/09/2012 é menor.
 - **022500, 08/2012:** a prova é a ata de 17/09/2012, e a linha leva essa data.
 
+## Terceira parte: 024112 (Azul), 01/2026
+
+A linha estava vazia. Em 12/01/2026 a companhia trocou cada PN por 75 ON, e o FRE 154460, entregue em 26/01, já traz 693.984.596.507.447 ON e nenhuma PN. Como nenhum documento da série mostrava a troca, a triagem via um número mais de 50 vezes acima do anterior e o descartava.
+
+- **O que entra:** o total escrito na ata da assembleia (IPE 1466570), 55.082.793.840.936 ON em 12/01/2026. Ele não é o valor de janeiro: serve de degrau, e a triagem deixa de descartar o FRE, entregue depois dos bônus (14/01) e da conversão das debêntures (19/01).
+- **O que passa a valer:** 693.984.596.507.447 ON a R$ 0,00001115, ou R$ 7,74 bilhões.
+- **Prova de fora:** a ata de 18/02/2026 (sequência 1003825) parte de 9.253.144.094.911 ON depois do grupamento de 75 para 1; vezes 75, fica a 0,0002% do FRE.
+- `causa_antes` diz `sem_causa_na_rodada` porque a rodada deixou a linha vazia sem escrever a causa.
+- `test_triagem_nao_descarta_a_azul_depois_da_conversao` roda a triagem com e sem a ata. O e04 inteiro ainda não rodou com ela.
+
 ## O que ficou como está
 
 - **Sem mudança pela regra "Contar desde a entrega":** 000094 11/2018 (ata entregue em 18/12/2018), 017973 09/2012 (ata entregue em 03/10/2012) e 008672 02/2018 (a conversão das PN já está curada com vigência em 01/03/2018).
@@ -49,7 +59,7 @@ O descarte tira só a tesouraria do documento errado, e a regra geral escolhe en
 
 ## Como conferir na rodada
 
-- Por estas curadorias só devem mudar as 109 linhas do arquivo. Outra linha que mude pede leitura.
+- Por estas curadorias só devem mudar as 110 linhas do arquivo. Outra linha que mude pede leitura.
 - 022187: o registro dá 843.494.020 ações em 03/2023, sem as 4.582.762 do aumento de janeiro. O FRE 123246, entregue em 26/01/2023, já as traz, e elas entram (+0,6%).
 - Os testes `test_e04_atos_dos_16_aumentos` (011762 e 022500) e `test_erro_provado_da_2_25_tem_os_valores_esperados` amarram os casos às curadorias.
 

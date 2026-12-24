@@ -14,8 +14,7 @@ Em ordem de efeito. Nenhum impede a Base 4.0: sem o documento, a linha fica como
 
 | Documento | Companhia e linhas | O que ler |
 | --- | --- | --- |
-| IPE 1466570, 1466682 e 1466569 | Azul (024112), 01/2026 | A razão da conversão das PN em ON (assembleias de 12/01/2026 e fato relevante de 13/01/2026) |
-| IPE 705507, 705530, 716934, 666036, 666035 e 733123 | Inepar (007595), de 02/2019 em diante | A quantidade homologada das emissões e a data (assembleia de 12/08/2019, atos de 02/2019, 10/2019 e 01/2020) |
+| IPE 721133 e 733123 | Inepar (007595), 08/2019 a 01/2020 | Quando as 398.266 ON da assembleia de 12/08/2019 foram subscritas (aviso de 12/11/2019) e a homologação das 37.091 ON de 31/01/2020 |
 | 18 FRE, item 15.1 (cerca de 133 MB) | 55 posições de 12 companhias; 41 linhas sem valor na última contagem | A tesouraria, que os dados abertos não trazem nesses casos; recontar na 2.25 definitiva antes de baixar ([ff3_2_25_quantidade.md](ff3_2_25_quantidade.md)) |
 | ITR de 30/09/2012, versão 1 (23412), e DFP de 31/12/2012, versão 2 (26437) | Rede Energia (003190), só o painel | Os números de antes da reapresentação de 21/11/2014 ([v17_errata_e_antigos.md](v17_errata_e_antigos.md)) |
 | Nota de empréstimos dos ITR de 03/2021 e 06/2021 | CR2, 0,01% do ativo ([lista](../../../versionado/audits/divida_pela_nota_20261224/ler_antes_da_rodada.csv)) | Se a conta é dívida |

@@ -2341,7 +2341,7 @@ def test_erro_provado_da_2_25_tem_os_valores_esperados():
     ff3, esp = ROOT / "versionado/insumos/ff3", ROOT / "versionado/audits/ff3_erro_provado_20261224/valores_esperados.csv"
     ler = lambda p: list(csv.DictReader(p.read_text("utf8").splitlines()))
     linhas, desc, leit = ler(esp), ler(ff3 / "descartes_curados_2_25.csv"), {r["caso"]: r for r in ler(ff3 / "leituras_curadas_2_25.csv")}
-    assert len(linhas) == len({(r["company_id"], r["ano_mes"], r["finalidade"]) for r in linhas}) == 109
+    assert len(linhas) == len({(r["company_id"], r["ano_mes"], r["finalidade"]) for r in linhas}) == 110
     for r in linhas:
         e, t, q, me = (float(r[k]) for k in ("emitidas_ON_depois", "tesouraria_ON_depois", "q_ON_depois", "me_documental_depois"))
         assert q == e - t > 0 and me > 0, r
@@ -2353,6 +2353,21 @@ def test_erro_provado_da_2_25_tem_os_valores_esperados():
     tes = {c: {r["doc_id"] for r in desc if r["company_id"] == f"BR_CVM_{c}" and r["campos"] == "tesouraria"} for c in ("016616", "019615", "022349", "022187", "021148")}
     assert len(tes["016616"]) == 26 and tes["019615"] == {"88803"} and tes["022349"] == {"98404"} and tes["022187"] >= {"123803"} and tes["021148"] == {"160151", "160192"}
     assert [leit[k]["quantidade_certa"] for k in ("L_008605_122271_ON", "L_008605_122271_PN", "L_022500_21419_ON", "L_022500_19701_ON", "L_022500_21061_ON")] == ["122190540", "160896", "254649970", "237973719", "239649970"]
+
+
+def test_triagem_nao_descarta_a_azul_depois_da_conversao(tmp_path, monkeypatch):
+    """024112, 01/2026: sem a ata da conversão (75 ON por PN), o FRE de 26/01/2026 fica mais de 50 vezes acima do anterior e cai; com a ata curada, fica. O FRE sem apoio segue caindo."""
+    import polars as pl
+    m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
+    ata = next(r for r in csv.DictReader((ROOT / "versionado/insumos/ff3/quantidades_curadas_2_25.csv").read_text("utf8").splitlines()) if r["caso"] == "Q_024112_1466570_ON")
+    docs = [("FRE", "153536", "2025-11-24", 2128965121.0), ("FRE", "153978", "2025-12-23", 2128965121.0), ("ATA", ata["doc_id"], ata["data_pub"], float(ata["emitidas"])), ("FRE", "154460", "2026-01-26", 693984596507447.0)]
+
+    def caem(ds):
+        e = pl.DataFrame([{"company_id": "BR_CVM_024112", "especie": "ON", "tipo_doc": t, "doc_id": d, "versao": 1, "data_pub": date.fromisoformat(p), "data_ref": date.fromisoformat(p),
+                           "data_ref_efetiva": date.fromisoformat(p), "data_autorizacao_17_1": None, "emitidas": q} for t, d, p, q in ds], schema_overrides={"data_autorizacao_17_1": pl.Date})
+        ev = pl.DataFrame(schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64})
+        return set(m.triagem(e, ev).filter(pl.col("descartado_por_inconsistencia"))["doc_id"])
+    assert caem([*docs[:2], docs[3]]) == {"154460"} and caem(docs) == set()
 
 
 def test_e04_aumento_curado_com_conversao_no_meio(tmp_path, monkeypatch):
@@ -2448,7 +2463,7 @@ def test_tesouraria_fre_curada_da_2_25(tmp_path, monkeypatch):
 
 
 def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
-    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 020710, a 021148, a 022799, a 026069 e as lidas em 22/12/2026 só têm ON), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
+    """Total de ações escrito em ata ou proposta: cada documento traz todas as espécies da companhia (a 016101, a 020710, a 021148, a 022799, a 026069 e as lidas em 22/12/2026 só têm ON, e a ata da 024112 de 01/2026 extingue as PN), com sha256, e a quantidade no trecho; entra nos lotes documentais do e02."""
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert "quantidades_curadas" not in v24
     linhas = list(csv.DictReader((ROOT / v25["quantidades_curadas"]).read_text("utf8").splitlines()))
@@ -2456,9 +2471,9 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
     especies = {}
     for r in linhas:
         especies.setdefault((r["company_id"], r["doc_id"]), []).append(r["especie"])
-    assert all(sorted(e) == (["ON"] if c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069", "BR_CVM_015423", "BR_CVM_020702",
+    assert all(sorted(e) == (["ON"] if d == "1466570" or c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069", "BR_CVM_015423", "BR_CVM_020702",
                                        "BR_CVM_006505", "BR_CVM_023310", "BR_CVM_025160", "BR_CVM_007811", "BR_CVM_003050", "BR_CVM_023485",
-                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990", "BR_CVM_020044", "BR_CVM_022020", "BR_CVM_024228", "BR_CVM_020141", "BR_CVM_024058", "BR_CVM_025135", "BR_CVM_025496", "BR_CVM_021130", "BR_CVM_003050", "BR_CVM_004030", "BR_CVM_025690", "BR_CVM_025763", "BR_CVM_019909", "BR_CVM_025836", "BR_CVM_019739", "BR_CVM_022608", "BR_CVM_023825", "BR_CVM_024848", "BR_CVM_026034", "BR_CVM_020346", "BR_CVM_024384", "BR_CVM_023248", "BR_CVM_014176", "BR_CVM_020540", "BR_CVM_020702", "BR_CVM_020907", "BR_CVM_023310", "BR_CVM_024821", "BR_CVM_019445", "BR_CVM_021881", "BR_CVM_016306", "BR_CVM_025011", "BR_CVM_020931", "BR_CVM_026123", "BR_CVM_021040", "BR_CVM_022500") else ["ON", "PN"]) for (c, _), e in especies.items())
+                                       "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990", "BR_CVM_020044", "BR_CVM_022020", "BR_CVM_024228", "BR_CVM_020141", "BR_CVM_024058", "BR_CVM_025135", "BR_CVM_025496", "BR_CVM_021130", "BR_CVM_003050", "BR_CVM_004030", "BR_CVM_025690", "BR_CVM_025763", "BR_CVM_019909", "BR_CVM_025836", "BR_CVM_019739", "BR_CVM_022608", "BR_CVM_023825", "BR_CVM_024848", "BR_CVM_026034", "BR_CVM_020346", "BR_CVM_024384", "BR_CVM_023248", "BR_CVM_014176", "BR_CVM_020540", "BR_CVM_020702", "BR_CVM_020907", "BR_CVM_023310", "BR_CVM_024821", "BR_CVM_019445", "BR_CVM_021881", "BR_CVM_016306", "BR_CVM_025011", "BR_CVM_020931", "BR_CVM_026123", "BR_CVM_021040", "BR_CVM_022500") else ["ON", "PN"]) for (c, d), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
