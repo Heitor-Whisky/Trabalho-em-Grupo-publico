@@ -1742,6 +1742,26 @@ def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     assert (r2["doc_id"], r2["anterior_doc_id"], r2["prova_doc_id"], r2["data_autorizacao_17_1"]) == ("h2", "h1", "h4", D("2020-01-15"))
 
 
+def test_e02_penultimo_documento_nao_compara_o_quadro_17_1(tmp_path, monkeypatch):
+    """Chave D42_UM_SO_ATE_O_QUADRO (024112 02/2026): o documento anterior já é o último até a autorização do quadro; o penúltimo, que por acaso tem o número do
+    quadro, não prova que ele é de antes do grupamento. O quadro que repete o anterior continua reconhecido como velho."""
+    D = date.fromisoformat
+    base = {"versao": 1, "especie": "ON", "ref_base_fre": None, "evento_pos_razao": None, "evento_pos_aprovado_em": None}
+
+    def doc(c, tipo, i, ref, q, au=None):
+        return base | {"company_id": c, "tipo_doc": tipo, "doc_id": i, "data_ref": D(ref), "data_pub": D(ref), "emitidas": q, "data_autorizacao_17_1": D(au) if au else None}
+    emit = pl.DataFrame([doc("G", "ATA", "g1", "2026-01-12", 55082793840936.0), doc("G", "FRE", "g2", "2026-01-26", 693984596507447.0, "2026-01-19"),
+                         doc("G", "FRE", "g3", "2026-02-27", 54730851778811.0, "2026-02-18"),
+                         doc("H", "ITR", "h1", "2025-11-10", 900.0), doc("H", "FRE", "h2", "2026-01-26", 7500.0, "2026-01-19"),
+                         doc("H", "FRE", "h3", "2026-02-27", 7500.0, "2026-02-18")], infer_schema_length=None)
+    ev = pl.DataFrame({"company_id": ["G", "H"], "especie": ["ON"] * 2, "data_ex": [D("2026-02-20")] * 2, "razao": [1 / 75] * 2})
+    for ligada, ref in ((False, "2026-02-18"), (True, "2026-02-27")):
+        pac = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {"D42_UM_SO_ATE_O_QUADRO": ligada})
+        out = {r["doc_id"]: r for r in pac.alinhar_base(emit, ev).iter_rows(named=True)}
+        assert out["g3"]["data_ref_efetiva"] == D(ref)
+        assert (out["h3"]["base_do_documento"], out["h3"]["data_ref_efetiva"]) == ("fre_quadro_17_1_base_anterior_reconciliada", D("2026-02-18"))
+
+
 def test_e02_quadro_17_1_aprovado_antes_do_fluxo(tmp_path, monkeypatch):
     """Cartão de 20/12/2026 ("Não subtrair"): FRE cujo quadro 17.1, aprovado antes de um aumento registrado até a entrega, repete a quantidade do documento
     anterior vale na véspera do aumento (o motor não desconta na projeção para trás um aumento que o quadro não inclui). Com a chave desligada, nada muda."""
