@@ -2,7 +2,7 @@
 
 As 16 linhas mensais da FF3 2.25 que ainda usavam a quantidade antiga ([medição](../quantidade_linha_do_tempo_20261224/LEIA_ME.md)) tiveram o ato lido. Os documentos foram baixados do RAD no computador do pesquisador. **Onze linhas se corrigem e cinco ficam como estão.** Nenhuma é de formação.
 
-`valores_esperados.csv` traz, para cada uma das 16, a quantidade e o valor antes (rodada final no commit d91bc286) e depois, e o motivo. **A rodada ainda não foi feita:** o `depois` é a conta, e a prova é a rodada no computador. O valor documental é o de antes vezes a razão das quantidades; na 012653 ele fica vazio, porque depende do preço das duas espécies, e na 020257 a linha não o tem nem antes.
+`valores_esperados.csv` traz, para cada uma das 16, a quantidade e o valor antes (rodada final no commit d91bc286) e depois, e o motivo. **A rodada definitiva (commit e8307ebf) deu as 16 linhas como esperado;** o `depois` é a conta feita antes dela. O valor documental é o de antes vezes a razão das quantidades; na 012653 ele fica vazio, porque depende do preço das duas espécies (a rodada deu R$ 20,26 bilhões), e na 020257 a linha não o tem nem antes.
 
 ## A regra, igual para todas
 
