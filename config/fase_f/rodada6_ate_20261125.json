@@ -1,0 +1,26 @@
+{
+ "descricao": "Plano B da coleta de janeiro: sem licença da B3 ou do Yahoo até 05/01/2027, a Base 4.0 fecha com o mercado até 25/11/2026 (Heitor, 24/12/2026). O que está aqui troca o campo de mesmo nome de f4_base em rodada6.json; null tira o campo. Conferir com: python scripts/conferir_fase_f.py --variante config/fase_f/rodada6_ate_20261125.json",
+ "f4_base": {
+  "cadeia": "config/cadeia_base/rodada6_base_ate_20261125.json",
+  "mercado": null,
+  "series": "config/fase_f/series_canonicas.json",
+  "campos_que_mudam": {
+   "recibos": "data/audits/rodada6_base_ate_20261125",
+   "base_nova": "data/live/bases/viva_20261125_rodada6",
+   "rotulos_da_trava": {
+    "a": "viva_20261125_rodada5",
+    "b": "viva_20261125_rodada6"
+   },
+   "mercado_estendido": null,
+   "retornos_novos": {
+    "registro": "versionado/live/deslistagem/registro_deslistagem.csv",
+    "series_b3": [
+     "C:/motor_execucoes/series_b3_ate_20261125/series_b3.parquet"
+    ],
+    "declaracao": "config/cadeia_base/rodada6_retornos_declaracao.json",
+    "parcelas": "versionado/live/parcelas_b3/parcelas_iguais.csv",
+    "direitos": "versionado/live/direitos_subscricao/direitos_subscricao.csv"
+   }
+  }
+ }
+}

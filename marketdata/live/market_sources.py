@@ -1,7 +1,11 @@
 """Dated vintages of the market sources, for the splice of marketdata/live/market.py:
 
-    python -m marketdata fontes b3
-    python -m marketdata fontes yahoo [--fim AAAA-MM-DD]
+    python -m marketdata fontes cotahist --zips <folder>             (the ZIPs a person downloaded in the browser: no request is made)
+    python -m marketdata fontes b3 --licenca <document>
+    python -m marketdata fontes yahoo --licenca <document> [--fim AAAA-MM-DD] [--aceitar-faltas]
+
+b3 and yahoo are automated collections, which the pages of both forbid without a licence (read on 24/12/2026: the B3 page of historical quotes; section
+2(d) of the Yahoo terms). The researcher decided on 24/12/2026 to ask for one: the command names the document that grants it, and the manifest keeps it.
 
 b3: the COTAHIST of the year (data/research/cotahist_b3_<date>: the ZIP, its spot-market parquet in the format of
 cotahist_vista_v11_20261004 and a manifest) and the B3 events of every issuer code of the reference series of the formation, plus every
@@ -16,14 +20,16 @@ precos_yahoo_v12_20261017). The end is the last session of the newest COTAHIST v
 enter the vintage.
 
 A vintage never overwrites another: an existing folder is refused. Each is written to <name>.parcial and renamed when complete; an
-interrupted collection resumes from the partial folder, because saved responses and captures are reused.
+interrupted collection resumes from the partial folder, because saved responses and captures are reused. ``fontes b3`` run again on the same day keeps
+the COTAHIST vintage already there and resumes the events. A Yahoo collection with a symbol the provider refused, or without the last session of a share
+that traded in it, stays partial and stops with the list: the next run asks only for those again.
 """
 import io
 import json
 import os
 import shutil
 import zipfile
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Optional
 
@@ -210,6 +216,7 @@ def _write_json(path: Path, body: dict) -> None:
     path.write_text(json.dumps(body, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf8")
 
 
+FINAL_STATUSES = ("observed", "no_records_returned", "no_price_history_returned", "provider_symbol_not_found")  # answers of the provider; any other is a request that failed
 YEAR_END = (12, 27)  # a year whose last session is before this day is not whole (the last one of 2010 to 2025 falls on the 28th or later)
 
 
@@ -230,9 +237,31 @@ def years_to_complete(root: Path, year: int) -> list:
     return sorted({*partial, *range(max(old) + 1, year)})
 
 
+class LocalZips:
+    """In the place of the downloader: the COTAHIST_A<year>.ZIP files a person saved in ``folder``. They are copied, never moved."""
+
+    def __init__(self, folder: Path):
+        self.folder = Path(folder)
+
+    def download_file(self, url, destination, **kwargs):
+        from types import SimpleNamespace
+
+        from marketdata.utils.files import verify_zip_file
+
+        name = Path(destination).name
+        found = [p for p in self.folder.iterdir() if p.name.upper() == name.upper()] if self.folder.is_dir() else []
+        if not found:
+            return SimpleNamespace(success=False, error_message=f"não está em {self.folder}")
+        if not verify_zip_file(found[0]):
+            return SimpleNamespace(success=False, error_message=f"{found[0]} não é um ZIP inteiro: baixe de novo")
+        shutil.copyfile(found[0], destination)
+        return SimpleNamespace(success=True, error_message=None)
+
+
 def renew_cotahist(root: Optional[Path] = None, today: Optional[date] = None, year: Optional[int] = None, downloader=None) -> dict:
     """The COTAHIST ZIP of ``year`` (default: this year) and its spot-market parquet, in data/research/cotahist_b3_<today>, with the earlier years the
-    old folder lacks (``years_to_complete``) under ``anos_anteriores`` of the manifest."""
+    old folder lacks (``years_to_complete``) under ``anos_anteriores`` of the manifest. An earlier year that does not reach its end (``YEAR_END``), or a
+    file with sessions of another year, stops the vintage."""
     from marketdata.config import load_config
     from marketdata.sources.base import BaseDownloader
 
@@ -252,7 +281,11 @@ def renew_cotahist(root: Optional[Path] = None, today: Optional[date] = None, ye
             shutil.rmtree(partial)
             raise RuntimeError(f"COTAHIST_A{y}: {result.error_message}")
         parsed = market.parse_cotahist_vista(archive, partial / "vista" / f"COTAHIST_VISTA_{y}.parquet")
-        return {"url": url, "baixado_em": today.isoformat(), "ano": y, "arquivo": archive.name, "sha256": parsed["source_sha256"],
+        first, last = str(parsed["first"])[:10], str(parsed["last"])[:10]
+        if first[:4] != str(y) or last[:4] != str(y) or (y < year and date.fromisoformat(last) < date(y, *YEAR_END)):
+            shutil.rmtree(partial)
+            raise ValueError(f"COTAHIST_A{y} vai de {first} a {last}: não é o ano {y} inteiro; baixe de novo")
+        return {"url": url, "origem": "baixado à mão" if isinstance(downloader, LocalZips) else "coleta", "baixado_em": today.isoformat(), "ano": y, "arquivo": archive.name, "sha256": parsed["source_sha256"],
                 "vista": {"arquivo": f"vista/COTAHIST_VISTA_{y}.parquet", "sha256": parsed["target_sha256"], "linhas": parsed["rows"],
                           "primeiro_pregao": parsed["first"], "ultimo_pregao": parsed["last"],
                           "linhas_de_outro_mercado_com_tamanho_errado": parsed["other_market_lines_of_wrong_length"]}}
@@ -283,6 +316,18 @@ def vintage_vista(root: Path, vintage: Optional[Path] = None) -> list:
     return sorted(old, key=_year_of) + [own[y] for y in sorted(own)]
 
 
+def without_last_month(folder: Path, today: date) -> Optional[str]:
+    """The month before ``today``, as text, when the collected cash events have no com date in it, else None. The B3 query lists an event only after its month
+    closes: the collection of 26/11/2026 has every ex day of October (21 of 21) and 1 of 35 of November, and the one of 02/10/2026 already had September.
+    A share with a dividend not listed yet has a break in its series (``unrecorded_cash_event``) and no return in the window."""
+    path = folder / "eventos_dinheiro.parquet"
+    if not path.exists():
+        return None
+    events = pl.read_parquet(path)
+    month = f"{(today.replace(day=1) - timedelta(days=1)):%m/%Y}"
+    return None if events.height and events["lastDatePriorEx"].cast(pl.String).str.ends_with(month).any() else month
+
+
 def renew_events(root: Optional[Path] = None, today: Optional[date] = None, config: Path = FORMATION, safra: Optional[Path] = None, **client_args) -> dict:
     """The B3 events of every issuer code of the formation's reference series and of every code traded in the spot market after the series end
     that the FCA maps to exactly one company (codes_after_series; the CVM vintage ``safra``, default the newest), in data/research/eventos_b3_<today>.
@@ -293,7 +338,8 @@ def renew_events(root: Optional[Path] = None, today: Optional[date] = None, conf
 
     root, today = Path(root or project_root()), today or date.today()
     target = root / RESEARCH / f"eventos_b3_{today:%Y%m%d}"
-    series = [pl.read_parquet(p, columns=["company_id", "date", "source_ticker", "provider_symbol"])
+    # a configuração da v17 está em versionado/, e as séries que o git não guarda ficaram em data/, no mesmo caminho
+    series = [pl.read_parquet(localizar(p, root), columns=["company_id", "date", "source_ticker", "provider_symbol"])
               for p in formation_inputs(root, config)["signal_reference_series"]]
     company_of, shared = issuer_codes(series)
     vista = vintage_vista(root)
@@ -316,6 +362,11 @@ def renew_events(root: Optional[Path] = None, today: Optional[date] = None, conf
         if {"code", "code_cvm", "same_cvm"} <= set(issuers.columns):
             other_cvm = sorted(issuers.filter(pl.col("code").is_in(sorted(later)) & pl.col("code_cvm").is_not_null()
                                               & ~pl.col("same_cvm").fill_null(False))["code"].to_list())
+    missing = without_last_month(partial, today)
+    if missing:  # a pasta sai do caminho: retomada, ela devolveria as mesmas respostas
+        aside = next(f for f in (target.with_name(f"{target.name}.sem_o_mes_{n}") for n in range(1, 1000)) if not f.exists())
+        _promote(partial, aside)
+        raise RuntimeError(f"a B3 ainda não lista os proventos de {missing} (guardado em {aside}): colete os eventos de novo mais tarde, antes de montar as séries")
     _promote(partial, target)
     return {"safra": str(target), "codigos": len(queried), "codigos_das_series": len(company_of), "codigos_compartilhados": [s["code"] for s in shared],
             "codigos_acrescentados": sorted(later), "codigos_sem_companhia": [r["code"] for r in left_out],
@@ -326,9 +377,12 @@ def renew_events(root: Optional[Path] = None, today: Optional[date] = None, conf
 
 def renew_b3(root: Optional[Path] = None, today: Optional[date] = None, **client_args) -> dict:
     """COTAHIST, then events. The FCA and the registry the events need are checked first, so a missing one stops before the COTAHIST vintage is
-    written: a COTAHIST vintage of the day would make a second try on the same day stop with 'a safra já existe'."""
-    cvm_mapping_sources(Path(root or project_root()))
-    return {"cotahist": renew_cotahist(root, today), "eventos": renew_events(root, today, **client_args)}
+    written. A second try on the same day keeps the COTAHIST vintage of the day (downloaded, or built from the ZIPs of a person) and goes on to the events."""
+    root, today = Path(root or project_root()), today or date.today()
+    cvm_mapping_sources(root)
+    done = root / RESEARCH / f"cotahist_b3_{today:%Y%m%d}"
+    cotahist = json.loads((done / "manifest.json").read_text(encoding="utf8")) | {"safra": str(done), "ja_existia": True} if done.exists() else renew_cotahist(root, today)
+    return {"cotahist": cotahist, "eventos": renew_events(root, today, **client_args)}
 
 
 def yahoo_request(root: Path, sources_csv: Path, end: date):
@@ -345,19 +399,45 @@ def yahoo_request(root: Path, sources_csv: Path, end: date):
                              bindings={s: q["binding"] for s, q in queries.items() if q["binding"]})
 
 
-def renew_yahoo(root: Optional[Path] = None, today: Optional[date] = None, end: Optional[date] = None, config: Path = FORMATION, source=None) -> dict:
-    """The daily charts of the formation's Yahoo symbols, in data/research/precos_yahoo_<today>."""
+def without_last_session(prices: pl.DataFrame, observed, traded: Optional[set], end: date) -> list:
+    """The observed symbols without a close on ``end``: the shares whose ticker traded that day in the spot market (``traded``) and the indices (^).
+    A share that did not trade has no bar to miss. Without ``traded`` only the indices are checked."""
+    closed = set(prices.filter((pl.col("date") == end) & pl.col("close").is_not_null() & pl.col("adjusted_close").is_not_null())["provider_symbol"]) if prices.height else set()
+    return sorted(s for s in observed if s not in closed and (s.startswith("^") or (traded is not None and s.removesuffix(".SA") in traded)))
+
+
+def _traded_on(root: Path, day: date) -> Optional[set]:
+    """Tickers of the spot market on ``day`` in the newest COTAHIST vintage, or None when it does not reach ``day``."""
+    try:
+        paths = vintage_vista(root)
+    except FileNotFoundError:
+        return None
+    found = pl.scan_parquet([str(p) for p in paths]).filter((pl.col("date").cast(pl.String).str.slice(0, 10) == day.isoformat()) & (pl.col("market_type_code") == "010")).select("ticker").collect()
+    return set(found["ticker"]) or None
+
+
+def renew_yahoo(root: Optional[Path] = None, today: Optional[date] = None, end: Optional[date] = None, config: Path = FORMATION, source=None,
+                accept_missing: bool = False) -> dict:
+    """The daily charts of the formation's Yahoo symbols, in data/research/precos_yahoo_<today>. A request that failed (a status outside
+    ``FINAL_STATUSES``) or a missing last session (``without_last_session``) leaves the vintage in <name>.parcial and stops; running again asks for those
+    symbols only. ``accept_missing`` publishes it with the list in the manifest."""
     root, today = Path(root or project_root()), today or date.today()
     if end is None:
-        end = date.fromisoformat(json.loads((latest_cotahist(root) / "manifest.json").read_text(encoding="utf8"))["vista"]["ultimo_pregao"])
+        end = date.fromisoformat(json.loads(localizar(latest_cotahist(root) / "manifest.json", root).read_text(encoding="utf8"))["vista"]["ultimo_pregao"])
     if end >= today:
         raise ValueError(f"o fim ({end}) tem de ser um pregão encerrado, antes de {today}")
     target = root / RESEARCH / f"precos_yahoo_{today:%Y%m%d}"
-    request = yahoo_request(root, formation_inputs(root, config)["sources"], end)
+    request = yahoo_request(root, localizar(formation_inputs(root, config)["sources"], root), end)
     partial = _partial(target, resume=True)
     if source is None:
         from marketdata.sources.yahoo import YahooSource
         source = YahooSource(partial / "workspace" / "yahoo")
+    retry = partial / "a_refazer.json"
+    if retry.exists():  # capturas aceitas pelo provedor, mas sem o último pregão: a guardada não serve
+        again = [s for s in json.loads(retry.read_text(encoding="utf8")) if s in request.identifiers]
+        if again:
+            source.fetch(request.model_copy(update={"identifiers": again, "bindings": {s: b for s, b in request.bindings.items() if s in again}}), refresh=True)
+        retry.unlink()
     tables, meta = source.fetch(request)
     prices = tables["prices"]
     prices = (prices.select(market.YAHOO_COLUMNS).with_columns(pl.col("volume").cast(pl.Int64)).sort("provider_symbol", "date")
@@ -368,13 +448,21 @@ def renew_yahoo(root: Optional[Path] = None, today: Optional[date] = None, end: 
     found = {r["provider_symbol"] for r in rows}
     rows += [{"provider_symbol": c["provider_symbol"], "status": c["status"], "snapshot": None, "chart_sha256": None, "obtained_at": None}
              for c in tables["coverage"].to_dicts() if c["provider_symbol"] not in found]
+    failed = sorted(r["provider_symbol"] for r in rows if r["status"] not in FINAL_STATUSES and not r["status"].startswith("observed"))
+    traded = _traded_on(root, end)
+    short = without_last_session(prices, [r["provider_symbol"] for r in rows if r["status"] == "observed"], traded, end)
+    if (failed or short) and not accept_missing:
+        _write_json(retry, short)
+        raise RuntimeError(f"coleta do Yahoo incompleta, guardada em {partial}: {len(failed)} pedidos falharam {failed[:10]} e {len(short)} símbolos vieram sem o "
+                           f"pregão de {end} {short[:10]}. Rode de novo para pedir só esses, ou use --aceitar-faltas para publicar com a lista no manifesto")
     fontes = pl.DataFrame(rows, schema={c: pl.String for c in ["provider_symbol", "status", "snapshot", "chart_sha256", "obtained_at"]}).sort("provider_symbol")
     prices.write_parquet(partial / "precos.parquet", compression="zstd")
     fontes.write_csv(partial / "fontes.csv")
     tables["coverage"].select(pl.all().cast(pl.String)).write_csv(partial / "cobertura.csv")
     manifest = {"baixado_em": today.isoformat(), "configuracao": Path(config).as_posix(), "inicio": str(request.start), "fim": str(end),
                 "simbolos": len(request.identifiers), "por_situacao": fontes.group_by("status").len().sort("status").to_dicts(),
-                "linhas": prices.height, "sha256": {n: compute_file_sha256(partial / n) for n in ("precos.parquet", "fontes.csv", "cobertura.csv")}}
+                "linhas": prices.height, "pedidos_que_falharam": failed, "sem_o_ultimo_pregao": short, "ultimo_pregao_conferido_na_cotahist": traded is not None,
+                "sha256": {n: compute_file_sha256(partial / n) for n in ("precos.parquet", "fontes.csv", "cobertura.csv")}}
     _write_json(partial / "manifest.json", manifest)
     _promote(partial, target)
     return manifest | {"safra": str(target)}
