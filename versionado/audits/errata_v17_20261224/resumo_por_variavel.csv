@@ -3,8 +3,9 @@ base,beta_capm,933,98,0,933,0,0,0.0932,na unidade da variável
 base,debt_assets_pct,903,55,4,897,0,2,4.0564,na unidade da variável
 base,mom_12_1,658,176,0,658,0,0,0.0207,na unidade da variável
 base,cash,526,46,0,526,0,0,516.2217,% do valor da v17
-base,market_value,264,97,34,21,0,209,23.0173,% do valor da v17
+base,market_value,374,121,144,21,0,209,23.0173,% do valor da v17
 base,return_future_pct,243,132,2,213,2,26,1.1236,na unidade da variável
+base,reference_date,12,11,12,0,0,0,,% do valor da v17
 base,cfo_ttm,5,5,0,1,4,0,25.2951,% do valor da v17
 base,asset_turnover,2,2,0,2,0,0,103.6246,% do valor da v17
 base,cfo_assets_pct,2,2,0,2,0,0,24.7687,na unidade da variável

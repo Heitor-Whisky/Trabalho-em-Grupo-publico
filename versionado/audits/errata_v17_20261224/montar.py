@@ -194,6 +194,23 @@ for r in base3[base3["variavel"] == "market_value"].itertuples():
     na_base(r.company_id, r.formation_date, "market_value", r.valor_v17, r.valor_base3, situacao=MEDIDO, natureza="faltava",
             unidade="R$", causa="A v17 não tinha a quantidade de ações entregue até a data; a Base 3.0 tem.", fonte=F3)
 
+# Casos lidos na auditoria da Base 4.0: a quantidade de ações é antiga, e o valor certo sai da FF3 2.25 definitiva.
+F_AUD = "versionado/audits/auditoria_base40_20261224/leituras_rodada5.csv"
+leituras = pd.read_csv(RAIZ / F_AUD)
+leituras = leituras[leituras["na_4_0"] == "some"]
+QUANTIDADE = ["quantidade_fre", "quantidade_fre_de_outra_data", "valor_de_mercado"]
+mercado_mudou = set(zip(*[base3.loc[base3["variavel"] == "market_value", c] for c in ("company_id", "formation_date")]))
+listados = {(x["company_id"], x["data_formacao"]) for x in linhas}
+for r in leituras[leituras["conferencia"].isin(QUANTIDADE)].drop_duplicates(["company_id", "signal_date"]).itertuples():
+    chave = (r.company_id, r.signal_date)
+    if chave in listados:
+        continue
+    if chave in mercado_mudou:
+        raise SystemExit(f"auditoria: {chave} mudou entre a v17 e a Base 3.0; a leitura não vale para a v17")
+    na_base(*chave, "market_value", numero(B.loc[chave, "market_value"]), np.nan, situacao=DEPENDE, natureza="erro", unidade="R$",
+            causa="Quantidade de ações desatualizada. " + r.leitura, fonte=F_AUD + f" ({r.conferencia})",
+            observacao="Lido na Base 3.0, que traz nesta linha o mesmo valor da v17.")
+
 # --- retorno da janela seguinte --------------------------------------------------------------------------------
 retornos: dict[tuple[str, str], dict] = {}
 
@@ -543,6 +560,19 @@ for r in ler(RAIZ / F_DATA).itertuples():
         "valor_certo": v17, "situacao": PROVADO, "natureza": "data",
         "causa": "O valor está certo, mas só ficou conhecido depois da data que o painel informa.", "fonte": F_DATA,
         "tambem_mudam": "", "observacao": f"Conhecido desde {r.known_from}.", "conferido_na_v17": "sim",
+    })
+
+# Formações que usaram um balanço mais velho porque a versão 1 do seguinte não estava nos dados abertos.
+for r in leituras[leituras["conferencia"] == "balanco_mais_novo_ignorado"].itertuples():
+    linha = B.loc[(r.company_id, r.signal_date)]
+    linhas.append({
+        "onde": "base", "company_id": r.company_id, "companhia": NOMES.get(r.company_id, ""), "ticker": texto(linha["ticker"]),
+        "data_formacao": r.signal_date, "data_referencia": linha["referencia"], "variavel": "reference_date", "unidade": "data",
+        "valor_v17": np.nan, "valor_certo": np.nan, "situacao": DEPENDE, "natureza": "data", "causa": texto(r.leitura),
+        "fonte": F_AUD + "; " + A + "rad_versao1_20261208/pc/formacoes_afetadas.csv",
+        "tambem_mudam": "todas as contas do balanço e do resultado da linha",
+        "observacao": f"A v17 usa a demonstração de {linha['referencia']}, e já havia uma mais nova entregue.",
+        "conferido_na_v17": "sim",
     })
 
 lista = pd.DataFrame(linhas, columns=COLUNAS)

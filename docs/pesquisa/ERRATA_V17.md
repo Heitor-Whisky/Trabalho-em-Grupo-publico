@@ -1,8 +1,8 @@
 # Errata da v17, reunida
 
-A v17 é a âncora e não muda. Esta página reúne o que se sabe estar errado nela, com o valor certo e a fonte, até 24/12/2026. A lista completa está em [errata_v17.csv](../../versionado/audits/errata_v17_20261224/errata_v17.csv): 8.579 linhas de 327 companhias. O que a Base 4.0 muda, regra por regra, está em [MUDANCAS.md](base_4_0/MUDANCAS.md).
+A v17 é a âncora e não muda. Esta página reúne o que se sabe estar errado nela, com o valor certo e a fonte, até 24/12/2026. A lista completa está em [errata_v17.csv](../../versionado/audits/errata_v17_20261224/errata_v17.csv): 8.701 linhas de 328 companhias. O que a Base 4.0 muda, regra por regra, está em [MUDANCAS.md](base_4_0/MUDANCAS.md).
 
-**Na base didática, que alimenta as regressões, são 3.996 valores de 11.768 formações.** O valor da v17 foi conferido, em todos eles, contra o arquivo entregue.
+**Na base didática, que alimenta as regressões, são 4.118 linhas, numa base de 11.768 formações.** O valor da v17 foi conferido, em todos eles, contra o arquivo entregue.
 
 ## Tamanho por variável na base didática
 
@@ -12,12 +12,13 @@ A v17 é a âncora e não muda. Esta página reúne o que se sabe estar errado n
 | Dívida sobre ativo | 903 | 55 | 4,1 pontos, quase sempre para cima | 2 provados, 897 medidos, 4 dependem da rodada nova (MRV) |
 | Momento de 12 meses | 658 | 176 | 2,1 pontos | Medido; 149 não existiam na v17 |
 | Caixa | 526 | 46 | R$ 83 milhões; o certo costuma ser seis vezes o da v17 | Medido, com a nota explicativa lida |
-| Valor de mercado | 264 | 97 | 23% | 209 provados, 21 medidos, 34 dependem da rodada nova; 27 não existiam na v17 |
+| Valor de mercado | 374 | 121 | 23% nas que têm valor certo | 209 provados, 21 medidos, 144 dependem da FF3 2.25 definitiva (110 vêm da auditoria da Base 4.0); 27 não existiam na v17 |
 | Retorno da janela seguinte | 243 | 132 | 1,1 ponto; 135 passam de 1 ponto | 26 provados, 213 medidos, 2 ficam sem valor, 2 dependem da rodada nova (Valid 09/2016 e Altona 03/2025) |
 | Lucro de 12 meses | 210 | 75 | 6% | 193 medidos, 17 ficam sem valor |
 | Receita de 12 meses | 126 | 61 | 10% | 22 provados, 35 medidos, 69 ficam sem valor |
 | Caixa das operações de 12 meses | 41 | 23 | 7% | 10 medidos, 31 ficam sem valor |
 | Ativo médio e razões que dependem dele | 83 | 15 | 3% a 9% no ativo médio | 34 ficam sem valor em duas razões e 17 no ativo médio; os outros são medidos |
+| Demonstração mais velha que a já entregue | 12 | 11 | um trimestre ou mais | Depende da rodada nova: mudam todas as contas da linha |
 | Outros (Smart Fit 03/2023, Blue Tech 09/2020 e razões soltas) | 9 | | | Um provado, os demais medidos |
 
 O arquivo [resumo_por_variavel.csv](../../versionado/audits/errata_v17_20261224/resumo_por_variavel.csv) traz a mesma conta para cada coluna do painel.
