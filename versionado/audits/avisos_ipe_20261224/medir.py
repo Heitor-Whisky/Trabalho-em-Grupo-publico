@@ -31,17 +31,22 @@ def last_close(quotes, ticker, ex, until):
     return bars["close_per_unit"][-1], bars["date"][-1]
 
 
-def decide(measured, difference, theoretical, other_break):
+def decide(measured, difference, theoretical, other_break, floor=False):
     """A decisão da regra E10. ``measured``: todo direito da janela tem preço utilizável (``usable``); ``theoretical``: o Yahoo baixou os preços de antes do
-    dia ex por um fator teórico."""
+    dia ex por um fator teórico; ``floor``: um direito no preço mínimo com um tique acima de 1 ponto. A v17 suspendeu as 35 janelas assim, também as 22 em que o Yahoo
+    não ajustou (``correcoes_retorno_v17.parquet``; a coluna ``decisao`` do E10 ainda diz manter)."""
     if measured and not other_break:
         return "corrigir" if abs(difference) > MATERIAL else "manter"
-    return "suspender" if theoretical else "manter com alerta"
+    return "suspender" if theoretical or floor else "manter com alerta"
+
+
+def at_floor(ratio, price, band):
+    return bool(ratio and price) and price <= TICK and band > FLOOR_BAND
 
 
 def usable(ratio, price, band):
     """O direito no preço mínimo só mede alguma coisa se um tique dele vale até 1 ponto do retorno: é a condição das 35 linhas ``direito_no_piso`` do E10."""
-    return bool(ratio and price) and not (price <= TICK and band > FLOOR_BAND)
+    return bool(ratio and price) and not at_floor(ratio, price, band)
 
 
 def rights(series, quotes):
@@ -59,7 +64,7 @@ def rights(series, quotes):
             price, seen = (last_close(quotes, r["direito"], r["dia_ex"], w["exit_date"]) if r["direito"] and ratio else None) or (None, None)
             bands.append(100 * ratio * TICK / before)
             value += 100 * until_ex * ratio * (price or 0) / before
-            found.append((price, seen, usable(ratio, price, bands[-1])))
+            found.append((price, seen, usable(ratio, price, bands[-1]), at_floor(ratio, price, bands[-1])))
         ex_days = [r["dia_ex"] for r in given] or [w["dia_ex"]]
         broken = days.filter(pl.col("break_reason").is_not_null() & ~pl.col("date").cast(pl.String).is_in(ex_days))["date"].to_list()
         # o bônus da VIVR3 (08/02/2024) valia um tique: não conta como outra quebra
@@ -72,7 +77,7 @@ def rights(series, quotes):
                      "preco_do_direito": joined(f[0] for f in found), "preco_em": joined(f[1] for f in found), "v17_pct": yahoo, "sem_o_direito_pct": round(alone, 4),
                      "com_o_direito_pct": value and round(value, 4), "diferenca": value and round(value - yahoo, 4),
                      "banda_um_tique": round(sum(bands), 4) if any(bands) else None, "outra_quebra": ";".join(map(str, other)),
-                     "decisao": decide(bool(found) and all(f[2] for f in found), (value or 0) - yahoo, abs(alone - yahoo) > .05, other)})
+                     "decisao": decide(bool(found) and all(f[2] for f in found), (value or 0) - yahoo, abs(alone - yahoo) > .05, other, any(f[3] for f in found))})
     return pl.DataFrame(rows, infer_schema_length=None).sort("formation_date", "ticker")
 
 

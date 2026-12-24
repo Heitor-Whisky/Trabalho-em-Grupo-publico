@@ -29,6 +29,7 @@ import polars as pl
 from marketdata.cadeia_base import capitalizacao, retornos
 from marketdata.cadeia_base.comum import (FORMATION_FILES, KEY, LAYER_OUTPUTS, PANEL_TABLE, absolute, approved, assert_writable, guard_published, identity, key,
                                           lookup, modules, read_json, rel, sha, write_json)
+from marketdata.services.return_rules import RIGHTS_KINDS
 
 IDENTITY = ("comum", "config", "capitalizacao", "mercado", "retornos", "sinais")
 BASE_IDENTITY = (*IDENTITY, "decisoes", "mapa_colunas")
@@ -175,24 +176,26 @@ def whole_momentum(panel: pl.DataFrame, series: pl.DataFrame) -> pl.DataFrame:
 
 def _series_over_windows(panel: pl.DataFrame, series: pl.DataFrame) -> pl.DataFrame:
     """As janelas corrigidas por documento, ou suspensas, em que a série da B3 é completa entre a entrada e a saída: provider_symbol, _a, _b, _r (o retorno da
-    janela, vazio na suspensa) e _s (o da série)."""
+    janela, vazio na suspensa), _s (o da série) e _lida (o documento foi lido: a janela está na tabela dos direitos de subscrição)."""
     w = panel.filter(pl.col("return_correction_type_3m").is_not_null() & (pl.col("return_correction_type_3m") != "b3_series")).select(
-        "provider_symbol", pl.col("provider_symbol").str.replace(r"\.SA$", ".B3").alias("_b3"), pl.col("entry_3m").cast(pl.Date).alias("_a"), pl.col("exit_3m").cast(pl.Date).alias("_b"),
+        "provider_symbol", pl.col("return_correction_evidence_3m").fill_null("").str.starts_with(RIGHTS_KINDS["direito"]).alias("_lida"), pl.col("provider_symbol").str.replace(r"\.SA$", ".B3").alias("_b3"), pl.col("entry_3m").cast(pl.Date).alias("_a"), pl.col("exit_3m").cast(pl.Date).alias("_b"),
         pl.col("return_yahoo_adj_3m").alias("_r"))
     for end in ("_a", "_b"):
         w = w.join(series.select(pl.col("provider_symbol").alias("_b3"), pl.col("date").cast(pl.Date).alias(end), pl.col("adjusted_close").alias("_p" + end),
                                  pl.col("adjustment_segment").alias("_s" + end)), on=["_b3", end], how="inner")
-    return w.filter(pl.col("_s_a") == pl.col("_s_b")).select("provider_symbol", "_a", "_b", "_r", (pl.col("_p_b") / pl.col("_p_a") - 1).alias("_s"))
+    return w.filter(pl.col("_s_a") == pl.col("_s_b")).select("provider_symbol", "_a", "_b", "_r", (pl.col("_p_b") / pl.col("_p_a") - 1).alias("_s"), "_lida")
 
 
 def contradicted(panel: pl.DataFrame, series: pl.DataFrame) -> pl.DataFrame:
-    """As janelas corrigidas por documento em que a série completa dá outro retorno (mais de 1%): provider_symbol, _a, _b, _r e _s."""
-    return _series_over_windows(panel, series).filter(((1 + pl.col("_s")) / (1 + pl.col("_r"))).log().abs() > CONTRADICTION)
+    """As janelas corrigidas por documento em que a série completa dá outro retorno (mais de 1%), e as suspensas, em que o documento diz que falta um evento
+    sem valor medido: provider_symbol, _a, _b, _r, _s e _lida."""
+    return _series_over_windows(panel, series).filter(pl.col("_r").is_null() | (((1 + pl.col("_s")) / (1 + pl.col("_r"))).log().abs() > CONTRADICTION))
 
 
 def suspended(panel: pl.DataFrame, series: pl.DataFrame) -> pl.DataFrame:
-    """As janelas suspensas em que a série é completa: a suspensão diz que falta um evento, e a série completa diz que não. O caso tem de ser lido."""
-    return _series_over_windows(panel, series).filter(pl.col("_r").is_null())
+    """As janelas suspensas em que a série é completa: a suspensão diz que falta um evento, e a série completa diz que não. O caso tem de ser lido.
+    Fica de fora a janela da tabela dos direitos (``return_rules.rights_corrections``), que entra nela com o documento: a B3 não marcou o dia ex."""
+    return _series_over_windows(panel, series).filter(pl.col("_r").is_null() & ~pl.col("_lida"))
 
 
 def momentum_check(panel: pl.DataFrame, series: pl.DataFrame) -> dict:

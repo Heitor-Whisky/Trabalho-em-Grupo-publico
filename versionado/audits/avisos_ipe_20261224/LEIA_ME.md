@@ -32,7 +32,7 @@ Seis janelas da base da v17 passam por um destes dias (`janelas.csv`). Com a raz
 
 Quem tem a ação na véspera do dia ex recebe o direito de comprar ações novas a preço fixo e pode vender esse direito na bolsa. O retorno certo soma o que o direito valia. A v17 fez essa conta em 295 janelas (regra E10), e 26 ficaram de fora ([lista](../proventos_fras_le_20261224/direitos_fora_do_e10.csv)) por falta da relação de direitos por ação. `direitos.csv` traz a relação lida em 24 delas. Faltam a PDGR3 06/2012, sem documento, e a HYPE3 09/2012, em que o direito era a uma ação de outra companhia e não tem valor por ação.
 
-A regra é a do E10, sem mudança: soma-se à saída a relação vezes o último preço do direito na B3 até a saída, e a janela muda se a diferença passa de 1 ponto. Direito sem preço não mede nada. O que está no preço mínimo da bolsa (R$ 0,01) só não mede quando um tique dele vale mais de 1 ponto do retorno, como nas 35 linhas `direito_no_piso` do E10. Sem medida, a janela é suspensa se o Yahoo aplicou um fator teórico, e fica com alerta se ele não ajustou.
+A regra é a do E10, sem mudança: soma-se à saída a relação vezes o último preço do direito na B3 até a saída, e a janela muda se a diferença passa de 1 ponto. Direito sem preço não mede nada. O que está no preço mínimo da bolsa (R$ 0,01) só não mede quando um tique dele vale mais de 1 ponto do retorno, como nas 35 linhas `direito_no_piso` do E10. Uma janela com um direito assim é suspensa, como a v17 fez nas 35, também nas 22 em que o Yahoo não ajustou (`correcoes_retorno_v17.parquet`; a coluna `decisao` do E10 ainda diz `manter`). Sem preço nenhum, ela é suspensa se o Yahoo aplicou um fator teórico, e fica com alerta se ele não ajustou.
 
 | Janela | v17 | Com o direito | Decisão |
 |---|---:|---:|---|
@@ -45,10 +45,12 @@ A regra é a do E10, sem mudança: soma-se à saída a relação vezes o último
 | JALL3 06/2023 | 20,27% | 21,35% | corrigir |
 | PDGR3 03/2015 | −31,36% | direito no preço mínimo | suspender |
 | REDE3 12/2019 | 17,13% | direito sem negócio | suspender |
+| PDGR3 06/2022 | −22,22% | direito no preço mínimo | suspender |
+| PDGR3 09/2023 | −89,38% | direito no preço mínimo | suspender |
 
-Das outras 17, doze ficam como estão (diferença de até 0,9 ponto) e cinco ficam com alerta (`direitos_janelas.csv`).
+Das outras 15, doze ficam como estão (diferença de até 0,9 ponto) e três ficam com alerta (`direitos_janelas.csv`).
 
-**Entrada na base nova.** A cadeia só aplicava a deslistagem e a série completa da B3, e estas janelas têm a série parada no dia do direito. As nove entram pela [tabela dos direitos](../../live/direitos_subscricao/LEIA_ME.md), no campo `direitos` de `retornos_novos`. `conferir_regra.py` confere que a regra da cadeia dá os retornos medidos aqui.
+**Entrada na base nova.** A cadeia só aplicava a deslistagem e a série completa da B3, e estas janelas têm a série parada no dia do direito. As onze entram pela [tabela dos direitos](../../live/direitos_subscricao/LEIA_ME.md), no campo `direitos` de `retornos_novos`. `conferir_regra.py` confere que a regra da cadeia dá os retornos medidos aqui.
 
 - **IFCM3 12/2025.** A janela tem dois direitos com o mesmo código IFCM1 e ISIN diferente, e a conta soma os dois. O de 16/01/2026 terminou em R$ 0,01 (0,07 ponto) e o de 27/03/2026 em R$ 0,25 (1,02 ponto; fato relevante de 20/03/2026, protocolo 1493327, achado na revisão do PR 188). Com eles o retorno é −23,70%, contra −24,06% da v17: a janela fica como está.
 - **PDGR3.** Dois avisos corrigem a relação do anterior (2018 e 2023): vale o último.
