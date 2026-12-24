@@ -1,0 +1,418 @@
+company_id,ticker,formation_date,reference_date,tipo,escopo,debt_assets_pct,soma_pct,soma,contas
+BR_CVM_002577,CESP6,2012-03-31,2011-12-31,dfp,ind,14.5197,1.5498,282771000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2012-06-30,2012-03-31,itr,ind,13.2969,1.57,284442000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2012-09-30,2012-06-30,itr,ind,13.8898,1.5819,284660000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2012-12-31,2012-09-30,itr,ind,14.6518,1.6896,285118000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2013-03-31,2012-12-31,dfp,ind,14.6111,1.7027,287581000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2013-06-30,2013-03-31,itr,ind,13.9998,1.6561,285837000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2013-09-30,2013-06-30,itr,ind,14.4623,1.6527,287363000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2013-12-31,2013-09-30,itr,ind,11.7085,1.6882,286027000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2014-03-31,2013-12-31,dfp,ind,11.6165,1.896,287708000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2014-06-30,2014-03-31,itr,ind,10.6884,1.8187,291399000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2014-09-30,2014-06-30,itr,ind,10.3526,1.8021,288931000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP3,2014-12-31,2014-09-30,itr,ind,10.5402,1.794,290436000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2015-03-31,2014-12-31,dfp,ind,11.9491,1.9787,290626000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2015-06-30,2015-03-31,itr,ind,6.3435,2.0615,286527000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2015-09-30,2015-06-30,itr,ind,5.9208,2.0522,270463000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2015-12-31,2015-09-30,itr,ind,7.7292,2.027,254537000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2016-03-31,2015-12-31,dfp,ind,7.364,1.9823,237618000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2016-06-30,2016-03-31,itr,ind,6.6218,1.8553,220000000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2016-09-30,2016-06-30,itr,ind,5.5464,1.6555,193780000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2016-12-31,2016-09-30,itr,ind,5.3948,1.1961,138832000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2017-03-31,2016-12-31,dfp,ind,4.9787,0.7283,83151000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_002577,CESP6,2017-06-30,2017-03-31,itr,ind,4.6146,0.2639,30074000.0,2.01.05.02.08 Fundo de Investimentos em Direitos Creditórios - FIDC
+BR_CVM_003077,CEDO4,2020-12-31,2020-09-30,itr,con,33.6087,9.7467,65388000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,2021-03-31,2020-12-31,dfp,con,32.9159,11.5422,79529000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,2021-06-30,2021-03-31,itr,con,30.46,13.7558,99068000.0,2.01.05.02.04 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,2021-09-30,2021-06-30,itr,con,28.1626,17.3276,132871000.0,2.01.05.02.04 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,2021-12-31,2021-09-30,itr,con,27.0548,18.4557,144121000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,2022-03-31,2021-12-31,dfp,con,27.5412,15.8656,131751000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,2023-12-31,2023-09-30,itr,con,29.8819,17.0965,143706000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003077,CEDO4,2024-03-31,2023-12-31,dfp,con,39.5641,11.4611,101109000.0,2.01.05.02.05 Cessão de Recebíveis
+BR_CVM_003980,GGBR3,2016-03-31,2015-12-31,dfp,con,37.7501,1.2173,853252000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2016-06-30,2016-03-31,itr,con,36.4341,1.3786,896147000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2016-09-30,2016-06-30,itr,con,35.5019,1.6,931724000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2016-12-31,2016-09-30,itr,con,35.9346,1.652,969950000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2017-03-31,2016-12-31,dfp,con,37.674,1.8436,1007259000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2017-06-30,2017-03-31,itr,con,36.7846,1.9493,1043992000.0,2.02.02.02.04 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2017-09-30,2017-06-30,itr,con,36.8514,1.9875,1076751000.0,2.02.02.02.04 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2017-12-31,2017-09-30,itr,con,35.5184,2.107,1107741000.0,2.02.02.02.04 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2018-03-31,2017-12-31,dfp,con,32.8211,2.2565,1135077000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2018-06-30,2018-03-31,itr,con,32.7982,2.2751,1159764000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2018-09-30,2018-06-30,itr,con,33.2617,2.173,1183496000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2018-12-31,2018-09-30,itr,con,32.418,1.6375,918933000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2019-03-31,2018-12-31,dfp,con,29.0687,1.8302,938526000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2019-06-30,2019-03-31,itr,con,28.7524,1.8376,958211000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2019-09-30,2019-06-30,itr,con,28.7018,1.9142,978642000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2019-12-31,2019-09-30,itr,con,29.2078,1.8851,999953000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2020-03-31,2019-12-31,dfp,con,29.7203,1.886,1018501000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2020-06-30,2020-03-31,itr,con,33.0254,1.7063,1034859000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2020-09-30,2020-06-30,itr,con,33.5095,1.6781,1050526000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2020-12-31,2020-09-30,itr,con,30.809,1.6774,1063887000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2021-03-31,2020-12-31,dfp,con,27.748,0.068,42893000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2021-06-30,2021-03-31,itr,con,26.1176,1.47,999887000.0,2.01.06.02.05 Obrigações com FIDC | 2.02.02.02.03 Obrigações com FIDC
+BR_CVM_006505,BHIA3,2026-03-31,2025-12-31,dfp,con,18.7229,5.1787,1742000000.0,2.02.02.02.07 FIDC's (cotas seniores)
+BR_CVM_006505,BHIA3,2026-06-30,2026-03-31,itr,con,22.1332,5.8116,1937000000.0,2.02.02.02.07 FIDC´s (cotas seniores)
+BR_CVM_008656,GOAU3,2016-03-31,2015-12-31,dfp,con,39.6904,1.2151,853252000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2016-06-30,2016-03-31,itr,con,38.5659,1.3772,896147000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2016-09-30,2016-06-30,itr,con,37.7639,1.5982,931724000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2016-12-31,2016-09-30,itr,con,38.3713,1.6496,969950000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2017-03-31,2016-12-31,dfp,con,39.0743,1.8394,1007259000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2017-06-30,2017-03-31,itr,con,38.209,1.9476,1043992000.0,2.02.02.02.04 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2017-09-30,2017-06-30,itr,con,38.211,1.9858,1076751000.0,2.02.02.02.04 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2017-12-31,2017-09-30,itr,con,36.8473,2.105,1107741000.0,2.02.02.02.04 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2018-03-31,2017-12-31,dfp,con,34.1939,2.2543,1135077000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2018-06-30,2018-03-31,itr,con,34.0353,2.2727,1159764000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2018-09-30,2018-06-30,itr,con,34.439,2.1709,1183496000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2018-12-31,2018-09-30,itr,con,33.5644,1.6357,918933000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2019-03-31,2018-12-31,dfp,con,30.2965,1.8279,938526000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2019-06-30,2019-03-31,itr,con,29.1983,1.836,958211000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2019-09-30,2019-06-30,itr,con,29.1627,1.9125,978642000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2019-12-31,2019-09-30,itr,con,29.1828,1.8835,999953000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2020-03-31,2019-12-31,dfp,con,29.6952,1.8844,1018501000.0,2.02.02.02.06 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2020-06-30,2020-03-31,itr,con,32.999,1.705,1034859000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2020-09-30,2020-06-30,itr,con,33.4842,1.6769,1050526000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2020-12-31,2020-09-30,itr,con,30.7805,1.6758,1063887000.0,2.02.02.02.03 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2021-03-31,2020-12-31,dfp,con,27.0447,1.5246,987406000.0,2.01.05.02.07 Obrigações com FIDC | 2.02.02.02.06 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2021-06-30,2021-03-31,itr,con,25.5179,1.4362,999887000.0,2.01.05.02.07 Obrigações com FIDC | 2.02.02.02.06 Obrigações com FIDC
+BR_CVM_016101,GFSA3,2012-06-30,2012-03-31,itr,con,41.679,0.7547,70696000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2012-09-30,2012-06-30,itr,con,42.0443,0.7604,69734000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2012-12-31,2012-09-30,itr,con,42.6567,0.65,58667000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2013-03-31,2012-12-31,dfp,con,43.1744,1.9389,175874000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2013-06-30,2013-03-31,itr,con,43.5226,1.5011,128053000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2013-09-30,2013-06-30,itr,con,41.1238,0.9392,79763000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2013-12-31,2013-09-30,itr,con,42.806,0.8474,69486000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2014-03-31,2013-12-31,dfp,con,37.3887,1.0117,82787000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2014-06-30,2014-03-31,itr,con,38.6428,0.7913,60281000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2014-09-30,2014-06-30,itr,con,36.6773,0.6467,47137000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2014-12-31,2014-09-30,itr,con,37.3562,0.4952,37527000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2015-03-31,2014-12-31,dfp,con,35.8948,0.3349,24135000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2015-06-30,2015-03-31,itr,con,35.9693,0.2967,21761000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2015-09-30,2015-06-30,itr,con,34.3978,0.2863,20248000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2015-12-31,2015-09-30,itr,con,35.1965,0.2568,18127000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2016-03-31,2015-12-31,dfp,con,31.8149,0.3473,23482000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2016-06-30,2016-03-31,itr,con,32.4579,0.4624,31352000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2016-09-30,2016-06-30,itr,con,31.642,0.5422,35502000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2017-03-31,2016-12-31,dfp,con,31.4307,0.666,34698000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2017-06-30,2017-03-31,itr,con,30.4857,0.7399,38526000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2017-09-30,2017-06-30,itr,con,35.9511,0.9941,36691000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2017-12-31,2017-09-30,itr,con,35.6269,0.9849,33707000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2018-03-31,2017-12-31,dfp,con,38.3893,1.0771,31001000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2018-06-30,2018-03-31,itr,con,34.0845,1.0604,30598000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2018-09-30,2018-06-30,itr,con,33.4659,0.9616,27720000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2018-12-31,2018-09-30,itr,con,33.49,0.9395,26941000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
+BR_CVM_016101,GFSA3,2019-03-31,2018-12-31,dfp,con,35.2064,0.9914,25046000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2019-06-30,2019-03-31,itr,con,34.0386,1.0726,24899000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2019-09-30,2019-06-30,itr,con,32.0128,1.0371,24969000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
+BR_CVM_016101,GFSA3,2019-12-31,2019-09-30,itr,con,29.2583,0.9671,24818000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
+BR_CVM_016101,GFSA3,2020-03-31,2019-12-31,dfp,con,28.6329,0.8043,20526000.0,2.01.05.02.07 Obrigações com cessão de créditos
+BR_CVM_016101,GFSA3,2020-06-30,2020-03-31,itr,con,28.2273,0.7621,19174000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
+BR_CVM_016101,GFSA3,2020-09-30,2020-06-30,itr,con,23.8685,0.6539,18456000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
+BR_CVM_016101,GFSA3,2020-12-31,2020-09-30,itr,con,21.6353,0.4508,15534000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
+BR_CVM_016101,GFSA3,2021-03-31,2020-12-31,dfp,con,25.0913,0.3546,13296000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
+BR_CVM_016101,GFSA3,2021-06-30,2021-03-31,itr,con,30.3801,0.2733,11853000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
+BR_CVM_016101,GFSA3,2021-09-30,2021-06-30,itr,con,31.2221,0.2583,10483000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
+BR_CVM_016101,GFSA3,2021-12-31,2021-09-30,itr,con,28.707,0.2152,8919000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
+BR_CVM_016101,GFSA3,2022-03-31,2021-12-31,dfp,con,33.2306,0.1605,7579000.0,2.01.05.02.07 Obrigações com Cessão de Créditos
+BR_CVM_016993,EMAE4,2012-03-31,2011-12-31,dfp,con,0.0,0.7516,8509000.0,2.01.05.02.04 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_016993,EMAE4,2012-06-30,2012-03-31,itr,con,0.0,0.2699,3107000.0,2.01.05.02.04 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_016993,EMAE4,2012-09-30,2012-06-30,itr,con,0.0,0.1066,1245000.0,2.01.05.02.04 Fundo de Investimento em Direitos Creditórios - FIDC
+BR_CVM_018414,PDTC3,2021-03-31,2020-12-31,dfp,con,22.8003,12.9045,48599000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras
+BR_CVM_018414,PDTC3,2021-06-30,2020-12-31,dfp,con,22.8003,12.9045,48599000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras
+BR_CVM_018414,PDTC3,2021-09-30,2021-06-30,itr,con,20.5948,13.0587,51713000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras
+BR_CVM_018414,PDTC3,2021-12-31,2021-09-30,itr,con,21.5284,10.8673,46462000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras
+BR_CVM_018414,PDTC3,2022-03-31,2021-12-31,dfp,con,25.0719,10.6967,45995000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras
+BR_CVM_018414,PDTC3,2022-06-30,2022-03-31,itr,con,24.3712,13.6011,57757000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras
+BR_CVM_018414,PDTC3,2022-09-30,2022-06-30,itr,con,25.4328,15.947,75389000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras
+BR_CVM_018414,PDTC3,2022-12-31,2022-09-30,itr,con,24.3621,20.2309,98055000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.07 Operações com Cotas Senior FIDC
+BR_CVM_018414,PDTC3,2023-03-31,2022-12-31,dfp,con,27.8431,17.6453,87630000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_018414,PDTC3,2023-06-30,2023-03-31,itr,con,25.0583,19.1905,91175000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_018414,PDTC3,2023-09-30,2023-06-30,itr,con,24.2645,20.2883,100959000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_018414,PDTC3,2023-12-31,2023-09-30,itr,con,22.9274,22.5743,122954000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_018414,PDTC3,2024-03-31,2023-12-31,dfp,con,25.4417,21.8793,113008000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_018414,PDTC3,2024-06-30,2024-03-31,itr,con,28.2497,21.1246,111062000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_018414,PDTC3,2024-09-30,2024-06-30,itr,con,49.8428,15.7473,108189000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_018414,PDTC3,2024-12-31,2024-09-30,itr,con,48.6784,16.8407,120154000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_018414,PDTC3,2025-03-31,2024-12-31,dfp,con,49.6419,18.021,129694.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_018414,PDTC3,2025-06-30,2025-03-31,itr,con,48.6624,20.1259,138699000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_018414,PDTC3,2025-09-30,2025-06-30,itr,con,47.4625,20.5086,132084000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_018414,PDTC3,2025-12-31,2025-09-30,itr,con,47.0446,20.8589,131372000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_018414,PDTC3,2026-03-31,2025-12-31,dfp,con,45.1741,19.3579,126424.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_018414,PDTC3,2026-06-30,2026-03-31,itr,con,43.401,19.0009,122281000.0,2.01.05.02.06 Operações Financeiras | 2.02.02.02.03 Operações Financeiras | 2.02.02.02.06 Obrigações com Cotas Sênior FIDC
+BR_CVM_019550,NATU3,2025-12-31,2025-09-30,itr,con,21.8054,1.2603,366078000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
+BR_CVM_019550,NATU3,2026-03-31,2025-12-31,dfp,con,21.3155,1.9288,558802000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
+BR_CVM_019550,NATU3,2026-06-30,2026-03-31,itr,con,22.7993,2.0768,579619000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
+BR_CVM_020451,RDNI3,2012-03-31,2011-12-31,dfp,con,41.9791,1.0481,21288000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2012-06-30,2012-03-31,itr,con,41.2481,1.0588,21693000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2012-09-30,2012-06-30,itr,con,40.6547,0.9969,21051000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2012-12-31,2012-09-30,itr,con,28.1873,1.1604,20336000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2013-03-31,2012-12-31,dfp,con,27.1702,0.9269,16157000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2013-06-30,2013-03-31,itr,con,24.2665,1.8171,36354000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2013-09-30,2013-06-30,itr,con,29.7558,1.6398,34869000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2013-12-31,2013-09-30,itr,con,33.9196,1.1332,25531000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2014-03-31,2013-12-31,dfp,con,36.0572,1.4557,31400000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2014-06-30,2014-03-31,itr,con,28.4423,1.7467,32627000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2014-09-30,2014-06-30,itr,con,28.2095,1.8819,35788000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2014-12-31,2014-09-30,itr,con,27.0702,0.5737,11049000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2015-03-31,2014-12-31,dfp,con,29.8115,0.5454,10772000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2015-06-30,2015-03-31,itr,con,29.9347,0.5361,10400000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2015-09-30,2015-06-30,itr,con,29.0865,0.2142,3912000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2015-12-31,2015-09-30,itr,con,31.9175,0.196,3453000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2016-03-31,2015-12-31,dfp,con,34.2457,0.191,3258000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2016-06-30,2016-03-31,itr,con,37.6463,0.1844,3288000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2016-09-30,2016-06-30,itr,con,35.0841,0.1861,3074000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2016-12-31,2016-09-30,itr,con,39.4462,0.1803,3127000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020478,PDGR3,2012-06-30,2012-03-31,itr,con,30.8797,0.6682,115786000.0,2.02.02.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2012-09-30,2012-06-30,itr,con,33.225,0.9602,172338000.0,2.01.05.02.09 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2012-12-31,2012-09-30,itr,con,32.3548,0.5943,105485000.0,2.01.05.02.09 Coobrigação na Cessão de Recebíveis | 2.02.02.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2013-03-31,2012-12-31,dfp,con,37.513,0.6881,110327000.0,2.01.05.02.09 Coobrigação na Cessão de Recebíveis | 2.02.02.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2013-06-30,2013-03-31,itr,con,36.5328,2.6766,450425000.0,2.01.05.02.09 Coobrigação na Cessão de Recebíveis | 2.02.02.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2013-09-30,2013-06-30,itr,con,33.1545,2.7213,467938000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis | 2.02.02.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2013-12-31,2013-09-30,itr,con,32.1313,2.6451,444526000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis | 2.02.02.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2014-03-31,2013-12-31,dfp,con,31.9368,2.5771,432918000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis | 2.02.02.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2014-06-30,2014-03-31,itr,con,30.9528,2.5273,419245000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis | 2.02.02.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2014-09-30,2014-06-30,itr,con,33.8487,2.2965,372529000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis | 2.02.02.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2014-12-31,2014-09-30,itr,con,33.2651,2.1576,347551000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis | 2.02.02.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2015-03-31,2014-12-31,dfp,con,31.3601,1.355,215775000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2015-06-30,2015-03-31,itr,con,29.495,1.2124,184111000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2015-09-30,2015-06-30,itr,con,28.0784,0.2177,32710000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2015-12-31,2015-09-30,itr,con,29.337,0.2312,30929000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2016-03-31,2015-12-31,dfp,con,33.0182,0.2871,31460000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2016-06-30,2016-03-31,itr,con,33.2269,0.282,28594000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2016-09-30,2016-06-30,itr,con,35.3749,0.3106,27662000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2016-12-31,2016-09-30,itr,con,42.8544,0.3411,24717000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2017-03-31,2016-12-31,dfp,con,64.1178,0.5249,24411000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2017-06-30,2017-03-31,itr,con,66.8144,0.493,21927000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2017-09-30,2017-06-30,itr,con,76.9642,0.4579,18790000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2017-12-31,2017-09-30,itr,con,83.1873,0.4111,16106000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2018-03-31,2017-12-31,dfp,con,51.97,0.4827,14331000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2018-06-30,2018-03-31,itr,con,56.6491,0.3932,11115000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2018-09-30,2018-06-30,itr,con,62.5624,0.0489,1259000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2018-12-31,2018-09-30,itr,con,66.5059,0.0528,1304000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2019-03-31,2018-12-31,dfp,con,64.9252,0.0527,1304000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2019-06-30,2019-03-31,itr,con,69.4189,0.056,1304000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2019-09-30,2019-06-30,itr,con,75.4641,0.0593,1304000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2019-12-31,2019-09-30,itr,con,78.4759,0.0611,1304000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2020-03-31,2019-12-31,dfp,con,85.7922,0.0674,1304000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2020-06-30,2020-03-31,itr,con,91.0281,0.0701,1304000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2020-09-30,2020-06-30,itr,con,94.9958,0.0717,1304000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2020-12-31,2020-09-30,itr,con,95.4625,0.0723,1304000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2021-03-31,2020-12-31,dfp,con,73.0956,0.107,1851000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2021-06-30,2021-03-31,itr,con,77.6158,0.1145,1897000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2021-09-30,2021-06-30,itr,con,84.2858,0.1374,2131000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2021-12-31,2021-09-30,itr,con,83.1626,0.1631,2288000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2022-03-31,2021-12-31,dfp,con,88.0521,0.1963,2504000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2022-06-30,2022-03-31,itr,con,93.6615,0.2173,2655000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2022-09-30,2022-06-30,itr,con,96.4337,0.2375,2904000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2022-12-31,2022-09-30,itr,con,101.1325,0.2606,3157000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2023-03-31,2022-12-31,dfp,con,108.8527,0.2939,3452000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2023-06-30,2023-03-31,itr,con,117.7936,0.3339,3779000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2023-09-30,2023-06-30,itr,con,125.4566,0.3763,4143000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2023-12-31,2023-09-30,itr,con,137.5535,0.4323,4540000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2024-03-31,2023-12-31,dfp,con,34.4668,0.739,4953000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2024-06-30,2024-03-31,itr,con,35.6854,0.8229,5389000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2024-09-30,2024-06-30,itr,con,37.5559,0.9163,5716000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2024-12-31,2024-09-30,itr,con,43.6652,1.1827,6394000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2025-09-30,2025-06-30,itr,con,82.9032,1.6193,8332000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2025-12-31,2025-09-30,itr,con,85.726,1.818,9164000.0,2.01.05.02.07 Coobrigação na Cessão de Recebíveis
+BR_CVM_020478,PDGR3,2026-03-31,2025-12-31,dfp,con,89.6666,8.6949,37162000.0,2.01.05.02.07 Coobrigação a pagar
+BR_CVM_020524,EVEN3,2012-03-31,2011-12-31,dfp,con,40.1899,0.8789,30664000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2012-06-30,2012-03-31,itr,con,38.5218,0.8157,29341000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2012-09-30,2012-06-30,itr,con,39.7484,1.3727,49863000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíveis
+BR_CVM_020524,EVEN3,2012-12-31,2012-09-30,itr,con,38.0398,1.306,48202000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíveis
+BR_CVM_020524,EVEN3,2013-03-31,2012-12-31,dfp,con,38.3886,0.5255,19830000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2013-06-30,2013-03-31,itr,con,37.7441,0.3058,13444000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2013-09-30,2013-06-30,itr,con,37.9355,0.2679,12124000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2013-12-31,2013-09-30,itr,con,39.0175,0.2075,9675000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2014-03-31,2013-12-31,dfp,con,39.2027,0.2177,10462000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2014-06-30,2014-03-31,itr,con,37.2057,0.1529,7180000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2014-09-30,2014-06-30,itr,con,39.7511,0.1366,6509000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2014-12-31,2014-09-30,itr,con,38.8084,0.1084,5250000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020630,FIEI3,2013-09-30,2013-06-30,itr,con,22.9849,8.8692,59959000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_020630,FIEI3,2013-12-31,2013-09-30,itr,con,20.5234,9.1117,57385000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_020630,FIEI3,2014-03-31,2013-12-31,dfp,con,17.9544,9.3213,54426000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_020630,FIEI3,2014-06-30,2014-03-31,itr,con,16.4177,9.3519,51542000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_020630,FIEI3,2014-09-30,2014-06-30,itr,con,14.1535,6.61,32721000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_020630,FIEI3,2017-09-30,2017-06-30,itr,con,0.0,0.2424,547000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_020630,FIEI3,2017-12-31,2017-09-30,itr,con,0.0,0.1657,370000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_020702,VIVR3,2012-03-31,2011-12-31,dfp,con,43.4618,7.2604,226438000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2012-06-30,2012-03-31,itr,con,44.4493,6.9202,216754000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2012-09-30,2012-06-30,itr,con,44.9241,5.1724,159916000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2012-12-31,2012-09-30,itr,con,48.7488,4.3576,124510000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2013-03-31,2012-09-30,itr,con,48.7488,4.3576,124510000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2013-09-30,2013-06-30,itr,con,49.1409,2.4007,56688000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2013-12-31,2013-09-30,itr,con,48.7063,2.1064,46560000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2014-03-31,2013-12-31,dfp,con,51.3786,2.4649,48729000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2014-06-30,2014-03-31,itr,con,53.217,2.3194,44414000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2014-09-30,2014-06-30,itr,con,60.665,2.4276,40430000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2014-12-31,2014-09-30,itr,con,61.2097,2.301,37137000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2015-03-31,2014-12-31,dfp,con,62.7731,2.2317,34180000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2015-06-30,2015-03-31,itr,con,64.8229,2.0522,31098000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2015-09-30,2015-06-30,itr,con,68.5046,1.8327,26925000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2015-12-31,2015-09-30,itr,con,71.7991,1.3106,18822000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2016-03-31,2015-12-31,dfp,con,78.877,1.2643,16525000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2016-06-30,2016-03-31,itr,con,84.552,1.2583,15598000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2016-09-30,2016-06-30,itr,con,89.6324,1.2466,14683000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2016-12-31,2016-09-30,itr,con,98.0401,1.3078,14190000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2017-03-31,2016-12-31,dfp,con,105.8393,1.4386,14162000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2017-06-30,2017-03-31,itr,con,107.2034,1.4377,13760000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na Cessão de Recebíveis
+BR_CVM_020702,VIVR3,2017-09-30,2017-06-30,itr,con,115.972,1.4378,13199000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na Cessão de Recebíveis
+BR_CVM_020702,VIVR3,2018-03-31,2017-12-31,dfp,con,71.8045,1.2832,10535000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2018-12-31,2018-09-30,itr,con,84.025,1.1947,9199000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2019-03-31,2018-12-31,dfp,con,41.4246,1.4142,9162000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2019-06-30,2019-03-31,itr,con,38.5222,1.0824,6858000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2019-09-30,2019-06-30,itr,con,42.2496,0.9815,5770000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2019-12-31,2019-09-30,itr,con,45.376,1.04,5759000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2020-03-31,2019-12-31,dfp,con,38.2427,1.1229,5760000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2020-06-30,2020-03-31,itr,con,39.846,1.1255,5606000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2020-09-30,2020-06-30,itr,con,42.0366,1.1479,5559000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2020-12-31,2020-09-30,itr,con,58.5289,1.5263,5467000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na Cessão de Recebíveis
+BR_CVM_020702,VIVR3,2021-03-31,2020-12-31,dfp,con,65.0211,1.1243,3637000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2021-06-30,2021-03-31,itr,con,70.1055,0.5916,1815000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2021-09-30,2021-06-30,itr,con,62.2161,0.4971,1683000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2021-12-31,2021-09-30,itr,con,60.8687,0.4578,1584000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2022-03-31,2021-12-31,dfp,con,64.28,0.4522,1486000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2022-09-30,2022-06-30,itr,con,76.3345,0.4628,1453000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2022-12-31,2022-09-30,itr,con,75.2852,0.438,1397000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2023-03-31,2022-12-31,dfp,con,73.9241,0.3809,1397000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
+BR_CVM_020702,VIVR3,2023-06-30,2023-03-31,itr,con,10.9086,0.4023,1397000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis
+BR_CVM_020702,VIVR3,2023-09-30,2023-06-30,itr,con,10.1239,0.4195,1365000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis
+BR_CVM_020702,VIVR3,2023-12-31,2023-09-30,itr,con,6.3832,0.4481,1365000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis
+BR_CVM_020702,VIVR3,2024-06-30,2024-03-31,itr,con,10.5963,0.4724,1329000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis
+BR_CVM_020702,VIVR3,2024-09-30,2024-06-30,itr,con,13.3134,0.4525,1329000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis
+BR_CVM_020702,VIVR3,2024-12-31,2024-09-30,itr,con,11.7473,0.4539,1329000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis
+BR_CVM_020702,VIVR3,2025-06-30,2024-12-31,dfp,con,7.414,0.4767,1329000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis
+BR_CVM_020702,VIVR3,2026-03-31,2025-12-31,dfp,con,10.5996,0.6307,1329000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis
+BR_CVM_020702,VIVR3,2026-06-30,2026-03-31,itr,con,9.6757,0.6417,1329000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis
+BR_CVM_020915,MRVE3,2022-03-31,2021-12-31,dfp,con,25.8729,0.602,122341000.0,2.01.05.02.10 Passivo de Cessão | 2.02.02.02.08 Passivo de Cessão
+BR_CVM_020915,MRVE3,2022-06-30,2022-03-31,itr,con,29.5317,0.3849,80643000.0,2.01.05.02.11 Passivo de Cessão
+BR_CVM_020915,MRVE3,2022-09-30,2022-06-30,itr,con,28.1292,1.9881,438630000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2022-12-31,2022-09-30,itr,con,30.2341,1.9599,447828000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2023-03-31,2022-12-31,dfp,con,32.8705,1.5822,357606000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2023-06-30,2023-03-31,itr,con,34.1314,3.1036,705746000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2023-09-30,2023-06-30,itr,con,34.8186,4.595,1072682000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2023-12-31,2023-09-30,itr,con,31.9555,5.9444,1431822000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2024-03-31,2023-12-31,dfp,con,31.2993,8.1158,2034761000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2024-06-30,2024-03-31,itr,con,31.1535,9.7511,2527738000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2024-09-30,2024-06-30,itr,con,30.5461,10.9888,2974505000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2024-12-31,2024-09-30,itr,con,30.8543,12.4481,3402256000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2025-03-31,2024-12-31,dfp,con,33.2327,12.8403,3778976000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2025-06-30,2025-03-31,itr,con,32.5592,13.7201,3945664000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2025-09-30,2025-06-30,itr,con,28.6448,14.755,4044603000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2025-12-31,2025-09-30,itr,con,30.7379,14.7004,4184238000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2026-03-31,2025-12-31,dfp,con,30.1515,15.1149,4312162000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_020915,MRVE3,2026-06-30,2026-03-31,itr,con,29.6718,15.793,4461164000.0,2.01.05.02.11 Passivo de cessão | 2.02.02.02.08 Passivo de cessão
+BR_CVM_021148,TEND3,2023-06-30,2023-03-31,itr,con,32.5884,3.621,151243000.0,2.01.07.01.01 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2023-09-30,2023-06-30,itr,con,31.6157,5.7292,246731000.0,2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2023-12-31,2023-09-30,itr,con,27.7102,5.5162,251627000.0,2.01.05.02.07 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2024-03-31,2023-12-31,dfp,con,27.3912,4.0923,185999000.0,2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2024-06-30,2024-03-31,itr,con,25.6235,7.174,326941000.0,2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2024-09-30,2024-06-30,itr,con,24.9811,6.4521,303206000.0,2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2024-12-31,2024-09-30,itr,con,25.2129,5.658,278379000.0,2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2025-03-31,2024-12-31,dfp,con,22.6786,7.6692,410219000.0,2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2025-06-30,2025-03-31,itr,con,19.961,7.1651,368180000.0,2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2025-09-30,2025-06-30,itr,con,20.3514,8.0275,469657000.0,2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2025-12-31,2025-09-30,itr,con,19.7875,7.8145,483748000.0,2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2026-03-31,2025-12-31,dfp,con,19.8168,9.1076,603429000.0,2.01.05.02.07 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
+BR_CVM_021148,TEND3,2026-06-30,2026-03-31,itr,con,19.9466,8.0235,569376000.0,2.01.05.02.07 Cessão de Créditos | 2.02.05.01.01 Cessão de Créditos
+BR_CVM_021350,DIRR3,2022-12-31,2022-09-30,itr,con,24.2878,1.4923,92662000.0,2.01.05.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2023-03-31,2022-12-31,dfp,con,21.7453,1.361,88320000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2023-06-30,2023-03-31,itr,con,21.7962,2.0555,133237000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2023-09-30,2023-06-30,itr,con,21.6246,1.7283,117638000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2023-12-31,2023-09-30,itr,con,18.316,1.5591,112094000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2024-03-31,2023-12-31,dfp,con,17.7525,2.4722,187186000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2024-06-30,2024-03-31,itr,con,17.8014,2.1442,168918000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2024-09-30,2024-06-30,itr,con,16.1673,4.9705,437449000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2024-12-31,2024-09-30,itr,con,18.5397,5.3547,509823000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2025-03-31,2024-12-31,dfp,con,16.2241,6.8965,694299000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2025-06-30,2025-03-31,itr,con,18.658,6.3236,671081000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2025-09-30,2025-06-30,itr,con,18.2902,7.5828,877096000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2025-12-31,2025-09-30,itr,con,21.4814,7.3074,907266000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2026-03-31,2025-12-31,dfp,con,21.5386,9.0558,1197150000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021350,DIRR3,2026-06-30,2026-03-31,itr,con,22.7303,8.0824,1124826000.0,2.01.05.02.07 Passivo de Cessão | 2.02.02.02.07 Passivo de Cessão
+BR_CVM_021440,VSTE3,2021-12-31,2021-09-30,itr,con,79.9119,0.8719,18484000.0,2.01.05.02.11 Cessão de recebíveis com direito de regresso
+BR_CVM_021440,VSTE3,2022-03-31,2021-12-31,dfp,con,113.7577,1.7438,26532000.0,2.01.05.02.11 Cessão de recebíveis com direito de regresso
+BR_CVM_021440,VSTE3,2022-06-30,2022-03-31,itr,con,116.4284,2.2783,34928000.0,2.01.05.02.05 Cessão de recebíveis com direito de regresso
+BR_CVM_021440,VSTE3,2022-12-31,2022-09-30,itr,con,123.6887,2.8722,44352000.0,2.01.05.02.11 Cessão de recebíveis com direito de regresso
+BR_CVM_021440,VSTE3,2023-03-31,2022-12-31,dfp,con,18.2361,2.5423,40465000.0,2.01.05.02.11 Cessão de recebíveis com direito de regresso
+BR_CVM_021440,VSTE3,2023-06-30,2023-03-31,itr,con,17.803,0.3155,5159000.0,2.01.05.02.11 Cessão de recebíveis com direito de regresso
+BR_CVM_021440,VSTE3,2023-09-30,2023-06-30,itr,con,17.9293,0.9432,15739000.0,2.01.05.02.11 Cessão de recebíveis com direito de regresso
+BR_CVM_021440,VSTE3,2024-03-31,2023-12-31,dfp,con,19.045,1.5894,26270000.0,2.01.05.02.11 Cessão de recebíveis com direito de regresso
+BR_CVM_021440,VSTE3,2024-06-30,2024-03-31,itr,con,19.1004,0.9095,15073000.0,2.01.05.02.11 Cessão de recebíveis com direito de regresso
+BR_CVM_021440,VSTE3,2024-09-30,2024-06-30,itr,con,18.7731,0.468,7794000.0,2.01.05.02.11 Cessão de recebíveis com direito de regresso
+BR_CVM_024171,CRFB3,2018-09-30,2018-06-30,itr,con,7.8178,2.1872,700000000.0,2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2018-12-31,2018-09-30,itr,con,7.7222,2.1753,700000000.0,2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2019-03-31,2018-12-31,dfp,con,5.2158,0.8289,304000000.0,2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2019-06-30,2019-03-31,itr,con,9.8522,0.889,317000000.0,2.02.02.02.03 Operações com Cartão de Crédito
+BR_CVM_024171,CRFB3,2019-09-30,2019-06-30,itr,con,7.4988,0.8201,300000000.0,2.01.05.02.07 Operações de Cartão de Crédito
+BR_CVM_024171,CRFB3,2019-12-31,2019-09-30,itr,con,10.3219,0.925,346000000.0,2.01.05.02.07 Operações de Cartão de Crédito | 2.02.02.02.03 Operações de Cartão de Crédito
+BR_CVM_024171,CRFB3,2020-03-31,2019-12-31,dfp,con,9.984,1.9215,863000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2020-06-30,2020-03-31,itr,con,14.2265,2.0974,880000000.0,2.01.05.02.04 Operações com Cartões de Crédito | 2.02.02.02.03 Operações com Cartões de Crédito
+BR_CVM_024171,CRFB3,2020-09-30,2020-06-30,itr,con,16.7775,1.3258,600000000.0,2.01.05.02.04 Operações com Cartões de Crédito | 2.02.02.02.03 Operações com Cartões de Crédito
+BR_CVM_024171,CRFB3,2020-12-31,2020-09-30,itr,con,16.9768,1.3339,620000000.0,2.01.05.02.04 Operações com Cartões de Crédito | 2.02.02.02.03 Operações com Cartões de Crédito
+BR_CVM_024171,CRFB3,2021-03-31,2020-12-31,dfp,con,11.1493,1.783,924000000.0,2.01.05.02.07 Operação Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2021-06-30,2021-03-31,itr,con,19.0787,1.8676,945000000.0,2.01.05.02.07 Operação Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2021-09-30,2021-06-30,itr,con,18.4898,1.8713,965000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2021-12-31,2021-09-30,itr,con,22.2901,2.1845,1184000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2022-03-31,2021-12-31,dfp,con,15.3248,1.9432,1145000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2022-06-30,2022-03-31,itr,con,19.9754,2.6477,1550000000.0,2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2022-09-30,2022-06-30,itr,con,22.4397,2.2314,1769000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.06 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2022-12-31,2022-09-30,itr,con,25.3296,2.1858,1789000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2023-03-31,2022-12-31,dfp,con,20.6631,1.9611,1810000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2023-06-30,2023-03-31,itr,con,23.9175,2.4591,2162000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2023-09-30,2023-06-30,itr,con,24.7803,2.5527,2208000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2023-12-31,2023-09-30,itr,con,23.7599,2.6135,2285000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2024-03-31,2023-12-31,dfp,con,22.7767,2.115,1962000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2024-06-30,2024-03-31,itr,con,25.8223,2.2995,2142000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2024-09-30,2024-06-30,itr,con,26.0986,2.4783,2262000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024171,CRFB3,2024-12-31,2024-09-30,itr,con,25.1566,2.3726,2102000000.0,2.01.05.02.07 Operação Com Cartão de Crédito | 2.02.02.02.03 Operações Com Cartão de Crédito
+BR_CVM_024783,NTCO3,2025-03-31,2024-12-31,dfp,con,18.4273,0.9519,353489000.0,2.02.02.02.07 Obrigações com cotistas sêniores na Natura Pay FIDC
+BR_CVM_025038,LJQQ3,2021-03-31,2020-12-31,dfp,con,16.9353,13.3533,296268000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2021-06-30,2021-03-31,itr,con,15.473,13.4708,278502000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2021-09-30,2021-06-30,itr,con,13.6793,22.9373,558599000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2021-12-31,2021-09-30,itr,con,11.4758,20.5223,535784000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2022-03-31,2021-12-31,dfp,con,9.948,18.9609,510442000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2022-06-30,2022-03-31,itr,con,15.3721,18.9278,484881000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2022-09-30,2022-06-30,itr,con,14.2782,17.8394,454810000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2022-12-31,2022-09-30,itr,con,11.961,25.2414,714636000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2023-03-31,2022-12-31,dfp,con,13.6264,22.3231,676695000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2023-06-30,2023-03-31,itr,con,13.8667,22.236,638780000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2023-12-31,2023-09-30,itr,con,12.0775,27.0219,825103000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2024-03-31,2023-12-31,dfp,con,15.1643,23.3483,771829000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2024-06-30,2024-03-31,itr,con,16.0652,22.7356,744030000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2024-09-30,2024-06-30,itr,con,15.8489,29.2899,1097823000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2024-12-31,2024-09-30,itr,con,15.601,28.0675,1025889000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2025-03-31,2024-12-31,dfp,con,14.4378,25.5075,944352000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2025-06-30,2025-03-31,itr,con,14.5751,25.2058,864614000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2025-09-30,2025-06-30,itr,con,13.2902,31.3183,1170710000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2025-12-31,2025-09-30,itr,con,15.259,29.6388,1086778000.0,2.01.05.02.04 Quotas seniores FIDC Verdecard | 2.02.02.02.03 Quotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2026-03-31,2025-12-31,dfp,con,15.4368,26.5886,1002720000.0,2.01.05.02.04 Cotas seniores FIDC Verdecard | 2.02.02.02.03 Cotas seniores FIDC Verdecard
+BR_CVM_025038,LJQQ3,2026-06-30,2026-03-31,itr,con,14.5643,34.9509,1364162000.0,2.01.05.02.04 Cotas seniores FIDC Verdecard | 2.02.02.02.03 Cotas seniores FIDC Verdecard
+BR_CVM_025160,SEQL3,2022-12-31,2022-09-30,itr,con,36.2472,0.1487,2914000.0,2.02.02.02.07 Obrigações com quotistas do FIDC Sequoia
+BR_CVM_025160,SEQL3,2023-03-31,2022-12-31,dfp,con,44.3623,0.515,10212000.0,2.02.02.02.07 Obrigações com quotistas do FIDC Sequoia
+BR_CVM_025275,AVLL3,2021-06-30,2021-03-31,itr,con,43.2721,12.0737,269988000.0,2.01.05.02.08 Obrigações com cessões de direitos creditórios | 2.02.02.02.04 Obrigações com cessões de direitos creditórios
+BR_CVM_025275,AVLL3,2021-09-30,2021-06-30,itr,con,43.8861,12.7404,276233000.0,2.01.05.02.08 Obrigações com cessões de direitos creditórios | 2.02.02.02.04 Obrigações com cessões de direitos creditórios
+BR_CVM_025275,AVLL3,2022-03-31,2021-12-31,dfp,con,50.1766,11.819,220117000.0,2.01.05.02.08 Obrigações com cessões de direitos creditórios | 2.02.02.02.04 Obrigações com cessões de direitos creditórios
+BR_CVM_025275,AVLL3,2025-09-30,2025-06-30,itr,con,51.3147,1.4892,20458000.0,2.01.05.02.08 Obrigações com cessões de direitos creditórios | 2.02.02.02.04 Obrigações com cessões de direitos creditórios
+BR_CVM_025275,AVLL3,2025-12-31,2025-09-30,itr,con,54.3355,1.2825,17226000.0,2.01.05.02.08 Obrigações com cessões de direitos creditórios | 2.02.02.02.04 Obrigações com cessões de direitos creditórios
+BR_CVM_025275,AVLL3,2026-03-31,2025-12-31,dfp,con,56.3596,0.1683,2245000.0,2.01.05.02.08 Obrigações com cessões de direitos creditórios | 2.02.02.02.04 Obrigações com cessões de direitos creditórios
+BR_CVM_025275,AVLL3,2026-06-30,2026-03-31,itr,con,57.4474,0.1357,1771000.0,2.01.05.02.08 Obrigações com cessões de direitos creditórios | 2.02.02.02.04 Obrigações com cessões de direitos creditórios
+BR_CVM_025658,AGXY3,2022-03-31,2021-12-31,dfp,con,20.524,3.099,209957000.0,2.01.05.02.08 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2022-06-30,2022-03-31,itr,con,17.8711,3.4014,305278000.0,2.01.05.02.08 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2022-09-30,2022-06-30,itr,con,22.3211,1.8046,141421000.0,2.01.05.02.08 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2022-12-31,2022-09-30,itr,con,22.3708,7.9679,693666000.0,2.01.05.02.08 Obrigações por cessão de crédito | 2.02.02.02.06 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2023-03-31,2022-12-31,dfp,con,20.7809,7.9759,790455000.0,2.01.05.02.08 Obrigações por cessão de crédito | 2.02.02.02.06 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2023-06-30,2023-03-31,itr,con,18.1304,7.4485,827197000.0,2.01.05.02.08 Obrigações por cessão de crédito | 2.02.02.02.06 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2023-09-30,2023-06-30,itr,con,24.1066,12.2147,1069618000.0,2.01.05.02.08 Obrigações por cessão de crédito | 2.02.02.02.06 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2023-12-31,2023-09-30,itr,con,22.6506,12.2136,956036000.0,2.01.05.02.08 Obrigações por cessão de crédito | 2.02.02.02.06 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2024-03-31,2023-12-31,dfp,con,21.26,12.274,946816000.0,2.01.05.02.08 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2024-06-30,2024-03-31,itr,con,18.6575,11.7083,935263000.0,2.01.05.02.08 Obrigações por cessão de crédito | 2.02.02.02.06 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2024-09-30,2024-06-30,itr,con,22.1394,12.4733,812427000.0,2.01.05.02.08 Obrigações por cessão de crédito | 2.02.02.02.06 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2024-12-31,2024-06-30,itr,con,22.1394,12.4733,812427000.0,2.01.05.02.08 Obrigações por cessão de crédito | 2.02.02.02.06 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2025-03-31,2024-09-30,itr,con,34.4632,15.5025,618548000.0,2.01.05.02.08 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2025-06-30,2025-03-31,itr,con,43.1282,17.8257,621906000.0,2.01.05.02.08 Obrigações por cessão de crédito
+BR_CVM_025658,AGXY3,2025-09-30,2025-03-31,itr,con,43.1282,17.8257,621906000.0,2.01.05.02.08 Obrigações por cessão de crédito
+BR_CVM_025836,DOTZ3,2025-09-30,2025-06-30,itr,con,44.2314,3.1643,7026000.0,2.02.02.02.12 Obrigação com cotistas FIDC
+BR_CVM_025836,DOTZ3,2025-12-31,2025-09-30,itr,con,51.0416,4.2529,9520000.0,2.02.02.02.12 Obrigação com cotistas FIDC
+BR_CVM_025836,DOTZ3,2026-03-31,2025-12-31,dfp,con,54.2485,3.6474,7527000.0,2.02.02.02.12 Obrigação com Cotistas FIDC
+BR_CVM_025836,DOTZ3,2026-06-30,2026-03-31,itr,con,32.7129,40.0146,134056000.0,2.02.02.02.12 Obrigação com Cotistas FIDC

@@ -1,0 +1,189 @@
+company_id,ticker,formation_date,reference_date,pct_ativo,valor,resposta,o_que_diz,contas
+BR_CVM_003980,GGBR3,2022-03-31,2021-12-31,0.0616,45497000.0,data sem leitura,,2.01.06.02.05 Obrigações com FIDC
+BR_CVM_003980,GGBR3,2022-06-30,2022-03-31,0.0641,45881000.0,data sem leitura,,2.01.06.02.05 Obrigações com FIDC
+BR_CVM_006173,TASA3,2012-09-30,2012-06-30,1.6847,17855000.0,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas,2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA3,2012-12-31,2012-09-30,1.9299,22150000.0,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas,2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA3,2013-03-31,2012-12-31,2.3669,26375000.0,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas,2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA3,2013-06-30,2013-03-31,5.2434,60345000.0,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas,2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2013-09-30,2013-03-31,5.2434,60345000.0,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas,2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2013-12-31,2013-09-30,9.8788,124640000.0,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas,2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2014-03-31,2013-12-31,9.7942,115972000.0,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas,2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2014-06-30,2014-03-31,4.95,53914000.0,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas,2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2014-09-30,2014-06-30,3.5985,39264000.0,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas,2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2014-12-31,2014-09-30,2.9234,29949000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2015-03-31,2014-12-31,2.5633,25114000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2015-09-30,2015-06-30,5.4542,53526000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2015-12-31,2015-09-30,5.179,54138000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2016-03-31,2015-12-31,5.3396,54589000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2016-06-30,2016-03-31,2.1709,20064000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2016-09-30,2016-06-30,0.6813,6506000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2016-12-31,2016-09-30,0.5372,4993000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2017-03-31,2016-12-31,0.6871,6136000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2017-06-30,2017-03-31,1.0062,9024000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2017-09-30,2017-06-30,1.2752,11919000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2017-12-31,2017-09-30,1.6922,15620000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2018-03-31,2017-09-30,1.6922,15620000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2018-06-30,2018-03-31,0.1974,1535000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA4,2018-09-30,2018-06-30,0.057,466000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA3,2018-12-31,2018-09-30,3.1304,30690000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA3,2019-03-31,2018-12-31,5.2602,48455000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA3,2019-06-30,2019-03-31,4.439,42100000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA3,2019-09-30,2019-06-30,3.7747,38216000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA3,2019-12-31,2019-09-30,5.4263,58866000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA3,2020-03-31,2019-12-31,6.8936,73516000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA3,2020-06-30,2020-03-31,5.0671,59302000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_006173,TASA3,2020-09-30,2020-06-30,1.8119,22254000.0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso",2.01.05.02.08 Adiantamento de Recebíveis
+BR_CVM_008656,GOAU3,2021-09-30,2021-06-30,0.0671,45943000.0,data sem leitura,,2.01.05.02.07 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2021-12-31,2021-09-30,0.0606,46684000.0,data sem leitura,,2.01.05.02.07 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2022-03-31,2021-12-31,0.061,45497000.0,data sem leitura,,2.01.05.02.07 Obrigações com FIDC
+BR_CVM_008656,GOAU3,2022-06-30,2022-03-31,0.0634,45881000.0,data sem leitura,,2.01.05.02.07 Obrigações com FIDC
+BR_CVM_011312,OIBR3,2020-12-31,2020-09-30,0.5866,426228000.0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde",2.01.05.02.10 Cessão de Créditos - Sistel | 2.02.02.02.07 Cessão de Créditos - Sistel
+BR_CVM_011312,OIBR3,2021-03-31,2020-12-31,0.5106,377047000.0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde",2.01.05.02.10 Cessão de Créditos | 2.02.02.02.07 Cessão de Créditos - Sistel
+BR_CVM_011312,OIBR3,2021-06-30,2021-03-31,0.4494,327867000.0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde",2.01.05.02.10 Cessão de Créditos | 2.02.02.02.07 Cessão de Créditos - Sistel
+BR_CVM_011312,OIBR3,2021-09-30,2021-06-30,0.3721,278687000.0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde",2.01.05.02.10 Cessão de Créditos | 2.02.02.02.07 Cessão de Créditos
+BR_CVM_011312,OIBR3,2021-12-31,2021-09-30,0.3039,229507000.0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde",2.01.05.02.10 Cessão de Créditos | 2.02.02.02.07 Cessão de Créditos
+BR_CVM_011312,OIBR3,2022-03-31,2021-09-30,0.3039,229507000.0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde",2.01.05.02.10 Cessão de Créditos | 2.02.02.02.07 Cessão de Créditos
+BR_CVM_011312,OIBR3,2022-06-30,2022-03-31,0.1666,131147000.0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde",2.01.05.02.10 Cessão de Créditos
+BR_CVM_011312,OIBR3,2022-09-30,2022-06-30,0.1613,81967000.0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde",2.01.05.02.10 Cessão de Créditos
+BR_CVM_011312,OIBR3,2022-12-31,2022-09-30,0.0671,32787000.0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde",2.01.05.02.10 Cessão de Créditos
+BR_CVM_011312,OIBR3,2023-03-31,2022-09-30,0.0671,32787000.0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde",2.01.05.02.10 Cessão de Créditos
+BR_CVM_019739,RENT3,2023-03-31,2022-12-31,0.4204,276031000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_019739,RENT3,2023-06-30,2023-03-31,0.37,245565000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_019739,RENT3,2023-09-30,2023-06-30,0.2823,203149000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_019739,RENT3,2023-12-31,2023-09-30,0.2244,165736000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.05 Cessão de direitos creditórios
+BR_CVM_019739,RENT3,2024-03-31,2023-12-31,0.1659,134329000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
+BR_CVM_019739,RENT3,2024-06-30,2024-03-31,0.1354,108180000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
+BR_CVM_019739,RENT3,2024-09-30,2024-06-30,0.1047,84816000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
+BR_CVM_019739,RENT3,2024-12-31,2024-09-30,0.0778,64239000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
+BR_CVM_019739,RENT3,2025-03-31,2024-12-31,0.0551,48052000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
+BR_CVM_019739,RENT3,2025-06-30,2025-03-31,0.0424,34345000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
+BR_CVM_019739,RENT3,2025-09-30,2025-06-30,0.0291,23675000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
+BR_CVM_019739,RENT3,2025-12-31,2025-09-30,0.019,15819000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
+BR_CVM_019739,RENT3,2026-03-31,2025-12-31,0.0124,10601000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
+BR_CVM_020451,RDNI3,2018-06-30,2018-03-31,0.0326,377000.0,nao,vendas de carteira sem coobrigação,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2018-09-30,2018-06-30,0.0324,377000.0,nao,vendas de carteira sem coobrigação,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2018-12-31,2018-09-30,0.0326,377000.0,nao,vendas de carteira sem coobrigação,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2022-12-31,2022-09-30,3.2516,70430000.0,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote,2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.05 Cessão de recebíveis
+BR_CVM_020451,RDNI3,2023-03-31,2022-12-31,4.0019,88514000.0,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote,2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
+BR_CVM_020451,RDNI3,2023-06-30,2023-03-31,3.706,83295000.0,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote,2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
+BR_CVM_020451,RDNI3,2023-09-30,2023-06-30,3.736,86130000.0,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote,2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
+BR_CVM_020451,RDNI3,2023-12-31,2023-09-30,4.0042,93860000.0,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote,2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
+BR_CVM_020451,RDNI3,2024-03-31,2023-12-31,4.3146,83042000.0,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote,2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
+BR_CVM_020451,RDNI3,2024-06-30,2024-03-31,4.4113,78351000.0,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote,2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
+BR_CVM_020451,RDNI3,2024-09-30,2024-06-30,4.311,73672000.0,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote,2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
+BR_CVM_020451,RDNI3,2024-12-31,2024-09-30,4.1571,69042000.0,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote,2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
+BR_CVM_020451,RDNI3,2025-03-31,2024-12-31,3.804,61393000.0,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote,2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
+BR_CVM_020451,RDNI3,2025-06-30,2025-03-31,4.2555,56731000.0,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote,2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
+BR_CVM_020451,RDNI3,2025-09-30,2025-06-30,9.209,122911000.0,indefinido,pró-soluto: o passivo existe porque a companhia administra a cobrança; a nota não diz se ela responde pelo calote,2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
+BR_CVM_020524,EVEN3,2015-03-31,2014-12-31,0.0907,4426000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2015-06-30,2015-03-31,0.0778,3829000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2015-09-30,2015-06-30,0.0691,3387000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2015-12-31,2015-09-30,0.0601,2991000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2016-03-31,2015-12-31,0.0546,2805000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2016-06-30,2016-03-31,0.0495,2530000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2016-09-30,2016-06-30,0.0479,2437000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2016-12-31,2016-09-30,0.0351,1744000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis
+BR_CVM_020630,FIEI3,2018-03-31,2017-12-31,0.0653,145000.0,data sem leitura,,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_020745,SLCE3,2022-03-31,2021-12-31,0.3031,39004000.0,risco sacado,antecipação de pagamento pedida pelos fornecedores ao banco,2.01.06.02.04 Cessão de crédito
+BR_CVM_020745,SLCE3,2022-06-30,2022-03-31,0.2599,39004000.0,risco sacado,antecipação de pagamento pedida pelos fornecedores ao banco,2.01.05.02.10 Cessão de crédito
+BR_CVM_020745,SLCE3,2022-09-30,2022-06-30,0.0002,32000.0,risco sacado,antecipação de pagamento pedida pelos fornecedores ao banco,2.01.05.02.10 Cessão de crédito
+BR_CVM_021237,ENEV3,2023-12-31,2023-09-30,1.7389,851400000.0,nao,sem qualquer coobrigação,2.01.05.02.06 Antecipação de recebíveis futuros | 2.02.02.02.04 Antecipação de recebíveis futuros
+BR_CVM_021237,ENEV3,2024-03-31,2023-12-31,1.8601,810379000.0,nao,sem qualquer coobrigação,2.01.05.02.14 Antecipação de recebíveis futuros | 2.02.02.02.03 Antecipação de recebíveis futuros
+BR_CVM_021237,ENEV3,2024-06-30,2024-03-31,1.7802,767094000.0,nao,sem qualquer coobrigação,2.01.05.02.14 Antecipação de recebíveis futuros | 2.02.02.02.03 Antecipação de recebíveis futuros
+BR_CVM_021237,ENEV3,2024-09-30,2024-06-30,1.6213,721853000.0,nao,sem qualquer coobrigação,2.01.05.02.14 Antecipação de recebíveis futuros | 2.02.02.02.03 Antecipação de recebíveis futuros
+BR_CVM_021237,ENEV3,2024-12-31,2024-09-30,7.275,3443970000.0,nao,sem qualquer coobrigação,2.01.05.02.14 Antecipação de recebíveis futuros | 2.02.02.02.03 Antecipação de recebíveis futuros
+BR_CVM_021237,ENEV3,2025-03-31,2024-12-31,6.6361,3501944000.0,nao,sem qualquer coobrigação,2.01.05.02.14 Antecipação de recebíveis futuros | 2.02.02.02.03 Antecipação de recebíveis futuros
+BR_CVM_021237,ENEV3,2025-06-30,2025-03-31,6.5149,3555739000.0,nao,sem qualquer coobrigação,2.01.05.02.14 Antecipação de recebíveis futuros | 2.02.02.02.03 Antecipação de recebíveis futuros
+BR_CVM_021237,ENEV3,2025-09-30,2025-06-30,6.7744,3616516000.0,nao,sem qualquer coobrigação,2.01.05.02.14 Antecipação de recebíveis futuros | 2.02.02.02.03 Antecipação de recebíveis futuros
+BR_CVM_021237,ENEV3,2025-12-31,2025-09-30,6.737,3668211000.0,nao,sem qualquer coobrigação,2.01.05.02.14 Antecipação de recebíveis futuros | 2.02.02.02.03 Antecipação de recebíveis futuros
+BR_CVM_021237,ENEV3,2026-03-31,2025-12-31,6.5425,3718787000.0,nao,sem qualquer coobrigação,2.01.05.02.14 Antecipação de recebíveis futuros | 2.02.02.02.03 Antecipação de recebíveis futuros
+BR_CVM_021237,ENEV3,2026-06-30,2026-03-31,5.6135,3293442000.0,nao,sem qualquer coobrigação,2.01.05.02.14 Antecipação de recebíveis futuros | 2.02.02.02.03 Antecipação de recebíveis futuros
+BR_CVM_021431,HYPE3,2023-03-31,2022-12-31,1.391,330432000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_021431,HYPE3,2023-06-30,2023-03-31,1.1356,255711000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_021431,HYPE3,2023-09-30,2023-06-30,1.2087,287797000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_021431,HYPE3,2023-12-31,2023-09-30,1.2177,295534000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_021431,HYPE3,2024-03-31,2023-12-31,1.1314,277284000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_021431,HYPE3,2024-06-30,2024-03-31,0.9949,251435000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_021431,HYPE3,2024-09-30,2024-06-30,0.9833,249479000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_021431,HYPE3,2024-12-31,2024-09-30,1.132,292887000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_021431,HYPE3,2025-03-31,2024-12-31,1.3325,327262000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_021431,HYPE3,2025-06-30,2025-03-31,1.22,296834000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_021431,HYPE3,2025-09-30,2025-06-30,1.1425,276915000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_021431,HYPE3,2025-12-31,2025-09-30,1.1737,295226000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_021431,HYPE3,2026-03-31,2025-12-31,1.3534,340492000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_021431,HYPE3,2026-06-30,2026-03-31,1.2401,322451000.0,risco sacado,são os fornecedores que cedem os créditos ao banco,2.01.05.02.07 Cessão de Créditos no País
+BR_CVM_022020,JSLG3,2018-03-31,2017-12-31,0.2627,30214000.0,nao,sem regresso nem coobrigação,2.01.05.02.06 Cessão de Direitos Creditórios | 2.02.02.02.06 Cessão de Direitos Creditórios
+BR_CVM_022020,JSLG3,2018-06-30,2018-03-31,0.2163,28703000.0,nao,sem regresso nem coobrigação,2.01.05.02.06 Cessão de Direitos Creditórios | 2.02.02.02.06 Cessão de Direitos Creditórios
+BR_CVM_022020,JSLG3,2018-09-30,2018-06-30,0.1907,27193000.0,nao,sem regresso nem coobrigação,2.01.05.02.06 Cessão de Direitos Creditórios | 2.02.02.02.06 Cessão de Direitos Creditórios
+BR_CVM_022020,JSLG3,2018-12-31,2018-09-30,0.1744,25681000.0,nao,sem regresso nem coobrigação,2.01.05.02.06 Cessão de Direitos Creditórios | 2.02.02.02.06 Cessão de Direitos Creditórios
+BR_CVM_022020,JSLG3,2019-03-31,2018-12-31,0.1523,24171000.0,nao,sem regresso nem coobrigação,2.01.05.02.06 Cessão de Direitos Creditórios | 2.02.02.02.06 Cessão de Direitos Creditórios
+BR_CVM_022020,JSLG3,2019-06-30,2019-03-31,0.1347,22661000.0,nao,sem regresso nem coobrigação,2.01.05.02.06 Cessão de Direitos Creditórios | 2.02.02.02.06 Cessão de Direitos Creditórios
+BR_CVM_022020,JSLG3,2019-09-30,2019-06-30,0.1148,21150000.0,nao,sem regresso nem coobrigação,2.01.05.02.06 Cessão de Direitos Creditórios | 2.02.02.02.06 Cessão de Direitos Creditórios
+BR_CVM_022020,JSLG3,2019-12-31,2019-09-30,0.0964,19639000.0,nao,sem regresso nem coobrigação,2.01.05.02.06 Cessão de Direitos Creditórios | 2.02.02.02.06 Cessão de Direitos Creditórios
+BR_CVM_022020,JSLG3,2020-03-31,2019-12-31,0.0894,18128000.0,nao,sem regresso nem coobrigação,2.01.05.02.06 Cessão de Direitos Creditórios | 2.02.02.02.06 Cessão de Direitos Creditórios
+BR_CVM_022519,TECN3,2021-12-31,2021-09-30,0.8114,5231000.0,indefinido,cessão de créditos tributários com opção de recompra,2.01.05.02.10 Cessão de Direitos Creditórios
+BR_CVM_023825,MOVI3,2018-06-30,2018-03-31,1.3202,51696000.0,nao,sem regresso,2.01.05.02.05 Direitos creditórios
+BR_CVM_023825,MOVI3,2018-09-30,2018-06-30,0.7132,33995000.0,nao,sem regresso,2.01.05.02.05 Direitos creditórios
+BR_CVM_023825,MOVI3,2018-12-31,2018-09-30,0.0693,3361000.0,nao,sem regresso,2.01.05.02.05 Direitos creditórios
+BR_CVM_023825,MOVI3,2023-03-31,2022-12-31,2.9505,774471000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_023825,MOVI3,2023-06-30,2023-03-31,3.2923,746767000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_023825,MOVI3,2023-09-30,2023-06-30,2.9804,627967000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_023825,MOVI3,2023-12-31,2023-09-30,2.308,501642000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_023825,MOVI3,2024-03-31,2023-12-31,3.9072,981461000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_023825,MOVI3,2024-06-30,2024-03-31,6.5001,1702085000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_023825,MOVI3,2024-09-30,2024-06-30,6.3303,1752503000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_023825,MOVI3,2024-12-31,2024-09-30,4.5476,1299447000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_023825,MOVI3,2025-03-31,2024-12-31,2.8538,872511000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_023825,MOVI3,2025-06-30,2025-03-31,4.9884,1457168000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_023825,MOVI3,2025-09-30,2025-06-30,5.3076,1580369000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_023825,MOVI3,2025-12-31,2025-09-30,6.4677,1917135000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_023825,MOVI3,2026-03-31,2025-12-31,5.7026,1991643000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_023825,MOVI3,2026-06-30,2026-03-31,5.2179,1875117000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_024171,CRFB3,2022-09-30,2022-06-30,0.4427,351000000.0,risco sacado,"o fundo F500 Plus, da BIG, compra o que os fornecedores têm a receber do próprio grupo",2.01.05.02.08 Fundo de Investimento em Direitos Creditórios
+BR_CVM_024171,CRFB3,2022-12-31,2022-09-30,0.4447,364000000.0,risco sacado,"o fundo F500 Plus, da BIG, compra o que os fornecedores têm a receber do próprio grupo",2.01.05.02.09 Fundo de Investimento em Direitos Creditórios
+BR_CVM_024171,CRFB3,2023-03-31,2022-12-31,0.3976,367000000.0,risco sacado,"o fundo F500 Plus, da BIG, compra o que os fornecedores têm a receber do próprio grupo",2.01.05.02.09 Fundo de Investimento em Direitos Creditórios
+BR_CVM_024716,VAMO3,2021-09-30,2021-06-30,0.1775,9064000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2021-12-31,2021-09-30,0.7971,57809000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2022-03-31,2021-12-31,0.52,52964000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2022-06-30,2022-03-31,0.7935,86341000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2022-09-30,2022-06-30,0.6241,78944000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2022-12-31,2022-09-30,8.849,1356752000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2023-03-31,2022-12-31,7.8309,1305829000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2023-06-30,2023-03-31,10.5822,1914422000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2023-09-30,2023-06-30,10.8326,1991506000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2023-12-31,2023-09-30,8.9709,1724136000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2024-03-31,2023-12-31,6.6162,1376747000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2024-06-30,2024-03-31,5.5173,1232292000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2024-09-30,2024-06-30,4.8487,1098616000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2024-12-31,2024-09-30,4.5023,1120726000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.07 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2025-03-31,2024-12-31,5.2073,1055895000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2025-06-30,2025-03-31,4.0309,903096000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2025-09-30,2025-06-30,4.7862,1074180000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2025-12-31,2025-09-30,6.348,1461408000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2026-03-31,2025-12-31,5.6793,1304219000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_024716,VAMO3,2026-06-30,2026-03-31,5.0176,1153132000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.04.02.04 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2021-06-30,2021-03-31,0.0331,10575000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2021-09-30,2021-06-30,0.0268,9064000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2021-12-31,2021-09-30,0.018,7382000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2022-03-31,2021-12-31,0.0126,6043000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2022-06-30,2022-03-31,0.0095,4532000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2022-09-30,2022-06-30,0.0057,3021000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2022-12-31,2022-09-30,2.1811,1286995000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2023-03-31,2022-12-31,3.2712,2017017000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2023-06-30,2023-03-31,4.3875,2604734000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2023-09-30,2023-06-30,4.2794,2570176000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2023-12-31,2023-09-30,3.4813,2182694000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2024-03-31,2023-12-31,3.31,2321647000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2024-06-30,2024-03-31,3.8703,2903889000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2024-09-30,2024-06-30,3.5382,2728480000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2024-12-31,2024-09-30,2.9299,2370848000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2025-03-31,2024-12-31,2.2809,1916546000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2025-06-30,2025-03-31,2.8236,2360334000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2025-09-30,2025-06-30,3.2561,2739390000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2025-12-31,2025-09-30,4.05,3409105000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2026-03-31,2025-12-31,3.7276,3304231000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025003,SIMH3,2026-06-30,2026-03-31,3.3966,3028248000.0,nao,"caráter definitivo, sem qualquer coobrigação",2.01.05.02.04 Cessão de direitos creditórios | 2.02.02.02.03 Cessão de direitos creditórios
+BR_CVM_025070,PLPL3,2025-12-31,2025-09-30,3.6034,137934000.0,indefinido,"pró-soluto, com taxa (CDI + 2,04% e + 2,50%), sem cláusula de quem responde",2.01.05.02.08 Cessão de recebíveis | 2.02.02.02.05 Cessão de recebíveis
+BR_CVM_025070,PLPL3,2026-03-31,2025-12-31,6.1278,259688000.0,indefinido,"pró-soluto, com taxa (CDI + 2,04% e + 2,50%), sem cláusula de quem responde",2.01.05.02.08 Cessão de direitos sobre recebíveis | 2.02.02.02.05 Cessão de direitos sobre recebíveis
+BR_CVM_025070,PLPL3,2026-06-30,2026-03-31,6.2579,275926000.0,indefinido,"pró-soluto, com taxa (CDI + 2,04% e + 2,50%), sem cláusula de quem responde",2.01.05.02.08 Cessão de recebíveis | 2.02.02.02.05 Cessão de recebíveis
+BR_CVM_025291,BRAV3,2024-09-30,2024-06-30,1.0136,220354000.0,indefinido,"antecipação com banco, 220 milhões, sem cláusula de quem responde",2.01.05.02.11 Antecipação de recebíveis futuros

@@ -10,7 +10,8 @@
   empréstimo, financiamento ou título de dívida (``words``, expressões regulares) e não de outra coisa (``exclude_words``: partes relacionadas, arrendamento, derivativo, tributo).
   A linha de nome errado, que o próprio documento desmente, sai por exceção: ``denied`` traz ``{company_id, start, end, code, source}``.
 - ``debt_by_note``: soma também a conta de "Outras obrigações" cujo nome não diz que é dívida, mas a nota explicativa lida diz: recebível vendido com o risco
-  retido, cota de fundo que a companhia consolida, captação a juros do banco do grupo (decisões do pesquisador, 23/12/2026). ``notes`` traz
+  retido, cota de fundo que a companhia consolida, captação a juros do banco do grupo (decisões do pesquisador, 23/12/2026). Procura também no passivo ligado a
+  ativo à venda, onde fica parte da carteira cedida. ``notes`` traz
   ``{company_id, start, end, name, source}``, com o nome da conta (expressão regular) e o período que a leitura cobre. ``amounts`` ({prazo: valor}) é para a
   conta que mistura naturezas: entra só o valor que a nota separa naquela data, e só quando uma única conta do prazo tem aquele nome.
 - ``supplier_finance``: o risco sacado (o banco paga o fornecedor e a companhia paga o banco) fica fora da dívida, em ``supplier_finance_short`` e ``_long``: a
@@ -32,6 +33,7 @@ MAX_LINES, MAX_SUM = 24, 3
 DEBT_PARTS = ("debt", "loans", "debentures", "lease_inside")
 DEBT_PARENTS = ("2.01.04", "2.02.01")
 OTHER_PARENTS = {"2.01": ("2.01.05.02", "2.01.06.02"), "2.02": ("2.02.02.02", "2.02.04.02")}
+NOTE_PARENTS = {"2.01": (*OTHER_PARENTS["2.01"], "2.01.07.01"), "2.02": (*OTHER_PARENTS["2.02"], "2.02.05.01")}  # mais o passivo ligado a ativo à venda, onde a Tenda lança a carteira cedida
 
 
 def enabled(dictionary, key):
@@ -147,7 +149,7 @@ def _outermost(rows):
     return [r for r in rows if not any(r["account_code"].startswith(o["account_code"] + ".") for o in rows)]
 
 
-def _add_other_obligations(engine, cell, code, policy, method, counts):
+def _add_other_obligations(engine, cell, code, policy, method, counts, parents=OTHER_PARENTS):
     """``cell`` (account ``code``, the financial debt of one term) plus the lines of the other obligations of that term that ``counts(row, end)`` accepts, by the amount
     it gives. A line below another that counts is part of it; a line with the value of an account below the debt parent repeats it and stays out, and so does
     everything when the lines do not fit in the account that holds them. A line that already is in ``cell`` does not count twice."""
@@ -158,7 +160,7 @@ def _add_other_obligations(engine, cell, code, policy, method, counts):
         return cell
     limit, end = Decimal(str(policy["tolerance"])), str(next(iter(lines.values()))["end_date"])[:10]
     inside = {r["analytic_value"] for c, r in lines.items() if c.startswith(code + ".")}
-    parents = OTHER_PARENTS[code[:4]]
+    parents = parents[code[:4]]
     added = [c for c, r in lines.items() if c.startswith(parents) and r["canonical_id"] in cell.origins]
     nested = lambda a, b: a == b or a.startswith(b + ".") or b.startswith(a + ".")
     chosen = []
@@ -187,7 +189,7 @@ def debt_in_other_obligations(engine, cell, code, policy):
 def debt_by_note(engine, cell, code, policy):
     """The debt of one term plus the other obligations that a note read says are debt: the whole line, or the amount that the note separates in it."""
     company, term = engine.observation["company_id"], TERMS[code[:4]]
-    others = [r for c, r in sorted((document_lines(engine, cell, ("BPP",), code[:4]) if cell.value is not None else {}).items()) if c.startswith(OTHER_PARENTS[code[:4]]) and r["analytic_value"] > 0]
+    others = [r for c, r in sorted((document_lines(engine, cell, ("BPP",), code[:4]) if cell.value is not None else {}).items()) if c.startswith(NOTE_PARENTS[code[:4]]) and r["analytic_value"] > 0]
     named = lambda note: _outermost([r for r in others if re.search(note["name"], _plain(r["account_name"]))])
 
     def counts(row, end):
@@ -201,7 +203,7 @@ def debt_by_note(engine, cell, code, policy):
                 return amount if 0 < amount <= row["analytic_value"] else None
         return None
 
-    return _add_other_obligations(engine, cell, code, policy, NOTE, counts)
+    return _add_other_obligations(engine, cell, code, policy, NOTE, counts, NOTE_PARENTS)
 
 
 def supplier_finance(engine, cell, code, policy):
