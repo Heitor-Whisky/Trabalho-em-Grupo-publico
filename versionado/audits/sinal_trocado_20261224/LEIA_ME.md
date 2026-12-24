@@ -40,7 +40,7 @@ Na BrasilAgro de 09/2021 a conta é uma dedução da receita, então a receita t
 
 Quando a companhia corrigiu depois, a versão nova traz os mesmos números em todas as contas (Equatorial Pará, São Carlos, Multiplan, Biomm e BrasilAgro).
 
-Um efeito a mais: com o total certo, a parte dos controladores e a dos não controladores voltam a fechar com ele. Hoje elas ficam vazias em São Carlos, Multiplan, Guararapes, Bioma, Tenda, Trevisa e Blau, porque os controles viam a divergência.
+Um efeito a mais: com o total certo, a parte dos controladores e a dos não controladores voltam a fechar com ele. Hoje elas ficam vazias em São Carlos, Multiplan, Guararapes, Bioma, Tenda, Trevisa e Blau, e nos dez documentos da soma das partes, porque os controles viam a divergência.
 
 Na Mahle acontece o contrário. A companhia dividiu entre os sócios o lucro errado (230.225 e 5.157), e a divisão não fecha mais com o total certo. Ela fica vazia, com causa, nesse comparativo. O ITR original de 09/2018 traz a divisão certa (223.811 e 1.373).
 
@@ -95,7 +95,7 @@ Outras oito correções do catálogo também têm prova posterior à entrega. S�
 
 - **Kepler Weber, comparativo de 9M25 no ITR 09/2026 (162281).** Tem o mesmo erro (3.04.05 com 23.820, e lucro de 139.372 contra 91.518 no original), mas a correção deixa R$ 214 mil de diferença para o fluxo de caixa, acima da folga de R$ 5 mil, e não há divisão entre sócios que prove. Fica como publicado.
 - **Mahle, o terceiro trimestre isolado de 2018 no mesmo ITR 09/2019.** Traz a conta positiva (1.247), e a divisão entre os sócios foi feita sobre o lucro errado: nenhuma das duas provas serve. O ITR original está certo.
-- **Versão que não está nos dados abertos.** A busca não a lê. A versão 1 da DFP 2025 da Blau (155446) foi vista nas tabelas da v17, porque a versão 2 tinha o erro.
+- **Versão que não está nos dados abertos.** A busca não a lê. A versão 1 da DFP 2025 da Blau (155446) foi vista nas tabelas da v17, porque a versão 2 tinha o erro. Nos casos da soma das partes, as outras versões dos mesmos períodos que a v17 tem (Bardella 151335; Viver 155865 e 155982) já trazem a conta certa. A versão 1 do ITR 06/2026 da Rossi não está nem na v17 nem na safra de 07/12/2026.
 - **As versões 1 e 2 do ITR 03/2025 da Ybyrá** (147962 e 148153) não foram lidas.
 - **Erro sem rastro:** se a companhia nunca corrigiu, e o fluxo de caixa começa por um número que também não bate com o dobro de uma linha, a busca não o vê.
 
@@ -105,4 +105,4 @@ Outras oito correções do catálogo também têm prova posterior à entrega. S�
 python versionado/audits/sinal_trocado_20261224/gerar_regras.py
 ```
 
-Sem `--gravar`, só confere que as regras do arquivo são as que saem das linhas. `tests/test_sinal_trocado.py` faz o mesmo e passa as linhas corrigidas pelas somas da demonstração. As linhas vêm das tabelas liberadas da v17; as da Tenda, da safra de 07/12/2026, e as da Ybyrá, dos dados abertos, com o mesmo tratamento do preparo (na Bioma, as 2.174 linhas têm o mesmo identificador nas duas fontes).
+Sem `--gravar`, só confere que as regras do arquivo são as que saem das linhas. `tests/test_sinal_trocado.py` faz o mesmo e passa as linhas corrigidas pelas somas da demonstração. As linhas vêm das tabelas liberadas da v17; as da Tenda, da Allpark e da Rossi de 09/2026, da safra de 07/12/2026, e as da Ybyrá, dos dados abertos, com o mesmo tratamento do preparo (na Bioma, as 2.174 linhas têm o mesmo identificador nas duas fontes).

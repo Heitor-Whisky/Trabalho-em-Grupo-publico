@@ -1,8 +1,8 @@
 {
  "id": "sinal_trocado_20261224",
  "data": "2026-12-24",
- "descricao": "Despesa com sinal trocado no documento: a demonstração do resultado de 16 documentos traz uma despesa positiva, que o formulário soma, e o fluxo de caixa do documento do próprio período traz o lucro certo. As regras curadas SIGN_FLIP_ corrigem a despesa e os totais que a somam, desde a entrega do documento; a parte dos controladores volta a fechar com o total. No ITR 03/2022 da BrasilAgro (115809 e 114676) a correção já estava no catálogo da v17 e passa a valer desde a entrega, e não desde 09/05/2023. Os padrões são largos porque só cobrem a célula cuja linhagem traz a marca.",
- "decisao": "pesquisador, cartão de 24/12/2026 22:28 UTC: \"Corrigir só o resultado\"",
+ "descricao": "Despesa com sinal trocado no documento: a demonstração do resultado de 26 documentos traz uma conta com o sinal trocado, quase sempre uma despesa positiva, que o formulário soma; o fluxo de caixa, ou a soma da parte dos controladores com a dos não controladores, traz o lucro certo. As regras curadas SIGN_FLIP_ corrigem a despesa e os totais que a somam, desde a entrega do documento; a parte dos controladores volta a fechar com o total. No ITR 03/2022 da BrasilAgro (115809 e 114676) a correção já estava no catálogo da v17 e passa a valer desde a entrega, e não desde 09/05/2023. Os padrões são largos porque só cobrem a célula cuja linhagem traz a marca.",
+ "decisao": "pesquisador, cartão de 24/12/2026 22:28 UTC: \"Corrigir só o resultado\"; cartão de 24/12/2026 23:02 UTC: \"Aceitar a soma das partes\"",
  "documentos": [
   "versionado/live/regras_curadas.json",
   "versionado/live/datas_de_prova.json"
