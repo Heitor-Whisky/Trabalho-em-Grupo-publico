@@ -1,8 +1,8 @@
 # Errata da v17, reunida
 
-A v17 é a âncora e não muda. Esta página reúne o que se sabe estar errado nela, com o valor certo e a fonte, até 24/12/2026. A lista completa está em [errata_v17.csv](../../versionado/audits/errata_v17_20261224/errata_v17.csv): 8.701 linhas de 328 companhias. O que a Base 4.0 muda, regra por regra, está em [MUDANCAS.md](base_4_0/MUDANCAS.md).
+A v17 é a âncora e não muda. Esta página reúne o que se sabe estar errado nela, com o valor certo e a fonte, até 24/12/2026. A lista completa está em [errata_v17.csv](../../versionado/audits/errata_v17_20261224/errata_v17.csv): 8.715 linhas de 328 companhias. O que a Base 4.0 muda, regra por regra, está em [MUDANCAS.md](base_4_0/MUDANCAS.md).
 
-**Na base didática, que alimenta as regressões, são 4.118 linhas, numa base de 11.768 formações.** O valor da v17 foi conferido, em todos eles, contra o arquivo entregue.
+**Na base didática, que alimenta as regressões, são 4.132 linhas, numa base de 11.768 formações.** O valor da v17 foi conferido, em todos eles, contra o arquivo entregue.
 
 ## Tamanho por variável na base didática
 
@@ -12,12 +12,13 @@ A v17 é a âncora e não muda. Esta página reúne o que se sabe estar errado n
 | Dívida sobre ativo | 903 | 55 | 4,1 pontos, quase sempre para cima | 2 provados, 897 medidos, 4 dependem da rodada nova (MRV) |
 | Momento de 12 meses | 658 | 176 | 2,1 pontos | Medido; 149 não existiam na v17 |
 | Caixa | 526 | 46 | R$ 83 milhões; o certo costuma ser seis vezes o da v17 | Medido, com a nota explicativa lida |
-| Valor de mercado | 374 | 121 | 23% nas que têm valor certo | 209 provados, 21 medidos, 144 dependem da FF3 2.25 definitiva (110 vêm da auditoria da Base 4.0); 27 não existiam na v17 |
-| Retorno da janela seguinte | 243 | 132 | 1,1 ponto; 135 passam de 1 ponto | 26 provados, 213 medidos, 2 ficam sem valor, 2 dependem da rodada nova (Valid 09/2016 e Altona 03/2025) |
+| Valor de mercado | 317 | 120 | 20% nas que têm valor certo | 209 provados, 99 medidos (78 pela FF3 2.25 definitiva), 9 dependem da rodada nova; 27 não existiam na v17 |
+| Retorno da janela seguinte | 246 | 133 | 1,1 ponto; 135 passam de 1 ponto | 26 provados, 213 medidos, 5 ficam sem valor, 2 dependem da rodada nova (Valid 09/2016 e Altona 03/2025) |
 | Lucro de 12 meses | 210 | 75 | 6% | 193 medidos, 17 ficam sem valor |
 | Receita de 12 meses | 126 | 61 | 10% | 22 provados, 35 medidos, 69 ficam sem valor |
 | Caixa das operações de 12 meses | 41 | 23 | 7% | 10 medidos, 31 ficam sem valor |
 | Ativo médio e razões que dependem dele | 83 | 15 | 3% a 9% no ativo médio | 34 ficam sem valor em duas razões e 17 no ativo médio; os outros são medidos |
+| Alerta da janela seguinte (`janela_com_alerta` e as marcas que o compõem) | 68 | 25 | a marca passa de falsa a verdadeira | Provado: houve evento na janela e a v17 não avisava |
 | Demonstração mais velha que a já entregue | 12 | 11 | um trimestre ou mais | Depende da rodada nova: mudam todas as contas da linha |
 | Outros (Smart Fit 03/2023, Blue Tech 09/2020 e razões soltas) | 9 | | | Um provado, os demais medidos |
 
@@ -41,6 +42,7 @@ O arquivo [resumo_por_variavel.csv](../../versionado/audits/errata_v17_20261224/
 **Cuidados:**
 - A dívida sobre ativo certa mantém a definição da v17, com o arrendamento que a companhia põe dentro da dívida. A Base 4.0 tira o arrendamento, e isso é mudança de definição, não errata.
 - Nos valores de mercado em que o último documento da prova só saiu depois da formação, a `observacao` dá a data. Quem quiser só o que se sabia na época deve tratá-los à parte.
+- Nove valores de mercado seguem sem valor certo: três da Iguatemi (a preferencial vale pela unit, conta que só sai na rodada nova) e seis em que a FF3 2.25 fica a três vezes ou mais da v17 e falta ler o documento (Minupar 03/2012, Lupatech 03/2013, PRIO Forte 12/2017 e 03/2018, Serena Geração 03/2018 e Sequoia 06/2026).
 - No beta, no momento e na maior parte dos retornos, a v17 não leu errado: usou o preço ajustado do Yahoo, e a série completa da B3 dá outro número.
 
 ## Conhecido, mas sem linha na lista
@@ -49,6 +51,8 @@ O arquivo [resumo_por_variavel.csv](../../versionado/audits/errata_v17_20261224/
 | --- | ---: | --- |
 | Saídas da bolsa cuja janela a v17 não tem | 60 janelas | A linha não existe na v17; os retornos estão no [registro](../../versionado/live/deslistagem/registro_deslistagem.csv) |
 | Retornos que mudam entre 0,1 e 1 ponto com a série da B3 | 691 janelas | Só há a contagem ([medição](../../versionado/audits/yahoo_b3_completa_20261224/LEIA_ME.md)); a lista sai com a rodada nova |
+| Janelas sem o rótulo que compara as duas fontes de preço (`return_cross_check`), sem alerta de evento | 709 janelas | Falta só o rótulo, o retorno não muda ([janelas sem rótulo](../../versionado/audits/janelas_sem_rotulo_20261224/LEIA_ME.md)) |
+| Valores de mercado que a auditoria da Base 4.0 apontou e a v17 tinha certos | 57 formações | A FF3 2.25 definitiva confirma a v17 até 1%; quase todos são GOL, Azul e Track & Field, em que a ação ordinária vale a fração do estatuto |
 | Linhas da v17 que a Base 3.0 não tem | 73 | Estão em [linhas_fora_da_base_3_0.csv](../../versionado/audits/errata_v17_20261224/insumos/linhas_fora_da_base_3_0.csv); a causa de cada uma não foi levantada |
 | Crescimentos com base na companhia-veículo | 180 células | Só há a contagem ([veículo](../../versionado/audits/veiculo_20261208/LEIA_ME.md)); o certo é ficar sem valor |
 | Células do painel que as regras da rodada5 mudaram | 17.334 na data | A comparação é com a rodada4, não com a v17 ([recibo](../../versionado/audits/conferencia_20261209/pc/parte_r5/LEIA_ME.md)). As de lucro, receita e caixa das operações que chegam à base estão na lista |

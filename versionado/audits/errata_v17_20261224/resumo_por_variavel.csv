@@ -3,17 +3,21 @@ base,beta_capm,933,98,0,933,0,0,0.0932,na unidade da variável
 base,debt_assets_pct,903,55,4,897,0,2,4.0564,na unidade da variável
 base,mom_12_1,658,176,0,658,0,0,0.0207,na unidade da variável
 base,cash,526,46,0,526,0,0,516.2217,% do valor da v17
-base,market_value,374,121,144,21,0,209,23.0173,% do valor da v17
-base,return_future_pct,243,132,2,213,2,26,1.1236,na unidade da variável
+base,market_value,317,120,9,99,0,209,20.3751,% do valor da v17
+base,return_future_pct,246,133,2,213,5,26,1.1236,na unidade da variável
+base,janela_com_alerta,64,25,0,0,0,64,,% do valor da v17
 base,reference_date,12,11,12,0,0,0,,% do valor da v17
 base,cfo_ttm,5,5,0,1,4,0,25.2951,% do valor da v17
 base,asset_turnover,2,2,0,2,0,0,103.6246,% do valor da v17
 base,cfo_assets_pct,2,2,0,2,0,0,24.7687,na unidade da variável
+base,restituicao_capital_na_janela,2,2,0,0,0,2,,% do valor da v17
 base,roa_pct,2,2,0,2,0,0,16.9297,na unidade da variável
 base,assets,1,1,0,1,0,0,7.8365,% do valor da v17
+base,bdi58_na_janela,1,1,0,0,0,1,,% do valor da v17
 base,equity_total,1,1,0,1,0,0,0.9074,% do valor da v17
 base,net_income_total_ttm,1,1,0,1,0,0,203.8488,% do valor da v17
 base,revenue_ttm,1,1,0,1,0,0,142.7314,% do valor da v17
+base,situacao_especial_na_janela,1,1,0,0,0,1,,% do valor da v17
 base e painel,net_income_total_ttm,209,75,0,192,17,0,6.3517,% do valor da v17
 base e painel,revenue_ttm,125,61,0,34,69,22,9.8802,% do valor da v17
 base e painel,cfo_ttm,36,22,0,9,27,0,6.1947,% do valor da v17

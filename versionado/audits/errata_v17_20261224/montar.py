@@ -161,12 +161,10 @@ for r in registro.itertuples():
     if chave in contra.index:
         c = contra.loc[chave]
         if c["vale"] == "linha_base" and c["causa"] != "arredondamento":
-            situacao = DEPENDE
-            observacao = (f"Dois candidatos: {certo:.0f} no registro de erros provados e {numero(c['me_linha_base']):.0f} "
-                          "na FF3 2.25, que lê documento mais novo e ainda não é definitiva.")
-            if iguais(v17, certo):
-                # A v17 tem o valor do registro; só a 2.25 definitiva dirá se o documento mais novo o troca.
-                observacao += " A v17 já traz o primeiro."
+            # A FF3 2.25 definitiva lê documento mais novo que o do registro.
+            situacao = MEDIDO
+            observacao = f"O registro de erros provados dava {certo:.0f}; a FF3 2.25 lê documento mais novo ({texto(c['documento'])})."
+            certo = numero(c["me_linha_base"])
     prova = texto(datas.get(chave, ""))
     if situacao == PROVADO and prova and prova > formacao:
         observacao = f"O último documento da prova foi entregue em {prova}, depois da formação."
@@ -174,15 +172,43 @@ for r in registro.itertuples():
     na_base(r.company_id, formacao, "market_value", v17, certo, situacao=situacao, natureza=natureza, unidade="R$",
             causa=r.motivo, fonte=f"versionado/live/capitalizacao/erro_provado.csv ({r.camada}); {texto(r.documento)}",
             observacao=observacao)
+# Linhas que o registro não tem e que a FF3 2.25 definitiva mede. A ON sem pregão próprio vale a fração que o estatuto
+# lhe dá (`on_por_pn`, de estruturais.json). Diferença de três vezes ou mais não é aceita sem ler o documento.
+ff3 = pd.read_csv(AQUI / "insumos" / "ff3_2_25_linhas_da_auditoria.csv").set_index(["company_id", "ano_mes"])
+ESTRUTURAIS = {r["company_id"]: r for r in json.loads((CAP / "estruturais.json").read_text(encoding="utf-8"))["regras"]}
+
+
+def pela_ff3(company_id: str, formacao: str, causa: str, fonte: str) -> None:
+    v17, f = numero(B.loc[(company_id, formacao), "market_value"]), ff3.loc[(company_id, formacao[:7])]
+    fonte += "; FF3 2.25 definitiva, extrato em versionado/audits/errata_v17_20261224/insumos/ff3_2_25_linhas_da_auditoria.csv"
+    certo, regra = numero(f["me_documental"]), ESTRUTURAIS.get(company_id, {}).get("regra")
+    if regra and regra["tipo"] == "direitos_economicos":
+        if f["on_por_pn"] != regra["denominador"]:
+            raise SystemExit(f"{company_id}: fração do estatuto diferente da de estruturais.json")
+        certo = (f["q_ON"] / f["on_por_pn"] + f["q_PN_total"]) * f["p_PN"]
+    elif regra:
+        na_base(company_id, formacao, "market_value", v17, np.nan, situacao=DEPENDE, natureza="em aberto", unidade="R$",
+                causa=causa, fonte=fonte, observacao="A classe sem pregão vale pela unit, e essa conta só sai na rodada nova.")
+        return
+    if abs(certo / v17 - 1) < 0.01:
+        fora("valor de mercado: a auditoria duvidou da quantidade e a FF3 2.25 definitiva confirma a v17 (até 1%)")
+    elif max(certo / v17, v17 / certo) >= 3:
+        na_base(company_id, formacao, "market_value", v17, np.nan, situacao=DEPENDE, natureza="em aberto", unidade="R$",
+                causa=causa, fonte=fonte, observacao=f"A FF3 2.25 dá {certo:.0f}, três vezes ou mais de distância da v17: "
+                "falta ler o documento antes de aceitar um dos dois.")
+    else:
+        na_base(company_id, formacao, "market_value", v17, certo, situacao=MEDIDO, natureza="erro", unidade="R$",
+                causa=causa, fonte=fonte)
+
+
 for company_id, mes in [("BR_CVM_021482", "2013-12"), ("BR_CVM_025160", "2025-12"), ("BR_CVM_027740", "2017-12")]:
     if (company_id, mes) in vistos:
         raise SystemExit(f"{company_id} {mes} entrou no registro: rever a linha de espera")
     formacao = FORMACAO_NO_MES[(company_id, mes)]
-    na_base(company_id, formacao, "market_value", numero(B.loc[(company_id, formacao), "market_value"]), np.nan,
-            situacao=DEPENDE, natureza="erro", unidade="R$",
-            causa="A triagem dos dezembros apontou a quantidade de ações da linha como errada; o valor certo não está no registro.",
-            fonte="docs/pesquisa/pendencias/capitalizacao_no_pacote.md; "
-                  "versionado/audits/conferencia_20261209/pc/parte_p11/triagem_dezembro_p11.csv")
+    pela_ff3(company_id, formacao,
+             "A triagem dos dezembros apontou a quantidade de ações da linha como errada; o valor certo não está no registro.",
+             "docs/pesquisa/pendencias/capitalizacao_no_pacote.md; "
+             "versionado/audits/conferencia_20261209/pc/parte_p11/triagem_dezembro_p11.csv")
 
 base3 = pd.read_csv(AQUI / "insumos" / "base_3_0_contra_v17.csv")
 F3 = "Base 3.0 (rodada5); extrato em versionado/audits/errata_v17_20261224/insumos/base_3_0_contra_v17.csv"
@@ -194,7 +220,7 @@ for r in base3[base3["variavel"] == "market_value"].itertuples():
     na_base(r.company_id, r.formation_date, "market_value", r.valor_v17, r.valor_base3, situacao=MEDIDO, natureza="faltava",
             unidade="R$", causa="A v17 não tinha a quantidade de ações entregue até a data; a Base 3.0 tem.", fonte=F3)
 
-# Casos lidos na auditoria da Base 4.0: a quantidade de ações é antiga, e o valor certo sai da FF3 2.25 definitiva.
+# Casos lidos na auditoria da Base 4.0: a auditoria viu a quantidade de ações como antiga; quem decide é a FF3 2.25.
 F_AUD = "versionado/audits/auditoria_base40_20261224/leituras_rodada5.csv"
 leituras = pd.read_csv(RAIZ / F_AUD)
 leituras = leituras[leituras["na_4_0"] == "some"]
@@ -207,9 +233,7 @@ for r in leituras[leituras["conferencia"].isin(QUANTIDADE)].drop_duplicates(["co
         continue
     if chave in mercado_mudou:
         raise SystemExit(f"auditoria: {chave} mudou entre a v17 e a Base 3.0; a leitura não vale para a v17")
-    na_base(*chave, "market_value", numero(B.loc[chave, "market_value"]), np.nan, situacao=DEPENDE, natureza="erro", unidade="R$",
-            causa="Quantidade de ações desatualizada. " + r.leitura, fonte=F_AUD + f" ({r.conferencia})",
-            observacao="Lido na Base 3.0, que traz nesta linha o mesmo valor da v17.")
+    pela_ff3(*chave, "A auditoria da Base 4.0 apontou a quantidade de ações como desatualizada.", F_AUD + f" ({r.conferencia})")
 
 # --- retorno da janela seguinte --------------------------------------------------------------------------------
 retornos: dict[tuple[str, str], dict] = {}
@@ -240,6 +264,14 @@ for r in d[d["decisao"].isin(["corrigir", "suspender"])].itertuples():
             "Direito de subscrição sem preço que o meça: a janela fica suspensa." if suspende
             else f"O retorno não trazia o valor do direito de subscrição {r.direito}, dia ex {r.dia_ex}.",
             A + "avisos_ipe_20261224/direitos_janelas.csv")
+# A janela suspensa que só está no registro dos direitos (a B3 não marcou o dia ex).
+F_DIR = "versionado/live/direitos_subscricao/direitos_subscricao.csv"
+d = ler(RAIZ / F_DIR)
+for r in d[(d["tipo"] == "direito") & (d["decisao"] == "suspender")].itertuples():
+    chave = (r.company_id, r.formation_date)
+    if chave in B.index and chave not in retornos:
+        retorno(*chave, numero(B.loc[chave, "return_future_pct"]), np.nan, VAZIO, "erro",
+                "Direito de subscrição sem preço que o meça: a janela fica suspensa.", F_DIR, texto(r.motivo))
 d = ler(AUD / "avisos_ipe_20261224/acoes_janelas.csv")
 for r in d[d["decisao"] == "corrigir"].itertuples():
     retorno(r.company_id, r.formation_date, r.v17_pct, r.com_a_acao_pct, PROVADO, "erro",
@@ -297,6 +329,30 @@ for r in d.itertuples():
 for (company_id, formacao), r in sorted(retornos.items()):
     na_base(company_id, formacao, "return_future_pct", r["v17"], r["certo"], situacao=r["situacao"], natureza=r["natureza"],
             causa=r["causa"], fonte=r["fonte"], observacao=r["observacao"], unidade="%", atol=6e-3)
+
+# --- alerta da janela do retorno: 0 = sem alerta, 1 = com alerta ---------------------------------------------------
+F_ALERTA = A + "janelas_sem_rotulo_20261224/janelas.csv"
+F_MARCAS = A + "janelas_sem_rotulo_20261224/marcas_refeitas.csv"
+MARCAS = {"restituicao_capital_na_janela": "restituição de capital", "situacao_especial_na_janela": "pregões em situação especial",
+          "bdi58_na_janela": "pregões no boletim 58"}
+d = ler(RAIZ / F_ALERTA)
+fora("retorno: janela sem o rótulo que compara as duas fontes (return_cross_check), sem alerta de evento",
+     int((~d["alerta_por_evento"]).sum()))
+alertas = {(r["company_id"], r["formation_date"]): ([t for c, t in MARCAS.items() if r[c]], F_ALERTA)
+           for r in d[d["alerta_por_evento"]].to_dict("records")}
+for r in ler(RAIZ / F_MARCAS).itertuples():
+    if r.na_base_nova and r.coluna in MARCAS:
+        # A janela já podia ter alerta por outro motivo; o que está errado é a marca.
+        na_base(r.company_id, r.formation_date, r.coluna, 0.0, 1.0, situacao=PROVADO, natureza="erro", unidade="0 não, 1 sim",
+                causa="O evento existe e a janela aparecia sem ele: " + MARCAS[r.coluna] + ".", fonte=F_MARCAS,
+                observacao="O retorno não muda por isso.")
+        chave = (r.company_id, r.formation_date)
+        if not B.loc[chave, "janela_com_alerta"]:
+            alertas.setdefault(chave, ([], F_MARCAS))[0].append(MARCAS[r.coluna])
+for (company_id, formacao), (marcas, fonte) in sorted(alertas.items()):
+    na_base(company_id, formacao, "janela_com_alerta", 0.0, 1.0, situacao=PROVADO, natureza="erro", unidade="0 não, 1 sim",
+            causa="A janela tem evento e aparecia sem alerta: " + ", ".join(marcas) + ".", fonte=fonte,
+            observacao="O retorno não muda por isso.")
 
 # --- momento e beta --------------------------------------------------------------------------------------------
 d = ler(AUD / "sinais_b3_20261224/saidas/sinais_que_mudam.csv")
