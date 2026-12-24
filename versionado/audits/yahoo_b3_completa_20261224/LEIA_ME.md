@@ -49,9 +49,17 @@ Avisos de que depende saber se o Yahoo contou o provento duas vezes ou se falta 
 | CLSC4 | 02/05/2024 | 0,40% | R$ 0,0337 (duas parcelas) | -0,41 |
 | PTBL3 | 24/03/2022 | 0,52% | R$ 0,0247 | -0,31 |
 
-As três janelas do controle também esperam leitura: AXIA3 (Eletrobras ON, 30/12/2013), BRKM3 (27/03/2014) e CMIG3 (17/12/2012).
+As três janelas do controle já têm causa em [proventos_errados_no_yahoo.csv](../causas_estresse_20261223/proventos_errados_no_yahoo.csv): nenhuma tem dia ex no pregão que o Yahoo ajusta. Na BRKM3 é o dividendo de abril com a data errada. O retorno da v17, que já é o da B3, está certo nas três.
 
-**Antes da rodada inteira:** as colunas `return_cross_check` e `provento_repetido_estado` vêm da base de origem. A janela trocada precisa do rótulo novo.
+## Os rótulos da janela trocada
+
+`return_cross_check`, `janela_com_alerta` e `provento_repetido_estado` vêm de duas tabelas de alerta da base de origem. Sem refazê-las, a janela que passou à B3 seguiria como divergência aberta. O passo `conferir-formacao-retornos` grava as duas de novo e a configuração da base passa a lê-las:
+
+- **`return_cross_check`:** a janela trocada vira `corrigido_para_b3`, e a paga pela oferta pública vira `saida_opa_dinheiro`. A que já só tinha a B3 segue `somente_b3`. A que fica no Yahoo não muda.
+- **`janela_com_alerta`:** a base recalcula do rótulo novo.
+- **`provento_repetido_estado`:** o teste valia para a série do Yahoo. A janela que saiu dela passa a `nao_testado`.
+
+O recibo do passo (`formacao.json`) conta as janelas com rótulo novo em `janelas_com_rotulo_novo`.
 
 ## Refazer
 

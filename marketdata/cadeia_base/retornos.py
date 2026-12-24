@@ -17,7 +17,8 @@ que a tabela ``parcelas`` manda somar (cartão de 23/12/2026): a série montada 
    mudam ``inputs.return_corrections`` e a saída.
 2. ``formation`` (o motor), A e B.
 3. ``conferir-formacao-retornos``: as colunas do retorno só mudam nas janelas corrigidas, e com o valor da correção; momento e betas, só em formação
-   posterior da companhia, ou de quem a sucede, a uma janela cuja correção chega aos sinais (``signal_windows``); todo o resto é igual. Aprovada, grava a marca e a configuração da base.
+   posterior da companhia, ou de quem a sucede, a uma janela cuja correção chega aos sinais (``signal_windows``); todo o resto é igual. Aprovada, grava a
+   marca, os alertas de janela com o rótulo novo (``relabel_alerts``) e a configuração da base.
 4. ``prepare-estimation`` (o motor).
 5. ``conferir-retornos``: contra a base de que o passo partiu, uma linha só entra na amostra ou sai dela se a janela dela foi corrigida e só por passo de
    retorno; uma célula só muda se a célula da formação de que ela vem mudou; a winsorização é recalculada pelos limites gravados, e um limite só muda em
@@ -80,6 +81,7 @@ ELIGIBILITY = ("exclusion_reasons", "primary_exclusion", "included_main")
 DERIVED_SOURCES = {"return_available": ["return_yahoo_adj_3m", "technical_available_3m"], "horizon_state": ["return_yahoo_adj_3m", "technical_available_3m"],
                    "return_extreme_review": ["return_yahoo_adj_3m"],
                    "return_source": ["return_yahoo_adj_3m", "entry_price_source_3m"]}  # a fonte muda mesmo quando a B3 dá o retorno do Yahoo
+LABEL_COLUMNS = ("return_cross_check", "janela_com_alerta", "provento_repetido_estado")  # o que muda com o rótulo da segunda fonte de uma janela
 COMPANY_COUNTS = ("company_rows_main", "company_rows_common")
 
 
@@ -262,6 +264,29 @@ def remark(marks: pl.DataFrame, kept: pl.DataFrame, corrected: pl.DataFrame) -> 
     if lost.height:
         raise SystemExit(f"{lost.height} janelas perdem {MARK} sem correção neste passo: {lost.head(5).rows()}")
     return out, pl.concat([gone, came])
+
+
+def relabel_alerts(alerts: pl.DataFrame, delta: pl.DataFrame) -> tuple:
+    """(alertas com o rótulo da segunda fonte (``return_cross_check``) da correção nova, as linhas em que ele mudou e o rótulo novo). A tabela vem da base de
+    origem e descreve o retorno que a janela tinha: sem isto, a que passou à B3 seguiria como divergência aberta. A suspensa fica sem retorno e sem rótulo novo, e a que só tem a B3 segue ``somente_b3`` ao ser refeita."""
+    from marketdata.services.return_crosscheck import LABEL
+
+    label = pl.col("correction_type").replace_strict(LABEL, default=None, return_dtype=pl.String)
+    new = _keyed(delta).select(*KEY, label.alias("_novo")).filter(pl.col("_novo").is_not_null())
+    keyed = _keyed(alerts).join(new, on=KEY, how="left", maintain_order="left")
+    only_b3 = (pl.col("return_cross_check") == "somente_b3").fill_null(False) & (pl.col("_novo") == LABEL["b3_series"])
+    keyed = keyed.with_columns(pl.when(only_b3).then(None).otherwise(pl.col("_novo")).alias("_novo"))
+    moved = keyed.filter(pl.col("_novo").is_not_null() & pl.col("_novo").ne_missing(pl.col("return_cross_check"))).select(*KEY, pl.col("_novo").alias("rotulo"))
+    return alerts.with_columns(pl.coalesce(keyed["_novo"], alerts["return_cross_check"]).alias("return_cross_check")), moved
+
+
+def untested(tested: pl.DataFrame, moved: pl.DataFrame) -> pl.DataFrame:
+    """As janelas que o teste do provento repetido da v9 leu, sem as que passaram à B3 agora: o teste valia para a série da B3, e a delas era a do Yahoo."""
+    from marketdata.services.return_crosscheck import LABEL
+
+    on_b3 = moved.filter(pl.col("rotulo") == LABEL["b3_series"]).select(KEY)
+    keep = _keyed(tested).select(KEY).with_row_index("_i").join(on_b3, on=KEY, how="anti")["_i"]
+    return tested[keep.sort().to_list()]
 
 
 def declaration(path: Path) -> dict:
@@ -545,7 +570,7 @@ def conferir_formacao(c) -> dict:
     config = _approved_config(c)
     out, target, source = folder(c), base_folder(c), origin(c)
     assert_writable(c, out)
-    for p in (out / "camadas", target):
+    for p in (out / "camadas", out / "alertas", target):
         if p.exists():
             raise SystemExit(f"{p} já existe")
     runs = {run: _compare_run(c, run) for run in ("A", "B")}
@@ -558,21 +583,35 @@ def conferir_formacao(c) -> dict:
     delta = pl.read_parquet(formation / "correcoes_novas.parquet")
     kept = _keyed(pl.read_parquet(formation / "janelas_no_yahoo.parquet")).select(KEY)
     marks, remarked = remark(pl.read_csv(source["camadas"] / "marcas.csv", infer_schema_length=0), kept, _keyed(delta).select(KEY))
-    pl.concat([runs["B"][1], remarked.with_columns(pl.lit(MARK).alias("coluna"))]).sort(*KEY, "coluna").write_csv(cells)
+    cfg = read_json(source["base"] / "base.json")
+    labels, relabeled = {}, None
+    if "window_alerts" in cfg["inputs"]:
+        path = Path(cfg["inputs"]["window_alerts"])
+        table, relabeled = relabel_alerts(pl.read_csv(path) if path.suffix.lower() == ".csv" else pl.read_parquet(path), delta)
+        labels["window_alerts"] = (out / "alertas/alertas_janela.parquet", table)
+        if "v9_window_alerts" in cfg["inputs"]:
+            labels["v9_window_alerts"] = (out / "alertas/janelas_testadas_provento_alertas.parquet", untested(pl.read_parquet(cfg["inputs"]["v9_window_alerts"]), relabeled))
+    changed = [runs["B"][1], remarked.with_columns(pl.lit(MARK).alias("coluna"))]
+    changed += [relabeled.select(*KEY, pl.lit(n).alias("coluna")) for n in LABEL_COLUMNS] if relabeled is not None else []
+    pl.concat(changed).sort(*KEY, "coluna").write_csv(cells)
     (out / "camadas").mkdir(parents=True)
+    if labels:
+        (out / "alertas").mkdir(parents=True)
+    for p, table in labels.values():
+        table.write_parquet(p)
     for name in LAYER_OUTPUTS:
         if name != "marcas.csv":
             shutil.copy2(source["camadas"] / name, out / "camadas" / name)
     (out / "camadas/marcas.csv").write_text(marks.write_csv(), encoding="utf8", newline="")
-    cfg = read_json(source["base"] / "base.json")
     new = with_scenario(cfg, delta.filter(pl.col("correction_type") == "delisting_last_trade").height > 0)
     new = without_b3_only(new, pl.read_parquet(formation / "resultado" / PANEL_TABLE, columns=["provider_symbol"])["provider_symbol"].unique().to_list())
-    swapped = {**{k: formation / "resultado" / f for k, f in FORMATION_FILES.items() if k in cfg["inputs"]}, "row_flags": out / "camadas/marcas.csv"}
+    swapped = {**{k: formation / "resultado" / f for k, f in FORMATION_FILES.items() if k in cfg["inputs"]}, "row_flags": out / "camadas/marcas.csv",
+               **{k: p for k, (p, _) in labels.items()}}
     for k, p in swapped.items():
         new["inputs"][k] = absolute(c, p)
     new["output"] = absolute(c, target / "resultado")
     write_json(target / "base.json", new)
-    receipt |= {"janelas_no_yahoo": kept.height, "origem": rel(c, source["base"] / "base.json"), "origem_sha256": sha(source["base"] / "base.json"),
+    receipt |= {"janelas_no_yahoo": kept.height, "janelas_com_rotulo_novo": relabeled.height if relabeled is not None else 0, "origem": rel(c, source["base"] / "base.json"), "origem_sha256": sha(source["base"] / "base.json"),
                 "configuracao_sha256": sha(target / "base.json"), "celulas_mudadas_sha256": sha(cells),
                 "trocados": {k: {"antes": cfg["inputs"][k], "depois": new["inputs"][k], "depois_sha256": sha(new["inputs"][k])} for k in swapped}}
     write_json(c.O / "retornos/formacao.json", receipt)

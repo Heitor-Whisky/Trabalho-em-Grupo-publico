@@ -96,6 +96,28 @@ def test_o_passo_parte_da_capitalizacao_nova_e_corrige_so_as_janelas_das_regras(
     assert (marks[capitalizacao.MARK] == "true").sum() == 3  # a marca da capitalização nova segue
 
 
+def test_a_janela_que_passa_a_b3_ganha_o_rotulo_novo(world):
+    base = {n: pl.read_parquet(p / "resultado/base_principal.parquet").with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10))
+            for n, p in (("antes", retornos.origin(world)["base"]), ("depois", retornos.base_folder(world)))}
+    labels = lambda f, *k: {(r[0], r[1]): r[2:] for r in f.select(*comum.KEY, "return_cross_check", "janela_com_alerta", "provento_repetido_estado").rows()}
+    assert set(labels(base["antes"]).values()) == {("divergencia_1_5pp", True, "nao_se_aplica")}
+    after = labels(base["depois"])
+    assert after.pop(KEPT) == ("divergencia_1_5pp", True, "nao_se_aplica")  # a que ficou no Yahoo não muda
+    after.pop(MOVED[1], None)  # a da saída da bolsa não tinha retorno, nem rótulo
+    assert set(after.values()) == {("corrigido_para_b3", False, "nao_testado")}
+    assert json.loads((world.O / "retornos/formacao.json").read_text("utf8"))["janelas_com_rotulo_novo"] > 50
+
+
+def test_o_rotulo_novo_sai_do_tipo_da_correcao():
+    alerts = pl.DataFrame({"company_id": list("ABCDE"), "formation_date": [date(2021, 6, 30)] * 5, "return_cross_check": ["concordante", "somente_b3", "concordante", "divergencia_1_5pp", None]})
+    delta = pl.DataFrame({"company_id": list("ABCE"), "formation_date": [date(2021, 6, 30)] * 4, "correction_type": ["b3_series", "b3_series", "suspend", "opa_cash_exit"]})
+    out, moved = retornos.relabel_alerts(alerts, delta)
+    assert out["return_cross_check"].to_list() == ["corrigido_para_b3", "somente_b3", "concordante", "divergencia_1_5pp", "saida_opa_dinheiro"]
+    assert out.schema == alerts.schema and moved["company_id"].to_list() == ["A", "E"]
+    # o teste do provento repetido valia para a série da B3: a que era do Yahoo passa a não testada
+    assert retornos.untested(alerts.select("company_id", "formation_date"), moved)["company_id"].to_list() == list("BCDE")
+
+
 def test_o_controle_da_formacao_reprova_o_que_as_correcoes_nao_explicam(world):
     old, new = panels(world)
     delta = pl.read_parquet(retornos.folder(world) / "formacao/B/correcoes_novas.parquet")
