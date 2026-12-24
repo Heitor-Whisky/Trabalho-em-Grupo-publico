@@ -142,31 +142,36 @@ def changed_projection(old: dict, new: dict) -> list:
 def reading_documents(paths: list, dictionary: dict) -> dict:
     """{prefix: document_ids} where a balance reading of ``dictionary`` can act, for the lines of ``changed_projection``. Whole, the two sections of the liabilities
     are 9 million rows, four times the candidates: the preparation passed 12 GB (24/12/2026). The conditions are those of the readings themselves
-    (balance_evidence): a debt parent at zero with a filled line below it, a line of the other obligations with the name of a debt, a company with the note read."""
+    (balance_evidence): a debt parent at zero with a filled line below it, a line of the other obligations with the name of a debt, a line with the name of supplier
+    finance (also at zero, which has its own cause), a company with the note read. The debt line itself is a candidate already, so the other documents keep their cause."""
     from marketdata.analytics import balance_evidence as reading
 
-    debt, other, cash = (dictionary.get(k) if reading.enabled(dictionary, k) else None for k in (reading.DEBT, reading.OTHER, reading.CASH))
+    policy = {k: dictionary[k] for k in (reading.CASH, reading.DEBT, reading.OTHER, reading.NOTE, reading.SUPPLIER) if reading.enabled(dictionary, k)}
     code, value, keys = pl.col("account_code"), pl.col("analytic_value"), ["document_id", "consolidated", "end_date", "section"]
     below = lambda parents: pl.any_horizontal([code.str.starts_with(p + ".") for p in parents])
-    parents, others = list(reading.DEBT_PARENTS), [p for group in reading.OTHER_PARENTS.values() for p in group]
-    zero, filled, named, companies = [], [], [], []
+    others = [p for group in reading.OTHER_PARENTS.values() for p in group]
+    noted = lambda rows, key: rows.filter(pl.col("company_id").is_in(sorted({n["company_id"] for n in policy[key].get("notes") or []}))).select("document_id").unique().collect()
+    held, acting, zero, filled = [], [], [], []
     for path in paths:
-        rows = pl.scan_parquet(path).with_columns(pl.col("document_id").cast(pl.String))
-        if cash:
-            companies.append(rows.filter(pl.col("company_id").is_in(sorted({n["company_id"] for n in cash.get("notes") or []}))).select("document_id").unique().collect())
-        if debt or other:
-            lines = rows.filter(pl.col("statement_type").eq("BPP") & value.ne(0)).with_columns(code.str.slice(0, 4).alias("section"))
-        if debt:
-            zero.append(rows.filter(pl.col("statement_type").eq("BPP") & code.is_in(parents) & value.eq(0)).with_columns(code.str.slice(0, 4).alias("section")).select(keys).unique().collect())
-            filled.append(lines.filter(below(parents)).select(keys).unique().collect())
-        if other:
-            found = lines.filter(below(others) & value.gt(0)).select("document_id", "section", "account_name").unique().collect()
-            names = [n for n in found["account_name"].unique().to_list() if reading.named_as_debt(other, n)]
-            named.append(found.filter(pl.col("account_name").is_in(names)).select("document_id", "section"))
-    sections = [pl.concat(zero).join(pl.concat(filled), on=keys, how="semi").select("document_id", "section")] if debt else []
-    sections = pl.concat(sections + named).unique() if debt or other else pl.DataFrame(schema={"document_id": pl.String, "section": pl.String})
-    out = {s: sorted(sections.filter(pl.col("section") == s)["document_id"].to_list()) for s in reading.OTHER_PARENTS}
-    held = sorted(pl.concat(companies)["document_id"].unique().to_list()) if cash else []
+        rows = pl.scan_parquet(path).with_columns(pl.col("document_id").cast(pl.String), code.str.slice(0, 4).alias("section"))
+        liabilities = rows.filter(pl.col("statement_type").eq("BPP") & pl.col("section").is_in(list(reading.OTHER_PARENTS)))
+        if reading.CASH in policy:
+            held.append(noted(rows, reading.CASH))
+        if reading.NOTE in policy:
+            acting += [noted(rows, reading.NOTE).with_columns(pl.lit(s).alias("section")) for s in reading.OTHER_PARENTS]
+        if reading.DEBT in policy:
+            zero.append(liabilities.filter(code.is_in(list(reading.DEBT_PARENTS)) & value.eq(0)).select(keys).unique().collect())
+            filled.append(liabilities.filter(below(reading.DEBT_PARENTS) & value.ne(0)).select(keys).unique().collect())
+        for key, where in ((reading.OTHER, below(others) & value.gt(0)), (reading.SUPPLIER, pl.lit(True))):
+            if key in policy:
+                found = liabilities.filter(where).select("document_id", "section", "account_name").unique().collect()
+                names = [n for n in found["account_name"].unique().to_list() if reading.name_matches(n, policy[key])]
+                acting.append(found.filter(pl.col("account_name").is_in(names)).select("document_id", "section"))
+    if zero:
+        acting.append(pl.concat(zero).join(pl.concat(filled), on=keys, how="semi").select("document_id", "section"))
+    acting = pl.concat(acting) if acting else pl.DataFrame(schema={"document_id": pl.String, "section": pl.String})
+    out = {s: sorted(acting.filter(pl.col("section") == s)["document_id"].unique().to_list()) for s in reading.OTHER_PARENTS}
+    held = sorted(pl.concat(held)["document_id"].unique().to_list()) if held else []
     return out | {reading.FINAL_BALANCE: held, reading.INVESTMENTS: held}
 
 

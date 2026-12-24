@@ -24,7 +24,7 @@ NOTAS = [
      "evidence": "ITR 31/03/2020 v1, id 97170, arquivo 012319202003310301.itr sha256 80198d6e65bc8fe626a801d0dd379774974b5f600cd3385b9d4291ae12c84e1e (R$ mil): o BPP consolidado não traz a linha "
                  "2.01.04; o individual traz 4.614; nota 10, empréstimos = 4.614 no individual e no consolidado; trimestres vizinhos = 4.614"},
     {"company_id": "BR_CVM_019658", "reference_date": "2018-03-31", "partes": {"debt_short": 62_105_000.0, "loans_short": 62_105_000.0}, "soma": True, "reason": OMITTED,
-     "evidence": "ITR 31/03/2018 v1, id 74758, arquivo 019658201803310301.itr sha256 673563c4c360e088db74e5106742234f5ab0d9e7ff3e746d6323a6d336a326ce (R$ mil, consolidado): 2.01.04 = 2.551 e "
+     "evidence": "ITR 31/03/2018 v2, id 74858, arquivo 019658201803310302.itr sha256 ac748e2ee47e8e9042e9abaddffd86b116bdbd0298023546dcb0db6b85bf05ea (R$ mil, consolidado; a v1, id 74758, traz os mesmos valores): 2.01.04 = 2.551 e "
                  "2.02.01 = 0; empréstimos em outras obrigações, 2.01.05.02.04 = 59.554; nota 17: circulante = total = 62.105"},
     {"company_id": "BR_CVM_019658", "reference_date": "2018-09-30", "partes": {"debt_long": 45_739_000.0, "loans_long": 45_739_000.0}, "soma": True, "reason": OMITTED,
      "evidence": "ITR 30/09/2018 v2, id 79490, arquivo 019658201809300302.itr sha256 9c8b58346fd354ba9c73ae2b4dd274166126cd10f2bebafdf23e448ffb85cd2c (R$ mil, consolidado): 2.01.04 = 324 e "

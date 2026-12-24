@@ -1,4 +1,5 @@
 """Caixa pela DFC e dívida pela soma das contas, com prova do próprio documento (marketdata/analytics/balance_evidence.py)."""
+import csv
 import importlib.util
 import json
 import re
@@ -267,3 +268,72 @@ def test_a_chave_das_outras_obrigacoes_sai_dos_nomes_e_das_excecoes_e_tem_a_marc
     marked = {name for name, cell in out.items() if key["version"] in str(cell.calculation)}
     assert out["debt_long"].value == 7_000_000 and out["debentures_long"].value != 7_000_000  # as parcelas ficam como estão
     assert {"debt_long", "gross_debt_reported", "net_debt", "invested_capital"} <= marked <= set(rule["variaveis"])
+
+
+def test_a_chave_do_risco_sacado_tem_a_marca_da_publicacao_e_nao_muda_outra_coluna():
+    root = Path(__file__).resolve().parents[1]
+    folder = root / "versionado/audits/risco_sacado_20261223"
+    key = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))["supplier_finance"]
+    config = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))["f3_motor"]
+    assert key == config["chaves_do_dicionario_novo"]["supplier_finance"] and key["enabled"]
+    assert json.loads((folder / "politica.json").read_text("utf8")).items() <= key.items()
+    rule = json.loads((root / "versionado/live/regras_release/risco_sacado_20261223.json").read_text("utf8"))
+    assert rule["marcas"] == [key["version"]] and set(rule["variaveis"]) == {"supplier_finance_short", "supplier_finance_long"}
+    with open(folder / "linhas.csv", encoding="utf8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert (len(rows), len({r["company_id"] for r in rows})) == (1085, 74)
+    lines = [line("BPP", "2.01.02", 900), line("BPP", "2.01.02.01.02", 300, "Fornecedores - Risco Sacado")]
+    before, after = stocks(lines), stocks(lines, supplier_finance=key)
+    assert after["supplier_finance_short"].value == 300 and set(after) - set(before) <= set(rule["variaveis"])
+    assert all(after[name] == cell for name, cell in before.items())
+    named = lambda name: stocks([line("BPP", "2.01.02", 900), line("BPP", "2.01.02.01.02", 300, name)], supplier_finance=key)["supplier_finance_short"].value
+    for name in ("Cessão de créditos por fornecedores", "Cessão com credito fornecedores", "Cessão de Créditos de Fornecedores com Terceiros", "Fornecedores - reverse factoring", "Fornecedores conveniados", "Fornecedores Factoring",
+                 "Acordos de financiamento de fornecedores", 'Veículos "Floor Plan"', "Financiamento de fornecimento de produtos", "Operações com Forfait e Cartas de Crédito"):
+        assert named(name) == 300, name
+    for name in ("Obrigações com conveniadas", "Fornecedores e risco sacado", "Cessão de créditos", "Fornecedores nacionais"):
+        assert named(name) is None, name
+
+
+READ = {**POLICY, "notes": [{"company_id": "C", "start": "2023-01-01", "end": END, "name": "^cessao de recebiveis$", "source": "nota 8 da DFP"}]}
+
+
+def test_o_recebivel_vendido_soma_so_com_a_nota_lida():
+    lines = [line("BPP", "2.01.05.02", 900), line("BPP", "2.01.05.02.05", 500, "Cessão de Recebíveis"), line("BPP", "2.01.05.02.05.01", 200, "Cessão de Recebíveis"), line("BPP", "2.01.05.02.06", 90, "Dividendos")]
+    read = lambda **kw: stocks(lines, debt_by_note={**READ, "notes": [{**READ["notes"][0], **kw}]})
+    out = read()
+    assert out["debt_short"].value == 500 and out["gross_debt_reported"].value == 500 and out["debt_short"].formula == balance_evidence.NOTE
+    assert out["debt_long"].value == 0
+    assert read(company_id="D")["debt_short"].value == read(end="2023-09-30")["debt_short"].value == read(source="")["debt_short"].value == read(name="fidc")["debt_short"].value == 0
+    assert stocks(lines)["debt_short"].value == 0
+
+
+def test_da_conta_mista_entra_so_o_valor_que_a_nota_separa():
+    lines = [line("BPP", "2.01.05.02", 900), line("BPP", "2.01.05.02.07", 800, "Operação com cartão de crédito"), line("BPP", "2.02.02.02", 300), line("BPP", "2.02.02.02.03", 300, "Operação com cartão de crédito")]
+    read = lambda amounts: stocks(lines, debt_by_note={**READ, "notes": [{**READ["notes"][0], "name": "cartao de credito", "amounts": amounts}]})
+    assert [read({"short": "114", "long": "250"})[f"debt_{t}"].value for t in ("short", "long")] == [114, 250]
+    assert [read({"long": "250"})[f"debt_{t}"].value for t in ("short", "long")] == [0, 250]
+    assert read({"short": "801"})["debt_short"].value == 0  # não cabe na conta
+    # o valor da nota é um só: com duas contas do mesmo nome no prazo, não se sabe de qual é, e nada entra
+    lines.append(line("BPP", "2.01.05.02.08", 90, "Cartão de crédito a repassar"))
+    assert [read({"short": "114", "long": "250"})[f"debt_{t}"].value for t in ("short", "long")] == [0, 250]
+
+
+def test_a_mesma_conta_nao_soma_pelo_nome_e_pela_nota():
+    lines = [line("BPP", "2.01.05.02", 900), line("BPP", "2.01.05.02.05", 500, "Empréstimos"), line("BPP", "2.01.05.02.05.01", 200, "Cessão de Recebíveis"), line("BPP", "2.01.05.02.06", 100, "Cessão de Recebíveis")]
+    assert stocks(lines, debt_in_other_obligations=OTHER, debt_by_note=READ)["debt_short"].value == 600
+    # a conta que repete um valor já dentro da dívida não soma de novo
+    inside = [line("BPP", "2.01.04", 100, "emprestimos"), line("BPP", "2.01.04.01", 100, "Cessão de Recebíveis"), line("BPP", "2.01.05.02", 900), line("BPP", "2.01.05.02.06", 100, "Cessão de Recebíveis")]
+    assert stocks(inside, debt_by_note=READ)["debt_short"].value == 100
+
+
+def test_o_risco_sacado_fica_fora_da_divida_em_coluna_propria():
+    policy = {**POLICY, "words": ["risco +sacado", "forfait"], "exclude_words": ["^fornecedores e "]}
+    lines = [line("BPP", "2.01.02.01.02", 300, "Fornecedores - Risco Sacado"), line("BPP", "2.01.05.02.04", 40, "Forfait"), line("BPP", "2.01.04.01", 70, "Risco sacado"), line("BPP", "2.01.02.01.03", 9, "Fornecedores e operações de risco sacado")]
+    out = stocks(lines, supplier_finance=policy)
+    assert out["supplier_finance_short"].value == 340 and out["debt_short"].value == 0 and out["gross_debt_reported"].value == 0
+    # sem conta com esse nome o valor é ausente, com causa, e não zero
+    assert out["supplier_finance_long"].value is None and out["supplier_finance_long"].formula == "supplier_finance_not_shown_in_balance"
+    assert "supplier_finance_short" not in stocks(lines)
+    # a conta que existe e só aparece zerada tem outra causa
+    zeroed = stocks([line("BPP", "2.01.02", 900), line("BPP", "2.01.02.01.02", 0, "Fornecedores - Risco Sacado")], supplier_finance=policy)["supplier_finance_short"]
+    assert zeroed.value is None and zeroed.formula == "supplier_finance_shown_as_zero"

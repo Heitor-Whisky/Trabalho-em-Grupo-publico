@@ -308,6 +308,11 @@ def test_a_balance_reading_brings_the_lines_only_of_the_documents_where_it_can_a
     assert documents == {"2.01": ["1"], "2.02": ["4"], "6.05.02": ["8"], "1.01.02": ["8"]}
     found = ingest.component_rows([path], {}, ingest.changed_projection({}, policy), documents)
     assert sorted(found["canonical_id"]) == ["1|2.01.04", "1|2.01.04.01", "4|2.02.01", "4|2.02.02.02.03", "8|1.01.02"]
+    supplier = {"supplier_finance": {"enabled": True, "words": ["sacado"]}, "debt_by_note": {"enabled": True, "notes": [{"company_id": "N"}]}}
+    pl.concat([pl.read_parquet(path), pl.read_parquet(path).head(1).with_columns(canonical_id=pl.lit("10"), document_id=pl.lit("10"), account_code=pl.lit("2.01.02.03"),
+                                                                                account_name=pl.lit("Risco sacado"), analytic_value=pl.lit(0, pl.Int64))]).write_parquet(path)
+    found = ingest.reading_documents([path], supplier)
+    assert found == {"2.01": ["10", "8"], "2.02": ["8"], "6.05.02": [], "1.01.02": []}  # a conta em zero também: ela tem causa própria
     assert ingest.reading_documents([path], {}) == {"2.01": [], "2.02": [], "6.05.02": [], "1.01.02": []}
 
 
