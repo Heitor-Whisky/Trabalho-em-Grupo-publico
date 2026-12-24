@@ -2072,6 +2072,11 @@ def test_e04_quantidade_desmentida_por_documento_posterior(tmp_path, monkeypatch
     fre = doc("FRE", "1", "2024-07-10", "2024-10-01", 300.0)
     assert f([fre, itr2]) == (300.0, "1", True, "so_fre") and f([{**fre, "aut_17_1": D("2024-08-10")}, itr2]) is None
     assert f([{**fre, "aut_17_1": D("2018-03-28")}]) is None                                   # o mesmo quadro da âncora
+    # 017973 11/2012: a AGE de 30/11 só vale em 05/12, e a ata curada, na mesma data do quadro do FRE seguinte, mostra que a quantidade da linha ainda valia
+    k = [doc("FRE", "23223", "2012-11-30", "2012-12-14", 134.0), doc("FRE", "24013", "2012-11-30", "2013-01-31", 134.0)]
+    ata, velho = doc("ATA", "358960", "2012-11-30", "2012-11-30", 364.0), doc("FRE", "21839", "2012-09-28", "2012-10-23", 364.0)
+    g = lambda docs, anc_: e04.quantidade_desmentida_depois([velho, *docs], anc_, 364.0, D("2012-11-30"), D("2012-11-30"), lambda x: x["q"])
+    assert g(k, velho)[2:] == (True, "so_fre") and g([*k, ata], velho) is None and g([*k, ata], ata) is None
     assert f([{**itr, "pub": D("2025-12-31")}]) is None
     assert f([fre, itr, itr2]) == (246.0, "140924", True, "posicao")                           # a posição vence o quadro do FRE
     # quadro aprovado em 20/06 e homologado depois de 30/09: o ITR de 30/09 com o capital da linha anula, em qualquer ordem de entrega, também se já era conhecido
@@ -2322,6 +2327,13 @@ def test_e04_atos_dos_16_aumentos(tmp_path, monkeypatch):
     assert linha(vul, "2017-11-06", 245756346.0, (("2017-10-24", 185230346.0), ("2017-08-21", 185230346.0)), "2017-11-30", "2017-10-24") == (245756346.0, False)
     assert linha(bph, "2016-01-30", 7261021.0, (("2015-12-08", 7261021.0),), "2016-01-29", "2015-10-26") == (7261021.0, False)
     assert linha(bph, "2016-02-26", 113081127.0, (("2016-01-30", 7261021.0), ("2015-12-08", 7261021.0)), "2016-02-29", "2016-01-29") == (113081127.0, False)
+    # segunda parte: a ata de 19/09/2012 conta 1.386.206 ações que o FRE de 28/09 não traz; a DFP de 2016 da 020702 já traz a conversão de março, que não entra de novo e sai de dezembro
+    mnv, viv = ("020931", "ON", "351793"), ("020702", "ON", "554506")
+    assert linha(mnv, "2012-09-28", 105772338.0, (("2012-08-16", 105772338.0), ("2012-06-15", 105351638.0)), "2012-09-28", "2012-07-20") == (108807556.0, False)
+    assert linha(mnv, "2012-10-31", 108807556.0, (("2012-09-28", 105772338.0), ("2012-08-16", 105772338.0)), "2012-10-31", "2012-09-19") == (108807556.0, False)
+    dfp = (("2016-10-07", 3414193.0),)
+    assert linha(viv, "2016-12-31", 4298000.0, dfp, "2017-03-31") == (4298000.0, False) and linha(viv, "2016-12-31", 4298000.0, dfp, "2016-12-29") == (3414062.0, False)
+    assert linha(viv, "2017-04-07", 4298124.0, (("2016-12-31", 4298000.0), *dfp), "2017-04-28", "2017-03-27") == (4298124.0, False)
 
 
 def test_erro_provado_da_2_25_tem_os_valores_esperados():
@@ -2329,18 +2341,18 @@ def test_erro_provado_da_2_25_tem_os_valores_esperados():
     ff3, esp = ROOT / "versionado/insumos/ff3", ROOT / "versionado/audits/ff3_erro_provado_20261224/valores_esperados.csv"
     ler = lambda p: list(csv.DictReader(p.read_text("utf8").splitlines()))
     linhas, desc, leit = ler(esp), ler(ff3 / "descartes_curados_2_25.csv"), {r["caso"]: r for r in ler(ff3 / "leituras_curadas_2_25.csv")}
-    assert len(linhas) == len({(r["company_id"], r["ano_mes"], r["finalidade"]) for r in linhas}) == 99
+    assert len(linhas) == len({(r["company_id"], r["ano_mes"], r["finalidade"]) for r in linhas}) == 109
     for r in linhas:
         e, t, q, me = (float(r[k]) for k in ("emitidas_ON_depois", "tesouraria_ON_depois", "q_ON_depois", "me_documental_depois"))
         assert q == e - t > 0 and me > 0, r
         if r["me_documental_antes"]:
             soma = lambda s: float(r[f"q_ON_{s}"]) + float(r[f"q_PN_{s}"])
-            assert abs(me / soma("depois") - float(r["me_documental_antes"]) / soma("antes")) < 0.01, r
+            assert abs(me / soma("depois") / (float(r["me_documental_antes"]) / soma("antes")) - 1) < 0.005, r     # com PN, o preço médio muda com o peso das espécies
         else:
             assert r["causa_antes"], r
     tes = {c: {r["doc_id"] for r in desc if r["company_id"] == f"BR_CVM_{c}" and r["campos"] == "tesouraria"} for c in ("016616", "019615", "022349", "022187", "021148")}
     assert len(tes["016616"]) == 26 and tes["019615"] == {"88803"} and tes["022349"] == {"98404"} and tes["022187"] >= {"123803"} and tes["021148"] == {"160151", "160192"}
-    assert [leit[k]["quantidade_certa"] for k in ("L_008605_122271_ON", "L_008605_122271_PN", "L_022500_21419_ON")] == ["122190540", "160896", "254649970"]
+    assert [leit[k]["quantidade_certa"] for k in ("L_008605_122271_ON", "L_008605_122271_PN", "L_022500_21419_ON", "L_022500_19701_ON", "L_022500_21061_ON")] == ["122190540", "160896", "254649970", "237973719", "239649970"]
 
 
 def test_e04_aumento_curado_com_conversao_no_meio(tmp_path, monkeypatch):
@@ -2450,7 +2462,7 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
-        if r["doc_id"] in ("462773", "339220", "809031", "814600", "1461427", "281254"):           # o ato traz só a mudança (da tesouraria ou das emitidas); o total de emitidas é o do FRE que a observação cita
+        if r["doc_id"] in ("462773", "339220", "809031", "814600", "1461427", "281254", "358960", "1426142"):           # o ato traz só a mudança (da tesouraria ou das emitidas); o total de emitidas é o do FRE que a observação cita
             no_trecho |= {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["observacao"])}
         assert not r["mudanca_possivel_desde"] or r["company_id"] == "BR_CVM_009989", r["caso"]      # só a mudança sem data provada: com ela preenchida, a linha de antes fica NA
         assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] in ("Q_014524_580662_PN", "Q_004537_598798_ON", "Q_004537_598798_PN")} | {a * 1000 for a in no_trecho if r["company_id"] == "BR_CVM_005983"}, r["caso"]      # a 005983 escreve "4.500 mil"
@@ -2504,7 +2516,7 @@ def test_cancelamentos_curados_da_2_25():
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert v25["cancelamentos_curados"] == "versionado/insumos/ff3/cancelamentos_curados_2_25.csv" and "cancelamentos_curados" not in v24
     linhas = list(csv.DictReader((ROOT / v25["cancelamentos_curados"]).read_text("utf8").splitlines()))
-    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 98
+    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 99
     for r in linhas:
         q = int(r["quantidade_cancelada"])
         assert q > 0 and r["especie"] in ("ON", "PN") and r["trecho_literal"], r["company_id"]
