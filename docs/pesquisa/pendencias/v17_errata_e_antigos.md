@@ -2,6 +2,8 @@
 
 Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). Seções 0j, 0k, 0l, 0i e 4: o que a v17 registra como limitação ou errata e o que ficou aberto das versões anteriores.
 
+A lista única dos valores errados da v17, com o valor certo e a fonte de cada um, está em [ERRATA_V17.md](../ERRATA_V17.md).
+
 ## 0j. Revisão independente do Bloco 6 (02/11/2026)
 
 30 agentes revisaram a atualização, o kit de estudos e a leitura. Os achados confirmados foram corrigidos em 02 e 03/11/2026. O relatório está em `data/audits/revisao_bloco6_20261102/`, só no PC. Fica aqui o que é errata da v17 e o que ainda serve.

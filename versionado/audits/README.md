@@ -8,6 +8,7 @@ A release vigente é a do painel vivo (rodada5 em 12/12/2026), registrada no cat
 
 | Pasta | Conteúdo |
 |---|---|
+| `errata_v17_20261224` | Lista única da errata da v17 e o programa que a monta ([LEIA_ME](errata_v17_20261224/LEIA_ME.md)) |
 | `conferencia_20261209` | Conferências no computador (`pc/parte_*`): trava da liquidez, quantidades, tesouraria, dezembro da formação, rodada5 e mapa de dependências |
 | `rota_dre_20261208` | Rota única da DRE e controladores |
 | `identidade_lucro_20261208` | Lucro, LAIR, IR e descontinuadas TTM da mesma rota ([LEIA_ME](identidade_lucro_20261208/LEIA_ME.md)) |

@@ -1,0 +1,60 @@
+# Errata da v17, reunida
+
+A v17 é a âncora e não muda. Esta página reúne o que se sabe estar errado nela, com o valor certo e a fonte, até 24/12/2026. A lista completa está em [errata_v17.csv](../../versionado/audits/errata_v17_20261224/errata_v17.csv): 8.579 linhas de 327 companhias. O que a Base 4.0 muda, regra por regra, está em [MUDANCAS.md](base_4_0/MUDANCAS.md).
+
+**Na base didática, que alimenta as regressões, são 3.996 valores de 11.768 formações.** O valor da v17 foi conferido, em todos eles, contra o arquivo entregue.
+
+## Tamanho por variável na base didática
+
+| Variável | Linhas | Companhias | Diferença mediana | Situação do valor certo |
+| --- | ---: | ---: | ---: | --- |
+| Beta | 933 | 98 | 0,09 | Medido; 12 não existiam na v17 |
+| Dívida sobre ativo | 903 | 55 | 4,1 pontos, quase sempre para cima | 2 provados, 897 medidos, 4 dependem da rodada nova (MRV) |
+| Momento de 12 meses | 658 | 176 | 2,1 pontos | Medido; 149 não existiam na v17 |
+| Caixa | 526 | 46 | R$ 83 milhões; o certo costuma ser seis vezes o da v17 | Medido, com a nota explicativa lida |
+| Valor de mercado | 264 | 97 | 23% | 209 provados, 21 medidos, 34 dependem da rodada nova; 27 não existiam na v17 |
+| Retorno da janela seguinte | 243 | 132 | 1,1 ponto; 135 passam de 1 ponto | 26 provados, 213 medidos, 2 ficam sem valor, 2 dependem da rodada nova (Valid 09/2016 e Altona 03/2025) |
+| Lucro de 12 meses | 210 | 75 | 6% | 193 medidos, 17 ficam sem valor |
+| Receita de 12 meses | 126 | 61 | 10% | 22 provados, 35 medidos, 69 ficam sem valor |
+| Caixa das operações de 12 meses | 41 | 23 | 7% | 10 medidos, 31 ficam sem valor |
+| Ativo médio e razões que dependem dele | 83 | 15 | 3% a 9% no ativo médio | 34 ficam sem valor em duas razões e 17 no ativo médio; os outros são medidos |
+| Outros (Smart Fit 03/2023, Blue Tech 09/2020 e razões soltas) | 9 | | | Um provado, os demais medidos |
+
+O arquivo [resumo_por_variavel.csv](../../versionado/audits/errata_v17_20261224/resumo_por_variavel.csv) traz a mesma conta para cada coluna do painel.
+
+**No painel contábil há mais 4.583 células, que a base não lê:** 981 na visão da data e 3.602 na reapresentada. Três em cada quatro vêm de uma conta que muda de código entre documentos e foi somada mais de uma vez (capital investido, D&A e EBITDA estimado). Em 3.416 reapresentadas a coluna não está no painel entregue, então o valor da v17 é o da fonte e não pôde ser conferido aqui.
+
+## Como ler a lista
+
+- **`onde`**: `base`, `base e painel`, `painel, na data` ou `painel, reapresentado`. Um valor da base pode também estar no painel.
+- **`data_formacao`** é a data da carteira; **`data_referencia`**, a da demonstração.
+- **`valor_v17` e `valor_certo`** ficam na unidade da coluna `unidade`.
+- **`situacao`**:
+  - *provado*: o documento foi lido e dá o valor;
+  - *medido, a confirmar na rodada nova*: a conta foi refeita com a regra aprovada, e a rodada inteira ainda vai confirmá-la;
+  - *o certo é ficar sem valor*: nenhum documento conhecido na data sustenta um número;
+  - *depende da rodada nova*: `valor_certo` vazio, sem estimativa, com o motivo em `causa` ou `observacao`.
+- **`natureza`** separa o erro (`erro`) do que é troca de fonte ou de regra (`série de preços`, `fórmula`), do que faltava (`faltava`), da data de conhecimento (`data`) e do que pode acabar certo (`em aberto`).
+- **`tambem_mudam`** dá as colunas calculadas a partir da corrigida, que não têm linha própria. O valor de mercado, por exemplo, leva junto `ln_me`, `bm`, `ln_bm` e `bm_pl_total`.
+
+**Cuidados:**
+- A dívida sobre ativo certa mantém a definição da v17, com o arrendamento que a companhia põe dentro da dívida. A Base 4.0 tira o arrendamento, e isso é mudança de definição, não errata.
+- Nos valores de mercado em que o último documento da prova só saiu depois da formação, a `observacao` dá a data. Quem quiser só o que se sabia na época deve tratá-los à parte.
+- No beta, no momento e na maior parte dos retornos, a v17 não leu errado: usou o preço ajustado do Yahoo, e a série completa da B3 dá outro número.
+
+## Conhecido, mas sem linha na lista
+
+| O que é | Tamanho | Por quê |
+| --- | ---: | --- |
+| Saídas da bolsa cuja janela a v17 não tem | 60 janelas | A linha não existe na v17; os retornos estão no [registro](../../versionado/live/deslistagem/registro_deslistagem.csv) |
+| Retornos que mudam entre 0,1 e 1 ponto com a série da B3 | 691 janelas | Só há a contagem ([medição](../../versionado/audits/yahoo_b3_completa_20261224/LEIA_ME.md)); a lista sai com a rodada nova |
+| Linhas da v17 que a Base 3.0 não tem | 73 | Estão em [linhas_fora_da_base_3_0.csv](../../versionado/audits/errata_v17_20261224/insumos/linhas_fora_da_base_3_0.csv); a causa de cada uma não foi levantada |
+| Crescimentos com base na companhia-veículo | 180 células | Só há a contagem ([veículo](../../versionado/audits/veiculo_20261208/LEIA_ME.md)); o certo é ficar sem valor |
+| Células do painel que as regras da rodada5 mudaram | 17.334 na data | A comparação é com a rodada4, não com a v17 ([recibo](../../versionado/audits/conferencia_20261209/pc/parte_r5/LEIA_ME.md)). As de lucro, receita e caixa das operações que chegam à base estão na lista |
+| Células de comparativo zerado ou copiado na visão reapresentada | perto de 2.000 | Listas do [recibo da fase E](../../versionado/audits/fase_e_20261213/pc/parte_e9p/LEIA_ME.md); aqui só entrou a visão da data |
+
+Erros que não são um valor de célula, como símbolos ausentes, textos do dicionário e o teste de Clark-West, continuam em [v17_errata_e_antigos.md](pendencias/v17_errata_e_antigos.md).
+
+## Como refazer
+
+`python versionado/audits/errata_v17_20261224/montar.py` lê as fontes versionadas, confere cada valor da v17 e para se algum não bater. Errata nova entra na fonte do tema, e o programa refaz a lista.
