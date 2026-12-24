@@ -34,6 +34,9 @@ CASH_LIMIT = 0.05
 BAR_COLUMNS = ["provider_symbol", "date", "close", "adjusted_close", "adjustment_segment", "break_reason", "volume", "cash_per_share"]
 CORRECTION_COLUMNS = ["company_id", "formation_date", "provider_symbol", "entry", "exit", "entry_adjusted", "exit_adjusted", "entry_volume",
                       "exit_volume", "entry_segment", "exit_segment", "return", "evidence", "correction_type"]
+TYPED_SCHEMA = {"company_id": pl.String, "formation_date": pl.Date, "provider_symbol": pl.String, "entry": pl.Date, "exit": pl.Date,
+                "entry_adjusted": pl.Float64, "exit_adjusted": pl.Float64, "entry_volume": pl.Float64, "exit_volume": pl.Float64, "return": pl.Float64,
+                "evidence": pl.String, "correction_type": pl.String}
 KEPT_COLUMNS = ["company_id", "formation_date", "provider_symbol", "b3_symbol", "entry", "exit", "return_yahoo_adj", "return_b3", "motivo",
                 "situacao_b3"]
 REASONS = ("divergencia_maior_1pp", "provento_maior_5pct")
@@ -175,24 +178,28 @@ def _acquirer(bars, symbol, own, last_day, exit_day, key, right=None):
             raise ValueError(f"Primeiro pregão do ativo recebido {symbol} em outro código ({a['source_ticker'][0]}): {key}")
     if not a.height:
         raise ValueError(f"Ativo recebido {symbol} sem pregão até a saída da janela: {key}")
+    return names[0], a.row(0, named=True), a.row(-1, named=True), _held(a, right, f"ativo recebido {symbol}", exit_day, key)
+
+
+def _held(a, right, asset, exit_day, key):
+    """The value, at the last bar of ``a``, of one share held from its first bar, on the scale of the raw close of that first bar. ``right`` explains one
+    break, the ex day of a subscription right (see ``_acquirer``); any other break stops."""
     start, end = a.row(0, named=True), a.row(-1, named=True)
-    before, after, value = a, a.head(0), None
+    before, after = a, a.head(0)
     if right:
         ex = a.filter(pl.col("date") == right["ex"])
         if not ex.height or right["ex"] <= start["date"] or right["seen"] > exit_day or ex["break_reason"][0] != RIGHT_BREAK:
-            raise ValueError(f"Direito do ativo recebido {symbol} sem quebra de subscrição na data ex {right['ex']}, ou com preço de depois da saída: {key}")
+            raise ValueError(f"Direito do {asset} sem quebra de subscrição na data ex {right['ex']}, ou com preço de depois da saída: {key}")
         before, after = a.filter(pl.col("date") < right["ex"]), a.filter(pl.col("date") >= right["ex"])
     if any(part.height and part["adjustment_segment"].n_unique() > 1 for part in (before, after)) or any(
             part.filter(pl.col("date") > part["date"].min())["break_reason"].drop_nulls().len() for part in (before, after) if part.height):
-        raise ValueError(f"Série do ativo recebido {symbol} quebra entre a troca e a saída da janela: {key}")
-    if right:
-        last, first = before.row(-1, named=True), after.row(0, named=True)
-        held = start["close"] / start["adjusted_close"] * last["adjusted_close"]  # value of one share received, distributions reinvested, on the eve
-        value = (held * (first["close"] + (first["cash_per_share"] or 0.0)) / last["close"] * end["adjusted_close"] / first["adjusted_close"]
-                 + held / last["close"] * right["ratio"] * right["price"])
-    else:
-        value = start["close"] * end["adjusted_close"] / start["adjusted_close"]
-    return names[0], start, end, value
+        raise ValueError(f"Série do {asset} quebra entre o primeiro pregão e a saída da janela: {key}")
+    if not right:
+        return start["close"] * end["adjusted_close"] / start["adjusted_close"]
+    last, first = before.row(-1, named=True), after.row(0, named=True)
+    held = start["close"] / start["adjusted_close"] * last["adjusted_close"]  # value of one share, distributions reinvested, on the eve
+    return (held * (first["close"] + (first["cash_per_share"] or 0.0)) / last["close"] * end["adjusted_close"] / first["adjusted_close"]
+            + held / last["close"] * right["ratio"] * right["price"])
 
 
 def _right(x, key):
@@ -205,6 +212,67 @@ def _right(x, key):
     if not (ratio and ratio > 0 and price and price > 0 and ex and seen >= ex and source and str(x["simbolo_incorporadora"] or "").strip()):
         raise ValueError(f"Direito do ativo recebido sem relação, preço, data ou documento: {key}")
     return {"ratio": ratio, "price": price, "ex": date.fromisoformat(ex), "seen": date.fromisoformat(seen), "source": source}
+
+
+RIGHTS_COLUMNS = ["company_id", "formation_date", "simbolo_b3", "decisao", "dia_ex", "novas_por_acao", "direito", "preco_do_direito", "preco_em", "documento",
+                  "sha256", "motivo"]
+RIGHTS_DECISIONS = ("corrigir", "suspender")
+RIGHTS_TICK, RIGHTS_BAND, RIGHTS_DIFFERENCE = 0.01, 0.01, 0.01  # E10: lowest price, one tick of the right over the window return, difference that corrects
+RIGHTS_RULE = "Regra E10 dos direitos de subscrição, janelas acrescentadas em dez/2026"
+
+
+def rights_corrections(rights, windows, bars):
+    """Corrections of the windows with a subscription right listed in ``rights`` (``RIGHTS_COLUMNS``), by the E10 rule of the inherited base
+    (versionado/insumos/base/reconstrucoes_subscricoes_e10.csv). The B3 series breaks on the ex day of a right, so the window would stay on the provider,
+    which either ignores the right or lowers every earlier price by a theoretical factor.
+    - ``corrigir``: ``documental``; the exit is the share's own total return, chained over the ex day without the right, plus new shares per share × the
+      right's last close seen up to the exit. It needs the document, B3 volume at both ends, no other break in the window, a right that measures something
+      (at the lowest price of the exchange, one tick of it must be worth at most 1 point of return), and a return more than 1 point away from the provider's: a listed window that
+      stops meeting the rule stops the step, it is not kept in silence.
+    - ``suspender``: NA with the cause (``motivo``): the provider applied a theoretical factor and the right has no usable price.
+    ``windows``: KEY, provider_symbol, entry, exit, return_yahoo_adj; ``bars``: as in ``delisting_corrections``."""
+    missing = [c for c in RIGHTS_COLUMNS if c not in rights.columns]
+    if missing:
+        raise ValueError("Tabela dos direitos de subscrição sem as colunas: " + ", ".join(missing))
+    r = rights.with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10).str.to_date())
+    if r.select(KEY).is_duplicated().any():
+        raise ValueError("Direito de subscrição repetido para a mesma companhia e data")
+    out = []
+    for x in r.join(windows.select(KEY + ["provider_symbol", "entry", "exit", "return_yahoo_adj"]), on=KEY, how="left").sort(KEY).iter_rows(named=True):
+        key = (x["company_id"], x["formation_date"])
+        text = {c: str(x[c] or "").strip() for c in RIGHTS_COLUMNS}
+        if x["entry"] is None or x["return_yahoo_adj"] is None:
+            raise ValueError(f"Direito de subscrição sem janela com retorno na formação: {key}")
+        if text["decisao"] not in RIGHTS_DECISIONS or not text["dia_ex"] or not text["documento"] or len(text["sha256"]) != 64:
+            raise ValueError(f"Direito de subscrição sem decisão, dia ex, documento ou sha256: {key}")
+        if text["simbolo_b3"].removesuffix(".B3") != x["provider_symbol"].rsplit(".", 1)[0]:
+            raise ValueError(f"Direito de subscrição de outro símbolo ({text['simbolo_b3']}, a janela é de {x['provider_symbol']}): {key}")
+        ex = date.fromisoformat(text["dia_ex"])
+        if not x["entry"] < ex <= x["exit"]:
+            raise ValueError(f"Dia ex do direito fora da janela: {key}")
+        doc = f"documento {text['documento']}, sha256 {text['sha256'][:12]}" + (f"; {text['motivo']}" if text["motivo"] else "")
+        base = dict(company_id=x["company_id"], formation_date=x["formation_date"], provider_symbol=x["provider_symbol"], entry=x["entry"], exit=x["exit"])
+        if text["decisao"] == "suspender":
+            if not text["motivo"]:
+                raise ValueError(f"Janela suspensa sem motivo: {key}")
+            out.append({**base, "correction_type": "suspend", "evidence": f"{RIGHTS_RULE}: direito ex em {ex} sem preço utilizável; NA com causa; {doc}"})
+            continue
+        ratio, price = _number(text["novas_por_acao"]), _number(text["preco_do_direito"])
+        if not (ratio and ratio > 0 and price and price > 0 and text["direito"] and text["preco_em"] >= text["dia_ex"]):
+            raise ValueError(f"Direito de subscrição sem relação, código, preço ou data do preço: {key}")
+        a = bars.filter((pl.col("provider_symbol") == text["simbolo_b3"]) & (pl.col("date") >= x["entry"]) & (pl.col("date") <= x["exit"])).sort("date")
+        first, last = (_bar(a, text["simbolo_b3"], d) for d in (x["entry"], x["exit"]))
+        if first is None or last is None or not ((first["volume"] or 0) > 0 and (last["volume"] or 0) > 0):
+            raise ValueError(f"Janela com direito sem pregão com volume B3 na entrada ou na saída: {key}")
+        value = _held(a, {"ratio": ratio, "price": price, "ex": ex, "seen": date.fromisoformat(text["preco_em"])}, f"papel {text['simbolo_b3']}", x["exit"], key)
+        total, eve = value / first["close"] - 1, a.filter(pl.col("date") < ex)["close"][-1]
+        if (price <= RIGHTS_TICK and ratio * RIGHTS_TICK / eve > RIGHTS_BAND) or abs(total - x["return_yahoo_adj"]) <= RIGHTS_DIFFERENCE:
+            raise ValueError(f"A regra E10 não corrige esta janela (direito no preço mínimo com banda acima de 1 ponto, ou diferença de até 1 ponto): {key}")
+        out.append({**base, "correction_type": "documental", "entry_adjusted": first["close"], "exit_adjusted": value, "entry_volume": first["volume"],
+                    "exit_volume": last["volume"], "return": total,
+                    "evidence": f"{RIGHTS_RULE}: direito ex em {ex}, {ratio:g} ação nova por ação, {text['direito']} a R$ {price:g} em {text['preco_em']}; "
+                                f"série B3 {text['simbolo_b3']}; Yahoo {x['return_yahoo_adj']:.6f}; {doc}"})
+    return pl.DataFrame(out, schema=TYPED_SCHEMA).sort(KEY)
 
 
 def _load(registry):
@@ -391,7 +459,4 @@ def delisting_corrections(registry, windows, bars):
                     "return": exit_value / entry_value - 1, "evidence": f"{RULE}: {text}; {doc}" + (
                         f"; o dinheiro inclui o provento do último pregão de R$ {final:g} ({x['provento_final_documento']})" if (final := _number(x["provento_final"])) else "")
                     + (f"; ressalva: {note}" if (note := str(x["ressalva"] or "").strip()) else "")})
-    schema = {"company_id": pl.String, "formation_date": pl.Date, "provider_symbol": pl.String, "entry": pl.Date, "exit": pl.Date,
-              "entry_adjusted": pl.Float64, "exit_adjusted": pl.Float64, "entry_volume": pl.Float64, "exit_volume": pl.Float64, "return": pl.Float64,
-              "evidence": pl.String, "correction_type": pl.String}
-    return pl.DataFrame(out, schema=schema).sort(KEY)
+    return pl.DataFrame(out, schema=TYPED_SCHEMA).sort(KEY)

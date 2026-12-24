@@ -14,7 +14,7 @@ import cadeia_sintetica as mundo  # noqa: E402
 import test_cadeia_capitalizacao as cadeia  # noqa: E402
 from test_cadeia_capitalizacao import CAP, CHANGE, CONFIG, OLD_CAP, _environment  # noqa: E402
 
-from marketdata.cadeia_base import camadas, cli, comum, retornos  # noqa: E402
+from marketdata.cadeia_base import camadas, cli, comum, insumos, retornos  # noqa: E402
 from marketdata.cadeia_base.config import load  # noqa: E402
 from marketdata.live import versao  # noqa: E402
 
@@ -24,16 +24,18 @@ KEPT = (C, "2021-12-31")  # provento grande, e a série da B3 quebra na janela: 
 CONFIG2 = Path("config/cadeia_base/sintetica_2.json")
 NEW_VALUE = {(A, "2022-09"): 8000.0}
 BREAK = {(C, "2022-02-15")}
+RIGHT, EX = (A, "2022-03-31"), {(A, "2022-05-16")}  # a janela com direito de subscrição, nas duas séries
 CASH = {(B, "2021-08-10"): .12, (C, "2022-02-10"): .2}
 
 
 def series(root, name, breaks):
-    return mundo.b3_series(root / MARKET / "precos.parquet", root / RET / name, cash=CASH, breaks=breaks)
+    return mundo.b3_series(root / MARKET / "precos.parquet", root / RET / name, cash=CASH, breaks=breaks, rights=EX)
 
 
 def steps(raw, table, series_name, declared):
     raw["capitalizacao_nova"] = {"tabela": table, "log_marca": str(Path(table).with_name("log_marca.csv").as_posix())}
-    raw["retornos_novos"] = {"registro": f"{RET}/registro.csv", "series_b3": [f"{RET}/{series_name}"], "declaracao": f"{RET}/{declared}", "parcelas": f"{RET}/parcelas.csv"}
+    raw["retornos_novos"] = {"registro": f"{RET}/registro.csv", "series_b3": [f"{RET}/{series_name}"], "declaracao": f"{RET}/{declared}", "parcelas": f"{RET}/parcelas.csv",
+                             "direitos": f"{RET}/direitos.csv"}
     return raw
 
 
@@ -78,6 +80,7 @@ def first_base(tmp_path_factory):
         series(root, "series_b3.parquet", BREAK)
         mundo.exit_registry(root / RET / "registro.csv")
         mundo.installments(root / RET / "parcelas.csv")
+        mundo.subscription_rights(root / RET / "direitos.csv")
         mundo.write_json(root / RET / "declaracao.json", {"sem_comparacao": {"quebra_b3": 1}, "formula_antiga": {}, "simbolos_sem_serie": []})
         queue = pl.read_csv(root / MARKET / "fila_mercado.csv", infer_schema_length=0)
         queue.with_columns(pl.lit("lido").alias("leitura")).write_csv(root / MARKET / "fila_lida.csv")
@@ -136,6 +139,22 @@ def test_so_o_que_e_novo_entra_nos_passos_da_segunda(world):
     assert first == second and None not in first.values()  # o método inteiro, e não só o dos passos
     before = comum.read_json(c.OLD_CHAIN / comum.START)["metodo_dos_passos"]
     assert set(before) == {"capitalizacao_nova", "mercado_estendido", "retornos_novos"} and start["metodo_dos_passos"] == before  # só dado novo: o método é o mesmo
+
+
+def test_a_janela_com_direito_entra_na_primeira_e_nao_se_repete_na_segunda(world):
+    """A primeira corrige a janela com o valor do direito e a segunda, com a mesma tabela, a reconhece (o teste acima: o delta dela só tem KEPT)."""
+    first, second = load(CONFIG), load(CONFIG2)
+    delta = pl.read_parquet(retornos.folder(first) / "formacao/B/correcoes_novas.parquet").with_columns(pl.col("formation_date").cast(pl.String))
+    row = delta.filter(pl.col("correction_type") == "documental")
+    assert row.select(comum.KEY).rows() == [RIGHT] and "2022-05-16" in row["evidence"].item()
+    for base in (first.NEW_BASE, second.RUN_BASE / "resultado"):
+        main = pl.read_parquet(base / "base_principal.parquet").with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10))
+        assert main.filter((pl.col("company_id") == A) & (pl.col("formation_date") == RIGHT[1]))["return_future_pct"].item() == pytest.approx(100 * row["return"].item())
+    # a tabela entra na conferência das entradas e no recibo, e ligar o campo muda o método da base
+    assert first.path(f"{RET}/direitos.csv") in insumos.grupos(first)["retornos_novos"][0]
+    assert f"{RET}/direitos.csv" in comum.read_json(first.O / "retornos/configuracao.json")["retornos"]
+    off = {"retornos_novos": {k: v for k, v in first.raw["retornos_novos"].items() if k != "direitos"}}
+    assert versao.step_method(off) == {"retornos_novos": "ligado"} != versao.step_method(first.raw)["retornos_novos"]
 
 
 def test_a_janela_ja_corrigida_aponta_o_arquivo_novo_das_correcoes(world):
