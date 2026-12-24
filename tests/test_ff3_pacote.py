@@ -7,7 +7,7 @@ import hashlib
 import json
 import math
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import polars as pl
@@ -2387,6 +2387,34 @@ def test_erro_provado_da_2_25_tem_os_valores_esperados():
     assert [leit[k]["quantidade_certa"] for k in ("L_008605_122271_ON", "L_008605_122271_PN", "L_022500_21419_ON", "L_022500_19701_ON", "L_022500_21061_ON")] == ["122190540", "160896", "254649970", "237973719", "239649970"]
 
 
+def test_lote_rad_2_tem_os_valores_esperados():
+    """Segundo lote do RAD (24/12/2026): cada linha esperada fecha com o preço, e a quantidade de depois está escrita numa linha curada entregue até o fim do mês (ou numa leitura curada, com a prova na linha)."""
+    ff3, aud = ROOT / "versionado/insumos/ff3", ROOT / "versionado/audits/ff3_quantidades_lote_rad_2_20261224"
+    ler = lambda p: list(csv.DictReader(p.read_text("utf8").splitlines()))
+    linhas, curadas = ler(aud / "valores_esperados.csv"), ler(ff3 / "quantidades_curadas_2_25.csv")
+    leituras = {(r["company_id"], r["especie"], float(r["quantidade_certa"])) for r in ler(ff3 / "leituras_curadas_2_25.csv")}
+    num = lambda v: float(v or 0)
+    assert len(linhas) == len({(r["company_id"], r["ano_mes"], r["finalidade"]) for r in linhas}) == 57
+    assert len({r["company_id"] for r in linhas}) == 24 and sum(not r["me_documental_antes"] for r in linhas) == 40
+    sem_linha = set()
+    for r in linhas:
+        a, m = map(int, r["ano_mes"].split("-"))
+        fim = (date(a + m // 12, m % 12 + 1, 1) - timedelta(days=1)).isoformat()
+        me = 0.0
+        for e in ("ON", "PN"):
+            q = num(r[f"q_{e}_depois"])
+            assert q == num(r[f"emitidas_{e}_depois"]) - num(r[f"tesouraria_{e}_depois"]) >= 0, r
+            me += q * num(r[f"p_{e}"])
+            if num(r[f"emitidas_{e}_depois"]) and not any(c["company_id"] == r["company_id"] and c["especie"] == e and num(c["emitidas"]) == num(r[f"emitidas_{e}_depois"]) and c["data_pub"] <= fim for c in curadas) \
+               and (r["company_id"], e, num(r[f"emitidas_{e}_depois"])) not in leituras:
+                sem_linha.add((r["company_id"], r["ano_mes"], e))
+        assert me > 0 and abs(me - num(r["me_documental_depois"])) < 0.01, r
+    # emitidas do FRE já aceito (a nota só dá a tesouraria), grupamento de 20 para 1 depois da ata, e cancelamento com prova posterior
+    assert sem_linha == {("BR_CVM_011312", "2022-05", "ON"), ("BR_CVM_021440", "2012-12", "ON"), ("BR_CVM_021440", "2013-03", "ON"), ("BR_CVM_021440", "2013-04", "ON"),
+                         ("BR_CVM_011975", "2026-06", "ON"), ("BR_CVM_011975", "2026-06", "PN"), ("BR_CVM_027910", "2026-09", "ON"),
+                         ("BR_CVM_027910", "2026-09", "PN")}
+
+
 def test_triagem_nao_descarta_a_azul_depois_da_conversao(tmp_path, monkeypatch):
     """024112, 01/2026: sem a ata da conversão (75 ON por PN), o FRE de 26/01/2026 fica mais de 50 vezes acima do anterior e cai; com a ata curada, fica. O FRE sem apoio segue caindo."""
     import polars as pl
@@ -2506,12 +2534,16 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
     assert all(sorted(e) == (["ON"] if d == "1466570" or c in ("BR_CVM_016101", "BR_CVM_020710", "BR_CVM_021148", "BR_CVM_022799", "BR_CVM_026069", "BR_CVM_015423", "BR_CVM_020702",
                                        "BR_CVM_006505", "BR_CVM_023310", "BR_CVM_025160", "BR_CVM_007811", "BR_CVM_003050", "BR_CVM_023485",
                                        "BR_CVM_009393", "BR_CVM_022349", "BR_CVM_025461", "BR_CVM_004723", "BR_CVM_021067", "BR_CVM_016292", "BR_CVM_020788", "BR_CVM_020990", "BR_CVM_020044", "BR_CVM_022020", "BR_CVM_024228", "BR_CVM_020141", "BR_CVM_024058", "BR_CVM_025135", "BR_CVM_025496", "BR_CVM_021130", "BR_CVM_003050", "BR_CVM_004030", "BR_CVM_025690", "BR_CVM_025763", "BR_CVM_019909", "BR_CVM_025836", "BR_CVM_019739", "BR_CVM_022608", "BR_CVM_023825", "BR_CVM_024848", "BR_CVM_026034", "BR_CVM_020346", "BR_CVM_024384", "BR_CVM_023248", "BR_CVM_014176", "BR_CVM_020540", "BR_CVM_020702", "BR_CVM_020907", "BR_CVM_023310", "BR_CVM_024821", "BR_CVM_019445", "BR_CVM_021881", "BR_CVM_016306", "BR_CVM_025011", "BR_CVM_020931", "BR_CVM_026123", "BR_CVM_021040",
-                                       "BR_CVM_020877", "BR_CVM_020478", "BR_CVM_025500", "BR_CVM_020010", "BR_CVM_025445", "BR_CVM_027677", "BR_CVM_020087", "BR_CVM_025275", "BR_CVM_022500") else ["ON", "PN"]) for (c, d), e in especies.items())
+                                       "BR_CVM_020877", "BR_CVM_020478", "BR_CVM_025500", "BR_CVM_020010", "BR_CVM_025445", "BR_CVM_027677", "BR_CVM_020087", "BR_CVM_025275", "BR_CVM_022500", "BR_CVM_013986", "BR_CVM_017434", "BR_CVM_019623", "BR_CVM_021440", "BR_CVM_025283",
+                                       "BR_CVM_025658", "BR_CVM_026077") else ["ON", "PN"]) for (c, d), e in especies.items())
     for r in linhas:
         assert re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and date.fromisoformat(r["data_ref"]) <= date.fromisoformat(r["data_pub"]), r["caso"]
         no_trecho = {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["trecho_literal"])}      # na 014524 o ato escreve a PN por classe (A e B)
         if r["doc_id"] in ("462773", "339220", "809031", "814600", "1461427", "281254",
-                           "1084549", "1121041", "1148270", "1180603", "1322290", "1259736", "1290646", "1324054", "358960", "1426142", "mantidas_1451", "mantidas_3074"):           # o ato traz só a mudança (da tesouraria ou das emitidas); o total de emitidas é o do FRE que a observação cita
+                           "1084549", "1121041", "1148270", "1180603", "1322290", "1259736", "1290646", "1324054", "358960", "1426142", "mantidas_1451", "mantidas_3074",
+                           "512195", "523029", "262751", "mantidas_259062", "mantidas_392165", "mantidas_1310156", "mantidas_1167992",
+                           "1503157", "1517998", "1532531", "1543231", "1554639", "1565423", "1575805", "1442369", "1455077", "1465678", "1475611", "1555263", "1566742", "1576465",
+                           "notas_113441", "notas_114301"):           # o ato traz só a mudança (da tesouraria ou das emitidas); o total de emitidas é o do FRE que a observação cita
             no_trecho |= {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["observacao"])}
         assert not r["mudanca_possivel_desde"] or r["company_id"] == "BR_CVM_009989", r["caso"]      # só a mudança sem data provada: com ela preenchida, a linha de antes fica NA
         assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] in ("Q_014524_580662_PN", "Q_004537_598798_ON", "Q_004537_598798_PN")} | {a * 1000 for a in no_trecho if r["company_id"] == "BR_CVM_005983"}, r["caso"]      # a 005983 escreve "4.500 mil"
@@ -2565,7 +2597,7 @@ def test_cancelamentos_curados_da_2_25():
     v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
     assert v25["cancelamentos_curados"] == "versionado/insumos/ff3/cancelamentos_curados_2_25.csv" and "cancelamentos_curados" not in v24
     linhas = list(csv.DictReader((ROOT / v25["cancelamentos_curados"]).read_text("utf8").splitlines()))
-    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 99
+    assert len(linhas) == len({(r["company_id"], r["especie"], r["ref_tesouraria"]) for r in linhas}) == 100
     for r in linhas:
         q = int(r["quantidade_cancelada"])
         assert q > 0 and r["especie"] in ("ON", "PN") and r["trecho_literal"], r["company_id"]
