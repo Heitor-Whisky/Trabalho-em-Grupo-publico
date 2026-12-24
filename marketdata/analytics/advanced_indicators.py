@@ -7,7 +7,7 @@ import hashlib
 import json
 from marketdata.analytics.knowledge_quarters import Cell, quarter_end
 from marketdata.services.quarterly_research import ratio as base_ratio
-from marketdata.analytics.account_labels import label_matches, scope_account_names
+from marketdata.analytics.account_labels import label_matches, normalized_label, scope_account_names
 from marketdata.analytics.accounting_basis import row_keys
 from marketdata.analytics import balance_evidence, concession_works
 
@@ -78,7 +78,7 @@ class AdvancedIndicators:
             definitions.setdefault((statement,code),set()).add(label)
         published=row_keys(self.engine,'rows') if definitions else None
         policy=self.dictionary.get('latest_document_lines') or {}
-        latest=self.latest_document_keys(definitions,end) if definitions and policy.get('enabled') and name in policy['components'] else None
+        repeated=self.repeated_codes(rule,definitions,end) if definitions and policy.get('enabled') and name in policy['components'] else set()
         superseded=[];older_codes=set()
         def marked(result):
             if superseded:result.calculation['latest_document_lines']={'version':policy['version'],'superseded_codes':sorted(superseded)}
@@ -95,7 +95,7 @@ class AdvancedIndicators:
             statements=sorted(group['statements']);labels=group['labels']
             if not any((statement,code,label,end) in published for statement in statements for label in labels):
                 continue
-            older=latest is not None and not any((statement,code,label,end) in latest for statement in statements for label in labels)
+            older=any((statement,code) in repeated for statement in statements)
             if older and rule['kind']=='stock':
                 superseded.append(code)
                 continue
@@ -126,24 +126,41 @@ class AdvancedIndicators:
         if rule.get('nonnegative'):cell=nonnegative(cell,'unexpected_component_sign:'+name)
         return marked(cell)
 
-    def latest_document_keys(self,definitions,end):
-        """The (statement, code, label, date) keys of a component's own lines in the latest document that publishes any of them at ``end``.
+    def rows_at(self,end):
+        """The rows of ``end`` that the engine lets compete: point-in-time, the observation's own date comes only from its own document."""
+        rows=[r for r in self.engine.rows if r['end_date']==end]
+        return self.engine.pinned(rows) if self.engine.pins(end) else rows
+
+    def repeated_codes(self,rule,definitions,end):
+        """The (statement, code) pairs of a component whose line, at ``end``, is already in the latest document under another code.
 
         A component found by its label (no fixed code) sums every code that carries the label. When a later document moves the same line
-        to another code, the older code would enter the sum too and the line would count once per code it ever had. With the dictionary's
-        ``latest_document_lines`` the codes come from one document per statement: the one that already wins each account, by the engine's
-        own candidate rank."""
-        rows=[r for r in self.engine.rows if r['end_date']==end and r['account_name'] in definitions.get((r['statement_type'],r['account_code']),())]
-        best={}
-        for r in rows:best[r['statement_type']]=max(best.get(r['statement_type'],('','')),self.engine.candidate_rank(r))
-        return {(r['statement_type'],r['account_code'],r['account_name'],end) for r in rows
-                if self.engine.candidate_rank(r)==best[r['statement_type']]}
+        to another code, the older code would enter the sum too and the line would count once per code it ever had. The latest document is
+        the one that already wins each account, by the engine's own candidate rank. An older line leaves when the latest document has it
+        (same name or same value, same window), or when the latest document has a line that the older document did not have: it is the
+        older line, restated. It stays when every line of the latest document has its pair in the older one: the document stopped showing it."""
+        rows=[r for r in self.rows_at(end) if r['account_name'] in definitions.get((r['statement_type'],r['account_code']),())]
+        mode=rule.get('description_normalization')
+        label=lambda r:normalized_label(r['account_name'],mode) if mode else r['account_name']
+        pair=lambda a,b:label(a)==label(b) or (bool(a['analytic_value']) and a['analytic_value']==b['analytic_value'])
+        repeated=set()
+        for statement in sorted({r['statement_type'] for r in rows}):
+            own=[r for r in rows if r['statement_type']==statement]
+            best=max(self.engine.candidate_rank(r) for r in own)
+            latest=[r for r in own if self.engine.candidate_rank(r)==best]
+            for code in sorted({r['account_code'] for r in own}-{r['account_code'] for r in latest}):
+                old=max((r for r in own if r['account_code']==code),key=lambda r:(self.engine.candidate_rank(r),r['canonical_id']))
+                window=[r for r in latest if r['start_date']==old['start_date']]
+                before=[r for r in own if r['document_key']==old['document_key'] and r['start_date']==old['start_date']]
+                if any(pair(old,r) for r in window) or any(r['analytic_value'] and not any(pair(r,b) for b in before) for r in window):
+                    repeated.add((statement,code))
+        return repeated
 
     def left_by_the_latest_document(self,cell,name,end):
         """Whether every line of the component came from a document older than the latest one that publishes the statement at ``end``."""
         policy=self.dictionary.get('latest_document_lines') or {}
         if not policy.get('enabled') or name not in policy['components'] or not cell.origins:return False
-        rows=[r for r in self.engine.rows if r['end_date']==end and r['statement_type'] in self.rules[name]['statements']]
+        rows=[r for r in self.rows_at(end) if r['statement_type'] in self.rules[name]['statements']]
         used=[self.engine.candidate_rank(r) for r in rows if r['canonical_id'] in cell.origins]
         return bool(used) and max(used)<max(self.engine.candidate_rank(r) for r in rows)
 

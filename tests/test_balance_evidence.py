@@ -392,6 +392,20 @@ def test_a_linha_que_o_documento_mais_recente_nao_traz_so_sai_com_a_prova_da_aus
     assert leases(old + [gone], on=False, stocks=dictionary)["lease_outside"].value == 180
 
 
+def test_na_visao_da_epoca_a_propria_data_le_so_o_proprio_documento():
+    """O ITR seguinte entregue no mesmo dia (026026, 28/06/2021) não tira a linha do documento da observação."""
+    same_day = "2024-06-28"
+    own, following = (line("BPP", code, 90, "Arrendamento", ref=ref, receipt=same_day) for code, ref in (("2.01.05.02.05", END), ("2.01.05.02.06", "2024-03-31")))
+    debt = [line("BPP", "2.01.04", 100, "emprestimos", ref=ref, receipt=same_day) for ref in (END, "2024-03-31")]
+    rows = [own, following, *debt]
+    for r in rows:
+        r["canonical_id"] = f"{r['document_key']}|{r['account_code']}"
+    rule = dict(kind="stock", statements=["BPP"], source="s", sum_disjoint=True, names=["Arrendamento"], code=None, prefix="2.")
+    observation = next(d for d in docs(rows) if d["reference_date"] == END)
+    cell = AdvancedIndicators(KnowledgeQuarters(rows, docs(rows), observation), dict(components={"lease_outside": rule}, latest_document_lines=LATEST)).component("lease_outside", END)
+    assert cell.value == 90 and cell.origins == {own["canonical_id"]}
+
+
 def test_a_chave_da_linha_repetida_da_rodada6_tem_a_marca_da_regra_de_publicacao():
     root = Path(__file__).resolve().parents[1]
     key = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))["latest_document_lines"]
@@ -402,7 +416,7 @@ def test_a_chave_da_linha_repetida_da_rodada6_tem_a_marca_da_regra_de_publicacao
 
 
 def depreciation(rows, on=True, end="2023-03-31"):
-    rule = dict(kind="flow", statements=["DFC_MI"], source="s", sum_disjoint=True, names=["Depreciação"], code=None, prefix="6.01.01.")
+    rule = dict(kind="flow", statements=["DFC_MI"], source="s", sum_disjoint=True, names=["Depreciação", "Exaustão", "Amortização"], code=None, prefix="6.01.01.")
     for r in rows:
         r.update(statement_type="DFC_MI", canonical_id=f"{r['document_key']}|{r['account_code']}|{r['end_date']}")
     policy = {"latest_document_lines": {**LATEST, "components": ["dda_dfc_candidate"]}} if on else {}
@@ -417,6 +431,17 @@ def test_a_depreciacao_da_dfc_que_mudou_de_codigo_tambem_conta_uma_vez():
     assert depreciation(both, on=False).value == 20
     out = depreciation(both)
     assert out.value == 10 and out.calculation["latest_document_lines"]["superseded_codes"] == ["6.01.01.02"]
+
+
+@pytest.mark.parametrize("newer, value", [
+    ([("6.01.01.02", 15, "Depreciação")], 31),  # 005770: o documento novo parou de mostrar a exaustão; ela fica
+    ([("6.01.01.02", 15, "Depreciação"), ("6.01.01.07", 18, "Amortização")], 33),  # a linha nova sem par é a antiga reapresentada
+    ([("6.01.01.02", 15, "Depreciação"), ("6.01.01.07", 16, "Amortização")], 31),  # mesmo valor com outro nome: a mesma linha
+])
+def test_a_linha_antiga_so_fica_quando_o_documento_novo_nao_a_traz(newer, value):
+    read = lambda ref, lines: [row("2023-03-31", "2023-01-01", v, ref=ref, account_code=code, account_name=name) for code, v, name in lines]
+    rows = read("2023-03-31", [("6.01.01.02", 15, "Depreciação"), ("6.01.01.03", 16, "Exaustão")]) + read("2024-03-31", newer)
+    assert depreciation(rows).value == value
 
 
 def test_o_codigo_antigo_do_fluxo_nao_sai_quando_o_novo_nao_fecha_o_trimestre():
