@@ -1,0 +1,27 @@
+# Colunas da DRE com os números de outro período
+
+Bloqueio B13 da fase F. A DRE do ITR tem quatro colunas: o trimestre e o acumulado do ano, deste exercício e do anterior. Às vezes a companhia preenche uma delas com os números de outra. Cada demonstração fecha sozinha, então os controles contábeis não acusam.
+
+`marketdata/live/coluna_de_outro_periodo.py` acusa a coluna cujos quatro totais (receita, resultado antes do financeiro, antes dos impostos e lucro) são iguais aos de outra janela da mesma companhia, quando nenhum outro documento confirma esses números. Ele não corrige nada.
+
+`colunas_lidas.csv` traz as 81 colunas acusadas nos dados abertos da CVM de 12/2010 a 09/2026, com a leitura de cada uma:
+
+| Leitura | Colunas | O que é |
+| --- | ---: | --- |
+| `errada` | 22 | A coluna traz os números de outro período |
+| `certa` | 16 | A coluna certa, copiada pela errada |
+| `escala` | 12 | Sergen: valores fora da escala |
+| `sem_prova` | 12 | Companhia que começou no meio do ano, ou sem outro documento |
+| `coincidencia` | 8 | Cemepe: valores de poucos milhares de reais |
+| `data_da_coluna` | 8 | O período escrito na coluna está errado, o número não |
+| `outra_correcao` | 3 | Ybyrá, corrigida pelo PR 219 |
+
+O segundo trimestre de 2014 da Rede Energia (41346) também está errado; o controle acusa o semestre, que é o par dele. A receita certa fica a menos de 2% da errada, e o controle aceita essa diferença como reapresentação.
+
+Para conferir uma rodada, com as linhas liberadas dela:
+
+```
+python versionado/audits/colunas_de_outro_periodo_20261224/conferir.py --linhas "PASTA/accounting_released/*.parquet"
+```
+
+O comando sai com erro quando uma coluna desmentida ainda não foi lida.
