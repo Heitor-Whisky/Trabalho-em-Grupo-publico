@@ -702,6 +702,20 @@ BR_CVM_021431,HYPE3,2022-03-31,2021-12-31,dfp,con,37.143,2.3394,463627000.0,0.0,
 BR_CVM_021431,HYPE3,2022-06-30,2022-03-31,itr,con,40.2484,2.2317,454664000.0,0.0,2.01.05.02.07 Cessão de Créditos por Fornecedores País | 2.01.05.02.08 Cessão de Créditos por Fornecedores Exterior
 BR_CVM_021431,HYPE3,2022-09-30,2022-06-30,itr,con,38.4345,2.8046,586641000.0,0.0,2.01.05.02.07 Cessão de Créditos por Fornecedores País | 2.01.05.02.08 Cessão de Créditos por Fornecedores Exterior
 BR_CVM_021431,HYPE3,2022-12-31,2022-09-30,itr,con,39.2488,3.1723,715325000.0,0.0,2.01.05.02.07 Cessão de Créditos por Fornecedores País | 2.01.05.02.08 Cessão de Créditos por Fornecedores Exterior
+BR_CVM_021431,HYPE3,2023-03-31,2022-12-31,dfp,con,40.4433,3.7387,888150000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
+BR_CVM_021431,HYPE3,2023-06-30,2023-03-31,itr,con,38.9766,3.7383,841800000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
+BR_CVM_021431,HYPE3,2023-09-30,2023-06-30,itr,con,41.2696,2.9691,706939000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
+BR_CVM_021431,HYPE3,2023-12-31,2023-09-30,itr,con,40.541,2.6718,648446000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
+BR_CVM_021431,HYPE3,2024-03-31,2023-12-31,dfp,con,40.5479,1.8292,448307000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
+BR_CVM_021431,HYPE3,2024-06-30,2024-03-31,itr,con,41.8875,1.429,361162000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
+BR_CVM_021431,HYPE3,2024-09-30,2024-06-30,itr,con,40.116,1.512,383594000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
+BR_CVM_021431,HYPE3,2024-12-31,2024-09-30,itr,con,39.7308,1.6916,437694000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
+BR_CVM_021431,HYPE3,2025-03-31,2024-12-31,dfp,con,38.1938,2.1809,535607000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
+BR_CVM_021431,HYPE3,2025-06-30,2025-03-31,itr,con,38.2029,2.0286,493566000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
+BR_CVM_021431,HYPE3,2025-09-30,2025-06-30,itr,con,36.4884,1.9667,476680000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
+BR_CVM_021431,HYPE3,2025-12-31,2025-09-30,itr,con,36.3318,1.9949,501791000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
+BR_CVM_021431,HYPE3,2026-03-31,2025-12-31,dfp,con,37.0119,1.9459,489543000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
+BR_CVM_021431,HYPE3,2026-06-30,2026-03-31,itr,con,32.859,1.765,458908000.0,0.0,2.01.05.02.07 Cessão de Créditos no País | 2.01.05.02.08 Cessão de Créditos no Exterior
 BR_CVM_021440,VSTE3,2024-03-31,2023-12-31,dfp,con,19.045,1.02,16859000.0,0.0,2.01.02.01.02 Fornecedores Confirming
 BR_CVM_021440,VSTE3,2024-06-30,2024-03-31,itr,con,19.1004,0.7644,12668000.0,0.0,2.01.02.01.02 Fornecedores Confirming
 BR_CVM_021440,VSTE3,2024-09-30,2024-06-30,itr,con,18.7731,1.2389,20634000.0,0.0,2.01.02.01.02 Fornecedores Confirming

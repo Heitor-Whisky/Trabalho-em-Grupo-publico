@@ -5,6 +5,7 @@ import json
 import re
 from decimal import Decimal
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -234,14 +235,14 @@ def test_os_nomes_da_divida_em_outras_obrigacoes_e_a_medicao():
     policy = {**POLICY, **json.loads((folder / "politica.json").read_text("utf8"))}
     read = lambda name: stocks([line("BPP", "2.01.05.02", 10), line("BPP", "2.01.05.02.06", 7, name)], debt_in_other_obligations=policy)["debt_short"].value
     for name in ("Empréstimos e financiamentos, CCI/CRI's e debêntures", "Notas Promissórias", "Obrigação por Emissão de CCB/CCI", "Títulos de dívida", "Bonds", "Financiamentos Braskem Idesa", "Cédula de crédito imobiliário", "Certificados de Recebíveis Imobiliários",
-                 "Encargos sobre empréstimos", "Encargos de dívidas", "Bônus Perpétuo - Juros a Pagar"):
+                 "Encargos sobre empréstimos", "Encargos de dívidas", "Bônus Perpétuo - Juros a Pagar", "Saques Cambiais"):
         assert read(name) == 7, name
     for name in ("Empréstimos com partes relacionadas", "Mútuo de acionista não controlador na Braskem Idesa", "Financiamentos PESA", "Debêntures participativas", "Dividendos a pagar", "Escritórios a pagar",
                  "Financiamento por arrendamento", "Adiantamento de clientes", "Encargos sociais", "Encargos de dívidas com partes relacionadas",
                  "Empréstimos Concedidos pelos Sócios", "Perdas não realizadas em operações de hedge sobre debêntures", "Garantia Adicional de CRI", "Bônus de subscrição", "Financiamentos de Arrendamenos"):
         assert read(name) == 0, name
     rows = (folder / "linhas.csv").read_text("utf8").splitlines()[1:]
-    assert len(rows) == 432 and len({r.split(",")[0] for r in rows}) == 25
+    assert len(rows) == 469 and len({r.split(",")[0] for r in rows}) == 26
 
 
 def test_a_linha_de_nome_errado_sai_por_excecao_so_na_data_dela():
@@ -281,14 +282,14 @@ def test_a_chave_do_risco_sacado_tem_a_marca_da_publicacao_e_nao_muda_outra_colu
     assert rule["marcas"] == [key["version"]] and set(rule["variaveis"]) == {"supplier_finance_short", "supplier_finance_long"}
     with open(folder / "linhas.csv", encoding="utf8", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    assert (len(rows), len({r["company_id"] for r in rows})) == (1085, 74)
+    assert (len(rows), len({r["company_id"] for r in rows})) == (1099, 74)
     lines = [line("BPP", "2.01.02", 900), line("BPP", "2.01.02.01.02", 300, "Fornecedores - Risco Sacado")]
     before, after = stocks(lines), stocks(lines, supplier_finance=key)
     assert after["supplier_finance_short"].value == 300 and set(after) - set(before) <= set(rule["variaveis"])
     assert all(after[name] == cell for name, cell in before.items())
     named = lambda name: stocks([line("BPP", "2.01.02", 900), line("BPP", "2.01.02.01.02", 300, name)], supplier_finance=key)["supplier_finance_short"].value
     for name in ("Cessão de créditos por fornecedores", "Cessão com credito fornecedores", "Cessão de Créditos de Fornecedores com Terceiros", "Fornecedores - reverse factoring", "Fornecedores conveniados", "Fornecedores Factoring",
-                 "Acordos de financiamento de fornecedores", 'Veículos "Floor Plan"', "Financiamento de fornecimento de produtos", "Operações com Forfait e Cartas de Crédito"):
+                 "Acordos de financiamento de fornecedores", 'Veículos "Floor Plan"', "Financiamento de fornecimento de produtos", "Operações com Forfait e Cartas de Crédito", "Cessão de Créditos no País"):
         assert named(name) == 300, name
     for name in ("Obrigações com conveniadas", "Fornecedores e risco sacado", "Cessão de créditos", "Fornecedores nacionais"):
         assert named(name) is None, name
@@ -305,6 +306,70 @@ def test_o_recebivel_vendido_soma_so_com_a_nota_lida():
     assert out["debt_long"].value == 0
     assert read(company_id="D")["debt_short"].value == read(end="2023-09-30")["debt_short"].value == read(source="")["debt_short"].value == read(name="fidc")["debt_short"].value == 0
     assert stocks(lines)["debt_short"].value == 0
+    # a conta com dois valores no mesmo documento, ou a célula de dois documentos: não há um balanço só para ler, e a dívida fica como estava
+    twice = [*lines, {**line("BPP", "2.01.05.02.07", 10, "Outros"), "canonical_id": "a"}, {**line("BPP", "2.01.05.02.07", 20, "Outros"), "canonical_id": "b"}]
+    assert stocks(twice, debt_by_note=READ)["debt_short"].value == 0
+    two = Cell(Decimal(7), set(), {"a", "b"}, set(), "sum", {})
+    engine = SimpleNamespace(observation={"company_id": "C"}, rows=[{**line("BPP", "2.01.04.01", 3), "canonical_id": "a"}, {**line("BPP", "2.01.04.02", 4, document_key="outro"), "canonical_id": "b"}])
+    assert balance_evidence.debt_by_note(engine, two, "2.01.04", READ) is two
+
+
+def test_a_nota_alcanca_o_passivo_ligado_a_ativo_a_venda():
+    # a Tenda lança parte da carteira cedida em 2.02.05; o nome sozinho não alcança essa conta
+    lines = [line("BPP", "2.02.05", 900), line("BPP", "2.02.05.01", 900), line("BPP", "2.02.05.01.01", 410, "Cessão de Recebíveis"), line("BPP", "2.02.05.01.02", 90, "Empréstimos")]
+    assert stocks(lines, debt_by_note=READ)["debt_long"].value == 410
+    assert stocks(lines, debt_in_other_obligations=OTHER)["debt_long"].value == 0
+    # e o curto prazo dentro das provisões (2.01.06.01.06)
+    assert stocks([line("BPP", "2.01.06.01", 99), line("BPP", "2.01.06.01.06", 78, "Cessão de Recebíveis")], debt_by_note=READ)["debt_short"].value == 78
+
+
+def test_a_medicao_acusa_conta_de_nome_parecido_que_ninguem_leu():
+    folder = Path(__file__).resolve().parents[1] / "versionado/audits/divida_pela_nota_20261224"
+    spec = importlib.util.spec_from_file_location("medir_nota", folder / "medir.py")
+    measure = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(measure)
+    rows = [("2.01.05.02.05", "Obrigações com Cessão de Créditos", 5.0), ("2.02.02.02.06", "Obrigações com Cessão de Crédito", 7.0), ("2.01.05.02.08", "Cotas seniores e Mezanino", 9.0),
+            ("2.01.04.03", "Desconto de recebíveis", 3.0), ("2.01.05.02.09", "Cessão de crédito por fornecedores", 2.0), ("2.01.05.02.10", "Dividendos", 1.0), ("2.01.05.02.11", "Adiantamento de contratos de câmbio", 4.0), ("2.01.05.02.12", "Saques cambiais", 6.0)]
+    assert [r[0] for r in measure.unread(rows, ["2.01.05.02.05"])] == ["2.02.02.02.06", "2.01.05.02.08", "2.01.05.02.11"]  # os saques cambiais já contam pelo nome
+    inside, _ = measure.counted(rows, "2016-12-31", "BR_CVM_016101")
+    assert [r[0] for r in inside] == ["2.01.05.02.05", "2.02.02.02.06"]  # a Gafisa escreve o longo prazo no singular
+
+
+def test_a_chave_da_divida_pela_nota_sai_das_leituras():
+    root = Path(__file__).resolve().parents[1]
+    folder = root / "versionado/audits/divida_pela_nota_20261224"
+    spec = importlib.util.spec_from_file_location("montar_chave_nota", folder / "montar_chave.py")
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    key = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))["debt_by_note"]
+    config = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))["f3_motor"]
+    assert key == build.policy() == config["chaves_do_dicionario_novo"]["debt_by_note"] and key["enabled"]
+    rule = json.loads((root / "versionado/live/regras_release/divida_pela_nota_20261224.json").read_text("utf8"))
+    assert rule["marcas"] == [key["version"]]
+    readings, letters, lines = build.table("leituras.csv"), build.table("letras_carrefour.csv"), build.table("linhas.csv")
+    assert all(re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) and r["id_rad"].isdigit() for r in readings + letters)
+    # nenhuma leitura que nega, ou que não decide, cai dentro de um período, e todo ano com linha tem leitura
+    sold = [n for n in key["notes"] if "amounts" not in n]
+    inside = lambda company, day: any(n["company_id"] == company and n["start"] <= day <= n["end"] for n in sold)
+    assert [r for r in readings if r["ainda_responde"] != "sim" and inside(r["company_id"], r["reference_date"])] == []
+    read = {(r["company_id"], r["reference_date"][:4]) for r in readings if r["ainda_responde"] == "sim"} | {(r["company_id"], r["reference_date"][:4]) for r in letters}
+    assert {(r["company_id"], r["reference_date"][:4]) for r in lines} <= read
+    assert (len(lines), len({r["company_id"] for r in lines})) == (417, 25)
+    # conta de nome parecido que ninguém leu: nunca em companhia cuja nota já confirma, e sempre na lista do que falta ler (a Pomifrutas está decidida em outra pasta)
+    missing = {r["company_id"] for r in build.table("sem_leitura.csv")}
+    assert missing & {n["company_id"] for n in key["notes"]} == set()
+    assert missing - {r["company_id"] for r in build.table("ler_antes_da_rodada.csv")} == {"BR_CVM_019658"}
+    # o que soma é o principal em circulação menos a parte que já está em empréstimos
+    for r in letters:
+        assert int(r["soma_curto"]) + int(r["soma_longo"]) == sum(int(r[c]) for c in ("letras_curto", "letras_longo")) - sum(int(r[c]) for c in ("em_emprestimos_curto", "em_emprestimos_longo"))
+    # a conta de cartões do Carrefour na DFP de 2023: só as letras financeiras, e tudo que muda está na regra da publicação
+    card = [line("BPP", "2.01.05.02", 13_000_000_000), line("BPP", "2.01.05.02.07", 12_300_000_000, "Operação Com Cartão de Crédito"),
+            line("BPP", "2.02.02.02", 2_000_000_000), line("BPP", "2.02.02.02.03", 1_577_000_000, "Operações Com Cartão de Crédito")]
+    note = next(n for n in key["notes"] if n["company_id"] == "BR_CVM_024171" and n["end"] == "2023-12-31")
+    out = stocks(card, debt_by_note={**key, "notes": [{**note, "company_id": "C", "start": "2023-01-01", "end": END}]})
+    assert (out["debt_short"].value, out["debt_long"].value) == (950_000_000, 1_012_000_000)
+    marked = {name for name, cell in out.items() if key["version"] in str(cell.calculation)}
+    assert {"debt_long", "gross_debt_reported", "net_debt", "invested_capital"} <= marked <= set(rule["variaveis"])
 
 
 def test_da_conta_mista_entra_so_o_valor_que_a_nota_separa():

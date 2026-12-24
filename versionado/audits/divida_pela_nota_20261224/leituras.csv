@@ -1,0 +1,227 @@
+company_id,documento,reference_date,versao,id_rad,sha256,ainda_responde,o_que_diz
+BR_CVM_002577,DFP,2011-12-31,1,15266,714a7ee03ab929873b31be744839a58c19b08df57a1b662fb51ede5db364e143,sim,"fundo de recebíveis dentro da nota de empréstimos, CDI + 1,75%, com as cotas subordinadas em garantia"
+BR_CVM_002577,ITR,2012-03-31,1,17410,ed0eda87fb3306e8526749d7bca030ab78b425f78c24d7c2264a08c48c4035e7,sim,"fundo de recebíveis dentro da nota de empréstimos, CDI + 1,75%, com as cotas subordinadas em garantia"
+BR_CVM_002577,DFP,2012-12-31,1,25195,b1f32f36c24828783cfce4842771d3bc5138db71daef50a957de0e747e079a64,sim,"fundo de recebíveis dentro da nota de empréstimos, CDI + 1,75%, com as cotas subordinadas em garantia"
+BR_CVM_002577,DFP,2013-12-31,1,35426,16d8975c4d2dcdb891ba0fd23a079244cf898d68181748e9a4dccd16175bfa14,sim,"fundo de recebíveis dentro da nota de empréstimos, CDI + 1,75%, com as cotas subordinadas em garantia"
+BR_CVM_002577,DFP,2014-12-31,1,45412,a4cd9e047256a159b05c27be83ce4837dfd2862d21cf708a0e08c699b264d206,sim,"fundo de recebíveis dentro da nota de empréstimos, CDI + 1,75%, com as cotas subordinadas em garantia"
+BR_CVM_002577,DFP,2015-12-31,1,54446,5305b7cd1eea894654c06d9ed07820cb84a673bbf2f4d90453c58fd7e3ae0760,sim,"fundo de recebíveis dentro da nota de empréstimos, CDI + 1,75%, com as cotas subordinadas em garantia"
+BR_CVM_002577,DFP,2016-12-31,1,63564,dc20e3eccac3c5b65186d7b5f76891ed22283ecd03768f6c5f434193764063fa,sim,"fundo de recebíveis dentro da nota de empréstimos, CDI + 1,75%, com as cotas subordinadas em garantia"
+BR_CVM_002577,ITR,2017-03-31,1,65604,611d8a3fd6211ccb81789c1c108ff56981ec24f0dc0d9a10a31ca8990061d7d9,sim,"fundo de recebíveis dentro da nota de empréstimos, CDI + 1,75%, com as cotas subordinadas em garantia"
+BR_CVM_003077,ITR,2020-09-30,1,98573,c3b54cad1416da0d443c9777a16c6b3b67f94c50e922a6770f0207b3572362aa,sim,o fundo pode pedir à companhia a recompra do título; riscos não transferidos
+BR_CVM_003077,DFP,2020-12-31,1,102401,09bc3d5421f6856ab6d8eda9b87f0a4cfa6b5001c1e6883566d9d2a6a71fcc51,sim,o fundo pode pedir à companhia a recompra do título; riscos não transferidos
+BR_CVM_003077,ITR,2021-03-31,1,104260,b292b998511f7ddc250fad6848c2dd0ea1aa25b59e1e82d584b599427b476f47,sim,o fundo pode pedir à companhia a recompra do título; riscos não transferidos
+BR_CVM_003077,DFP,2021-12-31,2,113338,5a2c0b2b88cb3c8392856cd4184e5882190ca331f2841e928e65e349d56d0d09,sim,o fundo pode pedir à companhia a recompra do título; riscos não transferidos
+BR_CVM_003077,DFP,2022-12-31,2,133577,541056fbdcd2436d4dcd765114060dc4614e89477b35b579bce6bc7f28226c9e,sim,o fundo pode pedir à companhia a recompra do título; riscos não transferidos
+BR_CVM_003077,DFP,2023-12-31,1,135275,faf04835820dfffa5f234b01811adc6e22afa45cd2b01ee08b365b16961651ef,sim,o fundo pode pedir à companhia a recompra do título; riscos não transferidos
+BR_CVM_003980,DFP,2015-12-31,1,54055,028b4e300d62275356cc44820bfcfee34de9f8302cf143b7912a0833e2ffafeb,sim,a companhia assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_003980,DFP,2016-12-31,1,62693,2d368ca5415bddd318f8abd36facfa66953f64dbde080669aad12ff1a10a6846,sim,a companhia assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_003980,DFP,2017-12-31,2,71859,cb46ec28cb56910c2b2720d686e786685919e378fdc455dc75d6b2b0b4df86e3,sim,a companhia assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_003980,DFP,2018-12-31,1,80788,66e7e65e9ff2c65092ce52f35dc24388b06c0f606d5b58ce03ebb5331943884e,sim,a companhia assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_003980,DFP,2019-12-31,1,91066,f55deaf3e616de7d4eafecf6d53366b081d4a6e9111e1caeed907e94b26b1a89,sim,a companhia assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_003980,DFP,2020-12-31,1,100393,9539101b994a7398d46f55982c61468c0986536b5eaeb509bb3889896dabc1f9,sim,a companhia assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_003980,ITR,2021-03-31,1,103385,1abf36fb5cd88908511f064fe09d8e6d38b89daf1432ffc8f026066766f08925,sim,a companhia assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_006173,ITR,2012-06-30,4,35799,014a1ff4956465573b933c547da6c23ec1f0ccded39ee6208b85f7854d7c1ef9,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas
+BR_CVM_006173,DFP,2012-12-31,7,35813,28198d907fd0c8f702e3dcf794a0769bee9ee71199f8098ca72e9a00c0a5584b,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas
+BR_CVM_006173,DFP,2013-12-31,3,35957,e1bdd31ea0ff47c978cbfc51fec93381752d9b407cf06c22ac0bd44d3919fd33,nao,antecipação sem direito de regresso; está na dívida a pedido dos debenturistas
+BR_CVM_006173,DFP,2014-12-31,1,45572,1de1b9f1222512f4badba9fec764b27c378acd152d1009cbc28f1bca7efefefa,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso"
+BR_CVM_006173,DFP,2015-12-31,1,54458,8323ef72ca4066a2867da18d317e5cbddd4e83ac1169323a5ba8ab1fd6438c86,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso"
+BR_CVM_006173,DFP,2016-12-31,2,63631,0bf999585c9f96c3a313ec80a529c66ab6705ae7debec3d2039b3caa58628c44,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso"
+BR_CVM_006173,DFP,2017-12-31,1,73090,c7ba29767ec397802c8e510758b95ff13c32d6be648d55c3c9169e49d2856bcb,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso"
+BR_CVM_006173,DFP,2018-12-31,1,81738,58747eee24e6352046fec7cdb04c7af9073864de2629794f09e894e64cf9c97f,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso"
+BR_CVM_006173,DFP,2019-12-31,1,91954,c6708f473bd298e1d6699b6f36e03de4cf9bb617ce8356434c1fff09470f5b03,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso"
+BR_CVM_006173,ITR,2020-06-30,1,96023,a27b969f42ef549861f8e8e24b1bcbbffe70c1f1e90f81d449df355c54be03f0,indefinido,"na lista de empréstimos, com taxa, mas sem dizer que a companhia responde; até 2013 a nota dizia sem regresso"
+BR_CVM_006505,DFP,2025-12-31,1,155289,15bf1091a450fdec7dc60c7418c2d8ada5898bdaa869b69a2d6dde9ec638fa26,sim,fundo consolidado: a companhia tem as cotas subordinadas e fica com os riscos
+BR_CVM_006505,ITR,2026-03-31,1,157336,524fc2e90e58253de6675064f7380075e8881337e31f5b233613ad189b475e70,sim,fundo consolidado: a companhia tem as cotas subordinadas e fica com os riscos
+BR_CVM_008656,DFP,2015-12-31,1,54056,a906a896eb65cbe713ab921c6abd322706b0e3572289660c67c19f4ae34f533b,sim,a controlada assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_008656,DFP,2016-12-31,1,62694,6e5487ab04f066f34b9870f876d2e9180a8ff4878c8456505688183984680a39,sim,a controlada assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_008656,DFP,2017-12-31,2,71860,b9ec4a117faa0fc97d790b2c39e95744e7b08f8525dd4f262a3de8dd09155668,sim,a controlada assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_008656,DFP,2018-12-31,1,80789,836570f9625d983e0757441d12bed2b3028b1fc34f1260e88f8272e45d34d294,sim,a controlada assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_008656,DFP,2019-12-31,1,91067,efe93c7f6741c0b66edaa91aa58576509576e79b0922a020c7e482d578272554,sim,a controlada assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_008656,DFP,2020-12-31,1,100394,7b01f9806d8a828fc33eaf1c9be94e8298d2e774cec9643d11b25bef63eb08b8,sim,a controlada assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_008656,ITR,2021-03-31,1,103384,6781e5cfcfd01a9ddf3d57eb9ee6cf9c5d38ad94fdf5b1d91223426c391f5353,sim,a controlada assegura ao fundo a rentabilidade mínima dos créditos cedidos
+BR_CVM_011312,ITR,2020-09-30,1,98421,b24d7225bada0ae09e712fabf9f22ea8494b6cee6832887e588490b2cfb80230,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde"
+BR_CVM_011312,DFP,2020-12-31,2,103694,2bab01ad0612544d1f317d10d9e4d9d226dce4bab5170fea38f4ce572dd778ef,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde"
+BR_CVM_011312,DFP,2021-12-31,1,114301,348a20f8ab07db82b9d40a104e0de5111fe15a4117f7f4b08995331d3532c4c6,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde"
+BR_CVM_011312,ITR,2022-06-30,1,119687,636ad55e365b5a7ee69a694348fa966c0ef942164ce0c52c1dc15a9c2212d3c0,indefinido,"antecipação de superávit de fundo de pensão, 11,35% ao ano, sem cláusula de quem responde"
+BR_CVM_016101,DFP,2011-12-31,4,16306,aac241026c8f405f28a1d12c7c4c886673ade8b4fad29b08b416dbb01925e888,sim,as transações possuem direito de regresso
+BR_CVM_016101,ITR,2012-03-31,1,17037,6ea7e813bcb89408889127bd94b39cb6026721143a69cb831a5b00fa291f9276,sim,as transações possuem direito de regresso
+BR_CVM_016101,DFP,2012-12-31,1,24844,5c808cd96b6e1d4cd67dc60f248d1f8046457e032f60098573edcd231aa01aa3,sim,"a cedida com regresso contra a companhia é mantida no balanço, com o passivo em conta própria; sem regresso, é baixada"
+BR_CVM_016101,DFP,2013-12-31,1,34902,766643acb6a355a118914318645286e55a0a87c35b4f86014587c576b6ba7d43,sim,"a cedida com regresso contra a companhia é mantida no balanço, com o passivo em conta própria; sem regresso, é baixada"
+BR_CVM_016101,DFP,2014-12-31,1,44395,b71aa0b1aeb5dad2b8a094018279f500c670a262ea3a0429116993edafce0dad,sim,coobrigada até a transferência da alienação fiduciária ao securitizador
+BR_CVM_016101,DFP,2015-12-31,1,53837,0f70043de0d986b87dd5f6f46c1186c2e20ae57f13336b9d290da9e23c224c45,sim,coobrigada até a transferência da alienação fiduciária ao securitizador
+BR_CVM_016101,DFP,2016-12-31,2,64995,19c11c2e9624fe6a5bd7dd21533273f9565061261e80bef114a9aab4e5d7572b,sim,coobrigada até a transferência da alienação fiduciária ao securitizador
+BR_CVM_016101,DFP,2017-12-31,2,72149,c64d521ca661e9f25f4321ae268dc79a65e1a09ed26f9183dd84e5fecdcb4cb3,sim,coobrigada até a transferência da alienação fiduciária ao securitizador
+BR_CVM_016101,DFP,2018-12-31,2,82002,d071cc6c60b25000645e92579e1fe944ab99664da57ce30b216aef2e3cb8894d,sim,coobrigada até a transferência da alienação fiduciária ao securitizador
+BR_CVM_016101,DFP,2019-12-31,1,91877,d24029e1ce9cfe7577c0514614aed191e72c291a9623447f548367be6e14ac22,sim,coobrigada até a transferência da alienação fiduciária ao securitizador
+BR_CVM_016101,DFP,2020-12-31,1,101001,0622a8d8bb8dac5b9f9606729baaefbaf227822d38b0d29b573eddaaee7d10fd,sim,coobrigada até a transferência da alienação fiduciária ao securitizador
+BR_CVM_016101,DFP,2021-12-31,1,112740,1880aefc3ecdab601d4979dd0ab39840b6698a99aa9b0992e410f70dc5ce4c17,sim,coobrigada até a transferência da alienação fiduciária ao securitizador
+BR_CVM_016993,DFP,2011-12-31,1,15265,80bbd20f37410b8b8f13841598742cab25da1df9af25558cc79d4725e7a559eb,sim,"fundo de recebíveis, DI + 1,5%, com cotas subordinadas da companhia"
+BR_CVM_016993,ITR,2012-06-30,1,20442,31e66a7849110afa3ad93c632ad806dbd3bfd8419341ae3f6e52212b48b9bc43,sim,"fundo de recebíveis, DI + 1,5%, com cotas subordinadas da companhia"
+BR_CVM_018414,DFP,2020-12-31,1,100118,bd4f32e16deaee5ffe89b1ab3c9f7179fa7f3c834e36dcd36d7e51a9721676b6,sim,operações financeiras com coobrigação e cotas sêniores de fundo consolidado
+BR_CVM_018414,ITR,2021-03-31,1,107825,aedda5dde6f4702d6bed297dc21a5e153ca38365844dbc411773a66ee426c88e,sim,operações financeiras com coobrigação e cotas sêniores de fundo consolidado
+BR_CVM_018414,DFP,2021-12-31,1,112549,abdfc0c3af444256df315323749ff25857c6b2d5d55a0a3c6b70dd774b9ec6e9,sim,operações financeiras com coobrigação e cotas sêniores de fundo consolidado
+BR_CVM_018414,DFP,2022-12-31,1,124469,c75bfcc8d21db3da35f7602989ca99ca6bc614b29f9c1b42f4e8d62eb4020cd3,sim,operações financeiras com coobrigação e cotas sêniores de fundo consolidado
+BR_CVM_018414,DFP,2023-12-31,2,134545,b24492417af1f9690fa059ade8c51ce8f9652c4a15a95471f70256e3f9f9674e,sim,operações financeiras com coobrigação e cotas sêniores de fundo consolidado
+BR_CVM_018414,DFP,2024-12-31,1,145753,5b50ff16d9d0f6bfaecf064736b73b23bb6db28107b7959d6d3ebed4d19d7ccc,sim,operações financeiras com coobrigação e cotas sêniores de fundo consolidado
+BR_CVM_018414,DFP,2025-12-31,1,154916,93ee6bc9f93f3229fd248d04c0565fd03dffd024f34155545effd0ad201c5057,sim,operações financeiras com coobrigação e cotas sêniores de fundo consolidado
+BR_CVM_018414,ITR,2026-03-31,1,156770,9c8a6faef57c2b9431fa227eb1ec044d6082b8712af92f2d126a6cbf21c5c356,sim,operações financeiras com coobrigação e cotas sêniores de fundo consolidado
+BR_CVM_019550,ITR,2025-09-30,1,152883,924b115f904dc0f4d44a43cf41a4728467c1c2f2a13942d9a62f18016b161480,sim,"fundo consolidado: cotas sêniores de terceiros, CDI + 1,35%"
+BR_CVM_019550,DFP,2025-12-31,1,155385,d0555d3fcbd3093be0287e32dfff40ed6fb91adfbe2a9054fb23adf1fe134fea,sim,"fundo consolidado: cotas sêniores de terceiros, CDI + 1,35%"
+BR_CVM_019550,ITR,2026-03-31,1,157078,c6575f19905c75ba82816ea62235e97d2a446402923b98907aff617c8cca7198,sim,"fundo consolidado: cotas sêniores de terceiros, CDI + 1,35%"
+BR_CVM_019739,DFP,2022-12-31,2,124700,636c17506fffb99626ced5b32987015253a41405584d085b92f6bf5333a0a7d5,nao,sem qualquer coobrigação
+BR_CVM_019739,DFP,2023-12-31,3,134662,578d80bbc0538bb48b0e00b254e994ced731d6f02d1835154aaa002df9c78d35,nao,sem qualquer coobrigação
+BR_CVM_019739,ITR,2024-06-30,1,140953,c2e61100a72391e71c4ca107ca71874e9068e77e46a50828221c388c96c235ff,nao,sem qualquer coobrigação
+BR_CVM_020451,DFP,2011-12-31,1,15227,c604270aa0bd1d09d81fb2a91161c1d65c626173e23f100a9d0b2245c6fe1e86,sim,a companhia recompra o crédito inadimplente (coobrigação)
+BR_CVM_020451,DFP,2012-12-31,1,25353,67bc0552459d7db94cd0b1f1cebc8b9fe1df2f4bf0efbc3145a107da16b476bc,sim,a companhia recompra o crédito inadimplente (coobrigação)
+BR_CVM_020451,ITR,2013-03-31,1,27194,a09e7d8eb4a318d8c48eaf2229c204a33767b210f7c1318b698dbdf406c3bd0f,sim,a companhia recompra o crédito inadimplente (coobrigação)
+BR_CVM_020451,DFP,2013-12-31,1,35377,7bd2eae2febf2543aea9d043a025a2c4298f7fe467e8c06da2ef7d5bf7d8dbd8,sim,a companhia recompra o crédito inadimplente (coobrigação)
+BR_CVM_020451,DFP,2014-12-31,1,45095,68dd11dcc947f41949771c749637dd1f070647872717423330b6de12e05fdf8c,sim,a companhia recompra o crédito inadimplente (coobrigação)
+BR_CVM_020451,DFP,2015-12-31,1,54150,216cb3b3676144b7b26ea8283ccf9f592901c0f070d67f2a775e7817be6bd84b,sim,a companhia recompra o crédito inadimplente (coobrigação)
+BR_CVM_020451,DFP,2016-12-31,1,63240,4ba8fdcb65f8b07926a4dec1564dc0b0b35d7e1721146e827740ed31cc85a467,sim,"a conta ""Clientes coobrigação"" tem o mesmo valor no ativo e no passivo: o crédito cedido não foi baixado"
+BR_CVM_020451,DFP,2018-12-31,1,81209,5f250f09e9cd1d6a44471ddcb63d1f5aec504b22463f7b3e1a4ffd21fc97c8fe,nao,vendas de carteira sem coobrigação
+BR_CVM_020451,DFP,2020-12-31,1,100892,200f784cc2d072881b0f56d9f2fb9672ccec84a44d108bc5e09ba84427e3927d,nao,"vendas de carteira sem coobrigação; a frase vem das notas vizinhas, não desta"
+BR_CVM_020451,DFP,2021-12-31,1,112367,3fb58001c1b343a464ef20a9e4d9375de2ebbe11d6caf6e86eb95db8939f70b7,nao,"vendas de carteira sem coobrigação; a frase vem das notas vizinhas, não desta"
+BR_CVM_020451,DFP,2022-12-31,3,131054,73b90e37b84f71dfa32c8a3c00368ccf9fb66c4552696eb9951d7f7f26079300,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo"
+BR_CVM_020451,DFP,2023-12-31,1,134933,48ee6b2b65a1abfe81ccd0f0fefdc339f4f6829f77e175f84525a37a1d6dd333,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo"
+BR_CVM_020451,DFP,2024-12-31,1,145347,581aedca7490e5a453b44e6eb8e935e213a6b07dece58ec43ea99ee4a6d641c7,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo"
+BR_CVM_020451,ITR,2025-06-30,1,151399,f67139c71b7ac61a4542987fdd3a6df783618ee1efb53dce0caefc579fbb329e,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo"
+BR_CVM_020478,ITR,2012-03-31,1,17574,a08597f2e5844584c0b0f860ec9c0b5459b71f2beb74b601836e9a7c6d4c2d2e,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,ITR,2012-09-30,1,22808,e8b2fd486b4c668e64ac780e9e55ad4185f903d51995a53dd3a55ac8144bff48,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,DFP,2013-12-31,1,34541,389d72e714061ee7dc7d676abecfee788279f94854c40a977cf613f800d052ae,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,DFP,2014-12-31,1,45065,bae40705893ed1e912afed6841764508681d8754950dc6db76d35e4fa6c8f669,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,ITR,2015-09-30,1,51291,993e2bf4eb90783695137c91095e2fa52f207a9d60e2e3d55ae49bf44a4fea60,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,DFP,2016-12-31,1,63852,cb55b840f73b86c2f6ff7d5c74c97096441860224e9b5e1bd69acd122846a81b,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,DFP,2017-12-31,1,73029,b0dd7aa6631309af5a4aa6edd312467ab42788c5fd90cd31b540718c728fc847,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,DFP,2018-12-31,2,81992,ae76fc524c14f9fdf57bb191ba4ff75054e36bac4cd0721453c81e2c293615bb,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,DFP,2019-12-31,1,92016,23ac8f431d3621e9b40b991149d25e85760b126443b83f85cc1ad2e67895ee1f,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,DFP,2020-12-31,1,102449,fdb3ae6b89bbcbae0b9ad65bd532b17b9e6b2536e2467c09c3c96056d696d14c,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,DFP,2021-12-31,1,113027,a19530d646853de1df8d7ace9c86ca5754009aebf99aa730bdfc7eb0d09897c6,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,DFP,2022-12-31,2,131625,2cb1f4e20e61b28ddb3327208c9866eddb9553e44f17d186e09cbf1120ed2e66,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,DFP,2023-12-31,1,135377,7bc9fdc9c2c0eae968ea2239c52da1ae51aa3ece589e5fdeff8164f5cee2c980,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,DFP,2024-12-31,1,146046,65c45a0a88aa6540c848596637f52bd3d3f5c0c30677ae8129698d1e8bc07bc3,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020478,DFP,2025-12-31,1,155843,17e832645468f2943d228d291872873a824e2eaa0571e0deb67dd5f5cd2d1739,sim,a cessão tem direito de regresso contra a companhia
+BR_CVM_020524,DFP,2011-12-31,3,15479,52be0a47217a3cf57242d3557ee758abdd30a0a231b36737b805a5b47d95b67e,sim,não foram transferidos todos os riscos; 10% a 12% ao ano mais IGP-M ou IPCA
+BR_CVM_020524,DFP,2012-12-31,1,24655,267d0fbe74f7e85568d65599f3b94140836e71b8cefa496cec5c361a8d1cef5e,sim,não foram transferidos todos os riscos; 10% a 12% ao ano mais IGP-M ou IPCA
+BR_CVM_020524,DFP,2013-12-31,1,34774,1a196e082a4b6c01fbee8ee8a37e341304d3dc4ad237541778d01a11326bb261,sim,não foram transferidos todos os riscos; 10% a 12% ao ano mais IGP-M ou IPCA
+BR_CVM_020524,ITR,2014-03-31,1,36889,32615c46bdff861527528008c71a68db03862b1dfe9f64e56948ffd451612028,sim,não foram transferidos todos os riscos; 10% a 12% ao ano mais IGP-M ou IPCA
+BR_CVM_020524,ITR,2014-09-30,2,42366,2d02aeecf0ca6af320468ceccd4e0acffef2cca63465cb7757faa8185ce439ff,sim,não foram transferidos todos os riscos; 10% a 12% ao ano mais IGP-M ou IPCA
+BR_CVM_020630,ITR,2013-06-30,1,30521,de1dfe073a837679ebcc6299ea6bd7066d009eb7f2900577c61c51e0ec6cba12,sim,cessão com coobrigação da controlada
+BR_CVM_020630,DFP,2013-12-31,1,35217,2b1b5fea4c9921051e1a2c5ac8567cecac7a620990a256c4e8e1f02ac0b3cd83,sim,cessão com coobrigação da controlada
+BR_CVM_020630,DFP,2014-12-31,1,45002,803471cf1e77f9075d281f6164b284814a01b2cd40f2cb0de6b9ae5344d880ef,sim,cessão com coobrigação da controlada
+BR_CVM_020630,DFP,2015-12-31,1,54094,0de4500383e920c28a8ae1690406e5e5f2b91bcf1698f649b8525f5af2a6d641,sim,cessão com coobrigação da controlada
+BR_CVM_020630,DFP,2016-12-31,2,63194,45bd9a940ae4a5e27c8cbf49e451ad48cb8972e0f2ed95f5ed72b4b2e8bcc4a1,sim,cessão com coobrigação da controlada
+BR_CVM_020630,ITR,2017-09-30,1,69825,f8eb0b9ff0ca179fe158c2e9ca858f84457714f586410d74bd786b5d36377a2f,sim,cessão com coobrigação da controlada
+BR_CVM_020702,DFP,2011-12-31,1,15850,2019a762cbde27d704af9a66bfd68e673836d71f52b1de58428a0a9474a85178,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2012-12-31,1,25906,7bdf43431e599806a090082609ea91840f9624df1d2e154e8a13f5fad7967109,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2013-12-31,1,35512,46426a03a2281d6c90e3c3c2a1039bd1942f29b54cca7214958ec9c9998b2e28,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2014-12-31,1,45696,375c9ce38608e54da3cfe75b461b9b598c79704d0567d4341f3a19ebe3b8fc6a,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2015-12-31,1,54762,6f8cf07433a89e75980241ffa8f5916ad1b416a6d5d1554d5714e99190e67d96,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2016-12-31,1,63824,d95f8a6b4b8ebb619f01e3ed3b06e0ef47e04604859d5fe37f88592a0306377b,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2017-12-31,1,72849,1246a4ff8f610453575c5bf4c7d4f4ed21030726ede0978d90d23c5b9909dd9e,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2018-12-31,1,81624,2b877062a30874c53f69d2cfd4388f788ada5f6a4691e5a8f6e2d48abed1a23f,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2019-12-31,1,92004,a5a3cba97519dd460f190d3fa92ca0ae7f4fad1d2f566cd76a485c9ed7bcd626,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2020-12-31,1,102436,dd446206e9d4264ab9b7ea67df79af68013a6db834c538ae1812cffe4e0af84c,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2021-12-31,1,113271,c16af6bd14921bcd894e8f375468cca5b558eb7867289ccc9cdf0ef68ec88c43,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2022-12-31,2,124920,09328f188d422b36a1abd7d40dfd94015052d6803fe2b303ea6018086f1e189f,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,ITR,2023-03-31,2,135359,38163d925b3fdf40666f69237a72c917c5eb25757302c3cf3c18485313125e0a,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2023-12-31,1,135354,a180e83077c31b5c53a4e9ecbf9f8bc108371b7a721c11ed79dfdeda35a73aaf,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2024-12-31,1,146202,6099cf3a2051c2df48b447c49708ba4a2ef78b82318ad649c9ef1d40c10ee426,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,DFP,2025-12-31,3,156045,21505752dcd69e05f0414675309d49ba704c2fde88c6555053bf1295595f97ca,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020702,ITR,2026-03-31,1,158981,995592310826ca667bf3cd169d8b4d025e78fd03018a763191e4c7c83a097cd6,sim,riscos retidos e obrigação de recompra dos créditos inadimplentes
+BR_CVM_020745,DFP,2021-12-31,1,112563,c94ae3a23cfe538af77c03de6d2936c9d6f51982b05847696b11409482771cf4,risco sacado,antecipação de pagamento pedida pelos fornecedores ao banco
+BR_CVM_020745,ITR,2022-03-31,2,115099,be19ac9724e22246f6d738a836c152a960e5d1a4764e5e9b8b26df5dff5d42ff,risco sacado,antecipação de pagamento pedida pelos fornecedores ao banco
+BR_CVM_020915,DFP,2021-12-31,2,128797,747d47add571fd3d0215d4704bf62603c9c2b84ce930d5dcfb4cb60b11dee9fc,sim,não houve baixa dos recebíveis cedidos: a companhia mantém os riscos
+BR_CVM_020915,DFP,2022-12-31,2,128798,454612692fce5673c2697106a4979bc0b17a6a407b24fce29fbcbdd33a5e76ce,sim,não houve baixa dos recebíveis cedidos: a companhia mantém os riscos
+BR_CVM_020915,DFP,2023-12-31,1,134377,d7e14c61131241dca299893457b6becf89fc9d6fd431cb8483e62d065786a307,sim,não houve baixa dos recebíveis cedidos: a companhia mantém os riscos
+BR_CVM_020915,DFP,2024-12-31,1,144971,e36df415f47badb58f6b2032ff809e46c6f682b1f9bccfa3dca6b2730b2556c4,sim,não houve baixa dos recebíveis cedidos: a companhia mantém os riscos
+BR_CVM_020915,DFP,2025-12-31,1,155167,6cd5181f50afd53111fd7c3f25e4ee4c70ec2b73fee39244b22cda3bc5e6da1e,sim,não houve baixa dos recebíveis cedidos: a companhia mantém os riscos
+BR_CVM_020915,ITR,2026-03-31,1,157066,1007b5c53a5c6911d7d9a0be7b2f3c675e543c4bf888d6ed4e40db749933c549,sim,não houve baixa dos recebíveis cedidos: a companhia mantém os riscos
+BR_CVM_021148,ITR,2023-09-30,1,132126,5a2cfd0c75b4fa619d5e536a4f731a133df79b396f3117f8f2e52a29ba04cd83,sim,os títulos cedidos não foram baixados: a companhia retém os riscos
+BR_CVM_021148,DFP,2023-12-31,1,134774,683d24bba85f81490e4c8d63c5633f9cbf42bba43e35eacbfa312e5e0dff16b1,sim,os títulos cedidos não foram baixados: a companhia retém os riscos
+BR_CVM_021148,DFP,2024-12-31,1,145353,27f5e01423b6d0e90df8ad35f670948ed82dca42dc4b26c407c32c09aca5abf6,sim,"mesmo quadro de operações: créditos retidos no ativo, a CDI + 2% a 5,5%"
+BR_CVM_021148,ITR,2025-03-31,1,147183,44bd0eac553c8e6ea889b3460c95f722230fb1744e1ef3c2a3da5dd1de36a3d5,sim,"mesmo quadro de operações: créditos retidos no ativo, a CDI + 2% a 5,5%"
+BR_CVM_021148,DFP,2025-12-31,1,155118,239bc68116bd07a3f43cff90707b7017138fa5c9486609e505f4fd8040f2aed0,sim,"mesmo quadro de operações: créditos retidos no ativo, a CDI + 2% a 5,5%"
+BR_CVM_021148,ITR,2026-03-31,1,156664,15270e4504f04c797cc4b8412636f215eb279ed1809665ac36dbc2b0ff68524c,sim,"mesmo quadro de operações: créditos retidos no ativo, a CDI + 2% a 5,5%"
+BR_CVM_021237,ITR,2023-09-30,1,132404,b360d24ccd2488b7032e9e2dcf5c4c5f449ce15f717fcc3553c665238993795c,nao,sem qualquer coobrigação
+BR_CVM_021237,DFP,2023-12-31,1,134773,4e46fe026fb4d02027b999ef725ff8f05353ce662903b6c6f0127cd074c63117,nao,sem qualquer coobrigação
+BR_CVM_021237,DFP,2024-12-31,1,145597,a5a9480c317d19b3e08920f251710ae666dab6cd1a7e8b51095a0716b1b015d5,nao,sem qualquer coobrigação
+BR_CVM_021237,DFP,2025-12-31,1,155111,df8af302eb5ae6fcaa0bf72db6429fe54c5b5eb41249e30b0537266df04c9cf4,nao,"sem qualquer coobrigação; a frase vem das notas vizinhas, não desta"
+BR_CVM_021237,ITR,2026-03-31,1,157293,b1e11b86c8d60c660845cca4f44a50c0c656121d23d06ae0fb7cf347bdf88aac,nao,"sem qualquer coobrigação; a frase vem das notas vizinhas, não desta"
+BR_CVM_021350,ITR,2022-09-30,1,121390,528d3350cfde0f1ccafd742a0a9bab5930425361aeacfedfd31be72357a0fe4a,sim,a companhia não baixou os recebíveis: retém risco de inadimplência e distrato
+BR_CVM_021350,DFP,2022-12-31,3,131606,34c9bca32a77cc7fd90cf661c1e253b0b233e4ebd2ede97b505220c7882878d9,sim,a companhia não baixou os recebíveis: retém risco de inadimplência e distrato
+BR_CVM_021350,ITR,2023-03-31,2,125945,6f4850e6027a018a11b341bc36314d94514b223497e53a5a2c13358cd73d337e,sim,a companhia não baixou os recebíveis: retém risco de inadimplência e distrato
+BR_CVM_021350,DFP,2023-12-31,1,134617,36ed3913b2c6adc69c4175995bb5ea45729cce60e5063584a16c47a046bd09c2,sim,a companhia não baixou os recebíveis: retém risco de inadimplência e distrato
+BR_CVM_021350,DFP,2024-12-31,1,145258,b77f6d6f6f3570522a0fa203998b09c7081e16589e546203734e6915d20cc94f,sim,a companhia não baixou os recebíveis: retém risco de inadimplência e distrato
+BR_CVM_021350,DFP,2025-12-31,1,155189,0436f1128c2befe713607de58682cf68012fbf85c221b988e7790d68a60351f0,sim,a companhia não baixou os recebíveis: retém risco de inadimplência e distrato
+BR_CVM_021350,ITR,2026-03-31,1,157054,cd23b5f4ec4772e660829d485b4f7f3d7d8b9d48a0f2bf8cd4713a538f573556,sim,a companhia não baixou os recebíveis: retém risco de inadimplência e distrato
+BR_CVM_021431,DFP,2022-12-31,1,123590,9a308d974072c784d3d11544f60257b660508296e1a2a9c3e30a4b72ca838904,risco sacado,são os fornecedores que cedem os créditos ao banco
+BR_CVM_021431,DFP,2023-12-31,1,134705,3e63d783dcf124b095cd97c818b3f063b5313def8fc1ba4e3cf4be1c8170ac0a,risco sacado,são os fornecedores que cedem os créditos ao banco
+BR_CVM_021431,DFP,2024-12-31,1,145606,fc0bf0962f816ecb596e2cb2e6ac570695fe01829a8568026c942311c2848310,risco sacado,são os fornecedores que cedem os créditos ao banco
+BR_CVM_021431,DFP,2025-12-31,1,155321,e558acdacbe9861ebb20230824967065917d0c94569c9ae13b8eb5b221ef432c,risco sacado,são os fornecedores que cedem os créditos ao banco
+BR_CVM_021431,ITR,2026-03-31,1,156447,54e89a04a8777fd55cd8545d18dc3a8602c5fd9de6ad7350aafef3653fd28fe6,risco sacado,são os fornecedores que cedem os créditos ao banco
+BR_CVM_021440,ITR,2021-09-30,1,110076,a51ab6945732e1613362eedb11eb7a2b76d0447f0f30f67d89a09472b998f191,sim,cessão com direito de regresso; reteve os riscos
+BR_CVM_021440,DFP,2021-12-31,1,113224,989d0029e942ffe57c00997f56e6a17edbc815d2d1bf29656b6b04c2515888ef,sim,cessão com direito de regresso; reteve os riscos
+BR_CVM_021440,DFP,2022-12-31,2,132849,0fa3e57ee073f40c95fadc001343eacb7cbbfc5624eebfa402eac8a9ea824d7d,sim,cessão com direito de regresso; reteve os riscos
+BR_CVM_021440,DFP,2023-12-31,1,134438,ad75ac2989aa8331ae67d343551df5d05991d2f58efab3a76617bef849632654,sim,cessão com direito de regresso; reteve os riscos
+BR_CVM_021440,ITR,2024-06-30,1,140805,336b1ef2f2582bfc67d2a7dbd93cbca6898af0ac8c96ec12278bbb3f5e02d455,sim,cessão com direito de regresso; reteve os riscos
+BR_CVM_022020,DFP,2017-12-31,2,72958,2d56277a9099276ffbade65be2bfdb6b94209887f3830a540af99bbad6a0a3ad,nao,sem regresso nem coobrigação
+BR_CVM_022020,DFP,2018-12-31,1,81121,f0069a6b439aa7cd4f4e1cd070abd35b1218aba11c2a28801cff9a6ba70808cc,nao,sem regresso nem coobrigação
+BR_CVM_022020,ITR,2019-06-30,3,87018,f163983bb659c5e9df9bd11f0df18e2a54288ec749c7ea0f0a78b78c446258d1,nao,sem regresso nem coobrigação
+BR_CVM_022519,ITR,2021-09-30,2,109549,8015f09061bce15a32ed87c165e1ffbc33f8b2956efd057e076bb9b9374ad3df,indefinido,cessão de créditos tributários com opção de recompra
+BR_CVM_023825,ITR,2018-03-31,2,75143,1cea90babba75fa41e7def31506675e195b12a1ee610eaa43e927c6ba333b5de,nao,sem regresso
+BR_CVM_023825,DFP,2019-12-31,1,91465,e80545fefb22d2a66cbbc7dc66e9b5d3c785096a15835a6f588c0e62761427d6,indefinido,a nota não diz se há regresso
+BR_CVM_023825,DFP,2020-12-31,1,100360,f61d7fd8698312496473f589415eac820ecb2684b6340de68c54cdd5f96a1263,indefinido,a nota não diz se há regresso
+BR_CVM_023825,DFP,2021-12-31,2,111917,596f765020816f8c2536364ae2226243ebf51c3229a21efc93e7f623b96f6fc7,nao,"sem qualquer coobrigação; a frase vem das notas vizinhas, não desta"
+BR_CVM_023825,DFP,2022-12-31,3,133786,efcded028c492077cb90cca56a38d95ca5c977387b957fddb46c90e39df0fdab,nao,sem qualquer coobrigação
+BR_CVM_023825,DFP,2023-12-31,1,135099,29af4569189da7609c59bb645b09a651551c60b83c0010e5c1f86f8a918a5fce,nao,sem qualquer coobrigação
+BR_CVM_023825,DFP,2024-12-31,2,145614,d8b9951132b4fd016b612b16af1db21460c2cf832cc0691b39d1fb8b664e927b,nao,sem qualquer coobrigação
+BR_CVM_023825,DFP,2025-12-31,1,155600,beeb01f1ecdc1ca56f551ee05c8f0a87a72c820bbc887e41cd9463ee851a1871,nao,sem qualquer coobrigação
+BR_CVM_023825,ITR,2026-03-31,1,156573,dd6f5595281dd19fd8e7e3464644a1d5023029144914f0406971102e2480001e,nao,sem qualquer coobrigação
+BR_CVM_024171,ITR,2022-06-30,1,118672,119a5baddac8d9cd8978e45b6025ed32eb6e5516834262016e59436b38dfff10,risco sacado,"o fundo F500 Plus, da BIG, compra o que os fornecedores têm a receber do próprio grupo"
+BR_CVM_024171,ITR,2022-09-30,1,121535,323ea8508814d1315f33f88ca4fd9fd3abf1192eab9a3984622a89cc150a3365,risco sacado,"o fundo F500 Plus, da BIG, compra o que os fornecedores têm a receber do próprio grupo"
+BR_CVM_024171,DFP,2022-12-31,1,123495,865fb0042aafdab9d684d2a0482613edd3592e7a3fb2f0f0b1e086158720371a,risco sacado,"o fundo F500 Plus, da BIG, compra o que os fornecedores têm a receber do próprio grupo"
+BR_CVM_024716,ITR,2021-06-30,1,106724,eaa903ff6413b575ef7c42e767633c98d61d7cf7ecc90f72a8e12e25616ca90c,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_024716,DFP,2021-12-31,1,111855,d856da411ec17859b234774658993303aa4a04bbf5e5f2687b9af78bf7b5db83,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_024716,DFP,2022-12-31,1,123501,09c803ada72795ce5cef27ed3cdac05b37461f43a54508b79eee5bb07ee4fc85,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_024716,DFP,2023-12-31,1,134848,106b4ead93d855436392e208708940cd6314cb004b191cd3a4a41218ce3bbe74,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_024716,DFP,2024-12-31,2,145913,7751d82b96bdc5997c29b3c92e540e25a08dfa53062abd787a4f144e196d353a,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_024716,ITR,2025-06-30,1,150874,c5d56d821d27020ffff9ab32a328784d2141ba6549d1953889051a9882c8d26c,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_024716,DFP,2025-12-31,1,155702,b76033a370766101a9a703b8ab735c2a16a636f6e72eee2c4abd122f5cd4e84a,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_024716,ITR,2026-03-31,1,156786,4620784c2c9e159cb97787dba0c622d0fd3d86fa7212b6b6ed3dfa8f2e7587c8,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_024783,DFP,2024-12-31,2,145394,673ae12b3e7252d617a37939f2aa26bc98a2786b952c659cf03179df3c62615f,sim,"fundo consolidado: cotas sêniores de terceiros, CDI + 1,35%"
+BR_CVM_025003,ITR,2022-09-30,1,121580,184c0ad0e34cb7c5a9ac5ec6bafeed1c40f22e07812414acc175003aeaa88cd6,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_025003,DFP,2022-12-31,1,123944,5534cefbd88d4e75aefc992b4fa040dc9ba5f0eaf292903a43c2f472e73883e2,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_025003,DFP,2023-12-31,1,135173,59de8a99a5c5e872ae8dd0b3a5756c59d01c2681ffebf8d95d3d63dec9a10409,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_025003,DFP,2024-12-31,2,146257,668f496aa33d419dd0f9577950ae3af0577ae50d106dfb5bdb2c24448248f599,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_025003,DFP,2025-12-31,1,155854,e0109976d18ac4fd870b8fa7499ce3b7809ffd7833366b1312fdf89298b580a1,nao,"caráter definitivo, sem qualquer coobrigação"
+BR_CVM_025003,ITR,2026-03-31,1,156903,0d25063a646a584631731460cd43005a35578d0244d4a9a44ac011a41ce561b9,nao,"caráter definitivo, sem qualquer coobrigação; a frase vem das notas vizinhas, não desta"
+BR_CVM_025038,DFP,2020-12-31,1,100629,2b3747ff343c6d08b236036784d1d9c6a4871af30eef6651792a8b70824e859e,sim,fundo consolidado: as cotas sêniores de terceiros têm prioridade; todas as subordinadas são da companhia
+BR_CVM_025038,DFP,2021-12-31,1,112423,e17e78646403e9e920cd04d728d70065a092d7661d7cc1055ed7734ea2537f8e,sim,fundo consolidado: as cotas sêniores de terceiros têm prioridade; todas as subordinadas são da companhia
+BR_CVM_025038,DFP,2022-12-31,1,124011,6deeb3ccfe12d1d2e1887ef23d47dd0793241dc71df1d5e97b7f741396fe0b41,sim,fundo consolidado: as cotas sêniores de terceiros têm prioridade; todas as subordinadas são da companhia
+BR_CVM_025038,DFP,2023-12-31,1,134480,bd9a37aa3e787c547139605379075e541f0f33b737f42de4e27daf031c04648b,sim,fundo consolidado: as cotas sêniores de terceiros têm prioridade; todas as subordinadas são da companhia
+BR_CVM_025038,DFP,2024-12-31,1,145039,265ce1fe20111ede34338e92e1cfaabe52c93c7ebc17482aae4885421cfe544e,sim,fundo consolidado: as cotas sêniores de terceiros têm prioridade; todas as subordinadas são da companhia
+BR_CVM_025038,ITR,2025-06-30,1,150855,605c52f5bcdb33471f10320527b6a07605d2fe112858e796ac404bb3d7aaa95c,sim,fundo consolidado: as cotas sêniores de terceiros têm prioridade; todas as subordinadas são da companhia
+BR_CVM_025038,DFP,2025-12-31,1,155058,ed4d51fd74721244456ce5539626f86d51ced58f05d9e6e06fbc529fc9121ae0,sim,fundo consolidado: as cotas sêniores de terceiros têm prioridade; todas as subordinadas são da companhia
+BR_CVM_025038,ITR,2026-03-31,1,156841,a10475ecfd8da4265b7cf013255a66f69472cbbb23d1d1e635dd263c2cf4d22c,sim,fundo consolidado: as cotas sêniores de terceiros têm prioridade; todas as subordinadas são da companhia
+BR_CVM_025070,ITR,2025-09-30,1,153094,61b17aff92c828e209fdfab51316a73fef75d58ca9e5677fb63d484406ff4605,indefinido,"pró-soluto, com taxa (CDI + 2,04% e + 2,50%), sem cláusula de quem responde"
+BR_CVM_025070,DFP,2025-12-31,2,155293,e0ff5f55a43fcc5f3e61482bd08c9a177079c9ced95cb3a84ba7247c6e4f16d4,indefinido,"pró-soluto, com taxa (CDI + 2,04% e + 2,50%), sem cláusula de quem responde"
+BR_CVM_025070,ITR,2026-03-31,1,156894,623880073ddfda93d6aca61d279f7be68b4f9f77b41bd5b219da5e0a34ced771,indefinido,"pró-soluto, com taxa (CDI + 2,04% e + 2,50%), sem cláusula de quem responde"
+BR_CVM_025160,ITR,2022-09-30,1,121051,9ad85f63f7333dcd5a1bfead829f680ada473f20290656f1caa1cfa90ceca570,sim,fundo consolidado: cotas de terceiros
+BR_CVM_025160,DFP,2022-12-31,1,124800,12726357679d8e3c146f00780e44b2457fecced4fec17dcb8be082eabf00dd9b,sim,fundo consolidado: cotas de terceiros
+BR_CVM_025275,ITR,2021-03-31,1,104149,4330e01c88eaadc30aa0e28cea77e49069e840c0b9b30223778f51aa1c389479,sim,a companhia e as controladas são coobrigadas nas cessões
+BR_CVM_025275,DFP,2021-12-31,2,113904,1ad5d9f6c2ad44cea1e81d52d7b88110d2c80fcc91cefde6ee58f5e3483caac4,sim,a companhia e as controladas são coobrigadas nas cessões
+BR_CVM_025275,DFP,2022-12-31,1,124941,20ff2ab0ed7c95b49e6ea9365a051266877cf150b17ccae41ba84c727e5707fb,sim,a companhia e as controladas são coobrigadas nas cessões
+BR_CVM_025275,DFP,2023-12-31,2,135719,36ee797989c932e4ed818eb05e43f2fa1d19bf0967ba2049f098c9c100a5c38b,sim,a companhia e as controladas são coobrigadas nas cessões
+BR_CVM_025275,DFP,2024-12-31,1,146038,95936847e973b5fb457580697162a18dd827265b5c759e6ff7271e7b765654a8,sim,a companhia e as controladas são coobrigadas nas cessões
+BR_CVM_025275,DFP,2025-12-31,1,155927,6b148d0227d4acd57d57af39ac1af78c44e165033ef509b988559be8ff442e18,sim,a companhia e as controladas são coobrigadas nas cessões
+BR_CVM_025275,ITR,2026-03-31,1,157419,b2231e021da9932d7dfb2f08f770b4bd0e41ec00a215c1a87df02401a730d3dc,sim,a companhia e as controladas são coobrigadas nas cessões
+BR_CVM_025291,ITR,2024-06-30,1,140079,af5f73f7226d404f9b930dbf15f7772019ef46ea76c774c8b61cc82fbdd0daf6,indefinido,"antecipação com banco, 220 milhões, sem cláusula de quem responde"
+BR_CVM_025658,DFP,2021-12-31,1,113081,a3a773d5bcbab2c4c494882fe46ece4a3ad529ae6139f7b09e3facff317c285f,sim,os recebíveis cedidos seguem no ativo porque a cessão não atende à baixa do ativo financeiro; CRA a 100% a 189% do CDI
+BR_CVM_025658,DFP,2022-12-31,1,124779,7d5b5744dd6310c1131a985dd17872435e3344ca40a841711c11490fe8252b5f,sim,a companhia não transfere substancialmente os riscos dos recebíveis cedidos
+BR_CVM_025658,DFP,2023-12-31,1,135144,d6b16d51e8ec83c2ce416cc3992f7b69b0efd8c47efba121ad0f4b1483f712bb,sim,a companhia não transfere substancialmente os riscos dos recebíveis cedidos
+BR_CVM_025658,ITR,2024-09-30,2,144350,74c64a9d89c83f28e92d824132182ef0f52e26da2d75d9066749e8cf3d32021d,sim,a companhia não transfere substancialmente os riscos dos recebíveis cedidos
+BR_CVM_025658,DFP,2024-12-31,1,146441,219d7a85dae26d9f7933305b5e4832f64f0ef233e24a5eeac45c1dcf7730ef72,sim,a companhia não transfere substancialmente os riscos dos recebíveis cedidos
+BR_CVM_025658,ITR,2025-03-31,1,149371,57e6f93f3161065cf8909a29f35f2ac82fd003432438da559ce04910c1ced975,sim,a companhia não transfere substancialmente os riscos dos recebíveis cedidos
+BR_CVM_025836,ITR,2025-06-30,1,151152,c98ca868020f7ba909231854ae92ba9823bb029fcbfebf2d811307d435d9f0fb,sim,"fundo consolidado: cotas sênior e mezanino de terceiros (CDI + 5,75% e + 8%); a companhia fica com as subordinadas"
+BR_CVM_025836,DFP,2025-12-31,1,155754,b04205614dc61a5d7519a7c9a47123306a7ccfb8580aba3f835573789afd43ba,sim,"fundo consolidado: cotas sênior e mezanino de terceiros (CDI + 5,75% e + 8%); a companhia fica com as subordinadas"
+BR_CVM_025836,ITR,2026-03-31,1,157461,1a6b39a56cedd7bf6c6de4c744e5aa9ff12145cda9fbe8d7e67eb7225e6e29bf,sim,"fundo consolidado: cotas sênior e mezanino de terceiros (CDI + 5,75% e + 8%); a companhia fica com as subordinadas"
