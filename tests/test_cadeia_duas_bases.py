@@ -14,7 +14,7 @@ import cadeia_sintetica as mundo  # noqa: E402
 import test_cadeia_capitalizacao as cadeia  # noqa: E402
 from test_cadeia_capitalizacao import CAP, CHANGE, CONFIG, OLD_CAP, _environment  # noqa: E402
 
-from marketdata.cadeia_base import camadas, cli, comum, insumos, retornos  # noqa: E402
+from marketdata.cadeia_base import camadas, cli, comum, insumos, retornos, sinais  # noqa: E402
 from marketdata.cadeia_base.config import load  # noqa: E402
 from marketdata.live import versao  # noqa: E402
 
@@ -36,6 +36,7 @@ def steps(raw, table, series_name, declared):
     raw["capitalizacao_nova"] = {"tabela": table, "log_marca": str(Path(table).with_name("log_marca.csv").as_posix())}
     raw["retornos_novos"] = {"registro": f"{RET}/registro.csv", "series_b3": [f"{RET}/{series_name}"], "declaracao": f"{RET}/{declared}", "parcelas": f"{RET}/parcelas.csv",
                              "direitos": f"{RET}/direitos.csv"}
+    raw["sinais_b3"] = True
     return raw
 
 
@@ -61,7 +62,7 @@ def second_config(root: Path) -> dict:
     raw.pop("decisoes_da_base")
     raw |= {"rotulo": "r3", "anterior": "r2_base", "rotulo_base": "r3_base", "rodada": (motor / "vivo_r3").as_posix(), "staging": (motor / "vivo_r3_base").as_posix(),
             "recibos": "data/audits/r3_base", "base_anterior": raw["base_nova"], "base_nova": "data/live/bases/viva_r3",
-            "staging_anterior": (motor / "vivo_r2_base/base_retornos").as_posix(), "recibos_anterior": raw["recibos"], "rodada_anterior": raw["rodada"],
+            "staging_anterior": (motor / "vivo_r2_base/base_sinais").as_posix(), "recibos_anterior": raw["recibos"], "rodada_anterior": raw["rodada"],
             "rotulo_rodada_anterior": "r2", "fontes_marcas": raw["fontes_marcas"] | {"live_capitalization": []}, "log_auditoria": log, "log_marca": log,
             "nome_correcoes": "correcoes_valor_r3.csv", "amostra_principal_esperada": {"linhas": main.height, "companhias": main["company_id"].n_unique()},
             "regra_da_trava": "regras_r3", "rotulos_da_trava": {"a": "viva_r2", "b": "viva_r3"}, "trava": raw["trava"] | {"pasta_dos_cenarios": "r3_base_cenarios"},
@@ -75,7 +76,7 @@ def first_base(tmp_path_factory):
     root = tmp_path_factory.mktemp("mundo")
     with pytest.MonkeyPatch.context() as m:
         _environment(m, root)
-        mundo.montar(root, capitalizacao=True, retornos=True, corte=date(2024, 2, 15), fca=True)
+        mundo.montar(root, capitalizacao=True, retornos=True, corte=date(2024, 2, 15), fca=True, sinais=True)
         mundo.capitalization(root / CAP, CHANGE, against=root / OLD_CAP)
         series(root, "series_b3.parquet", BREAK)
         mundo.exit_registry(root / RET / "registro.csv")
@@ -133,12 +134,12 @@ def test_so_o_que_e_novo_entra_nos_passos_da_segunda(world):
     j = old.join(new, on=comum.KEY, suffix="_b").filter(pl.col("return_future_pct").ne_missing(pl.col("return_future_pct_b")))
     assert j.select(comum.KEY).rows() == [KEPT]
     start = comum.read_json(c.O / comum.START)
-    assert start["staging"].endswith("vivo_r3_base/base_retornos") and start["base"]["base_principal.parquet"] == comum.sha(c.NEW_BASE / "base_principal.parquet")
+    assert start["staging"].endswith("vivo_r3_base/base_sinais") and start["base"]["base_principal.parquet"] == comum.sha(c.NEW_BASE / "base_principal.parquet")
     assert "nome_fca_na_data" in new.columns
     first, second = (versao.base_method(b, world / p, world) for b, p in ((c.OLD_BASE, CONFIG), (c.NEW_BASE, CONFIG2)))
     assert first == second and None not in first.values()  # o método inteiro, e não só o dos passos
     before = comum.read_json(c.OLD_CHAIN / comum.START)["metodo_dos_passos"]
-    assert set(before) == {"capitalizacao_nova", "mercado_estendido", "retornos_novos"} and start["metodo_dos_passos"] == before  # só dado novo: o método é o mesmo
+    assert set(before) == {"capitalizacao_nova", "mercado_estendido", "retornos_novos", "sinais_b3"} and start["metodo_dos_passos"] == before  # só dado novo: o método é o mesmo
 
 
 def test_a_janela_com_direito_entra_na_primeira_e_nao_se_repete_na_segunda(world):
@@ -222,3 +223,69 @@ def test_o_mercado_novo_pede_os_retornos_quando_a_base_anterior_ja_traz_a_marca(
     with pytest.raises(SystemExit, match="mercado_estendido fecha janelas"):
         camadas.carry_marks(Fake, table, table.with_columns(pl.lit("false").alias(retornos.MARK)))
     assert camadas.carry_marks(Fake, table, table) is table  # a base anterior nunca passou pela regra: nada a levar
+
+
+# --- o momento e os betas pela série da B3 (marketdata/cadeia_base/sinais.py) -------------------------------------------------------------------------
+
+def signal_panels(c):
+    return [pl.read_parquet(p / "B/resultado" / comum.PANEL_TABLE) for p in (sinais.origin(c)["formacao"], sinais.folder(c) / "formacao")]
+
+
+def signal_series(c):
+    return pl.concat([pl.read_parquet(p) for p in sinais.series_files(c)])
+
+
+def test_os_sinais_passam_a_serie_da_b3_num_passo_proprio(world):
+    """Só os sinais mudam, o momento completo é a razão da série, e a base de partida das decisões é a deste passo."""
+    c = load(CONFIG)
+    plan = cli.ordem(c, CONFIG)
+    order = [plan.index(f"python -m marketdata cadeia-base {CONFIG.as_posix()} {e}") for e in ("conferir-retornos", "configurar-sinais", "conferir-sinais", "configurar-decisoes")]
+    assert order == sorted(order)
+    receipt = comum.read_json(c.O / "sinais/formacao.json")["B"]["painel"]
+    assert receipt["momento"]["da_serie"] == receipt["momento"]["completos"] > 0 and receipt["sinais"]["mom_12_1"]["ganham"] > 0
+    old, new = signal_panels(c)
+    assert not old.equals(new) and old.drop(sinais.SIGNAL_COLUMNS & set(old.columns)).equals(new.drop(sinais.SIGNAL_COLUMNS & set(new.columns)))
+    before, after = (pl.read_parquet(p / "resultado/base_principal.parquet") for p in (sinais.origin(c)["base"], sinais.base_folder(c)))
+    assert before.select(comum.KEY).equals(after.select(comum.KEY)) and not before["mom_pct"].equals(after["mom_pct"])
+    assert sinais.current(c)[0] == sinais.base_folder(c)
+    # a segunda cadeia herda a chave na formação de partida, e a série completa de C muda os sinais dela
+    second = load(CONFIG2)
+    event = lambda c, root: comum.read_json(root / "B/formacao.json")["market_signals"]["event_corrections"]
+    assert event(c, c.FORMATION) == {} and event(second, second.FORMATION) == event(c, sinais.folder(c) / "formacao") == {sinais.OPTION: True}
+
+
+def test_o_controle_dos_sinais_reprova_o_que_a_regra_nao_explica(world):
+    c = load(CONFIG)
+    (old, new), series = signal_panels(c), signal_series(c)
+    out, cells, moved = sinais.compare_formation(old, new, series)
+    assert out["ok"] and cells.height and moved.height, out
+    row = moved.filter((pl.col("medida") == "beta_capm") & pl.col("antes").is_not_null()).select(comum.KEY).row(-1)
+    hit = (pl.col("company_id") == row[0]) & (pl.col("formation_date").cast(pl.String).str.slice(0, 10) == row[1])
+    spoil = lambda name, value: sinais.compare_formation(old, new.with_columns(pl.when(hit).then(value).otherwise(pl.col(name)).alias(name)), series)[0]
+    out = spoil("return_yahoo_adj_3m", pl.lit(9.0))
+    assert not out["ok"] and list(out["fora"]) == ["return_yahoo_adj_3m"]
+    out = spoil("mom_12_1", pl.col("mom_12_1") + 1e-6)
+    assert not out["ok"] and out["momento"]["diferentes_da_serie"] == [list(row)]
+    out = spoil("mom_adjustment", pl.lit("b3_mensal"))
+    assert not out["ok"] and out["momento"]["fora_sem_causa"] == [list(row)]
+    out = spoil("beta_capm", pl.lit(None, pl.Float64))
+    assert not out["ok"] and out["sinais_perdidos"] == [[*row, "beta_capm"]]
+    # o rótulo de completo numa série que quebra no meio
+    broken = series.with_columns(pl.when(pl.col("date").cast(pl.String) >= "2022-02-15").then(pl.col("adjustment_segment") + 1).otherwise(pl.col("adjustment_segment")).alias("adjustment_segment"))
+    assert sinais.compare_formation(old, new, broken)[0]["momento"]["rotulo_sem_serie_completa"]
+
+
+def test_a_serie_que_perde_mes_e_a_chave_sem_os_retornos_param(world):
+    c, series = load(CONFIG), signal_series(load(CONFIG))
+    gone = series.filter(~pl.col("date").cast(pl.String).str.starts_with("2021-03") | (pl.col("provider_symbol") != "CO23.B3"))
+    assert sinais.lost_months(series, series, ["CO23.SA"]).is_empty()
+    assert sinais.lost_months(series, gone, ["CO13.SA", "CO23.SA", None]).rows() == [("CO23.B3", date(2021, 3, 1))]
+
+    class Fake:
+        path = staticmethod(c.path)
+        raw = {"sinais_b3": True}
+    with pytest.raises(SystemExit, match="retornos_novos"):
+        sinais.ligada(Fake)
+    Fake.raw = {**c.raw, "sinais_b3": False}
+    with pytest.raises(SystemExit, match="só aceita true"):
+        sinais.ligada(Fake)

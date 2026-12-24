@@ -86,6 +86,7 @@ As decisões que valem na v17, por tema, com o motivo. "Pesquisador" indica deci
 | Estudo não altera a estimação nem a base: copia e declara | Código congelado no fecho de imports; a declaração é travada por sha256 |
 | Provento que a B3 repete em registros idênticos soma só com confirmação do Yahoo ou de documento; sem ela, conta uma vez e vai à lista de leitura | [parcelas_b3_20261223](../../versionado/audits/parcelas_b3_20261223/LEIA_ME.md); pesquisador, 23/12/2026 |
 | Retorno da janela pela série da B3 sempre que ela está completa; o Yahoo só onde a B3 não fecha a conta | [yahoo_b3_completa_20261224](../../versionado/audits/yahoo_b3_completa_20261224/LEIA_ME.md); pesquisador, 24/12/2026 |
+| Momento e betas com a série da B3 em todo mês em que ela está completa; o Yahoo só no resto, e o documento onde a série o contradiz | [sinais_b3_20261224](../../versionado/audits/sinais_b3_20261224/LEIA_ME.md); pesquisador, 24/12/2026 |
 | Documento antigo cujos controles refeitos só diferem da v17 num aviso que o motor não lê é refeito, e o recibo lista o caso; qualquer outra diferença para o preparo | [prova_b1_nuvem_20261223](../../versionado/audits/prova_b1_nuvem_20261223/LEIA_ME.md); pesquisador, 23/12/2026 |
 | Financeiras fora; atualização sob demanda; acesso por Python, interface, Excel e sessões do Claude | Pesquisador |
 

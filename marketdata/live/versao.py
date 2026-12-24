@@ -14,7 +14,7 @@ O mecanismo, em português simples. Cada release guarda a impressão digital do 
   (``BASE_CODE``; a formação roda por ``python -m marketdata formation``, fora do fecho da cadeia: A2) e, quando a cadeia é dada (``--cadeia``),
   as escolhas de método da configuração da cadeia (a trava decidida, as fontes de marcas, a regra das correções), o conteúdo sem caminhos da
   configuração da linhagem e das formações A e B do staging, o código do pacote cadeia_base e o método dos passos próprios (``step_method``: a
-  capitalização, o mercado e os retornos novos), que a cópia grava em partida.json e a cadeia seguinte herda no que não refaz;
+  capitalização, o mercado, os retornos novos e os sinais pela B3), que a cópia grava em partida.json e a cadeia seguinte herda no que não refaz;
 - do mercado (``mercado``): o código que monta os símbolos (``MARKET_CODE``).
 Ficam fora de propósito, porque são prova de linha ou dado (sobem só o Y): ``quebras_excecoes.json``, ``versoes_fora.json``,
 ``politica_controles_provas.json``, ``curadoria_decisoes.json``, o registro da capitalização e as correções que as fontes de marcas listam.
@@ -65,7 +65,7 @@ LOCK_METHOD_KEYS = ("so_elegibilidade", "motivos_proprios", "nome_pela_trilha") 
 # na configuração da base, até onde vai o mercado: é safra, e a extensão do mercado as avança
 BASE_DATA_KEYS = ("inputs", "output", "market_coverage_end", "assessment_date")
 # os passos próprios da cadeia; dos arquivos de regra da capitalização, os que são método (os outros são prova de linha)
-CHAIN_STEPS = ("capitalizacao_nova", "mercado_estendido", "retornos_novos")
+CHAIN_STEPS = ("capitalizacao_nova", "mercado_estendido", "retornos_novos", "sinais_b3")
 CAPITALIZATION_RULES = ("regras.json", "liquidez_classe.json")
 NUMBER = re.compile(r"^(\d+)\.(\d+)$")
 CODE_ROOT = Path(__file__).resolve().parents[2]
@@ -180,6 +180,8 @@ def step_method(raw: dict, previous: Optional[dict] = None, table: Optional[dict
         out["mercado_estendido"] = digest({"formula_dia_ex": cfg.get("formula_dia_ex"), "receitas": recipes, "codigo": market["codigo"]}) if market.get("codigo") else None
     if raw.get("retornos_novos") is not None:  # as regras são o código: a cadeia e BASE_CODE (return_rules)
         out["retornos_novos"] = "ligado com os direitos de subscrição" if "direitos" in raw["retornos_novos"] else "ligado"
+    if raw.get("sinais_b3") is not None:  # como nos retornos, a regra é o código (market_signals)
+        out["sinais_b3"] = "B3 em todo mês completo"
     return out
 
 
@@ -193,6 +195,15 @@ def _step_part(raw: dict, root: Path) -> tuple:
         return not inherited and not any(raw.get(k) is not None for k in CHAIN_STEPS), {}
     steps = receipt.get("metodo_dos_passos") or {}
     return None not in steps.values(), steps
+
+
+def _without_step_options(formation: dict, steps: dict) -> dict:
+    """A configuração da formação sem a chave que o passo ``sinais_b3`` liga: o método dele já a conta, e a cadeia seguinte a herda na formação de partida."""
+    event = ((formation or {}).get("market_signals") or {}).get("event_corrections")
+    if "sinais_b3" not in steps or not event:
+        return formation
+    event = {k: v for k, v in event.items() if k != "b3_complete_months"}
+    return {**formation, "market_signals": {**formation["market_signals"], "event_corrections": event}}
 
 
 def base_method(base: Path, chain: Optional[Path] = None, root: Optional[Path] = None) -> dict:
@@ -209,11 +220,11 @@ def base_method(base: Path, chain: Optional[Path] = None, root: Optional[Path] =
         lineage = _json_or_none(localizar(raw["configuracao_da_linhagem"], root)) if raw.get("configuracao_da_linhagem") else None
         staging = Path(raw["staging"]) if raw.get("staging") else None
         formations = {run: _json_or_none(staging / "formacao" / run / "formacao.json") if staging else None for run in ("A", "B")}
+        known, steps = _step_part(raw, root)
         parts = {"config": without_paths({k: raw.get(k) for k in CHAIN_METHOD_KEYS} | {"trava": {k: (raw.get("trava") or {}).get(k) for k in LOCK_METHOD_KEYS}}),
                  "fontes_marcas": sorted((raw.get("fontes_marcas") or {})),
-                 "linhagem": without_paths(lineage), "formacoes": {k: without_paths(v) for k, v in formations.items()},
+                 "linhagem": without_paths(lineage), "formacoes": {k: without_paths(_without_step_options(v, steps)) for k, v in formations.items()},
                  "codigo": _package_identity("marketdata.cadeia_base")}
-        known, steps = _step_part(raw, root)
         if steps:
             parts["passos"] = steps
         # uma parte que não se lê (linhagem ou formação ausente, passo sem o recibo da cópia ou sem o código com que o insumo foi feito) deixa a cadeia desconhecida: na dúvida, sobe o X

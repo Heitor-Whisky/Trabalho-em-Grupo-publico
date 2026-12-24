@@ -42,7 +42,7 @@ exceeds a threshold (a share exchange, not a rename).
 
 B3 keeps the ex letters on the paper for some days after the ex day. With ``carried_marks`` (24/12/2026), on a bar
 with a recorded event, letters equal to those of the bar before are the ones of the earlier event, and the change of
-the number is the recorded one: the cash letters do not break the series on a bar with a recorded share-ratio event,
+the number, when it rises by exactly one, is the recorded one: the cash letters do not break the series on a bar with a recorded share-ratio event,
 nor the spin-off or subscription letters on a bar with a recorded cash or share-ratio event. Without it (default,
 v17), a bonus a few days after a dividend read as an unrecorded distribution, and a dividend a few days after a
 spin-off as another spin-off.
@@ -227,9 +227,11 @@ def total_return(bars, cash, stock, marker_breaks=False, junction_break_log=None
             ratio_mark = (pl.col("ex_marks") + pl.col("_next_marks")).str.contains(f"[{RATIO_MARKS}]")
 
             def carried(marks, event):
-                """The letters among ``marks`` are those of the bar before, and ``event`` explains the change of the number."""
-                letters = pl.col("ex_marks").str.replace_all(f"[^{marks}]", "")
-                return (pl.lit(carried_marks) & event & (letters == letters.shift(1).over("provider_symbol"))).fill_null(False)
+                """The letters among ``marks`` are those of the bar before, and ``event`` explains the change of the number, which rises by one:
+                a larger rise hides an event that is not recorded."""
+                letters, number = pl.col("ex_marks").str.replace_all(f"[^{marks}]", ""), pl.col("dist_number").cast(pl.Int64, strict=False)
+                before = lambda e: e.shift(1).over("provider_symbol")
+                return (pl.lit(carried_marks) & event & (letters == before(letters)) & (number - before(number) == 1)).fill_null(False)
 
             old_cash = carried(CASH_MARKS, pl.col("ratio_event"))
             old_break = carried(BREAK_MARKS, pl.col("cash_event") | pl.col("ratio_event"))

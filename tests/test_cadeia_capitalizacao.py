@@ -156,7 +156,7 @@ def test_a_copia_leva_a_base_com_a_capitalizacao_nova_e_so_com_a_conferencia(wor
     old = pl.read_parquet(world.RUN_BASE / "resultado/base_principal.parquet")
     assert base.height == old.height and not base["market_value"].equals(old["market_value"])
     assert (world.NEW_BASE / "marcas.csv").read_bytes() == (capitalizacao.folder(world) / "camadas/marcas.csv").read_bytes()
-    ran = [e for e in insumos.ETAPAS if e not in (*insumos.ETAPAS_DECISOES, *insumos.ETAPAS_MERCADO, *insumos.ETAPAS_RETORNOS)]
+    ran = [e for e in insumos.ETAPAS if e not in (*insumos.ETAPAS_DECISOES, *insumos.ETAPAS_MERCADO, *insumos.ETAPAS_RETORNOS, *insumos.ETAPAS_SINAIS)]
     assert insumos.vigia_limpa(world, insumos.registros(ran)) == []
 
 
