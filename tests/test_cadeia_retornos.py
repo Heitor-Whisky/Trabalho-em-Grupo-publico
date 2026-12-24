@@ -262,6 +262,39 @@ def test_o_registro_substitui_a_suspensao_e_para_em_qualquer_outra_correcao(mark
     assert retornos.build(windows, previous, outside, bars, partial=True)["sem_janela"]["formation_date"].to_list() == [date(2015, 6, 30)]
 
 
+def test_o_direito_de_subscricao_entra_pela_tabela_e_para_no_conflito(market):
+    root, prices = market
+    serie = mundo.b3_series(prices, root / "com_direito.parquet", rights={(A, "2022-05-16")})
+    bars = retornos.load_bars([serie], mundo.installments())
+    corrections = pl.read_parquet(mundo.return_corrections(prices, root / "antigas_2.parquet"))
+    of_a = bars.filter(pl.col("provider_symbol") == mundo.TICKERS[A] + ".B3")
+    entry, exit_ = (next(d for d in of_a["date"] if d >= x) for x in (date(2022, 4, 1), date(2022, 6, 30)))
+    window = dict(company_id=A, formation_date=date(2022, 3, 31), provider_symbol=mundo.TICKERS[A] + ".SA", entry=entry, exit=exit_, return_yahoo_adj=0.5)
+    others = corrections.select("company_id", "formation_date", "provider_symbol", "entry", "exit", pl.lit(None, pl.Float64).alias("return_yahoo_adj"))
+    windows = pl.concat([others, pl.DataFrame([window])])
+    registry = pl.read_csv(mundo.exit_registry(root / "registro_2.csv"), infer_schema_length=0)
+    table = lambda **k: pl.read_csv(mundo.subscription_rights(root / "direitos.csv", **k), infer_schema_length=0)
+    off, empty = (retornos.build(windows, corrections, registry, bars, rights=r) for r in (None, table().clear()))
+    assert all(off[k].equals(empty[k]) for k in off)
+    # sem a tabela a janela fica no Yahoo, com a marca; com ela, sai das duas listas
+    assert off["yahoo"]["company_id"].to_list() == [A] and off["sem_comparacao"]["causa"].to_list() == ["quebra_b3"] and off["delta"].height == 1
+    on = retornos.build(windows, corrections, registry, bars, rights=table())
+    assert not on["yahoo"].height and not on["sem_comparacao"].height
+    assert dict(on["delta"].select("company_id", "correction_type").rows()) == {A: "documental", GONE: "opa_cash_exit"}
+    assert on["delta"].filter(pl.col("company_id") == GONE).equals(off["delta"].select(on["delta"].columns))
+    # a cadeia seguinte lê a mesma tabela: a janela mostra o retorno corrigido, e a regra se mede contra o do provedor
+    again = windows.with_columns(pl.when(pl.col("formation_date") == date(2022, 3, 31)).then(pl.lit(0.5)).alias("return_original"),
+                                 pl.when(pl.col("formation_date") == date(2022, 3, 31)).then(pl.lit(on["delta"].filter(pl.col("company_id") == A)["return"].item())).alias("return_yahoo_adj"))
+    assert not retornos.build(again, on["tabela"], registry, bars, rights=table())["delta"].height
+    with pytest.raises(SystemExit, match="já tem correção com outro valor"):
+        retornos.build(again, on["tabela"], registry, bars, rights=table(preco_do_direito="3"))
+    with pytest.raises(SystemExit, match="no registro da saída da bolsa e na tabela dos direitos"):
+        retornos.build(windows, corrections, registry, bars, rights=table(company_id=GONE, formation_date="2022-06-30"))
+    with pytest.raises(SystemExit, match="direito de subscrição sem janela"):
+        retornos.build(windows, corrections, registry, bars, rights=table(formation_date="2015-03-31"))
+    assert retornos.build(windows, corrections, registry, bars, partial=True, rights=table(formation_date="2015-03-31"))["yahoo"].height == 1
+
+
 def test_o_sinal_posterior_so_muda_dentro_do_que_o_motor_le():
     delta = pl.DataFrame({"company_id": [A], "formation_date": ["2015-03-31"]})
     rows = pl.DataFrame({"company_id": [A] * 4 + [B], "formation_date": ["2015-03-31", "2016-06-30", "2016-09-30", "2020-09-30", "2016-06-30"]})
@@ -363,7 +396,10 @@ def test_o_cenario_do_ultimo_negocio_so_entra_com_saida_sem_valor():
 
 @pytest.mark.parametrize("raw", [{}, {"registro": "x"}, {"registro": "x", "series_b3": ["y"]}, {"registro": "x", "series_b3": [], "declaracao": "z", "parcelas": "w"},
                                  {"registro": "x", "series_b3": "y", "declaracao": "z", "parcelas": "w"},
-                                 {"registro": "x", "series_b3": ["y"], "declaracao": "z"}, "x"])
+                                 {"registro": "x", "series_b3": ["y"], "declaracao": "z"}, "x",
+                                 {"registro": "x", "series_b3": ["y"], "declaracao": "z", "direitos": "d"},
+                                 {"registro": "x", "series_b3": ["y"], "declaracao": "z", "parcelas": "w", "direitos": ""},
+                                 {"registro": "x", "series_b3": ["y"], "declaracao": "z", "parcelas": "w", "outra": "d"}])
 def test_a_chave_incompleta_para_a_cadeia(raw):
     class Fake:
         path = staticmethod(Path)

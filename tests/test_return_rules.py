@@ -1,10 +1,11 @@
 """Rules of the window price source (decisions B3 and B4 of 08/12/2026, PENDENCIAS 0q)."""
 from datetime import date
+from pathlib import Path
 
 import polars as pl
 import pytest
 
-from marketdata.services.return_rules import b3_window_corrections
+from marketdata.services.return_rules import RIGHTS_COLUMNS, b3_window_corrections, rights_corrections
 
 D = [date(2020, 1, d) for d in (2, 3, 6, 7)]
 
@@ -198,3 +199,50 @@ def test_asset_quoted_only_abroad_is_valued_at_its_close_there_and_the_rate():
         exits([dict(company_id="M", tipo="troca", valor_dinheiro="1.85", **{**ext, "data_externo": "2019-12-20"})])
     with pytest.raises(ValueError, match="sem relação, preço"):
         exits([dict(company_id="M", tipo="troca", valor_dinheiro="1.85", **{**ext, "preco_externo": ""})])
+
+
+ROOT = Path(__file__).resolve().parents[1]
+RIGHT = dict(company_id="A", formation_date="2019-12-31", simbolo_b3="XXXX3.B3", decisao="corrigir", dia_ex=str(D[2]), novas_por_acao="0.5", direito="XXXX1", preco_do_direito="2",
+             preco_em=str(D[3]), documento="aviso", sha256="a" * 64, motivo="")
+
+
+def righted(yahoo=0.0, bars=None, **change):
+    bars = series("XXXX3.B3", [10.0, 12.0, 11.0, 11.0], cash=(0, 0, 1.0, 0), breaks=(None, None, "spinoff_or_subscription", None), segments=(0, 0, 1, 1)) if bars is None else bars
+    table = pl.DataFrame([{**RIGHT, **change}], schema={c: pl.String for c in RIGHTS_COLUMNS})
+    return rights_corrections(table, pl.DataFrame([window("A", yahoo)]).drop("correction_type"), bars).row(0, named=True)
+
+
+def test_a_subscription_right_is_added_at_its_last_close():
+    # 10 to 12, then (11 + 1) / 12 over the ex day, and half a right at 2 per share held on the eve
+    got = righted()
+    assert (got["entry_adjusted"], got["exit_adjusted"]) == (10.0, pytest.approx(12.0 + 0.5 * 2)) and got["return"] == pytest.approx(0.30)
+    assert got["correction_type"] == "documental" and str(D[2]) in got["evidence"]
+    # at the lowest price the right still counts when one tick of it is worth little; above it, a wide band does not stop (VIVR3 03/2020 in E10)
+    assert righted(preco_do_direito="0.01")["return"] == pytest.approx(0.2005) and righted(novas_por_acao="20")["return"] == pytest.approx(0.2 + 4)
+    held = righted(decisao="suspender", motivo="sem preço", preco_do_direito=None, direito=None, preco_em=None)
+    assert held["correction_type"] == "suspend" and held["return"] is None and held["evidence"].endswith("sem preço")
+
+
+@pytest.mark.parametrize("change, message", [
+    ({"yahoo": 0.295}, "A regra E10 não corrige"), ({"preco_do_direito": "0.01", "novas_por_acao": "20"}, "A regra E10 não corrige"),
+    ({"dia_ex": str(D[1])}, "sem quebra de subscrição"), ({"dia_ex": "2020-02-03", "preco_em": "2020-02-04"}, "fora da janela"), ({"preco_em": "2020-02-03"}, "preço de depois da saída"),
+    ({"sha256": "a"}, "sem decisão, dia ex, documento"), ({"decisao": "manter"}, "sem decisão, dia ex, documento"), ({"direito": None}, "sem relação, código, preço"),
+    ({"simbolo_b3": "YYYY3.B3"}, "outro símbolo"), ({"formation_date": "2018-12-31"}, "sem janela"), ({"decisao": "suspender"}, "sem motivo"),
+    ({"bars": series("XXXX3.B3", [10.0, 12.0, 11.0, 11.0], breaks=(None, "unrecorded_stock_event", "spinoff_or_subscription", None), segments=(0, 1, 2, 2))}, "quebra entre"),
+    ({"bars": series("XXXX3.B3", [10.0, 12.0, 11.0, 11.0], breaks=(None, None, "spinoff_or_subscription", None), segments=(0, 0, 1, 1), volume=(1, 1, 1, 0))}, "sem pregão com volume")])
+def test_a_right_the_rule_does_not_prove_stops(change, message):
+    with pytest.raises(ValueError, match=message):
+        righted(**change)
+
+
+def test_the_versioned_table_is_the_reading_of_the_notices():
+    read = lambda p: pl.read_csv(ROOT / p, infer_schema_length=0)
+    key = ["company_id", "formation_date"]
+    table = read("versionado/live/direitos_subscricao/direitos_subscricao.csv")
+    measured = read("versionado/audits/avisos_ipe_20261224/direitos_janelas.csv").filter(pl.col("decisao").is_in(["corrigir", "suspender"])).sort(key)
+    same = [*key, "decisao", "dia_ex", "novas_por_acao", "direito", "preco_do_direito", "preco_em"]
+    assert table.columns == RIGHTS_COLUMNS and table.sort(key).select(same).equals(measured.select(same)) and table.height == 9
+    notices = read("versionado/audits/avisos_ipe_20261224/direitos.csv")
+    assert table.join(notices.select(*key, "sha256"), on=[*key, "sha256"], how="semi").height == 9
+    e10 = read("versionado/insumos/base/reconstrucoes_subscricoes_e10.csv")
+    assert table.join(e10, on=key, how="semi").is_empty() and table.join(read("versionado/live/deslistagem/registro_deslistagem.csv"), on=key, how="semi").is_empty()

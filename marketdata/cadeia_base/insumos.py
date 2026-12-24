@@ -107,7 +107,7 @@ def _mercado_estendido(c) -> list:
 def _retornos_novos(c) -> list:
     from marketdata.cadeia_base.retornos import ligada
     files = ligada(c)
-    return [files["registro"], files["declaracao"], files["parcelas"], *files["series_b3"]] if files else []
+    return [files[k] for k in ("registro", "declaracao", "parcelas", "direitos") if k in files] + files.get("series_b3", [])
 
 
 def grupos(c) -> dict:

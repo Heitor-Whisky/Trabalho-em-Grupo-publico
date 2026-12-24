@@ -48,7 +48,7 @@ A regra é a do E10, sem mudança: soma-se à saída a relação vezes o último
 
 Das outras 17, doze ficam como estão (diferença de até 0,9 ponto) e cinco ficam com alerta (`direitos_janelas.csv`).
 
-**Falta a entrada na base nova.** A cadeia só aplica a deslistagem e a série completa da B3, e estas janelas têm a série parada no dia do direito. Sem um passo próprio, as nove seguiriam com o Yahoo.
+**Entrada na base nova.** A cadeia só aplicava a deslistagem e a série completa da B3, e estas janelas têm a série parada no dia do direito. As nove entram pela [tabela dos direitos](../../live/direitos_subscricao/LEIA_ME.md), no campo `direitos` de `retornos_novos`. `conferir_regra.py` confere que a regra da cadeia dá os retornos medidos aqui.
 
 - **IFCM3 12/2025.** A janela tem dois direitos com o mesmo código IFCM1 e ISIN diferente, e a conta soma os dois. O de 16/01/2026 terminou em R$ 0,01 (0,07 ponto) e o de 27/03/2026 em R$ 0,25 (1,02 ponto; fato relevante de 20/03/2026, protocolo 1493327, achado na revisão do PR 188). Com eles o retorno é −23,70%, contra −24,06% da v17: a janela fica como está.
 - **PDGR3.** Dois avisos corrigem a relação do anterior (2018 e 2023): vale o último.
