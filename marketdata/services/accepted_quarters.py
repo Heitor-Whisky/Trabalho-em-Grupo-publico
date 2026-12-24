@@ -744,6 +744,8 @@ def accept_key(company, end, group, part, settings):
                           'hypothesis_dependent', 'calculation_route']} | {
                               'lineage_sha256': p['__lineage_sha256'] if '__lineage_sha256' in p else
                               hashlib.sha256((p.get('calculation_json') or '{}').encode()).hexdigest()}
+                          # a quarter only known after its own cutoff says so; the others keep the same text
+                          | ({'result_available_from': p['result_available_from']} if (p.get('result_available_from') or '') > p['knowledge_date'] else {})
                           for p in original_parts]}
         if contradicted_parts:
             candidate['contradicted_rows'] = dict(sorted(contradicted_parts.items()))
@@ -899,6 +901,9 @@ def accept_key(company, end, group, part, settings):
                     accepted_series_source_scopes=sorted({str(p['consolidated']) for p in parts}))
                 target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | set(alerts) |
                     {'accepted_series_not_revalidated_as_uniform_documentary_basis'})
+            else:
+                from marketdata.services.analytical_contract import inherit_late_availability
+                inherit_late_availability(target, parts)
             if next_document is not None:
                 candidate['decision'] = NEXT_DOCUMENT_DECISION
                 target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | {NEXT_DOCUMENT_SUM})
