@@ -1,14 +1,14 @@
 {
- "pasta": "/tmp/pb1f",
- "segundos": 475.5,
+ "pasta": "/tmp/pb1yb",
+ "segundos": 509.2,
  "trocas": {
-  "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v17_20261030\\account_controls_reviewed_v12.parquet": "/tmp/pb1f/insumos/account_controls_reviewed_v12.parquet"
+  "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v17_20261030\\account_controls_reviewed_v12.parquet": "/tmp/pb1yb/insumos/account_controls_reviewed_v12.parquet"
  },
  "cortados": [
   "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v17_20261030\\account_controls_reviewed_v12.parquet"
  ],
  "controles": {
-  "controles": "/tmp/pb1f/insumos/account_controls_reviewed_v12.parquet",
+  "controles": "/tmp/pb1yb/insumos/account_controls_reviewed_v12.parquet",
   "controles_refeitos": {
    "10064 v1": {
     "estado": "refeito",
@@ -7003,6 +7003,38 @@
      "MECHANICAL_ZERO_CONTRADICTED_14734_fed2bd04fc5830693d"
     ]
    },
+   "147962 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 106,
+     "depois": 110
+    },
+    "regras": [
+     "SIGN_FLIP_147962_2b1ae12f941bf5f1c3",
+     "SIGN_FLIP_147962_6717c338b02590bc60",
+     "SIGN_FLIP_147962_7265e23c1f45456f38",
+     "SIGN_FLIP_147962_8303607e3187e94e06",
+     "SIGN_FLIP_147962_a7e55935cd8c406a67",
+     "SIGN_FLIP_147962_b0de34c06172878654",
+     "SIGN_FLIP_147962_fa5bb63230332efea1"
+    ]
+   },
+   "148153 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 106,
+     "depois": 110
+    },
+    "regras": [
+     "SIGN_FLIP_148153_0011e82d2bbc09130f",
+     "SIGN_FLIP_148153_01df7478b0e67f83e8",
+     "SIGN_FLIP_148153_08bffa89e61262071a",
+     "SIGN_FLIP_148153_1b230612b90cbf8de6",
+     "SIGN_FLIP_148153_3aad8601f9298fb78c",
+     "SIGN_FLIP_148153_59eaa6cef9597b9c1a",
+     "SIGN_FLIP_148153_a24fb7ec26db2008c3"
+    ]
+   },
    "148369 v2": {
     "estado": "refeito",
     "linhas": {
@@ -7118,9 +7150,27 @@
     "estado": "refeito",
     "linhas": {
      "antes": 48,
-     "depois": 75
+     "depois": 81
     },
     "regras": [
+     "DFC_CONTRADICTS_153389_00f53957ec2f3c00b9",
+     "DFC_CONTRADICTS_153389_0aa4c1864539a83437",
+     "DFC_CONTRADICTS_153389_2ffc2efc13913caa2b",
+     "DFC_CONTRADICTS_153389_431ff09c51121f8b94",
+     "DFC_CONTRADICTS_153389_4661f0e5aa4129c30f",
+     "DFC_CONTRADICTS_153389_571d6bfc1964f0fd8d",
+     "DFC_CONTRADICTS_153389_762521c788784ce7f4",
+     "DFC_CONTRADICTS_153389_8dd9dec3e4674b0129",
+     "DFC_CONTRADICTS_153389_8e0f60d421c0d3f98a",
+     "DFC_CONTRADICTS_153389_8e933bc03bcc37c914",
+     "DFC_CONTRADICTS_153389_bbbc03ddc88c6c8826",
+     "DFC_CONTRADICTS_153389_c7a54ba08dfb59839d",
+     "DFC_CONTRADICTS_153389_c9727ca83dc954e754",
+     "DFC_CONTRADICTS_153389_cc01b21e41f513eeee",
+     "DFC_CONTRADICTS_153389_cd759f5f830a0d4d93",
+     "DFC_CONTRADICTS_153389_d07d3088bd2a24fef6",
+     "DFC_CONTRADICTS_153389_d3c3dfb4742a68e1f3",
+     "DFC_CONTRADICTS_153389_fd4669871fbc16a500",
      "MECHANICAL_ZERO_CONTRADICTED_153389_0b2d8c4f28e68f290f",
      "MECHANICAL_ZERO_CONTRADICTED_153389_0c92a7f1cd7ac59b7c",
      "MECHANICAL_ZERO_CONTRADICTED_153389_0e40eda7c6f51bb1bd",
@@ -10913,9 +10963,9 @@
    }
   },
   "regras_curadas": {
-   "arquivo": "/tmp/pb1f/insumos/regras_curadas_aplicadas.json",
-   "regras": 7275,
-   "sha256": "5b6855a960e084531cfeae760214f273121da321db51423f7057a1af5a630c39"
+   "arquivo": "/tmp/pb1yb/insumos/regras_curadas_aplicadas.json",
+   "regras": 7307,
+   "sha256": "07f8b0fcf0bc5eb0fa1f94ff29f29fb247145ee32980b0ece03a5016a6ed332d"
   },
   "datas_de_prova": {
    "antes": [],
@@ -10963,9 +11013,9 @@
    ]
   },
   "regras_na_rodada": {
-   "regras_curadas": 7275,
-   "regras_na_rodada": 7220,
-   "documentos_na_rodada": 76,
+   "regras_curadas": 7307,
+   "regras_na_rodada": 7252,
+   "documentos_na_rodada": 78,
    "documentos_de_regra_fora_da_rodada": {
     "162016 v1": 8,
     "162684 v1": 31,
@@ -11055,12 +11105,12 @@
   },
   "linhas": {
    "antes": 1317635,
-   "depois": 1325542
+   "depois": 1325556
   }
  },
  "regras_nao_aplicadas": [],
  "estados": {
-  "refeito": 80
+  "refeito": 82
  },
  "so_aviso_diferente": {
   "110237 v1": [
