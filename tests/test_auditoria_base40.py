@@ -83,7 +83,7 @@ def cvm_inventada():
     return pd.DataFrame(documentos), pd.DataFrame(janelas)
 
 
-def confere_doze_meses(tmp_path, valor, referencia="2021-03-31", documentos=None, janelas=None, catalogo=()):
+def confere_doze_meses(tmp_path, valor, referencia="2021-03-31", documentos=None, janelas=None, catalogo=(), **colunas):
     import comum
     import doze_meses
     import pandas as pd
@@ -93,7 +93,7 @@ def confere_doze_meses(tmp_path, valor, referencia="2021-03-31", documentos=None
     d, j = d if documentos is None else documentos, j if janelas is None else janelas
     x = d[d["DT_REFER"].eq(referencia)].iloc[-1]
     b = pd.DataFrame({"company_id": [CIA], "signal_date": "2021-12-31", "ticker": "X", "reference_date": referencia, "knowledge_date": x["DT_RECEB"], "source_scope_label": "Consolidado",
-                      "observation_document": f"{CIA}|{x['tipo']}|{referencia}|{x['VERSAO']}|{x['ID_DOC']}", "revenue_ttm": valor * 1e6, "net_income_total_ttm": float("nan"), "cfo_ttm": float("nan")})
+                      "observation_document": f"{CIA}|{x['tipo']}|{referencia}|{x['VERSAO']}|{x['ID_DOC']}", "revenue_ttm": valor * 1e6, "net_income_total_ttm": float("nan"), "cfo_ttm": float("nan")} | colunas)
     cias = codigos_do_indice(d, b["observation_document"])
     r = comum.Relatorio(tmp_path)
     falta = doze_meses.doze_meses(b, Arquivo(d, j, set(cias), catalogo), cias, r)
@@ -160,6 +160,18 @@ def test_valor_da_dfp_posterior_so_reprova_com_o_pacote(modulos, tmp_path, monke
     assert confere_doze_meses(tmp_path, 400, documentos=d, janelas=pd.concat([j[~dfp], v2], ignore_index=True))[0] == set()
     assert "outras 1 células" in dict(notas)["doze_meses_versao_substituida"]
     assert confere_doze_meses(tmp_path, 400, documentos=d, janelas=pd.concat([j, v2], ignore_index=True))[0] == {"nao_refeito"}
+
+
+def test_celula_completada_na_data_que_a_base_declara(modulos, tmp_path):
+    import pandas as pd
+
+    # a mesma conta de 400, com a DFP corrigida de 09/2021: só vale se a base diz que a célula existe desde essa entrega
+    d, j = cvm_inventada()
+    dfp = j["tipo"].eq("DFP")
+    d = pd.concat([d, d[d["tipo"].eq("DFP")].assign(VERSAO=2, DT_RECEB="2021-09-01", ID_DOC="99")], ignore_index=True)
+    j = pd.concat([j, j[dfp].assign(VERSAO=2, valor=390e6)], ignore_index=True)
+    assert confere_doze_meses(tmp_path, 400, documentos=d, janelas=j, asset_turnover_available_from="2021-09-01")[0] == {"completado_depois"}
+    assert confere_doze_meses(tmp_path, 400, documentos=d, janelas=j, asset_turnover_available_from="2021-08-31")[0] == {"nao_refeito"}
 
 
 def test_documento_em_milhares_que_declara_unidade(modulos):
@@ -238,3 +250,43 @@ def test_leitor_do_rad_recusa_doctype(modulos, tmp_path):
     (tmp_path / "7.zip").write_bytes(pacote_novo(antes='<!DOCTYPE X [<!ENTITY a "b">]>'))
     with pytest.raises(extrair_rad.Recusado):
         extrair_rad.abre(tmp_path / "7.zip")
+
+
+def test_resultado_do_pacote_mostra_a_despesa_com_sinal_trocado(modulos, monkeypatch):
+    import ler_resultado_do_pacote as leitor
+
+    # receita 100, custo 30 digitado positivo: o formulário soma 130, e o fluxo de caixa parte de 70
+    contas = [("DRE", "3.03", 130), ("DRE", "3.03.01", 100), ("DRE", "3.03.02", 30), ("DFC_MI", "6.01.01.01", 70)]
+    linhas = [(q, "con", c, "Lucro", "ÚLT", "2020-01-01", "2020-12-31", v) for q, c, v in contas] + [("DRE", "con", "3.03", "Lucro", "PEN", "2019-01-01", "2019-12-31", 9)]
+    monkeypatch.setattr(leitor, "abre", lambda caminho: ("abc", (CIA, "2020-12-31", 1), linhas))
+    t = leitor.ler("7.zip").set_index("conta")
+    assert t["valor"].to_dict() == {c: v for _, c, v in contas} and t.loc["3.03", "refeito"] == 130 and set(t["documento"]) == {"7"}
+
+
+def test_procura_o_dobro_de_uma_despesa(modulos, tmp_path):
+    import zipfile
+
+    import pandas as pd
+    import procurar_sinal_trocado
+
+    def contas(versao, lucro, ativo=500):
+        return [{"company_id": CIA, "tipo": "DFP", "DT_REFER": "2020-12-31", "VERSAO": versao, "escopo": "con", "quadro": q, "CD_CONTA": c, "inicio": i, "DT_FIM_EXERC": "2020-12-31", "valor": v * 1e6}
+                for q, c, i, v in (("BPA", "1", None, ativo), ("BPP", "2.03", None, 200), ("DFC_MI", "6.01", "2020-01-01", 40), ("DRE", "3.11", "2020-01-01", lucro))]
+
+    pd.DataFrame(contas(2, 70)).to_parquet(tmp_path / "contas.parquet")
+    dre = pd.DataFrame({"CD_CVM": "000001", "DT_REFER": "2020-12-31", "VERSAO": "2", "ORDEM_EXERC": "ÚLTIMO", "ESCALA_MOEDA": "MIL", "DT_INI_EXERC": "2020-01-01",
+                        "CD_CONTA": ["3.01", "3.02", "3.11"], "DS_CONTA": ["Receita", "Custo", "Lucro"], "VL_CONTA": ["100000", "-30000", "70000"]})
+    with zipfile.ZipFile(tmp_path / "dfp_cia_aberta_2020.zip", "w") as z:
+        for escopo in ("con", "ind"):
+            z.writestr(f"dfp_cia_aberta_DRE_{escopo}_2020.csv", dre.to_csv(sep=";", index=False).encode("latin-1"))
+    pd.DataFrame({"observation_document": [f"{CIA}|DFP|2020-12-31|1|7"], "source_scope_label": "Consolidado"}).to_parquet(tmp_path / "base.parquet")
+
+    def procura(*linhas):
+        pd.DataFrame(contas(1, *linhas)).to_parquet(tmp_path / "contas_rad.parquet")
+        procurar_sinal_trocado.principal(tmp_path, tmp_path, tmp_path / "base.parquet", tmp_path / "s.csv")
+        return pd.read_csv(tmp_path / "s.csv", keep_default_na=False)
+
+    s = procura(130)  # a versão 1 somou o custo de 30
+    assert s["dobro_de"].tolist() == ["3.02 Custo: -30000000"] and s["linha_da_base"].tolist() == [True]
+    assert procura(125)["dobro_de"].tolist() == [""]
+    assert procura(130, 520).empty  # o balanço também mudou: é reapresentação, não sinal
