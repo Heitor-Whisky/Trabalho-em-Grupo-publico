@@ -58,8 +58,15 @@ A concordância das que trocam é o critério da escolha, então não é prova i
 
 **Um EBITDA estimado se perde**, na época: 023574 em 12/2021. A companhia não tem DVA nessa data, a estimativa vinha só da DFC, e as duas leituras diferem.
 
-## O que fica em aberto
+## O capex ampliado
 
-O capex ampliado (`capex_extended_items`) também é achado pelo nome e pode ter o mesmo defeito. Não há outra demonstração que o prove, como a DVA prova a D&A, então ele fica como está. Está em [pendências](../../../docs/pesquisa/pendencias/v17_errata_e_antigos.md).
+O capex ampliado (`capex_extended_items`) também é achado pelo nome e soma linhas. Foi medido em 24/12/2026, nas 67 companhias da base que têm alguma linha dele. Em 40 delas falta, numa data, linha de outro acumulado da mesma janela; as 40 rodaram nas duas visões, com a chave ligada só para registrar as duas leituras.
+
+O defeito é raro. As leituras diferem em dez células de quatro companhias ([capex_ampliado.csv](capex_ampliado.csv)); quatro já estavam vazias por outra causa, e seis têm valor:
+
+- **Irani (002429), 12 meses de 03, 06 e 09/2016 na visão da época e de 06 e 09/2016 na reapresentada: erradas.** A aplicação em propriedade para investimento de 2015 (R$ 10,4 milhões) só aparece na DFP. Os ITRs de 2016 não mostram a linha, e a v17 deixa o valor de fora. A DFP de 2016 e o ITR de 03/2017 mostram a linha com zero em 2016, então os R$ 10,4 milhões entram inteiros. Em 03/2016 o certo é 62,8 milhões, não 52,4.
+- **018708, terceiro trimestre de 2025 na reapresentada: certa como está.** A linha mudou de código e de valor num documento seguinte. A diferença dos acumulados inteiros é que erra.
+
+Por isso a chave não se estende ao capex ampliado: sem uma testemunha como a DVA, ela esvaziaria uma célula certa para corrigir as da Irani. Quando a linha some por inteiro da data, o motor já deixa a célula vazia (`absent_in_documents`). As cinco células da Irani ficam em [pendências](../../../docs/pesquisa/pendencias/v17_errata_e_antigos.md).
 
 `celulas.csv` tem cada célula que muda, com o antes, o depois, a DVA e a causa. `comparar.py` a refaz das saídas das rodadas.
