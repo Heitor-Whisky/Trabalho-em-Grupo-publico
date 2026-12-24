@@ -2352,7 +2352,7 @@ def test_quantidades_curadas_da_2_25(tmp_path, monkeypatch):
         if r["doc_id"] in ("462773", "339220", "809031", "814600", "1461427", "281254"):           # o ato traz só a mudança (da tesouraria ou das emitidas); o total de emitidas é o do FRE que a observação cita
             no_trecho |= {int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", r["observacao"])}
         assert not r["mudanca_possivel_desde"] or r["company_id"] == "BR_CVM_009989", r["caso"]      # só a mudança sem data provada: com ela preenchida, a linha de antes fica NA
-        assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] in ("Q_014524_580662_PN", "Q_004537_598798_ON", "Q_004537_598798_PN", "Q_009415_422744_PN")} | {a * 1000 for a in no_trecho if r["company_id"] == "BR_CVM_005983"}, r["caso"]      # a 005983 escreve "4.500 mil"
+        assert int(r["emitidas"]) in no_trecho | {0} | {a + b for a in no_trecho for b in no_trecho if a != b and r["caso"] in ("Q_014524_580662_PN", "Q_004537_598798_ON", "Q_004537_598798_PN")} | {a * 1000 for a in no_trecho if r["company_id"] == "BR_CVM_005983"}, r["caso"]      # a 005983 escreve "4.500 mil"
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["caso"]
     m = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
 

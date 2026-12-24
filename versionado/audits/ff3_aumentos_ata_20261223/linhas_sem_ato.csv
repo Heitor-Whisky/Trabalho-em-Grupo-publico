@@ -10,6 +10,7 @@ BR_CVM_007595,2020-10,1.025,ja_contado,a quantidade já está na linha: a linha 
 BR_CVM_008087,2016-03,1.024,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",508881,cancelamento e bonificação de 29/03/2016; o novo total foi aprovado e entregue em 04/04/2016
 BR_CVM_008656,2019-07,1.072,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",703351,entregue em 02/08/2019
 BR_CVM_009393,2019-08,1.012,ato_depois_do_mes,"ato entregue depois do mês, ou ações entregues depois: a linha está certa",709430,entregue em 04/09/2019
+BR_CVM_009415,2014-04,1.132,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",422744 e 422749,"a ata de 30/04/2014 diz que aprova e homologa, mas abre 30 dias de preferência; o aviso saiu em 28/05/2014 (IPE 427567) e o FRE 46457 dá a emissão em 27/06/2014"
 BR_CVM_009989,2014-03,1.226,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",414886,"subscrição em rodadas de sobras desde 03/2014; total homologado na ata de 02/12/2014 (IPE 447931), já curada"
 BR_CVM_009989,2014-04,1.226,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",414886,"subscrição em rodadas de sobras desde 03/2014; total homologado na ata de 02/12/2014 (IPE 447931), já curada"
 BR_CVM_009989,2014-05,1.226,so_aprovacao,"só aprovação, com prazo de subscrição: a linha está certa",414886,"subscrição em rodadas de sobras desde 03/2014; total homologado na ata de 02/12/2014 (IPE 447931), já curada"
