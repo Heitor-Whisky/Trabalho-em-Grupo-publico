@@ -18,7 +18,11 @@ Chave `latest_document_lines.lines_only_before` do dicionário, só para a D&A d
 2. Se diferem, vale a mais próxima da D&A da DVA, desde que a até 1% dela. É a mesma tolerância do juiz do EBITDA divulgado.
 3. Se nenhuma bate, ou não há DVA, a célula fica vazia, com a causa `line_only_in_another_accumulation_without_proof`. Havendo DVA, leva também `known_DVA_DFC_scope_divergence`, e o EBITDA segue bloqueado como já era. Sem isso, a célula vazia deixaria de discordar da DVA e liberaria um EBITDA que ninguém confirmou.
 
-A célula em que a DVA decide leva em `calculation_json` as duas leituras, a prova e a escolhida.
+**A célula sem prova segue o mesmo caminho do valor divergente.** A D&A usada no EBITDA consulta, com a soma por código, o que já consultava antes de bloquear: o direito de uso em linha separada, a leitura alternativa da DFC e o EBITDA divulgado como juiz. O juiz escolhe também entre as duas leituras da DFC. Com EBIT 100, DVA 5 e DFC 7, um divulgado de 105 dá D&A 5, da DVA; um de 107,5 dá 7, da DFC. A D&A estimada também considera o direito de uso.
+
+**Os 12 meses levam a causa do trimestre vazio.** Quando não há conta direta, os 12 meses são a soma de quatro trimestres. Se um deles ficou sem prova, a soma falha, e a célula leva as causas dele e diz qual foi (`quarters`). Isso só vale quando os outros três têm valor. Se falta outro trimestre por outra causa, a soma já não existia, e levar a divergência apagaria um EBITDA que não dependia dela (013773 em 09/2021 e 005762 em 2025 e 2026, na reapresentada; 008192 em 06/2021, na época).
+
+A chave tem versão própria (`linha_so_no_acumulado_20261224`). A célula em que a DVA decide leva a versão em `calculation_json`, com as duas leituras, a prova e a escolhida.
 
 **Dois reparos na conta do PR 177**, que descontava as linhas do acumulado anterior quando o documento mais recente as juntou:
 
