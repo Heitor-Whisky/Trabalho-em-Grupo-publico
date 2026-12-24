@@ -62,9 +62,6 @@ BR_CVM_019739,RENT3,2025-06-30,2025-03-31,0.0424,34345000.0,nao,sem qualquer coo
 BR_CVM_019739,RENT3,2025-09-30,2025-06-30,0.0291,23675000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
 BR_CVM_019739,RENT3,2025-12-31,2025-09-30,0.019,15819000.0,nao,sem qualquer coobrigação,2.01.05.02.08 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
 BR_CVM_019739,RENT3,2026-03-31,2025-12-31,0.0124,10601000.0,nao,sem qualquer coobrigação,2.01.05.02.07 Cessão de direitos creditórios | 2.02.02.02.06 Cessão de direitos creditórios
-BR_CVM_020451,RDNI3,2018-06-30,2018-03-31,0.0326,377000.0,nao,vendas de carteira sem coobrigação,2.01.05.02.07 Clientes coobrigação
-BR_CVM_020451,RDNI3,2018-09-30,2018-06-30,0.0324,377000.0,nao,vendas de carteira sem coobrigação,2.01.05.02.07 Clientes coobrigação
-BR_CVM_020451,RDNI3,2018-12-31,2018-09-30,0.0326,377000.0,nao,vendas de carteira sem coobrigação,2.01.05.02.07 Clientes coobrigação
 BR_CVM_020451,RDNI3,2022-12-31,2022-09-30,3.2516,70430000.0,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo",2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.05 Cessão de recebíveis
 BR_CVM_020451,RDNI3,2023-03-31,2022-12-31,4.0019,88514000.0,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo",2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
 BR_CVM_020451,RDNI3,2023-06-30,2023-03-31,3.706,83295000.0,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo",2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
@@ -77,15 +74,6 @@ BR_CVM_020451,RDNI3,2024-12-31,2024-09-30,4.1571,69042000.0,indefinido,"pró-sol
 BR_CVM_020451,RDNI3,2025-03-31,2024-12-31,3.804,61393000.0,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo",2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
 BR_CVM_020451,RDNI3,2025-06-30,2025-03-31,4.2555,56731000.0,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo",2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
 BR_CVM_020451,RDNI3,2025-09-30,2025-06-30,9.209,122911000.0,indefinido,"pró-soluto; o relatório da DFP de 2022 fala em ""True Sale"", ""eliminando risco de inadimplência""; a nota não diz por que o valor fica no passivo",2.01.05.02.12 Cessão de recebíveis | 2.02.02.02.06 Cessão de recebíveis
-BR_CVM_020524,EVEN3,2015-03-31,2014-12-31,0.0907,4426000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
-BR_CVM_020524,EVEN3,2015-06-30,2015-03-31,0.0778,3829000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
-BR_CVM_020524,EVEN3,2015-09-30,2015-06-30,0.0691,3387000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
-BR_CVM_020524,EVEN3,2015-12-31,2015-09-30,0.0601,2991000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
-BR_CVM_020524,EVEN3,2016-03-31,2015-12-31,0.0546,2805000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
-BR_CVM_020524,EVEN3,2016-06-30,2016-03-31,0.0495,2530000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
-BR_CVM_020524,EVEN3,2016-09-30,2016-06-30,0.0479,2437000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
-BR_CVM_020524,EVEN3,2016-12-31,2016-09-30,0.0351,1744000.0,data sem leitura,,2.01.05.02.04 Cessão de recebíveis
-BR_CVM_020630,FIEI3,2018-03-31,2017-12-31,0.0653,145000.0,data sem leitura,,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
 BR_CVM_020745,SLCE3,2022-03-31,2021-12-31,0.3031,39004000.0,risco sacado,antecipação de pagamento pedida pelos fornecedores ao banco,2.01.06.02.04 Cessão de crédito
 BR_CVM_020745,SLCE3,2022-06-30,2022-03-31,0.2599,39004000.0,risco sacado,antecipação de pagamento pedida pelos fornecedores ao banco,2.01.05.02.10 Cessão de crédito
 BR_CVM_020745,SLCE3,2022-09-30,2022-06-30,0.0002,32000.0,risco sacado,antecipação de pagamento pedida pelos fornecedores ao banco,2.01.05.02.10 Cessão de crédito
@@ -190,6 +178,4 @@ BR_CVM_025003,SIMH3,2026-06-30,2026-03-31,3.3966,3028248000.0,nao,"caráter defi
 BR_CVM_025070,PLPL3,2025-12-31,2025-09-30,3.6034,137934000.0,indefinido,"pró-soluto, com taxa (CDI + 2,04% e + 2,50%), sem cláusula de quem responde",2.01.05.02.08 Cessão de recebíveis | 2.02.02.02.05 Cessão de recebíveis
 BR_CVM_025070,PLPL3,2026-03-31,2025-12-31,6.1278,259688000.0,indefinido,"pró-soluto, com taxa (CDI + 2,04% e + 2,50%), sem cláusula de quem responde",2.01.05.02.08 Cessão de direitos sobre recebíveis | 2.02.02.02.05 Cessão de direitos sobre recebíveis
 BR_CVM_025070,PLPL3,2026-06-30,2026-03-31,6.2579,275926000.0,indefinido,"pró-soluto, com taxa (CDI + 2,04% e + 2,50%), sem cláusula de quem responde",2.01.05.02.08 Cessão de recebíveis | 2.02.02.02.05 Cessão de recebíveis
-BR_CVM_025259,ENJU3,2021-06-30,2021-03-31,1.5748,8195000.0,data sem leitura,,2.01.05.02.06 Antecipações de Recebíveis
-BR_CVM_025259,ENJU3,2021-09-30,2021-06-30,0.3604,1809000.0,data sem leitura,,2.01.05.02.06 Antecipações de Recebíveis
 BR_CVM_025291,BRAV3,2024-09-30,2024-06-30,1.0136,220354000.0,indefinido,"antecipação com banco, 220 milhões, sem cláusula de quem responde",2.01.05.02.11 Antecipação de recebíveis futuros

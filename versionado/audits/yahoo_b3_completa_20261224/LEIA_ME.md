@@ -49,10 +49,18 @@ Avisos de que depende saber se o Yahoo contou o provento duas vezes ou se falta 
 | CLSC4 | 02/05/2024 | 0,40% | R$ 0,0337 (duas parcelas) | -0,41 |
 | PTBL3 | 24/03/2022 | 0,52% | R$ 0,0247 | -0,31 |
 
-As três janelas do controle também esperam leitura: AXIA3 (Eletrobras ON, 30/12/2013), BRKM3 (27/03/2014) e CMIG3 (17/12/2012).
+As três janelas do controle já têm causa em [proventos_errados_no_yahoo.csv](../causas_estresse_20261223/proventos_errados_no_yahoo.csv): nenhuma tem dia ex no pregão que o Yahoo ajusta. Na BRKM3 é o dividendo de abril com a data errada. O retorno da v17, que já é o da B3, está certo nas três.
 
-**Antes da rodada inteira:** as colunas `return_cross_check` e `provento_repetido_estado` vêm da base de origem. A janela trocada precisa do rótulo novo.
+## Os rótulos da janela trocada
+
+`return_cross_check`, `janela_com_alerta` e `provento_repetido_estado` vêm de duas tabelas de alerta da base de origem. Sem refazê-las, a janela que passou à B3 seguiria como divergência aberta. O passo `conferir-formacao-retornos` grava as duas de novo e a configuração da base passa a lê-las:
+
+- **`return_cross_check`:** a janela trocada vira `corrigido_para_b3`, e a paga pela oferta pública vira `saida_opa_dinheiro`. A que já só tinha a B3 segue `somente_b3`. A que fica no Yahoo não muda. Na v17, 539 das 9.189 janelas trocadas não têm linha na tabela de alertas, e ganham uma.
+- **`janela_com_alerta`:** a base recalcula do rótulo novo. A amostra principal não lê os rótulos, mas o cenário `sem_janelas_com_alerta` lê: na v17, as marcadas cairiam de 875 para 730, e o cenário iria de 10.893 para 11.038 linhas. Nenhum controle confere esse número: olhar na rodada.
+- **`provento_repetido_estado`:** o teste vale para a série da B3, e nessas janelas não foi feito. Elas passam a `nao_testado`.
+
+O rótulo de antes fica em `retornos/rotulos_novos.csv`, ao lado do recibo do passo, e o retorno do Yahoo continua na base, em `return_original_3m`. Sem isso, as 8.485 janelas em que as duas fontes concordavam ficariam iguais às que divergiam. O recibo conta as janelas em `janelas_com_rotulo_novo`.
 
 ## Refazer
 
-`python medir.py <series_b3.parquet>`, com as séries canônicas da rodada (as de 24/12/2026 têm os 30 proventos da Fras-le).
+`python medir.py <series_b3.parquet>`, com as séries canônicas da rodada. As desta medição têm os 30 primeiros proventos da Fras-le. Com os 49, as 13 janelas da FRAS3 que paravam passam à B3: 9.202 trocam e 193 ficam.

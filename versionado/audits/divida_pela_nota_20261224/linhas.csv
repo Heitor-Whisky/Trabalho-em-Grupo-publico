@@ -209,6 +209,9 @@ BR_CVM_020451,RDNI3,2016-03-31,2015-12-31,dfp,con,34.2457,0.191,3258000.0,2.01.0
 BR_CVM_020451,RDNI3,2016-06-30,2016-03-31,itr,con,37.6463,0.1844,3288000.0,2.01.05.02.07 Clientes coobrigação
 BR_CVM_020451,RDNI3,2016-09-30,2016-06-30,itr,con,35.0841,0.1861,3074000.0,2.01.05.02.07 Clientes coobrigação
 BR_CVM_020451,RDNI3,2016-12-31,2016-09-30,itr,con,39.4462,0.1803,3127000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2018-06-30,2018-03-31,itr,con,26.7487,0.0326,377000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2018-09-30,2018-06-30,itr,con,27.9016,0.0324,377000.0,2.01.05.02.07 Clientes coobrigação
+BR_CVM_020451,RDNI3,2018-12-31,2018-09-30,itr,con,25.9407,0.0326,377000.0,2.01.05.02.07 Clientes coobrigação
 BR_CVM_020478,PDGR3,2012-06-30,2012-03-31,itr,con,30.8797,0.6682,115786000.0,2.02.02.02.07 Coobrigação na Cessão de Recebíveis
 BR_CVM_020478,PDGR3,2012-09-30,2012-06-30,itr,con,33.225,0.9602,172338000.0,2.01.05.02.09 Coobrigação na Cessão de Recebíveis
 BR_CVM_020478,PDGR3,2012-12-31,2012-09-30,itr,con,32.3548,0.5943,105485000.0,2.01.05.02.09 Coobrigação na Cessão de Recebíveis | 2.02.02.02.07 Coobrigação na Cessão de Recebíveis
@@ -275,6 +278,14 @@ BR_CVM_020524,EVEN3,2014-03-31,2013-12-31,dfp,con,39.2027,0.2177,10462000.0,2.01
 BR_CVM_020524,EVEN3,2014-06-30,2014-03-31,itr,con,37.2057,0.1529,7180000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
 BR_CVM_020524,EVEN3,2014-09-30,2014-06-30,itr,con,39.7511,0.1366,6509000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
 BR_CVM_020524,EVEN3,2014-12-31,2014-09-30,itr,con,38.8084,0.1084,5250000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2015-03-31,2014-12-31,dfp,con,38.3246,0.0907,4426000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2015-06-30,2015-03-31,itr,con,37.7959,0.0778,3829000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2015-09-30,2015-06-30,itr,con,38.2364,0.0691,3387000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2015-12-31,2015-09-30,itr,con,38.1913,0.0601,2991000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2016-03-31,2015-12-31,dfp,con,39.0741,0.0546,2805000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2016-06-30,2016-03-31,itr,con,37.7902,0.0495,2530000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2016-09-30,2016-06-30,itr,con,38.9489,0.0479,2437000.0,2.01.05.02.04 Cessão de recebíveis | 2.02.02.02.04 Cessão de recebíeis
+BR_CVM_020524,EVEN3,2016-12-31,2016-09-30,itr,con,38.3428,0.0351,1744000.0,2.01.05.02.04 Cessão de recebíveis
 BR_CVM_020630,FIEI3,2013-09-30,2013-06-30,itr,con,22.9849,8.8692,59959000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
 BR_CVM_020630,FIEI3,2013-12-31,2013-09-30,itr,con,20.5234,9.1117,57385000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
 BR_CVM_020630,FIEI3,2014-03-31,2013-12-31,dfp,con,17.9544,9.3213,54426000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
@@ -282,6 +293,7 @@ BR_CVM_020630,FIEI3,2014-06-30,2014-03-31,itr,con,16.4177,9.3519,51542000.0,2.01
 BR_CVM_020630,FIEI3,2014-09-30,2014-06-30,itr,con,14.1535,6.61,32721000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
 BR_CVM_020630,FIEI3,2017-09-30,2017-06-30,itr,con,0.0,0.2424,547000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
 BR_CVM_020630,FIEI3,2017-12-31,2017-09-30,itr,con,0.0,0.1657,370000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
+BR_CVM_020630,FIEI3,2018-03-31,2017-12-31,dfp,con,0.0,0.0653,145000.0,2.01.05.02.07 Coobrigação em Cessão de Créditos Imobiliários | 2.02.02.02.05 Coobrigação em Cessão de Créditos Imobiliários
 BR_CVM_020702,VIVR3,2012-03-31,2011-12-31,dfp,con,43.4618,7.2604,226438000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
 BR_CVM_020702,VIVR3,2012-06-30,2012-03-31,itr,con,44.4493,6.9202,216754000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
 BR_CVM_020702,VIVR3,2012-09-30,2012-06-30,itr,con,44.9241,5.1724,159916000.0,2.01.05.02.05 Coobrigação na Cessão de Recebíveis | 2.02.02.02.04 Coobrigação na cessão de recebíveis
@@ -440,6 +452,8 @@ BR_CVM_025038,LJQQ3,2026-03-31,2025-12-31,dfp,con,15.4368,26.5886,1002720000.0,2
 BR_CVM_025038,LJQQ3,2026-06-30,2026-03-31,itr,con,14.5643,34.9509,1364162000.0,2.01.05.02.04 Cotas seniores FIDC Verdecard | 2.02.02.02.03 Cotas seniores FIDC Verdecard
 BR_CVM_025160,SEQL3,2022-12-31,2022-09-30,itr,con,36.2472,0.1487,2914000.0,2.02.02.02.07 Obrigações com quotistas do FIDC Sequoia
 BR_CVM_025160,SEQL3,2023-03-31,2022-12-31,dfp,con,44.3623,0.515,10212000.0,2.02.02.02.07 Obrigações com quotistas do FIDC Sequoia
+BR_CVM_025259,ENJU3,2021-06-30,2021-03-31,itr,con,0.0,1.5748,8195000.0,2.01.05.02.06 Antecipações de Recebíveis
+BR_CVM_025259,ENJU3,2021-09-30,2021-06-30,itr,con,0.0,0.3604,1809000.0,2.01.05.02.06 Antecipações de Recebíveis
 BR_CVM_025259,ENJU3,2021-12-31,2021-09-30,itr,con,0.0,0.0204,101000.0,2.01.05.02.06 Antecipações de Recebíveis
 BR_CVM_025275,AVLL3,2021-06-30,2021-03-31,itr,con,43.2721,12.0737,269988000.0,2.01.05.02.08 Obrigações com cessões de direitos creditórios | 2.02.02.02.04 Obrigações com cessões de direitos creditórios
 BR_CVM_025275,AVLL3,2021-09-30,2021-06-30,itr,con,43.8861,12.7404,276233000.0,2.01.05.02.08 Obrigações com cessões de direitos creditórios | 2.02.02.02.04 Obrigações com cessões de direitos creditórios
