@@ -37,10 +37,25 @@ As duas últimas são o limite da visão reapresentada: ela lê o balanço como 
 
 No risco sacado, 20 das 22 datas batem com a lista de [risco_sacado](../risco_sacado_20261223/LEIA_ME.md). As outras duas são de 06/2026, que a base da v17 não tem e a lista por isso não traz.
 
+## As leituras do PR 188
+
+A mesma prova, com o dicionário do PR 186 antes e a árvore do PR 188 depois (eeb8b6c2): as oito companhias tocadas e três de controle, nas duas visões. Mudam só as oito, nenhum valor fica vazio e nenhum controle muda (345 valores na visão da época, 335 na reapresentada).
+
+| Companhia | O que muda |
+| --- | --- |
+| Gerdau (003980) e Metalúrgica Gerdau (008656) | dívida de 06/2021 a 03/2022, de R$ 45,5 a 46,7 milhões a mais |
+| Natura (019550), 12/2024 | dívida, R$ 353,5 milhões a mais |
+| Natura &Co (024783), 03 e 06/2025 | dívida, R$ 365,2 e 351,8 milhões a mais |
+| AgroGalaxy (025658), 03 e 12/2020 | dívida, R$ 183,1 e 269,3 milhões a mais |
+| CR2 (020630), 2020 | dívida, menos de R$ 0,1 milhão, onde estava zero |
+| Schulz (014664), 03/2026 | caixa de R$ 24,1 para 971,4 milhões, o saldo final da DFC; a dívida líquida fica negativa |
+| Irani (002429), 12 meses de 03, 06 e 09/2016 | capex ampliado, R$ 10,4 milhões a mais; na reapresentada, só 06 e 09, porque 03 já estava certo |
+
+A dívida bate com a conta direta nas 17 datas de cada visão (`soma_por_data_pr188.csv`).
+
 ## Limites
 
 - As chaves do EBITDA divulgado ficaram desligadas, porque o catálogo só existe no PC.
-- As leituras posteriores ao PR 186 não estão aqui.
 
 ## Refazer
 
