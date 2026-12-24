@@ -173,15 +173,26 @@ def whole_momentum(panel: pl.DataFrame, series: pl.DataFrame) -> pl.DataFrame:
     return rows.filter(pl.col("_s0") == pl.col("_s1")).select(*KEY, "provider_symbol", "_d0", "_d1", (pl.col("_p1") / pl.col("_p0") - 1).alias("_mom")).sort(KEY)
 
 
-def contradicted(panel: pl.DataFrame, series: pl.DataFrame) -> pl.DataFrame:
-    """As janelas corrigidas por documento em que a série da B3, completa entre a entrada e a saída, dá outro retorno (mais de 1%): provider_symbol, _a, _b."""
-    w = panel.filter(pl.col("return_correction_type_3m").is_not_null() & (pl.col("return_correction_type_3m") != "b3_series") & pl.col("return_yahoo_adj_3m").is_not_null()).select(
+def _series_over_windows(panel: pl.DataFrame, series: pl.DataFrame) -> pl.DataFrame:
+    """As janelas corrigidas por documento, ou suspensas, em que a série da B3 é completa entre a entrada e a saída: provider_symbol, _a, _b, _r (o retorno da
+    janela, vazio na suspensa) e _s (o da série)."""
+    w = panel.filter(pl.col("return_correction_type_3m").is_not_null() & (pl.col("return_correction_type_3m") != "b3_series")).select(
         "provider_symbol", pl.col("provider_symbol").str.replace(r"\.SA$", ".B3").alias("_b3"), pl.col("entry_3m").cast(pl.Date).alias("_a"), pl.col("exit_3m").cast(pl.Date).alias("_b"),
         pl.col("return_yahoo_adj_3m").alias("_r"))
     for end in ("_a", "_b"):
         w = w.join(series.select(pl.col("provider_symbol").alias("_b3"), pl.col("date").cast(pl.Date).alias(end), pl.col("adjusted_close").alias("_p" + end),
                                  pl.col("adjustment_segment").alias("_s" + end)), on=["_b3", end], how="inner")
-    return w.filter((pl.col("_s_a") == pl.col("_s_b")) & ((pl.col("_p_b") / pl.col("_p_a") / (1 + pl.col("_r"))).log().abs() > CONTRADICTION)).select("provider_symbol", "_a", "_b")
+    return w.filter(pl.col("_s_a") == pl.col("_s_b")).select("provider_symbol", "_a", "_b", "_r", (pl.col("_p_b") / pl.col("_p_a") - 1).alias("_s"))
+
+
+def contradicted(panel: pl.DataFrame, series: pl.DataFrame) -> pl.DataFrame:
+    """As janelas corrigidas por documento em que a série completa dá outro retorno (mais de 1%): provider_symbol, _a, _b, _r e _s."""
+    return _series_over_windows(panel, series).filter(((1 + pl.col("_s")) / (1 + pl.col("_r"))).log().abs() > CONTRADICTION)
+
+
+def suspended(panel: pl.DataFrame, series: pl.DataFrame) -> pl.DataFrame:
+    """As janelas suspensas em que a série é completa: a suspensão diz que falta um evento, e a série completa diz que não. O caso tem de ser lido."""
+    return _series_over_windows(panel, series).filter(pl.col("_r").is_null())
 
 
 def momentum_check(panel: pl.DataFrame, series: pl.DataFrame) -> dict:
@@ -192,16 +203,22 @@ def momentum_check(panel: pl.DataFrame, series: pl.DataFrame) -> dict:
     taken = pl.col("mom_adjustment").eq_missing(pl.lit(LABEL))
     right = ((pl.col("mom_12_1") - pl.col("_mom")).abs() <= TOLERANCE * (1 + pl.col("_mom").abs())) & (pl.col("mom_start_date") == pl.col("_d0")) & (pl.col("mom_end_date") == pl.col("_d1"))
     out = j.filter(~taken)
-    inside = (out.select(*KEY, "provider_symbol", "_d0", "_d1").join(contradicted(panel, series), on="provider_symbol", how="inner")
-              .filter((pl.col("_a") < pl.col("_d1")) & (pl.col("_d0") < pl.col("_b"))).select(KEY).unique().with_columns(pl.lit(True).alias("_doc")))
+    windows = (out.select(*KEY, "provider_symbol", "_d0", "_d1").join(contradicted(panel, series), on="provider_symbol", how="inner")
+               .filter((pl.col("_a") < pl.col("_d1")) & (pl.col("_d0") < pl.col("_b"))).sort(*KEY, "_a"))
+    inside = windows.select(KEY).unique().with_columns(pl.lit(True).alias("_doc"))
     out = out.join(inside, on=KEY, how="left").with_columns(
         pl.when((pl.col("_d0") < pl.col("_inicio")).fill_null(False)).then(pl.lit(BEFORE_START)).when(pl.col("_doc").fill_null(False)).then(pl.lit(DOCUMENT)).alias("_causa"))
     labelled = panel.filter(taken).join(whole, on=KEY, how="anti")
+    listed = (windows.join(out.filter(pl.col("_causa") == DOCUMENT), on=KEY, how="semi").join(out.select(*KEY, "mom_12_1", "_mom"), on=KEY, how="left"))
+    paused = suspended(panel, series)
     result = {"completos": whole.height, "da_serie": j.filter(taken).height, "diferentes_da_serie": [list(r) for r in j.filter(taken & ~right.fill_null(False)).select(KEY).head(20).rows()],
               "fora_com_causa": dict(sorted(out.filter(pl.col("_causa").is_not_null()).group_by("_causa").len().iter_rows())),
               "fora_sem_causa": [list(r) for r in out.filter(pl.col("_causa").is_null()).select(KEY).head(20).rows()],
+              DOCUMENT: [dict(zip((*KEY, "papel", "entrada", "saida", "retorno_do_documento", "retorno_da_serie", "momento", "momento_da_serie"), r)) for r in listed.select(
+                  *[pl.col(k).cast(pl.String) for k in KEY], "provider_symbol", pl.col("_a").cast(pl.String), pl.col("_b").cast(pl.String), "_r", "_s", "mom_12_1", "_mom").rows()],
+              "suspensa_com_serie_completa": [[r[0], str(r[1]), str(r[2])] for r in paused.select("provider_symbol", "_a", "_b").unique().sort("provider_symbol", "_a").rows()],
               "rotulo_sem_serie_completa": [list(r) for r in labelled.select(KEY).head(20).rows()]}
-    return result | {"ok": not (result["diferentes_da_serie"] or result["fora_sem_causa"] or result["rotulo_sem_serie_completa"])}
+    return result | {"ok": not (result["diferentes_da_serie"] or result["fora_sem_causa"] or result["rotulo_sem_serie_completa"] or result["suspensa_com_serie_completa"])}
 
 
 def changes(old: pl.DataFrame, new: pl.DataFrame) -> pl.DataFrame:

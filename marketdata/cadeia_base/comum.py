@@ -31,6 +31,8 @@ REMOVED_CORRECTIONS = "correcoes_valor_retiradas.csv"
 ADDED_CORRECTIONS = "correcoes_valor_acrescentadas.csv"
 # as marcas que um passo próprio acrescenta (retornos.MARK): não saem das fontes curadas, e a cadeia seguinte as leva da base anterior
 CARRIED_MARKS = ("retorno_yahoo_sem_serie_b3",)
+# a marca da prova posterior ao mês (capitalizacao.PROOF): depende só da tabela de capitalização, então vai da base anterior sem pedir outro passo
+CAPITALIZATION_MARKS = ("capitalizacao_prova_posterior",)
 START = "partida.json"
 STAGES = ("basic", "legacy", "current")
 

@@ -14,7 +14,7 @@ import cadeia_sintetica as mundo  # noqa: E402
 import test_cadeia_capitalizacao as cadeia  # noqa: E402
 from test_cadeia_capitalizacao import CAP, CHANGE, CONFIG, OLD_CAP, _environment  # noqa: E402
 
-from marketdata.cadeia_base import camadas, cli, comum, insumos, retornos, sinais  # noqa: E402
+from marketdata.cadeia_base import camadas, capitalizacao, cli, comum, insumos, retornos, sinais  # noqa: E402
 from marketdata.cadeia_base.config import load  # noqa: E402
 from marketdata.live import versao  # noqa: E402
 
@@ -23,7 +23,8 @@ MARKET, RET, CAP2 = "data/research/mercado_novo", "data/research/ret_novo", "dat
 KEPT = (C, "2021-12-31")  # provento grande, e a série da B3 quebra na janela: fica no Yahoo com a marca
 CONFIG2 = Path("config/cadeia_base/sintetica_2.json")
 NEW_VALUE = {(A, "2022-09"): 8000.0}
-BREAK = {(C, "2022-02-15")}
+SUSPENDED = {(A, "2021-05-14")}  # dentro da janela suspensa: com a série completa nela, a conferência dos sinais para
+BREAK = {(C, "2022-02-15")} | SUSPENDED
 RIGHT, EX = (A, "2022-03-31"), {(A, "2022-05-16")}  # a janela com direito de subscrição, nas duas séries
 CASH = {(B, "2021-08-10"): .12, (C, "2022-02-10"): .2}
 
@@ -93,7 +94,7 @@ def first_base(tmp_path_factory):
         cadeia.run(cli.ordem(load(CONFIG), CONFIG))
         mundo.write_json(root / CONFIG2, second_config(root))
         mundo.capitalization(root / CAP2, CHANGE | NEW_VALUE, against=root / CAP)
-        series(root, "series_b3_2.parquet", None)  # a série de C agora está completa
+        series(root, "series_b3_2.parquet", SUSPENDED)  # a série de C agora está completa
         second = load(CONFIG2)
         plan = cli.ordem(second, CONFIG2)
         cadeia.run(plan[:-1])
@@ -117,7 +118,7 @@ def test_o_painel_igual_devolve_a_primeira_base_na_trava(world):
     old, new = (pl.read_parquet(p / "base_principal.parquet") for p in (c.OLD_BASE, c.RUN_BASE / "resultado"))
     assert new.height and new.equals(old)
     assert KEPT in marks(c.LAYERS) and marks(c.LAYERS) == marks(c.OLD_BASE)
-    assert comum.read_json(c.O / "camadas/controle.json")["marcas_de_passo_proprio"] == [retornos.MARK]
+    assert comum.read_json(c.O / "camadas/controle.json")["marcas_de_passo_proprio"] == [capitalizacao.PROOF, retornos.MARK]
     assert comum.previous_approval(c)["fonte"] == comum.START
 
 
@@ -206,6 +207,20 @@ def test_a_marca_so_sai_de_janela_corrigida_e_a_linha_nova_pede_o_passo():
     assert camadas.carry_marks(Fake, keys("1", "9"), table)[retornos.MARK].to_list() == ["true", "false"]
 
 
+def test_a_linha_nova_com_capitalizacao_corrigida_pede_o_passo_que_da_a_data_da_prova():
+    old = pl.DataFrame({"company_id": ["1"], "formation_date": ["2021-12-31"], capitalizacao.PROOF: ["true"]})
+    new = pl.DataFrame({"company_id": ["1", "9"], "formation_date": ["2021-12-31"] * 2, capitalizacao.MARK: ["true", "false"]})
+
+    class Fake:
+        raw = {}
+    assert camadas.carry_marks(Fake, new, old)[capitalizacao.PROOF].to_list() == ["true", "false"]
+    new = new.with_columns(pl.lit("true").alias(capitalizacao.MARK))
+    with pytest.raises(SystemExit, match="capitalizacao_nova calcula"):
+        camadas.carry_marks(Fake, new, old)
+    Fake.raw = {"capitalizacao_nova": {}}
+    assert camadas.carry_marks(Fake, new, old)[capitalizacao.PROOF].to_list() == ["true", "false"]
+
+
 def test_a_saida_ja_aplicada_nao_entra_de_novo_e_com_outro_valor_para():
     row = {"company_id": "1", "formation_date": date(2022, 6, 30), "entry": date(2022, 7, 1), "exit": date(2022, 9, 30), "entry_adjusted": 10.0, "exit_adjusted": 20.0,
            "correction_type": "opa_cash_exit", "evidence": "x"}
@@ -242,7 +257,7 @@ def test_os_sinais_passam_a_serie_da_b3_num_passo_proprio(world):
     order = [plan.index(f"python -m marketdata cadeia-base {CONFIG.as_posix()} {e}") for e in ("conferir-retornos", "configurar-sinais", "conferir-sinais", "configurar-decisoes")]
     assert order == sorted(order)
     receipt = comum.read_json(c.O / "sinais/formacao.json")["B"]["painel"]
-    assert receipt["momento"]["da_serie"] == receipt["momento"]["completos"] > 0 and receipt["sinais"]["mom_12_1"]["ganham"] > 0
+    assert receipt["momento"]["da_serie"] == receipt["momento"]["completos"] > 0 and receipt["sinais"]["mom_12_1"]["mudam"] > 0
     old, new = signal_panels(c)
     assert not old.equals(new) and old.drop(sinais.SIGNAL_COLUMNS & set(old.columns)).equals(new.drop(sinais.SIGNAL_COLUMNS & set(new.columns)))
     before, after = (pl.read_parquet(p / "resultado/base_principal.parquet") for p in (sinais.origin(c)["base"], sinais.base_folder(c)))
@@ -251,6 +266,7 @@ def test_os_sinais_passam_a_serie_da_b3_num_passo_proprio(world):
     # a segunda cadeia herda a chave na formação de partida, e a série completa de C muda os sinais dela
     second = load(CONFIG2)
     event = lambda c, root: comum.read_json(root / "B/formacao.json")["market_signals"]["event_corrections"]
+    assert comum.read_json(second.O / "sinais/formacao.json")["B"]["painel"]["sinais"]["mom_12_1"]["ganham"] > 0
     assert event(c, c.FORMATION) == {} and event(second, second.FORMATION) == event(c, sinais.folder(c) / "formacao") == {sinais.OPTION: True}
 
 
@@ -289,3 +305,19 @@ def test_a_serie_que_perde_mes_e_a_chave_sem_os_retornos_param(world):
     Fake.raw = {**c.raw, "sinais_b3": False}
     with pytest.raises(SystemExit, match="só aceita true"):
         sinais.ligada(Fake)
+
+
+def test_a_janela_com_documento_sai_na_lista_e_a_suspensa_com_a_serie_completa_para():
+    """Revisão do PR 195, B1 e B2: cada momento fora da série por causa de um documento vai ao recibo; a suspensão que a série completa desmente reprova."""
+    days = [date(2020 + (m - 1) // 12, (m - 1) % 12 + 1, 28) for m in range(1, 25)]
+    series = pl.DataFrame({"provider_symbol": "XX3.B3", "date": days, "adjusted_close": [10. + i for i in range(24)], "adjustment_segment": 0, "volume": 1.})
+    row = {"company_id": "X", "provider_symbol": "XX3.SA", "formation_date": date(2021, 12, 31), "occurrence_start": "2019-01-01", "entry_3m": days[15], "exit_3m": days[18],
+           "return_correction_type_3m": "document", "return_yahoo_adj_3m": .5, "mom_12_1": .3, "mom_adjustment": "janela_corrigida", "mom_start_date": days[11], "mom_end_date": days[22]}
+    check = lambda **change: sinais.momentum_check(pl.DataFrame([row | change], schema_overrides={"return_yahoo_adj_3m": pl.Float64, "return_correction_type_3m": pl.String}), series)
+    listed = check()
+    assert listed["ok"] and listed["fora_com_causa"] == {sinais.DOCUMENT: 1} and listed["suspensa_com_serie_completa"] == []
+    (case,) = listed[sinais.DOCUMENT]
+    assert (case["entrada"], case["saida"], case["retorno_do_documento"]) == (str(days[15]), str(days[18]), .5)
+    assert case["retorno_da_serie"] == pytest.approx(28 / 25 - 1) and case["momento"] == .3
+    paused = check(return_correction_type_3m="suspend", return_yahoo_adj_3m=None)
+    assert not paused["ok"] and paused["suspensa_com_serie_completa"] == [["XX3.SA", str(days[15]), str(days[18])]]

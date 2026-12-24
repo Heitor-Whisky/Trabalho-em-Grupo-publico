@@ -266,8 +266,9 @@ def b3_name(column="provider_symbol"):
 
 
 def b3_contradicted(windows, bars, material_log=0.01):
-    """The windows corrected by a document, or suspended with a known return, whose B3 series (``bars``: daily, one segment from the entry to the exit) gives a
-    return more than ``material_log`` away: provider_symbol, w_entry, w_exit (and w_formation)."""
+    """The windows corrected by a document whose B3 series (``bars``: daily, one segment from the entry to the exit) gives a
+    return more than ``material_log`` away: provider_symbol, w_entry, w_exit (and w_formation). A suspended window has no return to compare: the chain
+    stops if the series is complete over one (cadeia_base.sinais.suspended)."""
     w = windows.filter((pl.col("w_type") != "b3_series") & pl.col("w_return").is_not_null()).with_columns(b3_name().alias("_b3"))
     side = lambda n: bars.select(pl.col("provider_symbol").alias("_b3"), pl.col("date").alias("w_" + n), pl.col("adjusted_close").alias("_p_" + n),
                                  pl.col("adjustment_segment").cast(pl.Int64).alias("_s_" + n))
