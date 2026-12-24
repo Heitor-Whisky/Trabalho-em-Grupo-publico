@@ -5,6 +5,7 @@ import json
 import re
 from decimal import Decimal
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -305,6 +306,12 @@ def test_o_recebivel_vendido_soma_so_com_a_nota_lida():
     assert out["debt_long"].value == 0
     assert read(company_id="D")["debt_short"].value == read(end="2023-09-30")["debt_short"].value == read(source="")["debt_short"].value == read(name="fidc")["debt_short"].value == 0
     assert stocks(lines)["debt_short"].value == 0
+    # a conta com dois valores no mesmo documento, ou a célula de dois documentos: não há um balanço só para ler, e a dívida fica como estava
+    twice = [*lines, {**line("BPP", "2.01.05.02.07", 10, "Outros"), "canonical_id": "a"}, {**line("BPP", "2.01.05.02.07", 20, "Outros"), "canonical_id": "b"}]
+    assert stocks(twice, debt_by_note=READ)["debt_short"].value == 0
+    two = Cell(Decimal(7), set(), {"a", "b"}, set(), "sum", {})
+    engine = SimpleNamespace(observation={"company_id": "C"}, rows=[{**line("BPP", "2.01.04.01", 3), "canonical_id": "a"}, {**line("BPP", "2.01.04.02", 4, document_key="outro"), "canonical_id": "b"}])
+    assert balance_evidence.debt_by_note(engine, two, "2.01.04", READ) is two
 
 
 def test_a_nota_alcanca_o_passivo_ligado_a_ativo_a_venda():

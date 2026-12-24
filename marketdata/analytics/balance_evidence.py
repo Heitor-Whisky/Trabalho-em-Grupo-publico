@@ -190,7 +190,8 @@ def debt_in_other_obligations(engine, cell, code, policy):
 def debt_by_note(engine, cell, code, policy):
     """The debt of one term plus the other obligations that a note read says are debt: the whole line, or the amount that the note separates in it."""
     company, term = engine.observation["company_id"], TERMS[code[:4]]
-    others = [r for c, r in sorted((document_lines(engine, cell, ("BPP",), code[:4]) if cell.value is not None else {}).items()) if c.startswith(NOTE_PARENTS[code[:4]]) and r["analytic_value"] > 0]
+    lines = (document_lines(engine, cell, ("BPP",), code[:4]) if cell.value is not None else None) or {}  # sem um documento só, não há o que ler
+    others = [r for c, r in sorted(lines.items()) if c.startswith(NOTE_PARENTS[code[:4]]) and r["analytic_value"] > 0]
     named = lambda note: _outermost([r for r in others if re.search(note["name"], _plain(r["account_name"]))])
 
     def counts(row, end):
