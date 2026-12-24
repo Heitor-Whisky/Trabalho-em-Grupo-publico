@@ -1,84 +1,9 @@
 company_id,documento,reference_date,versao,id_rad,por_que
-BR_CVM_006505,ITR,2026-06-30,1,160926,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_018414,ITR,2026-06-30,2,160277,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_018414,ITR,2026-09-30,1,162019,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_019550,ITR,2026-06-30,1,160364,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_019550,ITR,2026-09-30,1,162433,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_020478,ITR,2026-06-30,1,160827,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_020478,ITR,2026-09-30,1,162589,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_020702,ITR,2026-06-30,1,160906,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_020702,ITR,2026-09-30,1,162648,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_020915,ITR,2026-06-30,1,160562,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_020915,ITR,2026-09-30,1,162323,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_021148,ITR,2026-06-30,2,160192,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_021148,ITR,2026-09-30,1,162016,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_021350,ITR,2026-06-30,1,160412,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_021350,ITR,2026-09-30,1,162147,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_025038,ITR,2026-06-30,1,160251,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_025038,ITR,2026-09-30,1,162052,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_025836,ITR,2026-06-30,1,160708,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_025836,ITR,2026-09-30,1,162487,"o recebível vendido segue no balanço; sem esta leitura, a dívida perde a conta na data e a série cai"
-BR_CVM_020087,DFP,2011-12-31,3,15398,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2012-03-31,1,16487,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2012-06-30,1,19965,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2012-09-30,1,21853,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,DFP,2012-12-31,1,24875,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2013-03-31,1,26408,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2013-06-30,1,30030,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2013-09-30,1,32178,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,DFP,2013-12-31,2,36055,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2014-03-31,1,36517,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2014-06-30,1,40004,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2014-09-30,1,42069,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,DFP,2014-12-31,2,44997,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2015-03-31,1,46238,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2015-06-30,1,49333,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2015-09-30,1,51106,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,DFP,2015-12-31,2,54195,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2016-03-31,2,57048,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2016-06-30,3,58964,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2016-09-30,1,60257,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,DFP,2016-12-31,1,63004,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2017-03-31,1,64535,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2017-06-30,1,67382,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2017-09-30,1,69302,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,DFP,2017-12-31,1,72078,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2018-03-31,1,73550,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2018-06-30,1,76583,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2018-09-30,1,78362,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,DFP,2018-12-31,1,81183,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2019-03-31,1,84371,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2019-06-30,1,86492,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2019-09-30,1,89272,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,DFP,2019-12-31,1,91843,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2020-03-31,1,93680,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2020-06-30,1,95660,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2020-09-30,1,98155,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,DFP,2020-12-31,1,102072,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2021-03-31,1,103155,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_020087,ITR,2021-06-30,1,107744,a conta junta dívida com e sem direito de regresso; só a nota separa a parte com regresso
-BR_CVM_019992,DFP,2020-12-31,2,111812,"""Cotas seniores e mezanino"" (até 21% do ativo): o nome indica cotas de terceiros de um fundo no balanço"
-BR_CVM_019992,DFP,2021-12-31,1,111818,"""Cotas seniores e mezanino"" (até 21% do ativo): o nome indica cotas de terceiros de um fundo no balanço"
-BR_CVM_019992,ITR,2022-03-31,1,114288,"""Cotas seniores e mezanino"" (até 21% do ativo): o nome indica cotas de terceiros de um fundo no balanço"
-BR_CVM_006173,DFP,2011-12-31,1,15473,"""Antecipação de créditos imobiliários"" (até 3,2% do ativo)"
-BR_CVM_006173,DFP,2012-12-31,7,35813,"""Antecipação de créditos imobiliários"" (até 3,2% do ativo); documento já lido para outra conta"
-BR_CVM_006173,DFP,2013-12-31,3,35957,"""Antecipação de créditos imobiliários"" (até 3,2% do ativo); documento já lido para outra conta"
-BR_CVM_006173,DFP,2014-12-31,1,45572,"""Antecipação de créditos imobiliários"" (até 3,2% do ativo); documento já lido para outra conta"
-BR_CVM_006173,ITR,2015-06-30,1,50064,"""Antecipação de créditos imobiliários"" (até 3,2% do ativo)"
-BR_CVM_017450,DFP,2011-12-31,1,14699,"""Antecipações de créditos imobiliários"" (até 4,1% do ativo)"
-BR_CVM_017450,DFP,2012-12-31,2,24743,"""Antecipações de créditos imobiliários"" (até 4,1% do ativo)"
-BR_CVM_017450,DFP,2013-12-31,2,34903,"""Antecipações de créditos imobiliários"" (até 4,1% do ativo)"
-BR_CVM_017450,ITR,2014-09-30,1,41988,"""Antecipações de créditos imobiliários"" (até 4,1% do ativo)"
-BR_CVM_017450,ITR,2017-09-30,1,69587,"""Antecipações de créditos imobiliários"" (até 4,1% do ativo)"
-BR_CVM_023485,ITR,2015-06-30,1,49775,"""Antecipação de créditos imobiliários"" (1,5% do ativo)"
-BR_CVM_024236,DFP,2022-12-31,1,124271,"""Duplicatas descontadas a pagar"" (até 1,2% do ativo)"
-BR_CVM_024236,ITR,2023-06-30,1,130002,"""Duplicatas descontadas a pagar"" (até 1,2% do ativo)"
-BR_CVM_025259,ITR,2021-09-30,2,110120,"""Antecipações de recebíveis"" (até 1,6% do ativo)"
-BR_CVM_005258,DFP,2023-12-31,1,134465,"""Fornecedores - FIDC"" e ""Passivos com cotistas seniores"" (até 0,9% do ativo): ver se é risco sacado"
-BR_CVM_005258,DFP,2024-12-31,2,145584,"""Fornecedores - FIDC"" e ""Passivos com cotistas seniores"" (até 0,9% do ativo): ver se é risco sacado"
-BR_CVM_005258,DFP,2025-12-31,1,155035,"""Fornecedores - FIDC"" e ""Passivos com cotistas seniores"" (até 0,9% do ativo): ver se é risco sacado"
-BR_CVM_005258,ITR,2026-03-31,1,156671,"""Fornecedores - FIDC"" e ""Passivos com cotistas seniores"" (até 0,9% do ativo): ver se é risco sacado"
-BR_CVM_019453,DFP,2024-12-31,1,145479,"""Fornecedores - FIDC"" (0,1% do ativo): ver se é risco sacado"
-BR_CVM_019453,DFP,2025-12-31,1,155429,"""Fornecedores - FIDC"" (0,1% do ativo): ver se é risco sacado"
-BR_CVM_019453,ITR,2026-03-31,1,156859,"""Fornecedores - FIDC"" (0,1% do ativo): ver se é risco sacado"
-BR_CVM_024295,ITR,2019-06-30,1,85937,"""Cessão de direitos creditórios"" (0,1% do ativo)"
+BR_CVM_025259,ITR,2021-03-31,1,104289,"a nota de 09/2021 confirma o direito de regresso, mas a nota de um ITR só vale para a data dele"
+BR_CVM_025259,ITR,2021-06-30,1,107878,"a nota de 09/2021 confirma o direito de regresso, mas a nota de um ITR só vale para a data dele"
+BR_CVM_021067,ITR,2026-06-30,2,162703,"""Cessão de Recebíveis"" (2,1% e 2,2% do ativo) aparece pela primeira vez em 06/2026"
+BR_CVM_021067,ITR,2026-09-30,2,162704,"""Cessão de Recebíveis"" (2,1% e 2,2% do ativo) aparece pela primeira vez em 06/2026"
+BR_CVM_003077,ITR,2026-06-30,1,160641,"""Cessão de Recebíveis"" (9,9% do ativo): a última nota lida é a de 2023"
+BR_CVM_003077,ITR,2026-09-30,1,162579,"""Cessão de Recebíveis"" (12,1% do ativo): a última nota lida é a de 2023"
+BR_CVM_020630,ITR,2026-06-30,1,161557,"""Coobrigação em Cessão de Créditos Imobiliários"" (0,2% do ativo): a última nota lida é a de 2017"
+BR_CVM_020630,ITR,2026-09-30,1,162709,"""Coobrigação em Cessão de Créditos Imobiliários"" (0,1% do ativo): a última nota lida é a de 2017"
