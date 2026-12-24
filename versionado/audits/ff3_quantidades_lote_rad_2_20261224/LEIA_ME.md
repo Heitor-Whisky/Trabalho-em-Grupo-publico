@@ -49,6 +49,8 @@ Foram lidos 77 documentos baixados do RAD no computador do pesquisador: atas, av
 
 ## Como conferir na rodada
 
+**Prova no computador (24/12/2026), no commit a8162637:** contra a e8307ebf, 64.715 linhas cruzadas coluna por coluna, mudaram as 57 linhas daquele commit e nenhuma outra. A única diferença foi a 021440 em 04/2013, com 254 ações a mais (o FRE 26095 traz a quantidade exata), já acertada na lista. Entraram depois e só serão vistas na rodada final: 022470 05/2011, 027910 09/2026 e as marcas da 007595 e da 006211.
+
 - Contra a e8307ebf, por causa destas curadorias só devem mudar as 58 linhas. Outra linha que mude pede leitura.
 - A triagem do e02 foi refeita na nuvem com os documentos de antes e de depois dessas 25 companhias, em cada data de informação: nenhum descarte novo e nenhum que saia. A âncora de cada mês também foi escolhida de novo com a regra do e04, e só mudam as linhas da lista (e outras em que o documento muda e a quantidade não).
 - Os textos ficam fora do repositório, porque trazem dados de pessoas.

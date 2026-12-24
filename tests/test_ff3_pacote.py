@@ -2410,7 +2410,7 @@ def test_lote_rad_2_tem_os_valores_esperados():
                 sem_linha.add((r["company_id"], r["ano_mes"], e))
         assert me > 0 and abs(me - num(r["me_documental_depois"])) < 0.01, r
     # emitidas do FRE já aceito (a nota só dá a tesouraria), e grupamento de 20 para 1 depois da ata
-    assert sem_linha == {("BR_CVM_011312", "2022-05", "ON"), ("BR_CVM_021440", "2012-12", "ON"), ("BR_CVM_021440", "2013-03", "ON"), ("BR_CVM_021440", "2013-04", "ON"),
+    assert sem_linha == {("BR_CVM_011312", "2022-05", "ON"), ("BR_CVM_021440", "2012-12", "ON"), ("BR_CVM_021440", "2013-03", "ON"),
                          ("BR_CVM_011975", "2026-06", "ON"), ("BR_CVM_011975", "2026-06", "PN")}
 
 
