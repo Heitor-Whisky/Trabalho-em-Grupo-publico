@@ -179,7 +179,7 @@ def step_method(raw: dict, previous: Optional[dict] = None, table: Optional[dict
         recipes = sorted({json.dumps(v, sort_keys=True) for v in (cfg.get("series") or {}).values()})
         out["mercado_estendido"] = digest({"formula_dia_ex": cfg.get("formula_dia_ex"), "receitas": recipes, "codigo": market["codigo"]}) if market.get("codigo") else None
     if raw.get("retornos_novos") is not None:  # as regras são o código: a cadeia e BASE_CODE (return_rules)
-        out["retornos_novos"] = "ligado"
+        out["retornos_novos"] = "ligado com os direitos de subscrição" if "direitos" in raw["retornos_novos"] else "ligado"
     return out
 
 

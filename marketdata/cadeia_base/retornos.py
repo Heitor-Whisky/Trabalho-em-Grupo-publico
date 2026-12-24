@@ -10,6 +10,9 @@ A cadeia da base só troca o painel. As decisões do pesquisador sobre o retorno
   diferença ou provento desse tamanho, leva a marca ``retorno_yahoo_sem_serie_b3``.
 - B4 nas janelas que já estavam na B3 (bloqueio B10, 23/12/2026): a corrigida pela série da B3, ou com preço direto dela, cujo retorno difere mais de
   0,1 p.p. do que a série canônica dá é refeita por ela (``redone``), com o retorno anterior na evidência.
+- E10 da v11 nas janelas com direito de subscrição que a tabela herdada não tinha (24/12/2026): a série da B3 quebra no dia ex, e a janela entra pela tabela
+  ``direitos`` (``return_rules.rights_corrections``), com o valor do direito somado, ou suspensa. A mesma janela no registro das saídas, ou já corrigida com
+  outro valor, para a etapa.
 As séries da B3 têm de estar na fórmula do dia-ex decidida em B4, (P + D) / P anterior: a etapa confere cada dia-ex. Também têm de trazer as parcelas iguais
 que a tabela ``parcelas`` manda somar (cartão de 23/12/2026): a série montada sem ela para a etapa.
 
@@ -30,7 +33,7 @@ O que a regra não alcança para ``configurar-retornos`` até ser declarado (rev
 (``sem_comparacao``), e a janela que já está na B3 e que a série canônica não deixa refazer, também com a causa (``formula_antiga``). As listas ficam em retornos/janelas_{sem_comparacao,formula_antiga}_{A,B}.csv, gravadas antes da parada.
 
 Liga-se com ``retornos_novos`` na configuração da cadeia: {"registro": <csv>, "series_b3": [<parquet>, ...], "declaracao": <json>,
-"parcelas": <versionado/live/parcelas_b3/parcelas_iguais.csv>}. A declaração
+"parcelas": <versionado/live/parcelas_b3/parcelas_iguais.csv>}, e, se for o caso, "direitos": <versionado/live/direitos_subscricao/direitos_subscricao.csv>. A declaração
 é um arquivo à parte, {"sem_comparacao": {<causa>: n}, "formula_antiga": {<causa>: n}, "simbolos_sem_serie": [<símbolo>, ...]} da formação B: a contagem só se conhece nesta etapa, e mudar a
 configuração da cadeia derrubaria os recibos das etapas anteriores. O arquivo pode faltar se não há o que declarar. A pasta <staging>/base_retornos tem o
 formato do staging de uma cadeia (formacao/, camadas/, base/).
@@ -48,6 +51,7 @@ from marketdata.cadeia_base.comum import (CARRIED_MARKS, FORMATION_FILES, KEY, L
 IDENTITY = ("comum", "config", "capitalizacao", "mercado", "retornos")
 BASE_IDENTITY = (*IDENTITY, "decisoes", "mapa_colunas")
 FIELDS = ("registro", "series_b3", "declaracao", "parcelas")
+RIGHTS = "direitos"  # opcional: sem ele, as janelas com direito de subscrição ficam no Yahoo, com a marca se divergem
 DECLARED_FIELDS = ("sem_comparacao", "formula_antiga")
 SYMBOLS = "simbolos_sem_serie"  # a contagem não vê um símbolo que sai e outro que entra
 FORMULA_LIMIT = 0.001  # 0,1 p.p.
@@ -86,16 +90,17 @@ COMPANY_COUNTS = ("company_rows_main", "company_rows_common")
 
 
 def ligada(c) -> dict:
-    """{"registro": caminho, "series_b3": [caminhos], "declaracao": caminho, "parcelas": caminho}, ou {} sem ``retornos_novos`` na configuração da cadeia."""
+    """{"registro": caminho, "series_b3": [caminhos], "declaracao": caminho, "parcelas": caminho}, com "direitos": caminho se a
+    configuração o traz, ou {} sem ``retornos_novos`` na configuração da cadeia."""
     raw = c.raw.get("retornos_novos")
     if raw is None:
         return {}
-    ok = isinstance(raw, dict) and set(raw) == set(FIELDS) and all(isinstance(raw[k], str) and raw[k] for k in ("registro", "declaracao", "parcelas"))
+    ok = isinstance(raw, dict) and set(raw) - {RIGHTS} == set(FIELDS) and all(isinstance(v, str) and v for k, v in raw.items() if k != "series_b3")
     series = raw.get("series_b3") if ok else None
     if not isinstance(series, list) or not series or not all(isinstance(p, str) and p for p in series):
-        raise SystemExit(f"retornos_novos pede exatamente {list(FIELDS)}: o registro, a declaração e a tabela das parcelas (caminhos) e a lista das séries da B3")
+        raise SystemExit(f"retornos_novos pede exatamente {list(FIELDS)}: o registro, a declaração e a tabela das parcelas (caminhos) e a lista das séries da B3; {RIGHTS} (caminho) é opcional")
     return {"registro": c.path(raw["registro"]), "series_b3": [c.path(p) for p in series], "declaracao": c.path(raw["declaracao"]),
-            "parcelas": c.path(raw["parcelas"])}
+            "parcelas": c.path(raw["parcelas"])} | ({RIGHTS: c.path(raw[RIGHTS])} if RIGHTS in raw else {})
 
 
 def folder(c) -> Path:
@@ -192,11 +197,12 @@ def redone(measured: pl.DataFrame, previous: pl.DataFrame, bars: pl.DataFrame) -
         pl.col("return_b3").alias("return"), pl.lit("b3_series").alias("correction_type")).select(CORRECTION_COLUMNS).sort(KEY))
 
 
-def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame, bars: pl.DataFrame, partial: bool = False) -> dict:
+def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame, bars: pl.DataFrame, partial: bool = False,
+          rights: pl.DataFrame = None) -> dict:
     """{"tabela": as correções novas inteiras, "delta": as acrescentadas ou trocadas, "yahoo": as que ficam no Yahoo sem série da B3, "sem_janela": as do
     registro sem janela (só com ``partial``), "substituidas": as suspensões que o registro troca, com o motivo antigo, "refeitas": as que já
-    estavam na B3 e passam à fórmula decidida do dia-ex, "sem_comparacao" e "formula_antiga": as janelas que as regras não alcançam}. ``windows``: retornos_formacao da formação de que o passo parte."""
-    from marketdata.services.return_rules import KEPT_COLUMNS, b3_window_corrections, b3_window_states, delisting_corrections
+    estavam na B3 e passam à fórmula decidida do dia-ex, "sem_comparacao" e "formula_antiga": as janelas que as regras não alcançam}. ``rights``: a tabela dos direitos de subscrição, ou None. ``windows``: retornos_formacao da formação de que o passo parte."""
+    from marketdata.services.return_rules import KEPT_COLUMNS, b3_window_corrections, b3_window_states, delisting_corrections, rights_corrections
 
     w = windows.filter(pl.col("horizon_months") == 3) if "horizon_months" in windows.columns else windows
     day = lambda f: f.with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10).str.to_date())
@@ -216,7 +222,23 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
                 .select(*KEY, "correction_type", "return", "motivo_antigo").sort(KEY))
     exits = exits.join(replaced.select(*KEY, "motivo_antigo"), on=KEY, how="left").with_columns(
         pl.concat_str("evidence", pl.lit("; "), pl.lit(REPLACED), "motivo_antigo", ignore_nulls=False).fill_null(pl.col("evidence")).alias("evidence")).drop("motivo_antigo").sort(KEY)
-    free = w.join(previous.select(KEY), on=KEY, how="anti").join(registry.select(KEY), on=KEY, how="anti")
+    rights = day(rights) if rights is not None else registry.select(KEY).clear()
+    both = rights.join(registry.select(KEY), on=KEY, how="semi")
+    if both.height:
+        raise SystemExit(f"a mesma janela no registro da saída da bolsa e na tabela dos direitos de subscrição: {both.select(KEY).rows()}")
+    away = rights.join(w.filter(pl.col("entry").is_not_null()).select(KEY), on=KEY, how="anti")
+    if away.height and not partial:
+        raise SystemExit(f"direito de subscrição sem janela na formação: {away.select(KEY).head(5).rows()}")
+    rights = rights.join(away.select(KEY), on=KEY, how="anti")
+    if rights.height:
+        # a janela já corrigida mostra o retorno da correção, e a regra se mede contra o do provedor
+        provider = w.with_columns(pl.coalesce("return_original", "return_yahoo_adj").alias("return_yahoo_adj")) if "return_original" in w.columns else w
+        righted = rights_corrections(rights, provider, bars)
+        righted = righted.join(applied(righted, previous), on=KEY, how="anti")
+        if (clash := previous.join(righted.select(KEY), on=KEY, how="semi")).height:
+            raise SystemExit(f"direito de subscrição numa janela que já tem correção com outro valor: {clash.select(*KEY, 'correction_type').rows()}")
+        exits = pl.concat([exits, righted], how="diagonal_relaxed").sort(KEY)
+    free = w.join(previous.select(KEY), on=KEY, how="anti").join(registry.select(KEY), on=KEY, how="anti").join(rights.select(KEY), on=KEY, how="anti")
     free = free.drop("correction_type", strict=False)
     moved, kept = b3_window_corrections(free, bars)
     measured = lambda f: b3_window_states(f.filter(pl.col("return_yahoo_adj").is_not_null()).select(*KEY, "provider_symbol", "entry", "exit", "return_yahoo_adj"), bars)
@@ -320,7 +342,7 @@ def _digests(c) -> dict:
     files = ligada(c)
     if not files:
         raise SystemExit("a configuração da cadeia não tem retornos_novos: os retornos ficam os da base anterior")
-    out = {rel(c, p): sha(p) for p in (files["registro"], files["parcelas"], *files["series_b3"])}
+    out = {rel(c, p): sha(p) for p in (files["registro"], files["parcelas"], *([files[RIGHTS]] if RIGHTS in files else []), *files["series_b3"])}
     return out | {rel(c, files["declaracao"]): sha(files["declaracao"]) if files["declaracao"].exists() else None}
 
 
@@ -340,6 +362,7 @@ def configurar(c) -> dict:
     pending = registry_pending(registry)
     if pending.height:
         raise SystemExit(f"registro da saída da bolsa com pendência: {pending.rows()[:5]}")
+    rights = pl.read_csv(files[RIGHTS], infer_schema_length=0) if RIGHTS in files else None
     bars = load_bars(files["series_b3"], pl.read_csv(files["parcelas"], infer_schema=False))
     base_inputs = read_json(source["base"] / "resultado/manifest.json")["inputs"]
     configs, tables, summary = {}, {}, {}
@@ -351,7 +374,7 @@ def configurar(c) -> dict:
             raise SystemExit(f"a formação {run} não lê correções de retorno, ou elas não são mais as que ela leu: {old}")
         if run == "B" and lookup(c, base_inputs, result / PANEL_TABLE) != sha(result / PANEL_TABLE):
             raise SystemExit("a formação B não é a que a base aprovada leu")
-        tables[run] = build(pl.read_parquet(result / FORMATION_FILES["returns"]), load_return_corrections(old), registry, bars, partial=run == "A")
+        tables[run] = build(pl.read_parquet(result / FORMATION_FILES["returns"]), load_return_corrections(old), registry, bars, partial=run == "A", rights=rights)
         new = json.loads(json.dumps(cfg))
         new["inputs"]["return_corrections"] = absolute(c, out / "formacao" / run / CORRECTIONS_FILE)
         new["output"] = absolute(c, out / "formacao" / run / "resultado")
