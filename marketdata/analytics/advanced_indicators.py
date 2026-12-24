@@ -81,7 +81,7 @@ class AdvancedIndicators:
         published=row_keys(self.engine,'rows') if definitions else None
         policy=self.dictionary.get('latest_document_lines') or {}
         governed=bool(definitions) and policy.get('enabled') and name in policy['components']
-        repeated=self.repeated_codes(rule,definitions,end) if governed else set()
+        repeated=self.repeated_codes(rule,definitions,end,(policy.get('related') or {}).get(name)) if governed else set()
         superseded=[];older_codes=set()
         def marked(result):
             if superseded:result.calculation['latest_document_lines']={'version':policy['version'],'superseded_codes':sorted(superseded)}
@@ -142,28 +142,39 @@ class AdvancedIndicators:
         rows=[r for r in self.engine.rows if r['end_date']==end]
         return self.engine.pinned(rows) if self.engine.pins(end) else rows
 
-    def repeated_codes(self,rule,definitions,end):
+    def repeated_codes(self,rule,definitions,end,related=None):
         """The (statement, code) pairs of a component whose line, at ``end``, is already in the latest document under another code.
 
         A component found by its label (no fixed code) sums every code that carries the label. When a later document moves the same line
         to another code, the older code would enter the sum too and the line would count once per code it ever had. The latest document is
         the one that already wins each account, by the engine's own candidate rank. An older line leaves when the latest document has it
-        (same name or same value, in the same group and window: short-term 2.01 and long-term 2.02 lines share names), or when the latest document has a line that the older document did not have: it is the
-        older line, restated. It stays when every line of the latest document has its pair in the older one: the document stopped showing it."""
+        (same name or same value, in the same group and window: short-term 2.01 and long-term 2.02 lines share names), or when the latest document
+        has a line that the older document did not have: it is the older line, restated. It also leaves when both documents' lines have the same
+        sum, so the latest one merged them under one of the names, and when the latest document shows the same value inside the excluded parents
+        (``related`` names a lease there, already counted as debt). It stays when every line of the latest document has its pair in the older one
+        and the sums differ: the document stopped showing it."""
         rows=[r for r in self.rows_at(end) if r['account_name'] in definitions.get((r['statement_type'],r['account_code']),())]
         mode=rule.get('description_normalization')
         label=lambda r:normalized_label(r['account_name'],mode) if mode else r['account_name']
-        pair=lambda a,b:a['account_code'][:4]==b['account_code'][:4] and (label(a)==label(b) or (bool(a['analytic_value']) and a['analytic_value']==b['analytic_value']))
+        group=lambda r:r['account_code'][:4]
+        total=lambda lines,line:sum(r['analytic_value'] or 0 for r in lines if group(r)==group(line))
+        pair=lambda a,b:group(a)==group(b) and (label(a)==label(b) or (bool(a['analytic_value']) and a['analytic_value']==b['analytic_value']))
         repeated=set()
         for statement in sorted({r['statement_type'] for r in rows}):
             own=[r for r in rows if r['statement_type']==statement]
             best=max(self.engine.candidate_rank(r) for r in own)
             latest=[r for r in own if self.engine.candidate_rank(r)==best]
+            documents={r['document_key'] for r in latest}
+            inside=[r for r in self.rows_at(end) if related and r['statement_type']==statement and r['document_key'] in documents and r['account_code'].startswith(tuple(rule.get('exclude_prefixes',())))
+                    and re.search(related,normalized_label(r['account_name'],'nfd_lower_accent_whitespace_v2'))]
             for code in sorted({r['account_code'] for r in own}-{r['account_code'] for r in latest}):
                 old=max((r for r in own if r['account_code']==code),key=lambda r:(self.engine.candidate_rank(r),r['canonical_id']))
                 window=[r for r in latest if r['start_date']==old['start_date']]
                 before=[r for r in own if r['document_key']==old['document_key'] and r['start_date']==old['start_date']]
                 leaves=any(pair(old,r) for r in window) or any(r['analytic_value'] and not any(pair(r,b) for b in before) for r in window)
+                if old['analytic_value']:
+                    leaves=leaves or bool(window) and total(before,old)==total(window,old)
+                    leaves=leaves or any(group(r)==group(old) and r['analytic_value']==old['analytic_value'] for r in inside)
                 if leaves:repeated.add((statement,code))
         return repeated
 

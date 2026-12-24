@@ -393,6 +393,16 @@ def test_a_linha_que_o_documento_mais_recente_nao_traz_so_sai_quando_o_arrendame
     assert leases(old + [gone], on=False, stocks=dictionary)["lease_outside"].value == 180
 
 
+def test_a_parcela_que_o_documento_novo_mostra_dentro_da_divida_nao_conta_tambem_fora():
+    """O documento novo ainda traz a de longo prazo fora; a de curto prazo passou para dentro da dívida, com o mesmo valor (025470)."""
+    old = [line("BPP", "2.01.05.02.05", 7, "Arrendamento", ref=END), line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref=END)]
+    new = line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref="2024-12-31")
+    inside = lambda value, code="2.01.04.03": line("BPP", code, value, "Arrendamento financeiro", ref="2024-12-31")
+    out = leases([*old, new, inside(7)])
+    assert out.value == 90 and out.calculation["latest_document_lines"]["superseded_codes"] == ["2.01.05.02.05"]
+    assert leases([*old, new, inside(8)]).value == leases([*old, new, inside(7, "2.02.01.03")]).value == 97  # outro valor ou outro prazo: fica
+
+
 def test_a_linha_antiga_que_fica_nao_depende_das_outras_contas_do_cache():
     """No documento novo o código antigo já é de outra conta; com ou sem essa conta no cache, vale a linha do documento que a traz (000701)."""
     old = [line("BPP", "2.01.05.02.05", 7, "Arrendamento", ref=END), line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref=END)]
@@ -448,6 +458,7 @@ def test_a_depreciacao_da_dfc_que_mudou_de_codigo_tambem_conta_uma_vez():
     ([("6.01.01.02", 15, "Depreciação")], 31),  # 005770: o documento novo parou de mostrar a exaustão; ela fica
     ([("6.01.01.02", 15, "Depreciação"), ("6.01.01.07", 18, "Amortização")], 33),  # a linha nova sem par é a antiga reapresentada
     ([("6.01.01.02", 15, "Depreciação"), ("6.01.01.07", 16, "Amortização")], 31),  # mesmo valor com outro nome: a mesma linha
+    ([("6.01.01.02", 31, "Depreciação")], 31),  # 016292: o documento novo juntou as duas linhas com o nome de uma delas
 ])
 def test_a_linha_antiga_so_fica_quando_o_documento_novo_nao_a_traz(newer, value):
     read = lambda ref, lines: [row("2023-03-31", "2023-01-01", v, ref=ref, account_code=code, account_name=name) for code, v, name in lines]
