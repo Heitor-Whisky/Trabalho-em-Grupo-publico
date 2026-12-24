@@ -33,7 +33,7 @@ O valor publicado continua guardado. A correção vale desde a entrega do docume
 | Tenda | ITR 09/2026, 162016 | 3.04.05 Outras despesas | 624.602 | 404.632 | antes dos impostos, 451.771 |
 | Ybyrá | ITR 03/2025 v3, 151873 | 3.04.02 Despesas gerais | 290 | −290 | lucro, −291 |
 | Trevisa | comparativo de 2021 na DFP 2022, 124562 | 3.04.05 Outras despesas | 27.574 | 14.388 | lucro, 14.388 |
-| Blau | comparativo de 2024 na DFP 2025 v2, 157378 | 3.04.04 Outras receitas, com saldo de despesa | 245.894 | 213.524 | antes dos impostos, 291.889 |
+| Blau | comparativo de 2024 na DFP 2025 v1 e v2, 155446 e 157378 | 3.04.04 Outras receitas, com saldo de despesa | 245.894 | 213.524 | antes dos impostos, 291.889 |
 | Mahle Metal Leve | comparativo de 9M18 no ITR 09/2019, 89630 | 3.04.03 Perdas de ativos | 235.382 | 225.184 | antes dos impostos, 297.179 |
 
 Na BrasilAgro de 09/2021 a conta é uma dedução da receita, então a receita também muda: de 532.691 para 515.161 no consolidado.
@@ -72,6 +72,7 @@ Outras oito correções do catálogo também têm prova posterior à entrega. S�
 - **As seis sem prova no fluxo de caixa.** Allpark 3T26, Bioma 3T23, Bardella 2T24, Rossi 2T25 e 3T25 (só no trimestre isolado, que o fluxo de caixa não traz) e Viver 2024 (o imposto, que vem depois do lucro com que o fluxo dela começa). Nelas, a soma da parte dos controladores e dos não controladores aponta o mesmo erro. Aceitar essa segunda prova é decisão do pesquisador. Na Rossi 2T25 o erro é espelhado: a equivalência entrou negativa e era positiva. Na Bardella e na Rossi 2T25, o ITR do ano seguinte já traz a conta corrigida. Das seis, só a Viver aparece na base da rodada5, na formação 06/2025: R$ 2,8 milhões num prejuízo de R$ 40,5 milhões.
 - **Kepler Weber, comparativo de 9M25 no ITR 09/2026 (162281).** Tem o mesmo erro (3.04.05 com 23.820, e lucro de 139.372 contra 91.518 no original), mas a correção deixa R$ 214 mil de diferença para o fluxo de caixa, acima da folga de R$ 5 mil. Fica como publicado.
 - **Mahle, o terceiro trimestre isolado de 2018 no mesmo ITR 09/2019.** Traz a conta positiva (1.247), sem fluxo de caixa que a prove. O ITR original está certo.
+- **Versão que não está nos dados abertos.** A busca não a lê. A versão 1 da DFP 2025 da Blau (155446) foi vista nas tabelas da v17, porque a versão 2 tinha o erro.
 - **As versões 1 e 2 do ITR 03/2025 da Ybyrá** (147962 e 148153) não foram lidas.
 - **Erro sem rastro:** se a companhia nunca corrigiu, e o fluxo de caixa começa por um número que também não bate com o dobro de uma linha, a busca não o vê.
 
