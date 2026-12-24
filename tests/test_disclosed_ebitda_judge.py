@@ -250,3 +250,46 @@ def test_restated_view_checks_every_row_read_and_passes_when_nothing_is_read(tmp
     assert older_than_statements(cell, []).value == 105  # nothing read, nothing to mix
     assert older_than_statements(cell, [('2023-04-01', 1), None]).value is None  # one origin not found
     assert older_than_statements(cell, [('2023-05-01', None)]).value is None  # no version: counted as a restatement
+
+
+def unproved(vals, records=(), readings=(7,), judge=JUDGE):
+    """A D&A da DFC vazia porque nenhuma leitura bate com a DVA; ``readings`` são a soma por código e a dos acumulados inteiros."""
+    a = calculator(vals | {'dda_dfc_candidate': None}, records, judge); read = a.component
+    empty = unavailable('line_only_in_another_accumulation_without_proof'); empty.reasons.add('known_DVA_DFC_scope_divergence')
+    a.component = lambda name, end, ttm=False: empty if name == 'dda_dfc_candidate' else read(name, end, ttm)
+    a.unproved_readings['dda_dfc_candidate', '2023-03-31', False] = [Cell(Decimal(str(v)), formula='leitura') for v in readings]
+    a.engine.reconciliation_limit = lambda cells: Decimal('.01')
+    return a
+
+
+@pytest.mark.parametrize('disclosed, readings, value, source', [
+    ('105', (7, 60), 5, 'DVA'),
+    ('107.5', (7, 60), 7, 'DFC'),
+    ('160', (7, 60), 60, 'DFC'),  # o divulgado escolhe também entre as duas leituras da DFC
+    ('105', (7, 5.6), 5, 'DVA'),  # a segunda leitura também cabe, mas a DVA já coube: não fica ambíguo
+    ('107', (7, 6.5), 7, 'DFC'),  # nem troca a soma por código que já coube
+])
+def test_the_disclosed_value_still_judges_an_empty_dfc_that_disagrees_with_the_dva(tmp_path, disclosed, readings, value, source):
+    cell = unproved(values(), [record(tmp_path, disclosed)], readings).result_dda('2023-03-31', False)
+    assert cell.value == value and cell.calculation['primary_source'] == source
+    assert cell.calculation['disclosed_ebitda_judge']['selected'] == source
+
+
+def test_an_empty_dfc_follows_the_same_path_as_the_divergent_value(tmp_path):
+    use = JUDGE | {'no_match': 'use_disclosed'}
+    for disclosed, judge in (('109', use), ('120', JUDGE), ('105', None)):
+        records = [record(tmp_path, disclosed)]
+        old, new = calculator(values(), records, judge).result_dda('2023-03-31', False), unproved(values(), records, judge=judge).result_dda('2023-03-31', False)
+        assert new.value == old.value and new.reasons >= old.reasons
+    assert 'line_only_in_another_accumulation_without_proof' in new.reasons
+
+
+def test_the_separate_right_of_use_explains_an_empty_dfc():
+    from marketdata.analytics.estimated_ebitda import estimate_dda
+    a = unproved(values(dda_rou_candidate=2), readings=(9, 3))
+    cell = a.result_dda('2023-03-31', False)
+    assert cell.value == 5 and cell.calculation['comparability'] == 'DFC_plus_separate_ROU_within_limit'
+    policy = dict(version='t', source_priority=['dda_dva', 'dda_dfc_candidate'])
+    estimated = estimate_dda(a, '2023-03-31', False, unavailable('outra_trava'), policy)
+    assert estimated.value == 5 and estimated.calculation['secondary_source_checks'][0]['comparison'] == 'explained_by_separate_ROU'
+    assert estimate_dda(unproved(values()), '2023-03-31', False, unavailable('outra_trava'), policy).reasons >= {'estimated_DDA_known_DVA_DFC_disagreement'}

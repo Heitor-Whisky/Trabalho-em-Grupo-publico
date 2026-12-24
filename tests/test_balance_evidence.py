@@ -433,7 +433,7 @@ def test_a_chave_da_linha_repetida_da_rodada6_tem_a_marca_da_regra_de_publicacao
     config = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))["f3_motor"]
     path = "versionado/live/regras_release/linha_documento_recente_20261224.json"
     assert key["enabled"] and key == config["chaves_do_dicionario_novo"]["latest_document_lines"] and path in config["regras_release_novas"]
-    assert json.loads((root / path).read_text("utf8"))["marcas"] == [key["version"]]
+    assert json.loads((root / path).read_text("utf8"))["marcas"] == [key["version"], key["lines_only_before"]["dda_dfc_candidate"]["version"]]
 
 
 def depreciation(rows, on=True, end="2023-03-31"):
@@ -483,3 +483,91 @@ def test_o_trimestre_da_linha_juntada_so_no_acumulado_do_ano_tira_as_duas_linhas
     monkeypatch.setattr(KnowledgeQuarters, "check_basis", lambda self, mapping, cells, derived: derived)  # as linhas de prova da base contábil não estão aqui
     out = depreciation(rows, end="2023-12-31")
     assert out.value == 5130 and out.calculation["latest_document_lines"]["superseded_codes"] == ["6.01.01.19"]
+
+
+LOST = {"6.01.01.03": "Depreciação", "6.01.01.19": "Amortização"}
+
+WITNESSED = dict(
+    components={"dda_dfc_candidate": dict(kind="flow", statements=["DFC_MI"], source="s", sum_disjoint=True, names=list(LOST.values()), code=None, prefix="6.01.01."),
+                "dda_dva": dict(kind="flow", statements=["DVA"], source="s", names=["Depreciação, Amortização e Exaustão"], code="7.04.01", prefix=None)},
+    latest_document_lines={**LATEST, "components": ["dda_dfc_candidate"], "lines_only_before": {"dda_dfc_candidate": {"version": "t2", "component": "dda_dva", "tolerance_relative": "0.01"}}})
+
+
+def with_witness(rows, dva, end, monkeypatch, on=True):
+    """A D&A da DFC com a prova da DVA ligada; ``dva`` é a lista de acumulados (fim, valor) ou None."""
+    monkeypatch.setattr(KnowledgeQuarters, "check_basis", lambda self, mapping, cells, derived: derived)
+    rows = [row(stop, f"{stop[:4]}-01-01", value, ref=stop, account_code=code, account_name=LOST[code]) for stop, code, value in rows]
+    for r in rows:
+        r.update(statement_type="DFC_MI", canonical_id=f"{r['document_key']}|{r['account_code']}|{r['end_date']}")
+    proof = [row(stop, f"{stop[:4]}-01-01", value, ref=stop, account_code="7.04.01", account_name="Depreciação, Amortização e Exaustão") for stop, value in dva]
+    for r in proof:
+        r.update(statement_type="DVA", canonical_id=f"{r['document_key']}|DVA|{r['end_date']}")
+    rows += proof
+    documents = docs(rows)
+    engine = KnowledgeQuarters(rows, documents, next(d for d in documents if d["reference_date"] == end))
+    dictionary = WITNESSED if on else {**WITNESSED, "latest_document_lines": {k: v for k, v in WITNESSED["latest_document_lines"].items() if k != "lines_only_before"}}
+    indicators = AdvancedIndicators(engine, dictionary)
+    return lambda ttm=False: indicators.component("dda_dfc_candidate", end, ttm)
+
+
+@pytest.mark.parametrize("nine, year, value, selected", [
+    (300, 400, 100, "whole_accumulations"),  # 023248: o ano juntou as duas linhas; a perdida tem de sair do trimestre
+    (300, 520, 220, "by_code"),  # a companhia só parou de mostrar a linha: a conta por código já é o trimestre
+    (300, 400.5, 100, "whole_accumulations"),  # 0,5% da DVA: vale a mais próxima, no limite de 1%
+    (300, 900, None, None),  # 005770: nenhuma das duas contas bate com a DVA
+])
+def test_a_linha_que_so_existe_no_acumulado_anterior_sai_do_trimestre_com_prova(monkeypatch, nine, year, value, selected):
+    rows = [("2023-09-30", "6.01.01.03", 180), ("2023-09-30", "6.01.01.19", 120), ("2023-12-31", "6.01.01.03", 400)]
+    dva = [("2023-09-30", nine), ("2023-12-31", year)]
+    assert with_witness(rows, dva, "2023-12-31", monkeypatch, on=False)().value == 220
+    out = with_witness(rows, dva, "2023-12-31", monkeypatch)()
+    assert out.value == value and out.calculation["lines_only_before"]["selected"] == selected
+    assert value is not None or out.reasons >= {"line_only_in_another_accumulation_without_proof", "known_DVA_DFC_scope_divergence"}
+    without = with_witness(rows, [], "2023-12-31", monkeypatch)()
+    assert without.value is None and "known_DVA_DFC_scope_divergence" not in without.reasons and without.calculation["lines_only_before"]["proof"] is None
+
+
+def test_os_doze_meses_trazem_a_linha_que_o_ano_anterior_tinha_e_o_acumulado_nao(monkeypatch):
+    """018465, 06/2023: a linha do ano anterior soma, e a do acumulado do ano anterior sai."""
+    rows = [("2022-06-30", "6.01.01.03", 50), ("2022-06-30", "6.01.01.19", 20), ("2022-12-31", "6.01.01.03", 110), ("2022-12-31", "6.01.01.19", 45), ("2023-06-30", "6.01.01.03", 80)]
+    dva = [("2022-06-30", 70), ("2022-12-31", 155), ("2023-06-30", 80)]
+    assert with_witness(rows, dva, "2023-06-30", monkeypatch, on=False)(ttm=True).value == 140
+    out = with_witness(rows, dva, "2023-06-30", monkeypatch)(ttm=True)
+    assert out.value == 165 and out.calculation["lines_only_before"]["selected"] == "whole_accumulations"
+
+
+def test_sem_linha_perdida_a_prova_nao_e_consultada(monkeypatch):
+    rows = [("2023-09-30", "6.01.01.03", 180), ("2023-09-30", "6.01.01.19", 120), ("2023-12-31", "6.01.01.03", 230), ("2023-12-31", "6.01.01.19", 170)]
+    out = with_witness(rows, [], "2023-12-31", monkeypatch)()
+    assert out.value == 100 and "lines_only_before" not in out.calculation
+
+
+def test_a_linha_que_mudou_de_codigo_no_acumulado_anterior_nao_sai_duas_vezes(monkeypatch):
+    """022365, 06/2014: o ITR seguinte traz março em outro código e com valor novo; o trimestre é a diferença dos dois acumulados inteiros."""
+    monkeypatch.setattr(KnowledgeQuarters, "check_basis", lambda self, mapping, cells, derived: derived)
+    line_ = lambda code, ref, end, value: row(end, "2014-01-01", value, ref=ref, account_code=code, account_name="Depreciação") | {"statement_type": "DFC_MI"}
+    rows = [line_("6.01.01.02", "2014-03-31", "2014-03-31", 28961), line_("6.01.01.03", "2015-03-31", "2014-03-31", 30617)]
+    rows += [line_("6.01.01.02", "2014-06-30", "2014-06-30", 58050), line_("6.01.01.02", "2015-06-30", "2014-06-30", 60888)]
+    dva = [row(end, "2014-01-01", value, ref="2015-06-30", account_code="7.04.01", account_name="Depreciação, Amortização e Exaustão") | {"statement_type": "DVA"}
+           for end, value in (("2014-03-31", 30617), ("2014-06-30", 60831))]
+    for r in rows + dva:
+        r["canonical_id"] = f"{r['document_key']}|{r['account_code']}|{r['end_date']}"
+    documents = docs(rows + dva)
+    engine = KnowledgeQuarters(rows + dva, documents, max(documents, key=lambda d: d["reference_date"]))
+    out = AdvancedIndicators(engine, WITNESSED).component("dda_dfc_candidate", "2014-06-30")
+    assert out.value == 30271 and out.calculation["lines_only_before"]["selected"] == "whole_accumulations"
+
+
+def test_as_duas_contas_quase_iguais_dispensam_a_prova(monkeypatch):
+    rows = [("2023-09-30", "6.01.01.03", 180000), ("2023-09-30", "6.01.01.19", 100), ("2023-12-31", "6.01.01.03", 240000)]
+    out = with_witness(rows, [], "2023-12-31", monkeypatch)()
+    assert out.value == 60000 and "lines_only_before" not in out.calculation
+
+
+def test_o_codigo_que_no_acumulado_anterior_e_de_outra_conta_nao_entra_na_conta(monkeypatch):
+    """022357, 06/2019: em março o código antigo da linha era de outra conta; ele não esvazia o trimestre."""
+    monkeypatch.setattr(KnowledgeQuarters, "check_basis", lambda self, mapping, cells, derived: derived)
+    line_ = lambda code, ref, end, value, name="Depreciação": row(end, "2019-01-01", value, ref=ref, account_code=code, account_name=name)
+    rows = [line_("6.01.01.02", ref, "2019-03-31", 22) for ref in ("2019-03-31", "2020-03-31")] + [line_("6.01.01.05", "2019-03-31", "2019-03-31", 9, "Juros")]
+    rows += [line_("6.01.01.05", "2019-06-30", "2019-06-30", 165), line_("6.01.01.02", "2020-06-30", "2019-06-30", 76)]
+    assert depreciation(rows, end="2019-06-30").value == 54

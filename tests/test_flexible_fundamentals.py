@@ -156,6 +156,7 @@ def test_secondary_ytd_conflict_uses_same_accent_normalization():
     from marketdata.analytics.account_labels import ACCENT_MODE
     calc=ResearchIndicators.__new__(ResearchIndicators)
     calc.dictionary={'dda_policy_source':'fixture'}
+    calc.unproved_readings={}
     calc.rules={name:{'code':code,'names':['Depreciação e Amortização'],'statements':[statement],
                     'sign':sign,'description_normalization':ACCENT_MODE}
                 for name,code,statement,sign in [('dda_dva','7.04.01','DVA',-1),
