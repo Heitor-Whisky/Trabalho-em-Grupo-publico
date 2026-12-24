@@ -267,7 +267,8 @@ def rights_corrections(rights, windows, bars):
         value = _held(a, {"ratio": ratio, "price": price, "ex": ex, "seen": date.fromisoformat(text["preco_em"])}, f"papel {text['simbolo_b3']}", x["exit"], key)
         total, eve = value / first["close"] - 1, a.filter(pl.col("date") < ex)["close"][-1]
         if (price <= RIGHTS_TICK and ratio * RIGHTS_TICK / eve > RIGHTS_BAND) or abs(total - x["return_yahoo_adj"]) <= RIGHTS_DIFFERENCE:
-            raise ValueError(f"A regra E10 não corrige esta janela (direito no preço mínimo com banda acima de 1 ponto, ou diferença de até 1 ponto): {key}")
+            raise ValueError(f"A regra E10 não corrige esta janela (direito no preço mínimo com banda acima de 1 ponto, ou diferença de até 1 ponto): {key}, "
+                             f"diferença de {100 * (total - x['return_yahoo_adj']):.4f} ponto e um tique de {100 * ratio * RIGHTS_TICK / eve:.4f}")
         out.append({**base, "correction_type": "documental", "entry_adjusted": first["close"], "exit_adjusted": value, "entry_volume": first["volume"],
                     "exit_volume": last["volume"], "return": total,
                     "evidence": f"{RIGHTS_RULE}: direito ex em {ex}, {ratio:g} ação nova por ação, {text['direito']} a R$ {price:g} em {text['preco_em']}; "

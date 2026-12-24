@@ -57,6 +57,18 @@ def test_b3_tail_equals_the_full_series_and_keeps_the_frozen_level():
     assert spliced.filter(pl.col("date") <= cut).equals(frozen)
 
 
+def test_b3_tail_keeps_the_cash_letter_left_over_before_the_cut_at_a_bonus():
+    # Dividend on 30/06, bonus on 03/07 with the D still on the paper: the bar before, with the same letter, is the last frozen one.
+    q = quotes([10.0, 10.2, 10.1, 10.4, 10.3, 10.6, 10.0, 10.1, 10.2, 5.2], dists=[100] * 6 + [101] * 3 + [102],
+               specs=["ON NM"] * 6 + ["ON ED NM"] * 3 + ["ON EDB NM"])
+    cash, stock = events([("29/06/2026", "0,5")], [("02/07/2026", "DESDOBRAMENTO", "100")])
+    frozen = build(q.filter(pl.col("date") <= DAYS[8]), cash, stock)
+    tail, _ = market.extend_b3_series(frozen, q, cash, stock, DAYS[8], cash_formula="canonical")
+    assert tail["ex_marks"].to_list() == ["DB"] and tail["share_ratio"].to_list() == [2.0] and tail["break_reason"].to_list() == [None]
+    old, _ = market.extend_b3_series(frozen, q, cash, stock, DAYS[8])
+    assert old["break_reason"].to_list() == ["unrecorded_cash_event"]
+
+
 def test_b3_splice_reports_a_revision_of_the_last_frozen_bar():
     q = quotes([10.0, 10.2, 10.1, 10.4, 10.3, 10.6, 10.8])
     cash, stock = events()
