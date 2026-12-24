@@ -205,6 +205,20 @@ def test_a_marca_so_sai_de_janela_corrigida_e_a_linha_nova_pede_o_passo():
     assert camadas.carry_marks(Fake, keys("1", "9"), table)[retornos.MARK].to_list() == ["true", "false"]
 
 
+def test_a_linha_nova_com_capitalizacao_corrigida_pede_o_passo_que_da_a_data_da_prova():
+    old = pl.DataFrame({"company_id": ["1"], "formation_date": ["2021-12-31"], capitalizacao.PROOF: ["true"]})
+    new = pl.DataFrame({"company_id": ["1", "9"], "formation_date": ["2021-12-31"] * 2, capitalizacao.MARK: ["true", "false"]})
+
+    class Fake:
+        raw = {}
+    assert camadas.carry_marks(Fake, new, old)[capitalizacao.PROOF].to_list() == ["true", "false"]
+    new = new.with_columns(pl.lit("true").alias(capitalizacao.MARK))
+    with pytest.raises(SystemExit, match="capitalizacao_nova calcula"):
+        camadas.carry_marks(Fake, new, old)
+    Fake.raw = {"capitalizacao_nova": {}}
+    assert camadas.carry_marks(Fake, new, old)[capitalizacao.PROOF].to_list() == ["true", "false"]
+
+
 def test_a_saida_ja_aplicada_nao_entra_de_novo_e_com_outro_valor_para():
     row = {"company_id": "1", "formation_date": date(2022, 6, 30), "entry": date(2022, 7, 1), "exit": date(2022, 9, 30), "entry_adjusted": 10.0, "exit_adjusted": 20.0,
            "correction_type": "opa_cash_exit", "evidence": "x"}

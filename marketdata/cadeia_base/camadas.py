@@ -281,7 +281,12 @@ def carry_marks(c, marks: pl.DataFrame, old: pl.DataFrame) -> pl.DataFrame:
     """``marks`` com as marcas de passo próprio da base anterior (CARRIED_MARKS), por linha. Elas dependem do retorno da janela, que o painel novo não muda. Uma
     linha que a base anterior não tinha ainda não passou pela regra: só com o passo dos retornos ligado, que a refaz."""
     capital = [n for n in CAPITALIZATION_MARKS if n in old.columns]
-    if capital:  # a linha que a base anterior não tinha leva "false" aqui; com tabela nova, o passo da capitalização refaz a coluna inteira
+    if capital:  # a linha nova sem correção na capitalização leva "false"; a corrigida pede o passo da capitalização, que refaz a coluna inteira com a data da prova
+        corrected = marks.join(old, on=KEY, how="anti")
+        corrected = corrected.filter(pl.col("capitalizacao_viva_corrigida") == "true") if "capitalizacao_viva_corrigida" in marks.columns else corrected
+        if corrected.height and c.raw.get("capitalizacao_nova") is None:
+            raise SystemExit(f"{corrected.height} linhas novas com a capitalização corrigida e sem {capital}, que só o passo capitalizacao_nova calcula: ligue-o "
+                             f"({corrected.select(KEY).head(5).rows()})")
         marks = marks.join(old.select(*KEY, *capital), on=KEY, how="left", maintain_order="left").with_columns(pl.col(capital).fill_null("false"))
     names = [n for n in CARRIED_MARKS if n in old.columns]
     if not names:

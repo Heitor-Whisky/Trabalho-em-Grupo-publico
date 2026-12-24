@@ -125,6 +125,8 @@ def test_o_controle_aprova_e_reprova_o_que_a_tabela_nao_explica(world):
 
 
 def test_a_base_leva_a_marca_da_prova_posterior_e_so_nas_linhas_dela(world):
+    receipt = comum.read_json(world.O / "capitalizacao/formacao.json")["marcas"]
+    assert (receipt["prova_posterior"], receipt["meses_com_prova_posterior_na_tabela"]) == (1, 2)
     marks = pl.read_csv(capitalizacao.folder(world) / "camadas/marcas.csv", infer_schema_length=0)
     assert marks.filter(pl.col(capitalizacao.PROOF) == "true").select(comum.KEY).rows() == [(C, "2022-03-31")]
     s = sides(world)

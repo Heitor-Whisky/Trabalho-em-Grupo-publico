@@ -343,7 +343,8 @@ def conferir_formacao(c) -> dict:
     edges.write_csv(c.O / "capitalizacao/ganharam_e_perderam_valor.csv")
     log = pl.read_csv(ligada(c)["log_marca"], infer_schema_length=0)
     old_marks = pl.read_csv(c.LAYERS / "marcas.csv", infer_schema_length=0)
-    marks = new_marks(old_marks, pl.read_parquet(formation / PANEL_TABLE, columns=[*KEY, "market_value_date"]), log, late_proof(pl.read_parquet(ligada(c)["tabela"])))
+    late = late_proof(pl.read_parquet(ligada(c)["tabela"]))
+    marks = new_marks(old_marks, pl.read_parquet(formation / PANEL_TABLE, columns=[*KEY, "market_value_date"]), log, late)
     (out / "camadas").mkdir(parents=True)
     for name in LAYER_OUTPUTS:
         if name != "marcas.csv":
@@ -363,6 +364,7 @@ def conferir_formacao(c) -> dict:
     write_json(target / "base.json", new)
     receipt |= {"marcas": {"antes": count(old_marks, MARK), "depois": count(marks, MARK), "linhas_do_log": log.height,
                            "prova_posterior": count(marks, PROOF) if PROOF in marks.columns else None,
+                           "meses_com_prova_posterior_na_tabela": None if late is None else late.height,
                            "marcas_antigas_em_linha_com_valor_mudado": {n: count(touched, n) for n in OLD_MARKS if n in touched.columns},
                            "marcas_antigas_com_valor_mudado_fora_do_log": stale.height},
                 "ganharam_e_perderam_valor": edges.height,
