@@ -62,6 +62,11 @@ def test_a_soma_das_partes_so_prova_com_a_conta_confirmada_em_outro_numero(gerad
         gerador.provar_pelas_partes(caso, linhas, tudo | {"3.11": Decimal("-42264000")})
     with pytest.raises(SystemExit, match="o acumulado do ano"):
         gerador.provar_pelas_partes(caso, linhas, tudo | {"3.04.06": Decimal("-6662000")})
+    anual = next(c for c in gerador.ler("casos.csv") if c["documento"] == "146202")
+    dfp = gerador.corrigida([r for r in gerador.janela(linhas, "146202", "True", anual["inicio"], anual["fim"]) if r["statement_type"] == "DRE"], anual["conta"], espelhado=True)[1]
+    assert gerador.provar_pelas_partes(anual, linhas, dfp)[1] == "2025-04-04"  # os quadros são do próprio documento, não da DFP seguinte
+    with pytest.raises(SystemExit, match="os outros quadros"):
+        gerador.provar_pelas_partes(anual, [r for r in linhas if r["account_code"] != "7.08.04"], dfp)
     fluxo = dre[0] | {"statement_type": "DFC_MI", "account_code": "6.01.01.01", "analytic_value": "1000000"}
     with pytest.raises(SystemExit, match="o fluxo de caixa desmente"):
         gerador.provar_pelas_partes(caso, [*linhas, fluxo], tudo)

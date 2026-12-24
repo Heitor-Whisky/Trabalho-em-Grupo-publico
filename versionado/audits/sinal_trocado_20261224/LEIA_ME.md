@@ -49,18 +49,20 @@ Na Mahle acontece o contrário. A companhia dividiu entre os sócios o lucro err
 O fluxo de caixa não serve em dois casos: no trimestre isolado, porque ele só traz o acumulado do ano, e quando a conta trocada é o imposto e ele começa pelo lucro antes dos impostos. Nesses, o documento ainda traz o lucro dividido entre controladores e não controladores. A regra pede três coisas:
 
 1. a soma das partes dá o lucro corrigido;
-2. a própria companhia traz a conta com o sinal certo em outro número: o acumulado do ano menos o do trimestre anterior ou, na demonstração anual, o mesmo período na demonstração seguinte;
+2. outro número da companhia confirma. No trimestre, é a conta no acumulado do ano menos o do trimestre anterior. Na demonstração anual, é o lucro corrigido em outros quadros do mesmo documento: DVA, resultado abrangente e mutações do patrimônio;
 3. o fluxo de caixa da mesma janela, se houver, não desmente a correção.
+
+A data da correção é a do documento mais novo entre os que a prova usa. Uma confirmação que só existisse em documento posterior levaria a data desse documento. Nos dez casos, tudo já estava entregue na data do próprio documento.
 
 A segunda exigência separa o erro da coincidência. Bardella 2T25, Sansuy 2T26 e Fica 2T26 passam na primeira e caem nela. Também pega o erro espelhado, em que a conta entrou negativa e era positiva (Rossi 2T25 e Log-In).
 
-| Companhia | Documento | Conta trocada | Lucro publicado (R$ mil) | Lucro corrigido, igual à soma das partes | A conta em outro número da companhia |
+| Companhia | Documento | Conta trocada | Lucro publicado (R$ mil) | Lucro corrigido, igual à soma das partes | A confirmação |
 | --- | --- | --- | ---: | ---: | --- |
 | Bioma | 3T23, no ITR 09/2023 (132591) e no comparativo do ITR 09/2024 (143311) | 3.08.01 Imposto corrente, 2.066 | −15.005 | −19.137 | −3.863 em nove meses menos −1.797 em seis |
 | Bardella | 2T24, ITR 06/2024, 140927 | 3.04.06 Equivalência patrimonial, 4.118 | −7.072 | −15.308 | −3.983 em seis meses menos 135 em três |
 | Rossi | 2T25, ITR 06/2025, 160968 | 3.04.06 Equivalência patrimonial, −6.662 | −42.264 | −28.940 | 10.820 em seis meses menos 4.158 em três |
 | Rossi | 3T25, no ITR 09/2025 (160969) e no comparativo do ITR 09/2026 (162632) | 3.04.05 Outras despesas, 38.299 | 3.902 | −72.696 | −62.039 em nove meses menos −23.740 em seis |
-| Viver | DFP 2024, 146202 | 3.08.01 Imposto corrente, 1.389 | −40.454 | −43.232 | −1.389 na DFP 2025 |
+| Viver | DFP 2024, 146202 | 3.08.01 Imposto corrente, 1.389 | −40.454 | −43.232 | −43.232 na DVA (7.08.04), no resultado abrangente (4.01) e nas mutações do patrimônio (5.05.01) da própria DFP 2024; a DFP 2025, de 2026, também traz a conta com −1.389 |
 | Log-In | 3T24, no ITR 09/2024 (142684) e no comparativo do ITR 09/2025 (152677) | 3.04.05 Outras receitas e despesas, −150 | −13.335 | −13.035 | 1.582 em nove meses menos 1.432 em seis |
 | Allpark | 3T26, ITR 09/2026, 162005 | 3.08 Imposto, 5.710 | 28.122 | 16.702 | −14.482 em nove meses menos −8.772 em seis |
 
