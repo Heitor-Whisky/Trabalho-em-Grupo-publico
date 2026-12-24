@@ -196,7 +196,8 @@ def ancora_ja_inclui(q_ancora, pares):
     antes do aumento, do mais recente para trás, levados até a referência da âncora, com os eventos na ordem, sem e com o aumento. A 0,5%: igual à soma, sim; igual à de
     antes, só é "não" se a última quantidade diferente, mais o aumento, não dá a âncora (022500: o FRE de 30/05/2014 já trazia a oferta de 24/06/2014, e o anterior a ele,
     256.384.419 + 106.666.667, dá a âncora) e a mudança entre as duas é o próprio aumento, a 0,5%: em aumentos seguidos de tamanho parecido, a mudança anterior mais este
-    aumento também cai a 0,5% da âncora (_r66: 015636, aumentos de 26/04/2016 e 20/04/2017; também 007595, 020060 e 020710). Devolve (True, False ou None quando nenhuma
+    aumento também cai a 0,5% da âncora (_r66: 015636, aumentos de 26/04/2016 e 20/04/2017; também 007595, 020060 e 020710). Igual à soma, só é "sim" se a mudança que a âncora traz é o próprio
+    aumento: a 020060 em 02/2019 já trazia o aumento anterior, de 369.542, que só um FRE posterior prova, e ele passava pelo de 375.225 da ata de 28/02. Devolve (True, False ou None quando nenhuma
     bate ou falta documento, o primeiro par)."""
     it_ = iter(pares)
     p0_ = next(it_, None)
@@ -206,7 +207,8 @@ def ancora_ja_inclui(q_ancora, pares):
     if min(e0_, e1_) > 0.005:
         return None, p0_
     if e1_ < e0_:
-        return True, p0_
+        # a mudança que a âncora traz tem de ser o próprio aumento (0,5%, mais mil ações de documento em milhares)
+        return (True if abs(q_ancora - p0_[1]) <= 0.005 * abs(p0_[1] - p0_[0]) + 1000 else None), p0_
     if abs(p0_[1] / p0_[0] - 1) > 0.01:
         p1_ = next((p_ for p_ in it_ if abs(p_[0] / p0_[0] - 1) > 0.005), None)
         if p1_ is not None and abs(q_ancora / p1_[1] - 1) <= 0.005 and abs((p0_[0] - p1_[0]) / (p0_[1] - p0_[0]) - 1) <= 0.005:
