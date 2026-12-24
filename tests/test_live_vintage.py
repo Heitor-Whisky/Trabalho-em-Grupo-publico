@@ -308,6 +308,39 @@ def test_a_document_that_differs_only_in_a_warning_the_engine_does_not_read_is_d
             vintage.refreshed_controls(old_with(step), {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
 
 
+def with_steps(*extras):
+    """fake_controls with one more step per item of ``extras`` in every history, each one the first step with the item merged into it."""
+    def controls(frame, catalog, basic_config, allowance, live=None):
+        out = fake_controls(frame, catalog, basic_config, allowance, live)
+        steps = [json.loads(x) for x in out["treatment_timeline"]]
+        later = [[s[0] | {"available_date": f"2026-12-0{n}"} | extra for n, extra in enumerate(extras, 1)] for s in steps]
+        return out.with_columns(pl.Series("treatment_timeline", [json.dumps(s + more) for s, more in zip(steps, later)]))
+    return controls
+
+
+def test_a_step_that_only_repeats_the_one_before_does_not_stop_the_proof(monkeypatch):
+    """BrasilAgro, ITR 03/2022 v2 (24/12/2026): the control done again writes a step at the date of the rule in the rows it does not change, and v17 does not."""
+    rule, old = curated("N"), controls_with([])
+    monkeypatch.setattr(ingest, "accounting_controls", with_steps({}))
+    listed = [{"canonical_id": name, "datas": ["2026-12-01"]} for name in ("r1", "r2")]
+    fewer = old.filter(pl.col("canonical_id") != "r2")  # the row the file lacks is touched only by the repeated step
+    for file in (old, fewer):
+        out, receipt = vintage.refreshed_controls(file, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+        assert receipt["162721 v1"]["estado"] == "refeito" and receipt["162721 v1"]["passo_repetido"] == listed and rule_ids(out, "r1") == {"N"}
+        written = out.filter(pl.col("canonical_id") == "r1")["treatment_timeline"][0]
+        assert [step["available_date"] for step in json.loads(written)] == ["2026-11-16", "2026-12-01"]  # the file keeps the history the control wrote
+
+
+@pytest.mark.parametrize("extras", [({"analytic_value": "9"},), ({"control_restrictions": ["x"]},), ({"quality_status": "x"},), ({"analytical_scale": "MIL"},),
+                                    ({"applied_rule_ids": ["R"]},), ({"control_warnings": sorted(vintage.ENGINE_WARNINGS)},), ({"analytic_value": "9"}, {})])
+def test_a_step_that_changes_something_or_goes_back_to_an_older_state_stops_the_proof(monkeypatch, extras):
+    monkeypatch.setattr(ingest, "accounting_controls", with_steps(*extras))
+    rule, old = curated("N"), controls_with([])
+    for file in (old, old.filter(pl.col("canonical_id") != "r2")):
+        with pytest.raises(RuntimeError, match="não devolvem"):
+            vintage.refreshed_controls(file, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+
+
 def test_the_engine_reads_no_other_control_warning():
     """ENGINE_WARNINGS holds every warning the package looks for; a new reader has to enter there. The three files left out write or compare the warnings."""
     writers = {"accounting_controls.py", "ingest.py", "vintage.py"}

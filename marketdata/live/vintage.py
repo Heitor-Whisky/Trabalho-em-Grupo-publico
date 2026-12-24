@@ -259,6 +259,30 @@ def warnings_only(existing: pl.DataFrame, again: pl.DataFrame) -> Optional[list]
     return out
 
 
+def _distinct_steps(text: Optional[str]) -> Optional[str]:
+    """A treatment_timeline without the steps equal, in everything but the date, to the one just before: a step that goes back to an older state stays."""
+    steps = json.loads(text or "[]")
+    kept = [s for i, s in enumerate(steps) if not i or s | {"available_date": None} != steps[i - 1] | {"available_date": None}]
+    return text if len(kept) == len(steps) else json.dumps(kept, ensure_ascii=False)
+
+
+def without_repeated_steps(frame: pl.DataFrame) -> pl.DataFrame:
+    """The controls with _distinct_steps in every history. The control of a document writes a step for all of its rows at the date of each rule, also in the
+    rows the rule does not change: there, the step repeats the one before, and the row reads the same at any cutoff with it or without it. Only for the
+    comparison: the file written keeps the history as the control wrote it."""
+    return frame.with_columns(pl.col("treatment_timeline").map_elements(_distinct_steps, return_dtype=pl.String))
+
+
+def repeated_steps(frame: pl.DataFrame) -> list:
+    """The rows without_repeated_steps shortens, each with the dates it leaves out."""
+    out = []
+    for name, full, short in zip(frame["canonical_id"], frame["treatment_timeline"], without_repeated_steps(frame)["treatment_timeline"]):
+        if full != short:
+            kept = [step["available_date"] for step in json.loads(short)]
+            out.append({"canonical_id": name, "datas": [step["available_date"] for step in json.loads(full) if step["available_date"] not in kept]})
+    return out
+
+
 def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list, ledger: Optional[list], basic_config: dict, allowance: dict,
                        before_live: Optional[dict] = None, way_out: str = VINTAGE_WAY_OUT, source: str = "a safra",
                        before_catalog: Optional[dict] = None) -> tuple:
@@ -271,8 +295,9 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
     of the vintage prove to be those the file was written from, and only the rules or the policy change. The file of a run keeps the rows a control touched
     and the accounts of the equations; that of v17 keeps the sum of the rules since v12 (kept_controls), so the new rows are those the file had, done again,
     plus those a control now touches. A document whose rows differ only in a warning the engine does not read (warnings_only) is done again too, and its
-    receipt lists each one in so_aviso_diferente (pesquisador, cartão de 23/12/2026). A document already up to date stays. A document missing from the vintage, or one that does not give its rows back,
-    stops the preparation. Returns the new frame and the receipt."""
+    receipt lists each one in so_aviso_diferente (pesquisador, cartão de 23/12/2026). The proof reads the histories without the steps that repeat the one
+    before (without_repeated_steps): v17 wrote some documents without them (115809 v2, BrasilAgro, in 24/12/2026), and the receipt lists each of those
+    rows, with the dates left out, in passo_repetido. A document already up to date stays. A document missing from the vintage, or one that does not give its rows back, stops the preparation. Returns the new frame and the receipt."""
     v17 = [r for r in catalog["rules"] if r["rule_id"] not in {x["rule_id"] for x in rules}]
     v17_ids = {r["rule_id"] for r in v17}
     v17_before = v17 if before_catalog is None else [r for r in before_catalog["rules"] if r["rule_id"] in v17_ids]
@@ -309,13 +334,21 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
             earlier = ledger
         before = ingest.accounting_controls(frame, catalog | {"rules": v17_before + earlier}, basic_config, allowance, live=before_live)
         again = shaped(before.filter(inside))
-        notices = [] if again.equals(existing) else warnings_only(existing, again)
-        if notices is None or before.filter(touched() & ~inside).height:
+        outside, notices, repeated = before.filter(touched() & ~inside), [], []
+        if not again.equals(existing) or outside.height:
+            full = pl.concat([again, shaped(outside)])
+            existing, again, outside = (without_repeated_steps(f) for f in (existing, again, outside))
+            outside = outside.filter(touched())
+            repeated = repeated_steps(full)
+            notices = [] if again.equals(existing) else warnings_only(existing, again)
+        if notices is None or outside.height:
             problems.append(f"{name}: as linhas lidas ({source}) não devolvem os controles da rodada anterior")
             continue
         replaced[key] = (ids, new)
         receipt[name] = {"estado": "refeito", "linhas": {"antes": existing.height, "depois": new.height},
                          "regras": sorted(r["rule_id"] for r in rules if rule_document(r) == key)} | ({"so_aviso_diferente": notices} if notices else {})
+        if repeated:
+            receipt[name]["passo_repetido"] = repeated
     if problems:
         raise RuntimeError(way_out + "; ".join(problems))
     if not replaced:
