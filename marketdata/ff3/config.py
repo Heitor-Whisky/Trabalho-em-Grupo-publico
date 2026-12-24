@@ -110,7 +110,9 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           # e02 (002437 10/2026): os dados abertos só guardam a última versão do FRE de cada ano; a divisão das classes de PN vem também das versões do RAD
           "CLASSES_DAS_VERSOES_DO_RAD": bool,
           # e02 (004782): a divisão das classes sai de um quadro só do FRE (integralizado, emitido ou subscrito), sem o capital autorizado
-          "CLASSES_DO_CAPITAL_EMITIDO": bool}
+          "CLASSES_DO_CAPITAL_EMITIDO": bool,
+          # e02 (024112, 02 a 04/2026): o documento anterior já é o último até a autorização do quadro 17.1; o penúltimo não serve de segundo comparador na regra D42
+          "D42_UM_SO_ATE_O_QUADRO": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 # arquivos curados e versionados no checkout (caminho relativo a ele): são insumo declarado, porque a configuração os cita e o git guarda os bytes

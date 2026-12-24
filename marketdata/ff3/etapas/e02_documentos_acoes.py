@@ -1900,7 +1900,10 @@ def alinhar_base(emit, ev):
                     # v2.19 (DECLARACOES_V2_19.md, D42): comparadores = o documento anterior E o último com referência até a autorização do 17.1 (o número do quadro é o da
                     # autorização; mudança de capital entre a autorização e o documento anterior — 008087: cancelamento de tesouraria no 1T14 — não pode esconder a defasagem)
                     melhor = None
-                    for y in [ant_[-1]] + [y_ for y_ in reversed(ant_) if y_["data_ref"] <= au_ and y_ is not ant_[-1]][:1]:
+                    # marketdata (chave D42_UM_SO_ATE_O_QUADRO): se o anterior já é o último até a autorização, não há segundo comparador; o penúltimo pode ter por acaso o número
+                    # do quadro (024112: 55,08 tri na ata de 12/01/2026, 693,98 tri no FRE de 26/01 e 54,73 tri no de 27/02, já grupado 75:1)
+                    so_ = _cm_b2.D42_UM_SO_ATE_O_QUADRO and ant_[-1]["data_ref"] <= au_
+                    for y in [ant_[-1]] + ([] if so_ else [y_ for y_ in reversed(ant_) if y_["data_ref"] <= au_ and y_ is not ant_[-1]][:1]):
                         yref = y.get("_ref_ef_v215") or y["data_ref"]
                         y_q = y["emitidas"] / (y.get("_fator_v215") or 1.0)
                         c_y = cum_em(chave, yref)

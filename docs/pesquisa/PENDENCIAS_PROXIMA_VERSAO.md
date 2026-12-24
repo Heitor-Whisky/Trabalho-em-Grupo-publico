@@ -10,7 +10,7 @@ As melhorias pausadas em 12/12/2026 foram retomadas pelo [plano de implementaç�
 
 | Item | Trava a Base 4.0? | Quem e onde |
 | --- | --- | --- |
-| **FF3 2.25 definitiva.** Faltam a leitura das 16 linhas com quantidade antiga e a tesouraria contraditória | Sim | Computador; [quantidade](pendencias/ff3_2_25_quantidade.md) e [alertas](pendencias/ff3_2_25_alertas.md) |
+| **FF3 2.25 definitiva.** Faltam a tesouraria contraditória e a prova, na rodada, das 11 linhas corrigidas pelas atas | Sim | Computador; [quantidade](pendencias/ff3_2_25_quantidade.md) e [alertas](pendencias/ff3_2_25_alertas.md) |
 | **O `antes` do registro do erro provado** sobre a saída definitiva da 2.25 (as 17 linhas da GOL, as 40 com documento, 021148, 014320 e 023485) | Sim, logo depois da 2.25 | Computador e nuvem; [capitalização](pendencias/capitalizacao_no_pacote.md) |
 | **Séries da B3 refeitas** com os 357 eventos documentados e as parcelas iguais | Sim | Computador; [retornos](pendencias/estresse_retornos_cadastro.md) |
 | **Contagens que só a rodada dá:** obra de concessão, marcas novas de zero, janelas sem segunda fonte, memória da etapa `camadas` | São controles da fase F | Computador; [contas e versões](pendencias/contas_e_versoes.md) e [rodada](pendencias/rodada_e_publicacao.md) |
@@ -36,5 +36,7 @@ As melhorias pausadas em 12/12/2026 foram retomadas pelo [plano de implementaç�
 | [estresse_retornos_cadastro.md](pendencias/estresse_retornos_cadastro.md) | Deslistagem, arrendamento, Yahoo contra B3, dia-ex (B1 a B4) e menores da segunda bateria | 0q |
 | [rodada_e_publicacao.md](pendencias/rodada_e_publicacao.md) | Rodada5 e a publicação por regra; curadoria e ordem do preparo; cadeia e curadoria que continuam | 0r, 0n, 2, 3 |
 | [v17_errata_e_antigos.md](pendencias/v17_errata_e_antigos.md) | Revisão do Bloco 6, Bloco 8, errata da v17, limitações da v17 e itens antigos | 0j, 0k, 0l, 0i, 4 |
+
+A errata da v17 valor a valor, reunida de todos os temas e auditorias, está em [ERRATA_V17.md](ERRATA_V17.md).
 
 O que foi feito até a v17 está em [PENDENCIAS_FEITAS_ATE_V17.md](PENDENCIAS_FEITAS_ATE_V17.md). O registro do que foi feito depois fica nos commits e nos LEIA_ME; um item resolvido sai do arquivo do tema.
