@@ -56,7 +56,7 @@ São poucas. Pelo roteiro, refazem-se: é aplicar a elas a fórmula que o pesqui
 
 ## As séries refeitas com os eventos do PR 174
 
-O PR 174 pôs em `eventos_documentados.csv` 273 desdobramentos, grupamentos e bonificações que a B3 não devolve mais. As séries foram refeitas no mesmo dia, com os mesmos 639 símbolos e 1.224.862 pregões; `com_273_eventos/manifest.json` traz os sha256. **São estas as que valem até a safra da rodada.**
+O PR 174 pôs em `eventos_documentados.csv` 273 desdobramentos, grupamentos e bonificações que a B3 não devolve mais. As séries foram refeitas no mesmo dia, com os mesmos 639 símbolos e 1.224.862 pregões; `com_273_eventos/manifest.json` traz os sha256. Depois delas vieram as da seção seguinte.
 
 | Item | Antes | Agora |
 |---|---|---|
@@ -68,6 +68,15 @@ O PR 174 pôs em `eventos_documentados.csv` 273 desdobramentos, grupamentos e bo
 | Saídas da bolsa que passam em `medir_saida.py` | 60 de 60 | 60 de 60, com o mesmo retorno |
 
 As seis correções novas estão em `com_273_eventos/correcoes_novas.csv`: CMIG3 2012-03 (de 4,8% para 6,7%), OIBR3 2012-06 (1,7% para 8,6%) e 2012-12 (−18,3% para −16,4%), TEKA4 2015-12 (−50,9% para −46,0%), ROMI3 2020-09 e TRIS3 2025-09, estas duas abaixo de 0,3 ponto. Nenhuma correção que já existia muda.
+
+## As séries refeitas com os proventos da Fras-le (PR 181)
+
+Em 24/12/2026 o PR 181 pôs em `eventos_documentados.csv` 30 proventos da Fras-le lidos nos balanços. As séries foram refeitas com eles, com os mesmos símbolos e pregões; `com_proventos_fras_le/manifest.json` traz os sha256. **São estas as que valem até a safra da rodada.**
+
+- **Só a FRAS3 e a FRAS4 mudam.** Comparadas linha a linha com as anteriores, as outras 637 séries são iguais.
+- **As paradas por dinheiro sem registro caem de 143 para 117.** As da Fras-le caem de 41 para 15, e as 15 esperam documento.
+- **Os 30 proventos caem em 27 dias**, porque entre a data do primeiro, 09/12/2010, e 07/12/2011 a FRAS3 não teve negócio: quatro proventos entram juntos no pregão de 07/12/2011.
+- **Janelas do Yahoo sem comparação com a B3: de 225 para 214** (`com_proventos_fras_le/janelas_sem_comparacao.csv`), 130 delas com divergência maior que 1 ponto. As 531 correções de `retornos_novos` seguem em 531, pela regra de hoje.
 
 ## O que falta
 
