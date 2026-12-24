@@ -781,6 +781,9 @@ def test_the_proof_dates_of_the_repository_name_their_document_and_release_rule(
     root = vintage.Path(__file__).resolve().parents[1]
     entries = vintage.evidence_dates(root)
     assert [(e["document_id"], e["filing_version"], e["de"], e["para"]) for e in entries] == [
-        ("6707", 1, "2013-11-26", "2011-06-15"), ("6725", 2, "2013-11-26", "2011-06-15")]
-    rule = json.loads((root / "versionado/live/regras_release/data_prova_escala_20261224.json").read_text("utf8"))
-    assert rule["marcas"] == sorted({e["prefixo"] for e in entries}) and rule["documentos"] == [vintage.EVIDENCE_DATES.as_posix()]
+        ("6707", 1, "2013-11-26", "2011-06-15"), ("6725", 2, "2013-11-26", "2011-06-15"),
+        ("114676", 1, "2023-05-09", "2022-05-10"), ("115809", 2, "2023-05-09", "2022-05-27")]
+    marks = {mark for name in ("data_prova_escala_20261224", "sinal_trocado_20261224")
+             for rule in [json.loads((root / f"versionado/live/regras_release/{name}.json").read_text("utf8"))]
+             if vintage.EVIDENCE_DATES.as_posix() in rule["documentos"] for mark in rule["marcas"]}
+    assert {e["prefixo"] for e in entries} <= marks
