@@ -90,7 +90,7 @@ As decisões que valem na v17, por tema, com o motivo. "Pesquisador" indica deci
 | Documento antigo cujos controles refeitos só diferem da v17 num aviso que o motor não lê é refeito, e o recibo lista o caso; qualquer outra diferença para o preparo | [prova_b1_nuvem_20261223](../../versionado/audits/prova_b1_nuvem_20261223/LEIA_ME.md); pesquisador, 23/12/2026 |
 | Correção provada fica no mês, mesmo com documento entregue depois; a base marca a linha em `capitalizacao_prova_posterior` | A quantidade é um fato do mês, mas quem investia então não a conhecia; [auditoria e lucro](../pesquisa/pendencias/auditoria_e_lucro_20261208.md); pesquisador, 13/12/2026 |
 | Aumento de capital conta desde a homologação entregue, e desde a entrega das ações novas quando o preço do mês é anterior a ela | Preço e quantidade na mesma base; [quantidade](../pesquisa/pendencias/quantidade_de_acoes.md); pesquisador, 08 e 13/12/2026 |
-| Demais regras de dezembro de 2026 (DRE, companhia-veículo, versão 1, comparativo zerado, dívida, liquidez da classe, tesouraria) | Uma lista de decisões por tema em [pendencias](../pesquisa/PENDENCIAS_PROXIMA_VERSAO.md#temas) |
+| Demais regras de dezembro de 2026 (DRE, companhia-veículo, versão 1, comparativo zerado, dívida, liquidez da classe, tesouraria) | Resumo em [REGRAS da Base 4.0](../pesquisa/base_4_0/REGRAS.md); o detalhe por tema em [pendencias](../pesquisa/PENDENCIAS_PROXIMA_VERSAO.md#temas) |
 | Financeiras fora; atualização sob demanda; acesso por Python, interface, Excel e sessões do Claude | Pesquisador |
 
 ## O que foi tentado e não ficou
