@@ -1,0 +1,33 @@
+ticker,formation_date,data_do_fator,fator_yahoo,evento_no_indice_do_ipe,data_do_documento,protocolo_ipe,dia_ex_na_b3
+RCSL4,2012-12-31,2013-03-01,0.833333,não achada,,,
+MOVI3,2019-06-30,2019-07-15,0.989366,oferta pública de ações,2019-07-13,700391,
+LPSB3,2019-09-30,2019-10-18,0.992855,oferta pública de ações,2019-10-16,716428,
+BEEF3,2019-12-31,2020-01-15,0.983295,oferta pública de ações,2020-01-15,730764,
+LREN3,2021-03-31,2021-04-16,0.992089,oferta pública de ações,2021-04-19,854916,
+ECOR3,2021-03-31,2021-06-11,0.987681,oferta pública de ações,2021-06-10,875721,
+FRAS3,2021-12-31,2022-03-29,0.975625,oferta pública de ações,2022-03-30,960981,
+RECV3,2022-03-31,2022-06-06,0.9785,oferta pública de ações,2022-06-04,987988,
+CVCB3,2022-03-31,2022-06-14,0.989358,oferta pública de ações,2022-06-14,990605,
+CVCB3,2023-03-31,2023-06-14,0.920957,oferta pública de ações,2023-06-15,1113621,
+DIRR3,2023-03-31,2023-06-21,0.995879,oferta pública de ações,2023-06-22,1115637,
+VAMO3,2023-03-31,2023-06-21,0.990512,oferta pública de ações,2023-06-21,1115321,
+TEND3,2023-06-30,2023-08-24,0.979078,oferta pública de ações,2023-08-24,1137116,
+BHIA3,2023-06-30,2023-09-04,0.874924,oferta pública de ações,2023-09-05,1140010,
+AMBP3,2023-09-30,2023-10-20,0.899678,oferta pública de ações,2023-10-20,1153132,
+LEVE3,2023-09-30,2023-10-23,0.985102,oferta pública de ações,2023-10-24,1153683,
+IFCM3,2023-09-30,2023-12-06,0.983558,oferta pública de ações,2023-12-07,1170249,
+ENGI3,2023-12-31,2024-01-19,0.961784,oferta pública de ações,2024-01-20,1184869,
+SOJA3,2024-03-31,2024-04-10,0.995378,oferta pública de ações,2024-04-10,1220865,
+OIBR3,2024-06-30,2024-08-21,1.009288,aumento de capital com direito de preferência,2024-08-26,1275803,2024-08-30
+BEEF3,2025-03-31,2025-04-23,1.129419,aumento de capital com direito de preferência,2025-04-29,1367322,2025-04-30
+CASH3,2025-03-31,2025-06-04,0.98566,oferta pública de ações,2025-05-30,1384823,
+PRNR3,2025-03-31,2025-06-30,1.004937,aumento de capital com direito de preferência,2025-07-02,1396808,2025-07-08
+RAPT3,2025-06-30,2025-07-14,1.004965,aumento de capital com direito de preferência,2025-07-15,1401202,2025-07-21
+ONCO3,2025-06-30,2025-09-30,1.03907,aumento de capital com direito de preferência,2025-10-08,1430771,2025-10-09
+SMFT3,2025-09-30,2025-12-01,1.00629,aumento de capital com direito de preferência,2025-12-01,1451420,2025-12-08
+REDE3,2025-09-30,2025-12-15,1.031799,aumento de capital com direito de preferência,2025-12-19,1459701,2025-12-22
+MOVI3,2025-12-31,2026-03-02,1.016598,aumento de capital com direito de preferência,2026-03-06,1486995,2026-03-11
+VAMO3,2025-12-31,2026-03-02,1.004184,aumento de capital com direito de preferência,2026-03-05,1486398,2026-03-11
+SIMH3,2025-12-31,2026-03-02,1.019465,aumento de capital com direito de preferência,2026-03-05,1486414,2026-03-11
+EALT4,2026-03-31,2026-04-22,1.006186,aumento de capital com direito de preferência,2026-04-29,1511390,2026-04-30
+MOVI3,2026-06-30,2026-07-27,1.007796,aumento de capital com direito de preferência,2026-07-30,1550016,2026-08-05
