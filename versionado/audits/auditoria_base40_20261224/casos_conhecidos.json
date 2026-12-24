@@ -1,0 +1,271 @@
+{
+ "descricao": "Casos de borda da F6 com o valor que o documento dá. Um caso que reprova se lê antes de concluir que o defeito é do código.",
+ "casos": [
+  {
+   "caso": "versão 1 até a reapresentação",
+   "tabela": "base",
+   "company_id": "BR_CVM_004146",
+   "data": "2015-06-30",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2015-03-31",
+   "fonte": "defeito A2: a versão 1 deste balanço foi entregue até a formação (índice da CVM), e a rodada5 usava o anterior; a decisão de 08/12/2026 manda valer a versão 1"
+  },
+  {
+   "caso": "versão 1 até a reapresentação",
+   "tabela": "base",
+   "company_id": "BR_CVM_004170",
+   "data": "2019-09-30",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2019-06-30",
+   "fonte": "defeito A2: a versão 1 deste balanço foi entregue até a formação (índice da CVM), e a rodada5 usava o anterior; a decisão de 08/12/2026 manda valer a versão 1"
+  },
+  {
+   "caso": "versão 1 até a reapresentação",
+   "tabela": "base",
+   "company_id": "BR_CVM_004820",
+   "data": "2024-03-31",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2023-12-31",
+   "fonte": "defeito A2: a versão 1 deste balanço foi entregue até a formação (índice da CVM), e a rodada5 usava o anterior; a decisão de 08/12/2026 manda valer a versão 1"
+  },
+  {
+   "caso": "versão 1 até a reapresentação",
+   "tabela": "base",
+   "company_id": "BR_CVM_005410",
+   "data": "2018-06-30",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2018-03-31",
+   "fonte": "defeito A2: a versão 1 deste balanço foi entregue até a formação (índice da CVM), e a rodada5 usava o anterior; a decisão de 08/12/2026 manda valer a versão 1"
+  },
+  {
+   "caso": "versão 1 até a reapresentação",
+   "tabela": "base",
+   "company_id": "BR_CVM_007544",
+   "data": "2020-06-30",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2020-03-31",
+   "fonte": "defeito A2: a versão 1 deste balanço foi entregue até a formação (índice da CVM), e a rodada5 usava o anterior; a decisão de 08/12/2026 manda valer a versão 1"
+  },
+  {
+   "caso": "versão 1 até a reapresentação",
+   "tabela": "base",
+   "company_id": "BR_CVM_012572",
+   "data": "2013-03-31",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2012-12-31",
+   "fonte": "defeito A2: a versão 1 deste balanço foi entregue até a formação (índice da CVM), e a rodada5 usava o anterior; a decisão de 08/12/2026 manda valer a versão 1"
+  },
+  {
+   "caso": "versão 1 até a reapresentação",
+   "tabela": "base",
+   "company_id": "BR_CVM_014311",
+   "data": "2019-06-30",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2019-03-31",
+   "fonte": "defeito A2: a versão 1 deste balanço foi entregue até a formação (índice da CVM), e a rodada5 usava o anterior; a decisão de 08/12/2026 manda valer a versão 1"
+  },
+  {
+   "caso": "versão 1 até a reapresentação",
+   "tabela": "base",
+   "company_id": "BR_CVM_019658",
+   "data": "2020-03-31",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2019-12-31",
+   "fonte": "defeito A2: a versão 1 deste balanço foi entregue até a formação (índice da CVM), e a rodada5 usava o anterior; a decisão de 08/12/2026 manda valer a versão 1"
+  },
+  {
+   "caso": "versão 1 até a reapresentação",
+   "tabela": "base",
+   "company_id": "BR_CVM_023426",
+   "data": "2020-09-30",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2020-06-30",
+   "fonte": "defeito A2: a versão 1 deste balanço foi entregue até a formação (índice da CVM), e a rodada5 usava o anterior; a decisão de 08/12/2026 manda valer a versão 1"
+  },
+  {
+   "caso": "versão 1 até a reapresentação",
+   "tabela": "base",
+   "company_id": "BR_CVM_025135",
+   "data": "2021-06-30",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2021-03-31",
+   "fonte": "defeito A2: a versão 1 deste balanço foi entregue até a formação (índice da CVM), e a rodada5 usava o anterior; a decisão de 08/12/2026 manda valer a versão 1"
+  },
+  {
+   "caso": "versão 1 até a reapresentação",
+   "tabela": "base",
+   "company_id": "BR_CVM_025461",
+   "data": "2025-06-30",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2025-03-31",
+   "fonte": "defeito A2: a versão 1 deste balanço foi entregue até a formação (índice da CVM), e a rodada5 usava o anterior; a decisão de 08/12/2026 manda valer a versão 1"
+  },
+  {
+   "caso": "versão 1 até a reapresentação",
+   "tabela": "base",
+   "company_id": "BR_CVM_025461",
+   "data": "2026-06-30",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2026-03-31",
+   "fonte": "defeito A2: a versão 1 deste balanço foi entregue até a formação (índice da CVM), e a rodada5 usava o anterior; a decisão de 08/12/2026 manda valer a versão 1"
+  },
+  {
+   "caso": "Smart Fit, versão fora",
+   "tabela": "base",
+   "company_id": "BR_CVM_024260",
+   "data": "2023-03-31",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2022-09-30",
+   "fonte": "versoes_fora.json: a DFP 2022 v1 (124210) tem erro provado e a v2 (127471) só chegou depois da formação"
+  },
+  {
+   "caso": "Celesc 3T21 fora da PIT",
+   "tabela": "base",
+   "company_id": "BR_CVM_002461",
+   "data": "2021-12-31",
+   "coluna": "reference_date",
+   "teste": "igual",
+   "valor": "2021-06-30",
+   "fonte": "a versão 1 do 3T21 fica fora da visão da época (revisão do PR 89)"
+  },
+  {
+   "caso": "020540, próprio período no lugar do zero",
+   "tabela": "reapresentado",
+   "company_id": "BR_CVM_020540",
+   "data": "2010-12-31",
+   "coluna": "equity_total",
+   "teste": "igual",
+   "valor": 882611000.0,
+   "fonte": "DFP 2010 da 020540 (dados abertos, v1, consolidado): PL 882.611 mil e ativo 1.496.106 mil; o comparativo da DFP 2011 vem zerado (cartão de 14/12/2026, \"O valor do próprio período\")"
+  },
+  {
+   "caso": "020540, próprio período no lugar do zero",
+   "tabela": "reapresentado",
+   "company_id": "BR_CVM_020540",
+   "data": "2010-12-31",
+   "coluna": "assets",
+   "teste": "igual",
+   "valor": 1496106000.0,
+   "fonte": "DFP 2010 da 020540 (dados abertos, v1, consolidado): PL 882.611 mil e ativo 1.496.106 mil; o comparativo da DFP 2011 vem zerado (cartão de 14/12/2026, \"O valor do próprio período\")"
+  },
+  {
+   "caso": "020540, próprio período no lugar do zero",
+   "tabela": "painel",
+   "company_id": "BR_CVM_020540",
+   "data": "2011-12-31",
+   "coluna": "equity_total_prior_year_at_current_cutoff",
+   "teste": "igual",
+   "valor": 882611000.0,
+   "fonte": "DFP 2010 da 020540 (dados abertos, v1, consolidado): PL 882.611 mil e ativo 1.496.106 mil; o comparativo da DFP 2011 vem zerado (cartão de 14/12/2026, \"O valor do próprio período\")"
+  },
+  {
+   "caso": "020540, próprio período no lugar do zero",
+   "tabela": "painel",
+   "company_id": "BR_CVM_020540",
+   "data": "2011-12-31",
+   "coluna": "assets_prior_year_at_current_cutoff",
+   "teste": "igual",
+   "valor": 1496106000.0,
+   "fonte": "DFP 2010 da 020540 (dados abertos, v1, consolidado): PL 882.611 mil e ativo 1.496.106 mil; o comparativo da DFP 2011 vem zerado (cartão de 14/12/2026, \"O valor do próprio período\")"
+  },
+  {
+   "caso": "003174, comparativo copiado",
+   "tabela": "painel",
+   "company_id": "BR_CVM_003174",
+   "data": "2011-12-31",
+   "coluna": "equity_total_prior_year_at_current_cutoff",
+   "teste": "diferente_de",
+   "valor": 85263000.0,
+   "fonte": "os ITRs de 2011 repetem o consolidado de 31/03/2011 (PL 85.263 mil, ativo 249.762 mil) como se fosse o de 31/12/2010 (PL individual de -72.562 mil); cartões de 14/12/2026, \"Recusar a cópia (NA)\" e \"Totais de 1º e 2º nível iguais\"",
+   "aceita_vazio": true
+  },
+  {
+   "caso": "003174, comparativo copiado",
+   "tabela": "painel",
+   "company_id": "BR_CVM_003174",
+   "data": "2011-12-31",
+   "coluna": "assets_prior_year_at_current_cutoff",
+   "teste": "diferente_de",
+   "valor": 249762000.0,
+   "fonte": "os ITRs de 2011 repetem o consolidado de 31/03/2011 (PL 85.263 mil, ativo 249.762 mil) como se fosse o de 31/12/2010 (PL individual de -72.562 mil); cartões de 14/12/2026, \"Recusar a cópia (NA)\" e \"Totais de 1º e 2º nível iguais\"",
+   "aceita_vazio": true
+  },
+  {
+   "caso": "GOL 2025, ON a 1/35 da PN com a emissão de 06/06/2025",
+   "tabela": "base",
+   "company_id": "BR_CVM_019569",
+   "data": "2025-09-30",
+   "coluna": "market_value",
+   "teste": "faixa",
+   "valor": [
+    6000000000.0,
+    8000000000.0
+   ],
+   "fonte": "RCA de 06/06/2025, ITR 2T25 e estatuto (IPE 460568 e 1385204): R$ 6,1 a 7,9 bi de 07 a 10/2025; a rodada5 dava R$ 2,4 mi"
+  },
+  {
+   "caso": "GOL 2025-06, quantidade de antes da entrega",
+   "tabela": "base",
+   "company_id": "BR_CVM_019569",
+   "data": "2025-06-30",
+   "coluna": "market_value",
+   "teste": "igual",
+   "valor": 59698470.0,
+   "fonte": "2.863.682.500 ON a 1/35 mais 338.592.226 PN (ITR 1T25), vezes o fechamento de 30/06/2025: a emissão de 06/06/2025 só conta desde a entrega (cartão de 13/12/2026, \"Contar desde a entrega\"; preferência até 14/07/2025). Os R$ 455 mi de quantidade_de_acoes.md punham a ON ao preço cheio, de antes do cartão \"Fração do estatuto\"",
+   "folga": 0.01
+  },
+  {
+   "caso": "Celgpar em liquidação",
+   "tabela": "painel",
+   "company_id": "BR_CVM_021393",
+   "data": "2026-03-31",
+   "coluna": "assets",
+   "teste": "vazio",
+   "valor": null,
+   "fonte": "o ITR traz o quadro padrão zerado; as peças de liquidação estão nas notas, e zero não é valor"
+  },
+  {
+   "caso": "Celgpar em liquidação",
+   "tabela": "painel",
+   "company_id": "BR_CVM_021393",
+   "data": "2026-06-30",
+   "coluna": "assets",
+   "teste": "vazio",
+   "valor": null,
+   "fonte": "o ITR traz o quadro padrão zerado; as peças de liquidação estão nas notas, e zero não é valor"
+  },
+  {
+   "caso": "Celgpar em liquidação",
+   "tabela": "painel",
+   "company_id": "BR_CVM_021393",
+   "data": "2026-09-30",
+   "coluna": "assets",
+   "teste": "vazio",
+   "valor": null,
+   "fonte": "o ITR traz o quadro padrão zerado; as peças de liquidação estão nas notas, e zero não é valor"
+  },
+  {
+   "caso": "025704 1T20",
+   "tabela": "painel",
+   "company_id": "BR_CVM_025704",
+   "data": "2020-03-31",
+   "coluna": "revenue_quarter",
+   "teste": "igual",
+   "valor": 1213000.0,
+   "fonte": "ITR 1T20 (97786) e o comparativo do ITR 1T21: 1.213 mil; a rodada5 dava -1.213 mil"
+  }
+ ]
+}

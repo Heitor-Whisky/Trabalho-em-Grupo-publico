@@ -1,0 +1,132 @@
+company_id,signal_date,ticker,reference_date,entry_date,exit_date,return_source,entrada_esperada,saida_esperada
+BR_CVM_000701,2024-12-31,BIED3,2024-09-30,2025-01-02,2025-03-28,Yahoo Adjusted Close; cash distributions not added again,2025-01-02,2025-03-31
+BR_CVM_001520,2021-09-30,BDLL4,2021-06-30,2021-10-01,2021-12-28,Yahoo Adjusted Close; cash distributions not added again,2021-10-01,2022-01-03
+BR_CVM_001686,2012-06-30,PMET6,2012-03-31,2012-07-02,2012-09-27,B3 COTAHIST close with B3 cash and share events (total return),2012-07-02,2012-10-01
+BR_CVM_002577,2014-12-31,CESP3,2014-09-30,2015-01-06,2015-03-31,B3 COTAHIST close with B3 cash and share events (total return),2015-01-02,2015-03-31
+BR_CVM_003174,2013-03-31,IMBI4,2012-09-30,2013-04-01,2013-06-28,B3 COTAHIST close with B3 cash and share events (total return),2013-04-01,2013-07-01
+BR_CVM_003190,2018-06-30,REDE3,2018-03-31,2018-07-02,2018-09-28,Yahoo Adjusted Close; cash distributions not added again,2018-07-02,2018-10-01
+BR_CVM_003190,2018-09-30,REDE3,2018-06-30,2018-10-02,2019-01-02,Yahoo Adjusted Close; cash distributions not added again,2018-10-01,2019-01-02
+BR_CVM_003190,2022-09-30,REDE3,2022-06-30,2022-10-03,2022-12-28,Yahoo Adjusted Close; cash distributions not added again,2022-10-03,2023-01-02
+BR_CVM_004081,2019-06-30,CTSA3,2019-03-31,2019-07-02,2019-09-30,Yahoo Adjusted Close; cash distributions not added again,2019-07-01,2019-09-30
+BR_CVM_004146,2019-09-30,CTKA4,2019-06-30,2019-10-01,2019-12-30,Yahoo Adjusted Close; cash distributions not added again,2019-10-01,2020-01-02
+BR_CVM_004146,2019-12-31,CTKA4,2019-09-30,2020-01-03,2020-03-31,Yahoo Adjusted Close; cash distributions not added again,2020-01-02,2020-03-31
+BR_CVM_005207,2022-12-31,DOHL4,2022-09-30,2023-01-02,2023-03-30,Yahoo Adjusted Close; cash distributions not added again,2023-01-02,2023-03-31
+BR_CVM_005380,2012-06-30,EALT4,2012-03-31,2012-07-03,2012-10-01,Yahoo Adjusted Close; cash distributions not added again,2012-07-02,2012-10-01
+BR_CVM_006173,2013-03-31,TASA3,2012-12-31,2013-04-01,2013-06-28,Yahoo Adjusted Close; cash distributions not added again,2013-04-01,2013-07-01
+BR_CVM_006173,2013-06-30,TASA3,2013-03-31,2013-07-04,2013-09-30,Yahoo Adjusted Close; cash distributions not added again,2013-07-01,2013-09-30
+BR_CVM_006211,2013-03-31,FRAS4,2012-12-31,2013-04-01,2013-06-28,B3 COTAHIST close with B3 cash and share events (total return),2013-04-01,2013-07-01
+BR_CVM_006211,2013-06-30,FRAS4,2013-03-31,2013-07-02,2013-09-30,B3 COTAHIST close with B3 cash and share events (total return),2013-07-01,2013-09-30
+BR_CVM_006629,2021-06-30,HETA4,2021-03-31,2021-07-01,2021-09-29,Yahoo Adjusted Close; cash distributions not added again,2021-07-01,2021-09-30
+BR_CVM_006629,2022-03-31,HETA4,2021-12-31,2022-04-01,2022-06-29,Yahoo Adjusted Close; cash distributions not added again,2022-04-01,2022-06-30
+BR_CVM_006700,2024-03-31,HOOT4,2023-12-31,2024-04-01,2024-06-28,Yahoo Adjusted Close; cash distributions not added again,2024-04-01,2024-07-01
+BR_CVM_006700,2024-06-30,HOOT4,2024-03-31,2024-07-02,2024-09-30,Yahoo Adjusted Close; cash distributions not added again,2024-07-01,2024-09-30
+BR_CVM_006700,2026-03-31,HOOT4,2025-12-31,2026-04-02,2026-06-30,Yahoo Adjusted Close; cash distributions not added again,2026-04-01,2026-06-30
+BR_CVM_007544,2021-06-30,TXRX4,2021-03-31,2021-07-02,2021-09-30,Yahoo Adjusted Close; cash distributions not added again,2021-07-01,2021-09-30
+BR_CVM_007544,2021-09-30,TXRX4,2021-06-30,2021-10-04,2021-12-29,Yahoo Adjusted Close; cash distributions not added again,2021-10-01,2022-01-03
+BR_CVM_007544,2021-12-31,TXRX4,2021-09-30,2022-01-06,2022-03-31,Yahoo Adjusted Close; cash distributions not added again,2022-01-03,2022-03-31
+BR_CVM_007811,2022-12-31,JFEN3,2022-09-30,2023-01-02,2023-03-30,Yahoo Adjusted Close; cash distributions not added again,2023-01-02,2023-03-31
+BR_CVM_008397,2014-03-31,MGEL4,2013-09-30,2014-04-02,2014-06-30,Yahoo Adjusted Close; cash distributions not added again,2014-04-01,2014-06-30
+BR_CVM_008427,2012-12-31,ESTR4,2012-09-30,2013-01-02,2013-03-27,Yahoo Adjusted Close; cash distributions not added again,2013-01-02,2013-04-01
+BR_CVM_008427,2013-03-31,ESTR4,2012-12-31,2013-04-03,2013-07-01,Yahoo Adjusted Close; cash distributions not added again,2013-04-01,2013-07-01
+BR_CVM_008427,2015-06-30,ESTR4,2015-03-31,2015-07-02,2015-09-30,Yahoo Adjusted Close; cash distributions not added again,2015-07-01,2015-09-30
+BR_CVM_008427,2015-09-30,ESTR4,2015-06-30,2015-10-01,2015-12-30,Yahoo Adjusted Close; cash distributions not added again,2015-10-01,2016-01-04
+BR_CVM_008427,2015-12-31,ESTR4,2015-09-30,2016-01-05,2016-03-30,Yahoo Adjusted Close; cash distributions not added again,2016-01-04,2016-03-31
+BR_CVM_008605,2015-06-30,MTIG4,2015-03-31,2015-07-02,2015-09-30,B3 COTAHIST close with B3 cash and share events (total return),2015-07-01,2015-09-30
+BR_CVM_008672,2014-09-30,JPSA4,2014-06-30,2014-10-03,2015-01-02,B3 COTAHIST close with B3 cash and share events (total return),2014-10-01,2015-01-02
+BR_CVM_008753,2026-03-31,MTSA4,2025-12-31,2026-04-02,2026-06-30,Yahoo Adjusted Close; cash distributions not added again,2026-04-01,2026-06-30
+BR_CVM_009342,2016-09-30,PNVL3,2016-06-30,2016-10-05,2017-01-02,Yahoo Adjusted Close; cash distributions not added again,2016-10-03,2017-01-02
+BR_CVM_009539,2023-06-30,PTNT3,2023-03-31,2023-07-03,2023-09-29,B3 COTAHIST close with B3 cash and share events (total return),2023-07-03,2023-10-02
+BR_CVM_009989,2016-09-30,RPMG3,2016-06-30,2016-10-04,2016-12-29,Yahoo Adjusted Close; cash distributions not added again,2016-10-03,2017-01-02
+BR_CVM_009989,2016-12-31,RPMG3,2016-06-30,2017-01-03,2017-03-31,Yahoo Adjusted Close; cash distributions not added again,2017-01-02,2017-03-31
+BR_CVM_009989,2025-12-31,RPMG3,2025-06-30,2026-01-02,2026-03-30,Yahoo Adjusted Close; cash distributions not added again,2026-01-02,2026-03-31
+BR_CVM_010960,2012-06-30,SPRI3,2012-03-31,2012-07-02,2012-09-28,B3 COTAHIST close with B3 cash and share events (total return),2012-07-02,2012-10-01
+BR_CVM_010960,2012-09-30,SPRI3,2012-06-30,2012-10-02,2013-01-02,B3 COTAHIST close with B3 cash and share events (total return),2012-10-01,2013-01-02
+BR_CVM_011070,2024-09-30,WLMM4,2024-06-30,2024-10-02,2025-01-02,Yahoo Adjusted Close; cash distributions not added again,2024-10-01,2025-01-02
+BR_CVM_011070,2026-06-30,WLMM4,2026-03-31,2026-07-02,2026-09-30,Yahoo Adjusted Close; cash distributions not added again,2026-07-01,2026-09-30
+BR_CVM_011207,2016-09-30,TCNO3,2016-06-30,2016-10-04,2017-01-02,B3 COTAHIST close with B3 cash and share events (total return),2016-10-03,2017-01-02
+BR_CVM_011207,2018-06-30,TCNO3,2018-03-31,2018-07-02,2018-09-28,B3 COTAHIST close with B3 cash and share events (total return),2018-07-02,2018-10-01
+BR_CVM_011223,2021-09-30,TEKA4,2021-06-30,2021-10-01,2021-12-30,Yahoo Adjusted Close; cash distributions not added again,2021-10-01,2022-01-03
+BR_CVM_011223,2021-12-31,TEKA4,2021-09-30,2022-01-04,2022-03-31,Yahoo Adjusted Close; cash distributions not added again,2022-01-03,2022-03-31
+BR_CVM_011258,2024-12-31,TELB4,2024-09-30,2025-01-02,2025-03-28,Yahoo Adjusted Close; cash distributions not added again,2025-01-02,2025-03-31
+BR_CVM_011258,2025-03-31,TELB4,2024-12-31,2025-04-02,2025-06-30,Yahoo Adjusted Close; cash distributions not added again,2025-04-01,2025-06-30
+BR_CVM_011991,2021-09-30,MWET4,2021-06-30,2021-10-01,2021-12-29,Yahoo Adjusted Close; cash distributions not added again,2021-10-01,2022-01-03
+BR_CVM_011991,2021-12-31,MWET4,2021-09-30,2022-01-04,2022-03-31,Yahoo Adjusted Close; cash distributions not added again,2022-01-03,2022-03-31
+BR_CVM_011991,2022-12-31,MWET4,2022-09-30,2023-01-02,2023-03-30,Yahoo Adjusted Close; cash distributions not added again,2023-01-02,2023-03-31
+BR_CVM_012319,2015-09-30,BLUT4,2015-06-30,2015-10-01,2015-12-29,B3 COTAHIST close with B3 cash and share events (total return),2015-10-01,2016-01-04
+BR_CVM_012319,2015-12-31,BLUT4,2015-09-30,2016-01-06,2016-03-31,B3 COTAHIST close with B3 cash and share events (total return),2016-01-04,2016-03-31
+BR_CVM_012696,2022-12-31,SNSY5,2022-09-30,2023-01-02,2023-03-29,Yahoo Adjusted Close; cash distributions not added again,2023-01-02,2023-03-31
+BR_CVM_013030,2012-03-31,SULT4,2011-12-31,2012-04-02,2012-06-29,B3 COTAHIST close with B3 cash and share events (total return),2012-04-02,2012-07-02
+BR_CVM_013366,2018-03-31,HAGA4,2017-12-31,2018-04-02,2018-06-27,Yahoo Adjusted Close; cash distributions not added again,2018-04-02,2018-07-02
+BR_CVM_013366,2018-06-30,HAGA4,2018-03-31,2018-07-03,2018-10-01,Yahoo Adjusted Close; cash distributions not added again,2018-07-02,2018-10-01
+BR_CVM_013366,2023-06-30,HAGA3,2023-03-31,2023-07-03,2023-09-29,Yahoo Adjusted Close; cash distributions not added again,2023-07-03,2023-10-02
+BR_CVM_013366,2023-09-30,HAGA3,2023-06-30,2023-10-03,2024-01-02,Yahoo Adjusted Close; cash distributions not added again,2023-10-02,2024-01-02
+BR_CVM_013366,2025-06-30,HAGA4,2025-03-31,2025-07-01,2025-09-29,Yahoo Adjusted Close; cash distributions not added again,2025-07-01,2025-09-30
+BR_CVM_013439,2024-12-31,RSUL4,2024-09-30,2025-01-02,2025-03-28,Yahoo Adjusted Close; cash distributions not added again,2025-01-02,2025-03-31
+BR_CVM_013439,2025-09-30,RSUL4,2025-06-30,2025-10-01,2025-12-30,Yahoo Adjusted Close; cash distributions not added again,2025-10-01,2026-01-02
+BR_CVM_013439,2025-12-31,RSUL4,2025-09-30,2026-01-05,2026-03-31,Yahoo Adjusted Close; cash distributions not added again,2026-01-02,2026-03-31
+BR_CVM_013439,2026-06-30,RSUL4,2026-03-31,2026-07-02,2026-09-30,Yahoo Adjusted Close; cash distributions not added again,2026-07-01,2026-09-30
+BR_CVM_013471,2016-06-30,PLAS3,2016-03-31,2016-07-01,2016-09-29,Yahoo Adjusted Close; cash distributions not added again,2016-07-01,2016-09-30
+BR_CVM_013471,2020-03-31,PLAS3,2019-12-31,2020-04-02,2020-06-30,Yahoo Adjusted Close; cash distributions not added again,2020-04-01,2020-06-30
+BR_CVM_013471,2020-09-30,PLAS3,2020-06-30,2020-10-02,2021-01-04,Yahoo Adjusted Close; cash distributions not added again,2020-10-01,2021-01-04
+BR_CVM_013471,2021-06-30,PLAS3,2021-03-31,2021-07-01,2021-09-29,Yahoo Adjusted Close; cash distributions not added again,2021-07-01,2021-09-30
+BR_CVM_013471,2021-09-30,PLAS3,2021-06-30,2021-10-04,2022-01-03,Yahoo Adjusted Close; cash distributions not added again,2021-10-01,2022-01-03
+BR_CVM_013765,2015-09-30,MNPR3,2015-06-30,2015-10-05,2016-01-04,Yahoo Adjusted Close; cash distributions not added again,2015-10-01,2016-01-04
+BR_CVM_013765,2023-06-30,MNPR3,2023-03-31,2023-07-03,2023-09-29,Yahoo Adjusted Close; cash distributions not added again,2023-07-03,2023-10-02
+BR_CVM_013765,2023-09-30,MNPR3,2023-06-30,2023-10-03,2024-01-02,Yahoo Adjusted Close; cash distributions not added again,2023-10-02,2024-01-02
+BR_CVM_013773,2014-09-30,PTBL3,2014-06-30,2014-10-01,2014-12-30,Yahoo Adjusted Close; cash distributions not added again,2014-10-01,2015-01-02
+BR_CVM_013773,2014-12-31,PTBL3,2014-09-30,2015-01-05,2015-03-31,Yahoo Adjusted Close; cash distributions not added again,2015-01-02,2015-03-31
+BR_CVM_014109,2016-09-30,RAPT3,2016-06-30,2016-10-03,2016-12-29,Yahoo Adjusted Close; cash distributions not added again,2016-10-03,2017-01-02
+BR_CVM_014109,2016-12-31,RAPT3,2016-09-30,2017-01-04,2017-03-31,Yahoo Adjusted Close; cash distributions not added again,2017-01-02,2017-03-31
+BR_CVM_014346,2013-03-31,WHRL4,2012-12-31,2013-04-01,2013-06-28,Yahoo Adjusted Close; cash distributions not added again,2013-04-01,2013-07-01
+BR_CVM_014346,2013-06-30,WHRL4,2013-03-31,2013-07-02,2013-09-30,Yahoo Adjusted Close; cash distributions not added again,2013-07-01,2013-09-30
+BR_CVM_014346,2017-03-31,WHRL4,2016-12-31,2017-04-03,2017-06-29,Yahoo Adjusted Close; cash distributions not added again,2017-04-03,2017-06-30
+BR_CVM_014664,2014-09-30,SHUL4,2014-06-30,2014-10-03,2015-01-02,Yahoo Adjusted Close; cash distributions not added again,2014-10-01,2015-01-02
+BR_CVM_015458,2012-06-30,BTTL4,2012-03-31,2012-07-02,2012-09-28,B3 COTAHIST close with B3 cash and share events (total return),2012-07-02,2012-10-01
+BR_CVM_015458,2012-09-30,BTTL4,2012-06-30,2012-10-02,2013-01-02,B3 COTAHIST close with B3 cash and share events (total return),2012-10-01,2013-01-02
+BR_CVM_015458,2012-12-31,BTTL4,2012-09-30,2013-01-02,2013-03-28,B3 COTAHIST close with B3 cash and share events (total return),2013-01-02,2013-04-01
+BR_CVM_015458,2013-03-31,BTTL4,2012-12-31,2013-04-02,2013-07-01,B3 COTAHIST close with B3 cash and share events (total return),2013-04-01,2013-07-01
+BR_CVM_015458,2022-06-30,EPAR3,2022-03-31,2022-07-04,2022-09-30,Yahoo Adjusted Close; cash distributions not added again,2022-07-01,2022-09-30
+BR_CVM_015458,2022-09-30,EPAR3,2022-06-30,2022-10-04,2022-12-29,Yahoo Adjusted Close; cash distributions not added again,2022-10-03,2023-01-02
+BR_CVM_015458,2022-12-31,EPAR3,2022-09-30,2023-01-03,2023-03-29,Yahoo Adjusted Close; cash distributions not added again,2023-01-02,2023-03-31
+BR_CVM_015636,2022-03-31,CGAS5,2021-12-31,2022-04-01,2022-06-29,Yahoo Adjusted Close; cash distributions not added again,2022-04-01,2022-06-30
+BR_CVM_016632,2014-03-31,DEXP3,2013-12-31,2014-04-01,2014-06-27,Yahoo Adjusted Close; cash distributions not added again,2014-04-01,2014-06-30
+BR_CVM_016632,2014-09-30,DEXP3,2014-06-30,2014-10-01,2014-12-30,Yahoo Adjusted Close; cash distributions not added again,2014-10-01,2015-01-02
+BR_CVM_016632,2014-12-31,DEXP3,2014-09-30,2015-01-05,2015-03-31,Yahoo Adjusted Close; cash distributions not added again,2015-01-02,2015-03-31
+BR_CVM_016993,2012-09-30,EMAE4,2012-06-30,2012-10-01,2012-12-28,Yahoo Adjusted Close; cash distributions not added again,2012-10-01,2013-01-02
+BR_CVM_018309,2021-12-31,EQPA3,2021-09-30,2022-01-03,2022-03-30,Yahoo Adjusted Close; cash distributions not added again,2022-01-03,2022-03-31
+BR_CVM_018350,2015-09-30,GETI3,2015-06-30,2015-10-01,2015-12-30,B3 COTAHIST close with B3 cash and share events (total return),2015-10-01,2016-01-04
+BR_CVM_018368,2019-12-31,GEPA4,2019-09-30,2020-01-02,2020-03-30,Yahoo Adjusted Close; cash distributions not added again,2020-01-02,2020-03-31
+BR_CVM_018597,2012-03-31,DTCY3,2011-12-31,2012-04-03,2012-06-29,Yahoo Adjusted Close; cash distributions not added again,2012-04-02,2012-07-02
+BR_CVM_018970,2020-12-31,TIET3,2020-09-30,2021-01-04,2021-03-26,B3 COTAHIST close with B3 cash and share events (total return),2021-01-04,2021-03-31
+BR_CVM_019100,2014-03-31,CTAX4,2013-12-31,2014-04-02,2014-06-27,B3 COTAHIST close with B3 cash and share events (total return),2014-04-01,2014-06-30
+BR_CVM_019658,2015-09-30,FRTA3,2015-06-30,2015-10-01,2015-12-30,B3 COTAHIST close with B3 cash and share events (total return),2015-10-01,2016-01-04
+BR_CVM_019658,2021-12-31,FRTA3,2021-09-30,2022-01-03,2022-03-30,B3 COTAHIST close with B3 cash and share events (total return),2022-01-03,2022-03-31
+BR_CVM_019658,2022-12-31,FRTA3,2022-09-30,2023-01-02,2023-03-30,B3 COTAHIST close with B3 cash and share events (total return),2023-01-02,2023-03-31
+BR_CVM_019917,2015-09-30,TEMP3,2015-06-30,2015-10-01,2015-12-30,B3 COTAHIST close with B3 cash and share events (total return),2015-10-01,2016-01-04
+BR_CVM_019917,2015-12-31,TEMP3,2015-09-30,2016-01-05,2016-03-31,B3 COTAHIST close with B3 cash and share events (total return),2016-01-04,2016-03-31
+BR_CVM_020184,2018-06-30,CCXC3,2018-03-31,2018-07-04,2018-10-01,B3 COTAHIST close with B3 cash and share events (total return),2018-07-02,2018-10-01
+BR_CVM_020346,2012-03-31,PFRM3,2011-12-31,2012-04-03,2012-07-02,Yahoo Adjusted Close; cash distributions not added again,2012-04-02,2012-07-02
+BR_CVM_020540,2019-03-31,CPRE3,2018-12-31,2019-04-02,2019-06-26,B3 COTAHIST close with B3 cash and share events (total return),2019-04-01,2019-07-01
+BR_CVM_020613,2012-12-31,FRIO3,2012-09-30,2013-01-02,2013-03-28,Yahoo Adjusted Close; cash distributions not added again,2013-01-02,2013-04-01
+BR_CVM_020613,2013-03-31,FRIO3,2012-12-31,2013-04-02,2013-07-01,Yahoo Adjusted Close; cash distributions not added again,2013-04-01,2013-07-01
+BR_CVM_020613,2015-09-30,FRIO3,2015-06-30,2015-10-02,2016-01-04,Yahoo Adjusted Close; cash distributions not added again,2015-10-01,2016-01-04
+BR_CVM_020613,2017-09-30,FRIO3,2017-06-30,2017-10-02,2017-12-28,Yahoo Adjusted Close; cash distributions not added again,2017-10-02,2018-01-02
+BR_CVM_020630,2014-09-30,FIEI3,2014-06-30,2014-10-01,2014-12-26,Yahoo Adjusted Close; cash distributions not added again,2014-10-01,2015-01-02
+BR_CVM_020974,2015-03-31,PRVI3,2014-12-31,2015-04-02,2015-06-30,B3 COTAHIST close with B3 cash and share events (total return),2015-04-01,2015-06-30
+BR_CVM_021008,2018-03-31,GSHP3,2017-12-31,2018-04-02,2018-06-29,Yahoo Adjusted Close; cash distributions not added again,2018-04-02,2018-07-02
+BR_CVM_021008,2018-06-30,GSHP3,2018-03-31,2018-07-03,2018-10-01,Yahoo Adjusted Close; cash distributions not added again,2018-07-02,2018-10-01
+BR_CVM_021008,2020-03-31,GSHP3,2019-12-31,2020-04-01,2020-06-29,Yahoo Adjusted Close; cash distributions not added again,2020-04-01,2020-06-30
+BR_CVM_021040,2013-09-30,SYNE3,2013-06-30,2013-10-01,2013-12-30,Yahoo Adjusted Close; cash distributions not added again,2013-10-01,2014-01-02
+BR_CVM_021040,2013-12-31,SYNE3,2013-09-30,2014-01-06,2014-03-31,Yahoo Adjusted Close; cash distributions not added again,2014-01-02,2014-03-31
+BR_CVM_021130,2013-09-30,TRIS3,2013-06-30,2013-10-01,2013-12-30,Yahoo Adjusted Close; cash distributions not added again,2013-10-01,2014-01-02
+BR_CVM_021130,2013-12-31,TRIS3,2013-09-30,2014-01-03,2014-03-31,Yahoo Adjusted Close; cash distributions not added again,2014-01-02,2014-03-31
+BR_CVM_021342,2016-06-30,OSXB3,2016-03-31,2016-07-01,2016-09-28,Yahoo Adjusted Close; cash distributions not added again,2016-07-01,2016-09-30
+BR_CVM_021342,2016-09-30,OSXB3,2016-06-30,2016-10-03,2016-12-28,Yahoo Adjusted Close; cash distributions not added again,2016-10-03,2017-01-02
+BR_CVM_021342,2023-03-31,OSXB3,2022-12-31,2023-04-04,2023-06-30,Yahoo Adjusted Close; cash distributions not added again,2023-04-03,2023-06-30
+BR_CVM_022438,2014-12-31,IMCH3,2014-09-30,2015-01-02,2015-03-30,B3 COTAHIST close with B3 cash and share events (total return),2015-01-02,2015-03-31
+BR_CVM_022551,2014-06-30,ABRE11,2014-03-31,2014-07-01,2014-09-25,B3 COTAHIST close with B3 cash and share events (total return),2014-07-01,2014-09-30
+BR_CVM_022551,2016-06-30,SEDU3,2016-03-31,2016-07-04,2016-09-30,B3 COTAHIST close with B3 cash and share events (total return),2016-07-01,2016-09-30
+BR_CVM_023035,2021-03-31,LINX3,2020-09-30,2021-04-01,2021-06-25,B3 COTAHIST close with B3 cash and share events (total return),2021-04-01,2021-06-30
+BR_CVM_023507,2016-09-30,OFSA3,2016-06-30,2016-10-05,2017-01-02,Yahoo Adjusted Close; cash distributions not added again,2016-10-03,2017-01-02
+BR_CVM_025275,2021-09-30,AVLL3,2021-06-30,2021-10-01,2021-12-30,Yahoo Adjusted Close; cash distributions not added again,2021-10-01,2022-01-03
+BR_CVM_025275,2026-03-31,AVLL3,2025-12-31,2026-04-01,2026-06-26,Yahoo Adjusted Close; cash distributions not added again,2026-04-01,2026-06-30

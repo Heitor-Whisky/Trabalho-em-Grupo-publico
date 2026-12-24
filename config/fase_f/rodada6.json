@@ -210,7 +210,7 @@
    "decisoes_da_base": {"debt_without_leases": true, "fca_situation": true}
   },
   "_fontes_marcas": "Ficam os da rodada5_base: a etapa controle-marcas refaz as marcas dela. O log_marca.csv da base inteira entra por capitalizacao_nova.",
-  "amostra_principal_esperada": "<medir na primeira passada; a rodada5_base tinha 11.771 linhas e 353 companhias>"
+  "amostra_principal_esperada": "<medir na primeira passada; a rodada5_base tinha 11.704 linhas e 353 companhias>"
  },
  "f5_estresse": {
   "quality_gate": "python -m marketdata quality-gate --base <base nova> --painel data/live/rodada6 --saida data/audits/fase_f_<AAAAMMDD>/qualidade --exigir",
