@@ -19,6 +19,8 @@ HARD_STATUSES = {'incompatible_comparative_accounting_basis', 'conflict'}
 # v17 settings key basis_status_evidence ({'version': ...}): the statuses AccountingBasis really writes for a conflict. It writes neither of the
 # literals above as a status, so a conflict nested in a route did not count as hard evidence.
 BASIS_HARD_STATUSES = {'conflicting_overlapping_periods', 'incompatible_dimensions'}
+# a quarter that marketdata/analytics/advanced_indicators.py (UNPROVED_LINE) left empty: a line of another accumulation and no proof of either reading
+UNPROVED_LINE = 'line_only_in_another_accumulation_without_proof'
 PRESENTATION_BREAK = 'accepted_quarters_presentation_break'
 BREAK_ROUTE = 'accumulated_route_across_presentation_break'
 _BREAKS = {}
@@ -622,7 +624,11 @@ def accept_key(company, end, group, part, settings):
             changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
                 'previous_value': withdrawn, 'value': None, 'contract_version': settings['version']})
         parts = [part(d, rule['quarter']) for d in dates]
-        if any(p is None or p.get('value') is None or p.get('reasons') for p in parts):
+        missing = [p for p in parts if p is None or p.get('value') is None or p.get('reasons')]
+        if missing:
+            # the sum fails only because of quarters the engine left without proof: the cell says so (review of PR 178, M1)
+            if target['value'] is None and all(p is not None and UNPROVED_LINE in (p.get('reasons') or []) for p in missing):
+                target['reasons'] = sorted({*(target.get('reasons') or []), *(r for p in missing for r in p['reasons'])})
             continue
         values = [Decimal(str(p.get('value_decimal') or p['value'])) for p in parts]
         original_parts = list(parts)

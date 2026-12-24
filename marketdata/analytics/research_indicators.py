@@ -365,7 +365,6 @@ class ResearchIndicators(AdvancedIndicators):
                 if judged is None:return unavailable(DVA_DFC_DIVERGENCE,[dda,unproved,rou])
                 if judged[0]!='DVA':return judged[1]
                 comparison='disclosed_EBITDA_judge_selected_DVA';judge=judged[1]
-        elif DVA_DFC_DIVERGENCE in dfc.reasons:return unavailable(DVA_DFC_DIVERGENCE,[dda,dfc,rou])  # twelve months with a divergent quarter
         elif dfc.origins:
             # Do not hide known disagreements in available YTD source values
             # behind a missing quarter in the redundant DFC time series.

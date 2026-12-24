@@ -156,8 +156,6 @@ class AdvancedIndicators:
             windows=self.other_accumulations(end,ttm,{c.formula for _,c in matches})
             lost={code for at,_ in windows for code in self.counted_at(rule,definitions,at,related,absent_lines(set(codes)))}
             if lost:cell=self.proved_by(name,witness,cell,lost,windows,end,ttm)
-        elif witness and ttm and cell.value is None and reported_start is None:
-            self.carry_unproved_quarters(name,witness,cell,end)
         return marked(cell)
 
     def rows_at(self,end):
@@ -255,21 +253,6 @@ class AdvancedIndicators:
             'tolerance_relative':witness['tolerance_relative'],'selected':chosen,'codes':sorted(lost),
             **{k:str(c.value) if c.value is not None else None for k,c in (('by_code',cell),('whole_accumulations',whole),('proof',proof))}}
         return result
-
-    def carry_unproved_quarters(self,name,witness,cell,end):
-        """Twelve months without a value take the causes of the quarters that ``proved_by`` left empty.
-
-        Only when every other quarter has a value: otherwise the sum fails for a cause that already existed,
-        and an old divergent quarter would newly block an EBITDA that never compared that sum with the DVA.
-        """
-        quarters={}
-        for finish in (quarter_end(end,-offset) for offset in range(4)):
-            part=self.component(name,finish)
-            if UNPROVED_LINE in part.reasons:quarters[finish]=sorted(part.reasons & {UNPROVED_LINE,DVA_DFC_DIVERGENCE})
-            elif part.value is None:return
-        if not quarters:return
-        cell.reasons.update(*quarters.values())
-        cell.calculation['lines_only_before']={'version':witness['version'],'witness':witness['component'],'selected':None,'quarters':quarters}
 
     def divergent_reading(self,name,cell,proof,extra,end,ttm,limit):
         """The reading of an empty ``cell`` to compare with ``proof``: the one that ``extra`` explains, or the sum by code. Other cells return as they are."""
