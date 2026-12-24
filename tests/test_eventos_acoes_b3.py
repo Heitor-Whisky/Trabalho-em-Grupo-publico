@@ -152,7 +152,13 @@ def test_the_ratios_and_the_rights_read_in_the_notices():
     rights = pl.read_csv(folder / "direitos_janelas.csv")
     for r in rights.iter_rows(named=True):
         theoretical = abs(r["sem_o_direito_pct"] - r["v17_pct"]) > .05
-        assert r["decisao"] == notices.decide(float(r["novas_por_acao"] or 0), r["preco_do_direito"], r["banda_um_tique"], r["diferenca"] or 0, theoretical, r["outra_quebra"])
+        prices, ratios = ([float(x) for x in (r[c] or "").split(";") if x] for c in ("preco_do_direito", "novas_por_acao"))
+        measured = len(prices) == len(ratios) > 0 and all(notices.usable(k, p, r["banda_um_tique"]) for k, p in zip(ratios, prices))
+        assert r["decisao"] == notices.decide(measured, r["diferenca"] or 0, theoretical, r["outra_quebra"])
+    # preço mínimo com um tique que vale pouco mede; com um tique de mais de 1 ponto, não; acima do mínimo, a banda não impede (VIVR3 03/2020 no E10)
+    assert notices.usable(.2, .01, .02) and not notices.usable(.9, .01, 1.56) and notices.usable(.9, .02, 1.56) and not notices.usable(.9, None, .1)
+    two = rights.filter(pl.col("dia_ex").str.contains(";")).row(0, named=True)
+    assert (two["ticker"], two["preco_do_direito"], two["com_o_direito_pct"], two["decisao"]) == ("IFCM3", "0.01;0.25", -23.6956, "manter")
     assert rights.filter(pl.col("decisao") == "corrigir").select("ticker", "formation_date").rows() == [
         ("RSID3", "2012-09-30"), ("PFRM3", "2015-12-31"), ("PFRM3", "2016-12-31"), ("PDGR3", "2017-12-31"), ("PFRM3", "2017-12-31"), ("PDGR3", "2020-12-31"), ("JALL3", "2023-06-30")]
-    assert rights.filter(pl.col("decisao") == "suspender")["ticker"].to_list() == ["PDGR3", "REDE3", "IFCM3"]
+    assert rights.filter(pl.col("decisao") == "suspender")["ticker"].to_list() == ["PDGR3", "REDE3"]

@@ -31,34 +31,48 @@ def last_close(quotes, ticker, ex, until):
     return bars["close_per_unit"][-1], bars["date"][-1]
 
 
-def decide(ratio, price, band, difference, theoretical, other_break):
-    """A decisão da regra E10. ``theoretical``: o Yahoo baixou os preços de antes do dia ex por um fator teórico."""
-    if ratio and price and price > TICK and band <= FLOOR_BAND and not other_break:
+def decide(measured, difference, theoretical, other_break):
+    """A decisão da regra E10. ``measured``: todo direito da janela tem preço utilizável (``usable``); ``theoretical``: o Yahoo baixou os preços de antes do
+    dia ex por um fator teórico."""
+    if measured and not other_break:
         return "corrigir" if abs(difference) > MATERIAL else "manter"
     return "suspender" if theoretical else "manter com alerta"
+
+
+def usable(ratio, price, band):
+    """O direito no preço mínimo só mede alguma coisa se um tique dele vale até 1 ponto do retorno: é a condição das 35 linhas ``direito_no_piso`` do E10."""
+    return bool(ratio and price) and not (price <= TICK and band > FLOOR_BAND)
 
 
 def rights(series, quotes):
     read = pl.read_csv(HERE / "direitos.csv", infer_schema_length=0)
     rows = []
-    for w in pl.read_csv(WINDOWS, infer_schema_length=0).join(read.drop("company_id", "dia_ex"), on=["ticker", "formation_date"], how="left").iter_rows(named=True):
+    for w in pl.read_csv(WINDOWS, infer_schema_length=0).iter_rows(named=True):
         bars = series.filter((pl.col("provider_symbol") == w["ticker"] + ".B3") & pl.col("date").is_between(pl.lit(w["entry_date"]).str.to_date(), pl.lit(w["exit_date"]).str.to_date())).sort("date")
         days = bars.with_columns(((pl.col("close") * pl.col("share_ratio") + pl.col("cash_per_share")) / pl.col("close").shift(1)).alias("gross"))[1:]
-        ex = pl.lit(w["dia_ex"]).str.to_date()
-        before, until_ex = bars.filter(pl.col("date") < ex)["close"][-1], days.filter(pl.col("date") < ex)["gross"].product()
-        alone = 100 * (days["gross"].product() - 1)
-        broken = days.filter(pl.col("break_reason").is_not_null() & (pl.col("date") != ex))["date"].to_list()
-        found = last_close(quotes, w["direito"], w["dia_ex"], w["exit_date"]) if w["direito"] and w["novas_por_acao"] else None
-        ratio, price = float(w["novas_por_acao"] or 0), found and found[0]
-        band = 100 * ratio * TICK / before
-        value = alone + 100 * until_ex * ratio * price / before if price else None
-        yahoo = float(w["v17_pct"])
+        alone, yahoo = 100 * (days["gross"].product() - 1), float(w["v17_pct"])
+        found, value, bands = [], 0.0, []
+        given = read.filter((pl.col("ticker") == w["ticker"]) & (pl.col("formation_date") == w["formation_date"])).sort("dia_ex").to_dicts()  # um ou mais direitos
+        for r in given:
+            ex, ratio = pl.lit(r["dia_ex"]).str.to_date(), float(r["novas_por_acao"] or 0)
+            before, until_ex = bars.filter(pl.col("date") < ex)["close"][-1], days.filter(pl.col("date") < ex)["gross"].product()
+            price, seen = (last_close(quotes, r["direito"], r["dia_ex"], w["exit_date"]) if r["direito"] and ratio else None) or (None, None)
+            bands.append(100 * ratio * TICK / before)
+            value += 100 * until_ex * ratio * (price or 0) / before
+            found.append((price, seen, usable(ratio, price, bands[-1])))
+        ex_days = [r["dia_ex"] for r in given] or [w["dia_ex"]]
+        broken = days.filter(pl.col("break_reason").is_not_null() & ~pl.col("date").cast(pl.String).is_in(ex_days))["date"].to_list()
         # o bônus da VIVR3 (08/02/2024) valia um tique: não conta como outra quebra
         other = [d for d in broken if (w["ticker"], str(d)) != ("VIVR3", "2024-02-08")]
-        rows.append({"company_id": w["company_id"], "ticker": w["ticker"], "formation_date": w["formation_date"], "dia_ex": w["dia_ex"], "novas_por_acao": w["novas_por_acao"], "direito": w["direito"],
-                     "preco_do_direito": price, "preco_em": found and found[1], "v17_pct": yahoo, "sem_o_direito_pct": round(alone, 4), "com_o_direito_pct": value and round(value, 4),
-                     "diferenca": value and round(value - yahoo, 4), "banda_um_tique": round(band, 4) if ratio else None, "outra_quebra": ";".join(map(str, other)),
-                     "decisao": decide(ratio, price, band, (value or 0) - yahoo, abs(alone - yahoo) > .05, other)})
+        priced = bool(found) and all(f[0] for f in found)
+        value = alone + value if priced else None
+        joined = lambda values: ";".join(str(v) for v in values if v is not None) or None
+        rows.append({"company_id": w["company_id"], "ticker": w["ticker"], "formation_date": w["formation_date"], "dia_ex": ";".join(ex_days),
+                     "novas_por_acao": joined(r["novas_por_acao"] for r in given), "direito": joined(r["direito"] for r in given),
+                     "preco_do_direito": joined(f[0] for f in found), "preco_em": joined(f[1] for f in found), "v17_pct": yahoo, "sem_o_direito_pct": round(alone, 4),
+                     "com_o_direito_pct": value and round(value, 4), "diferenca": value and round(value - yahoo, 4),
+                     "banda_um_tique": round(sum(bands), 4) if any(bands) else None, "outra_quebra": ";".join(map(str, other)),
+                     "decisao": decide(bool(found) and all(f[2] for f in found), (value or 0) - yahoo, abs(alone - yahoo) > .05, other)})
     return pl.DataFrame(rows, infer_schema_length=None).sort("formation_date", "ticker")
 
 
