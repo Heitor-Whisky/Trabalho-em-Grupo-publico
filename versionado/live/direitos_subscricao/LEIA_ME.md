@@ -7,6 +7,7 @@ Quem tem a ação na véspera do dia ex recebe o direito de comprar ações nova
 ## Colunas
 
 - `simbolo_b3`: a série da B3 da ação.
+- `tipo`: `direito` (de subscrição) ou `acao` (o acionista recebeu ações de outra companhia, por cisão ou redução de capital).
 - `decisao`: `corrigir` ou `suspender`.
 - `dia_ex`: o dia em que a série da B3 traz a marca do direito.
 - `novas_por_acao`: ações novas por ação, lida no aviso.
@@ -28,6 +29,15 @@ A etapa para, em vez de escolher sozinha, se:
 - a mesma janela está no [registro da saída da bolsa](../deslistagem/LEIA_ME.md), ou já tem correção com outro valor.
 
 Uma janela com dois direitos também para: hoje nenhuma das que mudam tem dois.
+
+## Ações de outra companhia (`tipo` = `acao`)
+
+Numa cisão ou numa redução de capital paga em ações, o preço cai no dia ex porque o acionista passa a ter duas ações. O retorno certo soma a ação recebida, como a v17 já faz em outras janelas (regra E02): relação vezes o fechamento dela no dia da saída. Nesse tipo:
+
+- `novas_por_acao` são as ações recebidas por ação, `direito` é o código da ação recebida e `preco_do_direito`, o fechamento dela na saída;
+- a etapa para se esse preço não for o da própria série da B3 da ação recebida, com negócio, no dia da saída;
+- a quebra no dia ex pode ser a de cisão ou a de evento registrado sem razão;
+- o limite do preço mínimo não se aplica; o de 1 ponto, sim.
 
 ## Prova
 
