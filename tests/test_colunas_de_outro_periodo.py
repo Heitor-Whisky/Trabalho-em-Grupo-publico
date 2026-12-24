@@ -1,0 +1,66 @@
+"""As regras WRONG_PERIOD_ de regras_curadas.json (versionado/audits/colunas_de_outro_periodo_20261224)."""
+import importlib.util
+import json
+from decimal import Decimal
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+from marketdata.services.accounting_controls import AccountingControls
+
+ROOT = Path(__file__).resolve().parents[1]
+PASTA = ROOT / "versionado/audits/colunas_de_outro_periodo_20261224"
+
+
+@pytest.fixture(scope="module")
+def gerador():
+    spec = importlib.util.spec_from_file_location("gerar_regras_colunas", PASTA / "gerar_regras.py")
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
+
+
+@pytest.fixture(scope="module")
+def tratadas(gerador):
+    """As linhas depois dos controles do motor, com a política da v17 e as regras: {canonical_id: linha}."""
+    politica = json.loads((ROOT / "versionado/audits/v17_20261030/policy_B_v17.json").read_text("utf8"))
+    politica |= json.loads((ROOT / "versionado/live/politica_controles_provas.json").read_text("utf8"))["provas"][0]["para"]
+    linhas = [r | {"filing_version": int(r["filing_version"]), "consolidated": r["consolidated"] == "True", "equity_column": None, "analytic_value": Decimal(r["analytic_value"]),
+                   "value_original_canonical": Decimal(r["analytic_value"]) / (1000 if r["scale"] == "MIL" else 1), "document_type": "ITR", "reference_date": r["end_date"]}
+              for r in gerador.ler("linhas.csv") if r["analytic_value"]]
+    contas = AccountingControls({"rules": gerador.regras()}, politica).transform(pl.DataFrame(linhas, infer_schema_length=None))["accounts"]
+    return {r["canonical_id"]: r for r in contas.to_dicts()}
+
+
+def test_as_regras_gravadas_sao_as_que_saem_das_linhas(gerador):
+    gravadas = [r for r in json.loads(gerador.REGRAS.read_text("utf8"))["rules"] if r["rule_id"].startswith(gerador.PREFIXO)]
+    assert gravadas == gerador.regras() and len(gravadas) > 0
+
+
+def test_a_coluna_corrigida_passa_pelos_controles_do_motor(gerador, tratadas):
+    vistas = 0
+    for r in gerador.regras():
+        linha, conta = tratadas[r["match"]["canonical_id"]], r["match"]["account_code"]
+        assert linha["applied_rule_ids"] == [r["rule_id"]]
+        if r["action"] == "correct" and conta in ("3.01", "3.05", "3.07", "3.11"):
+            assert linha["quality_status"] == "available" and Decimal(str(linha["analytic_value"])) == Decimal(r["corrected_value"]), r["source_location"]
+            vistas += 1
+    assert vistas > 50
+
+
+def test_a_ceg_recebe_os_nove_meses(gerador):
+    ceg = {(r["match"]["start_date"], r["match"]["account_code"]): r for r in gerador.regras() if r["match"]["document_id"] == "142800"}
+    assert ceg["2024-01-01", "3.01"]["corrected_value"] == "3852378000.00" and ceg["2024-01-01", "3.01"]["evidence_available_date"] == "2024-11-08"
+    assert ceg["2023-07-01", "3.01"]["corrected_value"] == "1427499000.00"
+
+
+def test_sem_a_prova_o_gerador_para(gerador):
+    linhas, fontes = gerador.ler("linhas.csv"), gerador.ler("fontes.csv")
+    ceg = next(c for c in gerador.ler("colunas.csv") if c["documento"] == "142800" and c["inicio"] == "2024-01-01")
+    with pytest.raises(SystemExit, match="falta a parcela"):
+        gerador.corrigir(ceg | {"parcelas": "+142800:2024-04-01:2024-06-30"}, linhas, fontes)
+    with pytest.raises(SystemExit, match="não fecha"):
+        gerador.corrigir(ceg, linhas, [r | {"valor": "0"} if r["conta"] == "3.09" else r for r in fontes])
+    with pytest.raises(SystemExit, match="outros quadros"):
+        gerador.corrigir(ceg | {"lucro_provado": "1"}, linhas, fontes)
