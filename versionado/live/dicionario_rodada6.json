@@ -21777,6 +21777,9 @@
    "dda_dfc_candidate",
    "capex_extended_items"
   ],
-  "source": "Correção de 24/12/2026: a conta achada pelo nome, sem código fixo, soma só os códigos do documento mais recente conhecido na data (o mesmo que já decide cada conta de código fixo). Sem isso, a linha que mudou de código entre dois documentos entrava uma vez por código; medição em versionado/audits/linha_repetida_20261224"
+  "source": "Correção de 24/12/2026: a conta achada pelo nome, sem código fixo, soma só os códigos do documento mais recente conhecido na data (o mesmo que já decide cada conta de código fixo). Sem isso, a linha que mudou de código entre dois documentos entrava uma vez por código; medição em versionado/audits/linha_repetida_20261224",
+  "related": {
+   "lease_outside": "arrendament|leasing|direito de uso"
+  }
  }
 }

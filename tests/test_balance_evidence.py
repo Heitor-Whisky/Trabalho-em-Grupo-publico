@@ -339,7 +339,7 @@ def test_o_risco_sacado_fica_fora_da_divida_em_coluna_propria():
     assert zeroed.value is None and zeroed.formula == "supplier_finance_shown_as_zero"
 
 
-LATEST = {"enabled": True, "version": "t", "source": "t", "components": ["lease_outside"]}
+LATEST = {"enabled": True, "version": "t", "source": "t", "components": ["lease_outside"], "related": {"lease_outside": "arrendament"}}
 
 
 def leases(lines, on=True, restated=False, stocks=None, inside=0):
@@ -398,6 +398,8 @@ def test_a_linha_antiga_que_fica_nao_depende_das_outras_contas_do_cache():
     old = [line("BPP", "2.01.05.02.05", 7, "Arrendamento", ref=END), line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref=END)]
     new, other = line("BPP", "2.02.02.02.09", 90, "Arrendamento", ref="2024-12-31"), line("BPP", "2.01.05.02.05", 500, "Dividendos", ref="2024-12-31")
     assert leases([*old, new]).value == leases([*old, new, other]).value == 97
+    renamed = line("BPP", "2.01.05.02.05", 7, "Arrendamentos e serviços", ref="2024-12-31")
+    assert leases([*old, new, renamed]).reasons >= {"account_definition_not_verified"}  # nome parecido que ninguém aprovou: segue sem definição
     assert leases([*old, other]).value == 97  # e quando o documento novo não traz linha nenhuma de arrendamento (024112, 017973)
 
 

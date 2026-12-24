@@ -6,6 +6,7 @@ from copy import copy
 from decimal import Decimal
 import hashlib
 import json
+import re
 from marketdata.analytics.knowledge_quarters import Cell, quarter_end
 from marketdata.services.quarterly_research import ratio as base_ratio
 from marketdata.analytics.account_labels import label_matches, normalized_label, scope_account_names
@@ -113,9 +114,12 @@ class AdvancedIndicators:
                 mapping['names']=sorted(set(mapping['names']) | {rule['description_equivalence']['canonical_description']})
             engine=self.engine
             if governed and rule['kind']=='stock':
-                # In a document newer than the line, the code may already name another account: the line is read where it carries the label.
+                # In a document newer than the line, the code may already name an unrelated account: it says nothing about the line. A related name
+                # that nobody approved still competes, and leaves the cell without a verified definition.
+                related=re.compile(policy['related'][name])
                 engine=copy(self.engine);engine.cache={}
-                engine.rows=[r for r in self.engine.rows if r['end_date']==end and r['account_code']==code and r['account_name'] in labels]
+                engine.rows=[r for r in self.engine.rows if r['end_date']==end and r['account_code']==code and (
+                    r['account_name'] in labels or related.search(normalized_label(r['account_name'],'nfd_lower_accent_whitespace_v2')))]
             cell=(engine.reported(mapping,reported_start,end) if reported_start is not None else
                   engine.ttm(mapping,end) if ttm and rule['kind']=='flow' else engine.quarter(mapping,end))
             if cell.origins:matches.append((code,cell));older_codes |= {code} if older else set()
