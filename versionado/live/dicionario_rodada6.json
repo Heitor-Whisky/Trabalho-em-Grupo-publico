@@ -1,5 +1,5 @@
 {
- "version": "round10-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1-v10d-catalog-v2-ebitda-dfc-20261129-contas-20261130-juiz-ebitda-20261223-divida-filhas-20261223-caixa-dfc-20261223-divida-outras-20261223-risco-sacado-20261223",
+ "version": "round10-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1-v10d-catalog-v2-ebitda-dfc-20261129-contas-20261130-juiz-ebitda-20261223-divida-filhas-20261223-caixa-dfc-20261223-divida-outras-20261223-risco-sacado-20261223-linha-documento-20261224",
  "accounts": [],
  "ratios": [],
  "components": {
@@ -21768,5 +21768,15 @@
    "^fornecedores e ",
    "contas a pagar a empreiteiros"
   ]
+ },
+ "latest_document_lines": {
+  "enabled": true,
+  "version": "linha_do_documento_mais_recente_20261224",
+  "components": [
+   "lease_outside",
+   "dda_dfc_candidate",
+   "capex_extended_items"
+  ],
+  "source": "Correção de 24/12/2026: a conta achada pelo nome, sem código fixo, soma só os códigos do documento mais recente conhecido na data (o mesmo que já decide cada conta de código fixo). Sem isso, a linha que mudou de código entre dois documentos entrava uma vez por código; medição em versionado/audits/linha_repetida_20261224"
  }
 }

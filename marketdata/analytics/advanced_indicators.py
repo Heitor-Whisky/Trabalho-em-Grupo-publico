@@ -77,6 +77,12 @@ class AdvancedIndicators:
             if not label_matches(label,target_names,rule):continue
             definitions.setdefault((statement,code),set()).add(label)
         published=row_keys(self.engine,'rows') if definitions else None
+        policy=self.dictionary.get('latest_document_lines') or {}
+        latest=self.latest_document_keys(rule['statements'],end) if definitions and policy.get('enabled') and name in policy['components'] else None
+        superseded=[];older_codes=set()
+        def marked(result):
+            if superseded:result.calculation['latest_document_lines']={'version':policy['version'],'superseded_codes':sorted(superseded)}
+            return result
         groups={}
         from marketdata.analytics.knowledge_quarters import CASH_FLOW_METHODS,CASH_FLOW_TOTALS
         for (statement,code),labels in definitions.items():
@@ -88,6 +94,10 @@ class AdvancedIndicators:
         for (family,code),group in groups.items():
             statements=sorted(group['statements']);labels=group['labels']
             if not any((statement,code,label,end) in published for statement in statements for label in labels):
+                continue
+            older=latest is not None and not any((statement,code,label,end) in latest for statement in statements for label in labels)
+            if older and rule['kind']=='stock':
+                superseded.append(code)
                 continue
             # Approved synonyms share one code; the temporal engine still checks
             # definition changes between quarters through its signatures.
@@ -101,17 +111,35 @@ class AdvancedIndicators:
                 mapping['names']=sorted(set(mapping['names']) | {rule['description_equivalence']['canonical_description']})
             cell=(self.engine.reported(mapping,reported_start,end) if reported_start is not None else
                   self.engine.ttm(mapping,end) if ttm and rule['kind']=='flow' else self.engine.quarter(mapping,end))
-            if cell.origins:matches.append((code,cell))
-        if not matches:return unavailable('mapping_or_source_unavailable:'+name)
+            if cell.origins:matches.append((code,cell));older_codes |= {code} if older else set()
+        # A flow's window may still depend on the older code (the difference of two accumulations): it leaves only when the latest document's lines have a value.
+        if older_codes and any(cell.value is not None for code,cell in matches if code not in older_codes):
+            matches=[(code,cell) for code,cell in matches if code not in older_codes];superseded += older_codes
+        if not matches:return marked(unavailable('mapping_or_source_unavailable:'+name))
         codes=[k for k,_ in matches]
         if len(codes)!=len(set(codes)) or any(a!=b and b.startswith(a+'.') for a in codes for b in codes):
-            return unavailable('ambiguous_total_components_or_definitions:'+name,[c for _,c in matches])
+            return marked(unavailable('ambiguous_total_components_or_definitions:'+name,[c for _,c in matches]))
         if len(matches)>1 and not rule.get('sum_disjoint',False):
-            return unavailable('multiple_unapproved_candidates:'+name,[c for _,c in matches])
+            return marked(unavailable('multiple_unapproved_candidates:'+name,[c for _,c in matches]))
         cell=arithmetic([c for _,c in matches],[rule.get('sign',1)]*len(matches),'mapped:'+name)
         cell.calculation['mapping_source']=rule['source'];cell.calculation['codes']=codes
         if rule.get('nonnegative'):cell=nonnegative(cell,'unexpected_component_sign:'+name)
-        return cell
+        return marked(cell)
+
+    def latest_document_keys(self,statements,end):
+        """The (statement, code, label, date) keys of the lines that the document chosen for each statement at ``end`` publishes.
+
+        A component found by its label (no fixed code) sums every code that carries the label. When a later document moves the same line
+        to another code, the older code would enter the sum too and the line would count once per code it ever had. With the dictionary's
+        ``latest_document_lines`` the codes come only from the document that already wins each account: the engine's own candidate rank.
+        A stock line that the latest document no longer publishes is not inherited from the older one; the document's absence rules answer for it."""
+        rows=[r for r in self.engine.rows if r['end_date']==end and r['statement_type'] in statements]
+        best={}
+        for r in rows:
+            rank=self.engine.candidate_rank(r);statement=r['statement_type']
+            if statement not in best or rank>best[statement]:best[statement]=rank
+        return {(r['statement_type'],r['account_code'],r['account_name'],end) for r in rows
+                if self.engine.candidate_rank(r)==best[r['statement_type']]}
 
     def absent_in_documents(self,anchor,policy,end):
         """Opt-in absence evidence: no line matching ``policy['pattern']`` in the
@@ -258,7 +286,9 @@ class AdvancedIndicators:
                 # Opt-in, labeled: no lease-like line anywhere in the liabilities
                 # (outside the debt parents) of the document supplying the debt.
                 zero=self.absent_in_documents(out['gross_debt_reported'],self.dictionary.get('lease_outside_absence') or {},end)
-                if zero is not None:outside=zero
+                if zero is not None:
+                    if 'latest_document_lines' in outside.calculation:zero.calculation['latest_document_lines']=outside.calculation['latest_document_lines']
+                    outside=zero
         out['lease_outside']=outside
         out['lease_total']=arithmetic([out['lease_inside'],outside],[1,1],'inside_plus_outside_leases')
         out['gross_debt_with_leases']=arithmetic([out['gross_debt_reported'],outside],[1,1],'reported_parents_plus_external_leases_only')
