@@ -14,7 +14,7 @@ import cadeia_sintetica as mundo  # noqa: E402
 import test_cadeia_capitalizacao as cadeia  # noqa: E402
 from test_cadeia_capitalizacao import CAP, CHANGE, CONFIG, OLD_CAP, _environment  # noqa: E402
 
-from marketdata.cadeia_base import camadas, cli, comum, retornos  # noqa: E402
+from marketdata.cadeia_base import camadas, capitalizacao, cli, comum, retornos  # noqa: E402
 from marketdata.cadeia_base.config import load  # noqa: E402
 from marketdata.live import versao  # noqa: E402
 
@@ -113,7 +113,7 @@ def test_o_painel_igual_devolve_a_primeira_base_na_trava(world):
     old, new = (pl.read_parquet(p / "base_principal.parquet") for p in (c.OLD_BASE, c.RUN_BASE / "resultado"))
     assert new.height and new.equals(old)
     assert KEPT in marks(c.LAYERS) and marks(c.LAYERS) == marks(c.OLD_BASE)
-    assert comum.read_json(c.O / "camadas/controle.json")["marcas_de_passo_proprio"] == [retornos.MARK]
+    assert comum.read_json(c.O / "camadas/controle.json")["marcas_de_passo_proprio"] == [capitalizacao.PROOF, retornos.MARK]
     assert comum.previous_approval(c)["fonte"] == comum.START
 
 

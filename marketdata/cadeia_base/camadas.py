@@ -29,8 +29,8 @@ from pathlib import Path
 import polars as pl
 
 from marketdata.cadeia_base.celulas_painel import IDENTITY as CELLS_IDENTITY
-from marketdata.cadeia_base.comum import (CARRIED_MARKS, CELL, KEY, LAYER_ACCEPTED, LAYER_INHERITED, LAYER_META, LAYER_NEW_DOCS, LAYER_ORDER, LAYER_OUTPUTS, LAYER_RULE, NO_CAUSE,
-                                          PK, STAGES, TTM_MARKS, approved, approved_preflight, assert_writable, field_diff, guard_published, identity, is_order_only,
+from marketdata.cadeia_base.comum import (CAPITALIZATION_MARKS, CARRIED_MARKS, CELL, KEY, LAYER_ACCEPTED, LAYER_INHERITED, LAYER_META, LAYER_NEW_DOCS, LAYER_ORDER, LAYER_OUTPUTS, LAYER_RULE,
+                                          NO_CAUSE, PK, STAGES, TTM_MARKS, approved, approved_preflight, assert_writable, field_diff, guard_published, identity, is_order_only,
                                           modules, read_json, rel, sha, write_json)
 from marketdata.cadeia_base.formacao import approved_formation
 from marketdata.live import base, release as live_release, rules as rule_files
@@ -280,6 +280,9 @@ def main(c):
 def carry_marks(c, marks: pl.DataFrame, old: pl.DataFrame) -> pl.DataFrame:
     """``marks`` com as marcas de passo próprio da base anterior (CARRIED_MARKS), por linha. Elas dependem do retorno da janela, que o painel novo não muda. Uma
     linha que a base anterior não tinha ainda não passou pela regra: só com o passo dos retornos ligado, que a refaz."""
+    capital = [n for n in CAPITALIZATION_MARKS if n in old.columns]
+    if capital:  # a linha que a base anterior não tinha leva "false" aqui; com tabela nova, o passo da capitalização refaz a coluna inteira
+        marks = marks.join(old.select(*KEY, *capital), on=KEY, how="left", maintain_order="left").with_columns(pl.col(capital).fill_null("false"))
     names = [n for n in CARRIED_MARKS if n in old.columns]
     if not names:
         return marks
@@ -306,7 +309,7 @@ def controle(c):
     del lineage
     marks, report = base.row_flags(formation_b, trail, revisions, c.flag_sources(documents), base.ttm_conflicts(trail))
     old = pl.read_csv(c.OLD_LAYERS / "marcas.csv", infer_schema_length=0)
-    carried = [n for n in CARRIED_MARKS if n in old.columns]
+    carried = [n for n in (*CAPITALIZATION_MARKS, *CARRIED_MARKS) if n in old.columns]
     same = pl.read_csv(marks.write_csv().encode(), infer_schema_length=0).equals(old.drop(carried))
     result = {"tudo_ok": bool(same), f"marcas_iguais_as_da_{c.PREVIOUS}": bool(same), "relatorio": json.loads(json.dumps(report, default=str)),
               "fontes": {"trilha": trail.as_posix(), "formacao_B": formation_b.as_posix(), "marcas_antigas_sha256": sha(c.OLD_LAYERS / "marcas.csv")},

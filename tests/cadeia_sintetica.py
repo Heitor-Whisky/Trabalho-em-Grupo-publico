@@ -200,10 +200,11 @@ VALUE_FEATURES = [
 ]
 
 
-def capitalization(path: Path, change=None, base_line=None, against=None) -> Path:
+def capitalization(path: Path, change=None, base_line=None, against=None, late=()) -> Path:
     """Uma tabela de capitalização mensal (e uma linha de dezembro, que a formação não lê), com o log da marca, a lista das diferenças contra ``against`` e o
     manifest ao lado, como a base inteira os grava. ``change``: {(companhia, mês): valor novo, None = vazio}, as linhas que a curadoria mudou, que são também
-    o log; ``base_line``: o mesmo para o que muda na própria linha-base, sem correção."""
+    o log; ``base_line``: o mesmo para o que muda na própria linha-base, sem correção; ``late``: as correções cuja prova
+    foi entregue depois do mês."""
     from marketdata.live.capitalizacao import diferencas_vigente, log_marca_base_inteira
 
     change, base_line = change or {}, base_line or {}
@@ -214,10 +215,11 @@ def capitalization(path: Path, change=None, base_line=None, against=None) -> Pat
             value = base_line.get((c, month), 500.0 * (1 + n) * (1 + 0.02 * i))
             corrected = (c, month) in change
             rows.append(dict(company_id=c, ano_mes=month, d=d, finalidade="mensal", me_documental=change.get((c, month), value),
-                             me_documental_linha_base=value if corrected else None, correcao_base_inteira="erro_provado" if corrected else None))
+                             me_documental_linha_base=value if corrected else None, correcao_base_inteira="erro_provado" if corrected else None,
+                             erro_provado_prova_posterior=(c, month) in late if corrected else None))
         rows.append(dict(company_id=c, ano_mes="2022-12", d=date(2022, 12, 31), finalidade="dezembro_formacao", me_documental=1.0))
     path.parent.mkdir(parents=True, exist_ok=True)
-    table = pl.DataFrame(rows, schema_overrides={"me_documental": pl.Float64, "me_documental_linha_base": pl.Float64, "correcao_base_inteira": pl.String},
+    table = pl.DataFrame(rows, schema_overrides={"me_documental": pl.Float64, "me_documental_linha_base": pl.Float64, "correcao_base_inteira": pl.String, "erro_provado_prova_posterior": pl.Boolean},
                          infer_schema_length=None)
     table.write_parquet(path)
     rules, log, differences = path.parent / "regras.json", path.parent / "log_marca.csv", path.parent / "diferencas_vigente.csv"

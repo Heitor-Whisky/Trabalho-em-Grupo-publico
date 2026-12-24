@@ -21,6 +21,10 @@ lista das correções é o log_marca.csv dela, um log só. A marca passa a ser e
 econômicos, quantidade documental, v15.3, v17) dizem que correção a linha teve naquela versão e seguem como estão; o recibo conta em quantas linhas
 marcadas o valor mudou.
 
+A marca ``capitalizacao_prova_posterior`` (pesquisador, 13/12/2026, cartão "Corrige, com a data da prova"): o valor do mês foi corrigido por um documento
+entregue depois do mês (``erro_provado_prova_posterior`` da tabela). O número é o certo para o mês, mas quem investia então não o tinha; o estudo que quiser
+só o que se sabia filtra por ela. A tabela sem a coluna não dá a marca.
+
 A pasta <staging>/base_capitalizacao tem o formato do staging de uma cadeia (formacao/, camadas/, base/): a base seguinte a usa em
 ``staging_anterior``. Liga-se com ``capitalizacao_nova`` na configuração da cadeia: {"tabela": <parquet>, "log_marca": <csv>}. A pasta tem de ser a saída
 de ``atualizar capitalizacao --base-inteira --comparar <a tabela que a formação da trava leu>``: a do mês novo tem os mesmos nomes de arquivo, mas o log
@@ -32,8 +36,8 @@ from pathlib import Path
 
 import polars as pl
 
-from marketdata.cadeia_base.comum import (FORMATION_FILES, KEY, LAYER_OUTPUTS, PANEL_TABLE, absolute, approved, assert_writable, exact_differs, guard_published,
-                                          identity, key, lookup, modules, read_json, rel, sha, write_json)
+from marketdata.cadeia_base.comum import (CAPITALIZATION_MARKS, FORMATION_FILES, KEY, LAYER_OUTPUTS, PANEL_TABLE, absolute, approved, assert_writable, exact_differs,
+                                          guard_published, identity, key, lookup, modules, read_json, rel, sha, write_json)
 
 IDENTITY = ("comum", "config", "capitalizacao")
 VALUE = "market_value"
@@ -41,6 +45,8 @@ VALUE_COLUMNS = {VALUE: "me_documental", "market_value_date": "d", "market_value
 FILLED = "market_signals.filled.market_value"
 FORMATION_MANIFEST = {"config.inputs.market_capitalization", "config.output", FILLED}
 MARK = "capitalizacao_viva_corrigida"
+(PROOF,) = CAPITALIZATION_MARKS  # capitalizacao_prova_posterior
+PROOF_COLUMN = "erro_provado_prova_posterior"  # capitalizacao.COLUNAS_DATA_PROVA
 OLD_MARKS = ("capitalizacao_unit", "capitalizacao_unit_alupar", "capitalizacao_direitos_economicos", "capitalizacao_quantidade_documental",
              "capitalizacao_corrigida", "capitalizacao_v17_corrigida")
 FIELDS = ("tabela", "log_marca")
@@ -289,12 +295,25 @@ def mark_rows(formation: pl.DataFrame, log: pl.DataFrame) -> pl.DataFrame:
             .join(months, on=["company_id", "ano_mes"], how="semi").select(KEY))
 
 
-def new_marks(marks: pl.DataFrame, formation: pl.DataFrame, log: pl.DataFrame) -> pl.DataFrame:
-    """A tabela de marcas com ``capitalizacao_viva_corrigida`` igual ao log novo ("true"/"false"); as outras colunas e a ordem não mudam."""
+def late_proof(table: pl.DataFrame) -> pl.DataFrame | None:
+    """Os meses da tabela corrigidos por documento entregue depois do mês, ou None na tabela sem a coluna."""
+    if PROOF_COLUMN not in table.columns:
+        return None
+    return table.filter((pl.col("finalidade") == "mensal") & pl.col(PROOF_COLUMN).fill_null(False)).select("company_id", "ano_mes")
+
+
+def new_marks(marks: pl.DataFrame, formation: pl.DataFrame, log: pl.DataFrame, late: pl.DataFrame | None = None) -> pl.DataFrame:
+    """A tabela de marcas com ``capitalizacao_viva_corrigida`` igual ao log novo ("true"/"false") e, com ``late``, ``capitalizacao_prova_posterior`` igual aos
+    meses dele; as outras colunas e a ordem não mudam."""
     if MARK not in marks.columns:
         raise SystemExit(f"a tabela de marcas da base não tem {MARK}")
-    hit = mark_rows(formation, log).with_columns(pl.lit("true").alias("@hit"))
-    return (marks.join(hit, on=KEY, how="left", maintain_order="left").with_columns(pl.col("@hit").fill_null("false").alias(MARK)).drop("@hit"))
+    if late is None and PROOF in marks.columns:
+        raise SystemExit(f"a base anterior tem {PROOF}, mas a tabela nova não tem {PROOF_COLUMN}: refaça-a com a data da prova")
+    for name, months in ((MARK, log), (PROOF, late)):
+        if months is not None:
+            hit = mark_rows(formation, months).with_columns(pl.lit("true").alias("@hit"))
+            marks = marks.join(hit, on=KEY, how="left", maintain_order="left").with_columns(pl.col("@hit").fill_null("false").alias(name)).drop("@hit")
+    return marks
 
 
 def conferir_formacao(c) -> dict:
@@ -324,7 +343,7 @@ def conferir_formacao(c) -> dict:
     edges.write_csv(c.O / "capitalizacao/ganharam_e_perderam_valor.csv")
     log = pl.read_csv(ligada(c)["log_marca"], infer_schema_length=0)
     old_marks = pl.read_csv(c.LAYERS / "marcas.csv", infer_schema_length=0)
-    marks = new_marks(old_marks, pl.read_parquet(formation / PANEL_TABLE, columns=[*KEY, "market_value_date"]), log)
+    marks = new_marks(old_marks, pl.read_parquet(formation / PANEL_TABLE, columns=[*KEY, "market_value_date"]), log, late_proof(pl.read_parquet(ligada(c)["tabela"])))
     (out / "camadas").mkdir(parents=True)
     for name in LAYER_OUTPUTS:
         if name != "marcas.csv":
@@ -343,6 +362,7 @@ def conferir_formacao(c) -> dict:
     new["output"] = absolute(c, target / "resultado")
     write_json(target / "base.json", new)
     receipt |= {"marcas": {"antes": count(old_marks, MARK), "depois": count(marks, MARK), "linhas_do_log": log.height,
+                           "prova_posterior": count(marks, PROOF) if PROOF in marks.columns else None,
                            "marcas_antigas_em_linha_com_valor_mudado": {n: count(touched, n) for n in OLD_MARKS if n in touched.columns},
                            "marcas_antigas_com_valor_mudado_fora_do_log": stale.height},
                 "ganharam_e_perderam_valor": edges.height,
@@ -409,19 +429,28 @@ def _moved_limits(a: dict, b: dict, by: str, features: set, dates: set) -> list:
     return out
 
 
-def table_check(a: pl.DataFrame, b: pl.DataFrame, cfg: dict, changed: pl.DataFrame, marked: pl.DataFrame, by: str) -> dict:
+def table_check(a: pl.DataFrame, b: pl.DataFrame, cfg: dict, changed: pl.DataFrame, marked: pl.DataFrame, by: str, late: pl.DataFrame | None = None) -> dict:
     """Uma tabela da base (base_principal ou observacoes_auditadas) contra a da trava: as mesmas linhas e colunas; muda só a coluna que o mapa liga ao valor
-    de mercado, em linha mudada; a marca, em linha em que ela mudou; a cópia winsorizada da variável, na data de uma linha mudada."""
+    de mercado, em linha mudada; a marca, em linha em que ela mudou; a cópia winsorizada da variável, na data de uma linha mudada. ``late``: as linhas com a
+    marca da prova posterior, que pode ser coluna nova; ela tem de estar nessas linhas e só nelas."""
     a, b = _keyed(a), _keyed(b)
     rows = {"antes": a.height, "depois": b.height, "so_num_lado": a.join(b, on=KEY, how="anti").height + b.join(a, on=KEY, how="anti").height}
-    out = {"linhas": rows, "colunas_so_num_lado": sorted(set(a.columns) ^ set(b.columns)), "colunas_mudadas": {}, "fora": {}}
+    out = {"linhas": rows, "colunas_so_num_lado": sorted((set(a.columns) ^ set(b.columns)) - ({PROOF} if late is not None and PROOF in b.columns else set())),
+           "colunas_mudadas": {}, "fora": {}}
     origins = _origins(cfg, a.columns)
     features = value_features(cfg)
     allowed = {n for n, src in origins.items() if set(src) & set(VALUE_COLUMNS)} - {"escopo_equivalente_b3"}
     copies = {n for n in a.columns if any(n.startswith(f + "_winsor") for f in features)}
     j = a.join(b, on=KEY, how="inner", suffix="__b")
     dates = j.join(changed.select(KEY), on=KEY, how="semi").select(_day(by)).to_series().unique().to_list() if by else None
-    for n in (n for n in a.columns if n in b.columns and n not in KEY):
+    if late is not None:
+        got = b.filter(pl.col(PROOF).cast(pl.String).str.to_lowercase() == "true").select(KEY) if PROOF in b.columns else None
+        expected = b.select(KEY).join(late, on=KEY, how="semi")
+        wrong = expected.height if got is None else got.join(expected, on=KEY, how="anti").height + expected.join(got, on=KEY, how="anti").height
+        out["prova_posterior"] = expected.height
+        if wrong or got is None:
+            out["fora"][PROOF] = wrong
+    for n in (n for n in a.columns if n in b.columns and n not in (*KEY, PROOF if late is not None else "")):
         moved = j.filter(exact_differs(n, n + "__b", a.schema[n], b.schema[n]))
         if not moved.height:
             continue
@@ -474,20 +503,22 @@ def base_manifest(c, a: dict, b: dict, swapped: dict) -> dict:
     return {"ok": ia == ib and code, "insumos_iguais": ia == ib, "codigo_igual": code}
 
 
-def compare(sides: dict, cfg: dict, changed: pl.DataFrame, marked: pl.DataFrame) -> dict:
+def compare(sides: dict, cfg: dict, changed: pl.DataFrame, marked: pl.DataFrame, late: pl.DataFrame | None = None) -> dict:
     """A base com a capitalização nova contra a da trava. ``sides`` como em decisoes.compare; ``changed``: as linhas da formação cujo valor mudou; ``marked``:
-    as linhas cuja marca mudou."""
+    as linhas cuja marca mudou; ``late``: as linhas com a marca da prova posterior (None: a tabela não a dá)."""
     from marketdata.cadeia_base.decisoes import gretl_check, winsor_check
 
     A, B = sides["a"], sides["b"]
     w = cfg.get("winsorization") or {}
     by = w.get("by")
     changed, marked = _keyed(changed).select(KEY), _keyed(marked).select(KEY)
-    tables = {n: table_check(A[n], B[n], cfg, changed, marked, by) for n in ("base_principal", "observacoes_auditadas")}
+    late = None if late is None else _keyed(late).select(KEY)
+    tables = {n: table_check(A[n], B[n], cfg, changed, marked, by, late) for n in ("base_principal", "observacoes_auditadas")}
     audited = _keyed(B["observacoes_auditadas"]).join(changed, on=KEY, how="semi")
     dates = set(audited.select(_day(by)).to_series().to_list()) if by else ({"todas"} if changed.height else set())
     main = tables["base_principal"]
-    gretl = gretl_check(A, B, {"colunas_mudadas": main["colunas_mudadas"], "colunas_mudadas_fora_das_decisoes": main["fora"], "colunas_novas": [], "colunas_retiradas": [],
+    gretl = gretl_check(A, B, {"colunas_mudadas": main["colunas_mudadas"], "colunas_mudadas_fora_das_decisoes": main["fora"],
+                               "colunas_novas": [] if late is None else [PROOF], "colunas_retiradas": [],
                                "colunas_retiradas_fora_das_decisoes": []}, cfg)
     out = {"tabelas": tables, "variaveis_fora": {n: recalculated(B[n], cfg, A[n]) for n in tables},
            "winsorizacao": {"fora_dos_limites": winsor_check(_keyed(B["base_principal"]), B["limites"], by, bool(w.get("na_inadmissible"))),
@@ -513,9 +544,10 @@ def conferir(c) -> dict:
     sides = {"a": read_side(c.RUN_BASE / "resultado"), "b": read_side(result)}
     if sides["b"]["manifest"].get("configuration_sha256") != compute_text_sha256(target):
         raise SystemExit("a base com a capitalização nova foi preparada com outra configuração (configuration_sha256 do manifest)")
-    old, new = (pl.read_csv(p / "marcas.csv", infer_schema_length=0).select(*KEY, MARK) for p in (c.LAYERS, folder(c) / "camadas"))
+    old, new = (pl.read_csv(p / "marcas.csv", infer_schema_length=0) for p in (c.LAYERS, folder(c) / "camadas"))
+    late = new.filter(pl.col(PROOF) == "true") if PROOF in new.columns else None
     marked = old.join(new, on=KEY, how="inner", suffix="_b").filter(pl.col(MARK) != pl.col(MARK + "_b"))
-    out = compare(sides, read_json(target), pl.read_csv(rows, infer_schema_length=0), marked)
+    out = compare(sides, read_json(target), pl.read_csv(rows, infer_schema_length=0), marked, late)
     out["manifest"] = base_manifest(c, sides["a"]["manifest"], sides["b"]["manifest"], formation["trocados"])
     ok = out["tudo_ok"] and out["manifest"]["ok"]
     files = {p.relative_to(result).as_posix(): sha(p) for p in sorted(result.rglob("*")) if p.is_file()}
