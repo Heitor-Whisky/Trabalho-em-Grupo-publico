@@ -2269,6 +2269,55 @@ def test_e04_fluxo_que_nao_ocorreu(tmp_path, monkeypatch):
     assert m(nao, {"PN": D("2021-12-31")}, D("2022-04-30"), D("2022-04-29")) is None
 
 
+def test_e04_atos_dos_16_aumentos(tmp_path, monkeypatch):
+    """Atos lidos em 24/12/2026, com as linhas do arquivo curado: o FRE com o quadro de antes, entregue no dia do ato ou depois, recebe o aumento (023140 04/2013, 022187 10/2010),
+    e o mês seguinte não o conta duas vezes; a 022780 só entra como "substitui", porque a âncora cai entre a aprovação e a ata, sem documento anterior; a âncora de antes projeta."""
+    e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    arq = ROOT / json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))["fluxos_curados"]
+    curado = {(r["company_id"][-6:], r["especie"], r["numProtocolo"]): r for r in csv.DictReader(arq.read_text("utf8").splitlines())}
+
+    def linha(chave, ref, q, docs, d, quadro=None, efeito=None):
+        r, esp = curado[chave], chave[1]
+        t, ent, delta = D(r["data_fluxo"]), D(r["documento_data_entrega"]), float(r["quantidade_documento_especie"])
+        das = D(r["data_das_acoes"]) if r["data_das_acoes"] else None
+        total = float(r["total_depois_especie"]) if r["total_depois_especie"] else None
+        ref, d = D(ref), D(d)
+        if (efeito or r["efeito"]) == "substitui":
+            fl, homol = [(das or max(t, ent), esp, delta, ent)], {}
+        else:
+            fl, homol = [(t, esp, delta, ent)], {(esp, t): das or ent}
+
+        def levar(q_, r_, fl_, ate):
+            return e04.MQ.projetar(e04.MQ.Empresa([], fl_, [], [], []), esp, q_, r_, ate, D("2030-01-01"), "emit", None)[0][esp]
+
+        def anteriores(sem_, com_, antes_de):
+            return ((levar(q_, D(r_), sem_, ref), levar(q_, D(r_), com_, ref)) for r_, q_ in docs if D(r_) < antes_de)
+        base, duvida = e04.fluxos_na_homologacao(fl, homol, [], esp, ref, q, anteriores)
+        base, soma, duvida_2 = e04.conferir_aumento_na_ancora(fl, base, homol, [], esp, ref, q, anteriores, lambda h_: [levar(q_, D(r_), base, ref) for r_, q_ in docs if h_ <= D(r_) < ref],
+                                                              lambda ch_: total, quadro=quadro and D(quadro), total_no_ato=lambda ch_: total)
+        return levar(q + soma, ref, base, d), duvida or duvida_2
+    assert linha(("023140", "ON", "377213"), "2013-04-26", 70000000.0, (), "2013-04-30", "2013-04-03") == (116376811.0, False)
+    assert linha(("023140", "ON", "377213"), "2013-05-29", 122173912.0, (("2013-04-26", 70000000.0),), "2013-05-31", "2013-05-07") == (122173912.0, False)
+    hrt = ("022187", "ON", "263191")
+    assert linha(hrt, "2010-10-29", 2557060.0, (), "2010-10-29", "2010-08-31") == (4495849.0, False)
+    assert linha(hrt, "2010-11-18", 4495849.0, (("2010-10-29", 2557060.0),), "2010-11-30", "2010-08-31") == (4495849.0, False)
+    uni = ("022780", "ON", "333180")
+    assert linha(uni, "2012-04-26", 56950000.0, (), "2012-04-30") == (66086364.0, False) and linha(uni, "2012-05-31", 66086364.0, (("2012-04-26", 56950000.0),), "2012-05-31") == (66086364.0, False)
+    assert linha(uni, "2012-04-26", 56950000.0, (), "2012-04-30", efeito="confere") == (56950000.0, True)
+    pn = (("2017-12-19", 2926236825.0), ("2017-11-28", 2884448445.0))
+    assert linha(("012653", "PN", "594868"), "2018-01-30", 2958509585.0, pn, "2018-01-31") == (3425207185.0, False)
+    assert linha(("012653", "PN", "594868"), "2018-02-16", 3425207185.0, (("2018-01-30", 2958509585.0), *pn), "2018-02-28") == (3425207185.0, False)
+    # a Taesa com a âncora em 18/07 (data efetiva do quadro) ou em 19/07 (entrega)
+    for ref in ("2012-07-18", "2012-07-19"):
+        assert linha(("020257", "ON", "345194"), ref, 203517711.0, (("2012-06-11", 203517711.0),), "2012-07-31") == (227517711.0, False)
+        assert linha(("020257", "PN", "345194"), ref, 59981196.0, (("2012-06-11", 59981196.0),), "2012-07-31") == (107981196.0, False)
+    for chave, ref, q, d, certo in ((("016101", "ON", "1088928"), "2023-04-03", 51139921.0, "2023-04-28", 60416860.0), (("019305", "ON", "1416018"), "2025-07-29", 126841532.0, "2025-08-29", 136841532.0),
+                                    (("021237", "ON", "1294916"), "2024-10-23", 1813269000.0, "2024-10-31", 1932591767.0), (("021300", "ON", "535641"), "2016-10-13", 162735921.0, "2016-10-31", 202735921.0),
+                                    (("021431", "ON", "1499161"), "2026-03-23", 633420823.0, "2026-03-31", 704009059.0), (("022470", "ON", "1210903"), "2024-01-31", 6748926848.0, "2024-03-28", 7389952489.0)):
+        assert linha(chave, ref, q, (), d) == (certo, False) and certo == float(curado[chave]["total_depois_especie"]), chave
+    assert any(r["company_id"] == "BR_CVM_019305" and r["doc_id"] == "151684" for r in csv.DictReader((ROOT / "versionado/insumos/ff3/descartes_curados_2_25.csv").read_text("utf8").splitlines()))
+
+
 def test_e04_aumento_curado_com_conversao_no_meio(tmp_path, monkeypatch):
     """015458: aumento homologado em 02/2017 (total no ato) e conversão de PN em ON em 07/2017; o FRE de depois com o quadro de antes do aumento, ou de antes da conversão, vale
     o total do ato com a conversão, nas duas espécies e sem depender da ordem em que são projetadas; o quadro certo não muda."""
@@ -2403,7 +2452,7 @@ def test_fluxos_curados_da_2_25():
     for r in linhas:
         # o FRE do modelo novo (2023 em diante) não traz o quadro 17.2: sem quantidade a comparar, só "substitui"
         q, fre = float(r["quantidade_documento_especie"]), abs(float(r["delta_fre"] or 0))
-        assert fre > 0 or (r["efeito"] == "substitui" and (r["data_fluxo"] >= "2023-06-01" or (r["company_id"] in ("BR_CVM_017892", "BR_CVM_007595", "BR_CVM_020265", "BR_CVM_012572") and "sem fluxo do 17.2" in r["observacao"]))) or r["efeito"] == "sucessao", r["company_id"]
+        assert fre > 0 or (r["efeito"] == "substitui" and (r["data_fluxo"] >= "2023-06-01" or (r["company_id"] in ("BR_CVM_017892", "BR_CVM_007595", "BR_CVM_020265", "BR_CVM_012572", "BR_CVM_016101") and "sem fluxo do 17.2" in r["observacao"]))) or r["efeito"] == "sucessao", r["company_id"]
         assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"], r["company_id"]
         if r["efeito"] == "nao_ocorreu":
             assert q == 0 and fre > 0 and r["observacao"], r["company_id"]
@@ -2419,9 +2468,9 @@ def test_fluxos_curados_da_2_25():
         assert bool(r["total_depois_especie"]) == bool(r["trecho_total"]) and (not r["total_depois_especie"] or float(r["total_depois_especie"]) > q), r["company_id"]
         assert bool(r["data_das_acoes"]) == bool(r["trecho_das_acoes"]) and (not r["data_das_acoes"] or r["efeito"] in ("confere", "substitui")), r["company_id"]
         if r["data_das_acoes"]:
-            # 003174: o FRE junta em 11/03/2011 a emissão de 08/02 e a de 11/03
-            assert {"BR_CVM_003174": -31}.get(r["company_id"], 0) <= (date.fromisoformat(r["data_das_acoes"]) - date.fromisoformat(r["data_fluxo"])).days <= {"BR_CVM_016632": 91, "BR_CVM_020990": 62, "BR_CVM_022020": 62, "BR_CVM_027740": 80}.get(r["company_id"], 60), r["company_id"]    # crédito em 07/11/2011; entrega em 21/12/2017
-        assert r["efeito"] in ("confere", "substitui") and (fre > 0 and abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] in ("BR_CVM_004146", "BR_CVM_022306"), r["company_id"]     # 022306: 10 ações a menos no FRE; a ata prova o número
+            # 003174: o FRE junta em 11/03/2011 a emissão de 08/02 e a de 11/03; 021300: o FRE data em 01/11/2016 o aumento homologado em 31/10
+            assert {"BR_CVM_003174": -31, "BR_CVM_021300": -1}.get(r["company_id"], 0) <= (date.fromisoformat(r["data_das_acoes"]) - date.fromisoformat(r["data_fluxo"])).days <= {"BR_CVM_016632": 91, "BR_CVM_020990": 62, "BR_CVM_022020": 62, "BR_CVM_027740": 80}.get(r["company_id"], 60), r["company_id"]    # crédito em 07/11/2011; entrega em 21/12/2017
+        assert r["efeito"] in ("confere", "substitui") and (fre > 0 and abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] in ("BR_CVM_004146", "BR_CVM_022306", "BR_CVM_021300", "BR_CVM_022780"), r["company_id"]     # 022306: 10 ações a menos no FRE; a ata prova o número. 021300 e 022780: a mesma quantidade em outra data
         assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["company_id"]
 
 

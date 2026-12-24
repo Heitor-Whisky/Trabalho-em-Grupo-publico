@@ -2,13 +2,13 @@
 
 Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). Leituras e regras de quantidade da FF3 2.25, dos PRs 128 a 147; a continuação está em [ff3_2_25_alertas.md](ff3_2_25_alertas.md), e a tesouraria, em [capitalizacao_no_pacote.md](capitalizacao_no_pacote.md).
 
-**Seguem abertos em 24/12/2026** (cada um no seu lugar abaixo): a 013854, a 024112 de 01/2026, o resto da lista M1 (aumento contado antes da homologação), o item 15.1 de 18 FRE, as 16 linhas da seção seguinte, e as marcas e limites que não mudam valor.
+**Seguem abertos em 24/12/2026** (cada um no seu lugar abaixo): a 013854, a 024112 de 01/2026, o resto da lista M1 (aumento contado antes da homologação), o item 15.1 de 18 FRE, a prova das 11 linhas da seção seguinte, e as marcas e limites que não mudam valor.
 
 ## Linhas com o aumento já homologado e a quantidade antiga (24/12/2026)
 
 A quantidade de cada linha mensal da saída `_r69` foi comparada com a linha do tempo do capital do FRE ([quantidade_linha_do_tempo_20261224](../../../versionado/audits/quantidade_linha_do_tempo_20261224/LEIA_ME.md)). Dos 91 blocos que diferiam, 75 estão certos (assembleia antes da homologação, bonificação com data ex posterior, linha de formação já certa). **Em 16 linhas, nenhuma de formação, o ato que homologa ou verifica o aumento foi entregue até o último pregão do mês e a linha ainda usa a quantidade antiga**, de 4,8% a 298% a menos ([lista](../../../versionado/audits/quantidade_linha_do_tempo_20261224/atos_a_ler_r69.csv)).
 
-**Falta ler o texto dos 16 atos**, que só o RAD tem; por ora só se conhecem o título e a data de entrega do índice. O pedido está com o tópico da FF3, junto com os outros documentos da 2.25. A linha só muda com o ato lido. Se ele for do último dia do mês e disser que as ações novas negociam depois, vale a data da negociação ("Contar desde a entrega").
+**Lidos os 16 atos:** 11 linhas se corrigem por `fluxos_curados_2_25.csv` (na 019305, também por um descarte), e cinco ficam como estão: 017434 (ata sem quantidade), 019739, 022608, 025682 e 025747 (ações emitidas ou creditadas depois do último pregão). [Regra, motivos e valores esperados](../../../versionado/audits/ff3_atos_16_aumentos_20261224/LEIA_ME.md). **Falta a prova na rodada do computador, junto com o PR 191.** **Aberta, a 017434 (Longdis):** em 04/2016 falta documento do mês com as 575.184 ON; em 05/2016 a linha está adiantada em 225.000 ON (4.849.892 no FRE 57289, contra 4.624.892), porque a subscrição delas só acabou em 24/06/2016 (IPE 523029). Vai com a lista M1.
 
 ## PR 128: pendências finais da FF3 2.25 (21/12/2026)
 
