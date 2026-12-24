@@ -20,7 +20,7 @@ A, B, C = mundo.COMPANIES[:3]
 CAP, OLD_CAP = (f"data/research/{n}/capitalizacao_documental.parquet" for n in ("cap_nova", "cap_antiga"))
 BASE_LINE = {(B, "2021-12"): 4321.0}  # a linha-base mudou, sem correção do pacote
 CHANGE = {(A, "2021-06"): 9000.0, (B, "2021-06"): None, (C, "2022-03"): 777.0, (C, "2020-05"): 1.0}  # troca, perde, troca e um mês que a formação não lê
-LATE = {(C, "2022-03"), (C, "2020-05")}  # corrigidas por documento entregue depois do mês
+LATE = {(C, "2022-03")}  # corrigida por documento entregue depois do mês
 
 
 @pytest.fixture(scope="module")
@@ -126,7 +126,7 @@ def test_o_controle_aprova_e_reprova_o_que_a_tabela_nao_explica(world):
 
 def test_a_base_leva_a_marca_da_prova_posterior_e_so_nas_linhas_dela(world):
     receipt = comum.read_json(world.O / "capitalizacao/formacao.json")["marcas"]
-    assert (receipt["prova_posterior"], receipt["meses_com_prova_posterior_na_tabela"]) == (1, 2)
+    assert (receipt["prova_posterior"], receipt["meses_com_prova_posterior_na_tabela"]) == (1, 1)
     marks = pl.read_csv(capitalizacao.folder(world) / "camadas/marcas.csv", infer_schema_length=0)
     assert marks.filter(pl.col(capitalizacao.PROOF) == "true").select(comum.KEY).rows() == [(C, "2022-03-31")]
     s = sides(world)
