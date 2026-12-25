@@ -80,10 +80,15 @@ def test_a_safra_e_tratada_como_no_preparo_sem_o_documento_retirado(tmp_path, mo
     out_of_curation = next(iter(rc.ingest.CURATED_OUT))
     frame = _frame(OWN + _zeros(out_of_curation))
     monkeypatch.setattr(vintage, "archives", lambda folder: [("dfp", 2011, tmp_path / "x.zip"), ("itr", 2011, tmp_path / "y.zip")])
-    monkeypatch.setattr(rc.ingest, "load_reference", lambda root, targets: {})
-    monkeypatch.setattr(rc.ingest, "treat", lambda path, kind, year, reference, start, end: frame if kind == "dfp" else None)
+    lots = []
+    monkeypatch.setattr(rc.ingest, "load_reference", lambda root, targets: lots.append(targets) or targets)
+    company = frame["company_id"][0]
+    monkeypatch.setattr(rc.ingest, "treat", lambda path, kind, year, reference, start, end: frame if kind == "dfp" and company in reference else None)
     paths = rc.vintage_rows(ROOT, tmp_path / "safra_x", tmp_path / "linhas", ["BPA", "BPP"])
-    assert [p.name for p in paths] == ["safra_x_dfp_2011.parquet"] and set(pl.read_parquet(paths[0])["document_id"]) == {"5000"}
+    chosen = pl.read_parquet(ROOT / rc.ingest.SELECTION)["company_id"].to_list()
+    assert len(lots) == rc.LOTS and sorted(c for lot in lots for c in lot) == sorted(set(chosen))  # cada companhia em um lote, e em um só
+    lot = next(i for i, part in enumerate(lots) if company in part)
+    assert [p.name for p in paths] == [f"safra_x_dfp_2011_{lot}.parquet"] and set(pl.read_parquet(paths[0])["document_id"]) == {"5000"}
     (tmp_path / "cheia").mkdir()
     (tmp_path / "cheia/a").write_text("x")
     with pytest.raises(SystemExit, match="pasta nova"):

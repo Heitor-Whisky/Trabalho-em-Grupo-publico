@@ -19,25 +19,30 @@ from marketdata.live import comparativo_copiado, ingest, vintage, zero_comparati
 from marketdata.utils.files import atomic_write_parquet
 
 BUCKETS = 64  # 16 passaram de 4 GB na E9n
+LOTS = 8  # um arquivo anual de ITR inteiro passou de 4 GB no tratamento (ensaio de 25/12/2026); por lote de companhias, não
 COLUMNS = list(zero_comparativo.COLUMNS)
 KINDS = {"zero_comparativo": zero_comparativo, "comparativo_copiado": comparativo_copiado}
 
 
-def vintage_rows(root: Path, folder: Path, target: Path, statements: list) -> list:
-    """As linhas liberadas de uma safra, um parquet por arquivo dela, só com as colunas e as demonstrações das regras."""
+def vintage_rows(root: Path, folder: Path, target: Path, statements: list, lots: int = LOTS) -> list:
+    """As linhas liberadas de uma safra, um parquet por arquivo dela e lote de companhias, só com as colunas e as demonstrações das regras. O tratamento é por
+    companhia, e o corte em lotes não muda a linha."""
     root = Path(root)
-    targets = set(pl.read_parquet(root / ingest.SELECTION)["company_id"].to_list())
-    reference = ingest.load_reference(root, targets)
-    paths = []
-    for kind, year, path in vintage.archives(folder):
-        frame = ingest.treat(path, kind, year, reference, f"{year}-01-01", f"{year}-12-31")
-        if frame is None:
+    targets = sorted(set(pl.read_parquet(root / ingest.SELECTION)["company_id"].to_list()))
+    found, paths = vintage.archives(folder), []
+    for lot in range(lots):
+        if not (part := set(targets[lot::lots])):
             continue
-        frame = frame.filter(pl.col("statement_type").is_in(statements) & ~pl.col("document_id").cast(pl.String).is_in(list(ingest.CURATED_OUT)))
-        if frame.height:
-            target.mkdir(parents=True, exist_ok=True)
-            paths.append(target / f"{Path(folder).name}_{kind}_{year}.parquet")
-            atomic_write_parquet(paths[-1], frame.select(COLUMNS))
+        reference = ingest.load_reference(root, part)
+        for kind, year, path in found:
+            frame = ingest.treat(path, kind, year, reference, f"{year}-01-01", f"{year}-12-31")
+            if frame is None:
+                continue
+            frame = frame.filter(pl.col("statement_type").is_in(statements) & ~pl.col("document_id").cast(pl.String).is_in(list(ingest.CURATED_OUT)))
+            if frame.height:
+                target.mkdir(parents=True, exist_ok=True)
+                paths.append(target / f"{Path(folder).name}_{kind}_{year}_{lot}.parquet")
+                atomic_write_parquet(paths[-1], frame.select(COLUMNS))
     return paths
 
 
