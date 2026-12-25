@@ -400,3 +400,33 @@ def test_an_equation_that_failed_with_the_document_values_keeps_restricting_what
         x["expected_normalized_value"] = "70"
     assert live_ingest.accounting_controls(passed, {"rules": rules}, {}, {}, live=on).equals(live_ingest.accounting_controls(passed, {"rules": rules}, {}, {}, live={}))
     assert live_ingest.LIVE_CONTROL_RULES == on  # on since 11/12/2026, with the proof of versionado/live/politica_controles_provas.json
+
+
+def test_a_corrected_value_is_not_judged_against_the_wrong_one_that_a_rule_empties():
+    """024783, DFP 2021: the document's own bridge holds (3.09 + 3.10 = 3.11, all wrong). The rules correct 3.11 and 3.11.01 and empty 3.08, 3.09 and 3.10, which
+    the document does not explain. The corrected 3.11 against the wrong 3.09 is a mixture that no document has, and it does not restrict 3.11 nor 3.07."""
+    import polars as _pl
+    from test_accounting_controls import row, attribution, rule
+    from marketdata.live import ingest as live_ingest
+
+    rows = attribution(70, 70, 0) + [row("3.07", 100), row("3.08", -30), row("3.09", 70), row("3.10", 0)]
+    rules = []
+    for r in rows:
+        if r["account_code"] in ("3.11", "3.11.01"):
+            x = rule(r) | {"corrected_value": "65"}
+        elif r["account_code"] in ("3.08", "3.09", "3.10"):
+            x = rule(r, action="restrict")
+            x.pop("corrected_value")
+        else:
+            continue
+        rules.append(x | {"rule_id": "R" + r["account_code"]})
+    on = {"reconciliation_before_documentary_rules": live_ingest.RECONCILIATION_BEFORE_RULES}
+
+    def by_code(live, chosen=rules):
+        out = live_ingest.accounting_controls(_pl.DataFrame(rows), {"rules": chosen}, {}, {}, live=live)
+        return {r["account_code"]: r for r in out.iter_rows(named=True)}
+
+    values = by_code(on)
+    assert values["3.11"]["analytic_value"] == 65 and values["3.11.01"]["analytic_value"] == 65 and values["3.07"]["analytic_value"] == 100
+    assert values == by_code({})
+    assert all(values[c]["quality_status"] == "documentary_restriction" for c in ("3.08", "3.09", "3.10"))
