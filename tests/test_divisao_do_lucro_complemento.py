@@ -124,3 +124,10 @@ def test_o_trimestre_em_branco_sai_da_dre_inteira_e_as_regras_gravadas_sao_as_da
 @pytest.mark.parametrize("muda, certo", [({}, True), ({"valor": "5"}, False), ({"maior_valor_da_dre": "7000"}, False), ({"acumulado": "100000"}, False), ({"acumulado": "0"}, False)])
 def test_o_zero_so_cai_quando_o_acumulado_o_desmente(em_branco, muda, certo):
     assert em_branco.desmentido({"valor": "0", "maior_valor_da_dre": "0", "acumulado": "-250000", "anterior": "100000"} | muda) is certo
+
+
+def test_a_linha_que_depende_do_acumulado_corrigido_tem_a_correcao_no_catalogo(em_branco, todas):
+    dependem = [r for r in em_branco.ler() if r["acumulado_corrigido_em"]]
+    assert len(dependem) == 53 and not any(r["acumulado_de_outro_periodo"] for r in dependem)
+    assert em_branco.sem_acumulado_corrigido(todas) == []
+    assert len({x[:3] for x in em_branco.sem_acumulado_corrigido([])}) == 53

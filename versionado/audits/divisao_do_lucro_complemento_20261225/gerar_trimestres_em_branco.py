@@ -3,7 +3,8 @@
 Uso: python versionado/audits/divisao_do_lucro_complemento_20261225/gerar_trimestres_em_branco.py [--gravar]
 
 O mecanismo está em LEIA_ME.md. A janela em branco conta como não informada, e o motor a tira da diferença dos acumulados. Onde o acumulado está provado como de outro período
-(``acumulado_de_outro_periodo``), a diferença sairia errada, e a linha fica vazia (``restrict``). ``trimestres_em_branco.csv`` traz uma linha por conta da DRE desses trimestres, tirada das tabelas liberadas. O script confere em cada linha que o valor
+(``acumulado_de_outro_periodo``), a diferença sairia errada, e a linha fica vazia (``restrict``). Onde outra regra curada já corrige esse acumulado (``acumulado_corrigido_em``: documento/início/fim),
+o motor a tira do número certo; ``sem_acumulado_corrigido`` confere que a correção está no catálogo. ``trimestres_em_branco.csv`` traz uma linha por conta da DRE desses trimestres, tirada das tabelas liberadas. O script confere em cada linha que o valor
 é zero e que o acumulado do lucro desmente o zero, e para se uma não atende. Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
 """
 import csv
@@ -50,12 +51,22 @@ def regras(ocupadas=frozenset()):
         onde = (f"DRE {'consolidada' if consolidado else 'individual'}, {r['start_date']} a {r['end_date']}: todas as contas em zero. O lucro acumulado{da_individual} até {r['end_date']} "
                 f"({mil(r['acumulado'])}) menos o do acumulado anterior ({mil(r['anterior'])}, documento {r['anterior_documento']}) dá {mil(Decimal(r['acumulado']) - Decimal(r['anterior']))}: "
                 "a companhia não preencheu o trimestre. "
-                + ("O acumulado publicado é o de outro período, e a diferença não vale: a linha fica vazia." if trocado else "A janela não foi informada, e o motor a tira dos acumulados."))
+                + ("O acumulado publicado é o de outro período, e a diferença não vale: a linha fica vazia." if trocado else
+                   "O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada." if r["acumulado_corrigido_em"] else
+                   "A janela não foi informada, e o motor a tira dos acumulados."))
         saida.append({"rule_id": f"{PREFIXO}{r['document_id']}_{r['canonical_id'][:18]}", "match": match, "action": "restrict" if trocado else "mark_not_reported_window", "review_status": "approved",
                       "reason": "quarter_left_blank_as_zero_contradicted_by_year_to_date", "category": "documentary_contradiction", "expected_normalized_value": "0",
                       "source_url": RAD.format(r["document_id"]), "source_sha256": r["source_sha256"], "source_location": onde,
                       "evidence_available_date": max(r["filing_date"], r["anterior_entrega"]), "review_date": "2026-12-25"})
     return saida
+
+
+def sem_acumulado_corrigido(catalogo):
+    """Linhas marcadas que dependem de um acumulado corrigido por outra regra curada, quando a correção não está em ``catalogo``."""
+    corrigidas = {tuple(r["match"].get(k) for k in ("document_id", "consolidated", "start_date", "end_date", "account_code")) for r in catalogo
+                  if r["action"] == "correct" and r["match"]["statement_type"] == "DRE"}
+    return [(r["document_id"], r["end_date"], r["account_code"], onde) for r in ler() for onde in r["acumulado_corrigido_em"].split()
+            if (onde.split("/")[0], r["consolidated"] == "true", *onde.split("/")[1:], r["account_code"]) not in corrigidas]
 
 
 def main(argumentos):

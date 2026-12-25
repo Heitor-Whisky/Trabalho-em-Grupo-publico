@@ -284241,7 +284241,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-08-14",
    "review_date": "2026-12-25"
   },
@@ -284269,7 +284269,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-08-14",
    "review_date": "2026-12-25"
   },
@@ -284297,7 +284297,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-08-14",
    "review_date": "2026-12-25"
   },
@@ -284325,7 +284325,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-08-14",
    "review_date": "2026-12-25"
   },
@@ -284381,7 +284381,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-08-14",
    "review_date": "2026-12-25"
   },
@@ -284437,7 +284437,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-08-14",
    "review_date": "2026-12-25"
   },
@@ -284465,7 +284465,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-08-14",
    "review_date": "2026-12-25"
   },
@@ -284493,7 +284493,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-08-14",
    "review_date": "2026-12-25"
   },
@@ -284521,7 +284521,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-08-14",
    "review_date": "2026-12-25"
   },
@@ -284549,7 +284549,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-08-14",
    "review_date": "2026-12-25"
   },
@@ -284605,7 +284605,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-08-14",
    "review_date": "2026-12-25"
   },
@@ -284717,7 +284717,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-08-14",
    "review_date": "2026-12-25"
   },
@@ -284857,7 +284857,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200452 mil, documento 47398) dá R$ -18411 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-08-14",
    "review_date": "2026-12-25"
   },
@@ -284885,7 +284885,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51805",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-11-13",
    "review_date": "2026-12-25"
   },
@@ -284913,7 +284913,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51805",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-11-13",
    "review_date": "2026-12-25"
   },
@@ -284941,7 +284941,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51805",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-11-13",
    "review_date": "2026-12-25"
   },
@@ -284969,7 +284969,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51805",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-11-13",
    "review_date": "2026-12-25"
   },
@@ -285025,7 +285025,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51805",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-11-13",
    "review_date": "2026-12-25"
   },
@@ -285081,7 +285081,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51805",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-11-13",
    "review_date": "2026-12-25"
   },
@@ -285109,7 +285109,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51805",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-11-13",
    "review_date": "2026-12-25"
   },
@@ -285137,7 +285137,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51805",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-11-13",
    "review_date": "2026-12-25"
   },
@@ -285165,7 +285165,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51805",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-11-13",
    "review_date": "2026-12-25"
   },
@@ -285193,7 +285193,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51805",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-11-13",
    "review_date": "2026-12-25"
   },
@@ -285249,7 +285249,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51805",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-11-13",
    "review_date": "2026-12-25"
   },
@@ -285361,7 +285361,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51805",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-11-13",
    "review_date": "2026-12-25"
   },
@@ -285501,7 +285501,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51805",
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 50061) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2015-11-13",
    "review_date": "2026-12-25"
   },
@@ -286229,7 +286229,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=59161",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-08-15",
    "review_date": "2026-12-25"
   },
@@ -286257,7 +286257,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=59161",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-08-15",
    "review_date": "2026-12-25"
   },
@@ -286285,7 +286285,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=59161",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-08-15",
    "review_date": "2026-12-25"
   },
@@ -286313,7 +286313,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=59161",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-08-15",
    "review_date": "2026-12-25"
   },
@@ -286369,7 +286369,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=59161",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-08-15",
    "review_date": "2026-12-25"
   },
@@ -286425,7 +286425,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=59161",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-08-15",
    "review_date": "2026-12-25"
   },
@@ -286453,7 +286453,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=59161",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-08-15",
    "review_date": "2026-12-25"
   },
@@ -286481,7 +286481,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=59161",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-08-15",
    "review_date": "2026-12-25"
   },
@@ -286509,7 +286509,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=59161",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-08-15",
    "review_date": "2026-12-25"
   },
@@ -286537,7 +286537,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=59161",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-08-15",
    "review_date": "2026-12-25"
   },
@@ -286593,7 +286593,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=59161",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-08-15",
    "review_date": "2026-12-25"
   },
@@ -286705,7 +286705,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=59161",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-08-15",
    "review_date": "2026-12-25"
   },
@@ -286845,7 +286845,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=59161",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-04-01 a 2015-06-30: todas as contas em zero. O lucro acumulado até 2015-06-30 (R$ -218863 mil) menos o do acumulado anterior (R$ -200453 mil, documento 57535) dá R$ -18410 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-08-15",
    "review_date": "2026-12-25"
   },
@@ -288917,7 +288917,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60908",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-11",
    "review_date": "2026-12-25"
   },
@@ -288945,7 +288945,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60908",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-11",
    "review_date": "2026-12-25"
   },
@@ -288973,7 +288973,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60908",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-11",
    "review_date": "2026-12-25"
   },
@@ -289001,7 +289001,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60908",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-11",
    "review_date": "2026-12-25"
   },
@@ -289057,7 +289057,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60908",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-11",
    "review_date": "2026-12-25"
   },
@@ -289113,7 +289113,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60908",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-11",
    "review_date": "2026-12-25"
   },
@@ -289141,7 +289141,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60908",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-11",
    "review_date": "2026-12-25"
   },
@@ -289169,7 +289169,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60908",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-11",
    "review_date": "2026-12-25"
   },
@@ -289197,7 +289197,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60908",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-11",
    "review_date": "2026-12-25"
   },
@@ -289225,7 +289225,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60908",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-11",
    "review_date": "2026-12-25"
   },
@@ -289281,7 +289281,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60908",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-11",
    "review_date": "2026-12-25"
   },
@@ -289393,7 +289393,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60908",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-11",
    "review_date": "2026-12-25"
   },
@@ -289533,7 +289533,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60908",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2015-07-01 a 2015-09-30: todas as contas em zero. O lucro acumulado até 2015-09-30 (R$ -673551 mil) menos o do acumulado anterior (R$ -218863 mil, documento 59161) dá R$ -454688 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-11",
    "review_date": "2026-12-25"
   },
@@ -330329,7 +330329,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60601",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE individual, 2016-07-01 a 2016-09-30: todas as contas em zero. O lucro acumulado até 2016-09-30 (R$ -2281 mil) menos o do acumulado anterior (R$ -4330 mil, documento 59132) dá R$ 2049 mil: a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.",
+   "source_location": "DRE individual, 2016-07-01 a 2016-09-30: todas as contas em zero. O lucro acumulado até 2016-09-30 (R$ -2281 mil) menos o do acumulado anterior (R$ -4330 mil, documento 59132) dá R$ 2049 mil: a companhia não preencheu o trimestre. O acumulado publicado é o de outro período, e essa diferença não vale: o motor tira a linha do acumulado corrigido por outra regra curada.",
    "evidence_available_date": "2016-11-10",
    "review_date": "2026-12-25"
   },
