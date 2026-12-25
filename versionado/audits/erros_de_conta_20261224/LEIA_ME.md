@@ -32,13 +32,13 @@ Corrigir só o lucro abriria uma divergência com o lucro antes dos impostos, e 
 | `soma_da_propria_demonstracao` | As operações continuadas (3.09) mais as descontinuadas (3.10) já dão o lucro provado | Corrige só o lucro | 1 |
 | `antes_dos_impostos` | O fluxo de caixa do documento traz o lucro antes dos impostos certo | Corrige 3.07, 3.09 e 3.11 | 12 |
 | `conta_sem_prova` | O documento prova o lucro, mas não diz qual conta acima dele está errada | Corrige o lucro. 3.07, 3.08, 3.09 e 3.10 ficam vazias, com causa. A 3.07 fica quando o fluxo de caixa a confirma | 61 |
-| `lucro_de_outro_periodo` | Os outros quadros repetem um valor, mas ele é o lucro de outra janela da companhia (`repeticoes.csv`) | Nenhum dos dois números vale: do EBIT ao lucro, tudo fica vazio, com causa | 2 |
+| `lucro_de_outro_periodo` | Os outros quadros repetem um valor, mas ele é o lucro de outra janela da companhia (`repeticoes.csv`) | Nenhum dos dois números vale: da 3.07 ao lucro, tudo fica vazio, com causa | 2 |
 
 Quatro regras completam:
 
 - **A divisão entre os sócios** que não soma o lucro certo é trocada pela da mutação do patrimônio, que tem uma coluna para cada parte. Sem ela, fica vazia (o comparativo do ITR 06/2026 da Vivara e a versão 1 de três ITR, da Equatorial e da Contax).
 - **O EBIT e as contas acima dele** só são corrigidos quando outro documento mostra a linha. Se ele é posterior, a correção vale desde a entrega dele, como manda a regra da data da prova. São sete casos: Sansuy 2022, Ferrovia Centro-Atlântica 2024, BR Malls 09/2023 e 2023, Log-In 03/2022, Serena 2021 e Cury 03/2023.
-- **O EBIT que nenhum documento confirma** fica vazio, com causa (coluna `ebit`, `sem_prova`: 52 janelas de 35 companhias). Ele fica como publicado quando outro documento com o lucro certo o repete, ou quando o fluxo de caixa confirma o lucro antes dos impostos. Onde dá para conferir, o EBIT publicado estava errado em 15 de 24 casos. É a recomendação da revisão independente, e a escolha é do pesquisador (cartão de 24/12/2026).
+- **O EBIT que nenhum documento confirma** fica como publicado, por decisão do pesquisador (cartão respondido em 25/12/2026, 00:08 UTC: "Manter o publicado"). São 52 janelas de 35 companhias, com `sem_prova` na coluna `ebit`. Nas demais, a coluna traz o documento que o confirma. Quem usar o EBIT dessas janelas deve saber que ele pode carregar o mesmo erro do lucro: onde dá para conferir, o publicado estava errado em 15 de 24 casos.
 - **Diferença menor que 1% do lucro**, sem prova de qual conta errou, fica como publicada. Corrigir trocaria um erro pequeno por quatro contas vazias. A Rossi 09/2023 e a Dasa 2024 estão nesse grupo e têm um documento posterior com o lucro certo.
 
 O valor publicado continua guardado. A correção do lucro, da receita e do caixa vale desde a entrega do documento.

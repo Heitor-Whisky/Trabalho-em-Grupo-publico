@@ -204736,34 +204736,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_151434_09e518b7f0c37b4e6f",
-   "match": {
-    "company_id": "BR_CVM_000701",
-    "document_id": "151434",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2025-01-01",
-    "end_date": "2025-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "09e518b7f0c37b4e6f76e840a5088c18ccaddca41b1c2b8d50642dec3b067b96"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-8575000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=151434",
-   "source_sha256": "1eecb6aeccf0333bd8cdf67ea98ee23a4f484dc772b4eed2ccbf12e517b36386",
-   "source_location": "DRE, 2025-01-01 a 2025-06-30: o lucro (3.11) é R$ -27739 mil na demonstração do resultado e R$ -28127 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Prejuízo do exercício), R$ -28127 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -28127 mil; valor adicionado (7.08.04), R$ -28127 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -28127 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2025-08-14",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_151434_8794ac188943a3c9b3",
    "match": {
     "company_id": "BR_CVM_000701",
@@ -204902,34 +204874,6 @@
    "source_sha256": "1eecb6aeccf0333bd8cdf67ea98ee23a4f484dc772b4eed2ccbf12e517b36386",
    "source_location": "DRE, 2025-01-01 a 2025-06-30: o lucro (3.11) é R$ -27739 mil na demonstração do resultado e R$ -28127 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Prejuízo do exercício), R$ -28127 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -28127 mil; valor adicionado (7.08.04), R$ -28127 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -28127 mil. Regra erros_de_conta_20261224",
    "evidence_available_date": "2025-08-14",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_160857_dcacaf8a84b2ecebb9",
-   "match": {
-    "company_id": "BR_CVM_000701",
-    "document_id": "160857",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2025-01-01",
-    "end_date": "2025-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "dcacaf8a84b2ecebb90465d53e8fb15f0969a1062d5e2740d965562e052b28ee"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-8575000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160857",
-   "source_sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b",
-   "source_location": "DRE, 2025-01-01 a 2025-06-30: o lucro (3.11) é R$ -27739 mil na demonstração do resultado e R$ -28127 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Prejuízo do exercício), R$ -28127 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -28127 mil; valor adicionado (7.08.04), R$ -28127 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -28127 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2026-08-14",
    "review_date": "2026-12-24"
   },
   {
@@ -205074,34 +205018,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_157322_7ee42bd5fb9ae05f1f",
-   "match": {
-    "company_id": "BR_CVM_000701",
-    "document_id": "157322",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2026-01-01",
-    "end_date": "2026-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "7ee42bd5fb9ae05f1f2613ad4dba7269d54bf3e9015e44bd782ac838a9910c19"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "6101000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157322",
-   "source_sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b",
-   "source_location": "DRE, 2026-01-01 a 2026-03-31: o lucro (3.11) é R$ -1226 mil na demonstração do resultado e R$ -1325 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Prejuízo do exercício), R$ -1325 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -1325 mil; valor adicionado (7.08.04), R$ -1326 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -1326 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2026-05-13",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_157322_bc361e402d67f80a3e",
    "match": {
     "company_id": "BR_CVM_000701",
@@ -205243,34 +205159,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_157454_23ddeaf8bcac252a18",
-   "match": {
-    "company_id": "BR_CVM_003204",
-    "document_id": "157454",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2026-01-01",
-    "end_date": "2026-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "23ddeaf8bcac252a18e106cd4d69b842625d8c07abeb165afa773f5266ea34c7"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "340602000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157454",
-   "source_sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b",
-   "source_location": "DRE, 2026-01-01 a 2026-03-31: o lucro (3.11) é R$ 170909 mil na demonstração do resultado e R$ 170706 mil nos outros quadros do mesmo documento: valor adicionado (7.08.04), R$ 170706 mil; soma dos sócios (3.11.01 e 3.11.02), R$ 170705 mil. O fluxo de caixa (6.01.01.01, Lucro antes dos tributos) traz o lucro antes dos impostos (3.07) certo, R$ 235581 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2026-05-14",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_157454_36d615819ab85ac5e6",
    "match": {
     "company_id": "BR_CVM_003204",
@@ -205355,34 +205243,6 @@
    "source_sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b",
    "source_location": "DRE, 2026-01-01 a 2026-03-31: o lucro (3.11) é R$ 170909 mil na demonstração do resultado e R$ 170706 mil nos outros quadros do mesmo documento: valor adicionado (7.08.04), R$ 170706 mil; soma dos sócios (3.11.01 e 3.11.02), R$ 170705 mil. O fluxo de caixa (6.01.01.01, Lucro antes dos tributos) traz o lucro antes dos impostos (3.07) certo, R$ 235581 mil. Regra erros_de_conta_20261224",
    "evidence_available_date": "2026-05-14",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_144734_f28b11246438659637",
-   "match": {
-    "company_id": "BR_CVM_003549",
-    "document_id": "144734",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2024-01-01",
-    "end_date": "2024-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "f28b1124643865963756478ad158b61e99c931d634fe24237fc8ec122eb386d0"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-189000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=144734",
-   "source_sha256": "0dd854dc8766f0c6d13d876316e3583a14779388c3ba214e276b057cef43f0bb",
-   "source_location": "DRE, 2024-01-01 a 2024-12-31: o lucro (3.11) é R$ -189 mil na demonstração do resultado e R$ 30125 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro (Prejuizo) do Exercicio), R$ 30125 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 30125 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 30125 mil; valor adicionado (7.08.04), R$ 30125 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2025-02-12",
    "review_date": "2026-12-24"
   },
   {
@@ -205553,34 +205413,6 @@
    "source_sha256": "0dd854dc8766f0c6d13d876316e3583a14779388c3ba214e276b057cef43f0bb",
    "source_location": "DRE, 2024-01-01 a 2024-12-31: o lucro (3.11) é R$ -189 mil na demonstração do resultado e R$ 30125 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro (Prejuizo) do Exercicio), R$ 30125 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 30125 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 30125 mil; valor adicionado (7.08.04), R$ 30125 mil. A parte dos sócios vem da mutação do patrimônio (5.05.01). Regra erros_de_conta_20261224",
    "evidence_available_date": "2025-02-12",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_154621_a4b64bc99c72ffe21c",
-   "match": {
-    "company_id": "BR_CVM_003549",
-    "document_id": "154621",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2024-01-01",
-    "end_date": "2024-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "a4b64bc99c72ffe21c0060c8eed0ff90c2670705f7e812a1fad6537510f21e51"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-189000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154621",
-   "source_sha256": "37b26bb7ee8354f3f25abb66ae00a75bc98115cce5c5dcf6decce0990b1e520e",
-   "source_location": "DRE, 2024-01-01 a 2024-12-31: o lucro (3.11) é R$ -189 mil na demonstração do resultado e R$ 30125 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro (Prejuizo) do Exercicio), R$ 30125 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 30125 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 30125 mil; valor adicionado (7.08.04), R$ 30125 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2026-02-06",
    "review_date": "2026-12-24"
   },
   {
@@ -206073,34 +205905,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_50061_6afa447a208c5a8d09",
-   "match": {
-    "company_id": "BR_CVM_004448",
-    "document_id": "50061",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": false,
-    "start_date": "2015-01-01",
-    "end_date": "2015-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "6afa447a208c5a8d091fe497212d115abb41cc655ba439acf6be5657d76eb685"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-28473000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50061",
-   "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE, 2015-01-01 a 2015-06-30: o lucro (3.11) é R$ -218863 mil na demonstração do resultado e R$ -419316 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -419316 mil; valor adicionado (7.08.04), R$ -419316 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2015-08-14",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_50061_ce456e6cc72ccfdc30",
    "match": {
     "company_id": "BR_CVM_004448",
@@ -206239,34 +206043,6 @@
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
    "source_location": "DRE, 2015-01-01 a 2015-06-30: o lucro (3.11) é R$ -218863 mil na demonstração do resultado e R$ -419316 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -419316 mil; valor adicionado (7.08.04), R$ -419316 mil. Regra erros_de_conta_20261224",
    "evidence_available_date": "2015-08-14",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_121881_c87c80671a70867a4c",
-   "match": {
-    "company_id": "BR_CVM_004448",
-    "document_id": "121881",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2022-01-01",
-    "end_date": "2022-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "c87c80671a70867a4c5bce767e8f7a999d9ee7881b6b4c22be8c655a79c541c2"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "161000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121881",
-   "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
-   "source_location": "DRE, 2022-01-01 a 2022-09-30: o lucro (3.11) é R$ -2235972 mil na demonstração do resultado e R$ -2260832 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -2260832 mil; valor adicionado (7.08.04), R$ -2260832 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -2260832 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2022-11-11",
    "review_date": "2026-12-24"
   },
   {
@@ -206556,34 +206332,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_15433_f40c3b21447c116416",
-   "match": {
-    "company_id": "BR_CVM_004693",
-    "document_id": "15433",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": false,
-    "start_date": "2011-01-01",
-    "end_date": "2011-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "f40c3b21447c116416fa4a1ac439b5bdcd7cbaff34509e31a6b8e7209f759ee9"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-6493000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=15433",
-   "source_sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
-   "source_location": "DRE, 2011-01-01 a 2011-12-31: o lucro (3.11) é R$ -17251 mil na demonstração do resultado e R$ -17678 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.04, Prejuízo/Lucro Líquido do Exercício), R$ -17678 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -17678 mil; valor adicionado (7.08.04), R$ -17678 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2012-03-27",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_15433_bad0477355ca9f3b2d",
    "match": {
     "company_id": "BR_CVM_004693",
@@ -206725,34 +206473,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_25228_b3209b7cc26a1de0b3",
-   "match": {
-    "company_id": "BR_CVM_004693",
-    "document_id": "25228",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": false,
-    "start_date": "2011-01-01",
-    "end_date": "2011-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "b3209b7cc26a1de0b3b1b6835945a5aff61c913ad268b8f44111ea474f4185a0"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-6493000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=25228",
-   "source_sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
-   "source_location": "DRE, 2011-01-01 a 2011-12-31: o lucro (3.11) é R$ -17251 mil na demonstração do resultado e R$ -17678 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.04, Prejuízo/Lucro Líquido do Exercício), R$ -17678 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -17678 mil; valor adicionado (7.08.04), R$ -17678 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2013-03-25",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_25228_e1cf4999bb66dfdaa8",
    "match": {
     "company_id": "BR_CVM_004693",
@@ -206891,34 +206611,6 @@
    "source_sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
    "source_location": "DRE, 2011-01-01 a 2011-12-31: o lucro (3.11) é R$ -17251 mil na demonstração do resultado e R$ -17678 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.04, Prejuízo/Lucro Líquido do Exercício), R$ -17678 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -17678 mil; valor adicionado (7.08.04), R$ -17678 mil. Regra erros_de_conta_20261224",
    "evidence_available_date": "2013-03-25",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_113393_5ed091092563ac7692",
-   "match": {
-    "company_id": "BR_CVM_006815",
-    "document_id": "113393",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2021-01-01",
-    "end_date": "2021-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "5ed091092563ac7692e6974fb16542b9442ab1707f44caed032f2382fc150ca7"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-42892000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=113393",
-   "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-09-30: o lucro (3.11) é R$ -53599 mil na demonstração do resultado e R$ -54925 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -54925 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -54925 mil; valor adicionado (7.08.04), R$ -54925 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2022-03-31",
    "review_date": "2026-12-24"
   },
   {
@@ -207089,34 +206781,6 @@
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
    "source_location": "DRE, 2021-01-01 a 2021-09-30: o lucro (3.11) é R$ -53599 mil na demonstração do resultado e R$ -54925 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -54925 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -54925 mil; valor adicionado (7.08.04), R$ -54925 mil. A parte dos sócios vem da mutação do patrimônio (5.05.01). Regra erros_de_conta_20261224",
    "evidence_available_date": "2022-03-31",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_123568_a97938042016e9bba0",
-   "match": {
-    "company_id": "BR_CVM_006815",
-    "document_id": "123568",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2021-01-01",
-    "end_date": "2021-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "a97938042016e9bba0fc96d219e0fa0e9b2b914651750b06562bd40d4a1b96ae"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-42892000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=123568",
-   "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
-   "source_location": "DRE, 2021-01-01 a 2021-09-30: o lucro (3.11) é R$ -53599 mil na demonstração do resultado e R$ -54925 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -54925 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -54925 mil; valor adicionado (7.08.04), R$ -54925 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2023-02-15",
    "review_date": "2026-12-24"
   },
   {
@@ -207522,34 +207186,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_162698_e483d692ac59592715",
-   "match": {
-    "company_id": "BR_CVM_009083",
-    "document_id": "162698",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": false,
-    "start_date": "2025-01-01",
-    "end_date": "2025-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "e483d692ac595927159712ccc5e847dc3dd2ec04a3027572f924ddddf18feced"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-3216000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162698",
-   "source_sha256": "0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500",
-   "source_location": "DRE, 2025-01-01 a 2025-09-30: o lucro (3.11) é R$ -4006 mil na demonstração do resultado e R$ -10201 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -10201 mil; valor adicionado (7.08.04), R$ -10201 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2026-11-16",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_162698_73f0dcdf74b7564a83",
    "match": {
     "company_id": "BR_CVM_009083",
@@ -207691,34 +207327,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_50964_204f5f5311a6542c86",
-   "match": {
-    "company_id": "BR_CVM_010596",
-    "document_id": "50964",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": false,
-    "start_date": "2012-01-01",
-    "end_date": "2012-06-30",
-    "currency": "REAL",
-    "scale": "UNIDADE",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "204f5f5311a6542c86a1c7488e3aa146041feb7621a55b02d2486987ca411620"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-990757",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50964",
-   "source_sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
-   "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2011-01-01 a 2011-06-30 no documento 50961. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2015-10-16",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_50964_c8450c666bacd05d4e",
    "match": {
     "company_id": "BR_CVM_010596",
@@ -207855,34 +207463,6 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50964",
    "source_sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
    "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2011-01-01 a 2011-06-30 no documento 50961. A 3.11 fica vazia. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2015-10-16",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_50965_eb052de59717a3cc0e",
-   "match": {
-    "company_id": "BR_CVM_010596",
-    "document_id": "50965",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": false,
-    "start_date": "2012-01-01",
-    "end_date": "2012-09-30",
-    "currency": "REAL",
-    "scale": "UNIDADE",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "eb052de59717a3cc0e871ca72786dc1212e975b8cd689203dff7e88dec0446f5"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-1312713",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50965",
-   "source_sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
-   "source_location": "DRE, 2012-01-01 a 2012-09-30: o lucro (3.11) é R$ -2080 mil na demonstração do resultado e R$ -8684 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -8684 mil; valor adicionado (7.08.04), R$ -8684 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
    "evidence_available_date": "2015-10-16",
    "review_date": "2026-12-24"
   },
@@ -208343,34 +207923,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_60601_4bafd8e9cf7f7b69d6",
-   "match": {
-    "company_id": "BR_CVM_011215",
-    "document_id": "60601",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": false,
-    "start_date": "2016-01-01",
-    "end_date": "2016-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "4bafd8e9cf7f7b69d6932744e16e5215ea68f22acb6dd96aaabc18a44ad2721c"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-152000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60601",
-   "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE, 2016-01-01 a 2016-09-30: o lucro (3.11) é R$ -2281 mil na demonstração do resultado e R$ -6614 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -6614 mil; valor adicionado (7.08.04), R$ -6614 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2016-11-10",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_60601_957246d92dc3cd6bfe",
    "match": {
     "company_id": "BR_CVM_011215",
@@ -208512,34 +208064,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_155955_d9de6381fa1ee998db",
-   "match": {
-    "company_id": "BR_CVM_011975",
-    "document_id": "155955",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2025-01-01",
-    "end_date": "2025-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "d9de6381fa1ee998db4c7bda2715023bb2193358276d6759931826c133777b17"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-386034000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155955",
-   "source_sha256": "37b26bb7ee8354f3f25abb66ae00a75bc98115cce5c5dcf6decce0990b1e520e",
-   "source_location": "DRE, 2025-01-01 a 2025-12-31: o lucro (3.11) é R$ -618309 mil na demonstração do resultado e R$ -620309 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -620309 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -620309 mil; valor adicionado (7.08.04), R$ -620309 mil. O fluxo de caixa (6.01.01.01, Prejuízo antes Imposto de Renda e Contribuição Social) traz o lucro antes dos impostos (3.07) certo, R$ -537915 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2026-03-31",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_155955_6f470fb83f98bbd51d",
    "match": {
     "company_id": "BR_CVM_011975",
@@ -208653,34 +208177,6 @@
    "source_sha256": "37b26bb7ee8354f3f25abb66ae00a75bc98115cce5c5dcf6decce0990b1e520e",
    "source_location": "DRE, 2025-01-01 a 2025-12-31: o lucro (3.11) é R$ -618309 mil na demonstração do resultado e R$ -620309 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -620309 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -620309 mil; valor adicionado (7.08.04), R$ -620309 mil. O fluxo de caixa (6.01.01.01, Prejuízo antes Imposto de Renda e Contribuição Social) traz o lucro antes dos impostos (3.07) certo, R$ -537915 mil. A parte dos sócios vem da mutação do patrimônio (5.05.01). Regra erros_de_conta_20261224",
    "evidence_available_date": "2026-03-31",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_123952_20597ffebcf9f2b874",
-   "match": {
-    "company_id": "BR_CVM_011991",
-    "document_id": "123952",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2022-01-01",
-    "end_date": "2022-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "20597ffebcf9f2b87440c8992d2d43d3be207c907407443e0eaa0fb29f4c6b80"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "7940000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=123952",
-   "source_sha256": "0938723d8459507c8d31ce84cdc958b175ea019249d437145975f2bd22543932",
-   "source_location": "DRE, 2022-01-01 a 2022-12-31: o lucro (3.11) é R$ 24042 mil na demonstração do resultado e R$ 29902 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do período), R$ 29902 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 29902 mil; valor adicionado (7.08.04), R$ 29902 mil; soma dos sócios (3.11.01 e 3.11.02), R$ 29902 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2023-03-08",
    "review_date": "2026-12-24"
   },
   {
@@ -208822,34 +208318,6 @@
    "source_sha256": "0938723d8459507c8d31ce84cdc958b175ea019249d437145975f2bd22543932",
    "source_location": "DRE, 2022-01-01 a 2022-12-31: o lucro (3.11) é R$ 24042 mil na demonstração do resultado e R$ 29902 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do período), R$ 29902 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 29902 mil; valor adicionado (7.08.04), R$ 29902 mil; soma dos sócios (3.11.01 e 3.11.02), R$ 29902 mil. Regra erros_de_conta_20261224",
    "evidence_available_date": "2023-03-08",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_134382_c992e0c1256b4d7f40",
-   "match": {
-    "company_id": "BR_CVM_011991",
-    "document_id": "134382",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2022-01-01",
-    "end_date": "2022-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "c992e0c1256b4d7f40c4f7621ce34af5742eca360e73044adb742520190d8aef"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "7940000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=134382",
-   "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261",
-   "source_location": "DRE, 2022-01-01 a 2022-12-31: o lucro (3.11) é R$ 24042 mil na demonstração do resultado e R$ 29902 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do período), R$ 29902 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 29902 mil; valor adicionado (7.08.04), R$ 29902 mil; soma dos sócios (3.11.01 e 3.11.02), R$ 29902 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2024-03-01",
    "review_date": "2026-12-24"
   },
   {
@@ -209541,34 +209009,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_130505_165d0ee7418b170a38",
-   "match": {
-    "company_id": "BR_CVM_012823",
-    "document_id": "130505",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2023-01-01",
-    "end_date": "2023-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "165d0ee7418b170a38a35b3fdf247e9c2681f21be11399750fe0a44780b12a48"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "12328000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=130505",
-   "source_sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
-   "source_location": "DRE, 2023-01-01 a 2023-06-30: o lucro (3.11) é R$ 9615 mil na demonstração do resultado e R$ 8288 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Líquido do Exercício), R$ 8288 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 8288 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 8288 mil; valor adicionado (7.08.04), R$ 8288 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2023-08-15",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_130505_bffa49ed2b4832770a",
    "match": {
     "company_id": "BR_CVM_012823",
@@ -209768,34 +209208,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_113120_b860baf135e9374d80",
-   "match": {
-    "company_id": "BR_CVM_013439",
-    "document_id": "113120",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2021-01-01",
-    "end_date": "2021-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "b860baf135e9374d805936a6e3d2a39eff3f7d3ac976a6502f310f48f3bd8d04"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "68327000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=113120",
-   "source_sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
-   "source_location": "DRE, 2021-01-01 a 2021-12-31: o lucro (3.11) é R$ 88794 mil na demonstração do resultado e R$ 89295 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 89295 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 89295 mil; valor adicionado (7.08.04), R$ 89295 mil. O fluxo de caixa (6.01.01.01, Resultado Líquido Antes do IR e CSLL) traz o lucro antes dos impostos (3.07) certo, R$ 104008 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2022-03-29",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_113120_20b0c4154cbfbfaf40",
    "match": {
     "company_id": "BR_CVM_013439",
@@ -209909,34 +209321,6 @@
    "source_sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
    "source_location": "DRE, 2021-01-01 a 2021-12-31: o lucro (3.11) é R$ 88794 mil na demonstração do resultado e R$ 89295 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 89295 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 89295 mil; valor adicionado (7.08.04), R$ 89295 mil. O fluxo de caixa (6.01.01.01, Resultado Líquido Antes do IR e CSLL) traz o lucro antes dos impostos (3.07) certo, R$ 104008 mil. A parte dos sócios vem da mutação do patrimônio (5.05.01). Regra erros_de_conta_20261224",
    "evidence_available_date": "2022-03-29",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_114754_a2923357476b2eb190",
-   "match": {
-    "company_id": "BR_CVM_013854",
-    "document_id": "114754",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": false,
-    "start_date": "2022-01-01",
-    "end_date": "2022-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "a2923357476b2eb1909f1d8bc86009c573ef9d5ca5aef2549f10359f74b646b5"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-58000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=114754",
-   "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
-   "source_location": "DRE, 2022-01-01 a 2022-03-31: o lucro (3.11) é R$ -58 mil na demonstração do resultado e R$ -69 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -69 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -69 mil; valor adicionado (7.08.04), R$ -69 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2022-05-11",
    "review_date": "2026-12-24"
   },
   {
@@ -210078,34 +209462,6 @@
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
    "source_location": "DRE, 2022-01-01 a 2022-03-31: o lucro (3.11) é R$ -58 mil na demonstração do resultado e R$ -69 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -69 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -69 mil; valor adicionado (7.08.04), R$ -69 mil. Regra erros_de_conta_20261224",
    "evidence_available_date": "2022-05-11",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_126618_c9657f203908664f08",
-   "match": {
-    "company_id": "BR_CVM_013854",
-    "document_id": "126618",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": false,
-    "start_date": "2022-01-01",
-    "end_date": "2022-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "c9657f203908664f083e2bc44b8d99b5812c229545447318acc9736c0f2ea80f"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-58000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=126618",
-   "source_sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
-   "source_location": "DRE, 2022-01-01 a 2022-03-31: o lucro (3.11) é R$ -58 mil na demonstração do resultado e R$ -69 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -69 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -69 mil; valor adicionado (7.08.04), R$ -69 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2023-05-15",
    "review_date": "2026-12-24"
   },
   {
@@ -211203,34 +210559,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_142800_f0ffe320f601b8d4d4",
-   "match": {
-    "company_id": "BR_CVM_016616",
-    "document_id": "142800",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": false,
-    "start_date": "2024-01-01",
-    "end_date": "2024-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "f0ffe320f601b8d4d42422190617752b34033f63e54356b02149c07dc9303c9e"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "290102000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=142800",
-   "source_sha256": "5082a00a99a2779e2d61e5bfc6c70393d4c6b321468bd54843b71be90b627719",
-   "source_location": "DRE, 2024-01-01 a 2024-09-30: o lucro (3.11) é R$ 167004 mil na demonstração do resultado e R$ 359728 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 359728 mil; valor adicionado (7.08.04), R$ 359728 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2024-11-08",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_142800_9a55992dc39a68f5d8",
    "match": {
     "company_id": "BR_CVM_016616",
@@ -211538,34 +210866,6 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=6250",
    "source_sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
    "source_location": "DRE, 2010-01-01 a 2010-12-31: o lucro (3.11) é R$ -19356 mil na demonstração do resultado e R$ -24696 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Prejuízo líquido do exercício), R$ -24696 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -24696 mil. A parte dos sócios vem da mutação do patrimônio (5.05.01). Regra erros_de_conta_20261224",
-   "evidence_available_date": "2011-04-01",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_6231_2f1fde75d9ee4221c8",
-   "match": {
-    "company_id": "BR_CVM_016861",
-    "document_id": "6231",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": false,
-    "start_date": "2009-01-01",
-    "end_date": "2009-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "2f1fde75d9ee4221c839468f5fcb7f5f2ee50d4df1264fbc7381ab01da8a09b3"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "55959000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=6231",
-   "source_sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: o lucro (3.11) é R$ 34174 mil na demonstração do resultado e R$ 32515 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.02, Lucro/Prejuízo do Exercício), R$ 32515 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 32515 mil; valor adicionado (7.08.04), R$ 32515 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
    "evidence_available_date": "2011-04-01",
    "review_date": "2026-12-24"
   },
@@ -211994,34 +211294,6 @@
    "source_sha256": "5082a00a99a2779e2d61e5bfc6c70393d4c6b321468bd54843b71be90b627719",
    "source_location": "DRE, 2024-01-01 a 2024-03-31: o lucro (3.11) é R$ -21390 mil na demonstração do resultado e R$ 129515 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, (Prejuízo) lucro líquido), R$ 129515 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 129515 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 129515 mil; valor adicionado (7.08.04), R$ 129515 mil. A parte dos sócios vem da mutação do patrimônio (5.05.01). Regra erros_de_conta_20261224",
    "evidence_available_date": "2024-06-14",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_157597_7a1eb05cc8fe26ac68",
-   "match": {
-    "company_id": "BR_CVM_019305",
-    "document_id": "157597",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2026-01-01",
-    "end_date": "2026-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "7a1eb05cc8fe26ac68105a820f1c20956fea07cc927a52833639eeb69ee509a8"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "16850000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157597",
-   "source_sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b",
-   "source_location": "DRE, 2026-01-01 a 2026-03-31: o lucro (3.11) é R$ 19009 mil na demonstração do resultado e R$ 9692 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Prejuizo do Trimestre), R$ 9692 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 9692 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 9692 mil; valor adicionado (7.08.04), R$ 9692 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2026-05-15",
    "review_date": "2026-12-24"
   },
   {
@@ -212883,34 +212155,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_121442_272afa7fa815998bcd",
-   "match": {
-    "company_id": "BR_CVM_020028",
-    "document_id": "121442",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2022-01-01",
-    "end_date": "2022-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "272afa7fa815998bcdff3d324dd72b6e7f2f8ee2e2d1179a0361d0dc1283c002"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "249077000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121442",
-   "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
-   "source_location": "DRE, 2022-01-01 a 2022-09-30: o lucro (3.11) é R$ 78103 mil na demonstração do resultado e R$ 664 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 664 mil; soma dos sócios (3.11.01 e 3.11.02), R$ 664 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2022-11-08",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_121442_ab5c0694de75815a9d",
    "match": {
     "company_id": "BR_CVM_020028",
@@ -213284,34 +212528,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_12721_4dd41b3bf404d5f3af",
-   "match": {
-    "company_id": "BR_CVM_020184",
-    "document_id": "12721",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": false,
-    "start_date": "2011-01-01",
-    "end_date": "2011-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "4dd41b3bf404d5f3aff6127a5a000a0bb8470796c0052ec3fca8a718a4347616"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-32000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12721",
-   "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2011-01-01 a 2011-09-30: o lucro (3.11) é R$ -33 mil na demonstração do resultado e R$ -17 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Líquido (Prejuízo) do Período), R$ -17 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -17 mil; valor adicionado (7.08.04), R$ -17 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2011-11-11",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_12721_04d3002cd0ea46fd49",
    "match": {
     "company_id": "BR_CVM_020184",
@@ -213537,34 +212753,6 @@
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
    "source_location": "DRE, 2021-01-01 a 2021-09-30: o lucro (3.11) é R$ 266387 mil na demonstração do resultado e R$ 161042 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro/Prejuízo Líquido do Período), R$ 161042 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 161042 mil; valor adicionado (7.08.04), R$ 161042 mil; soma dos sócios (3.11.01 e 3.11.02), R$ 161042 mil. A primeira conta errada é a 3.07: o documento 109692, de 2021-11-10, traz as mesmas contas com R$ 164485 mil nela. Regra erros_de_conta_20261224",
    "evidence_available_date": "2022-11-09",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_132671_6d72962933a0f43ad0",
-   "match": {
-    "company_id": "BR_CVM_020630",
-    "document_id": "132671",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2023-01-01",
-    "end_date": "2023-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "6d72962933a0f43ad06d3ca49fb1624ed259b4c4c70b869d8c10c26b1d8e3905"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-10580000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=132671",
-   "source_sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
-   "source_location": "DRE, 2023-01-01 a 2023-09-30: o lucro (3.11) é R$ -10100 mil na demonstração do resultado e R$ -10075 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -10075 mil; valor adicionado (7.08.04), R$ -10076 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -10075 mil. O fluxo de caixa (6.01.01.10, Prejuízo antes do imposto de renda e da contribuição social) traz o lucro antes dos impostos (3.07) certo, R$ -10043 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2023-11-14",
    "review_date": "2026-12-24"
   },
   {
@@ -214028,34 +213216,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_42296_c4c6b05bd2dfdf0dba",
-   "match": {
-    "company_id": "BR_CVM_022179",
-    "document_id": "42296",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": false,
-    "start_date": "2014-01-01",
-    "end_date": "2014-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "c4c6b05bd2dfdf0dba897ca5344c5fec0ad723792593f61edba435fa6361860e"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "5369000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=42296",
-   "source_sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
-   "source_location": "DRE, 2014-01-01 a 2014-09-30: o lucro (3.11) é R$ 5539 mil na demonstração do resultado e R$ 12242 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 12242 mil; valor adicionado (7.08.04), R$ 12242 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2014-11-12",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_42296_d7592ef27b6b8b8d4f",
    "match": {
     "company_id": "BR_CVM_022179",
@@ -214281,34 +213441,6 @@
    "source_sha256": "1eecb6aeccf0333bd8cdf67ea98ee23a4f484dc772b4eed2ccbf12e517b36386",
    "source_location": "DRE, 2024-01-01 a 2024-09-30: o lucro (3.11) é R$ 406429 mil na demonstração do resultado e R$ 406450 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Líquido do Período), R$ 406450 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 406450 mil; valor adicionado (7.08.04), R$ 406450 mil; soma dos sócios (3.11.01 e 3.11.02), R$ 406450 mil. A primeira conta errada é a 3.07: o documento 143851, de 2024-12-17, traz as mesmas contas com R$ 360190 mil nela. Regra erros_de_conta_20261224",
    "evidence_available_date": "2025-11-10",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_160518_9c3bc6555c982bfc67",
-   "match": {
-    "company_id": "BR_CVM_022454",
-    "document_id": "160518",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2026-01-01",
-    "end_date": "2026-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "9c3bc6555c982bfc67cd79d8fd054c358c2b5fd1f19c58f2f048e1c3d10a063c"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-7270000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160518",
-   "source_sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b",
-   "source_location": "DRE, 2026-01-01 a 2026-06-30: o lucro (3.11) é R$ -25213 mil na demonstração do resultado e R$ -18607 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro líquido (prejuízo) do trimestre), R$ -18607 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -18607 mil; valor adicionado (7.08.04), R$ -18606 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -18607 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2026-08-12",
    "review_date": "2026-12-24"
   },
   {
@@ -214656,34 +213788,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_146392_1cbd0bc87abc36670c",
-   "match": {
-    "company_id": "BR_CVM_024058",
-    "document_id": "146392",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2024-01-01",
-    "end_date": "2024-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "1cbd0bc87abc36670c89b800979ba4c54e8b331088323a31450ca807abb9b2c3"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "113009000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=146392",
-   "source_sha256": "0dd854dc8766f0c6d13d876316e3583a14779388c3ba214e276b057cef43f0bb",
-   "source_location": "DRE, 2024-01-01 a 2024-12-31: o lucro (3.11) é R$ -111202 mil na demonstração do resultado e R$ -117236 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro (prejuízo) líquido do exercício), R$ -117236 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -117236 mil; valor adicionado (7.08.04), R$ -117236 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -117236 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2025-04-15",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_146392_613ca51a7273f2a010",
    "match": {
     "company_id": "BR_CVM_024058",
@@ -214822,34 +213926,6 @@
    "source_sha256": "0dd854dc8766f0c6d13d876316e3583a14779388c3ba214e276b057cef43f0bb",
    "source_location": "DRE, 2024-01-01 a 2024-12-31: o lucro (3.11) é R$ -111202 mil na demonstração do resultado e R$ -117236 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro (prejuízo) líquido do exercício), R$ -117236 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -117236 mil; valor adicionado (7.08.04), R$ -117236 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -117236 mil. Regra erros_de_conta_20261224",
    "evidence_available_date": "2025-04-15",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_95060_79c97637786ab863d4",
-   "match": {
-    "company_id": "BR_CVM_024252",
-    "document_id": "95060",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2020-01-01",
-    "end_date": "2020-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "79c97637786ab863d4b355d8994dca73b180978051400cedf76e59639a581063"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "174662000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=95060",
-   "source_sha256": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a",
-   "source_location": "DRE, 2020-01-01 a 2020-06-30: o lucro (3.11) é R$ 155718 mil na demonstração do resultado e R$ 55902 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro (Prejuízo) Líquido do Período), R$ 55902 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 55902 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 55902 mil; valor adicionado (7.08.04), R$ 55902 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2020-07-28",
    "review_date": "2026-12-24"
   },
   {
@@ -215302,34 +214378,6 @@
    "source_sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
    "source_location": "DRE, 2021-01-01 a 2021-12-31: o lucro (3.11) é R$ 1139239 mil na demonstração do resultado e R$ 1040689 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro líquido do exercício), R$ 1040689 mil; valor adicionado (7.08.04), R$ 1040689 mil; soma dos sócios (3.11.01 e 3.11.02), R$ 1040689 mil. Regra erros_de_conta_20261224",
    "evidence_available_date": "2022-03-09",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_160188_d1847f5facce51a488",
-   "match": {
-    "company_id": "BR_CVM_024805",
-    "document_id": "160188",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2025-01-01",
-    "end_date": "2025-06-30",
-    "currency": "REAL",
-    "scale": "UNIDADE",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "d1847f5facce51a488ef99b4b5cc2f379b99e625d141a76c7dec3a9536a1eca7"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "265245818",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160188",
-   "source_sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b",
-   "source_location": "DRE, 2025-01-01 a 2025-06-30: o lucro (3.11) é R$ 246771 mil na demonstração do resultado e R$ 266127 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Líquido (prejuízo) do exercício), R$ 266127 mil; valor adicionado (7.08.04), R$ 266127 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2026-08-05",
    "review_date": "2026-12-24"
   },
   {
@@ -216686,34 +215734,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_110699_351397db2cdc89284a",
-   "match": {
-    "company_id": "BR_CVM_026620",
-    "document_id": "110699",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2021-01-01",
-    "end_date": "2021-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "351397db2cdc89284a3cb125f5cad75920a1f0c91fd30065aefe37c15a7421f2"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "237514000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
-   "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: o lucro (3.11) é R$ 39564 mil na demonstração do resultado e R$ 101083 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 101083 mil; valor adicionado (7.08.04), R$ 101083 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2021-12-10",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_110699_2ca81a659af6c10b88",
    "match": {
     "company_id": "BR_CVM_026620",
@@ -217259,34 +216279,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_132508_d44af0ca168b29ba50",
-   "match": {
-    "company_id": "BR_CVM_004448",
-    "document_id": "132508",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2022-01-01",
-    "end_date": "2022-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "d44af0ca168b29ba508cc8d4b03ab6900280840a4d02473791c165e20e4d3c21"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "161000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=132508",
-   "source_sha256": "b24525a0caff3454b17d55e85aca4bc2a8569f9833df626fe2055444a564c632",
-   "source_location": "DRE, 2022-01-01 a 2022-09-30: o lucro (3.11) é R$ -2235972 mil na demonstração do resultado e R$ -2260832 mil nos outros quadros do mesmo documento: valor adicionado (7.08.04), R$ -2260832 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -2260832 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2023-11-14",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_132508_315e74553dd4065c2f",
    "match": {
     "company_id": "BR_CVM_004448",
@@ -217425,34 +216417,6 @@
    "source_sha256": "b24525a0caff3454b17d55e85aca4bc2a8569f9833df626fe2055444a564c632",
    "source_location": "DRE, 2022-01-01 a 2022-09-30: o lucro (3.11) é R$ -2235972 mil na demonstração do resultado e R$ -2260832 mil nos outros quadros do mesmo documento: valor adicionado (7.08.04), R$ -2260832 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -2260832 mil. Regra erros_de_conta_20261224",
    "evidence_available_date": "2023-11-14",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_137195_f45bc2b3b6261a10ed",
-   "match": {
-    "company_id": "BR_CVM_024392",
-    "document_id": "137195",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2024-01-01",
-    "end_date": "2024-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "f45bc2b3b6261a10edc980817bfdf5f50cb00be31047d512e5c4cfbd77c9a9f7"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "407659000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=137195",
-   "source_sha256": "d5ff1642b0bc7a0f25a2d997c0b04a989b0412cd5cf0c66326427866eb68a28b",
-   "source_location": "DRE, 2024-01-01 a 2024-03-31: o lucro (3.11) é R$ 77423 mil na demonstração do resultado e R$ 83388 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro líquido do período), R$ 83388 mil; valor adicionado (7.08.04), R$ 83388 mil; soma dos sócios (3.11.01 e 3.11.02), R$ 83388 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2024-05-13",
    "review_date": "2026-12-24"
   },
   {
@@ -217931,34 +216895,6 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=145723",
    "source_sha256": "9b170214bfc69729d3ad4420edfc14ba524df9cc99d9c64642aea3cccb32d91f",
    "source_location": "DRE, 2023-01-01 a 2023-12-31: o lucro (3.11) é R$ -212133 mil na demonstração do resultado e R$ -218559 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro (prejuízo) líquido do exercício), R$ -218559 mil; valor adicionado (7.08.04), R$ -218559 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -218559 mil. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2025-03-25",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_145723_3f765ceaa5b24c8fb7",
-   "match": {
-    "company_id": "BR_CVM_024058",
-    "document_id": "145723",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2024-01-01",
-    "end_date": "2024-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "3f765ceaa5b24c8fb71ae3fc4624a65d8ce92c49d7911f27030cdeb18cc0f357"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "113009000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=145723",
-   "source_sha256": "9b170214bfc69729d3ad4420edfc14ba524df9cc99d9c64642aea3cccb32d91f",
-   "source_location": "DRE, 2024-01-01 a 2024-12-31: o lucro (3.11) é R$ -111202 mil na demonstração do resultado e R$ -117236 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro (prejuízo) líquido do exercício), R$ -117236 mil; valor adicionado (7.08.04), R$ -117236 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -117236 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
    "evidence_available_date": "2025-03-25",
    "review_date": "2026-12-24"
   },
@@ -218651,34 +217587,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_162730_bcdd14b9e1c8fb4c25",
-   "match": {
-    "company_id": "BR_CVM_003654",
-    "document_id": "162730",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2026-01-01",
-    "end_date": "2026-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "bcdd14b9e1c8fb4c256936e62a821673be791025108fdf196504946501ba1459"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "8390000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162730",
-   "source_sha256": "0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500",
-   "source_location": "DRE, 2026-01-01 a 2026-09-30: o lucro (3.11) é R$ -13359 mil na demonstração do resultado e R$ -54320 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Prejuízo Líquido do Período), R$ -54320 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -54320 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -54320 mil; valor adicionado (7.08.04), R$ -54320 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -54320 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2026-11-16",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_162730_d023553fe56787e283",
    "match": {
     "company_id": "BR_CVM_003654",
@@ -218820,34 +217728,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_140558_2c6f668cfd89cf5227",
-   "match": {
-    "company_id": "BR_CVM_005380",
-    "document_id": "140558",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2024-01-01",
-    "end_date": "2024-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "2c6f668cfd89cf52274327372a46b5190136b9837d87b5766a044dd79fad192d"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "40220000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=140558",
-   "source_sha256": "5082a00a99a2779e2d61e5bfc6c70393d4c6b321468bd54843b71be90b627719",
-   "source_location": "DRE, 2024-01-01 a 2024-06-30: o lucro (3.11) é R$ 31432 mil na demonstração do resultado e R$ 25918 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Liquido Periodo), R$ 25918 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 25918 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 25918 mil; valor adicionado (7.08.04), R$ 25918 mil; soma dos sócios (3.11.01 e 3.11.02), R$ 25918 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2024-08-08",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_140558_afb2ffcb637b8281e2",
    "match": {
     "company_id": "BR_CVM_005380",
@@ -218986,34 +217866,6 @@
    "source_sha256": "5082a00a99a2779e2d61e5bfc6c70393d4c6b321468bd54843b71be90b627719",
    "source_location": "DRE, 2024-01-01 a 2024-06-30: o lucro (3.11) é R$ 31432 mil na demonstração do resultado e R$ 25918 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Liquido Periodo), R$ 25918 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 25918 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 25918 mil; valor adicionado (7.08.04), R$ 25918 mil; soma dos sócios (3.11.01 e 3.11.02), R$ 25918 mil. Regra erros_de_conta_20261224",
    "evidence_available_date": "2024-08-08",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_151109_1455b1c1ad7ff2cd9e",
-   "match": {
-    "company_id": "BR_CVM_005380",
-    "document_id": "151109",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2024-01-01",
-    "end_date": "2024-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "1455b1c1ad7ff2cd9e24d6ed5ed8010823480eb9b3f2c9b72b291f1cef55c198"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "40220000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=151109",
-   "source_sha256": "1eecb6aeccf0333bd8cdf67ea98ee23a4f484dc772b4eed2ccbf12e517b36386",
-   "source_location": "DRE, 2024-01-01 a 2024-06-30: o lucro (3.11) é R$ 31432 mil na demonstração do resultado e R$ 25918 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Liquido do Periodo), R$ 25919 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 25918 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 25918 mil; valor adicionado (7.08.04), R$ 25918 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2025-08-13",
    "review_date": "2026-12-24"
   },
   {
@@ -219564,34 +218416,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_121826_cd7faaa751b29064f1",
-   "match": {
-    "company_id": "BR_CVM_012190",
-    "document_id": "121826",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2022-01-01",
-    "end_date": "2022-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "cd7faaa751b29064f15c0837e0d3ee052e647f9969f94836937e521662aa00c9"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "92256000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121826",
-   "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
-   "source_location": "DRE, 2022-01-01 a 2022-09-30: o lucro (3.11) é R$ -882 mil na demonstração do resultado e R$ -1034 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -1034 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -1034 mil; valor adicionado (7.08.04), R$ -1034 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -1034 mil. O fluxo de caixa (6.01.01.01, Lucro (prejuízo) Antes dos Impostos) traz o lucro antes dos impostos (3.07) certo, R$ -13791 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2022-11-10",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_121826_1e04b7f45719671c37",
    "match": {
     "company_id": "BR_CVM_012190",
@@ -219676,34 +218500,6 @@
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
    "source_location": "DRE, 2022-01-01 a 2022-09-30: o lucro (3.11) é R$ -882 mil na demonstração do resultado e R$ -1034 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -1034 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -1034 mil; valor adicionado (7.08.04), R$ -1034 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -1034 mil. O fluxo de caixa (6.01.01.01, Lucro (prejuízo) Antes dos Impostos) traz o lucro antes dos impostos (3.07) certo, R$ -13791 mil. Regra erros_de_conta_20261224",
    "evidence_available_date": "2022-11-10",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_132167_6102e406eb1e49b10d",
-   "match": {
-    "company_id": "BR_CVM_012190",
-    "document_id": "132167",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2022-01-01",
-    "end_date": "2022-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "6102e406eb1e49b10d87ff8fc237223ad4cd528a1241d8c24eeffa9f2ac79b1b"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "92256000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=132167",
-   "source_sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
-   "source_location": "DRE, 2022-01-01 a 2022-09-30: o lucro (3.11) é R$ -882 mil na demonstração do resultado e R$ -1034 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -1034 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -1034 mil; valor adicionado (7.08.04), R$ -1034 mil; soma dos sócios (3.11.01 e 3.11.02), R$ -1034 mil. O fluxo de caixa (6.01.01.01, Lucro (prejuízo) Antes dos Impostos) traz o lucro antes dos impostos (3.07) certo, R$ -13791 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2023-11-09",
    "review_date": "2026-12-24"
   },
   {
@@ -221005,34 +219801,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_130322_8e97027263ff04caee",
-   "match": {
-    "company_id": "BR_CVM_025135",
-    "document_id": "130322",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2023-01-01",
-    "end_date": "2023-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "8e97027263ff04caeea620955eb37c9c192a80f1fa9a231a9d7a2d1026e32f81"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "57764000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=130322",
-   "source_sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
-   "source_location": "DRE, 2023-01-01 a 2023-06-30: o lucro (3.11) é R$ 70083 mil na demonstração do resultado e R$ 103323 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro líquido), R$ 103323 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 103323 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 103323 mil; valor adicionado (7.08.04), R$ 103323 mil; soma dos sócios (3.11.01 e 3.11.02), R$ 103323 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2023-08-14",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_130322_4d7b8aaa7b885af397",
    "match": {
     "company_id": "BR_CVM_025135",
@@ -221545,34 +220313,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_89541_75878f6c65ec1cbe42",
-   "match": {
-    "company_id": "BR_CVM_001562",
-    "document_id": "89541",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2019-01-01",
-    "end_date": "2019-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "75878f6c65ec1cbe42ec39cf1b11c67dd49d370b12d5dabc0fd86d72f7950f3c"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "9073000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=89541",
-   "source_sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
-   "source_location": "DRE, 2019-01-01 a 2019-09-30: o lucro (3.11) é R$ 4589 mil na demonstração do resultado e R$ 6214 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Liquido do Exercicio), R$ 6214 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 6214 mil; valor adicionado (7.08.04), R$ 6214 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2019-11-14",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_89541_699a5890127dc4ad2b",
    "match": {
     "company_id": "BR_CVM_001562",
@@ -221769,34 +220509,6 @@
    "source_sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
    "source_location": "DRE, 2019-01-01 a 2019-09-30: o lucro (3.11) é R$ 4589 mil na demonstração do resultado e R$ 6214 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Liquido do Exercicio), R$ 6214 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 6214 mil; valor adicionado (7.08.04), R$ 6214 mil. A parte dos sócios vem da mutação do patrimônio (5.05.01). Regra erros_de_conta_20261224",
    "evidence_available_date": "2019-11-14",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_98686_c7939ce4114e520574",
-   "match": {
-    "company_id": "BR_CVM_001562",
-    "document_id": "98686",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2019-01-01",
-    "end_date": "2019-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "c7939ce4114e520574482aae11bf5921cfa11bc4a251d94a6294f47684d5e2c2"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "9073000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=98686",
-   "source_sha256": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a",
-   "source_location": "DRE, 2019-01-01 a 2019-09-30: o lucro (3.11) é R$ 4589 mil na demonstração do resultado e R$ 6214 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Liquido do Exercicio), R$ 6214 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 6214 mil; valor adicionado (7.08.04), R$ 6214 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2020-11-16",
    "review_date": "2026-12-24"
   },
   {
@@ -221999,34 +220711,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_8744_e306b4eb18a072bec8",
-   "match": {
-    "company_id": "BR_CVM_003174",
-    "document_id": "8744",
-    "filing_version": 3,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2010-01-01",
-    "end_date": "2010-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "e306b4eb18a072bec842902091a979f6470f19fd7009e2beae1994ce7860be1d"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-2429000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=8744",
-   "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2010-01-01 a 2010-12-31 no documento 16150. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2011-05-30",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_8744_d5ac4d038e17f55270",
    "match": {
     "company_id": "BR_CVM_003174",
@@ -222192,34 +220876,6 @@
    "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
    "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2010-01-01 a 2010-12-31 no documento 16150. A 3.11.01 fica vazia. Regra erros_de_conta_20261224",
    "evidence_available_date": "2011-05-30",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_51448_4013ed63f107776b7a",
-   "match": {
-    "company_id": "BR_CVM_004863",
-    "document_id": "51448",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2015-01-01",
-    "end_date": "2015-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "4013ed63f107776b7a7186410d62ed7a39380b972f5731e91240bfef814cb9fc"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-1816000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51448",
-   "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE, 2015-01-01 a 2015-09-30: o lucro (3.11) é R$ -1839 mil na demonstração do resultado e R$ -2238 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -2239 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -2239 mil; valor adicionado (7.08.04), R$ -2238 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2015-11-10",
    "review_date": "2026-12-24"
   },
   {
@@ -222393,34 +221049,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_60960_b6ff421e79cf21608c",
-   "match": {
-    "company_id": "BR_CVM_004863",
-    "document_id": "60960",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2015-01-01",
-    "end_date": "2015-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "b6ff421e79cf21608c7c495000d25e428bf69e95b3414474221b83228cd30c21"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-1816000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60960",
-   "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE, 2015-01-01 a 2015-09-30: o lucro (3.11) é R$ -1839 mil na demonstração do resultado e R$ -2238 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -2239 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -2239 mil; valor adicionado (7.08.04), R$ -2238 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2016-11-14",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_60960_b79d6ed2a91acd455f",
    "match": {
     "company_id": "BR_CVM_004863",
@@ -222588,34 +221216,6 @@
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
    "source_location": "DRE, 2015-01-01 a 2015-09-30: o lucro (3.11) é R$ -1839 mil na demonstração do resultado e R$ -2238 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -2239 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -2239 mil; valor adicionado (7.08.04), R$ -2238 mil. A parte dos sócios vem da mutação do patrimônio (5.05.01). Regra erros_de_conta_20261224",
    "evidence_available_date": "2016-11-14",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_6350_f0f74e03e3405049a5",
-   "match": {
-    "company_id": "BR_CVM_010880",
-    "document_id": "6350",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2009-01-01",
-    "end_date": "2009-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "f0f74e03e3405049a5e2723269134142bc5dd601496bce67561a4ad8e1fa40d9"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "13333000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=6350",
-   "source_sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: o lucro (3.11) é R$ 7408 mil na demonstração do resultado e R$ 10729 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 10729 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 10729 mil; valor adicionado (7.08.04), R$ 10729 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2011-04-05",
    "review_date": "2026-12-24"
   },
   {
@@ -222789,34 +221389,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_6350_7c87c21df94246ae7e",
-   "match": {
-    "company_id": "BR_CVM_010880",
-    "document_id": "6350",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2010-01-01",
-    "end_date": "2010-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "7c87c21df94246ae7e963497d19734383fe81097d3f8f46d8444db3b51caeef7"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "11445000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=6350",
-   "source_sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
-   "source_location": "DRE, 2010-01-01 a 2010-12-31: o lucro (3.11) é R$ 5518 mil na demonstração do resultado e R$ 9218 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 9218 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 9218 mil; valor adicionado (7.08.04), R$ 9218 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2011-04-05",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_6350_4a27f3fefac777b646",
    "match": {
     "company_id": "BR_CVM_010880",
@@ -222984,34 +221556,6 @@
    "source_sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
    "source_location": "DRE, 2010-01-01 a 2010-12-31: o lucro (3.11) é R$ 5518 mil na demonstração do resultado e R$ 9218 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 9218 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 9218 mil; valor adicionado (7.08.04), R$ 9218 mil. A parte dos sócios vem da mutação do patrimônio (5.05.01). Regra erros_de_conta_20261224",
    "evidence_available_date": "2011-04-05",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_28010_18c5e7cc8a7146b64c",
-   "match": {
-    "company_id": "BR_CVM_010880",
-    "document_id": "28010",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.05",
-    "consolidated": true,
-    "start_date": "2010-01-01",
-    "end_date": "2010-12-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "18c5e7cc8a7146b64cd746014ee5b6991414d94d37d32f8c42164f71c8b7cbb1"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "11445000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=28010",
-   "source_sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
-   "source_location": "DRE, 2010-01-01 a 2010-12-31: o lucro (3.11) é R$ 5518 mil na demonstração do resultado e R$ 9218 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ 9218 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ 9218 mil; valor adicionado (7.08.04), R$ 9218 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2013-05-17",
    "review_date": "2026-12-24"
   },
   {

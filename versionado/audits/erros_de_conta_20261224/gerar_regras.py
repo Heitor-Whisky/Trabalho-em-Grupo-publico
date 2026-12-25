@@ -200,11 +200,10 @@ def corrigir_lucro(caso, linhas, vizinhos):
                 saida.append((c, "correct", v, abre + ". A parte dos sócios vem da mutação do patrimônio (5.05.01)", entregue))
             elif not provada:
                 saida.append((c, "restrict", None, abre + ". A divisão entre os sócios não soma o lucro certo, e o documento não prova a certa", entregue))
-    # O EBIT publicado só fica quando outro documento com o lucro certo o repete, ou quando o fluxo de caixa confirma o lucro antes dos impostos.
+    # O EBIT que nenhum documento confirma fica como publicado (cartão de 24/12/2026, "Manter o publicado"); ``ebit`` diz quais são, ou o documento que o confirma.
     if caso["ebit"] == "sem_prova":
         if forma not in SEM_CONTA or caso["vizinho_posterior"] or (forma == "conta_sem_prova" and fluxo):
             para(caso, "o EBIT tem prova")
-        saida.append(("3.05", "restrict", None, abre + ". Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio", entregue))
     elif caso["ebit"]:
         viz = vizinho(caso, "ebit", vizinhos)
         if abs(Decimal(viz["3.11"]) - alvo) > folga(dif) or abs(Decimal(viz["3.05"]) - dre["3.05"]) > 1500:
