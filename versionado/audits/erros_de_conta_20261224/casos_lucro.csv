@@ -66,6 +66,7 @@ companhia,nome,documento,consolidado,inicio,fim,entregue,coluna,lucro_publicado,
 020010,EQUATORIAL ENERGIA S.A.,32219,True,2013-01-01,2013-09-30,2013-11-01,do próprio período,130778000,131129000,parcela_na_descontinuada,3.10.02,,,,
 020028,VALID SOLUÇÕES S.A.,124198,True,2021-01-01,2021-12-31,2023-03-15,comparativo do ano anterior,81062000,57917000,parcela_na_descontinuada,3.10.01.01,,,,
 020028,VALID SOLUÇÕES S.A.,121442,True,2022-01-01,2022-09-30,2022-11-08,do próprio período,78103000,664000,conta_sem_prova,,,,sem_prova,
+020028,VALID SOLUÇÕES S.A.,121442,True,2021-01-01,2021-09-30,2022-11-08,comparativo do ano anterior,48337000,31772000,conta_sem_prova,,,,sem_prova,
 020028,VALID SOLUÇÕES S.A.,124198,True,2022-01-01,2022-12-31,2023-03-15,do próprio período,36503000,15503000,parcela_na_descontinuada,3.10.01.01,,,,
 020150,AFLUENTE G&T DE ENERGIA ELÉTRICA S/A,51655,False,2014-01-01,2014-09-30,2015-11-12,comparativo do ano anterior,3019000,2736000,documento_anterior,3.02,42298,,,
 020184,CCX CARVÃO DA COLÔMBIA S.A. - EM LIQUIDAÇÃO,12721,False,2011-01-01,2011-09-30,2011-11-11,do próprio período,-33000,-17000,,,,,,"os outros quadros trazem o lucro do semestre, sem atualizar; a demonstração do resultado fecha com ele mais o trimestre, e o ITR 09/2012 a repete"

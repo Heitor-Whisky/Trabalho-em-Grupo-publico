@@ -31,14 +31,14 @@ Corrigir só o lucro abriria uma divergência com o lucro antes dos impostos, e 
 | `parcela_na_descontinuada` | A diferença é uma parcela que entrou na 3.10 sem ser operação descontinuada: a parte dos não controladores ou a reversão dos juros sobre o capital próprio | Corrige a 3.10 e o lucro | 12 |
 | `soma_da_propria_demonstracao` | As operações continuadas (3.09) mais as descontinuadas (3.10) já dão o lucro provado | Corrige só o lucro | 1 |
 | `antes_dos_impostos` | O fluxo de caixa do documento traz o lucro antes dos impostos certo | Corrige 3.07, 3.09 e 3.11 | 12 |
-| `conta_sem_prova` | O documento prova o lucro, mas não diz qual conta acima dele está errada | Corrige o lucro. 3.07, 3.08, 3.09 e 3.10 ficam vazias, com causa. A 3.07 fica quando o fluxo de caixa a confirma | 58 |
+| `conta_sem_prova` | O documento prova o lucro, mas não diz qual conta acima dele está errada | Corrige o lucro. 3.07, 3.08, 3.09 e 3.10 ficam vazias, com causa. A 3.07 fica quando o fluxo de caixa a confirma | 59 |
 | `lucro_de_outro_periodo` | Os outros quadros repetem um valor, mas ele é o lucro de outra janela da companhia (`repeticoes.csv`) | Nenhum dos dois números vale: da 3.07 ao lucro, tudo fica vazio, com causa | 2 |
 
 Seis regras completam:
 
 - **A divisão entre os sócios** que não soma o lucro certo é trocada pela da mutação do patrimônio, que tem uma coluna para cada parte. Sem ela, fica vazia (o comparativo do ITR 06/2026 da Vivara e a versão 1 de três ITR, da Equatorial e da Contax).
 - **O EBIT e as contas acima dele** só são corrigidos quando outro documento mostra a linha. Se ele é posterior, a correção vale desde a entrega dele, como manda a regra da data da prova. São sete casos: Sansuy 2022, Ferrovia Centro-Atlântica 2024, BR Malls 09/2023 e 2023, Log-In 03/2022, Serena 2021 e Cury 03/2023.
-- **O EBIT que nenhum documento confirma** fica como publicado, por decisão do pesquisador (cartão respondido em 25/12/2026, 00:08 UTC: "Manter o publicado"). São 47 janelas de 29 companhias, com `sem_prova` na coluna `ebit`. Nas demais, a coluna traz o documento que o confirma. Quem usar o EBIT dessas janelas deve saber que ele pode carregar o mesmo erro do lucro: onde dá para conferir, o publicado estava errado em 15 de 24 casos.
+- **O EBIT que nenhum documento confirma** fica como publicado, por decisão do pesquisador (cartão respondido em 25/12/2026, 00:08 UTC: "Manter o publicado"). São 48 janelas de 29 companhias, com `sem_prova` na coluna `ebit`. Nas demais, a coluna traz o documento que o confirma. Quem usar o EBIT dessas janelas deve saber que ele pode carregar o mesmo erro do lucro: onde dá para conferir, o publicado estava errado em 15 de 24 casos.
 - **Quadros que ficaram no trimestre anterior.** Se o valor dos outros quadros é o acumulado do trimestre anterior, e a demonstração do resultado publicada fecha com ele mais o trimestre, vale a publicada. O gerador confere isso em `acumulado_anterior.csv` e para. Só a CCX 09/2011 cai nela.
 - **Período reapresentado só na demonstração do resultado.** Se um documento posterior, pelo acumulado seguinte menos o trimestre, repete o lucro publicado, vale o publicado: a companhia reapresentou o período e não atualizou os outros quadros. O gerador confere em `acumulado_seguinte.csv` e para. Só a Bombril 03/2016 cai nela.
 - **Diferença menor que 1% do lucro**, sem prova de qual conta errou, fica como publicada. Corrigir trocaria um erro pequeno por quatro contas vazias. A Rossi 09/2023 e a Dasa 2024 estão nesse grupo e têm um documento posterior com o lucro certo.
@@ -65,6 +65,7 @@ Entre os que entraram estão Boa Vista 06/2023 (de 70.083 para 103.323), Terra S
 | Natura | DFP 2021, 112373 | 1.139.239 | 1.040.689 | a operação descontinuada ficou de fora |
 | Contax | ITR 03/2024, 139103 | −21.390 | 129.515 | a operação descontinuada ficou de fora |
 | Valid | ITR 09/2022, 121442 | 78.103 | 664 | a operação descontinuada ficou de fora |
+| Valid, comparativo dos nove meses de 2021 | ITR 09/2022, 121442 | 48.337 | 31.772 | o mesmo |
 | Valid | DFP 2022, 124198 | 36.503 | 15.503 | a reversão dos juros sobre o capital próprio entrou na 3.10 |
 | Equatorial | ITR 09/2011, 12311 | 126.089 | 195.582 | a parte dos não controladores entrou na 3.10 |
 | Helbor | DFP 2019, 92138 | −104.194 | −88.818 | o mesmo |
