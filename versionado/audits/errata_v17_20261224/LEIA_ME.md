@@ -10,6 +10,7 @@ Só registro: nenhum arquivo da v17 muda. A explicação, o tamanho por variáve
 | `montar.py` | Monta os três a partir das auditorias e registros versionados |
 | `insumos/base_3_0_contra_v17.csv` | Diferenças entre a base da v17 e a da Base 3.0 (rodada5), que não está no git |
 | `insumos/linhas_fora_da_base_3_0.csv` | Linhas da v17 que a Base 3.0 não tem |
+| `insumos/ff3_2_25_linhas_da_auditoria.csv` | Quantidade, preço e valor da FF3 2.25 definitiva nas 113 linhas que a auditoria da Base 4.0 e a triagem dos dezembros apontaram |
 
 **Conferência:** o programa compara cada `valor_v17` com `base_principal.parquet` e `painel_fundamentos.parquet` entregues e para na primeira diferença. Só 3.416 células reapresentadas e uma da visão da data não têm coluna ou linha na entrega; estão marcadas em `conferido_na_v17`.
 

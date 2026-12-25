@@ -49,7 +49,9 @@ Foram lidos 77 documentos baixados do RAD no computador do pesquisador: atas, av
 
 ## Como conferir na rodada
 
-**Prova no computador (24/12/2026), no commit a8162637:** contra a e8307ebf, 64.715 linhas cruzadas coluna por coluna, mudaram as 57 linhas daquele commit e nenhuma outra. A única diferença foi a 021440 em 04/2013, com 254 ações a mais (o FRE 26095 traz a quantidade exata), já acertada na lista. Entraram depois e só serão vistas na rodada final: 022470 05/2011, 027910 09/2026 e as marcas da 007595 e da 006211.
+**Prova no computador (24/12/2026), no commit a8162637:** contra a e8307ebf, 64.715 linhas cruzadas coluna por coluna, mudaram as 57 linhas daquele commit e nenhuma outra. A única diferença foi a 021440 em 04/2013, com 254 ações a mais (o FRE 26095 traz a quantidade exata), já acertada na lista. Entraram depois, e a rodada final as confirmou: 022470 05/2011, 027910 09/2026 e as marcas da 007595 e da 006211.
+
+**Rodada final (24/12/2026), no commit 5cef5375:** contra a e8307ebf, mudaram as 58 linhas desta lista e nenhuma outra, com os valores esperados; 41 ganharam valor e nenhuma perdeu. Outras 13 linhas trocam só o documento citado: 006211 01 a 04/2014, 007595 formação de 12/2019, 017434 07 a 10/2016 e 023248 11/2013 a 02/2014. Publicada no privado, branch `claude/project-thread-nw6ypo`, `data/audits/conferencia_20261209/pc/parte_ff3_v2_25_final4`.
 
 - Contra a e8307ebf, por causa destas curadorias só devem mudar as 58 linhas. Outra linha que mude pede leitura.
 - A triagem do e02 foi refeita na nuvem com os documentos de antes e de depois dessas 25 companhias, em cada data de informação: nenhum descarte novo e nenhum que saia. A âncora de cada mês também foi escolhida de novo com a regra do e04, e só mudam as linhas da lista (e outras em que o documento muda e a quantidade não).
