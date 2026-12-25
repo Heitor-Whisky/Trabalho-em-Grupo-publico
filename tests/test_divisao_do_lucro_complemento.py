@@ -131,3 +131,47 @@ def test_a_linha_que_depende_do_acumulado_corrigido_tem_a_correcao_no_catalogo(e
     assert len(dependem) == 53 and not any(r["acumulado_de_outro_periodo"] for r in dependem)
     assert em_branco.sem_acumulado_corrigido(todas) == []
     assert len({x[:3] for x in em_branco.sem_acumulado_corrigido([])}) == 53
+
+
+@pytest.fixture(scope="module")
+def outro():
+    return carregar("gerar_outro_documento")
+
+
+def test_a_divisao_de_outro_documento_vem_da_lista_e_vale_desde_a_prova(outro, todas):
+    ocupadas = {r["match"].get("canonical_id") for r in todas if not r["rule_id"].startswith(outro.PREFIXO)}
+    novas = outro.regras(ocupadas)
+    assert [r for r in todas if r["rule_id"].startswith(outro.PREFIXO)] == novas
+    linhas = {r["id_controladores"]: r for r in outro.ler()}
+    for regra in (r for r in novas if r["match"]["account_code"] == "3.11.01"):
+        r = linhas[regra["match"]["canonical_id"]]
+        assert Decimal(regra["corrected_value"]) == r["individual"]
+        assert regra["evidence_available_date"] == max(r["filing_date"], r["prova_entrega"])
+
+
+JANELA = {"escala_do_catalogo": "", "modo": "janela", "total": 100000, "controladores": 40000, "minoritarios": 60000, "individual": 90000, "prova_total": 100000, "prova_controladores": 90000,
+          "prova_minoritarios": 10000, "prova_individual": 90000}
+
+
+@pytest.mark.parametrize("muda, vale", [
+    ({}, True),
+    ({"prova_total": 120000, "prova_minoritarios": 30000}, False),
+    ({"prova_controladores": 40000, "prova_minoritarios": 60000}, False),
+    ({"dmpl_controladores": 40000, "dmpl_minoritarios": 60000}, False),
+    ({"modo": "diferenca", "prova_total": 150000, "prova_controladores": 130000, "prova_minoritarios": 20000, "prova_individual": 130000,
+      "trimestre_total": 50000, "trimestre_controladores": 40000, "trimestre_minoritarios": 10000, "trimestre_individual": 40000}, True),
+])
+def test_a_prova_pede_o_mesmo_total_o_mesmo_individual_e_a_divisao_certa(outro, muda, vale):
+    r = dict.fromkeys(outro.VALORES, "") | {k: v if isinstance(v, str) else str(v) for k, v in (JANELA | muda).items()}
+    assert outro.provada(outro.converter([r])[0]) is vale
+
+
+@pytest.mark.parametrize("muda, valor", [
+    ({}, 10000),
+    ({"individual": 100000}, 0),
+    ({"individual": 100000, "balanco_minoritarios_max": 5000}, None),
+    ({"dmpl_controladores": 90000, "dmpl_minoritarios": 30000}, None),
+])
+def test_os_minoritarios_ficam_vazios_quando_o_documento_desmente_o_resto(outro, muda, valor):
+    r = dict.fromkeys(outro.VALORES, "") | {k: v if isinstance(v, str) else str(v) for k, v in (JANELA | muda).items()}
+    assert outro.minoritarios(outro.converter([r])[0]) == valor

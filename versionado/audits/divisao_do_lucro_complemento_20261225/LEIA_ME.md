@@ -44,6 +44,17 @@ Schlosser (003549), Cobrasma (004448), IGB (006815), CCX (020184), CEG (016616) 
 
 **O que segue em zero.** O comparativo consolidado do 2T20 da Schlosser no 107954: as linhas já têm a regra de escala do catálogo da v17, e uma segunda seria conflito. O zero pode voltar na visão reapresentada a partir de 08/2021.
 
+## A divisão certa em outro documento
+
+Às vezes o documento não prova a divisão, mas outro da mesma companhia publica a mesma janela, com o mesmo lucro total e o mesmo lucro individual, e dá aos controladores o lucro individual. O total é um só, e a divisão certa também: a do documento que concorda com a demonstração individual. Marfrig (020788) no 1S12: o ITR 20429 dá −217.987 aos controladores, e o 20480, do mesmo dia, 49.927 (R$ mil). Quando falta a mesma janela, serve o acumulado menos o trimestre seguinte de um só documento.
+
+`gerar_outro_documento.py` confere as 76 janelas de `outro_documento.csv` (56 documentos, 31 companhias) e gera as regras `OWNERS_PROVEN_BY_OTHER_DOCUMENT_`: 149, em 55 documentos. A 56ª é a da 023426 (130096), que já tem a regra de escala do catálogo: o valor entra em `datas_de_prova.json`, no campo `valores`. Junta dois cartões: "Usar, com a confirmação exata" (25/12/2026) e "Corrigir, com a data da prova" (21/12/2026).
+
+- **Data.** Vale a da primeira prova, ou a da entrega do documento corrigido, se for depois.
+- **Minoritários.** Recebem o resto do lucro. Se o próprio documento o desmente (resto zero com minoritários no patrimônio, ou outro valor na mutação), a linha fica vazia, com causa: 42 janelas. Os controladores ficam.
+- **Quando a mutação do próprio documento confirma o publicado,** são duas demonstrações contra a individual, e a janela fica como está: 003174 (49073, 1T15), 023485 (41266, 1S13) e 009040 (11127, 1S10).
+- **BHG (020907), 1T12,** fica fora: o lucro total está em dúvida.
+
 ## O que fica de fora
 
 - **Diferença verdadeira entre o individual e o consolidado.** Cerca de 700 janelas em que o individual está longe da parte publicada e nada no documento confirma a divisão. Ficam como publicadas: lucro não realizado entre companhias do grupo, ativo diferido e reapresentação fazem os dois diferirem de fato.
@@ -57,6 +68,7 @@ Schlosser (003549), Cobrasma (004448), IGB (006815), CCX (020184), CEG (016616) 
 ```
 python versionado/audits/divisao_do_lucro_complemento_20261225/gerar_regras.py
 python versionado/audits/divisao_do_lucro_complemento_20261225/gerar_trimestres_em_branco.py
+python versionado/audits/divisao_do_lucro_complemento_20261225/gerar_outro_documento.py
 ```
 
 Sem `--gravar`, só conferem que as regras do arquivo são as que saem das listas. `tests/test_divisao_do_lucro_complemento.py` faz o mesmo e testa cada critério.
