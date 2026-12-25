@@ -1,14 +1,14 @@
 {
- "pasta": "/tmp/pb1yb",
- "segundos": 509.2,
+ "pasta": "/tmp/pb1ec",
+ "segundos": 1111.9,
  "trocas": {
-  "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v17_20261030\\account_controls_reviewed_v12.parquet": "/tmp/pb1yb/insumos/account_controls_reviewed_v12.parquet"
+  "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v17_20261030\\account_controls_reviewed_v12.parquet": "/tmp/pb1ec/insumos/account_controls_reviewed_v12.parquet"
  },
  "cortados": [
   "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v17_20261030\\account_controls_reviewed_v12.parquet"
  ],
  "controles": {
-  "controles": "/tmp/pb1yb/insumos/account_controls_reviewed_v12.parquet",
+  "controles": "/tmp/pb1ec/insumos/account_controls_reviewed_v12.parquet",
   "controles_refeitos": {
    "10064 v1": {
     "estado": "refeito",
@@ -619,6 +619,19 @@
      "MECHANICAL_COMPARATIVE_COPY_105715_ff16880dd2d1307c98"
     ]
    },
+   "107243 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 12
+    },
+    "regras": [
+     "STATEMENT_PROOF_107243_71cdc1feb0c56b5c2c",
+     "STATEMENT_PROOF_107243_9d3410513b5e589a3d",
+     "STATEMENT_PROOF_107243_e148b55d188fad8b51",
+     "STATEMENT_PROOF_107243_ef41554cf25444574a"
+    ]
+   },
    "107503 v1": {
     "estado": "refeito",
     "linhas": {
@@ -1005,6 +1018,23 @@
      "MECHANICAL_COMPARATIVE_COPY_107540_ff46a90e5cfd548a93"
     ]
    },
+   "107802 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 8
+    },
+    "regras": [
+     "STATEMENT_PROOF_107802_35df5de26f7e79d44e",
+     "STATEMENT_PROOF_107802_4c2188e4e1ff07540e",
+     "STATEMENT_PROOF_107802_60210b8f3276568c3e",
+     "STATEMENT_PROOF_107802_681794928363c3909d",
+     "STATEMENT_PROOF_107802_83bf93c101a4bab40f",
+     "STATEMENT_PROOF_107802_8f3aab1d7fa9470aa2",
+     "STATEMENT_PROOF_107802_9636852fb81f3426da",
+     "STATEMENT_PROOF_107802_b1088a4bcced8e4c97"
+    ]
+   },
    "108674 v2": {
     "estado": "refeito",
     "linhas": {
@@ -1051,6 +1081,19 @@
      "SIGN_FLIP_109445_fb7ec831c46eaae282"
     ]
    },
+   "110224 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 109
+    },
+    "regras": [
+     "STATEMENT_PROOF_110224_2458ff989ac99a1a57",
+     "STATEMENT_PROOF_110224_4dc8475b6ef6fb359d",
+     "STATEMENT_PROOF_110224_b3f463807e7d21ecb6",
+     "STATEMENT_PROOF_110224_bc7c337f147ca5254f"
+    ]
+   },
    "110237 v1": {
     "estado": "refeito",
     "linhas": {
@@ -1087,6 +1130,22 @@
        []
       ]
      }
+    ]
+   },
+   "110699 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_110699_1094cd89d3fcf780e4",
+     "STATEMENT_PROOF_110699_1833e9da353ea20559",
+     "STATEMENT_PROOF_110699_2ca81a659af6c10b88",
+     "STATEMENT_PROOF_110699_52aacdc6a143c978a9",
+     "STATEMENT_PROOF_110699_61e1f6093d364b2e28",
+     "STATEMENT_PROOF_110699_7779c8a86a8934df40",
+     "STATEMENT_PROOF_110699_e2ab8f6ccecfeb3d12"
     ]
    },
    "11093 v1": {
@@ -1315,6 +1374,19 @@
      "MECHANICAL_ZERO_CONTRADICTED_111439_fbb050aae9a97b2136"
     ]
    },
+   "112290 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 381
+    },
+    "regras": [
+     "STATEMENT_PROOF_112290_65f067e8e4a8b1df96",
+     "STATEMENT_PROOF_112290_7bed62d17d79705897",
+     "STATEMENT_PROOF_112290_e18d451297853a4e45",
+     "STATEMENT_PROOF_112290_eb92d3a8c8b562807e"
+    ]
+   },
    "112292 v3": {
     "estado": "refeito",
     "linhas": {
@@ -1375,6 +1447,20 @@
      "MECHANICAL_ZERO_CONTRADICTED_112292_f5650a9f4bbbc84812"
     ]
    },
+   "112373 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 12
+    },
+    "regras": [
+     "STATEMENT_PROOF_112373_236ccff9cdd4326019",
+     "STATEMENT_PROOF_112373_4aef9bbdb010c577b8",
+     "STATEMENT_PROOF_112373_7afe09e7d2fb0835be",
+     "STATEMENT_PROOF_112373_d795307a65252f0978",
+     "STATEMENT_PROOF_112373_f0543730af0eb21c38"
+    ]
+   },
    "112549 v1": {
     "estado": "refeito",
     "linhas": {
@@ -1388,6 +1474,101 @@
      "SIGN_FLIP_112549_3c6d2043cbae07737a",
      "SIGN_FLIP_112549_401b0fd3b074493fb7",
      "SIGN_FLIP_112549_91781bd289edae7d47"
+    ]
+   },
+   "112561 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_112561_41e51efb9d6d57926a",
+     "STATEMENT_PROOF_112561_6eee90ad30ff7e0803",
+     "STATEMENT_PROOF_112561_73c14aadbf4d0d1c52",
+     "STATEMENT_PROOF_112561_db9098d725bec01ae4",
+     "STATEMENT_PROOF_112561_fc4a2cade97fac9c06"
+    ]
+   },
+   "112740 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 26,
+     "depois": 26
+    },
+    "regras": [
+     "STATEMENT_PROOF_112740_4e3ca57bb19e07cce6",
+     "STATEMENT_PROOF_112740_6766120923b4d0ad45",
+     "STATEMENT_PROOF_112740_90417e1b97e6c5978a",
+     "STATEMENT_PROOF_112740_ccc68a24b2d299e866"
+    ],
+    "so_aviso_diferente": [
+     {
+      "canonical_id": "c3b75e9638ca11f353785c1f8b64b8a8b38ac61553aca1c20d75bc5e7aac6788",
+      "antes": [
+       [
+        "income_attribution_unresolved_total_supported_by_same_document_dre"
+       ]
+      ],
+      "refeito": [
+       []
+      ]
+     }
+    ]
+   },
+   "112888 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 13,
+     "depois": 382
+    },
+    "regras": [
+     "STATEMENT_PROOF_112888_39b71eda7998faf60b",
+     "STATEMENT_PROOF_112888_3e25ca8384c34a0479",
+     "STATEMENT_PROOF_112888_55f098915a13afb741",
+     "STATEMENT_PROOF_112888_88f6e534213390b73d",
+     "STATEMENT_PROOF_112888_98eff8202b9ab9fcb8",
+     "STATEMENT_PROOF_112888_ad771a2a875913a024"
+    ]
+   },
+   "113120 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 12
+    },
+    "regras": [
+     "STATEMENT_PROOF_113120_052eb1cf7b465ddd01",
+     "STATEMENT_PROOF_113120_20b0c4154cbfbfaf40",
+     "STATEMENT_PROOF_113120_bf3a91cf91ccb51a12",
+     "STATEMENT_PROOF_113120_c99c22be363e2f1963"
+    ]
+   },
+   "113393 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 108
+    },
+    "regras": [
+     "STATEMENT_PROOF_113393_0486206f8fd172fc6c",
+     "STATEMENT_PROOF_113393_536ef2a97291015fbb",
+     "STATEMENT_PROOF_113393_5f7772fdc00fe6b644",
+     "STATEMENT_PROOF_113393_8117206ecd356d4cd8",
+     "STATEMENT_PROOF_113393_8e37d3b9cfd2671ff7",
+     "STATEMENT_PROOF_113393_913efd6112272ae0dd"
+    ]
+   },
+   "114290 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 12
+    },
+    "regras": [
+     "STATEMENT_PROOF_114290_5f4ac20aaa33ee7ab8",
+     "STATEMENT_PROOF_114290_739b6e35059fa75815",
+     "STATEMENT_PROOF_114290_c4799bc8215e436913"
     ]
    },
    "114376 v1": {
@@ -1523,11 +1704,26 @@
     },
     "regras": []
    },
+   "114707 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 381
+    },
+    "regras": [
+     "STATEMENT_PROOF_114707_12c8c156d311ba2774",
+     "STATEMENT_PROOF_114707_287bd2a1178994a528",
+     "STATEMENT_PROOF_114707_38a56b9fc5bc01b891",
+     "STATEMENT_PROOF_114707_696e7a446c09b3d4e1",
+     "STATEMENT_PROOF_114707_8042d3636b0500aea0",
+     "STATEMENT_PROOF_114707_c96c96d1e42b64f530"
+    ]
+   },
    "114754 v1": {
     "estado": "refeito",
     "linhas": {
      "antes": 0,
-     "depois": 24
+     "depois": 29
     },
     "regras": [
      "MECHANICAL_ZERO_CONTRADICTED_114754_07ab366d95c7b02597",
@@ -1553,7 +1749,42 @@
      "MECHANICAL_ZERO_CONTRADICTED_114754_9f507e90cc88d442f9",
      "MECHANICAL_ZERO_CONTRADICTED_114754_a8953a48757437efe3",
      "MECHANICAL_ZERO_CONTRADICTED_114754_c1154de9f1a221bf57",
-     "MECHANICAL_ZERO_CONTRADICTED_114754_cba61851179a67dca1"
+     "MECHANICAL_ZERO_CONTRADICTED_114754_cba61851179a67dca1",
+     "STATEMENT_PROOF_114754_0ed0d7be9248ad57aa",
+     "STATEMENT_PROOF_114754_1777d38c9ea56ced24",
+     "STATEMENT_PROOF_114754_5af3eaad0cb2f2bc27",
+     "STATEMENT_PROOF_114754_a05e190a01df9e0b96",
+     "STATEMENT_PROOF_114754_ee8451f6569051ce53"
+    ]
+   },
+   "114792 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 24,
+     "depois": 24
+    },
+    "regras": [
+     "STATEMENT_PROOF_114792_357ff88affab39f7c9",
+     "STATEMENT_PROOF_114792_5cba39d5d294e31128",
+     "STATEMENT_PROOF_114792_6f1d9721f00435b51d",
+     "STATEMENT_PROOF_114792_7c29077c8da8cff2da",
+     "STATEMENT_PROOF_114792_7fccf0bb69c827b91c",
+     "STATEMENT_PROOF_114792_7fd70290aca31a1658",
+     "STATEMENT_PROOF_114792_ee911b0e25e95accd2",
+     "STATEMENT_PROOF_114792_f046f4a11ab843787e"
+    ]
+   },
+   "115093 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 4
+    },
+    "regras": [
+     "STATEMENT_PROOF_115093_207b1b57fc9fa10416",
+     "STATEMENT_PROOF_115093_3779f76bcb51b38da1",
+     "STATEMENT_PROOF_115093_a11c799d717aefac8f",
+     "STATEMENT_PROOF_115093_caa2ac9fc28eb5a1c8"
     ]
    },
    "11513 v3": {
@@ -4796,6 +5027,140 @@
      "MECHANICAL_ZERO_CONTRADICTED_119130_fe795b2a654b30cea5"
     ]
    },
+   "119307 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 5,
+     "depois": 6
+    },
+    "regras": [
+     "STATEMENT_PROOF_119307_1f7ceb819bfc5215a2",
+     "STATEMENT_PROOF_119307_b7004ae3bc3de5c64c"
+    ],
+    "so_aviso_diferente": [
+     {
+      "canonical_id": "1894073368fb45da011427027a0f387b3e539fd3670f6d9d30806d1b6dd38e0e",
+      "antes": [
+       []
+      ],
+      "refeito": [
+       []
+      ]
+     },
+     {
+      "canonical_id": "2e520c81eaba6f94956818f4b280d7215eac878c945e1f1b5529aef824c10daa",
+      "antes": [
+       []
+      ],
+      "refeito": [
+       []
+      ]
+     },
+     {
+      "canonical_id": "82f19c8f838646dee9c0196c1d90f9f0eeda8e5e95150060f9afea6e8efac93e",
+      "antes": [
+       []
+      ],
+      "refeito": [
+       []
+      ]
+     },
+     {
+      "canonical_id": "895018ef93d09c6a0ad22886cd34154f805a01ebd08b152b36a0a5a26fe05ece",
+      "antes": [
+       []
+      ],
+      "refeito": [
+       []
+      ]
+     },
+     {
+      "canonical_id": "b7004ae3bc3de5c64cfc9f042b5be0c01b2cd79424e8b3d0490b904609b1c2ec",
+      "antes": [
+       []
+      ],
+      "refeito": [
+       []
+      ]
+     }
+    ]
+   },
+   "119539 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 36,
+     "depois": 36
+    },
+    "regras": [
+     "STATEMENT_PROOF_119539_70a7e1acee9e009e93",
+     "STATEMENT_PROOF_119539_97278630cadf040c75",
+     "STATEMENT_PROOF_119539_9ae0044f6651b32b75",
+     "STATEMENT_PROOF_119539_e7d2905677e405f4fd"
+    ],
+    "so_aviso_diferente": [
+     {
+      "canonical_id": "7fccaf823966dafacb7f456f32c89209a887d102da114eccc6220d3e1a102454",
+      "antes": [
+       [
+        "income_attribution_unresolved_total_supported_by_same_document_dre"
+       ]
+      ],
+      "refeito": [
+       []
+      ]
+     },
+     {
+      "canonical_id": "f72f00a0c1ea285f218a6d75279e1bf6721988d4814e83bcd043f6f09da2c168",
+      "antes": [
+       [
+        "income_attribution_unresolved_total_supported_by_same_document_dre"
+       ]
+      ],
+      "refeito": [
+       []
+      ]
+     }
+    ]
+   },
+   "119555 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 4
+    },
+    "regras": [
+     "STATEMENT_PROOF_119555_09174e9d44910c1dce",
+     "STATEMENT_PROOF_119555_706f83e55a7a98006a",
+     "STATEMENT_PROOF_119555_c1b53d23dd39fbe927",
+     "STATEMENT_PROOF_119555_c1e150d09697a6f0a6"
+    ]
+   },
+   "121442 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 48,
+     "depois": 48
+    },
+    "regras": [
+     "STATEMENT_PROOF_121442_33f117fa0828ce10db",
+     "STATEMENT_PROOF_121442_55e6b62aa17de410a8",
+     "STATEMENT_PROOF_121442_720c4335f78fb13f1c",
+     "STATEMENT_PROOF_121442_9f3a73a09f003233f9",
+     "STATEMENT_PROOF_121442_ab5c0694de75815a9d"
+    ]
+   },
+   "121554 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 24,
+     "depois": 24
+    },
+    "regras": [
+     "STATEMENT_PROOF_121554_05cdc441088a41887f",
+     "STATEMENT_PROOF_121554_5b842e70cda30fb421",
+     "STATEMENT_PROOF_121554_f234c542d20715f09c"
+    ]
+   },
    "121619 v1": {
     "estado": "refeito",
     "linhas": {
@@ -6074,6 +6439,30 @@
      "MECHANICAL_COMPARATIVE_COPY_121619_ffdf0fd3724d540c2a"
     ]
    },
+   "121710 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 48,
+     "depois": 48
+    },
+    "regras": [
+     "STATEMENT_PROOF_121710_6ac4c9c84d09ef8f52",
+     "STATEMENT_PROOF_121710_e8756737117fa484a7",
+     "STATEMENT_PROOF_121710_f0122a4fc7363abc2f"
+    ]
+   },
+   "121826 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 108
+    },
+    "regras": [
+     "STATEMENT_PROOF_121826_1e04b7f45719671c37",
+     "STATEMENT_PROOF_121826_29ad9d67735b1c5384",
+     "STATEMENT_PROOF_121826_ec30a7d95f904f06bc"
+    ]
+   },
    "121831 v1": {
     "estado": "refeito",
     "linhas": {
@@ -6116,6 +6505,148 @@
      "MECHANICAL_ZERO_CONTRADICTED_121831_fc2c0cf74606d3021a"
     ]
    },
+   "121881 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 108
+    },
+    "regras": [
+     "STATEMENT_PROOF_121881_13483dfa155605e632",
+     "STATEMENT_PROOF_121881_2c444c5e56d1a8e119",
+     "STATEMENT_PROOF_121881_86e32650e8cdc52ffa",
+     "STATEMENT_PROOF_121881_a0ec755b60e3e43aa8",
+     "STATEMENT_PROOF_121881_d7167b97c755c3412d"
+    ]
+   },
+   "121935 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 2
+    },
+    "regras": [
+     "STATEMENT_PROOF_121935_d5ff070cb13b2fc096",
+     "STATEMENT_PROOF_121935_f320dbee62c808f007"
+    ]
+   },
+   "12197 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 142,
+     "depois": 142
+    },
+    "regras": [
+     "STATEMENT_PROOF_12197_36eb862b096cc5830b",
+     "STATEMENT_PROOF_12197_75aa921da51d75010b",
+     "STATEMENT_PROOF_12197_b541d321df997ed3c2",
+     "STATEMENT_PROOF_12197_b8a5893fab7722b734"
+    ]
+   },
+   "122098 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 109
+    },
+    "regras": [
+     "STATEMENT_PROOF_122098_1415a343f6b62426ef"
+    ]
+   },
+   "12311 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 3
+    },
+    "regras": [
+     "STATEMENT_PROOF_12311_3b895f6313ede7b531",
+     "STATEMENT_PROOF_12311_98f351fd3a56a9f565",
+     "STATEMENT_PROOF_12311_d2b3d7635ae8a59b5e"
+    ]
+   },
+   "123568 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 108
+    },
+    "regras": [
+     "STATEMENT_PROOF_123568_318570b4d6b43297e4",
+     "STATEMENT_PROOF_123568_4a06621f78c6e235da",
+     "STATEMENT_PROOF_123568_9632598e84b29853e5",
+     "STATEMENT_PROOF_123568_d9a565f13097898d3f",
+     "STATEMENT_PROOF_123568_e7b56e368f93c4fe24",
+     "STATEMENT_PROOF_123568_ede70e3f998d6ee5cc"
+    ]
+   },
+   "123594 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 73
+    },
+    "regras": [
+     "STATEMENT_PROOF_123594_039d090f98b4a44518",
+     "STATEMENT_PROOF_123594_3674f0e86bdca5d050",
+     "STATEMENT_PROOF_123594_46ae6f95d38d3d04c9",
+     "STATEMENT_PROOF_123594_84816cf85010d39e83",
+     "STATEMENT_PROOF_123594_aaeddf4e090df36102",
+     "STATEMENT_PROOF_123594_fc40fad2e1ff3d211f"
+    ]
+   },
+   "123952 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_123952_5ee2a6603cd973e8b3",
+     "STATEMENT_PROOF_123952_6a8f39755a0fbcc891",
+     "STATEMENT_PROOF_123952_c0d45d3cb17c29d00c",
+     "STATEMENT_PROOF_123952_eb72063b30eb39d7f7",
+     "STATEMENT_PROOF_123952_fd49c3bfa5628be1b2"
+    ]
+   },
+   "123969 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 106,
+     "depois": 106
+    },
+    "regras": [
+     "STATEMENT_PROOF_123969_2054f8b49b8952d135",
+     "STATEMENT_PROOF_123969_7d5547254d90f22c13"
+    ]
+   },
+   "124179 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_124179_310e5995e6e46678e8",
+     "STATEMENT_PROOF_124179_8ae7bde93f7d72a0ad",
+     "STATEMENT_PROOF_124179_e118857a6264bb6de3",
+     "STATEMENT_PROOF_124179_f5e3b3098899480709",
+     "STATEMENT_PROOF_124179_fc03566827d2be00f9"
+    ]
+   },
+   "124198 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 24,
+     "depois": 24
+    },
+    "regras": [
+     "STATEMENT_PROOF_124198_1eaeea5c48490d6db7",
+     "STATEMENT_PROOF_124198_8d184bea627fb85604",
+     "STATEMENT_PROOF_124198_9edc6a523a3c3f5c48",
+     "STATEMENT_PROOF_124198_cf8897298b6855af5a"
+    ]
+   },
    "124469 v1": {
     "estado": "refeito",
     "linhas": {
@@ -6146,6 +6677,32 @@
      "SIGN_FLIP_124562_e7a4b7449a4398c25b"
     ]
    },
+   "124580 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 12
+    },
+    "regras": [
+     "STATEMENT_PROOF_124580_c051ffc87329d10975",
+     "STATEMENT_PROOF_124580_ca06634f31872feecd"
+    ]
+   },
+   "124664 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 390
+    },
+    "regras": [
+     "STATEMENT_PROOF_124664_17e9d3a08a1147fcff",
+     "STATEMENT_PROOF_124664_1d30aac44efc32bc01",
+     "STATEMENT_PROOF_124664_389ba04ad926febcfd",
+     "STATEMENT_PROOF_124664_907303c401f5705fd7",
+     "STATEMENT_PROOF_124664_a4f5b2eee1cf9670d9",
+     "STATEMENT_PROOF_124664_e5f25fc8c6d1c65cf4"
+    ]
+   },
    "125500 v1": {
     "estado": "refeito",
     "linhas": {
@@ -6161,6 +6718,33 @@
      "SIGN_FLIP_125500_c0c993b36c96015872"
     ]
    },
+   "126022 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 338
+    },
+    "regras": [
+     "STATEMENT_PROOF_126022_0ad8b2ced7b3c05373",
+     "STATEMENT_PROOF_126022_255ac8cc63dc4b7ad2",
+     "STATEMENT_PROOF_126022_a1fad409258c54ea8b",
+     "STATEMENT_PROOF_126022_cf035b6dcdc83a9d5a",
+     "STATEMENT_PROOF_126022_e45c36fb5738cdb66a",
+     "STATEMENT_PROOF_126022_f7cbc0ce1996172006"
+    ]
+   },
+   "126315 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_126315_0e4456d755b01386d1",
+     "STATEMENT_PROOF_126315_7d4e32ed0cef85e90f",
+     "STATEMENT_PROOF_126315_7e21573b86f239017b"
+    ]
+   },
    "126564 v2": {
     "estado": "refeito",
     "linhas": {
@@ -6174,6 +6758,34 @@
      "SIGN_FLIP_126564_633c95562a35c2bab5",
      "SIGN_FLIP_126564_7805ea991a4b559840",
      "SIGN_FLIP_126564_fc14cc85f4a4be0b56"
+    ]
+   },
+   "126618 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 5
+    },
+    "regras": [
+     "STATEMENT_PROOF_126618_0a21340a6020bc0b1b",
+     "STATEMENT_PROOF_126618_31e7dfd04cca607abe",
+     "STATEMENT_PROOF_126618_3212fa5c7be58b653b",
+     "STATEMENT_PROOF_126618_b90de91b626d1bf295",
+     "STATEMENT_PROOF_126618_cd512765bb23e129f9"
+    ]
+   },
+   "12721 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 50,
+     "depois": 50
+    },
+    "regras": [
+     "STATEMENT_PROOF_12721_04d3002cd0ea46fd49",
+     "STATEMENT_PROOF_12721_1e72134d5f0f769f78",
+     "STATEMENT_PROOF_12721_68d3122e26af38deb1",
+     "STATEMENT_PROOF_12721_ac772e91f065db2ea7",
+     "STATEMENT_PROOF_12721_b5b5e3f2695aeb0e9b"
     ]
    },
    "12778 v1": {
@@ -6351,6 +6963,19 @@
      "MECHANICAL_ZERO_CONTRADICTED_12778_f87c426c1902b338d0",
      "MECHANICAL_ZERO_CONTRADICTED_12778_fbbb9259fb0d3e07a5",
      "MECHANICAL_ZERO_CONTRADICTED_12778_ff2ed66f319f9c6265"
+    ]
+   },
+   "12902 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 4
+    },
+    "regras": [
+     "STATEMENT_PROOF_12902_3be039b553ef61761e",
+     "STATEMENT_PROOF_12902_76d7289eb4e910990a",
+     "STATEMENT_PROOF_12902_9f4093b208e7087251",
+     "STATEMENT_PROOF_12902_eccf287c7195e33e1b"
     ]
    },
    "12924 v1": {
@@ -6566,6 +7191,520 @@
      "MECHANICAL_COMPARATIVE_COPY_12924_ff4de30e6ed3a6f09b"
     ]
    },
+   "129676 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 4
+    },
+    "regras": [
+     "STATEMENT_PROOF_129676_16b14da35193e5f105",
+     "STATEMENT_PROOF_129676_769bdded5af9f052d8",
+     "STATEMENT_PROOF_129676_a7589219b0836015c0",
+     "STATEMENT_PROOF_129676_e01da7cd6f62b305c0"
+    ]
+   },
+   "129996 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 36,
+     "depois": 36
+    },
+    "regras": [
+     "STATEMENT_PROOF_129996_333325c479630a0d13",
+     "STATEMENT_PROOF_129996_3e2d4a017aa52fcd4d",
+     "STATEMENT_PROOF_129996_6613eda1dda095047c"
+    ]
+   },
+   "130322 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 108
+    },
+    "regras": [
+     "STATEMENT_PROOF_130322_4d7b8aaa7b885af397",
+     "STATEMENT_PROOF_130322_970a27b0b49d0eb0f5",
+     "STATEMENT_PROOF_130322_9b3f75c03fd8637973",
+     "STATEMENT_PROOF_130322_c2ad9b25292702bd2f",
+     "STATEMENT_PROOF_130322_d6541c2acad26864a5"
+    ]
+   },
+   "130505 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 39,
+     "depois": 39
+    },
+    "regras": [
+     "STATEMENT_PROOF_130505_0869e70cc340c6d2a3",
+     "STATEMENT_PROOF_130505_20d6ece4234235a80a",
+     "STATEMENT_PROOF_130505_42f6747f70566ed1d1",
+     "STATEMENT_PROOF_130505_914d53d90e537a6ffb",
+     "STATEMENT_PROOF_130505_9adb5ec127c50808fb",
+     "STATEMENT_PROOF_130505_bffa49ed2b4832770a",
+     "STATEMENT_PROOF_130505_f2453602c36751dff8"
+    ]
+   },
+   "132165 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 24,
+     "depois": 24
+    },
+    "regras": [
+     "STATEMENT_PROOF_132165_3829f76e2f75925371",
+     "STATEMENT_PROOF_132165_8ffc92f42b4dc4ba89",
+     "STATEMENT_PROOF_132165_cfdb90ad67aa72c069",
+     "STATEMENT_PROOF_132165_efcbb56ec90e233fd6",
+     "STATEMENT_PROOF_132165_fe38cafa518b7dcadc"
+    ]
+   },
+   "132167 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 108
+    },
+    "regras": [
+     "STATEMENT_PROOF_132167_8d33944e574d97937d",
+     "STATEMENT_PROOF_132167_92c8009663a6e99603",
+     "STATEMENT_PROOF_132167_fdfb8882bb68982757"
+    ]
+   },
+   "132432 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 36,
+     "depois": 398
+    },
+    "regras": [
+     "STATEMENT_PROOF_132432_7d8abcfaed13656603",
+     "STATEMENT_PROOF_132432_adf0c23659f7f300f6",
+     "STATEMENT_PROOF_132432_b17859377a272606f3",
+     "STATEMENT_PROOF_132432_b8351afc57020c6991",
+     "STATEMENT_PROOF_132432_e3fbce2925b73fca41",
+     "STATEMENT_PROOF_132432_fa5ead1012021f00ab"
+    ]
+   },
+   "132508 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 142,
+     "depois": 142
+    },
+    "regras": [
+     "STATEMENT_PROOF_132508_315e74553dd4065c2f",
+     "STATEMENT_PROOF_132508_3625040b3616d99c83",
+     "STATEMENT_PROOF_132508_42d2cc43948cd842f8",
+     "STATEMENT_PROOF_132508_d9fe7d770b7caa779f",
+     "STATEMENT_PROOF_132508_eceab2587dd18ad36a"
+    ]
+   },
+   "132588 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 109
+    },
+    "regras": [
+     "STATEMENT_PROOF_132588_1a6fc98eb270d5d743",
+     "STATEMENT_PROOF_132588_7bfee7c3c59e811c14",
+     "STATEMENT_PROOF_132588_953e19b72f337842f2",
+     "STATEMENT_PROOF_132588_ae0e566a7818642a43"
+    ]
+   },
+   "132613 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 110
+    },
+    "regras": [
+     "STATEMENT_PROOF_132613_2564ac32425246171b",
+     "STATEMENT_PROOF_132613_2c399553cc4c1bb7ed",
+     "STATEMENT_PROOF_132613_39e6f20516d3986bad",
+     "STATEMENT_PROOF_132613_4d37606e4139572a8f",
+     "STATEMENT_PROOF_132613_53d3c17fc7c1d02e2a"
+    ]
+   },
+   "132616 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 109
+    },
+    "regras": [
+     "STATEMENT_PROOF_132616_1512655a106d786941",
+     "STATEMENT_PROOF_132616_43024a8e341b17b6b0",
+     "STATEMENT_PROOF_132616_c0fcfd28eb0e2b3948",
+     "STATEMENT_PROOF_132616_dfce857a605a8e09ed"
+    ]
+   },
+   "132671 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 26,
+     "depois": 26
+    },
+    "regras": [
+     "STATEMENT_PROOF_132671_3191d9fd9d8fbffc3a",
+     "STATEMENT_PROOF_132671_578fa4ba84b0403e1e",
+     "STATEMENT_PROOF_132671_ffbc6a3451424350e9"
+    ]
+   },
+   "134382 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_134382_2312f2fd7468dc0669",
+     "STATEMENT_PROOF_134382_6d31ecd47223e5903c",
+     "STATEMENT_PROOF_134382_9f4cd1945dacaa1b6f",
+     "STATEMENT_PROOF_134382_b9caa257e432406497",
+     "STATEMENT_PROOF_134382_f9c23fc1b047bdb687"
+    ]
+   },
+   "134393 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 106,
+     "depois": 106
+    },
+    "regras": [
+     "STATEMENT_PROOF_134393_45f42df692cd49b12f",
+     "STATEMENT_PROOF_134393_f8afc3af6f2c159859",
+     "STATEMENT_PROOF_134393_fde09b02e16193599d"
+    ]
+   },
+   "134541 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_134541_32d3d62f70656b4da2",
+     "STATEMENT_PROOF_134541_4f52bdb03c111456cd",
+     "STATEMENT_PROOF_134541_c92b4cc8ed60a98bb2"
+    ]
+   },
+   "134747 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 12
+    },
+    "regras": [
+     "STATEMENT_PROOF_134747_4b5cf9f75bc0fc1fa7",
+     "STATEMENT_PROOF_134747_bddca8b65ad74b1e3d",
+     "STATEMENT_PROOF_134747_d756091f457b43402f",
+     "STATEMENT_PROOF_134747_f5fa9aa93c575088f4"
+    ]
+   },
+   "134803 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 4
+    },
+    "regras": [
+     "STATEMENT_PROOF_134803_03190787b1b06644a6",
+     "STATEMENT_PROOF_134803_39bb755fc984bb15b8",
+     "STATEMENT_PROOF_134803_8785a89267f1c0989d",
+     "STATEMENT_PROOF_134803_db90fb7b75b6c8bfc3"
+    ]
+   },
+   "134922 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 24,
+     "depois": 403
+    },
+    "regras": [
+     "STATEMENT_PROOF_134922_112058af4247ac1593",
+     "STATEMENT_PROOF_134922_24aded0cf8f20a971f",
+     "STATEMENT_PROOF_134922_50010f0dd0854838bd",
+     "STATEMENT_PROOF_134922_6cf9531261733129cc",
+     "STATEMENT_PROOF_134922_8851c66af779fe75f0",
+     "STATEMENT_PROOF_134922_99ea71a0d7707ac691",
+     "STATEMENT_PROOF_134922_a7917561e01d9ee055",
+     "STATEMENT_PROOF_134922_d18f7e465b0df746eb",
+     "STATEMENT_PROOF_134922_d890ed4c2fad0493e8",
+     "STATEMENT_PROOF_134922_fe7b727562696f13da"
+    ]
+   },
+   "136853 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 106,
+     "depois": 716
+    },
+    "regras": [
+     "STATEMENT_PROOF_136853_4fe7e5a7b7c94b2f73",
+     "STATEMENT_PROOF_136853_72168c5bbccb4256dc",
+     "STATEMENT_PROOF_136853_ab4d15e3335127a470",
+     "STATEMENT_PROOF_136853_eac228b3b264256b15"
+    ]
+   },
+   "137195 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 106,
+     "depois": 106
+    },
+    "regras": [
+     "STATEMENT_PROOF_137195_18eebcf9d14900afa3",
+     "STATEMENT_PROOF_137195_85a3e99fad4feeb13f",
+     "STATEMENT_PROOF_137195_bd4c63ee3987a662b1",
+     "STATEMENT_PROOF_137195_cdbeec95708b148b46",
+     "STATEMENT_PROOF_137195_e7a54499e7d36770fa"
+    ]
+   },
+   "137539 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 106,
+     "depois": 106
+    },
+    "regras": [
+     "STATEMENT_PROOF_137539_1a66df5e30c85eeaee",
+     "STATEMENT_PROOF_137539_2f13e8a0986ce8954b",
+     "STATEMENT_PROOF_137539_688630154aa4f0ef42",
+     "STATEMENT_PROOF_137539_8897819c5ed137c39a",
+     "STATEMENT_PROOF_137539_bde4cfb14c4c9c4e31",
+     "STATEMENT_PROOF_137539_e3e108f51a92dd392b",
+     "STATEMENT_PROOF_137539_fc66876bb058f2e99b"
+    ]
+   },
+   "137595 v3": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 12
+    },
+    "regras": [
+     "STATEMENT_PROOF_137595_3f3bed6e0f7af523af",
+     "STATEMENT_PROOF_137595_ab9d12988fba2cf9df",
+     "STATEMENT_PROOF_137595_fa45b45dfed261e1ce"
+    ]
+   },
+   "137769 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 14
+    },
+    "regras": [
+     "STATEMENT_PROOF_137769_0d8f56eb9d02f4d339",
+     "STATEMENT_PROOF_137769_340418fcaf30e496b1",
+     "STATEMENT_PROOF_137769_3907f5131635dc0722",
+     "STATEMENT_PROOF_137769_3952607fee17c7dde4",
+     "STATEMENT_PROOF_137769_4456dfb5cd38333ad5",
+     "STATEMENT_PROOF_137769_4c0f3e1cd541ad34c5",
+     "STATEMENT_PROOF_137769_83fbccce17e03f1195",
+     "STATEMENT_PROOF_137769_9795484f2f117b3121",
+     "STATEMENT_PROOF_137769_aaf34d9d238c73369d"
+    ]
+   },
+   "139103 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_139103_4602e37bb0684123ba",
+     "STATEMENT_PROOF_139103_6a323dc91b90fe8a7f",
+     "STATEMENT_PROOF_139103_abf5984145d710ec5a",
+     "STATEMENT_PROOF_139103_ae65f43816c465f445",
+     "STATEMENT_PROOF_139103_b8d687317dafbd5466",
+     "STATEMENT_PROOF_139103_f7ea769d4c24b6b220"
+    ]
+   },
+   "139703 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 331
+    },
+    "regras": [
+     "STATEMENT_PROOF_139703_0abfcc971af7c5531c",
+     "STATEMENT_PROOF_139703_9d437b0600d2dbf493",
+     "STATEMENT_PROOF_139703_bafc7db0775fe0093d",
+     "STATEMENT_PROOF_139703_ec81e2f4f6e82b2241"
+    ]
+   },
+   "140558 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 24,
+     "depois": 24
+    },
+    "regras": [
+     "STATEMENT_PROOF_140558_5af891df121908cdd4",
+     "STATEMENT_PROOF_140558_7cc960564a5fd08b7b",
+     "STATEMENT_PROOF_140558_9c3a8fac9c97f67841",
+     "STATEMENT_PROOF_140558_9dd36dba6a0d655b19",
+     "STATEMENT_PROOF_140558_afb2ffcb637b8281e2"
+    ]
+   },
+   "140597 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 48,
+     "depois": 48
+    },
+    "regras": [
+     "STATEMENT_PROOF_140597_594617e1243a344898",
+     "STATEMENT_PROOF_140597_7df101ba42eb715525",
+     "STATEMENT_PROOF_140597_a8667a4980ba3ccb91",
+     "STATEMENT_PROOF_140597_d762509854e9332870"
+    ]
+   },
+   "140641 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 142,
+     "depois": 142
+    },
+    "regras": [
+     "STATEMENT_PROOF_140641_1929f206b74a22bf15",
+     "STATEMENT_PROOF_140641_450bcefa839d910070",
+     "STATEMENT_PROOF_140641_4d2d7b692bac540927",
+     "STATEMENT_PROOF_140641_96f22b9109a17b3c6a",
+     "STATEMENT_PROOF_140641_c875ecff5abc570be7",
+     "STATEMENT_PROOF_140641_cbc1be263343dddaf7",
+     "STATEMENT_PROOF_140641_d5e4e58994f5398e75",
+     "STATEMENT_PROOF_140641_eccbb6e7aa84723643"
+    ]
+   },
+   "141091 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 3
+    },
+    "regras": [
+     "STATEMENT_PROOF_141091_2649af4eff080405d6",
+     "STATEMENT_PROOF_141091_2ad18831cc93aa92c0",
+     "STATEMENT_PROOF_141091_861e9bd01a990dcabc"
+    ]
+   },
+   "141282 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 8
+    },
+    "regras": [
+     "STATEMENT_PROOF_141282_06b7d996319cebc292",
+     "STATEMENT_PROOF_141282_0c52dcf46a705af5fc",
+     "STATEMENT_PROOF_141282_2fbdbca4711ec644cc",
+     "STATEMENT_PROOF_141282_65bb0eb5d7a8d77412",
+     "STATEMENT_PROOF_141282_870a9bcf0068728564",
+     "STATEMENT_PROOF_141282_8e5bf70a6655175f41",
+     "STATEMENT_PROOF_141282_c58f1504b6cafad3c9",
+     "STATEMENT_PROOF_141282_e605befff7f43078ed"
+    ]
+   },
+   "142800 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 5
+    },
+    "regras": [
+     "STATEMENT_PROOF_142800_9a55992dc39a68f5d8",
+     "STATEMENT_PROOF_142800_bd55359471b3c095c2",
+     "STATEMENT_PROOF_142800_ccad3e23fc6d05762f",
+     "STATEMENT_PROOF_142800_d67198644d15574d19",
+     "STATEMENT_PROOF_142800_f159c5066cd337e1de"
+    ]
+   },
+   "142886 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 24,
+     "depois": 24
+    },
+    "regras": [
+     "STATEMENT_PROOF_142886_5a728990d4a1a3c5b1",
+     "STATEMENT_PROOF_142886_693e2eff8536424345",
+     "STATEMENT_PROOF_142886_8daf801845e4df05c3",
+     "STATEMENT_PROOF_142886_d99ab4bdb95f931341"
+    ]
+   },
+   "143020 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 109
+    },
+    "regras": [
+     "STATEMENT_PROOF_143020_32ddf72f528bc9ab90",
+     "STATEMENT_PROOF_143020_45216914c969d62e1c",
+     "STATEMENT_PROOF_143020_7d610c208dbb312c9b",
+     "STATEMENT_PROOF_143020_d72263ae7037a89bdf"
+    ]
+   },
+   "143187 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 24,
+     "depois": 24
+    },
+    "regras": [
+     "STATEMENT_PROOF_143187_540bd785b1799b4a1c",
+     "STATEMENT_PROOF_143187_86422fa13f483942a4",
+     "STATEMENT_PROOF_143187_a7e96d0297a75b2bb7"
+    ]
+   },
+   "143194 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 39,
+     "depois": 39
+    },
+    "regras": [
+     "STATEMENT_PROOF_143194_26eab722595b24256f",
+     "STATEMENT_PROOF_143194_5ce7b9cb1a2315e5d6",
+     "STATEMENT_PROOF_143194_779828f6fb4177755e",
+     "STATEMENT_PROOF_143194_c7d5e979e65114c037"
+    ]
+   },
+   "143593 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 4
+    },
+    "regras": [
+     "STATEMENT_PROOF_143593_0176d2f172e593f4de",
+     "STATEMENT_PROOF_143593_3947fc74201f9dc9cc",
+     "STATEMENT_PROOF_143593_3ac19be1c37397bd29",
+     "STATEMENT_PROOF_143593_662608a1eb4c0090ea"
+    ]
+   },
+   "143595 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 8
+    },
+    "regras": [
+     "STATEMENT_PROOF_143595_11dfe1d8494fddd119",
+     "STATEMENT_PROOF_143595_13f5a456992aa217f5",
+     "STATEMENT_PROOF_143595_526084142fc3a06d4f",
+     "STATEMENT_PROOF_143595_6bd44f152b16ee67a5",
+     "STATEMENT_PROOF_143595_74a7613dd9220abd42",
+     "STATEMENT_PROOF_143595_d081ef3e35501401d6",
+     "STATEMENT_PROOF_143595_d7cc24962bb0a0a0a9",
+     "STATEMENT_PROOF_143595_e41660fcb5afea8950"
+    ]
+   },
    "14401 v1": {
     "estado": "refeito",
     "linhas": {
@@ -6600,6 +7739,21 @@
      "MECHANICAL_ZERO_CONTRADICTED_14402_f7e9ea8d10a332993a"
     ]
    },
+   "144734 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_144734_48ef20dc97b0ad4190",
+     "STATEMENT_PROOF_144734_573b911a2dda45bc89",
+     "STATEMENT_PROOF_144734_693ed137b83d1fe55b",
+     "STATEMENT_PROOF_144734_74c0491bdd8e7547cd",
+     "STATEMENT_PROOF_144734_9d7a7c81d6478ba22e",
+     "STATEMENT_PROOF_144734_abf8bef2e2f1ce1e13"
+    ]
+   },
    "145381 v1": {
     "estado": "refeito",
     "linhas": {
@@ -6612,6 +7766,40 @@
      "SIGN_FLIP_145381_293e26ab785babb090",
      "SIGN_FLIP_145381_66d10e765515bf469a",
      "SIGN_FLIP_145381_701350575d28b4172a"
+    ]
+   },
+   "145723 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 106,
+     "depois": 106
+    },
+    "regras": [
+     "STATEMENT_PROOF_145723_1865134c77b579b0ad",
+     "STATEMENT_PROOF_145723_2ead2afe15038ea128",
+     "STATEMENT_PROOF_145723_44392e94197783f779",
+     "STATEMENT_PROOF_145723_5ecc00128bfce08e7a",
+     "STATEMENT_PROOF_145723_6042cdfec636338f32",
+     "STATEMENT_PROOF_145723_9b97d3191a15dfec4b",
+     "STATEMENT_PROOF_145723_bd1843aca63b38912d",
+     "STATEMENT_PROOF_145723_df6b0e6a2ecdcca23f",
+     "STATEMENT_PROOF_145723_e01058479472afc2b2",
+     "STATEMENT_PROOF_145723_e89f0bf66432a15204"
+    ]
+   },
+   "145792 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 297
+    },
+    "regras": [
+     "STATEMENT_PROOF_145792_0b2f1767580ea592ab",
+     "STATEMENT_PROOF_145792_4464b96e2167a792fd",
+     "STATEMENT_PROOF_145792_8018f16bbae1dc1a27",
+     "STATEMENT_PROOF_145792_91be15600547a6a355",
+     "STATEMENT_PROOF_145792_9fc3e86b490c2412fa",
+     "STATEMENT_PROOF_145792_d7a352bbeaeb0388a0"
     ]
    },
    "145888 v1": {
@@ -6699,6 +7887,23 @@
      "MECHANICAL_ZERO_CONTRADICTED_14618_916fa8b511acd91ef7",
      "MECHANICAL_ZERO_CONTRADICTED_14618_d7f82156efa01812ac",
      "MECHANICAL_ZERO_CONTRADICTED_14618_e4d44d7feba5a5576a"
+    ]
+   },
+   "146392 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 24,
+     "depois": 24
+    },
+    "regras": [
+     "STATEMENT_PROOF_146392_16bae9b9bc08236e5f",
+     "STATEMENT_PROOF_146392_613ca51a7273f2a010",
+     "STATEMENT_PROOF_146392_645b4c3190939136de",
+     "STATEMENT_PROOF_146392_684297bca75786b57b",
+     "STATEMENT_PROOF_146392_8dd443f50b92a435a0",
+     "STATEMENT_PROOF_146392_8f54ca9d10c92381ee",
+     "STATEMENT_PROOF_146392_bb2c12f90e2935da15",
+     "STATEMENT_PROOF_146392_fc938aabd9d7448d03"
     ]
    },
    "14734 v1": {
@@ -7003,6 +8208,32 @@
      "MECHANICAL_ZERO_CONTRADICTED_14734_fed2bd04fc5830693d"
     ]
    },
+   "147408 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 4
+    },
+    "regras": [
+     "STATEMENT_PROOF_147408_2dec487090b60188b2",
+     "STATEMENT_PROOF_147408_431d2770fcfaccc47a",
+     "STATEMENT_PROOF_147408_688bd5098f301db9b7",
+     "STATEMENT_PROOF_147408_abd8fb8f630f55f153"
+    ]
+   },
+   "147619 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_147619_41c192f08597f98a4e",
+     "STATEMENT_PROOF_147619_821d8a639aede66cec",
+     "STATEMENT_PROOF_147619_9d715a2578f44ca79b",
+     "STATEMENT_PROOF_147619_ea87dca4bf0315a42a"
+    ]
+   },
    "147962 v1": {
     "estado": "refeito",
     "linhas": {
@@ -7100,6 +8331,31 @@
      "MECHANICAL_ZERO_CONTRADICTED_14881_f933c3bc0cf7a95ea4"
     ]
    },
+   "150215 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 4
+    },
+    "regras": [
+     "STATEMENT_PROOF_150215_a308ed57a13db53010",
+     "STATEMENT_PROOF_150215_bde20a2b52255ffd9e",
+     "STATEMENT_PROOF_150215_e56b3e1506a5d549d8",
+     "STATEMENT_PROOF_150215_f0c0b0ba4d523df044"
+    ]
+   },
+   "150614 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 26,
+     "depois": 26
+    },
+    "regras": [
+     "STATEMENT_PROOF_150614_65abdbaf749115ec1e",
+     "STATEMENT_PROOF_150614_a76e52b5dc8af628b2",
+     "STATEMENT_PROOF_150614_d0edc02f31088ff10b"
+    ]
+   },
    "150689 v1": {
     "estado": "refeito",
     "linhas": {
@@ -7112,6 +8368,51 @@
      "SIGN_FLIP_150689_67fa08225083d9e0e3",
      "SIGN_FLIP_150689_dbb0610670e7ba6576",
      "SIGN_FLIP_150689_f068d14b2233b886e4"
+    ]
+   },
+   "151109 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 18
+    },
+    "regras": [
+     "STATEMENT_PROOF_151109_084ce2f3a0d2a5d176",
+     "STATEMENT_PROOF_151109_23079655595bc4c6d1",
+     "STATEMENT_PROOF_151109_2785a7c09d85beaca3",
+     "STATEMENT_PROOF_151109_3b5718e38f82caedc3",
+     "STATEMENT_PROOF_151109_73e20c92a1f015e737",
+     "STATEMENT_PROOF_151109_a462ae545f6421df96"
+    ],
+    "so_aviso_diferente": [
+     {
+      "canonical_id": "752089b60e352d789c9eedf2ff1ab4afad51c625ff5f9fc64a002f961912cc2d",
+      "antes": [
+       [
+        "income_attribution_unresolved_total_supported_by_same_document_dre"
+       ]
+      ],
+      "refeito": [
+       []
+      ]
+     }
+    ]
+   },
+   "151160 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 8
+    },
+    "regras": [
+     "STATEMENT_PROOF_151160_0edf5bc8a938ae55a1",
+     "STATEMENT_PROOF_151160_1f003eea969b3c94b3",
+     "STATEMENT_PROOF_151160_398a910ce07efd7c9d",
+     "STATEMENT_PROOF_151160_544469c246aae5dc08",
+     "STATEMENT_PROOF_151160_6fc03cf6edaa7b8609",
+     "STATEMENT_PROOF_151160_7188cad30cdd8e9c22",
+     "STATEMENT_PROOF_151160_9b7aa271fad5583442",
+     "STATEMENT_PROOF_151160_9ef503c9e580b63025"
     ]
    },
    "151317 v1": {
@@ -7130,6 +8431,20 @@
      "MECHANICAL_ZERO_CONTRADICTED_151317_d0f95d6a9e650c579b"
     ]
    },
+   "151434 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 24,
+     "depois": 24
+    },
+    "regras": [
+     "STATEMENT_PROOF_151434_4d97de11ee0042fdca",
+     "STATEMENT_PROOF_151434_6286f478759f0b18d3",
+     "STATEMENT_PROOF_151434_83878056d4746c758c",
+     "STATEMENT_PROOF_151434_8794ac188943a3c9b3",
+     "STATEMENT_PROOF_151434_8b5b153ec9217025e4"
+    ]
+   },
    "151873 v3": {
     "estado": "refeito",
     "linhas": {
@@ -7144,6 +8459,43 @@
      "SIGN_FLIP_151873_d785d93f6ec56869e3",
      "SIGN_FLIP_151873_d8757a8ee47389650c",
      "SIGN_FLIP_151873_df1444e880eae09c88"
+    ]
+   },
+   "152872 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 24,
+     "depois": 24
+    },
+    "regras": [
+     "STATEMENT_PROOF_152872_04cd1bf8310808cec8",
+     "STATEMENT_PROOF_152872_193f5a828450b68425",
+     "STATEMENT_PROOF_152872_b6f45aba6e08d3e1a8"
+    ]
+   },
+   "152889 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 12
+    },
+    "regras": [
+     "STATEMENT_PROOF_152889_0440f682bb9d3aba01",
+     "STATEMENT_PROOF_152889_9d7dff39fecf3c8dd7",
+     "STATEMENT_PROOF_152889_d19e78c1cfa09bc46a"
+    ]
+   },
+   "153375 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 24,
+     "depois": 24
+    },
+    "regras": [
+     "STATEMENT_PROOF_153375_38f9a6f152cc18af47",
+     "STATEMENT_PROOF_153375_7a94521f5ddff2033a",
+     "STATEMENT_PROOF_153375_c04add965e6225f688",
+     "STATEMENT_PROOF_153375_d1d32bf567b6e027e4"
     ]
    },
    "153389 v1": {
@@ -7200,6 +8552,35 @@
      "MECHANICAL_ZERO_CONTRADICTED_153389_fbd43c841a51633677"
     ]
    },
+   "15433 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 5
+    },
+    "regras": [
+     "STATEMENT_PROOF_15433_85b050e38b608a8fe3",
+     "STATEMENT_PROOF_15433_bad0477355ca9f3b2d",
+     "STATEMENT_PROOF_15433_bdcee6ce08f9bdfe1d",
+     "STATEMENT_PROOF_15433_ce8a88aa24941c7d34",
+     "STATEMENT_PROOF_15433_f45ef739cc61fc970f"
+    ]
+   },
+   "154621 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_154621_58d5f0792852437813",
+     "STATEMENT_PROOF_154621_6e51f98b9ab988063b",
+     "STATEMENT_PROOF_154621_7182f11abf13c73f63",
+     "STATEMENT_PROOF_154621_a350568e1a843d3191",
+     "STATEMENT_PROOF_154621_cd748afbef6e5e1d69",
+     "STATEMENT_PROOF_154621_eeb7e45881d7fb9719"
+    ]
+   },
    "155446 v1": {
     "estado": "refeito",
     "linhas": {
@@ -7250,6 +8631,72 @@
      "MECHANICAL_ZERO_CONTRADICTED_155761_e6f7058afc5116a051"
     ]
    },
+   "155854 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 12,
+     "depois": 12
+    },
+    "regras": [
+     "STATEMENT_PROOF_155854_168bac7bb59dba6151",
+     "STATEMENT_PROOF_155854_6ae326ac324fac29a6",
+     "STATEMENT_PROOF_155854_f42054f211d552f56d",
+     "STATEMENT_PROOF_155854_f97bebba65953aad58"
+    ]
+   },
+   "155955 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 24,
+     "depois": 24
+    },
+    "regras": [
+     "STATEMENT_PROOF_155955_6f470fb83f98bbd51d",
+     "STATEMENT_PROOF_155955_724495f3ebc59bfa30",
+     "STATEMENT_PROOF_155955_a45b21aa1790188780",
+     "STATEMENT_PROOF_155955_bfb90da936969fa78f"
+    ]
+   },
+   "156664 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 73
+    },
+    "regras": [
+     "STATEMENT_PROOF_156664_217ee2f731713e35a4",
+     "STATEMENT_PROOF_156664_2689f13486f1dc5ab8",
+     "STATEMENT_PROOF_156664_59907f5d9dbffb872a",
+     "STATEMENT_PROOF_156664_6d9c2cfa0d740c4603"
+    ]
+   },
+   "157076 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_157076_006884d1ff12d31b1c",
+     "STATEMENT_PROOF_157076_0840f3d9ba685f6c46",
+     "STATEMENT_PROOF_157076_30c16b0a20e770ca4a",
+     "STATEMENT_PROOF_157076_9950a8e6cdbd3e86c2"
+    ]
+   },
+   "157322 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_157322_1911eda71f60d58d9e",
+     "STATEMENT_PROOF_157322_444e123c0aa3c8ade7",
+     "STATEMENT_PROOF_157322_6b9676cfe9238a5b22",
+     "STATEMENT_PROOF_157322_88c127aa202f0f33c4",
+     "STATEMENT_PROOF_157322_bc361e402d67f80a3e"
+    ]
+   },
    "157378 v2": {
     "estado": "refeito",
     "linhas": {
@@ -7282,6 +8729,33 @@
      "MECHANICAL_ZERO_CONTRADICTED_15740_f161be8b72d2e14964"
     ]
    },
+   "157454 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_157454_36d615819ab85ac5e6",
+     "STATEMENT_PROOF_157454_997472748b1e7f9509",
+     "STATEMENT_PROOF_157454_9f10bd3665bd8bf7e9"
+    ]
+   },
+   "157597 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_157597_03c134e21a1dad6abc",
+     "STATEMENT_PROOF_157597_6720dd1cb07041bc5f",
+     "STATEMENT_PROOF_157597_9322d9a95f9fb4fbf7",
+     "STATEMENT_PROOF_157597_b1e64bc952070efeef",
+     "STATEMENT_PROOF_157597_dcbf76bb8114f439ea",
+     "STATEMENT_PROOF_157597_e7b5e90bd7331c8c3a"
+    ]
+   },
    "15936 v3": {
     "estado": "refeito",
     "linhas": {
@@ -7296,6 +8770,35 @@
      "MECHANICAL_ZERO_CONTRADICTED_15936_f5cc8252608bfafe71"
     ]
    },
+   "160110 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 109
+    },
+    "regras": [
+     "STATEMENT_PROOF_160110_268db07fcedae798b1",
+     "STATEMENT_PROOF_160110_34e5f82296863fd824",
+     "STATEMENT_PROOF_160110_6fe1b6eb10a1d3fd8c",
+     "STATEMENT_PROOF_160110_bc0a2cb30bf0f117d9"
+    ]
+   },
+   "160188 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 108
+    },
+    "regras": [
+     "STATEMENT_PROOF_160188_0c41cae3ccaebb0f24",
+     "STATEMENT_PROOF_160188_119031a00affcf5b25",
+     "STATEMENT_PROOF_160188_33df820916b3d44b10",
+     "STATEMENT_PROOF_160188_68af9ee35534d2b998",
+     "STATEMENT_PROOF_160188_8288e63730be2d0a90",
+     "STATEMENT_PROOF_160188_8a6c99fb6240fe191b",
+     "STATEMENT_PROOF_160188_ca5c106f99b8f035be"
+    ]
+   },
    "160289 v1": {
     "estado": "refeito",
     "linhas": {
@@ -7306,6 +8809,37 @@
      "MECHANICAL_ZERO_CONTRADICTED_160289_2a260d2aa14f13e316",
      "MECHANICAL_ZERO_CONTRADICTED_160289_53e19ff037916dac3c",
      "MECHANICAL_ZERO_CONTRADICTED_160289_7a5e7f9a023802701c"
+    ]
+   },
+   "160518 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 108
+    },
+    "regras": [
+     "STATEMENT_PROOF_160518_195aea0704c1933c96",
+     "STATEMENT_PROOF_160518_8480b6f475f0cdd0d9",
+     "STATEMENT_PROOF_160518_bee2c080df359faf06",
+     "STATEMENT_PROOF_160518_e3482f23ed909973fd",
+     "STATEMENT_PROOF_160518_e623f7d168f13205cb"
+    ]
+   },
+   "160544 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 108
+    },
+    "regras": [
+     "STATEMENT_PROOF_160544_12939414d810353863",
+     "STATEMENT_PROOF_160544_1a3316f20ff74d7f4c",
+     "STATEMENT_PROOF_160544_375c17a9488162895b",
+     "STATEMENT_PROOF_160544_695fc02b23d0d31196",
+     "STATEMENT_PROOF_160544_b58c9f4d4822f9cbda",
+     "STATEMENT_PROOF_160544_ba30176c6a52fb7693",
+     "STATEMENT_PROOF_160544_ba482bfb37c5a936a1",
+     "STATEMENT_PROOF_160544_fdc6de9d767911d64e"
     ]
    },
    "160857 v1": {
@@ -7319,7 +8853,12 @@
      "SIGN_FLIP_160857_2c29efa8452377a6b1",
      "SIGN_FLIP_160857_46526c3e6821466fa1",
      "SIGN_FLIP_160857_4b752a5d48118adfe9",
-     "SIGN_FLIP_160857_c82ce82c2bd0bc983d"
+     "SIGN_FLIP_160857_c82ce82c2bd0bc983d",
+     "STATEMENT_PROOF_160857_22939e609cd1e33a01",
+     "STATEMENT_PROOF_160857_337c619a89e191f1e5",
+     "STATEMENT_PROOF_160857_57fbae7d0dae4d447c",
+     "STATEMENT_PROOF_160857_7114ebd402e0408f78",
+     "STATEMENT_PROOF_160857_d70064eaa5ef81687b"
     ]
    },
    "20260 v1": {
@@ -7503,6 +9042,55 @@
      "MECHANICAL_COMPARATIVE_COPY_20260_fee476ed2f18d50978"
     ]
    },
+   "25228 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 5
+    },
+    "regras": [
+     "STATEMENT_PROOF_25228_3ca44bbf3f444db27d",
+     "STATEMENT_PROOF_25228_4681fe39b7930ee932",
+     "STATEMENT_PROOF_25228_46f81d404512e5081c",
+     "STATEMENT_PROOF_25228_5c53e2ac3e44d60772",
+     "STATEMENT_PROOF_25228_e1cf4999bb66dfdaa8"
+    ]
+   },
+   "25782 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 5
+    },
+    "regras": [
+     "STATEMENT_PROOF_25782_183e15c3d10adc099d",
+     "STATEMENT_PROOF_25782_5909465fba139d8def",
+     "STATEMENT_PROOF_25782_5ece1328f29dc9b072",
+     "STATEMENT_PROOF_25782_a123eac7c8ff4f1e2f",
+     "STATEMENT_PROOF_25782_ac203e42081b9636c1"
+    ]
+   },
+   "28010 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 12
+    },
+    "regras": [
+     "STATEMENT_PROOF_28010_16e81353912dcdd8f3",
+     "STATEMENT_PROOF_28010_2a3e2dd615ea314ae5",
+     "STATEMENT_PROOF_28010_584e2a1e5f18e1dd54",
+     "STATEMENT_PROOF_28010_58a71198ef3958b7bc",
+     "STATEMENT_PROOF_28010_8350d108668708df33",
+     "STATEMENT_PROOF_28010_87e3115de1eb661bfc",
+     "STATEMENT_PROOF_28010_958e2f4f6f3454d470",
+     "STATEMENT_PROOF_28010_99c5bb8826aa288c33",
+     "STATEMENT_PROOF_28010_bc5f977ba6d314eb10",
+     "STATEMENT_PROOF_28010_c85bf81154bd3d7812",
+     "STATEMENT_PROOF_28010_e5c43f01153abfd0b1",
+     "STATEMENT_PROOF_28010_ed9d63fec993310b5f"
+    ]
+   },
    "30582 v1": {
     "estado": "refeito",
     "linhas": {
@@ -7635,6 +9223,35 @@
      "MECHANICAL_ZERO_CONTRADICTED_31173_bea3a740676771b281",
      "MECHANICAL_ZERO_CONTRADICTED_31173_f5668d6085d6ab4b5c",
      "MECHANICAL_ZERO_CONTRADICTED_31173_fb8680ffd85e79c453"
+    ]
+   },
+   "32170 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 142,
+     "depois": 142
+    },
+    "regras": [
+     "STATEMENT_PROOF_32170_127624b0d78a4cd2f1",
+     "STATEMENT_PROOF_32170_52230a0c542dc3c581",
+     "STATEMENT_PROOF_32170_84ff9a72601af2ff0e",
+     "STATEMENT_PROOF_32170_94b7b03e8ba54c5c11",
+     "STATEMENT_PROOF_32170_a2a65f13242897da04",
+     "STATEMENT_PROOF_32170_ebe0743ccb71db54ec",
+     "STATEMENT_PROOF_32170_f6216f3f389e396b45",
+     "STATEMENT_PROOF_32170_f7a242f4c395da2427"
+    ]
+   },
+   "32219 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 3
+    },
+    "regras": [
+     "STATEMENT_PROOF_32219_03734f3710c6264b04",
+     "STATEMENT_PROOF_32219_636516028230913a6d",
+     "STATEMENT_PROOF_32219_dd04703b9283f57a4b"
     ]
    },
    "36118 v1": {
@@ -8154,6 +9771,20 @@
      "MECHANICAL_ZERO_CONTRADICTED_41346_fff658c1274b83a7f3"
     ]
    },
+   "42296 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 5
+    },
+    "regras": [
+     "STATEMENT_PROOF_42296_9f10fa4c408155d5db",
+     "STATEMENT_PROOF_42296_a27f9c43562a316291",
+     "STATEMENT_PROOF_42296_bf033085f0943d174f",
+     "STATEMENT_PROOF_42296_c54f88cf78292dcb46",
+     "STATEMENT_PROOF_42296_d7592ef27b6b8b8d4f"
+    ]
+   },
    "42302 v1": {
     "estado": "refeito",
     "linhas": {
@@ -8513,6 +10144,78 @@
      "MECHANICAL_ZERO_CONTRADICTED_49868_ff9a52fbe0d884e9b3"
     ]
    },
+   "50061 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 50,
+     "depois": 50
+    },
+    "regras": [
+     "STATEMENT_PROOF_50061_0a33d8f8c6934614b8",
+     "STATEMENT_PROOF_50061_7b23552d6ab5dffae1",
+     "STATEMENT_PROOF_50061_8b325531827b27e486",
+     "STATEMENT_PROOF_50061_ce456e6cc72ccfdc30",
+     "STATEMENT_PROOF_50061_d2fb0210a01e51eb5a"
+    ]
+   },
+   "50964 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 50,
+     "depois": 50
+    },
+    "regras": [
+     "STATEMENT_PROOF_50964_3a8ca860887c43480a",
+     "STATEMENT_PROOF_50964_65cbd5db86486c9865",
+     "STATEMENT_PROOF_50964_c8450c666bacd05d4e",
+     "STATEMENT_PROOF_50964_ccb20acb772e846f5e",
+     "STATEMENT_PROOF_50964_dc0e24abe984da45e0"
+    ]
+   },
+   "50965 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 50,
+     "depois": 50
+    },
+    "regras": [
+     "STATEMENT_PROOF_50965_346627ac3b9de98912",
+     "STATEMENT_PROOF_50965_86376e1eb89d64f21c",
+     "STATEMENT_PROOF_50965_961ad00613307ae563",
+     "STATEMENT_PROOF_50965_b41d573aa3b7106483",
+     "STATEMENT_PROOF_50965_df7abba10ae6950f4c"
+    ]
+   },
+   "51448 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 6
+    },
+    "regras": [
+     "STATEMENT_PROOF_51448_20c443f6ee28c8fdb6",
+     "STATEMENT_PROOF_51448_32100840b53a168aa8",
+     "STATEMENT_PROOF_51448_4b288a6b9bc93bcf52",
+     "STATEMENT_PROOF_51448_8760339c5b8b60bc09",
+     "STATEMENT_PROOF_51448_aa8d3735879fff8901",
+     "STATEMENT_PROOF_51448_e85710f6dd146d5c48"
+    ]
+   },
+   "51655 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 6
+    },
+    "regras": [
+     "STATEMENT_PROOF_51655_2f465a5d363b173460",
+     "STATEMENT_PROOF_51655_35ff5c88d8e4474479",
+     "STATEMENT_PROOF_51655_6e93cd84ec780b4043",
+     "STATEMENT_PROOF_51655_861151f467ec2c6370",
+     "STATEMENT_PROOF_51655_b3270f03bda6ddb4d0",
+     "STATEMENT_PROOF_51655_fa904835d4ccedfaec"
+    ]
+   },
    "60601 v1": {
     "estado": "refeito",
     "linhas": {
@@ -8545,7 +10248,90 @@
      "MECHANICAL_ZERO_CONTRADICTED_60601_dd659b7097d5ac8a82",
      "MECHANICAL_ZERO_CONTRADICTED_60601_f27f6324beacea919b",
      "MECHANICAL_ZERO_CONTRADICTED_60601_f61caf5c386722123c",
-     "MECHANICAL_ZERO_CONTRADICTED_60601_f8df4bab4b44d85fcf"
+     "MECHANICAL_ZERO_CONTRADICTED_60601_f8df4bab4b44d85fcf",
+     "STATEMENT_PROOF_60601_11d8ea80dd7d14cc25",
+     "STATEMENT_PROOF_60601_957246d92dc3cd6bfe",
+     "STATEMENT_PROOF_60601_b54a01aa0940bcb509",
+     "STATEMENT_PROOF_60601_c29652ce9a58f877fc",
+     "STATEMENT_PROOF_60601_c6d60328e7420f7ba5"
+    ]
+   },
+   "60960 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 6
+    },
+    "regras": [
+     "STATEMENT_PROOF_60960_4a91d01c624e1bbe45",
+     "STATEMENT_PROOF_60960_5e68442f27693b70c4",
+     "STATEMENT_PROOF_60960_67280c884baec10f94",
+     "STATEMENT_PROOF_60960_7c03bb470271bd1e80",
+     "STATEMENT_PROOF_60960_b79d6ed2a91acd455f",
+     "STATEMENT_PROOF_60960_d84acf97dd6d88ff5f"
+    ]
+   },
+   "6231 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 34,
+     "depois": 34
+    },
+    "regras": [
+     "STATEMENT_PROOF_6231_258b357260fbd52438",
+     "STATEMENT_PROOF_6231_269a948a209699809f",
+     "STATEMENT_PROOF_6231_3616a31bd470862e9b",
+     "STATEMENT_PROOF_6231_9e872ec81258e8a372",
+     "STATEMENT_PROOF_6231_e6487d327d0fb7c025"
+    ]
+   },
+   "6250 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_6250_03e2b9060ac7520831",
+     "STATEMENT_PROOF_6250_26bd04a52d771a7933",
+     "STATEMENT_PROOF_6250_69a9372d450575d2fe",
+     "STATEMENT_PROOF_6250_9a226fe23b4396cf9e",
+     "STATEMENT_PROOF_6250_e3c822e60ae9187e2b",
+     "STATEMENT_PROOF_6250_ee4a54735109932db6"
+    ]
+   },
+   "6350 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_6350_0261a3701087ee3e27",
+     "STATEMENT_PROOF_6350_0ec70ca05612801fe6",
+     "STATEMENT_PROOF_6350_17c7f7b3c67d1e8627",
+     "STATEMENT_PROOF_6350_4a27f3fefac777b646",
+     "STATEMENT_PROOF_6350_806147acd0e697af40",
+     "STATEMENT_PROOF_6350_89d68ce32f006cbb98",
+     "STATEMENT_PROOF_6350_9418b4c7d517b32844",
+     "STATEMENT_PROOF_6350_960c951ac32c40ea31",
+     "STATEMENT_PROOF_6350_b8f1c3270ac5f3b67f",
+     "STATEMENT_PROOF_6350_cf02420a59836ed8bf",
+     "STATEMENT_PROOF_6350_edad0ea41738bbede4",
+     "STATEMENT_PROOF_6350_f188d9eae2365a32a5"
+    ]
+   },
+   "65799 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 72,
+     "depois": 72
+    },
+    "regras": [
+     "STATEMENT_PROOF_65799_64009149bdd34f2c84",
+     "STATEMENT_PROOF_65799_7826663f2c96e61711",
+     "STATEMENT_PROOF_65799_7b35f0ddd84867440f",
+     "STATEMENT_PROOF_65799_d8d9fde047ca67ce8e"
     ]
    },
    "6707 v1": {
@@ -8946,6 +10732,18 @@
      "MECHANICAL_COMPARATIVE_COPY_74178_fd75d24a6b17c159b7",
      "MECHANICAL_COMPARATIVE_COPY_74178_fe243eabdc6830af25",
      "MECHANICAL_COMPARATIVE_COPY_74178_fe71b43ed60d2b25a7"
+    ]
+   },
+   "75143 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 3
+    },
+    "regras": [
+     "STATEMENT_PROOF_75143_1a9fa2ed83fe5386dc",
+     "STATEMENT_PROOF_75143_39834adc8dd6348154",
+     "STATEMENT_PROOF_75143_6e27031fe804706473"
     ]
    },
    "78942 v1": {
@@ -9998,6 +11796,18 @@
      "MECHANICAL_ZERO_CONTRADICTED_7932_fe69dc16c14ded60aa"
     ]
    },
+   "81750 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 3
+    },
+    "regras": [
+     "STATEMENT_PROOF_81750_45a44a38089a80bf6a",
+     "STATEMENT_PROOF_81750_712c955c2b5c94a91c",
+     "STATEMENT_PROOF_81750_8b1d838a1e02c519af"
+    ]
+   },
    "82250 v1": {
     "estado": "refeito",
     "linhas": {
@@ -10527,7 +12337,13 @@
      "MECHANICAL_COMPARATIVE_COPY_8744_fc02e5d7cad6dced0d",
      "MECHANICAL_COMPARATIVE_COPY_8744_fc032435d8247744b4",
      "MECHANICAL_COMPARATIVE_COPY_8744_fcff00d8d16b454078",
-     "MECHANICAL_COMPARATIVE_COPY_8744_fdfc521af3002842d3"
+     "MECHANICAL_COMPARATIVE_COPY_8744_fdfc521af3002842d3",
+     "STATEMENT_PROOF_8744_2380a3e6e95fe2c2dd",
+     "STATEMENT_PROOF_8744_665a8bacb6fc45537f",
+     "STATEMENT_PROOF_8744_7fa8108980e545453e",
+     "STATEMENT_PROOF_8744_c323930bf9b532a0f4",
+     "STATEMENT_PROOF_8744_d5ac4d038e17f55270",
+     "STATEMENT_PROOF_8744_fd9d423460d59bfcd5"
     ]
    },
    "89241 v1": {
@@ -10695,6 +12511,22 @@
      "MECHANICAL_COMPARATIVE_COPY_89241_fdbf7b4775037675f3",
      "MECHANICAL_COMPARATIVE_COPY_89241_ff1e1b34564ef2fd2b",
      "MECHANICAL_COMPARATIVE_COPY_89241_ff70b55c50f676a822"
+    ]
+   },
+   "89541 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 7
+    },
+    "regras": [
+     "STATEMENT_PROOF_89541_5e617dfa401d6d800b",
+     "STATEMENT_PROOF_89541_699a5890127dc4ad2b",
+     "STATEMENT_PROOF_89541_6a7489ef3aa8536d94",
+     "STATEMENT_PROOF_89541_7d00f3404a9d7364b0",
+     "STATEMENT_PROOF_89541_8942e568e855236c3f",
+     "STATEMENT_PROOF_89541_9f79cbed0da7e64dc2",
+     "STATEMENT_PROOF_89541_a53e13e9d70d78f0b7"
     ]
    },
    "8958 v2": {
@@ -10893,6 +12725,50 @@
      "SIGN_FLIP_89630_e4df63d8585de3dc27"
     ]
    },
+   "92138 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 6
+    },
+    "regras": [
+     "STATEMENT_PROOF_92138_106a20712fa862f16f",
+     "STATEMENT_PROOF_92138_1575cd279b800f0691",
+     "STATEMENT_PROOF_92138_7de95aaa808ef3749d",
+     "STATEMENT_PROOF_92138_982687fc3123031851",
+     "STATEMENT_PROOF_92138_af94ca808ffd7c3457",
+     "STATEMENT_PROOF_92138_cd3660064e409c0483"
+    ]
+   },
+   "95060 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 108
+    },
+    "regras": [
+     "STATEMENT_PROOF_95060_2bca9491f6ee4cee27",
+     "STATEMENT_PROOF_95060_31c9e51a39eb905f8f",
+     "STATEMENT_PROOF_95060_57e8d36bbf0b4b9226",
+     "STATEMENT_PROOF_95060_833e785920c9d05889",
+     "STATEMENT_PROOF_95060_e0af42a60537a8bbe6",
+     "STATEMENT_PROOF_95060_fc2de2f9017c3e3733"
+    ]
+   },
+   "96316 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 5
+    },
+    "regras": [
+     "STATEMENT_PROOF_96316_6204ee0b279f74db54",
+     "STATEMENT_PROOF_96316_7eb6f08fc9e3282477",
+     "STATEMENT_PROOF_96316_8806e594b756c00641",
+     "STATEMENT_PROOF_96316_977c84626d89759a84",
+     "STATEMENT_PROOF_96316_b66cd8679d76a93ee5"
+    ]
+   },
    "98365 v1": {
     "estado": "refeito",
     "linhas": {
@@ -10960,12 +12836,28 @@
      "MECHANICAL_ZERO_CONTRADICTED_98365_f819d5127264177789",
      "MECHANICAL_ZERO_CONTRADICTED_98365_f92f3d546b849535de"
     ]
+   },
+   "98686 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 7
+    },
+    "regras": [
+     "STATEMENT_PROOF_98686_060780824a798a3e89",
+     "STATEMENT_PROOF_98686_75e477472b3bd57d2d",
+     "STATEMENT_PROOF_98686_baa52161f0850a2ae5",
+     "STATEMENT_PROOF_98686_be1c5b4a372dbe8889",
+     "STATEMENT_PROOF_98686_c1a2ad41f6b02cf12d",
+     "STATEMENT_PROOF_98686_d7375435bb646fff0f",
+     "STATEMENT_PROOF_98686_d80ee0b9e233b13b53"
+    ]
    }
   },
   "regras_curadas": {
-   "arquivo": "/tmp/pb1yb/insumos/regras_curadas_aplicadas.json",
-   "regras": 7307,
-   "sha256": "07f8b0fcf0bc5eb0fa1f94ff29f29fb247145ee32980b0ece03a5016a6ed332d"
+   "arquivo": "/tmp/pb1ec/insumos/regras_curadas_aplicadas.json",
+   "regras": 7979,
+   "sha256": "e26e96664236df7ea5367054e9f1211c203fa4771c76bf61ec841495c6d29fe6"
   },
   "datas_de_prova": {
    "antes": [],
@@ -11013,13 +12905,17 @@
    ]
   },
   "regras_na_rodada": {
-   "regras_curadas": 7307,
-   "regras_na_rodada": 7252,
-   "documentos_na_rodada": 78,
+   "regras_curadas": 7979,
+   "regras_na_rodada": 7904,
+   "documentos_na_rodada": 205,
    "documentos_de_regra_fora_da_rodada": {
     "162016 v1": 8,
+    "162281 v1": 5,
+    "162661 v1": 5,
     "162684 v1": 31,
-    "162721 v1": 16
+    "162698 v1": 5,
+    "162721 v1": 16,
+    "162730 v1": 5
    }
   },
   "politica_dos_controles": {
@@ -11056,36 +12952,90 @@
     "107503 v1",
     "107540 v2",
     "110237 v1",
+    "110699 v1",
     "11093 v1",
+    "112373 v1",
+    "112561 v1",
+    "112888 v1",
+    "113393 v1",
     "114376 v1",
+    "114707 v1",
     "114754 v1",
+    "114792 v1",
     "11513 v3",
+    "121442 v1",
     "121619 v1",
     "121831 v1",
+    "121881 v1",
+    "12197 v1",
+    "123568 v1",
+    "123952 v1",
+    "124179 v1",
+    "124664 v1",
+    "126618 v1",
+    "12721 v1",
     "12924 v1",
+    "130322 v1",
+    "130505 v1",
+    "132432 v1",
+    "132508 v1",
+    "134382 v1",
+    "134922 v1",
+    "137195 v1",
+    "137539 v1",
+    "137769 v2",
+    "139103 v2",
+    "140558 v1",
+    "142800 v1",
     "14401 v1",
     "14402 v1",
+    "144734 v1",
+    "145723 v1",
+    "145792 v1",
     "146049 v1",
     "14617 v1",
     "14618 v1",
+    "146392 v2",
     "14734 v1",
     "148369 v2",
     "14881 v1",
+    "151109 v1",
+    "151434 v1",
     "153389 v1",
+    "15433 v2",
+    "154621 v1",
     "155761 v1",
+    "155854 v1",
+    "157322 v1",
     "15740 v2",
+    "157597 v1",
     "15936 v3",
+    "160188 v1",
     "160289 v1",
+    "160518 v1",
+    "160857 v1",
     "20260 v1",
+    "25228 v1",
+    "28010 v2",
     "30582 v1",
     "30914 v1",
+    "32170 v1",
     "36118 v1",
     "36120 v1",
     "41346 v3",
+    "42296 v1",
     "42302 v1",
     "42611 v1",
     "49868 v1",
+    "50061 v1",
+    "50964 v1",
+    "50965 v1",
+    "51448 v1",
     "60601 v1",
+    "60960 v1",
+    "6231 v2",
+    "6250 v2",
+    "6350 v1",
     "69496 v1",
     "74178 v1",
     "78942 v1",
@@ -11098,24 +13048,124 @@
     "8687 v2",
     "8744 v3",
     "89241 v1",
+    "89541 v1",
     "8958 v2",
-    "98365 v1"
+    "95060 v1",
+    "98365 v1",
+    "98686 v1"
    ],
    "tolerancia_sha256": "07d05be47b185a814b82ccc4656313da29baa5a96b923c6d1060794b4e395a69"
   },
   "linhas": {
    "antes": 1317635,
-   "depois": 1325556
+   "depois": 1329464
   }
  },
  "regras_nao_aplicadas": [],
  "estados": {
-  "refeito": 82
+  "refeito": 209
  },
  "so_aviso_diferente": {
   "110237 v1": [
    {
     "canonical_id": "ee5d531f4c1f7e4a4e217db10a4a36081d769370749df340de8a2126794ddef6",
+    "antes": [
+     [
+      "income_attribution_unresolved_total_supported_by_same_document_dre"
+     ]
+    ],
+    "refeito": [
+     []
+    ]
+   }
+  ],
+  "112740 v1": [
+   {
+    "canonical_id": "c3b75e9638ca11f353785c1f8b64b8a8b38ac61553aca1c20d75bc5e7aac6788",
+    "antes": [
+     [
+      "income_attribution_unresolved_total_supported_by_same_document_dre"
+     ]
+    ],
+    "refeito": [
+     []
+    ]
+   }
+  ],
+  "119307 v1": [
+   {
+    "canonical_id": "1894073368fb45da011427027a0f387b3e539fd3670f6d9d30806d1b6dd38e0e",
+    "antes": [
+     []
+    ],
+    "refeito": [
+     []
+    ]
+   },
+   {
+    "canonical_id": "2e520c81eaba6f94956818f4b280d7215eac878c945e1f1b5529aef824c10daa",
+    "antes": [
+     []
+    ],
+    "refeito": [
+     []
+    ]
+   },
+   {
+    "canonical_id": "82f19c8f838646dee9c0196c1d90f9f0eeda8e5e95150060f9afea6e8efac93e",
+    "antes": [
+     []
+    ],
+    "refeito": [
+     []
+    ]
+   },
+   {
+    "canonical_id": "895018ef93d09c6a0ad22886cd34154f805a01ebd08b152b36a0a5a26fe05ece",
+    "antes": [
+     []
+    ],
+    "refeito": [
+     []
+    ]
+   },
+   {
+    "canonical_id": "b7004ae3bc3de5c64cfc9f042b5be0c01b2cd79424e8b3d0490b904609b1c2ec",
+    "antes": [
+     []
+    ],
+    "refeito": [
+     []
+    ]
+   }
+  ],
+  "119539 v1": [
+   {
+    "canonical_id": "7fccaf823966dafacb7f456f32c89209a887d102da114eccc6220d3e1a102454",
+    "antes": [
+     [
+      "income_attribution_unresolved_total_supported_by_same_document_dre"
+     ]
+    ],
+    "refeito": [
+     []
+    ]
+   },
+   {
+    "canonical_id": "f72f00a0c1ea285f218a6d75279e1bf6721988d4814e83bcd043f6f09da2c168",
+    "antes": [
+     [
+      "income_attribution_unresolved_total_supported_by_same_document_dre"
+     ]
+    ],
+    "refeito": [
+     []
+    ]
+   }
+  ],
+  "151109 v1": [
+   {
+    "canonical_id": "752089b60e352d789c9eedf2ff1ab4afad51c625ff5f9fc64a002f961912cc2d",
     "antes": [
      [
       "income_attribution_unresolved_total_supported_by_same_document_dre"
@@ -11132,24 +13182,57 @@
   "102044 v1",
   "105715 v2",
   "107540 v2",
+  "107802 v1",
   "114754 v1",
+  "115093 v1",
   "11513 v3",
+  "119555 v1",
+  "121935 v1",
+  "12311 v2",
+  "126618 v1",
+  "12902 v1",
+  "129676 v1",
+  "134803 v1",
+  "141091 v1",
+  "141282 v2",
+  "142800 v1",
+  "143593 v2",
+  "143595 v2",
   "14401 v1",
   "14402 v1",
+  "145792 v1",
   "14617 v1",
   "14618 v1",
+  "147408 v1",
   "14881 v1",
+  "150215 v1",
+  "151160 v1",
+  "15433 v2",
   "15740 v2",
   "15936 v3",
   "20260 v1",
+  "25228 v1",
+  "25782 v1",
+  "28010 v2",
+  "32219 v2",
+  "42296 v1",
+  "51448 v1",
+  "51655 v1",
+  "60960 v1",
   "69496 v1",
   "74178 v1",
+  "75143 v2",
   "78958 v2",
   "79115 v1",
   "79247 v1",
+  "81750 v1",
   "82250 v1",
   "89241 v1",
+  "89541 v1",
   "89630 v1",
-  "98365 v1"
+  "92138 v1",
+  "96316 v1",
+  "98365 v1",
+  "98686 v1"
  ]
 }
