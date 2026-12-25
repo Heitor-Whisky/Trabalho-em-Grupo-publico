@@ -75,4 +75,18 @@ Depois desta prova, as seis regras da Dexxos (6250) saíram: são 666 em 134 doc
 
 **Os quatro avisos novos não mudam valor.** No 112740, no 119539 e no 151109, some da 3.11 o mesmo aviso do 110237, pelo mesmo motivo: a soma dos sócios difere do total em R$ 1 mil, dentro da tolerância de quatro unidades da escala. No 119307, cinco linhas (3.07 a 3.11 do primeiro semestre de 2021) têm os mesmos passos e os mesmos avisos dos dois lados; a diferença está só na escrita do histórico, porque `vintage.warnings_only` recusa qualquer outra.
 
-Os recibos (`prova_b1.json`, `prova_b1_205.json`) e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`); `prova_b1.json`, aqui, é o recibo mais novo, o do PR 221, que `conferir_fase_f.py` lê para fechar o B1.
+## Com as entregas do PR 231 (25/12/2026)
+
+A prova rodou uma vez para a união do master, do PR 231 (head aafd23e4) e do PR seguinte, o da divisão do lucro entre os sócios.
+
+| Item | Só o PR 231 | União |
+|---|---|---|
+| Documentos refeitos | 921 com regra curada | 1.216 |
+| Regras na rodada | 13.537 | 17.348 |
+| Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
+
+Das 13.639 regras do catálogo do PR 231, 102 ficam fora: as de nove documentos da safra e as da 125703. As outras 13.537 estão todas no recibo da união. O arquivo de controles vai de 1.317.635 para 1.358.073 linhas. Só o aviso muda em 19 documentos.
+
+O recibo é `prova_b1_uniao_17348.json`, na pasta do projeto (`auditoria_base40_20261224`). Ele não substitui o `prova_b1.json` daqui, porque conta regras que ainda não estão no master: o recibo daqui troca quando a última entrega entrar.
+
+Os recibos (`prova_b1.json`, `prova_b1_205.json`) e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`); `prova_b1.json`, aqui, é o do PR 221, que `conferir_fase_f.py` lê para fechar o B1.
