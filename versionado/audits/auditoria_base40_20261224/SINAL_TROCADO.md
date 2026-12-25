@@ -22,10 +22,10 @@ São nove formações. O efeito é no lucro e no ROA. O EBIT também erra quando
 
 ## O que ainda não está provado
 
-- **Dentro do próprio documento.** Até aqui a prova é a conta contra a versão seguinte. O lucro que abre o fluxo de caixa da mesma versão deve mostrar o número certo já na data dela. `ler_resultado_do_pacote.py` lê isso no PC; o 155695 tem de ser baixado do RAD.
+- **Dentro do próprio documento: provado.** O fluxo de caixa dos cinco traz o lucro certo já na data da entrega. O da Equatorial Pará foi lido nas tabelas da v17, e o 155695 não precisa mais ser baixado. A leitura está em [sinal_trocado_20261224](../sinal_trocado_20261224/LEIA_ME.md).
 - **Outros lucros que mudaram com o resto igual.** Estão em `lucro_mudou_na_versao_seguinte.csv` com `dobro_de` vazio: Whirlpool 2023, Cosan 09/2022, Magazine Luiza 09/2023 e outros. Podem ser reapresentação legítima, e aí vale o que o mercado conhecia. Faltam as leituras.
-- **Erro que nunca foi corrigido** não aparece nesta busca.
+- **Erro que nunca foi corrigido** não aparece nesta busca. A busca nos dados abertos, na mesma pasta nova, cobre os que o fluxo de caixa denuncia: acrescentou Padtec, Guararapes, Bioma, Tenda, Ybyrá, Trevisa, Blau e Mahle, e a data certa da BrasilAgro de 03/2022.
 
 ## Decisão
 
-O pesquisador escolheu em 24/12/2026 (cartão "Corrigir lucro que a companhia publicou com sinal trocado?"): **corrigir só o resultado**. Vale o lucro que o fluxo de caixa do mesmo documento traz, na mesma data. Sem essa prova, a versão inteira sai. A correção vem em PR próprio, com revisão independente, porque muda regra.
+O pesquisador escolheu em 24/12/2026 (cartão "Corrigir lucro que a companhia publicou com sinal trocado?"): **corrigir só o resultado**. Vale o lucro que o fluxo de caixa do mesmo documento traz, na mesma data. Sem essa prova, a versão inteira sai. A correção são as regras `SIGN_FLIP_`, descritas na pasta nova.
