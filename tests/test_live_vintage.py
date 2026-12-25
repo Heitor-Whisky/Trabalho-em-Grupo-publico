@@ -885,12 +885,15 @@ def test_the_run_stops_when_a_proof_date_is_not_in_its_controls(tmp_path, monkey
 def test_the_proof_dates_of_the_repository_name_their_document_and_release_rule():
     root = vintage.Path(__file__).resolve().parents[1]
     entries = vintage.evidence_dates(root)
-    assert [(e["document_id"], e["filing_version"], e["de"], e["para"]) for e in entries] == [
+    quarters = [e for e in entries if e["reason"] == "quarter_column_repeats_year_to_date"]  # tests/test_schlosser_trimestres.py confere os valores
+    assert len(quarters) == 13 and all(e["de"] == e["para"] and e["valores"] for e in quarters)
+    others = [e for e in entries if e not in quarters]
+    assert [(e["document_id"], e["filing_version"], e["de"], e["para"]) for e in others] == [
         ("6707", 1, "2013-11-26", "2011-06-15"), ("6725", 2, "2013-11-26", "2011-06-15"),
         ("114676", 1, "2023-05-09", "2022-05-10"), ("115809", 2, "2023-05-09", "2022-05-27"),
         ("104648", 1, "2021-05-20", "2021-05-20"), ("107954", 1, "2021-08-16", "2021-08-16"), ("115264", 1, "2022-05-16", "2022-05-16")]
-    assert [e["document_id"] for e in entries if "valores" in e] == ["104648", "107954", "115264"]
-    marks = {mark for name in ("data_prova_escala_20261224", "sinal_trocado_20261224", "divisao_do_lucro_20261225")
+    assert [e["document_id"] for e in others if "valores" in e] == ["104648", "107954", "115264"]
+    marks = {mark for name in ("data_prova_escala_20261224", "sinal_trocado_20261224", "divisao_do_lucro_20261225", "schlosser_trimestres_20261225")
              for rule in [json.loads((root / f"versionado/live/regras_release/{name}.json").read_text("utf8"))]
              if vintage.EVIDENCE_DATES.as_posix() in rule["documentos"] for mark in rule["marcas"]}
     assert {e["prefixo"] for e in entries} <= marks
