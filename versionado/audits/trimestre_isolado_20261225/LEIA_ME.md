@@ -18,7 +18,7 @@ A correção vale desde a entrega do próprio documento, quando a segunda prova 
 
 ## O que entra
 
-São 32 trimestres, em 32 documentos de 24 companhias, e 160 regras `ISOLATED_QUARTER_`. Em 31 o lucro é corrigido. No outro, Nordon 3T25 (162698), ele fica vazio: o publicado é −86, o acumulado certo (−10.201) menos o semestre reapresentado em 08/2026 (−8.050) dá −2.151, e nada mais confirma. Exemplos, em R$ mil:
+São 33 trimestres, em 33 documentos de 24 companhias, e 167 regras `ISOLATED_QUARTER_`. Em 31 o lucro é corrigido. Em dois ele fica vazio. Na Boa Safra, 3T22 (132165), o publicado é 101.421, a diferença dá 81.265 e o ITR do próprio período traz 87.721: nenhum quadro repete o publicado, e nada mais confirma os outros dois. Com ele, os doze meses reapresentados de 03/2023 dariam 188.872, contra 168.716 pela diferença. Na Nordon, 3T25 (162698), o publicado é −86, o acumulado certo (−10.201) menos o semestre reapresentado em 08/2026 (−8.050) dá −2.151, e nada mais confirma. Exemplos, em R$ mil:
 
 | Companhia, trimestre e documento | Publicado | Certo | O que confirma |
 | --- | ---: | ---: | --- |
@@ -34,7 +34,6 @@ São 32 trimestres, em 32 documentos de 24 companhias, e 160 regras `ISOLATED_QU
 
 ## O que fica de fora
 
-- **Boa Safra, 3T22 no 132165:** a diferença dá 81.265 mil, e o ITR do próprio período traz 87.721. Nada confirma nenhum dos dois contra o publicado, 101.421. Fica como publicado, e a soma dos trimestres não bate com o acumulado.
 - **BHG (020907), 3T12 (22454):** o acumulado e o trimestre estão corrigidos pela regra dos minoritários (−9.286 e −1.052 mil). O semestre (20521) e o primeiro trimestre (17264) publicam como total o lucro da individual (−7.524 e −2.549). O semestre fica vazio, pela regra do [lucro total que é o da individual](../total_da_individual_20261225/LEIA_ME.md).
 - **Trimestre todo em branco (Cobrasma 2T15 e 3T15, Tecblu 3T16):** é da correção da divisão do lucro, que trata o trimestre zerado.
 - **Inepar 2T10 e 2T11 (11098) e Sergen 3T12 (50959):** o acumulado do documento não foi corrigido, só o anterior, e nada confirma a diferença.
