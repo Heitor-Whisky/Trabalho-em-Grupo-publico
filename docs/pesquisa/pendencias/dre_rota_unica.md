@@ -18,4 +18,6 @@ Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). Revisto em 24/
 
 ### Limite que fica
 
+Em 25/12/2026 a regra passou a manter a conta quando os dois cálculos dão o mesmo número ([prova](../../../versionado/audits/rota_dre_acordo_20261225/LEIA_ME.md)); os números abaixo são da rodada5.
+
 Quatro linhas do painel ficam sem rota comum (011207 em 2011-09, 014451 em 2020-03 e 2020-09, 017450 em 2014-03), uma delas na base. O lucro dos controladores fica NA em cerca de 520 células do painel e 332 da base, porque só tem candidato fora da rota do lucro total.

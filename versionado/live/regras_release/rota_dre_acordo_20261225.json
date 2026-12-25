@@ -2,9 +2,10 @@
  "id": "rota_dre_acordo_20261225",
  "data": "2026-12-25",
  "descricao": "Rota única da DRE: o número fica quando os dois cálculos de doze meses dão o mesmo",
- "decisao": "AGUARDA o pesquisador, cartão de 25/12/2026",
+ "decisao": "pesquisador, cartão de 25/12/2026 22:29 UTC, \"Preencher quando os dois batem\"",
  "documentos": [
-  "versionado/live/rota_dre.json"
+  "versionado/live/rota_dre.json",
+  "versionado/audits/rota_dre_acordo_20261225/LEIA_ME.md"
  ],
  "variaveis": [
   "*_ttm",
