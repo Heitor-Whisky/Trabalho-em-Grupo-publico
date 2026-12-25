@@ -190,7 +190,7 @@ def test_cada_ano_com_linha_trocada_tem_uma_leitura_que_confirma():
     notes = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(notes)
     readings, lines = notes.readings(), notes.replaced_lines()
-    periods = notes.periods(readings)
+    periods = notes.policy()["notes"]
     assert lines and notes.years_without_reading(periods, readings, lines) == []
     # Inepar 2019: sem a leitura do meio, o ano aparece
     assert notes.years_without_reading(periods, [r for r in readings if (r["company_id"], r["data"][:4]) != ("BR_CVM_007595", "2019")], lines) == [("BR_CVM_007595", "2019")]
@@ -209,11 +209,57 @@ def test_a_nota_de_um_exercicio_vale_para_os_trimestres_dele_e_o_nao_corta_o_per
     assert [(n["start"], n["end"]) for n in out] == [("2012-01-01", "2012-12-31")]
 
 
+def test_o_periodo_do_caixa_nao_atravessa_janela_que_ninguem_leu():
+    spec = importlib.util.spec_from_file_location("montar_notas", Path(__file__).resolve().parents[1] / "versionado/audits/caixa_divida_20261223/montar_notas.py")
+    notes = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(notes)
+    row = lambda data, tipo: {"company_id": "c", "data": data, "tipo": tipo, "confirma": "sim", "documento": tipo, "protocolo": data}
+    spans = lambda rows, gaps: [(n["start"], n["end"]) for n in notes.periods(rows, gaps)]
+    rows = [row("2017-12-31", "DFP"), row("2026-06-30", "ITR")]
+    assert spans(rows, {("c", "2020-03-31")}) == [("2017-01-01", "2017-12-31"), ("2026-06-30", "2026-06-30")]
+    assert spans(rows, {("outra", "2020-03-31")}) == [("2017-01-01", "2026-06-30")]
+    # só parte o ano sem nenhuma leitura que confirme: um ITR do ano, ou a DFP dele, basta; a leitura que nega não
+    window = lambda data: {"company_id": "c", "data": data}
+    assert notes.unread_years([row("2024-06-30", "ITR")], [window("2024-03-31"), window("2023-03-31")]) == {("c", "2023-03-31")}
+    assert notes.unread_years([row("2024-06-30", "ITR") | {"confirma": "nao"}], [window("2024-03-31")]) == {("c", "2024-03-31")}
+    # sem leitura própria: nem da data, nem da DFP do exercício
+    assert notes.unread([row("2024-06-30", "ITR"), row("2025-12-31", "DFP")], [window("2024-03-31"), window("2024-06-30"), window("2025-03-31")]) == {("c", "2024-03-31")}
+
+
+def test_nenhum_ano_sem_leitura_fica_dentro_de_periodo_do_caixa():
+    """Contra a conta completa: todas as janelas em que a chave trocaria o caixa, de todos os documentos."""
+    spec = importlib.util.spec_from_file_location("montar_notas", Path(__file__).resolve().parents[1] / "versionado/audits/caixa_divida_20261223/montar_notas.py")
+    notes = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(notes)
+    rows, lines, spans = notes.readings(), notes.windows(), notes.policy()["notes"]
+    inside = lambda k: any(n["company_id"] == k[0] and n["start"] <= k[1] <= n["end"] for n in spans)
+    assert not [k for k in notes.unread_years(rows, lines) if inside(k)]
+    # a lista tem as janelas lidas, as não lidas de fora e as de dentro: sem as de dentro, o teste passaria por construção
+    todo = notes.unread(rows, lines)
+    assert any(inside(k) for k in todo) and any(not inside(k) for k in todo)
+    # as linhas da base em que a troca vale estão na lista
+    assert {(r["company_id"], r["DT_REFER"]) for r in notes.replaced_lines() if inside((r["company_id"], r["DT_REFER"]))} <= {(w["company_id"], w["data"]) for w in lines}
+    # sem a leitura da coluna de 2020, o período da Grazziotin se partiria ali
+    fewer = [r for r in rows if (r["company_id"], r["data"][:4]) != ("BR_CVM_004537", "2020")]
+    assert ("BR_CVM_004537", "2019-12-31") in {(n["company_id"], n["end"]) for n in notes.periods(fewer, notes.unread_years(fewer, lines))}
+
+
+def test_a_lista_de_janelas_nao_se_refaz_com_zip_faltando(tmp_path):
+    spec = importlib.util.spec_from_file_location("montar_janelas", Path(__file__).resolve().parents[1] / "versionado/audits/caixa_divida_20261223/montar_janelas.py")
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    for name in ("dfp_cia_aberta_2010.zip", "dfp_cia_aberta_2011.zip", "itr_cia_aberta_2011.zip"):
+        (tmp_path / name).touch()
+    assert build.missing(tmp_path, 2012) == ["itr_cia_aberta_2012.zip"]
+    (tmp_path / "itr_cia_aberta_2012.zip").touch()
+    assert build.missing(tmp_path, 2012) == []
+
+
 def test_nenhum_periodo_do_caixa_contem_leitura_que_nega():
     spec = importlib.util.spec_from_file_location("montar_notas", Path(__file__).resolve().parents[1] / "versionado/audits/caixa_divida_20261223/montar_notas.py")
     notes = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(notes)
-    assert notes.denied_inside(notes.periods(notes.readings()), notes.readings()) == []
+    assert notes.denied_inside(notes.policy()["notes"], notes.readings()) == []
     # o ITR nega e a DFP do mesmo exercício confirma: o início recua até antes do "nao", e o programa para
     row = lambda data, tipo, confirma: {"company_id": "c", "data": data, "tipo": tipo, "confirma": confirma, "documento": tipo, "protocolo": data}
     rows = [row("2012-03-31", "ITR", "nao"), row("2012-12-31", "DFP", "sim")]
