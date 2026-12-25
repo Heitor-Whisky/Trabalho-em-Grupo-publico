@@ -12,7 +12,8 @@ As causas vêm de quatro fontes:
   explica mudança e a que saiu não diz por quê, e as duas ficam como pista (``marcas_nas_duas``, ``marcas_que_sairam``). ``--regra`` diz quais regras são novas nesta rodada; as outras são as antigas;
 - **variável nova**: a variável que a rodada anterior não tinha em companhia nenhuma tem por causa a regra que a declara pelo nome, também na célula vazia;
 - **documento**: a célula nova cita documento que a rodada anterior não tinha (ou que o corte dela não alcançava), ou a antiga citava um que saiu. A
-  versão anterior de um documento que a rodada anterior só tinha reapresentado é a versão 1 do RAD (``VERSAO1``);
+  versão anterior de um documento que a rodada anterior só tinha reapresentado é a versão 1 do RAD (``VERSAO1``). Ela também explica a célula sem outra
+  causa cujo cálculo passou a pesá-la (``calculation_json``) e cuja base contábil deixou de ter prova por isso (``rules.UNPROVEN_BASIS`` nos motivos);
 - **derivada**: a célula sem causa própria que lê outra célula mudada herda a causa dela, seguindo a fórmula: na mesma data (receitas), doze meses antes
   (``cross_row_panel_ratio``) ou nos quatro trimestres aceitos; a cópia (``explicit_alias_``) lê a célula que repete. A R5 dava a causa mais comum da data; aqui a fonte tem de ser lida pela célula.
 
@@ -33,7 +34,6 @@ from marketdata.live import rules as rule_files, update
 from marketdata.live.release import integration_partitions
 from marketdata.services.accepted_quarters import BREAK_ROUTE, PRESENTATION_BREAK, PROVEN_ROUTE
 from marketdata.services.dre_route import EXCEPTION
-from marketdata.services.profit_identity import ROUTE_NAMES
 from marketdata.utils.paths import localizar_textos
 
 REGRAS = "versionado/live/regras_release"
@@ -47,9 +47,7 @@ MARCAS_FORA = {EXCEPTION, "conflito_rotas_desempate_20261213"}
 MARCAS_A_MAIS = {"quebras_receita_20261130": [PRESENTATION_BREAK, BREAK_ROUTE, PROVEN_ROUTE]}  # regra de antes das marcas
 # das regras antigas, a ordem da R5; a que não está aqui vem depois
 ORDEM = ["acumulado_contraditado", "versao_substituida", "rota_dre", "identidade_lucro", "dva_contradiz", "conflito_rotas", "veiculo"]
-CRUZADA = re.compile(r"(\w+)\(t\)/\1\(t-(\d+)q\)-1")  # panel_growth.cross_row_for_key
-ACEITOS = ROUTE_NAMES["S"]
-COPIA = re.compile(r"explicit_alias_(\w+)")  # a célula que repete outra da mesma data: net_debt_ebitda é a net_debt_ebitda_identified
+ACEITOS = rule_files.ACCEPTED
 SAIDA = {"lado": pl.String, "company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "tipo": pl.String, "valor_antes": pl.String,
          "valor_depois": pl.String, "status_antes": pl.String, "status_depois": pl.String, "formula_antes": pl.String, "formula_depois": pl.String,
          "rota_antes": pl.String, "rota_depois": pl.String, "causa": pl.String, "derivada": pl.Boolean, "fonte": pl.String, "causas": pl.List(pl.String),
@@ -135,7 +133,8 @@ def _marcas(path: Optional[Path], chaves: pl.DataFrame, colunas, marcas: list) -
 
 
 def _origem(path: Path, chaves: pl.DataFrame) -> pl.DataFrame:
-    colunas = {"formula": pl.String, "calculation_route": pl.String, "observation_document": pl.String, "component_documents": pl.List(pl.String)}
+    colunas = {"formula": pl.String, "calculation_route": pl.String, "observation_document": pl.String, "component_documents": pl.List(pl.String),
+               "calculation_warnings": pl.List(pl.String), "reasons": pl.List(pl.String)}
     if not path.exists():
         return pl.DataFrame(schema={**{k: pl.String for k in KEY}, **colunas})
     tem = pl.read_parquet_schema(path)
@@ -151,51 +150,43 @@ def tipo(antes: Optional[str], depois: Optional[str], havia: bool, ha: bool) -> 
     return "valor_mudou" if antes != depois else "so_status"
 
 
-def celulas_mudadas(antes: Path, depois: Path, marcas: list, integracao: tuple = (None, None)) -> tuple:
+def celulas_mudadas(antes: Path, depois: Path, marcas: list, integracao: tuple = (None, None), pesaveis=()) -> tuple:
     """(células de cada lado, células mudadas de uma companhia, com a linhagem das duas rodadas). ``integracao``: a partição da integração de cada rodada,
-    onde fica o motivo da célula que uma regra esvaziou e os trimestres aceitos preencheram de novo (017450, 2013-09-30, na R5e)."""
+    onde fica o motivo da célula que uma regra esvaziou e os trimestres aceitos preencheram de novo (017450, 2013-09-30, na R5e). ``pesaveis``: as chaves dos
+    documentos procurados no cálculo da célula; os que só o lado novo cita ficam em ``_pesados``."""
     a, b = _leves(antes), _leves(depois)
     junto = a.with_columns(pl.lit(True).alias("_ha")).join(b.with_columns(pl.lit(True).alias("_ha")), on=KEY, how="full", coalesce=True, suffix="@d", validate="1:1")
     junto = junto.filter(pl.any_horizontal(~pl.col(c).eq_missing(pl.col(f"{c}@d")) for c in ("_ha", "value_decimal", "status")))
     if not junto.height:
         return a.height, b.height, []
-    chaves, lados = junto.select(KEY), []
+    chaves, lados, citadas = junto.select(KEY), [], {f'{d}"': d for d in pesaveis}  # com a aspa, o número 95 não é o 958
     for path, extra in ((antes, integracao[0]), (depois, integracao[1])):
-        lidas = pl.concat([_marcas(path, chaves, update.LINEAGE_MARK_COLUMNS, marcas), _marcas(extra, chaves, ("reasons", "calculation_warnings", "hypotheses_json"), marcas)])
+        lidas = pl.concat([_marcas(path, chaves, update.LINEAGE_MARK_COLUMNS, [*marcas, *citadas]), _marcas(extra, chaves, ("reasons", "calculation_warnings", "hypotheses_json"), marcas)])
         por_celula = lidas.group_by(KEY).agg(pl.col("_m").explode().drop_nulls().unique())
         lados.append({tuple(r[k] for k in KEY): r for r in _origem(path, chaves).join(por_celula, on=KEY, how="left").iter_rows(named=True)})
-    vazia = {"formula": None, "calculation_route": None, "observation_document": None, "component_documents": None, "_m": None}
+    vazia = {"formula": None, "calculation_route": None, "observation_document": None, "component_documents": None, "calculation_warnings": None, "reasons": None, "_m": None}
+    avisos = lambda x: [*(x["reasons"] or []), *(x["calculation_warnings"] or [])]
     celulas = []
     for r in junto.sort(KEY).iter_rows(named=True):
         velha, nova = (lado.get(tuple(r[k] for k in KEY), vazia) for lado in lados)
+        marcas_, pesados = [set(x["_m"] or []) - citadas.keys() for x in (velha, nova)], set(nova["_m"] or []) - set(velha["_m"] or [])
         citados = [set(x["component_documents"] or []) | ({x["observation_document"]} - {None}) for x in (velha, nova)]
         celulas.append({**{k: r[k] for k in KEY}, "tipo": tipo(r["value_decimal"], r["value_decimal@d"], bool(r["_ha"]), bool(r["_ha@d"])),
                         "valor_antes": r["value_decimal"], "valor_depois": r["value_decimal@d"], "status_antes": r["status"], "status_depois": r["status@d"],
                         "formula_antes": velha["formula"], "formula_depois": nova["formula"], "rota_antes": velha["calculation_route"],
-                        "rota_depois": nova["calculation_route"], "_antes": set(velha["_m"] or []), "_depois": set(nova["_m"] or []), "_documentos": citados})
+                        "rota_depois": nova["calculation_route"], "avisos_antes": avisos(velha), "avisos_depois": avisos(nova),
+                        "_antes": marcas_[0], "_depois": marcas_[1], "_documentos": citados, "_pesados": {citadas[m] for m in pesados if m in citadas}})
     return a.height, b.height, celulas
 
 
 def fontes(celula: dict, regras: list) -> set:
-    """Os pares (data, variável) que a célula lê, pela fórmula das duas rodadas; só a fórmula que é um código, sem os nomes, usa a tabela ``derivadas`` das regras."""
-    data, nome, lidas, escrita = celula["reference_date"], celula["variable"], set(), False
-    for formula, rota in ((celula["formula_antes"], celula["rota_antes"]), (celula["formula_depois"], celula["rota_depois"])):
-        if rota == ACEITOS or formula == ACEITOS:
-            escrita = True
-            lidas |= {(quarter_end(data, -i), nome.removesuffix("_ttm") + "_quarter") for i in range(4)}
-        elif formula and (cruzada := CRUZADA.fullmatch(formula)):
-            escrita = True
-            lidas |= {(data, cruzada[1]), (quarter_end(data, -int(cruzada[2])), cruzada[1])}
-        elif formula and (copia := COPIA.fullmatch(formula)):
-            escrita = True
-            lidas.add((data, copia[1]))
-        elif formula and re.search(r"[(/+]", formula):
-            escrita = True
-            lidas |= {(data, n) for n in re.findall(r"\w+", formula)}
-    if not escrita:
-        for regra in regras:
-            if spec := rule_files.derived_spec(nome, regra, "variaveis"):
-                lidas |= {(quarter_end(data, -(m // 3)), f) for f in spec["fontes"] for m in spec.get("meses", [0])}
+    """Os pares (data, variável) que a célula lê, pela fórmula das duas rodadas (rules.cells_read); só a fórmula que é um código, sem os nomes, usa a tabela
+    ``derivadas`` das regras."""
+    data, nome = celula["reference_date"], celula["variable"]
+    lidas = rule_files.cells_read(data, nome, [(celula[f"formula_{q}"], celula[f"rota_{q}"], celula.get(f"avisos_{q}")) for q in ("antes", "depois")])
+    if lidas is None:
+        lidas = {(quarter_end(data, -(m // 3)), f) for regra in regras if (spec := rule_files.derived_spec(nome, regra, "variaveis"))
+                 for f in spec["fontes"] for m in spec.get("meses", [0])}
     return lidas - {(data, nome)}
 
 
@@ -220,6 +211,8 @@ def atribuir(celulas: list, regras: list, entrou: Optional[dict] = None, saiu: f
         antes, depois = c["_documentos"]
         documento = {entrou[d] for d in depois - antes if d in entrou} | ({RETIRADO} if (antes - depois) & saiu else set())
         so_um_lado = c["tipo"] in ("so_nova", "so_anterior")
+        if not achadas and not documento and c.get("_pesados") and rule_files.UNPROVEN_BASIS & (set(c["avisos_depois"]) - set(c["avisos_antes"])):
+            documento = {VERSAO1}
         c["causas"] = sorted({*achadas, *documento}, key=lambda x: (not (so_um_lado and x in documento), ordem[x]))
         c.update(causa=c["causas"][0] if c["causas"] else None, derivada=False, fonte=None, marcas=sorted(apareceu), marcas_nas_duas=sorted(c["_depois"] & c["_antes"]),
                  marcas_que_sairam=sorted(c["_antes"] - c["_depois"]))
@@ -261,12 +254,15 @@ def executar(rotulo: str, anterior: str, novas=(), saida: Optional[Path] = None,
             raise FileNotFoundError(f"rodada sem partições finais: {pastas[0] if not nomes[0] else pastas[1]}")
         entrou, saiu = documentos_mudados(_documentos(antes, lado), _documentos(run, lado))
         integracao = [integration_partitions(r, lado) for r in (antes, run)]
+        # a versão 1 que entrou só na lista reapresentada também é pesada na visão pit
+        pesaveis = sorted(d for d, c in documentos_mudados(_documentos(antes, "restated"), _documentos(run, "restated"))[0].items() if c == VERSAO1 and "|" in d)
         conta = {"celulas_antes": 0, "celulas_depois": 0, "companhias_so_antes": sorted(nomes[0] - nomes[1]), "companhias_so_depois": sorted(nomes[1] - nomes[0])}
         criadas = variaveis_novas(*pastas)
         conta["variaveis_novas"] = sorted(criadas)
         partes = []
         for nome in sorted(nomes[0] | nomes[1]):
-            n_antes, n_depois, celulas = celulas_mudadas(*[p / nome for p in pastas], marcas, tuple(p / nome if p else None for p in integracao))
+            n_antes, n_depois, celulas = celulas_mudadas(*[p / nome for p in pastas], marcas, tuple(p / nome if p else None for p in integracao),
+                                                         [d for d in pesaveis if d.startswith(nome.removesuffix(".parquet") + "|")])
             conta["celulas_antes"] += n_antes
             conta["celulas_depois"] += n_depois
             if celulas:

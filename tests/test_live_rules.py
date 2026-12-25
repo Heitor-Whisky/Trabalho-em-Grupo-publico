@@ -256,6 +256,51 @@ def test_only_a_cell_that_reads_a_first_version_that_entered_is_counted_apart(tm
     assert not update.rewrite_gate(*paths)["ok"]
 
 
+def test_a_first_version_the_calculation_weighs_explains_the_cell_and_what_reads_it(tmp_path):
+    # rehearsal of 25/12/2026, 023310 on 2019-12-31: the first version is not the row read, but it leaves the basis of the fourth quarter unproven
+    types = {"component_documents": pl.List(pl.String), "calculation_warnings": pl.List(pl.String), "reasons": pl.List(pl.String), "result_available_from": pl.String, "value": pl.Float64}
+    entered = ["BR_S|DFP|2019-12-31|1|95"]
+
+    def view(name, value, cited):
+        cell = lambda variable, formula, text="{}", reasons=(): {"reasons": list(reasons), "company_id": "BR_S", "reference_date": "2019-12-31", "variable": variable, "value": value, "result_available_from": None,
+                                                     "component_documents": ["BR_S|DFP|2019-12-31|2|99"], "formula": formula, "calculation_route": formula, "calculation_warnings": [],
+                                                     "calculation_json": text}
+        weighs = lambda document: json.dumps({"accounting_basis": {"revisions": [{"old_document": document}]}})
+        unproven = ("accounting_basis_unproven_after_restatement",) if cited else ()
+        rows = [cell("ebit_quarter", "annual_minus_nine_months", weighs(entered[0]) if cited else "{}", unproven), cell("ebitda_quarter", "weighted_sum(ebit_quarter,dda_quarter)"),
+                cell("ebitda_margin", "ratio(ebitda_quarter,revenue_quarter)"), cell("capex", "annual_minus_nine_months", weighs(entered[0] + "8") if cited else "{}", unproven),
+                cell("inventory", "reported", weighs(entered[0]), unproven), cell("cfo_quarter", "annual_minus_nine_months", weighs(entered[0]) if cited else "{}")]
+        pl.DataFrame(rows, schema_overrides=types).write_parquet(tmp_path / name)
+    view("old.parquet", 1.0, False)
+    view("new.parquet", 2.0, True)
+    pl.DataFrame({"filing_date": ["2026-11-24"]}).write_parquet(tmp_path / "docs.parquet")
+    paths = (tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet")
+    gate = update.rewrite_gate(*paths, first_versions=entered, allowed_out=tmp_path / "allowed.parquet")
+    assert pl.read_parquet(tmp_path / "allowed.parquet")["variable"].to_list() == ["ebit_quarter", "ebitda_margin", "ebitda_quarter"]
+    assert gate["reescritas_versao1"] == 3 and gate["reescritas"] == 3  # document 958 is not 95, the inventory weighed it before too, and the basis of the CFO is still proven
+
+
+@pytest.mark.parametrize("read_with, left", [(2.0, 0), (3.0, 2)])
+def test_a_cell_read_one_by_one_passes_only_with_the_values_it_was_read_with(tmp_path, read_with, left):
+    for name, value in (("old", 1.0), ("new", 2.0)):
+        pl.DataFrame([{"company_id": "S", "reference_date": "2025-06-30", "variable": v, "value": value, "result_available_from": "2025-08-01", "formula": f, "calculation_route": f}
+                      for v, f in (("ebit_ttm", "mapped:ebit"), ("ebit_margin_ttm", "ebit_ttm/revenue_ttm"))]).write_parquet(tmp_path / f"{name}.parquet")
+    pl.DataFrame({"filing_date": ["2026-11-24"]}).write_parquet(tmp_path / "docs.parquet")
+    entry = {"company_id": "S", "reference_date": "2025-06-30", "variable": "ebit_ttm", "valor_antes": 1, "valor_depois": read_with, "leitura": "x"}
+    gate = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", read_one_by_one=[entry])
+    assert gate["reescritas"] == left and gate["reescritas_lidas"] == 2 - left
+
+
+def test_the_file_of_cells_read_one_by_one_is_whole(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    assert {e["leitura"] for e in update.read_rewrites(root)} == json.loads((root / update.READ_FILE).read_text("utf8"))["leituras"].keys()
+    assert update.read_rewrites(tmp_path) == []
+    (tmp_path / update.READ_FILE).parent.mkdir(parents=True)
+    (tmp_path / update.READ_FILE).write_text(json.dumps({"reescritas": [{"company_id": "S", "reference_date": "d", "variable": "v", "leitura": "x"}], "leituras": {"x": ""}}), encoding="utf8")
+    with pytest.raises(ValueError, match="sem os dois valores"):
+        update.read_rewrites(tmp_path)
+
+
 def test_a_publication_tells_a_new_document_from_a_new_reading_of_the_same_documents(tmp_path):
     from marketdata.live import incremental
 
@@ -552,3 +597,37 @@ def test_the_leverage_ratio_follows_the_net_debt_a_debt_or_cash_rule_changed(nam
     own = rules.attach_cells(pl.DataFrame([cell("C", "net_debt_ebitda", [rule["id"]])]), [rule], sources)
     assert own["regra"].to_list() == [rule["id"]]  # the ratio that does carry the mark is still covered
     assert rule["colunas_derivadas"] == rule["derivadas"]
+
+
+def test_a_cell_takes_the_marks_of_what_its_formula_reads_along_the_chain(tmp_path):
+    # rehearsal of 25/12/2026: averages, ratios and sums of quarters worked out after the rule do not carry its mark
+    types = {"reasons": pl.List(pl.String), "calculation_warnings": pl.List(pl.String), "component_documents": pl.List(pl.String), "formula": pl.String,
+             "calculation_route": pl.String, "result_available_from": pl.String}
+    cell = lambda company, variable, value, formula=None, day="2020-12-31", mark=None, warnings=(), reasons=(): {
+        "company_id": company, "reference_date": day, "variable": variable, "value": value, "formula": formula, "calculation_route": formula, "reasons": [mark] if mark else list(reasons),
+        "calculation_warnings": list(warnings), "component_documents": [], "result_available_from": None}
+    accepted, owners = rules.ACCEPTED, ("owners_equal_total_no_nci_proven",)
+
+    def view(value, mark=None):
+        rows = [cell("A", "assets_prior", value, "reported", mark=mark), cell("B", "assets_prior", value, "reported"), cell("A", "dda_quarter", value, "reported", "2020-06-30", mark),
+                cell("A", "dda_ttm", value, accepted), cell("A", "net_income_total_ttm", value, "reported", mark=mark),
+                cell("A", "net_income_owners_ttm", value, "reported", warnings=owners), cell("A", "stray", value, "reported"),
+                # the total corrected, the split of the document no longer adds up to it (008575, 2020-09-30)
+                cell("A", "net_income_owners_ytd", value, "reported", reasons=("accounting_reconciliation_divergence",)), cell("A", "net_income_total_ytd", value, "reported", mark=mark),
+                cell("A", "unnamed_ratio", value, "ratio(assets_prior,cash)")]
+        for company in "AB":
+            rows += [cell(company, "assets_average", value, "average(assets,assets_prior)"), cell(company, "asset_turnover", value, "ratio(revenue_ttm,assets_average)")]
+        return pl.DataFrame(rows, schema_overrides=types)
+    view(1.0).write_parquet(tmp_path / "old.parquet")
+    view(2.0, "marca_da_regra").write_parquet(tmp_path / "new.parquet")
+    pl.DataFrame({"filing_date": ["2026-08-10"]}).write_parquet(tmp_path / "docs.parquet")
+    loaded = rules.load([_rule(tmp_path, marcas=["marca_da_regra"], variaveis=["assets_*", "asset_*", "dda_*", "net_income_*", "stray"])], tmp_path)
+    gate = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", rules=loaded, allowed_out=tmp_path / "ok.parquet",
+                               sources_out=tmp_path / "moved.parquet")
+    covered = {(r["company_id"], r["variable"]) for r in pl.read_parquet(tmp_path / "ok.parquet").iter_rows(named=True)}
+    assert covered == {("A", v) for v in ("assets_prior", "assets_average", "asset_turnover", "dda_quarter", "dda_ttm", "net_income_total_ttm", "net_income_owners_ttm", "net_income_total_ytd", "net_income_owners_ytd")}
+    assert gate["reescritas"] == 5  # company B, the cell that reads nothing of the rule, and the ratio the rule does not name
+    marks = {(r["company_id"], r["variable"]): r["_marcas"] for r in pl.read_parquet(tmp_path / "moved.parquet").iter_rows(named=True)}
+    assert marks["A", "asset_turnover"] == ["ebitda_dfc"] and marks["B", "asset_turnover"] == [] and marks["A", "stray"] == []
+    restated = update.marked_changes(tmp_path / "old.parquet", tmp_path / "new.parquet", loaded, suffix="_restated")
+    assert "asset_turnover_restated" in restated["variable"].to_list() and set(restated["company_id"]) == {"A"}
