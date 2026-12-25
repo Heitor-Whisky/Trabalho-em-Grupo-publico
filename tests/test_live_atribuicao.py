@@ -126,6 +126,29 @@ def test_a_cadeia_de_receitas_e_a_soma_dos_aceitos_seguem_a_fonte(rodadas):
     assert causas["roa_ttm"][0] is None  # a receita diz o que lê: o EBIT que a tabela larga daria não vale
 
 
+def test_a_copia_herda_a_causa_da_celula_que_repete(rodadas):
+    razao = {"formula": "ratio(net_debt_identified,ebitda_ttm)", "calculation_route": "integrated_explicit_dependency_recipe"}
+    copia = {"formula": "explicit_alias_net_debt_ebitda_identified", "calculation_route": "integrated_explicit_dependency_recipe"}
+    monta = lambda v, **m: [_celula("ebitda_ttm", v, **m), _celula("net_debt_ebitda_identified", v, **razao), _celula("net_debt_ebitda", v, **copia)]
+    recibo, celulas = rodadas(monta("1"), monta("2", calculation_route=aq.CONFLICT_ROUTE))
+    causas = {v: (c["causa"], c["derivada"], c["fonte"]) for (v, _), c in celulas.items()}
+    assert recibo["ok"] and causas["net_debt_ebitda"] == ("conflito_rotas_20261208", True, "net_debt_ebitda_identified@2020-06-30")
+
+
+def test_a_variavel_nova_tem_por_causa_a_regra_que_a_declara(rodadas):
+    nova = _celula("supplier_finance_short", None, formula="supplier_finance_not_shown_in_balance", calculation_route="supplier_finance_not_shown_in_balance")
+    recibo, celulas = rodadas([_celula("cash", "1")], [_celula("cash", "1"), nova, _celula("sem_regra", None)])
+    assert recibo["pit"]["variaveis_novas"] == ["sem_regra", "supplier_finance_short"]
+    assert celulas["supplier_finance_short", "2020-06-30"]["causa"] == "risco_sacado_20261223"
+    assert celulas["sem_regra", "2020-06-30"]["causa"] is None and recibo["sem_causa"] == 1  # nenhuma regra a declara
+
+
+def test_a_variavel_que_ja_existia_noutra_companhia_nao_e_nova(rodadas):
+    recibo, celulas = rodadas([_celula("cash", "1"), _celula("supplier_finance_short", "3", cia="B")],
+                              [_celula("cash", "1"), _celula("supplier_finance_short", "2"), _celula("supplier_finance_short", "3", cia="B")])
+    assert recibo["pit"]["variaveis_novas"] == [] and celulas["supplier_finance_short", "2020-06-30"]["causa"] is None
+
+
 def test_o_documento_novo_a_versao_1_e_o_que_saiu(rodadas):
     antes = [_celula("cash", "1"), _celula("revenue_ttm", "5"), _celula("assets", "7", component_documents=["A|DFP|2019-12-31|1|5"])]
     depois = [_celula("cash", "2", component_documents=[V1]), _celula("revenue_ttm", "6", component_documents=["30"], calculation_warnings=[aq.CONFLICT_ROUTE]),
