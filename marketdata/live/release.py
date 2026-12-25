@@ -20,7 +20,7 @@ The panel comes from panel_release.deliver, the code that made v17, fed with a c
   cells a rule rewrote instead of failing on them. A company has a new input only when its documents (or its account controls) changed (input_changes): a new dictionary reads more
   rows of the same documents of every company, and that is the rules' to explain, not a new input. Without a rule, such a change stops the release.
 - a version left out (marketdata/live/versions.py, run prepared with --versoes-fora): the cells that read it before, or read its restatement now, change because of it, and
-  pit_no_rewrite counts them apart (update.VERSIONS_OUT) instead of failing on them. So are the cells that read a first version of the RAD that entered (update.FIRST_VERSIONS).
+  pit_no_rewrite counts them apart (update.VERSIONS_OUT) instead of failing on them. So are the cells that read a first version of the RAD that entered (update.FIRST_VERSIONS), and those read one by one (update.READ_FILE).
 - the lineage cites some documents by number alone (the proven values of the revenue breaks, versionado/live/quebras_excecoes.json): the release lineage cites the full key, found in the
   run's documents (_slim_lineage), and stops when a number does not have exactly one. The CVM open data keep only the surviving version of a document, so the point-in-time list
   lacks a version filed and then replaced, which a proof may cite (BR_CVM_011207, DFP 2012 v1, 36116). A number absent from the point-in-time list is looked up in the restated
@@ -357,7 +357,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
     gate = update.rewrite_gate(previous["linhagem"], str(previous["documentos"]), run.work / "pit/reintegrado/analytical_long.parquet", rules=rules,
                                allowed_out=work / "reescritas_por_regra.parquet", withdrawn=withdrawn, sources_out=work / "fontes_mudadas.parquet",
                                recipes=recipe_receipt(run), partitions=integration_partitions(run),
-                               first_versions=entered) | {"contra": f"release {previous['nome']}"}
+                               first_versions=entered, read_one_by_one=update.read_rewrites(root)) | {"contra": f"release {previous['nome']}"}
     (work / "gate_pit_no_rewrite.json").write_text(json.dumps(gate, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     if not gate["ok"]:
         raise PublishError(f"pit_no_rewrite contra {previous['nome']}: {gate['reescritas']} células reescritas, por exemplo {gate['exemplos'][:3]}")
@@ -439,7 +439,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
                "versoes_fora": {"versoes": [e["document_key"] for e in withdrawn], "reescritas_pit": gate.get("reescritas_versoes_fora", 0)} if withdrawn else None,
                "versao1": {"versoes": entered, "reescritas_pit": gate.get("reescritas_versao1", 0)} if entered else None,
                "versoes_substituidas_citadas": replaced or None, "corte_reapresentado": cutoff, "companhias_pelo_corte": by_cutoff,
-               "pit_no_rewrite": {k: gate[k] for k in ("contra", "celulas_conferidas", "reescritas", "reescritas_por_regra", "reescritas_versoes_fora", "reescritas_versao1") if k in gate}, "regras": rule_receipt,
+               "pit_no_rewrite": {k: gate[k] for k in ("contra", "celulas_conferidas", "reescritas", "reescritas_por_regra", "reescritas_versoes_fora", "reescritas_versao1", "reescritas_lidas") if k in gate}, "regras": rule_receipt,
                "colunas_de_resumo": summary_receipt(changes, changed, by_cutoff) if rules else None,
                "chaves_novas": new_keys.height, "linhas": manifest["rows"], "companhias": manifest["companies"],
                "curadoria_pendente": queue.height, "curadoria": carried, "curadoria_decisoes": decisions_receipt(root, decisions), "companhias_propostas": proposed, "celulas_conhecidas_depois": known.height, "celulas_com_valor": cells.height,

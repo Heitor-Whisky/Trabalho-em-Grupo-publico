@@ -1,0 +1,12 @@
+{
+ "descricao": "Células da visão da primeira divulgação que mudaram entre duas bases sem marca de regra nem versão 1 que as explique, lidas uma a uma (portão pit_no_rewrite, marketdata/live/update.py). Só vale para o par exato de valores; a célula que lê uma delas pela fórmula vai junto. Valor em reais.",
+ "reescritas": [
+  {"company_id": "BR_CVM_013781", "reference_date": "2025-06-30", "variable": "ebit_ttm", "valor_antes": 83572000, "valor_depois": 83573000, "leitura": "sao_carlos_2025_06"},
+  {"company_id": "BR_CVM_013781", "reference_date": "2025-06-30", "variable": "round7__ebit_ttm", "valor_antes": 83572000, "valor_depois": 83573000, "leitura": "sao_carlos_2025_06"},
+  {"company_id": "BR_CVM_013781", "reference_date": "2025-06-30", "variable": "profit_before_tax_ttm", "valor_antes": -21923000, "valor_depois": -21922000, "leitura": "sao_carlos_2025_06"},
+  {"company_id": "BR_CVM_013781", "reference_date": "2025-06-30", "variable": "income_tax_ttm", "valor_antes": -25956000, "valor_depois": -25957000, "leitura": "sao_carlos_2025_06"}
+ ],
+ "leituras": {
+  "sao_carlos_2025_06": "A DFP de 2024 v1 (145381) traz o lucro total de 292.762 mil por causa da linha 3.06.02 com o sinal trocado; a v2 (146427) traz -32.922 mil. Com os dois números a soma dos trimestres do lucro ficava sem base provada, e a rota única da DRE levava as cinco contas para o acumulado (anual de 2024 mais o semestre de 2025 menos o de 2024). As regras SIGN_FLIP_145381 corrigem a v1, as duas versões passam a dizer o mesmo, e as cinco contas voltam à soma dos trimestres. As duas rotas diferem só pelo arredondamento dos milhares: EBIT 83.572 e 83.573; antes do imposto -21.923 e -21.922; imposto -25.956 e -25.957; receita (403.133) e lucro (-47.879) iguais."
+ }
+}

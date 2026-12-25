@@ -279,6 +279,27 @@ def test_a_first_version_the_calculation_weighs_explains_the_cell_and_what_reads
     assert gate["reescritas_versao1"] == 3 and gate["reescritas"] == 2  # document 958 is not 95, and the inventory weighed it before too
 
 
+@pytest.mark.parametrize("read_with, left", [(2.0, 0), (3.0, 2)])
+def test_a_cell_read_one_by_one_passes_only_with_the_values_it_was_read_with(tmp_path, read_with, left):
+    for name, value in (("old", 1.0), ("new", 2.0)):
+        pl.DataFrame([{"company_id": "S", "reference_date": "2025-06-30", "variable": v, "value": value, "result_available_from": "2025-08-01", "formula": f, "calculation_route": f}
+                      for v, f in (("ebit_ttm", "mapped:ebit"), ("ebit_margin_ttm", "ebit_ttm/revenue_ttm"))]).write_parquet(tmp_path / f"{name}.parquet")
+    pl.DataFrame({"filing_date": ["2026-11-24"]}).write_parquet(tmp_path / "docs.parquet")
+    entry = {"company_id": "S", "reference_date": "2025-06-30", "variable": "ebit_ttm", "valor_antes": 1, "valor_depois": read_with, "leitura": "x"}
+    gate = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", read_one_by_one=[entry])
+    assert gate["reescritas"] == left and gate["reescritas_lidas"] == 2 - left
+
+
+def test_the_file_of_cells_read_one_by_one_is_whole(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    assert {e["leitura"] for e in update.read_rewrites(root)} == json.loads((root / update.READ_FILE).read_text("utf8"))["leituras"].keys()
+    assert update.read_rewrites(tmp_path) == []
+    (tmp_path / update.READ_FILE).parent.mkdir(parents=True)
+    (tmp_path / update.READ_FILE).write_text(json.dumps({"reescritas": [{"company_id": "S", "reference_date": "d", "variable": "v", "leitura": "x"}], "leituras": {"x": ""}}), encoding="utf8")
+    with pytest.raises(ValueError, match="sem os dois valores"):
+        update.read_rewrites(tmp_path)
+
+
 def test_a_publication_tells_a_new_document_from_a_new_reading_of_the_same_documents(tmp_path):
     from marketdata.live import incremental
 

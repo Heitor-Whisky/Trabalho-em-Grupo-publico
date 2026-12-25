@@ -45,3 +45,7 @@ Conferido nas partes [K2](../../../versionado/audits/conferencia_20261209/pc/par
 **Fechados em 24/12/2026:**
 - **Versões que podiam faltar em 14 trimestres (007811, DFP 2011; 015539, DFP 2016).** O índice da CVM nos dados abertos mostra que nenhuma versão entregue até o corte ficou de fora. Na 015539, as versões 3 e 4 são de 05 e 06/11/2017, depois do corte de 10/08/2017, e a 5 é a vigente no corte de 28/11/2017 (a 6 é de 23/04/2019). Na 007811, o índice só tem as versões 1 e 2, e a 2 é a usada.
 - **Obra de concessão da 015539 como capex:** decidida e programada em 09/12/2026 (PR 25). O que falta conferir está em [contas_e_versoes.md](contas_e_versoes.md).
+
+## Doze meses que somam trimestres do individual e do consolidado (ensaio de 25/12/2026)
+
+A soma dos quatro trimestres aceitos em cada data aceita parcelas de escopos diferentes, com o alerta `accepted_quarters_dimension_mismatch:consolidated`. Na Rede Energia (003190), em 30/06/2014, três trimestres vêm do balanço individual da holding, com receita zero, e o último do consolidado: a receita de doze meses sai igual à de um trimestre (1.409.418 mil; o consolidado dá 1.460.134 mil). Nessa célula a regra `colunas_de_outro_periodo_20261224` devolve a rota consolidada, e a soma mista deixa de ser usada. Falta contar na base as células com o alerta em que uma parcela do individual é zero e decidir se a soma mista continua valendo.
