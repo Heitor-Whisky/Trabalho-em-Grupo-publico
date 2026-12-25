@@ -89,7 +89,7 @@ def test_o_lucro_de_outro_periodo_fica_vazio(gerador):
     assert {c["documento"] for c in casos} == {"8744", "50964"}
     for caso in casos:
         mudancas = gerador.corrigir_lucro(caso, linhas, vizinhos)[2]
-        assert {a for _, a, *_ in mudancas} == {"restrict"} and {"3.05", "3.11"} <= {c for c, *_ in mudancas}
+        assert {a for _, a, *_ in mudancas} == {"restrict"} and "3.05" not in {c for c, *_ in mudancas} and "3.11" in {c for c, *_ in mudancas}
         with pytest.raises(SystemExit, match="repete o de outra janela"):
             gerador.conferir_repeticoes([caso | {"forma": "conta_sem_prova"}], linhas, vizinhos, lidas)
     with pytest.raises(SystemExit, match="repete o de outra janela"):
