@@ -71,7 +71,10 @@ def test_the_ebitda_a_company_printed_is_listed_apart_and_a_number_that_is_not_t
                       "ebitda_ttm": [4_863_856.0, 4_863_857.0], "ebitda_disclosed_ttm": [4_863_856.0] * 2}, schema_overrides={"dda_income_ttm": pl.Float64})
     assert module.from_disclosed(c).to_list() == [True, False]
     out = module.ebitda_everywhere(SimpleNamespace(_panel=c.lazy))
-    assert [r["company_id"] for r in out["divulgado_pela_companhia"]] == ["A"] and out["sem_ser_pela_dda"] == 1
+    assert [r["company_id"] for r in out["divulgado_pela_companhia"]] == ["A"] and out["sem_ser_pela_dda"] == 1 and out["divulgado_longe_da_soma"] == 0
+    for wrong in (4_863_856_000.0, 4_863.856, -4_863_856.0):  # escala trocada, para mais e para menos, e sinal trocado
+        far = c.head(1).with_columns(pl.lit(wrong).alias("ebitda_ttm"), pl.lit(wrong).alias("ebitda_disclosed_ttm"))
+        assert module.ebitda_everywhere(SimpleNamespace(_panel=far.lazy))["divulgado_longe_da_soma"] == 1
     pair = module.ebitda_pair(c.with_columns((pl.col("ebit_ttm") + pl.col("dda_dva_ttm")).alias("ebitda_approx_ttm")))
     assert len(pair[0]) == 1 and module.gap(*pair)[1] > module.TOLERANCE
     before = module.ebitda_everywhere(SimpleNamespace(_panel=c.drop("ebitda_disclosed_ttm").lazy))  # release sem a coluna: como sempre

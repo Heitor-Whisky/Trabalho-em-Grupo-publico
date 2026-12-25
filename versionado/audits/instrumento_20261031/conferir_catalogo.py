@@ -89,16 +89,21 @@ def growth(f):
 
 def ebitda_everywhere(f):
     """Every panel row with both EBITDA: how many differ, and whether each difference is the gap between the two D&A, dda_dva_ttm against dda_income_ttm (ebitda_ttm = ebit_ttm + dda_income_ttm).
-    The rows whose EBITDA is the one the company printed (from_disclosed) are listed apart, with the distance to EBIT plus the DVA D&A."""
+    The rows whose EBITDA is the one the company printed (from_disclosed) are listed apart, with the value and the relative distance to EBIT plus the DVA D&A;
+    one ten times or more away from it, or of the opposite sign, is a number read wrong (``divulgado_longe_da_soma``) and fails the check."""
     rows = f._panel().select("company_id", "reference_date", "ebit_ttm", "dda_dva_ttm", "dda_income_ttm", "ebitda_ttm", *([DISCLOSED] if has_disclosed(f) else [])).collect()
     both = rows.filter(pl.all_horizontal(pl.col(c).is_not_null() for c in ("ebit_ttm", "dda_dva_ttm", "ebitda_ttm")))
     diff = both.with_columns((pl.col("ebit_ttm") + pl.col("dda_dva_ttm") - pl.col("ebitda_ttm")).alias("d"), (pl.col("dda_dva_ttm") - pl.col("dda_income_ttm")).alias("dda"))
     differ = diff.filter(pl.col("d").abs() > 0.5)  # values in reais, rounded to the thousand
     printed = differ.filter(from_disclosed(differ))
     differ = differ.filter(~from_disclosed(differ))
+    added = pl.col("ebit_ttm") + pl.col("dda_dva_ttm")
+    printed = printed.with_columns((pl.col("d") / pl.col("ebitda_ttm").abs()).alias("relativa"))
+    ratio = pl.col("ebitda_ttm") / added
+    far = printed.filter(((ratio >= 10) | (ratio <= 0.1)).fill_nan(True).fill_null(True))
     unexplained = differ.filter((pl.col("d") - pl.col("dda")).abs().fill_null(float("inf")) > 0.5)
     return {"linhas_com_os_dois": both.height, "diferem": differ.select("company_id", "reference_date", "d").to_dicts(), "sem_ser_pela_dda": unexplained.height} | (
-        {"divulgado_pela_companhia": printed.select("company_id", "reference_date", "d").to_dicts()} if printed.height else {})
+        {"divulgado_pela_companhia": printed.select("company_id", "reference_date", "ebitda_ttm", "d", "relativa").to_dicts(), "divulgado_longe_da_soma": far.height} if printed.height else {})
 
 
 def multiples(f):
@@ -145,7 +150,7 @@ def main(argv=None):
     hand = all(x["ok"] for s in result["a_mao"].values() for x in s.values())
     result["pares_conferidos"] = sum(n for n, _ in pairs)
     result["maior_diferenca_relativa"] = max(d for _, d in pairs)
-    result["tudo_ok"] = result["maior_diferenca_relativa"] < TOLERANCE and hand and not result["ebitda_no_painel"]["sem_ser_pela_dda"]
+    result["tudo_ok"] = result["maior_diferenca_relativa"] < TOLERANCE and hand and not result["ebitda_no_painel"]["sem_ser_pela_dda"] and not result["ebitda_no_painel"].get("divulgado_longe_da_soma")
     args.saida.write_text(json.dumps(result, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     print(json.dumps({k: v for k, v in result.items() if k != "a_mao"}, ensure_ascii=False, default=str))
     print(json.dumps(result["a_mao"], ensure_ascii=False)[:900])
