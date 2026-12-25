@@ -174,8 +174,32 @@ def test_sem_o_indice_ele_vai_a_fila_e_o_papel_segue(world):
     assert queue.filter(pl.col("tipo") == "yahoo_sem_captura")["item"].to_list() == ["^BVSP"]
 
 
+def yahoo_frozen(prices):
+    n = len(prices)
+    return pl.DataFrame({"provider_symbol": ["ABCD3.SA"] * n, "date": list(prices), "adjusted_close": list(prices.values()), "volume": [1] * n, "isin": ["BR1"] * n,
+                         "currency": ["BRL"] * n, "timezone": ["x"] * n})
+
+
+def test_o_provento_entre_o_ultimo_negocio_e_o_corte_conta_uma_vez():
+    """Provento de 10% com dia ex em DAYS[2], sem negócio: o ajustado do Yahoo já anda nesse dia, e o da B3 só no negócio seguinte."""
+    frozen = yahoo_frozen({DAYS[1]: 9.0, DAYS[2]: 10.0})
+    bars = pl.DataFrame({"provider_symbol": ["ABCD3.B3"] * 2, "date": [DAYS[1], DAYS[3]], "adjusted_close": [90.0, 100.0], "volume": [9] * 2, "isin": ["BR1"] * 2,
+                         "adjustment_segment": [1, 1], "break_reason": pl.Series([None, None], dtype=pl.String)})
+    tail, _ = me.b3_prices(frozen, bars, DAYS[2], DAYS[3])
+    assert tail["adjusted_close"].to_list() == pytest.approx([10.0])
+
+
+def test_o_papel_com_pregao_na_b3_que_o_congelado_nao_tem_nao_se_estende():
+    frozen = yahoo_frozen({DAYS[1]: 5.0})
+    bars = pl.DataFrame({"provider_symbol": ["ABCD3.B3"] * 3, "date": [DAYS[1], DAYS[2], DAYS[3]], "adjusted_close": [10.0, 11.0, 12.0], "volume": [9] * 3, "isin": ["BR1"] * 3,
+                         "adjustment_segment": [1] * 3, "break_reason": pl.Series([None] * 3, dtype=pl.String)})
+    tail, report = me.b3_prices(frozen, bars, DAYS[2], DAYS[3])
+    assert not tail.height
+    assert report["frozen_disagrees"] == [{"provider_symbol": "ABCD3.SA", "ultima_congelada": DAYS[1].isoformat(), "barras_antes_do_corte": 1}]
+
+
 def test_o_preco_da_b3_para_no_pregao_em_que_a_serie_quebra():
-    frozen = pl.DataFrame({"provider_symbol": ["ABCD3.SA"], "date": [DAYS[2]], "adjusted_close": [5.0], "volume": [1], "isin": ["BR1"], "currency": ["BRL"], "timezone": ["x"]})
+    frozen = yahoo_frozen({DAYS[1]: 5.0, DAYS[2]: 5.0})
     bars = pl.DataFrame({"provider_symbol": ["ABCD3.B3"] * 4, "date": [DAYS[1], DAYS[3], DAYS[4], DAYS[5]], "adjusted_close": [10.0, 11.0, 50.0, 51.0], "volume": [9] * 4,
                          "isin": ["BR1"] * 4, "adjustment_segment": [1, 1, 2, 2], "break_reason": [None, None, "unrecorded_cash_event", None]})
     tail, report = me.b3_prices(frozen, bars, DAYS[2], DAYS[5])

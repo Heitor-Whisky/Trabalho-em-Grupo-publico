@@ -8,6 +8,8 @@ A formação conta os pregões e mede a janela nos preços do Yahoo, que param e
 
 - as barras congeladas do Yahoo não mudam; depois delas, o preço ajustado anda com a B3;
 - o preço para no primeiro pregão em que a série da B3 quebra, e a janela que passa dali fica sem retorno;
+- o nível se acerta no último dia que as duas fontes têm. O papel sem negócio em 25/11 parte do negócio anterior dele, nas duas: o Yahoo repete o preço e já anda no dia ex, e a B3 só traz o evento no negócio seguinte;
+- o símbolo com pregão na B3 entre a última barra congelada e 25/11 não se estende e vai à fila, como na rota do Yahoo;
 - depois, a regra que já existe ("B3 em toda janela completa") mede a janela inteira na B3, do primeiro ao último dia. O trecho do Yahoo só sobra quando a série da B3 tem quebra antes de 25/11.
 
 A regra do retorno e a formação não mudam. Muda a fonte do preço, e por isso pede decisão e revisão.
@@ -32,6 +34,10 @@ O calendário de pregões sai igual.
 | NUTR3 | 2,46 | 2,57 | 3,36% | 7,98% |
 
 O volume do dia é o mesmo nas duas fontes. A causa provável é o leilão de fechamento, que o Yahoo não teria captado; isso não foi provado.
+
+## Revisão independente (25/12/2026)
+
+Aprovada, com dois ajustes, já feitos: o dia comum da emenda e a guarda do símbolo que parou antes do corte. Refeitas 10.944 emendas em datas de corte passadas, de três em três semanas, a versão revisada contava um evento duas vezes em 66 (acima de 0,1%), e a corrigida em nenhuma. As janelas medidas acima não mudaram.
 
 ## O que ela não resolve
 

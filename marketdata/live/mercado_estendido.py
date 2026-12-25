@@ -105,11 +105,15 @@ def pending_repeats(cash: pl.DataFrame, tail: pl.DataFrame, cut: date, end: date
 def b3_prices(frozen: pl.DataFrame, bars: pl.DataFrame, cut: date, end: date, index: pl.DataFrame = None) -> tuple:
     """(cauda, relatório) dos preços do Yahoo (``frozen``) depois de ``cut``, sem captura nova: o fechamento ajustado segue o da série da B3 do mesmo papel (``bars``,
     na fórmula canônica) a partir do último pregão congelado, e para no primeiro pregão em que a série quebra, porque dali em diante o retorno não se conhece.
-    O papel que não negociou no último pregão congelado parte do negócio anterior dele, como o Yahoo, que repete o preço. ``index``: (date, close) do índice."""
+    O nível se acerta no último dia que as duas fontes têm. No papel sem negócio no último pregão congelado esse dia é o do negócio anterior: o Yahoo repete o preço
+    e já anda no dia ex, e a B3 só traz o evento no negócio seguinte, então dias diferentes o contariam duas vezes. O símbolo com pregão na B3 entre a última
+    barra congelada e o corte contradiz o arquivo e não se estende, como em ``extend_yahoo``. ``index``: (date, close) do índice."""
     from marketdata.utils.identifiers import b3_symbol
 
     last = {r["provider_symbol"]: r for r in frozen.sort("provider_symbol", "date").group_by("provider_symbol", maintain_order=True).last().iter_rows(named=True)}
     series = {s[0]: f.sort("date") for s, f in bars.filter(pl.col("date") <= end).partition_by("provider_symbol", as_dict=True).items()}
+    adjusted = {s[0]: f for s, f in frozen.filter(pl.col("adjusted_close") > 0).select("provider_symbol", "date", pl.col("adjusted_close").alias("_frozen")).partition_by(
+        "provider_symbol", as_dict=True).items()}
     parts, report = [], {"cut": cut.isoformat(), "symbols": len(last), "extended": 0, "bars": 0, "without_capture": [], "without_overlap": [], "frozen_disagrees": [],
                          "close_differs": [], "stopped_at_break": [], "source": "b3"}
     for symbol, row in sorted(last.items()):
@@ -124,16 +128,20 @@ def b3_prices(frozen: pl.DataFrame, bars: pl.DataFrame, cut: date, end: date, in
             if own is None:
                 report["without_capture"].append(symbol)
                 continue
-            before = own.filter(pl.col("date") <= row["date"]).tail(1)
-            if not before.height or not (row["adjusted_close"] or 0) > 0:
+            before = own.filter(pl.col("date") <= row["date"]).join(adjusted[symbol], on="date").sort("date").tail(1) if symbol in adjusted else own.head(0)
+            if not before.height:
                 report["without_overlap"].append({"provider_symbol": symbol, "last_frozen": row["date"].isoformat()})
                 continue
             new = own.filter(pl.col("date") > row["date"])
+            past = new.filter(pl.col("date") <= cut).height
+            if past:
+                report["frozen_disagrees"].append({"provider_symbol": symbol, "ultima_congelada": row["date"].isoformat(), "barras_antes_do_corte": past})
+                continue
             broken = new.filter((pl.col("adjustment_segment") != before["adjustment_segment"][0]) | pl.col("break_reason").is_not_null()).head(1)
             if broken.height:
                 report["stopped_at_break"].append({"provider_symbol": symbol, "date": broken["date"][0].isoformat(), "break_reason": broken["break_reason"][0]})
                 new = new.filter(pl.col("date") < broken["date"][0])
-            new = new.with_columns(pl.col("adjusted_close") * (row["adjusted_close"] / before["adjusted_close"][0]))
+            new = new.with_columns(pl.col("adjusted_close") * (before["_frozen"][0] / before["adjusted_close"][0]))
         if not new.height:
             continue
         given = {"provider_symbol": pl.lit(symbol), "adjusted_close_returned": pl.lit(False), "currency": pl.lit(row["currency"], pl.String), "timezone": pl.lit(row["timezone"], pl.String)}
