@@ -54,7 +54,6 @@ companhia,nome,documento,consolidado,inicio,fim,entregue,coluna,lucro_publicado,
 016306,ROSSI RESIDENCIAL S.A. - EM RECUPERAÇÃO JUDICIAL,131918,True,2023-01-01,2023-09-30,2023-11-08,do próprio período,-140930000,-141613000,,,,,,"diferença menor que 1% do lucro, e o documento não diz qual conta está errada: fica como publicada"
 016616,CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG,115093,False,2021-01-01,2021-03-31,2022-05-13,comparativo do ano anterior,71709000,74042000,documento_anterior,3.05,104414,,,
 016616,CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG,142800,False,2024-01-01,2024-09-30,2024-11-08,do próprio período,167004000,359728000,conta_sem_prova,,,,sem_prova,
-016632,DEXXOS PARTICIPAÇÕES S.A.,6250,True,2010-01-01,2010-12-31,2011-04-01,do próprio período,-19356000,-24696000,conta_sem_prova,,,,16214,
 016861,CIA CATARINENSE DE AGUAS E SANEAM.-CASAN,6231,False,2009-01-01,2009-12-31,2011-04-01,comparativo do ano anterior,34174000,32515000,conta_sem_prova,,,,sem_prova,
 018376,ISA ENERGIA BRASIL,160110,True,2025-01-01,2025-06-30,2026-08-03,comparativo do ano anterior,1123311000,956980000,documento_anterior,3.05,150281,,,
 019100,CONTAX PARTICIPAÇÕES S.A. - EM RECUPERAÇÃO JUDICIAL,139103,True,2024-01-01,2024-03-31,2024-06-14,do próprio período,-21390000,129515000,conta_sem_prova,,,,148148,

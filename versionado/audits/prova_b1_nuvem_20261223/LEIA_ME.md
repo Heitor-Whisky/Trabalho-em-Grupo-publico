@@ -56,6 +56,8 @@ O PR 221 acrescenta 672 regras em 135 documentos. A prova rodou inteira de novo,
 | Fora da rodada | sete documentos da safra | os mesmos (75 regras) |
 | Só o aviso diferente | 110237 v1 | 110237 v1, 112740 v1, 119539 v1, 119307 v1 e 151109 v1 |
 
+Depois desta prova, as seis regras da Dexxos (6250) saíram: são 666 regras em 134 documentos, e a rodada espera 204 documentos com 7.898 regras. A prova se repete quando as entregas seguintes entrarem.
+
 **Os quatro avisos novos não mudam valor.** No 112740, no 119539 e no 151109, some da 3.11 o mesmo aviso do 110237, pelo mesmo motivo: a soma dos sócios difere do total em R$ 1 mil, dentro da tolerância de quatro unidades da escala. No 119307, cinco linhas (3.07 a 3.11 do primeiro semestre de 2021) têm os mesmos passos e os mesmos avisos dos dois lados; a diferença está só na escrita do histórico, porque `vintage.warnings_only` recusa qualquer outra.
 
 Os recibos (`prova_b1.json`, `prova_b1_205.json`) e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`); `prova_b1.json`, aqui, é o recibo mais novo, o do PR 221, que `conferir_fase_f.py` lê para fechar o B1.
