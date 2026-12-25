@@ -146,6 +146,18 @@ UNPROVEN_BASIS = {"accounting_basis_unproven_after_restatement", "accounting_bas
 OWNERS_SIGNS = {"owners_equal_total_no_nci_proven", "accounting_reconciliation_divergence"}
 
 
+DDA = re.compile(r"dda_(income|estimated)_(quarter|ttm)")  # the D&A chosen between the value-added statement and the cash flow (analytics/estimated_ebitda)
+
+
+def _dda_read(day: str, name: str) -> set:
+    """What a chosen D&A compares, whether it ends with a value or empty for a known disagreement: both candidates of the window and, in twelve months, those of the four quarters
+    (a disagreement in one of them holds the year). The formula there is a code that names none."""
+    kind, window = DDA.fullmatch(name).groups()
+    names = ["dda_dva", "dda_dfc_candidate", *(["dda_income"] if kind == "estimated" else [])]
+    quarters = [quarter_end(day, -i) for i in range(4)] if window == "ttm" else [day]
+    return {(day, f"{n}_{window}") for n in names} | {(q, f"{n}_quarter") for q in quarters for n in names}
+
+
 def cells_read(day: str, name: str, lineage: list) -> Optional[set]:
     """The (reference_date, variable) a cell reads, itself left out, from ``lineage``, (formula, route, reasons and warnings) of the cell in each run, or None when no formula names what
     it reads (a code such as net_debt_over_positive_EBITDA_TTM)."""
@@ -154,6 +166,9 @@ def cells_read(day: str, name: str, lineage: list) -> Optional[set]:
         if name.startswith("net_income_owners_") and OWNERS_SIGNS & set(notes or []):
             written = True
             read.add((day, name.replace("_owners_", "_total_", 1)))
+        if DDA.fullmatch(name):
+            written = True
+            read |= _dda_read(day, name)
         if ACCEPTED in (route, formula):
             written = True
             read |= {(quarter_end(day, -i), name.removesuffix("_ttm") + "_quarter") for i in range(4)}
