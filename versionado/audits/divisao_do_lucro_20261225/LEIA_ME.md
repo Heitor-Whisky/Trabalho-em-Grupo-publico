@@ -48,6 +48,23 @@ A regra vale desde a entrega do documento, porque a prova está nele. O valor pu
 - **Tereos, DFP 03/2013 (29333).** Não é erro: a DMPL, a DVA e o lucro individual do documento dão zero aos controladores. A DFP 03/2014 reapresentou o número.
 - **Lucro dos minoritários lançado como operação descontinuada** (25858 e 60900, e a Equatorial). O total também muda, e a correção é outra.
 
+## O que muda no painel
+
+O motor rodou nas 122 companhias com e sem as regras. Só mudam contas dos controladores. Conferidas pelo lucro individual (folga de 0,1%):
+
+| Antes | Fica certa | Fica vazia | Fica com outro número |
+| --- | ---: | ---: | ---: |
+| Certa | 193 | 25 | 29 |
+| Errada | 602 | 65 | 47 |
+| Vazia | 886 | | 54 |
+
+São células do trimestre, dos doze meses e dos doze meses do ano anterior, nas duas visões. As 32 sem demonstração individual para comparar ficam fora da tabela.
+
+- **As que se perdem** estão em `motor_perdidas.csv`, com a causa de cada uma. Das 90, 65 estavam erradas. As 25 certas dependiam de duas janelas erradas que se compensavam, ou o documento desmente a própria divisão, ou o ano anterior foi reapresentado.
+- **As que pioram ou ganham um número que o lucro individual não confirma** estão em `motor_a_conferir.csv`: 29 e 54. Uma janela da soma foi corrigida, e a vizinha segue errada. O [bloqueio B15](../../../config/fase_f/rodada6.json) não deixa a rodada definitiva sair sem conferi-las.
+- **Destas, não são erro:** Braskem (004820, 09/2024; o individual de 2023 é que está digitado errado), 004537 e 020257 (a soma dos trimestres difere dos acumulados também no lucro total), 024112 (4T24: vale o lucro total dos nove meses), 026077 e 026441 (o ano anterior foi reapresentado).
+- **022519** piora por R$ 15 mil: a DFP 2015 deixa em branco os minoritários que os ITR trazem. **021393** piora por R$ 37 mil a 49 mil: a DFP 2024 só é corrigida no complemento.
+
 ## Conferir
 
 ```
