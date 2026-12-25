@@ -39,6 +39,26 @@ O valor publicado continua guardado. A regra vale desde a entrega do documento. 
 
 **Conferido pela DMPL dos dados abertos (revisão independente):** das 285 janelas corrigidas, 171 não têm minoritários no lucro da DMPL, as 4 da Equatorial têm, e 110 não trazem a linha. Essas 110 se conferem pela DMPL das tabelas da v17, no B14.
 
+## Efeito no motor
+
+O motor rodou com e sem as duas correções do PR (esta e a da [soma das partes](../sinal_trocado_20261224/LEIA_ME.md)), em 43 companhias, em 24/12/2026.
+
+| Visão | Células | Mudam |
+| --- | ---: | ---: |
+| Da época | 352.320 | 703 |
+| Reapresentada | 379.840 | 661 |
+
+Fora das companhias da soma das partes, só muda o lucro dos controladores: o do trimestre, o de doze meses e a cópia dele de um ano antes. São 376 células que ganham valor, 320 que mudam de valor e 59 que o perdem (`motor_perdidas.csv` traz as 69 das duas correções, com a causa). A BrasilAgro, em 03/2022, passa de 806.635 para 616.872 (R$ mil), como esperado.
+
+**O que se perde não estava certo.** Das 42 perdas do trimestre e dos doze meses, 38 diferem do lucro total da mesma data: 22 eram o zero falso, e 16 somavam um trimestre assim. As outras quatro são de doze meses, sem o total para comparar, e foram conferidas pelos dados abertos (R$ mil):
+
+| Companhia | Data | Valor antigo | Pelos documentos |
+| --- | --- | ---: | --- |
+| 000094 | 06/2016 | 8.441 | 12.509 |
+| 003549 (Schlosser) | 06/2020 | −4.394 | −2.363 |
+| 003549 (Schlosser) | 09/2020 | −5.127 | −1.125 |
+| 007811 | 06/2012 | 24.161 | 24.161 pelos quatro trimestres e 26.669 pelos acumulados: a companhia se contradiz, e a célula fica vazia |
+
 ## Conferir
 
 ```
