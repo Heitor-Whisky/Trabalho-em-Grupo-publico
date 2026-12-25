@@ -48,7 +48,7 @@ ISOLATED_QUARTER,BR_CVM_007595,11098,1,True,2011-04-01,2011-06-30,já tratada,A 
 ISOLATED_QUARTER,BR_CVM_008672,20715,1,True,2011-04-01,2011-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
 ISOLATED_QUARTER,BR_CVM_008818,140860,1,False,2023-04-01,2023-06-30,corrigida aqui,leitura do documento
 ISOLATED_QUARTER,BR_CVM_009040,67905,1,True,2017-04-01,2017-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
-ISOLATED_QUARTER,BR_CVM_012190,162498,1,True,2025-07-01,2025-09-30,espera a próxima atualização,"O documento ainda não está nas tabelas da rodada. Certo: EBIT 47.156, antes do imposto 30.930, imposto -10.295 e lucro 20.635."
+ISOLATED_QUARTER,BR_CVM_012190,162498,1,True,2025-07-01,2025-09-30,corrigida aqui,"As linhas de novembro de 2026 da safra permitem a regra desde já. Certo: EBIT 47.156, antes do imposto 30.930, imposto -10.295 e lucro 20.635."
 ISOLATED_QUARTER,BR_CVM_012190,67900,2,True,2016-04-01,2016-06-30,fica como publicado,"A Bombril reapresentou 2016: os três trimestres reapresentados (-23.795, -26.847 e -31.876) somam os nove meses."
 ISOLATED_QUARTER,BR_CVM_012262,20712,1,True,2011-04-01,2011-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
 ISOLATED_QUARTER,BR_CVM_012823,130505,1,True,2022-04-01,2022-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
@@ -75,8 +75,8 @@ ISOLATED_QUARTER,BR_CVM_020907,12628,1,True,2010-07-01,2010-09-30,corrigida aqui
 ISOLATED_QUARTER,BR_CVM_021180,142761,1,True,2023-07-01,2023-09-30,fica como publicado,Lida em 24 e 25/12: nada mais confirma nenhum dos dois
 ISOLATED_QUARTER,BR_CVM_024805,160188,1,True,2025-04-01,2025-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
 ISOLATED_QUARTER,BR_CVM_025895,152708,1,True,2025-07-01,2025-09-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
-ISOLATED_QUARTER,BR_CVM_025895,162357,1,True,2025-07-01,2025-09-30,espera a próxima atualização,"O documento ainda não está nas tabelas da rodada. Certo: antes do imposto -901, lucro -2.490 e minoritários 98."
-ISOLATED_QUARTER,BR_CVM_026034,162349,1,True,2025-07-01,2025-09-30,espera a próxima atualização,"O documento ainda não está nas tabelas da rodada. Certo: financeiro 19.462, antes do imposto 73.444, lucro 65.614, todo dos controladores."
+ISOLATED_QUARTER,BR_CVM_025895,162357,1,True,2025-07-01,2025-09-30,fica como publicado,"Como no documento 152708, com os mesmos números: a individual repete a parte dos controladores, e a diferença no total é de 45 mil."
+ISOLATED_QUARTER,BR_CVM_026034,162349,1,True,2025-07-01,2025-09-30,corrigida aqui,"As linhas de novembro de 2026 da safra permitem a regra desde já. Certo: financeiro 19.462, antes do imposto 73.444, lucro 65.614, todo dos controladores."
 ISOLATED_QUARTER,BR_CVM_026077,151186,1,True,2024-04-01,2024-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
 ISOLATED_QUARTER,BR_CVM_026077,151186,1,True,2025-04-01,2025-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
 ISOLATED_QUARTER,BR_CVM_026077,160719,1,True,2026-04-01,2026-06-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
@@ -110,8 +110,8 @@ OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_010960,72800,2,True,2017-04-01,2017-06-30
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_011223,163164,1,True,2025-04-01,2025-06-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Certo no 2T26: controladores 59.535 e minoritários -5; no 2T25: -37.035 e -10.
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_012653,152627,1,True,2025-07-01,2025-09-30,corrigida aqui,diferença de acumulados
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_012653,160160,1,True,2026-04-01,2026-06-30,corrigida aqui,diferença de acumulados
-OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_012653,161867,1,True,2025-07-01,2025-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Certo no 3T25: controladores 348.574 e minoritários 129.310; no 3T26: 241.068 e 152.054.
-OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_012653,161867,1,True,2026-07-01,2026-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Certo no 3T25: controladores 348.574 e minoritários 129.310; no 3T26: 241.068 e 152.054.
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_012653,161867,1,True,2025-07-01,2025-09-30,corrigida aqui,As linhas de novembro de 2026 da safra permitem a regra desde já. Certo no 3T25: controladores 348.574 e minoritários 129.310; no 3T26: 241.068 e 152.054.
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_012653,161867,1,True,2026-07-01,2026-09-30,corrigida aqui,As linhas de novembro de 2026 da safra permitem a regra desde já. Certo no 3T25: controladores 348.574 e minoritários 129.310; no 3T26: 241.068 e 152.054.
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_013773,108093,3,True,2021-04-01,2021-06-30,corrigida aqui,leitura do documento
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_013773,119308,1,True,2021-04-01,2021-06-30,corrigida aqui,leitura do documento
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_019305,147816,1,True,2024-01-01,2024-03-31,corrigida aqui,partes em zero
@@ -143,7 +143,7 @@ OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_024716,150880,2,True,2024-04-01,2024-06-3
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_024716,152976,1,True,2024-01-01,2024-09-30,corrigida aqui,partes em zero
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025119,140891,1,True,2024-04-01,2024-06-30,corrigida aqui,diferença de acumulados
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025160,155363,1,True,2025-07-01,2025-09-30,corrigida aqui,diferença de acumulados
-OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025160,162660,1,True,2025-07-01,2025-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Certo: controladores -92.593 e minoritários -12.456.
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025160,162660,1,True,2025-07-01,2025-09-30,corrigida aqui,As linhas de novembro de 2026 da safra permitem a regra desde já. Certo: controladores -92.593 e minoritários -12.456.
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025453,159769,1,True,2026-04-01,2026-06-30,corrigida aqui,diferença de acumulados
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025496,132124,2,True,2022-07-01,2022-09-30,corrigida aqui,partes em zero
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025496,142991,1,True,2023-07-01,2023-09-30,corrigida aqui,partes em zero

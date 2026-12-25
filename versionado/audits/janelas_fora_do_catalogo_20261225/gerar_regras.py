@@ -58,6 +58,10 @@ def texto(r):
     return f"a DRE consolidada traz lucro de {total} e zero nas duas partes. O lucro da individual, {individual}, é a parte dos controladores que sai da diferença, em R$ mil: {r['prova']}"
 
 
+def quadro(r):
+    return f"DRE, {r['start_date']} a {r['end_date']}" if r["start_date"] else f"Balanço, {r['end_date']}"
+
+
 def regra(r):
     certo = reais(r["certo"])
     if r["criterio"] != "LEITURA" and pelo_criterio(r) != certo:
@@ -66,7 +70,7 @@ def regra(r):
             "match": {k: r[k] or None for k in SELETORES} | {"filing_version": int(r["filing_version"]), "consolidated": r["consolidated"] == "True"},
             **({"action": "restrict"} if certo is None else {"action": "correct", "corrected_value": f"{certo:f}"}), "reason": MOTIVOS[r["criterio"]], "category": "documentary_statement_review",
             "review_status": "approved", "expected_normalized_value": r["publicado"], "source_url": RAD.format(r["document_id"]), "source_sha256": r["source_sha256"],
-            "source_location": f"DRE, {r['start_date']} a {r['end_date']}: {texto(r)}. Regra {AQUI.name}", "evidence_available_date": r["evidence_date"], "review_date": "2026-12-25"}
+            "source_location": f"{quadro(r)}: {texto(r)}. Regra {AQUI.name}", "evidence_available_date": r["evidence_date"], "review_date": "2026-12-25"}
 
 
 def regras():

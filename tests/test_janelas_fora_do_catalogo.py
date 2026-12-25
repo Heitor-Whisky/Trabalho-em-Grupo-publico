@@ -40,3 +40,16 @@ def test_o_criterio_das_partes_em_zero_nao_vale_sem_a_prova(gerador, mudanca):
 def test_o_sinal_trocado_pede_que_a_diferenca_seja_a_parte_dos_minoritarios(gerador):
     r = {"criterio": "SINAL", "account_code": "3.11.02", "total": "-81073000", "individual": "-79655000", "minoritarios": "1418000", "publicado": "1418000", "prova": ""}
     assert gerador.pelo_criterio(r) == -1418000 and gerador.pelo_criterio(r | {"minoritarios": "2418000"}) is None and gerador.pelo_criterio(r | {"minoritarios": "-1418000"}) is None
+
+
+def test_a_soma_do_caixa_da_cesp_nao_muda_e_vale_desde_a_entrega(gerador):
+    """CESP 12/2021: caixa e aplicações somam o mesmo antes e depois; só a divisão entre os dois estava errada."""
+    regras = [r for r in gerador.regras() if r["match"]["document_id"] == "113047" and r["match"]["statement_type"] == "BPA" and r["match"]["consolidated"]]
+    total = {c: r for r in regras for c in [r["match"]["account_code"]] if c in ("1.01.01", "1.01.02")}
+    assert sum(int(r["expected_normalized_value"]) for r in total.values()) == sum(int(r["corrected_value"]) for r in total.values()) == 505982000
+    assert total["1.01.01"]["corrected_value"] == "428231000" and {r["evidence_available_date"] for r in regras} == {"2022-03-28"}
+
+
+def test_a_prova_que_so_existe_num_documento_posterior_da_a_data(gerador):
+    datas = {(r["match"]["document_id"], r["evidence_available_date"]) for r in gerador.regras() if r["match"]["document_id"] in ("48489", "147771", "121881")}
+    assert datas == {("48489", "2015-08-14"), ("147771", "2025-08-15"), ("121881", "2023-11-14")}

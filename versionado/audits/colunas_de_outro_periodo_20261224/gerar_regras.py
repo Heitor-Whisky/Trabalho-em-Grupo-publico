@@ -17,6 +17,7 @@ PASTA = Path(__file__).resolve().parent
 RAIZ = PASTA.parents[2]
 REGRAS = RAIZ / "versionado/live/regras_curadas.json"
 PREFIXO = "WRONG_PERIOD_"
+DEPOIS = "INDIVIDUAL_PROFIT_CONTRADICTED_"  # lucro_da_individual_20261225 lê o catálogo e só trata o que sobra: a coluna inteira daqui vem antes do lucro sozinho de lá, que se gera de novo em seguida
 VERSAO = "colunas_de_outro_periodo_20261224"
 SELETORES = ("company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency", "scale", "equity_column",
              "exercise_order", "canonical_id")
@@ -124,8 +125,9 @@ def regras():
 def main(gravar):
     novas = regras()
     catalogo = json.loads(REGRAS.read_text(encoding="utf8"))
-    outras = [r for r in catalogo["rules"] if not r["rule_id"].startswith(PREFIXO)]
-    ocupadas = {r["match"]["canonical_id"] for r in outras} & {r["match"]["canonical_id"] for r in novas}
+    daqui = {r["match"]["canonical_id"] for r in novas}
+    outras = [r for r in catalogo["rules"] if not r["rule_id"].startswith(PREFIXO) and not (r["rule_id"].startswith(DEPOIS) and r["match"]["canonical_id"] in daqui)]
+    ocupadas = {r["match"]["canonical_id"] for r in outras} & daqui
     if ocupadas:
         raise SystemExit(f"{len(ocupadas)} linhas já têm outra regra curada")
     if gravar:
