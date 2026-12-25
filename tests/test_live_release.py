@@ -71,6 +71,26 @@ def test_a_cell_is_known_from_its_latest_document_and_equity_children_follow_equ
     assert missing.len() == 0 and dict(zip(known["variable"], known["known_from"]))["equity_total"] == "2026-09-01"
 
 
+def test_the_document_where_a_company_printed_its_ebitda_is_dated_by_the_catalog_of_the_run(tmp_path):
+    from types import SimpleNamespace
+
+    run = SimpleNamespace(config=lambda name: tmp_path / f"{name}.json")
+    (tmp_path / "current_config_v17.json").write_text("{}", encoding="utf8")
+    assert release.disclosed_documents(run) == {}
+    records = [{"document_key": "A|IPE|1", "filing_date": "2025-02-21"}, {"document_key": "A|IPE|1", "filing_date": "2025-02-21"}]
+    (tmp_path / "catalogo.json").write_text(json.dumps({"records": records}), encoding="utf8")
+    (tmp_path / "current_config_v17.json").write_text(json.dumps({"disclosed_ebitda_judge": str(tmp_path / "catalogo.json")}), encoding="utf8")
+    pl.DataFrame({"company_id": ["A"], "reference_date": ["2024-12-31"], "variable": ["ebitda_ttm"], "value": [1.0], "knowledge_date": ["2025-02-20"],
+                  "result_available_from": ["2025-02-20"], "component_documents": [["A|IPE|1"]]}).write_parquet(tmp_path / "linhagem.parquet")
+    pl.DataFrame({"document_key": ["d1"], "filing_date": ["2026-08-10"]}).write_parquet(tmp_path / "docs.parquet")
+    known, _, missing = tables.known_later(tmp_path / "linhagem.parquet", tmp_path / "docs.parquet", extra=release.disclosed_documents(run))
+    assert missing.len() == 0 and known["known_from"].to_list() == ["2025-02-21"]
+    records[1]["filing_date"] = "2025-02-22"
+    (tmp_path / "catalogo.json").write_text(json.dumps({"records": records}), encoding="utf8")
+    with pytest.raises(release.PublishError, match="duas datas"):
+        release.disclosed_documents(run)
+
+
 def accounts(rows):
     columns = ["company_id", "document_id", "document_key", "document_type", "reference_date", "statement_type", "consolidated", "currency", "scale", "account_code", "start_date", "end_date",
                "exercise_order", "equity_column", "quality_status", "analytic_value"]

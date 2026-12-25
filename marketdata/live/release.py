@@ -27,6 +27,8 @@ The panel comes from panel_release.deliver, the code that made v17, fed with a c
   list, which keeps every version, and taken only when it has exactly one key there and the point-in-time list has a later version (higher filing_version) of the same company,
   type and reference date: a replaced version, not a document the point-in-time run never saw. Its filing date counts in the date a cell is known (tables.known_later,
   ``extra``), and release.json lists it under versoes_substituidas_citadas (key, filing date, the later version). The same rule for every company.
+- the lineage also cites the documents where a company printed its EBITDA (IPE), which are not statements and so are in no list of the run: their filing date comes from the
+  run's own catalog of disclosed EBITDA (disclosed_documents) and counts in the date a cell is known. An IPE outside the catalog still stops the release.
 - suspected scale is not fatal here, unlike in v17: rows nobody reviewed go to the curation queue (marketdata/live/curation.py) instead.
 - the curation queue carries the previous release's open findings and leaves out the ones decided in versionado/live/curadoria_decisoes.json (curation.carry). The registry is checked before
   anything is built, and its sha256 goes to release.json. The previous queue is read, never rewritten; a previous release that lists one stops the release when the file is missing.
@@ -413,7 +415,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
     signatures.write_parquet(staging / "assinaturas_companhias.parquet")
     tables.column_classes(staging / "linhagem_pit.parquet", staging / "painel_fundamentos.parquet").write_csv(staging / "colunas.csv")
     known, cells, missing = tables.known_later(staging / "linhagem_pit.parquet", staging / "documentos.parquet", V17_SUBSTITUTED,
-                                               extra={r["chave"]: r["entrega"] for r in replaced} if replaced else None)
+                                               extra={r["chave"]: r["entrega"] for r in replaced} | disclosed_documents(run) or None)
     if missing.len():
         raise PublishError(f"{missing.len()} documentos da linhagem fora da lista de documentos da rodada: {missing.head(4).to_list()}")
     known.write_parquet(staging / "conhecimento_celulas.parquet")
@@ -520,6 +522,20 @@ def decisions_receipt(root: Path, decisions: pl.DataFrame) -> Optional[dict]:
 
 def pit_documents(run: update.Run) -> str:
     return json.loads(run.config("run_pit").read_text("utf8"))["documents"]
+
+
+def disclosed_documents(run: update.Run) -> dict:
+    """{document_key: filing date} of the documents where the companies printed the EBITDA the run read (update._disclosed_judge: the catalog its configuration names). They
+    are IPE files, not statements, so no list of documents of the run has them; their filing date counts in the date a cell is known. Empty in a run without the catalog."""
+    config = run.config("current_config_v17")
+    catalog = json.loads(config.read_text("utf8")).get("disclosed_ebitda_judge") if config.exists() else None
+    if not catalog:
+        return {}
+    dates = {}
+    for r in json.loads(Path(catalog).read_text("utf8"))["records"]:
+        if dates.setdefault(r["document_key"], r["filing_date"]) != r["filing_date"]:
+            raise PublishError(f"duas datas de entrega para {r['document_key']} no catálogo do EBITDA divulgado")
+    return dates
 
 
 def restated_documents(run: update.Run) -> str:

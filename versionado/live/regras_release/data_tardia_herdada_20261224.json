@@ -1,0 +1,20 @@
+{
+ "id": "data_tardia_herdada_20261224",
+ "data": "2026-12-24",
+ "descricao": "Data da célula derivada de documento entregue depois do demonstrativo: a conta que sai de outra por fórmula passa a trazer a data do componente mais tardio, em vez da data do próprio demonstrativo (PR 202). Só a data muda. A regra não cobre célula cujo valor mudou (so_data), e os padrões são largos porque só vale para a célula cuja linhagem diz que um componente chegou depois do corte.",
+ "decisao": "correção de defeito, sem regra nova: a data certa já estava no componente; revisão independente no PR 202",
+ "documentos": [
+  "versionado/audits/conhecido_depois_20261224/LEIA_ME.md",
+  "versionado/audits/conhecido_depois_20261224/sem_data_no_motor.csv"
+ ],
+ "variaveis": [
+  "*"
+ ],
+ "colunas": [
+  "*"
+ ],
+ "marcas": [
+  "operand_surviving_version_filed_after_cutoff"
+ ],
+ "so_data": true
+}

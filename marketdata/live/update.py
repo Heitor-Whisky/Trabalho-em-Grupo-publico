@@ -1224,19 +1224,23 @@ def no_rewrite(label: str, after: str, root: Optional[Path] = None) -> dict:
 TRACKED = ("value", "result_available_from", "accepted_series_source_scopes")  # what a summary column of the panel reads from a cell (panel_delivery)
 
 
+REASONS = "reasons"  # with rules that have marks, an empty cell whose reasons changed is a changed cell too (its __gap_cause and __gap_operand columns move)
 ROUTE = "calculation_route"  # with rules that have marks, a cell whose route changed with the same value is a changed cell too (its __route_class and __gap columns move)
 
 
 def _changed_cells(old: pl.DataFrame, new: pl.DataFrame, variables: list) -> pl.DataFrame:
     """Cells of ``variables`` that differ between two lineages, a value gained or lost included, with ``mudou_valor``: the value changed (a derived variable's source), or only
-    its availability, source scopes or route (ROUTE, when both sides read it) did (what the summary and companion columns read)."""
+    its availability, source scopes, route or reasons (ROUTE and REASONS, when both sides read them) did (what the summary and companion columns read). ``campo_unico`` names the field when only one of them moved."""
     key = ["company_id", "reference_date", "variable"]
-    fields = [c for c in (*TRACKED, ROUTE) if c in old.columns and c in new.columns]
+    fields = [c for c in (*TRACKED, ROUTE, REASONS) if c in old.columns and c in new.columns]
+    kind = {c: pl.List(pl.String) if c in ("accepted_series_source_scopes", REASONS) else pl.String for c in fields}
     pick = lambda frame: frame.filter(pl.col("variable").is_in(variables)).select(*key, *fields)
     joined = pick(old).join(pick(new), on=key, how="full", suffix="@novo", coalesce=True, nulls_equal=True)
-    differs = {c: ~pl.col(c).cast(pl.String if c != "accepted_series_source_scopes" else pl.List(pl.String)).eq_missing(
-        pl.col(f"{c}@novo").cast(pl.String if c != "accepted_series_source_scopes" else pl.List(pl.String))) for c in fields}
-    return joined.filter(pl.any_horizontal(*differs.values())).select(*key, differs["value"].alias("mudou_valor"))
+    differs = {c: ~pl.col(c).cast(kind[c]).eq_missing(pl.col(f"{c}@novo").cast(kind[c])) for c in fields}
+    return joined.filter(pl.any_horizontal(*differs.values())).select(
+        *key, differs["value"].alias("mudou_valor"),
+        pl.concat_list(pl.when(d).then(pl.lit(c)) for c, d in differs.items()).list.drop_nulls().alias("_campos")).with_columns(
+        pl.when(pl.col("_campos").list.len() == 1).then(pl.col("_campos").list.first()).alias("campo_unico")).drop("_campos")
 
 
 def _first_version_cells(wrong: pl.DataFrame, first_versions: list, old_path: Path, new_path: Path) -> set:
@@ -1367,26 +1371,32 @@ def _formulas(paths: list, cells: pl.DataFrame) -> list:
 
 
 def _marks_of_changes(tracked: pl.DataFrame, rules: list, old_path: Path, new_path: Path, old: pl.DataFrame, extra: list) -> pl.DataFrame:
-    """_cell_marks of the changed cells, and those a cell without any takes from the changed cells its formula reads (rules.inherited_marks)."""
+    """_cell_marks of the changed cells, and those a cell without any takes from the changed cells its formula reads (rules.inherited_marks). The marks of a rule that only
+    moves dates (rules.DATE_ONLY) only count on a cell where nothing but the date moved."""
     from marketdata.live import rules as rule_files
 
     key = ["company_id", "reference_date", "variable"]
     marks = _cell_marks(tracked.select(key), rules, new_path, old, extra)
     moved = tracked.filter("mudou_valor").select(key)
+    dates = [r["id"] for r in rules if r.get(rule_files.DATE_ONLY)]
+    if dates:
+        only_date = tracked.filter(pl.col("campo_unico") == "result_available_from").select(key)
+        kept = marks.join(only_date, on=key, how="anti").with_columns(pl.col("_marcas").list.set_difference(pl.lit(dates, dtype=pl.List(pl.String)))).filter(pl.col("_marcas").list.len() > 0)
+        marks = pl.concat([marks.join(only_date, on=key, how="semi"), kept])
     return rule_files.inherited_marks(marks, moved, _formulas([old_path, new_path], moved.join(marks, on=key, how="anti")), rules)
 
 
 def marked_changes(old_path: Path, new_path: Path, rules: list, suffix: str = "", partitions: Optional[Path] = None) -> pl.DataFrame:
     """The cells of two lineages of one view that changed (_changed_cells, the route included) and carry the marks of a rule (rules.MARKS), as
-    (company_id, reference_date, variable + ``suffix``, mudou_valor, _marcas): the restated view's for the panel's ``*_restated`` columns, which update.rewrite_gate (point in time)
+    (company_id, reference_date, variable + ``suffix``, mudou_valor, campo_unico, _marcas): the restated view's for the panel's ``*_restated`` columns, which update.rewrite_gate (point in time)
     does not see. Empty without rules with marks or without the earlier lineage."""
     from marketdata.live import rules as rule_files
 
-    schema = {"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "mudou_valor": pl.Boolean, "_marcas": pl.List(pl.String)}
+    schema = {"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "mudou_valor": pl.Boolean, "campo_unico": pl.String, "_marcas": pl.List(pl.String)}
     if not any(rule_files.marked(r) for r in rules or []) or old_path is None or not Path(old_path).exists() or not Path(new_path).exists():
         return pl.DataFrame(schema=schema)
     both = set(pl.read_parquet_schema(old_path)) & set(pl.read_parquet_schema(new_path))
-    columns = ["company_id", "reference_date", "variable", *[c for c in (*TRACKED, ROUTE, "component_documents") if c in both]]
+    columns = ["company_id", "reference_date", "variable", *[c for c in (*TRACKED, ROUTE, REASONS, "component_documents") if c in both]]
     named = lambda names: sorted(n for n in names if rule_files.rule_of(n, rules, "variaveis", rule_files.ANY_MARK) or any(rule_files.derived_spec(n, r, "variaveis") for r in rules))
     extra = [(Path(partitions), ("reasons", "calculation_warnings", "hypotheses_json"))] if partitions is not None and Path(partitions).exists() else []
     companies = pl.scan_parquet(new_path).select("company_id").unique().collect()["company_id"].sort().to_list()
@@ -1428,7 +1438,7 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
     both_schemas = old_schema & new_schema
     with_marks = any(rule_files.marked(r) for r in rules or [])
     columns = ["company_id", "reference_date", "variable", "value", "result_available_from"] + (["component_documents"] if withdrawn or first_versions or (with_marks and "component_documents" in both_schemas) else []) + \
-        (["accepted_series_source_scopes"] if rules and "accepted_series_source_scopes" in both_schemas else []) + ([ROUTE] if with_marks and ROUTE in both_schemas else [])
+        (["accepted_series_source_scopes"] if rules and "accepted_series_source_scopes" in both_schemas else []) + [c for c in (ROUTE, REASONS) if with_marks and c in both_schemas]
     extra = [(Path(path), wanted) for path, wanted in ((recipes, None), (partitions, ("reasons", "calculation_warnings", "hypotheses_json")))
              if with_marks and path is not None and Path(path).exists()]
     sources = {s for r in rules or [] for spec in r.get("derivadas", {}).values() for s in spec["fontes"]}
@@ -1485,7 +1495,7 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
     if rules:
         report["reescritas_por_regra"] = dict(sorted(by_rule.items()))
         if sources_out is not None:
-            (pl.concat(moved) if moved else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "mudou_valor": pl.Boolean})).write_parquet(sources_out)
+            (pl.concat(moved) if moved else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "mudou_valor": pl.Boolean, "campo_unico": pl.String})).write_parquet(sources_out)
     if (rules or withdrawn or first_versions or read_one_by_one) and allowed_out is not None:
         frame = pl.concat(allowed) if allowed else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "value": pl.Float64,
                                                                          "value@novo": pl.Float64, "regra": pl.String})
