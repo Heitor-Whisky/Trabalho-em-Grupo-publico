@@ -271584,35 +271584,6 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_CONFIRMED_BY_DOCUMENT_121442_58136e499fb3f933e7",
-   "match": {
-    "company_id": "BR_CVM_020028",
-    "document_id": "121442",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2022-07-01",
-    "end_date": "2022-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "58136e499fb3f933e7c8919943091a5b4d53ce16f7e158d2b09965bb2b6d9de7"
-   },
-   "action": "correct",
-   "corrected_value": "39392000",
-   "reason": "owners_profit_confirmed_by_same_document",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "22078000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121442",
-   "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
-   "source_location": "DRE consolidada, 2022-07-01 a 2022-09-30: lucro de R$ 38717 mil, 3.11.01 de R$ 22078 mil e 3.11.02 de R$ -675 mil. Prova (a outra linha da DRE): lucro da demonstração individual de R$ 39392 mil. O resto do lucro, R$ -675 mil, é o valor que a própria DRE dá aos minoritários. Regra divisao_do_lucro_complemento_20261225",
-   "evidence_available_date": "2022-11-08",
-   "review_date": "2026-12-25"
-  },
-  {
    "rule_id": "OWNERS_CONFIRMED_BY_DOCUMENT_111642_2d96452bed0e1a6928",
    "match": {
     "company_id": "BR_CVM_020036",

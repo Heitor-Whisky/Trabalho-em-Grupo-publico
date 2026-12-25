@@ -23,12 +23,12 @@ As regras são iguais para todas as companhias. O lucro total nunca muda.
 | A mesma janela provada em outro documento, com os mesmos quatro números publicados | 70 | 54 | 33 |
 | Lucro partido sem minoritários: o individual é igual ao total, e nenhum documento da companhia traz minoritários no patrimônio até 370 dias antes ou depois (008397) | 69 | 37 | 14 |
 | Trimestre isolado: a DMPL do acumulado menos a do acumulado anterior dá o lucro individual (021180, 3T25; 020605, 2T24) | 50 | 49 | 29 |
-| O resto do lucro é o valor que a DRE dá aos minoritários (Klabin, 2022) | 43 | 34 | 19 |
+| O resto do lucro é o valor que a DRE dá aos minoritários (Klabin, 2022) | 42 | 33 | 18 |
 | Trimestre isolado de um acumulado corrigido | 32 | 23 | 12 |
 | Linhas trocadas (021342, 1T23 e 1T24) | 31 | 19 | 10 |
 | O resto do lucro é a variação dos minoritários no balanço | 14 | 14 | 9 |
 
-Em todos os critérios, os controladores recebem o lucro individual, e os minoritários, o resto. São 589 regras `OWNERS_CONFIRMED_BY_DOCUMENT_`, em 262 documentos de 103 companhias. A confirmação exata admite R$ 1 mil, a última casa do milhar. As contas que juntam três números arredondados admitem R$ 4 mil.
+Em todos os critérios, os controladores recebem o lucro individual, e os minoritários, o resto. São 588 regras `OWNERS_CONFIRMED_BY_DOCUMENT_`, em 261 documentos de 102 companhias. A confirmação exata admite R$ 1 mil, a última casa do milhar. As contas que juntam três números arredondados admitem R$ 4 mil.
 
 **Quando a mutação repete a DRE.** Se a DMPL do documento, ou a de outro na mesma janela, traz a parte publicada, são duas demonstrações contra a individual, e a diferença é de arredondamento (015539, 1T24; 024171, 09/2017). Nenhum critério se aplica.
 
@@ -48,6 +48,7 @@ Schlosser (003549), Cobrasma (004448), IGB (006815), CCX (020184), CEG (016616) 
 
 - **Diferença verdadeira entre o individual e o consolidado.** Cerca de 700 janelas em que o individual está longe da parte publicada e nada no documento confirma a divisão. Ficam como publicadas: lucro não realizado entre companhias do grupo, ativo diferido e reapresentação fazem os dois diferirem de fato.
 - **Inepar (007595) e outras com minoritários de verdade.** O branco no balanço ou na DMPL não prova zero.
+- **Valid (020028), 3T22, ITR 121442.** A divisão publicada está certa, e errado é o total. O total (38.717) e a individual (39.392) desse ITR omitem a operação descontinuada. As partes publicadas somam 21.403 (22.078 e −675), e o ITR de 09/2023 traz esses números e a individual de 22.078 (R$ mil). A regra do trimestre isolado, das contas que o próprio documento desmente, corrige o total.
 - **As duas partes zeradas com o total preenchido, sem prova.** O motor já as resolve ou esvazia.
 - **024392, 03 e 09/2023.** Não é erro da divisão. O 1T23 saiu com −342.578 no ITR de 15/05/2023 e com −238.541 na reapresentação de 21/05/2024 (R$ mil), e o ano de 2022 também foi reapresentado.
 
@@ -60,5 +61,5 @@ python versionado/audits/divisao_do_lucro_complemento_20261225/gerar_trimestres_
 
 Sem `--gravar`, só conferem que as regras do arquivo são as que saem das listas. `tests/test_divisao_do_lucro_complemento.py` faz o mesmo e testa cada critério.
 
-- **Controles do motor** (`AccountingControls`), com e sem as 3.530 regras, nas linhas do lucro, da DMPL e dos minoritários desses documentos, e na DRE inteira dos trimestres em branco: todas as regras são aceitas, nenhuma linha tem duas, e 382 linhas que o controle da soma deixava vazias voltam com o valor publicado, porque a soma fecha. Nenhuma outra célula muda.
+- **Controles do motor** (`AccountingControls`), com e sem as 3.529 regras, nas linhas do lucro, da DMPL e dos minoritários desses documentos, e na DRE inteira dos trimestres em branco: todas as regras são aceitas, nenhuma linha tem duas, e 382 linhas que o controle da soma deixava vazias voltam com o valor publicado, porque a soma fecha. Nenhuma outra célula muda.
 - **Contra outros documentos.** Onde outro documento da companhia publica a mesma janela com o mesmo total e outra divisão, ao menos um traz o valor da regra em todos os casos (70 janelas).
