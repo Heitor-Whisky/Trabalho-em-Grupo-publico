@@ -215,13 +215,40 @@ def por_preencher(valor) -> list:
     return [f"{chave}: {texto}" for chave, texto in _caminhos(valor) if "<" in texto and not chave.endswith("descricao")]
 
 
+def configuracao(variante=None) -> dict:
+    """A configuração da fase F; ``variante`` é um JSON cujo ``f4_base`` troca os campos de mesmo nome (null tira o campo)."""
+    cfg = json.loads(CONFIG.read_text("utf8"))
+    if variante is None:
+        return cfg
+    f4, troca = cfg["f4_base"], dict(json.loads(Path(variante).read_text("utf8"))["f4_base"])
+    campos = f4["campos_que_mudam"] | troca.pop("campos_que_mudam", {})
+    f4 |= troca | {"campos_que_mudam": {k: v for k, v in campos.items() if v is not None}}
+    return cfg
+
+
+def mercado_parado(series: dict, cadeia: dict, declaracao: dict) -> dict:
+    """O plano B sem licença: a cadeia não estende o mercado, e as séries da B3 são as da coleta em que a base anterior parou."""
+    from marketdata.cadeia_base.retornos import DECLARED_FIELDS, SYMBOLS
+
+    retornos, dia = cadeia["retornos_novos"], lambda p: p.rstrip("/").rsplit("_", 1)[-1]
+    coletas = {"cotahist das séries": dia(series["cotahist"]), "eventos das séries": dia(series["eventos"][-1])}
+    testes = {"a_cadeia_nao_estende_o_mercado": "mercado_estendido" not in cadeia, "uma_coleta_so": len(set(coletas.values())) == 1,
+              "series_na_formula_decidida": series["formula_dia_ex"] == "canonical", "mesmas_parcelas": series["parcelas"] == retornos["parcelas"],
+              "mesmo_registro_de_saidas": series["deslistagem"] == retornos["registro"], "declaracao_completa": set(declaracao) == {*DECLARED_FIELDS, SYMBOLS},
+              "nada_por_preencher": not por_preencher([series, declaracao])}
+    return _item(OK if all(testes.values()) else PENDENTE, "Mercado da rodada, sem coleta nova: séries da B3, declaração e cadeia param na mesma coleta", coletas=coletas, testes=testes)
+
+
 def mercado_da_rodada(cfg: dict, no_pc: bool) -> dict:
     """O mercado da rodada tem quatro arquivos que precisam dizer a mesma coleta: a configuração da montagem, a das séries da B3, a declaração dos retornos e a da cadeia."""
     from marketdata.cadeia_base.retornos import DECLARED_FIELDS, SYMBOLS
     from marketdata.live import mercado_estendido
 
     f4, ler = cfg["f4_base"], lambda p: json.loads((ROOT / p).read_text("utf8"))
-    montagem, series, cadeia = mercado_estendido.validate(ler(f4["mercado"])), ler(f4["series"]), ler(f4["cadeia"])
+    series, cadeia = ler(f4["series"]), ler(f4["cadeia"])
+    if not f4.get("mercado"):
+        return mercado_parado(series, cadeia, ler(cadeia["retornos_novos"]["declaracao"]))
+    montagem = mercado_estendido.validate(ler(f4["mercado"]))
     declaracao, retornos = ler(cadeia["retornos_novos"]["declaracao"]), cadeia["retornos_novos"]
     dia = lambda p: p.rstrip("/").rsplit("_", 1)[-1]
     coletas = {"cotahist": dia(montagem["cotahist"]), "eventos": dia(montagem["eventos"][-1]), "yahoo": dia(montagem["yahoo"]), "cotahist das séries": dia(series["cotahist"]),
@@ -326,8 +353,8 @@ def disco(minimo: float) -> dict:
     return _item(OK if livre >= minimo else PENDENTE, "Disco livre no C:", livre_gb=round(livre, 1), minimo_gb=minimo)
 
 
-def conferir(no_pc: bool = False, sha: bool = False, ano_minimo_da_safra: int = 2020) -> dict:
-    cfg = json.loads(CONFIG.read_text("utf8"))
+def conferir(no_pc: bool = False, sha: bool = False, ano_minimo_da_safra: int = 2020, variante=None) -> dict:
+    cfg = configuracao(variante)
     itens = {
         "insumos": insumos_registrados(no_pc, sha),
         "regras_release": regras_vivas(),
@@ -353,8 +380,9 @@ def main(argv=None) -> int:
     parser.add_argument("--sha256", action="store_true", help="grava o sha256 de cada insumo que é arquivo")
     parser.add_argument("--ano-safra", type=int, default=2020, help="primeiro ano da safra de sete anos (padrão 2020, uma safra baixada em 2026)")
     parser.add_argument("--saida", help="arquivo JSON do relatório")
+    parser.add_argument("--variante", help="JSON que troca campos de f4_base (plano B sem licença: config/fase_f/rodada6_ate_20261125.json)")
     args = parser.parse_args(argv)
-    relatorio = conferir(args.pc, args.sha256, args.ano_safra)
+    relatorio = conferir(args.pc, args.sha256, args.ano_safra, args.variante)
     texto = json.dumps(relatorio, ensure_ascii=False, indent=1, default=str)
     if args.saida:
         Path(args.saida).write_text(texto, encoding="utf8")
