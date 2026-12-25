@@ -25,6 +25,7 @@ BUCKETS = 64  # 16 passaram de 4 GB na E9n
 BUCKETS_PER_PROCESS = 8  # o polars não devolve toda a memória de um lote: num processo só, o teto de 4 GB veio no lote 42 (ensaio de 25/12/2026)
 LOTS = 8  # um arquivo anual de ITR inteiro passou de 4 GB no tratamento (ensaio de 25/12/2026); por lote de companhias, não
 COLUMNS = list(zero_comparativo.COLUMNS)
+READ = "leitura_inteira.json"
 KINDS = {"zero_comparativo": zero_comparativo, "comparativo_copiado": comparativo_copiado}
 
 
@@ -47,6 +48,18 @@ def vintage_rows(root: Path, folder: Path, target: Path, statements: list, lots:
                 target.mkdir(parents=True, exist_ok=True)
                 paths.append(target / f"{Path(folder).name}_{kind}_{year}_{lot}.parquet")
                 atomic_write_parquet(paths[-1], frame.select(COLUMNS))
+    return paths
+
+
+def ready_rows(folder: Path) -> list:
+    """Os parquets da pasta safra/ de uma saída anterior, só com o recibo de leitura inteira (READ), que run() grava no fim: sem ele, ou com arquivo a mais ou a
+    menos, a pasta pode ser de uma leitura que parou, e "nenhuma regra nova" não valeria (revisão do PR 236, M1)."""
+    receipt = folder / READ
+    if not receipt.exists():
+        raise SystemExit(f"{folder}: sem {READ}, o recibo da leitura inteira da safra")
+    rows, paths = json.loads(receipt.read_text("utf8"))["arquivos"], sorted(folder.glob("*.parquet"))
+    if {p.name: pl.scan_parquet(p).select(pl.len()).collect().item() for p in paths} != rows:
+        raise SystemExit(f"{folder}: os arquivos não são os do recibo {READ}")
     return paths
 
 
@@ -153,10 +166,13 @@ def run(root: Path, vintages: list, out: Path, buckets: int = BUCKETS) -> dict:
     statements = sorted({s for module in KINDS.values() for s in (module.settings(root) or {"statements": []})["statements"]})
     fresh = []
     for folder in map(Path, vintages):
-        ready = [] if (folder / "manifest.json").exists() else sorted(folder.glob("*.parquet"))  # a pasta safra/ de uma saída anterior: linhas já tratadas
-        fresh += ready or vintage_rows(root, folder, out / "safra", statements)
+        # sem o manifesto da safra, é a pasta safra/ de uma saída anterior: linhas já tratadas
+        fresh += vintage_rows(root, folder, out / "safra", statements) if (folder / "manifest.json").exists() else ready_rows(folder)
     if vintages and not fresh:
         raise SystemExit("as safras dadas não trazem linha das companhias selecionadas")
+    if own := [p for p in fresh if p.parent == out / "safra"]:
+        rows = {p.name: pl.scan_parquet(p).select(pl.len()).collect().item() for p in own}
+        (out / "safra" / READ).write_text(json.dumps({"safras": [Path(v).name for v in vintages], "lotes": LOTS, "arquivos": rows}, ensure_ascii=False, indent=1), encoding="utf8")
     summary = generate(root, released, fresh, out, buckets, separate=True)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     return summary
