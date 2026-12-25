@@ -4,7 +4,7 @@ Uso: python versionado/audits/lucro_dos_controladores_20261224/gerar_regras.py [
 
 O mecanismo está em LEIA_ME.md. ``linhas.csv`` traz, das tabelas liberadas que o motor lê, o lucro total e as duas partes dele (3.11, 3.11.01 e 3.11.02 do consolidado), o
 lucro da demonstração individual e a participação dos minoritários no balanço (2.03.09) de cada documento em que alguma janela tem 3.11.01 zerada e 3.11.02 não. O script
-aplica o critério a todas as janelas, sem lista à mão: a que tem a prova é corrigida, e a que o lucro individual desmente sem dar a prova fica vazia, com causa. ``ja_tratadas.csv`` traz as linhas que uma regra do catálogo da v17 já alcança: uma segunda regra seria conflito. ``pela_mutacao.csv`` traz as que ficariam vazias
+aplica o critério a todas as janelas, sem lista à mão: a que tem a prova é corrigida, e a que o lucro individual desmente sem dar a prova fica vazia, com causa. ``ja_tratadas.csv`` traz as linhas que uma regra do catálogo da v17 ou a correção minoritarios_na_descontinuada_20261224 já alcança: uma segunda regra seria conflito. ``pela_mutacao.csv`` traz as que ficariam vazias
 aqui e que a mutação do patrimônio do mesmo documento prova: a correção delas é a de versionado/audits/divisao_do_lucro_20261225.
 Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
 """

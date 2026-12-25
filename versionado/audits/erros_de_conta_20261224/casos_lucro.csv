@@ -25,7 +25,7 @@ companhia,nome,documento,consolidado,inicio,fim,entregue,coluna,lucro_publicado,
 010596,SERGEN SERVS GERAIS DE ENG SA,50965,False,2012-01-01,2012-09-30,2015-10-16,comparativo do ano anterior,-2079841,-8684147,conta_sem_prova,,,,sem_prova,
 010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,28010,True,2011-01-01,2011-12-31,2013-05-17,do próprio período,6278000,9778000,conta_sem_prova,,,,28099,
 010960,SPRINGER S.A.,96316,False,2020-01-01,2020-06-30,2020-08-18,do próprio período,-10327000,-12484000,pelo_trimestre,,94368,,,
-011215,TECBLU TECELAGEM BLUMENAU S.A.,60601,False,2016-01-01,2016-09-30,2016-11-10,do próprio período,-2281000,-6614000,conta_sem_prova,,,,sem_prova,
+011215,TECBLU TECELAGEM BLUMENAU S.A.,60601,False,2016-01-01,2016-09-30,2016-11-10,do próprio período,-2281000,-6614000,,,,,,a coluna inteira é de outro período: corrigida em versionado/audits/colunas_de_outro_periodo_20261224
 011762,VULCABRAS S.A.,155033,True,2025-01-01,2025-12-31,2026-03-03,do próprio período,1165314000,1165334000,,,,,,"diferença menor que 1% do lucro, e o documento não diz qual conta está errada: fica como publicada"
 011975,AZEVEDO E TRAVASSOS S.A.,155955,True,2025-01-01,2025-12-31,2026-03-31,do próprio período,-618309000,-620309000,antes_dos_impostos,,,,sem_prova,
 011991,WETZEL S.A.,109735,True,2021-01-01,2021-09-30,2021-11-11,do próprio período,130213000,129930000,,,,,,"diferença menor que 1% do lucro, e o documento não diz qual conta está errada: fica como publicada"
@@ -53,7 +53,7 @@ companhia,nome,documento,consolidado,inicio,fim,entregue,coluna,lucro_publicado,
 016292,BRF S.A.,152872,True,2024-01-01,2024-09-30,2025-11-10,comparativo do ano anterior,3189764000,2824177000,documento_anterior,3.08,143132,,,
 016306,ROSSI RESIDENCIAL S.A. - EM RECUPERAÇÃO JUDICIAL,131918,True,2023-01-01,2023-09-30,2023-11-08,do próprio período,-140930000,-141613000,,,,,,"diferença menor que 1% do lucro, e o documento não diz qual conta está errada: fica como publicada"
 016616,CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG,115093,False,2021-01-01,2021-03-31,2022-05-13,comparativo do ano anterior,71709000,74042000,documento_anterior,3.05,104414,,,
-016616,CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG,142800,False,2024-01-01,2024-09-30,2024-11-08,do próprio período,167004000,359728000,conta_sem_prova,,,,sem_prova,
+016616,CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG,142800,False,2024-01-01,2024-09-30,2024-11-08,do próprio período,167004000,359728000,,,,,,a coluna inteira é de outro período: corrigida em versionado/audits/colunas_de_outro_periodo_20261224
 016861,CIA CATARINENSE DE AGUAS E SANEAM.-CASAN,6231,False,2009-01-01,2009-12-31,2011-04-01,comparativo do ano anterior,34174000,32515000,conta_sem_prova,,,,sem_prova,
 018376,ISA ENERGIA BRASIL,160110,True,2025-01-01,2025-06-30,2026-08-03,comparativo do ano anterior,1123311000,956980000,documento_anterior,3.05,150281,,,
 019100,CONTAX PARTICIPAÇÕES S.A. - EM RECUPERAÇÃO JUDICIAL,139103,True,2024-01-01,2024-03-31,2024-06-14,do próprio período,-21390000,129515000,conta_sem_prova,,,,148148,
@@ -68,7 +68,7 @@ companhia,nome,documento,consolidado,inicio,fim,entregue,coluna,lucro_publicado,
 020028,VALID SOLUÇÕES S.A.,121442,True,2022-01-01,2022-09-30,2022-11-08,do próprio período,78103000,664000,conta_sem_prova,,,,sem_prova,
 020028,VALID SOLUÇÕES S.A.,124198,True,2022-01-01,2022-12-31,2023-03-15,do próprio período,36503000,15503000,parcela_na_descontinuada,3.10.01.01,,,,
 020150,AFLUENTE G&T DE ENERGIA ELÉTRICA S/A,51655,False,2014-01-01,2014-09-30,2015-11-12,comparativo do ano anterior,3019000,2736000,documento_anterior,3.02,42298,,,
-020184,CCX CARVÃO DA COLÔMBIA S.A. - EM LIQUIDAÇÃO,12721,False,2011-01-01,2011-09-30,2011-11-11,do próprio período,-33000,-17000,conta_sem_prova,,,,sem_prova,
+020184,CCX CARVÃO DA COLÔMBIA S.A. - EM LIQUIDAÇÃO,12721,False,2011-01-01,2011-09-30,2011-11-11,do próprio período,-33000,-17000,,,,,,"os outros quadros trazem o lucro do semestre, sem atualizar; a demonstração do resultado fecha com ele mais o trimestre, e o ITR 09/2012 a repete"
 020362,POSITIVO TECNOLOGIA S.A.,121554,True,2021-01-01,2021-09-30,2022-11-09,comparativo do ano anterior,266387000,161042000,documento_anterior,3.07,109692,,,
 020494,IGUATEMI EMPRESA DE SHOPPING CENTERS S.A,131864,True,2023-01-01,2023-09-30,2023-11-07,do próprio período,211777000,211797000,,,,,,"diferença menor que 1% do lucro, e o documento não diz qual conta está errada: fica como publicada"
 020494,IGUATEMI EMPRESA DE SHOPPING CENTERS S.A,142565,True,2023-01-01,2023-09-30,2024-11-05,comparativo do ano anterior,211777000,211797000,,,,,,"diferença menor que 1% do lucro, e o documento não diz qual conta está errada: fica como publicada"
@@ -77,16 +77,16 @@ companhia,nome,documento,consolidado,inicio,fim,entregue,coluna,lucro_publicado,
 020710,LOG-IN LOGISTICA INTERMODAL S.A.,114707,True,2022-01-01,2022-03-31,2022-05-10,do próprio período,88437000,60299000,conta_sem_prova,3.05,,126126,,
 020877,HELBOR EMPREENDIMENTOS S.A.,92138,True,2019-01-01,2019-12-31,2020-03-31,do próprio período,-104194000,-88818000,parcela_na_descontinuada,3.10.02,,,,
 021148,CONSTRUTORA TENDA S.A.,156664,True,2025-01-01,2025-03-31,2026-05-05,comparativo do ano anterior,114059000,82385000,documento_anterior,3.05,148308,,,
-022179,AFLUENTE TRANSMISSÃO DE ENERGIA ELÉTRICA S/A,42296,False,2014-01-01,2014-09-30,2014-11-12,do próprio período,5539000,12242000,conta_sem_prova,,,,sem_prova,
+022179,AFLUENTE TRANSMISSÃO DE ENERGIA ELÉTRICA S/A,42296,False,2014-01-01,2014-09-30,2014-11-12,do próprio período,5539000,12242000,,,,,,a coluna inteira é de outro período: corrigida em versionado/audits/colunas_de_outro_periodo_20261224
 022349,AZZAS 2154 S.A.,152889,True,2024-01-01,2024-09-30,2025-11-10,comparativo do ano anterior,406429000,406450000,documento_anterior,3.07,143851,,,
 022454,T4F ENTRETENIMENTO S.A.,160518,True,2026-01-01,2026-06-30,2026-08-12,do próprio período,-25213000,-18607000,conta_sem_prova,,,,sem_prova,
 023426,SERENA GERAÇÃO S.A.,112290,True,2021-01-01,2021-12-31,2022-03-08,do próprio período,296373000,298473000,antes_dos_impostos,3.05,,124602,,
 024058,ALLIANÇA SAÚDE E PARTICIPAÇÕES S.A.,146392,True,2023-01-01,2023-12-31,2025-04-15,comparativo do ano anterior,-212133000,-218559000,documento_anterior,3.08,146388,,,
 024058,ALLIANÇA SAÚDE E PARTICIPAÇÕES S.A.,146392,True,2024-01-01,2024-12-31,2025-04-15,do próprio período,-111202000,-117236000,conta_sem_prova,,,,sem_prova,
-024252,SMILES FIDELIDADE S.A.,95060,True,2020-01-01,2020-06-30,2020-07-28,do próprio período,155718000,55902000,conta_sem_prova,,,,sem_prova,
+024252,SMILES FIDELIDADE S.A.,95060,True,2020-01-01,2020-06-30,2020-07-28,do próprio período,155718000,55902000,,,,,,a coluna inteira é de outro período: corrigida em versionado/audits/colunas_de_outro_periodo_20261224
 024392,HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.,137769,True,2024-01-01,2024-03-31,2024-05-21,do próprio período,59194000,65159000,conta_sem_prova,,,,147408,
 024783,NATURA &CO HOLDING S.A.,112373,True,2021-01-01,2021-12-31,2022-03-09,do próprio período,1139239000,1040689000,conta_sem_prova,,,,124139,
-024805,VIVARA PARTICIPAÇÕES S.A.,160188,True,2025-01-01,2025-06-30,2026-08-05,comparativo do ano anterior,246770680,266127185,conta_sem_prova,,,,sem_prova,
+024805,VIVARA PARTICIPAÇÕES S.A.,160188,True,2025-01-01,2025-06-30,2026-08-05,comparativo do ano anterior,246770680,266127185,,,,,,a coluna inteira é de outro período: corrigida em versionado/audits/colunas_de_outro_periodo_20261224
 024902,MITRE REALTY EMPREENDIMENTOS E PARTICIPAÇÕES S.A.,134747,True,2022-01-01,2022-12-31,2024-03-14,comparativo do ano anterior,36275000,37220000,documento_anterior,3.05,124204,,,
 025100,CURY CONSTRUTORA E INCORPORADORA S.A.,126022,True,2023-01-01,2023-03-31,2023-05-09,do próprio período,94578000,94056000,antes_dos_impostos,3.02,,136591,,
 025534,OCEANPACT SERVIÇOS MARITIMOS S.A.,140597,True,2023-01-01,2023-06-30,2024-08-08,comparativo do ano anterior,53290000,66621000,documento_anterior,3.05,129902,,,
@@ -98,7 +98,7 @@ companhia,nome,documento,consolidado,inicio,fim,entregue,coluna,lucro_publicado,
 025984,COMPANHIA BRASILEIRA DE ALUMÍNIO,134541,True,2023-01-01,2023-12-31,2024-03-07,do próprio período,-809199000,-809529000,antes_dos_impostos,,,,145251,
 026093,CLEAR SALE S.A.,147619,True,2024-01-01,2024-03-31,2025-05-14,comparativo do ano anterior,-10601000,-8675000,documento_anterior,3.08,137153,,,
 026620,AUREN ENERGIA S.A.,110699,True,2020-01-01,2020-03-31,2021-12-10,comparativo do ano anterior,0,39564000,,,,,,a demonstração do resultado da janela está toda zerada: é caso de quadro sem apresentação
-026620,AUREN ENERGIA S.A.,110699,True,2021-01-01,2021-03-31,2021-12-10,do próprio período,39564000,101083000,conta_sem_prova,,,,sem_prova,
+026620,AUREN ENERGIA S.A.,110699,True,2021-01-01,2021-03-31,2021-12-10,do próprio período,39564000,101083000,,,,,,a coluna inteira é de outro período: corrigida em versionado/audits/colunas_de_outro_periodo_20261224
 026620,AUREN ENERGIA S.A.,123594,True,2021-01-01,2021-12-31,2023-02-16,comparativo do ano anterior,-470328000,311646000,documento_anterior,3.02,113048,,,
 027707,AUTOMOB PARTICIPAÇÕES S.A.,141876,True,2022-01-01,2022-12-31,2024-09-24,comparativo do ano anterior,,247541000,,,,,,"as tabelas trazem dois valores para a conta, e ela já está vazia"
 027740,PRIO FORTE S.A.,142299,True,2024-01-01,2024-03-31,2024-10-22,do próprio período,273234000,263751000,,,,,,o documento seguinte traz um terceiro valor (274.144): a ler no RAD
@@ -120,7 +120,7 @@ companhia,nome,documento,consolidado,inicio,fim,entregue,coluna,lucro_publicado,
 005380,ELECTRO ACO ALTONA S.A.,151109,True,2024-01-01,2024-06-30,2025-08-13,comparativo do ano anterior,31432000,25918000,conta_sem_prova,,,,sem_prova,
 008753,METISA METALURGICA TIMBOENSE S.A.,134803,True,2022-01-01,2022-12-31,2024-03-15,comparativo do ano anterior,93113595,91768946,documento_anterior,3.08,124308,,,
 009040,NADIR FIGUEIREDO IND E COM S.A.,25782,True,2011-01-01,2011-12-31,2013-03-29,comparativo do ano anterior,25966000,24419000,documento_anterior,3.08,15778,,,
-012190,BOMBRIL S.A. - EM RECUPERAÇÃO JUDICIAL,65799,True,2016-01-01,2016-03-31,2017-05-16,comparativo do ano anterior,-23795000,20752000,documento_anterior,3.07,55275,,,
+012190,BOMBRIL S.A. - EM RECUPERAÇÃO JUDICIAL,65799,True,2016-01-01,2016-03-31,2017-05-16,comparativo do ano anterior,-23795000,20752000,,,,,,"a companhia reapresentou 2016, e só a demonstração do resultado foi atualizada: o ITR 06/2017 (semestre menos o segundo trimestre) repete o publicado"
 012190,BOMBRIL S.A. - EM RECUPERAÇÃO JUDICIAL,121826,True,2022-01-01,2022-09-30,2022-11-10,do próprio período,-882000,-1034000,antes_dos_impostos,,,,sem_prova,
 012190,BOMBRIL S.A. - EM RECUPERAÇÃO JUDICIAL,132167,True,2022-01-01,2022-09-30,2023-11-09,comparativo do ano anterior,-882000,-1034000,antes_dos_impostos,,,,sem_prova,
 015423,FASA S.A. - EM RECUPERAÇÃO JUDICIAL,132616,True,2023-01-01,2023-09-30,2023-11-14,do próprio período,835000,858000,pelo_trimestre,,129712,,,
@@ -141,11 +141,18 @@ companhia,nome,documento,consolidado,inicio,fim,entregue,coluna,lucro_publicado,
 001562,BAUMER S.A.,89541,True,2019-01-01,2019-09-30,2019-11-14,do próprio período,4589000,6214000,conta_sem_prova,,,,sem_prova,
 001562,BAUMER S.A.,98686,True,2019-01-01,2019-09-30,2020-11-16,comparativo do ano anterior,4589000,6214000,conta_sem_prova,,,,sem_prova,
 003174,CIA DOCAS DE IMBITUBA,8744,True,2010-01-01,2010-03-31,2011-05-30,comparativo do ano anterior,-2351000,-42555000,lucro_de_outro_periodo,,,,sem_prova,
-004863,CORREA RIBEIRO S.A. COMERCIO E INDUSTRIA,51448,True,2015-01-01,2015-09-30,2015-11-10,do próprio período,-1839000,-2238000,conta_sem_prova,,,,sem_prova,
-004863,CORREA RIBEIRO S.A. COMERCIO E INDUSTRIA,60960,True,2015-01-01,2015-09-30,2016-11-14,comparativo do ano anterior,-1839000,-2238000,conta_sem_prova,,,,sem_prova,
+004863,CORREA RIBEIRO S.A. COMERCIO E INDUSTRIA,51448,True,2015-01-01,2015-09-30,2015-11-10,do próprio período,-1839000,-2238000,,,,,,a coluna inteira é de outro período: corrigida em versionado/audits/colunas_de_outro_periodo_20261224
+004863,CORREA RIBEIRO S.A. COMERCIO E INDUSTRIA,60960,True,2015-01-01,2015-09-30,2016-11-14,comparativo do ano anterior,-1839000,-2238000,,,,,,a coluna inteira é de outro período: corrigida em versionado/audits/colunas_de_outro_periodo_20261224
 010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,6350,True,2009-01-01,2009-12-31,2011-04-05,comparativo do ano anterior,7408000,10729000,conta_sem_prova,,,,sem_prova,
 010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,6350,True,2010-01-01,2010-12-31,2011-04-05,do próprio período,5518000,9218000,conta_sem_prova,,,,sem_prova,
 010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,28010,True,2010-01-01,2010-12-31,2013-05-17,comparativo do ano anterior,5518000,9218000,conta_sem_prova,,,,sem_prova,
 020877,HELBOR EMPREENDIMENTOS S.A.,81750,True,2018-01-01,2018-12-31,2019-03-29,do próprio período,-340931000,-408181000,parcela_na_descontinuada,3.10.02,,,,
 020877,HELBOR EMPREENDIMENTOS S.A.,92138,True,2018-01-01,2018-12-31,2020-03-31,comparativo do ano anterior,-340931000,-408181000,parcela_na_descontinuada,3.10.02,,,,
 025399,NEOGRID PARTICIPAÇÕES S.A.,119307,True,2021-01-01,2021-06-30,2022-08-08,comparativo do ano anterior,6334000,15237000,soma_da_propria_demonstracao,,,,,
+004448,COBRASMA S.A.,113359,True,2021-01-01,2021-12-31,2022-03-31,versão substituída,403000,-2977241000,conta_sem_prova,,,,sem_prova,
+008427,MANUFATURA DE BRINQUEDOS ESTRELA S.A.,113050,True,2021-01-01,2021-12-31,2022-03-28,versão substituída,-28449000,-4313000,conta_sem_prova,,,,sem_prova,
+014346,WHIRLPOOL S.A.,135157,True,2022-01-01,2022-12-31,2024-03-26,versão substituída,1536144000,418695000,conta_sem_prova,,,,sem_prova,
+014346,WHIRLPOOL S.A.,135157,True,2023-01-01,2023-12-31,2024-03-26,versão substituída,854075000,254064000,conta_sem_prova,,,,sem_prova,
+010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,15872,True,2011-01-01,2011-12-31,2012-03-31,versão substituída,6278000,9778000,conta_sem_prova,,,,28099,
+010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,25773,True,2011-01-01,2011-12-31,2013-03-28,versão substituída,6278000,9778000,conta_sem_prova,,,,28099,
+010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,25773,True,2012-01-01,2012-12-31,2013-03-28,versão substituída,99890000,103390000,conta_sem_prova,,,,28099,

@@ -94,3 +94,19 @@ def test_o_lucro_de_outro_periodo_fica_vazio(gerador):
             gerador.conferir_repeticoes([caso | {"forma": "conta_sem_prova"}], linhas, vizinhos, lidas)
     with pytest.raises(SystemExit, match="repete o de outra janela"):
         gerador.conferir_repeticoes(gerador.ler("casos_lucro.csv"), linhas, vizinhos, [])
+
+
+def test_o_acumulado_do_trimestre_anterior_nao_e_prova(gerador):
+    """CCX 09/2011: os outros quadros ficaram no semestre, e a demonstração do resultado fecha com ele mais o trimestre."""
+    caso, anteriores = next(c for c in gerador.ler("casos_lucro.csv") if c["documento"] == "12721"), gerador.ler("acumulado_anterior.csv")
+    assert not caso["forma"] and not [r for r in gerador.regras() if r["match"]["document_id"] == "12721"]
+    with pytest.raises(SystemExit, match="vale a publicada"):
+        gerador.conferir_semestre_velho(caso, Decimal(caso["lucro_publicado"]), anteriores)
+
+
+def test_o_periodo_reapresentado_fica_como_publicado(gerador):
+    """Bombril 03/2016 no ITR 03/2017: só a demonstração do resultado foi atualizada, e o ITR 06/2017 a confirma."""
+    caso = next(c for c in gerador.ler("casos_lucro.csv") if c["documento"] == "65799")
+    assert not caso["forma"] and not [r for r in gerador.regras() if r["match"]["document_id"] == "65799"]
+    with pytest.raises(SystemExit, match="vale a publicada"):
+        gerador.conferir_reapresentacao(caso, Decimal(caso["lucro_publicado"]), gerador.ler("acumulado_seguinte.csv"))
