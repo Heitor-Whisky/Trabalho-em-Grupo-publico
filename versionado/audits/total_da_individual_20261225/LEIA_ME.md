@@ -46,6 +46,7 @@ Os trimestres isolados são o 2T12 (20521 e 31011), o 3T12 (32618), o 2T13 (3101
 ## O que fica como está
 
 - **Primeiro trimestre de 2012.** No 17264, o fluxo e o imposto dão −2.700, que não é nem o total (−2.549) nem a linha dos controladores (−2.916). No 26990, eles dão o próprio total. O total segue como publicado, e a troca vale R$ 367 mil nos doze meses que usam o trimestre.
+- **Primeiro trimestre de 2011.** O ITR do próprio período (7743) traz total de 6.022, controladores de 5.779 e individual de 6.265; o comparativo de 2012 (17264) traz 6.265 e 6.022. Nenhum dos dois atende ao critério.
 - **Primeiro semestre e segundo trimestre de 2014 (40518):** diferença de 5 mil, menos de 1%.
 - **Minoritários lançados na 3.10** (12628 e 22454): tratados em [minoritarios_na_descontinuada_20261224](../minoritarios_na_descontinuada_20261224/LEIA_ME.md).
 
