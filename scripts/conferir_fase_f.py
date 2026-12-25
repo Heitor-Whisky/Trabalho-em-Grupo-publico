@@ -300,6 +300,8 @@ def _configs_da_rodada_anterior(cfg: dict) -> Path:
 def dicionario(cfg: dict, no_pc: bool) -> dict:
     """O dicionário da rodada é o de origem mais as chaves do roteiro, com versão própria e nada além; no PC, a origem é o dicionário que a rodada
     anterior leu (fora a obra de concessão, que o preparo põe sozinho com uma versão composta)."""
+    from marketdata.utils.paths import localizar
+
     f3 = cfg["f3_motor"]
     origem = json.loads((ROOT / f3["dicionario_de_origem"]).read_text("utf8"))
     path = ROOT / f3["dicionario_novo"]
@@ -314,7 +316,8 @@ def dicionario(cfg: dict, no_pc: bool) -> dict:
     if not no_pc or not config.exists():
         return _item(estado if estado != OK or not no_pc else PENDENTE, "Dicionário da rodada (F3)", **out,
                      rodada_anterior="confere-se com --pc" if not no_pc else f"não achei {config}")
-    lido = json.loads(Path(json.loads(config.read_text("utf8"))["dictionary"]).read_text("utf8"))
+    # a configuração antiga guarda o caminho de antes de 13/12/2026, em data/
+    lido = json.loads(localizar(json.loads(config.read_text("utf8"))["dictionary"], ROOT).read_text("utf8"))
     fora = {"version", "capex_concession_works"}
     out["diferentes_da_rodada_anterior"] = sorted(k for k in (set(lido) | set(origem)) - fora if lido.get(k) != origem.get(k))
     return _item(estado if not out["diferentes_da_rodada_anterior"] else PENDENTE, "Dicionário da rodada (F3)", **out)
