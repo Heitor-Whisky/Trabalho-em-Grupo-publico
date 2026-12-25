@@ -465,7 +465,10 @@ def test_the_first_versions_are_those_of_the_preparation_that_the_previous_relea
     keys = lambda *k: pl.DataFrame({"document_key": list(k)})
     keys("S|ITR|2021-09-30|2|51", "S|ITR|2021-09-30|1|50", "S|ITR|2021-06-30|1|40", "S|ITR|2026-09-30|1|90").write_parquet(tmp_path / "agora.parquet")
     keys("S|ITR|2021-09-30|2|51", "S|ITR|2021-06-30|1|40").write_parquet(tmp_path / "antes.parquet")
+    keys("S|DFP|2020-12-31|1|60", "S|DFP|2019-12-31|1|61", "S|DFP|2020-12-31|2|62").write_parquet(tmp_path / "reapresentada.parquet")
     monkeypatch.setattr(release, "pit_documents", lambda r: str(tmp_path / "agora.parquet"))
+    monkeypatch.setattr(release, "restated_documents", lambda r: str(tmp_path / "reapresentada.parquet"))
     assert release.first_versions(run, tmp_path / "antes.parquet") == []  # a run prepared without --versao1
-    (tmp_path / "r9/preparo.json").write_text(json.dumps({"por_versao": {"50": {}, "40": {}, "77": {}}}), encoding="utf8")
-    assert release.first_versions(run, tmp_path / "antes.parquet") == ["S|ITR|2021-09-30|1|50"]
+    (tmp_path / "r9/preparo.json").write_text(json.dumps({"por_versao": {"50": {}, "40": {}, "77": {}, "60": {}, "61": {"causa": "ja_na_rodada"}}}), encoding="utf8")
+    # the DFP of 2020 entered only the restated list; the one of 2019 was already in the earlier run
+    assert release.first_versions(run, tmp_path / "antes.parquet") == ["S|DFP|2020-12-31|1|60", "S|ITR|2021-09-30|1|50"]

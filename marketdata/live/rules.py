@@ -140,15 +140,16 @@ def derived_spec(name: str, rule: dict, field: str):
 ACCEPTED = ROUTE_NAMES["S"]  # a twelve-month cell worked out from the four accepted quarters
 CROSS_ROW = re.compile(r"(\w+)\(t\)/\1\(t-(\d+)q\)-1")  # panel_growth.cross_row_for_key
 COPY = re.compile(r"explicit_alias_(\w+)")  # a cell that repeats another of the same date: net_debt_ebitda is net_debt_ebitda_identified
-OWNERS_COPY = "owners_equal_total_no_nci_proven"  # the owners' profit is the total profit of the same window (services/accounting_controls)
+# the owners' profit is the total profit of the same window, or was emptied because its split no longer adds up to that total (services/accounting_controls)
+OWNERS_SIGNS = {"owners_equal_total_no_nci_proven", "accounting_reconciliation_divergence"}
 
 
 def cells_read(day: str, name: str, lineage: list) -> Optional[set]:
-    """The (reference_date, variable) a cell reads, itself left out, from ``lineage``, (formula, route, warnings) of the cell in each run, or None when no formula names what
+    """The (reference_date, variable) a cell reads, itself left out, from ``lineage``, (formula, route, reasons and warnings) of the cell in each run, or None when no formula names what
     it reads (a code such as net_debt_over_positive_EBITDA_TTM)."""
     read, written = set(), False
-    for formula, route, warnings in lineage:
-        if name.startswith("net_income_owners_") and OWNERS_COPY in (warnings or []):
+    for formula, route, notes in lineage:
+        if name.startswith("net_income_owners_") and OWNERS_SIGNS & set(notes or []):
             written = True
             read.add((day, name.replace("_owners_", "_total_", 1)))
         if ACCEPTED in (route, formula):
@@ -166,10 +167,28 @@ def cells_read(day: str, name: str, lineage: list) -> Optional[set]:
     return read - {(day, name)} if written else None
 
 
+def _reached(known: dict, changed: set, lineage: list, carried: set, allowed) -> dict:
+    """{cell: causes} of the ``changed`` cells outside ``carried`` that read, by their own formula (cells_read), a cell of ``known`` ({cell: causes}), followed to the end of the
+    chain. ``allowed(variable, causes)`` keeps the causes that may reach a variable."""
+    told = {}
+    for frame in lineage:
+        for *cell, formula, route, notes in frame.select("company_id", "reference_date", "variable", "formula", "calculation_route", "_avisos").iter_rows():
+            if tuple(cell) in changed and tuple(cell) not in carried:
+                told.setdefault(tuple(cell), []).append((formula, route, notes))
+    waiting = {cell: {(cell[0], *source) for source in cells_read(cell[1], cell[2], lines) or ()} & changed for cell, lines in told.items()}
+    known, reached = dict(known), {}
+    while True:
+        new = {cell: found for cell, sources in waiting.items() if cell not in reached and (found := allowed(cell[2], {r for s in sources for r in known.get(s, ())}))}
+        if not new:
+            return reached
+        reached |= new
+        known |= new
+
+
 def inherited_marks(marks: pl.DataFrame, moved: pl.DataFrame, lineage: list, rules: list) -> pl.DataFrame:
     """``marks`` (lineage_marks) plus the cells that carry none but read, by their own formula, a cell a rule with marks changed: an average, a ratio or a sum of quarters is
     worked out after the rule and does not carry its mark. The chain is followed to the end. ``moved``: the cells whose value changed (company_id, reference_date, variable);
-    ``lineage``: frames with their formula, calculation_route and calculation_warnings, one per run. A rule reaches only the variables it names."""
+    ``lineage``: frames with their formula, calculation_route and ``_avisos`` (reasons and warnings), one per run. A rule reaches only the variables it names."""
     key = ["company_id", "reference_date", "variable"]
     mine = [r for r in rules if marked(r)]
     if not marks.height or not mine:
@@ -177,24 +196,16 @@ def inherited_marks(marks: pl.DataFrame, moved: pl.DataFrame, lineage: list, rul
     changed = set(moved.select(key).rows())
     known = {tuple(row[:3]): set(row[3]) for row in marks.select(*key, "_marcas").iter_rows() if tuple(row[:3]) in changed}
     names = {n: {r["id"] for r in mine if derived_spec(n, r, "variaveis") or any(fnmatchcase(n, p) for p in r["variaveis"])} for n in moved["variable"].unique().to_list()}
-    carried = set(marks.select(key).rows())
-    told = {}
-    for frame in lineage:
-        for *cell, formula, route, warnings in frame.select(*key, "formula", "calculation_route", "calculation_warnings").iter_rows():
-            if tuple(cell) in changed and tuple(cell) not in carried:
-                told.setdefault(tuple(cell), []).append((formula, route, warnings))
-    waiting = {cell: {(cell[0], *source) for source in cells_read(cell[1], cell[2], lines) or ()} & changed for cell, lines in told.items()}
-    reached = {}
-    while True:
-        new = {cell: found for cell, sources in waiting.items() if cell not in reached
-               and (found := {r for s in sources for r in known.get(s, ())} & names[cell[2]])}
-        if not new:
-            break
-        reached |= new
-        known |= new
+    reached = _reached(known, changed, lineage, set(marks.select(key).rows()), lambda name, found: found & names[name])
     if not reached:
         return marks
     return pl.concat([marks, pl.DataFrame([(*cell, sorted(found)) for cell, found in sorted(reached.items())], schema=marks.schema, orient="row")])
+
+
+def read_from(roots: set, changed: pl.DataFrame, lineage: list) -> set:
+    """``roots`` plus the ``changed`` cells that read one of them by their own formula, followed to the end (tuples of company_id, reference_date, variable)."""
+    cells = set(changed.select("company_id", "reference_date", "variable").rows())
+    return roots | set(_reached({r: {True} for r in roots}, cells, lineage, roots, lambda name, found: found))
 
 
 def rule_of(name: Optional[str], rules: list, field: str, marks=None) -> Optional[str]:

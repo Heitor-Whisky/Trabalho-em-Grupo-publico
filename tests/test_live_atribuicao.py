@@ -160,6 +160,15 @@ def test_o_documento_novo_a_versao_1_e_o_que_saiu(rodadas):
     assert celulas["cash", "2020-09-30"]["tipo"] == "so_nova" and celulas["assets", "2020-06-30"]["tipo"] == "valor_para_NA"
 
 
+def test_a_versao_1_que_o_calculo_pesa_explica_a_celula_sem_outra_causa(rodadas):
+    pesa = lambda chave: json.dumps({"accounting_basis": {"revisions": [{"old_document": chave}]}})
+    antes = [_celula(v, "1") for v in ("ebit_quarter", "cfo_quarter", "assets")] + [_celula("ebit_margin", "3", formula="ratio(ebit_quarter,revenue_quarter)")]
+    depois = [_celula("ebit_quarter", None, calculation_json=pesa(V1)), _celula("cfo_quarter", None, calculation_json=pesa(V1 + "7")),
+              _celula("assets", None, calculation_json=pesa(V1), reasons=[aq.SUPERSEDED]), _celula("ebit_margin", None, formula="ratio(ebit_quarter,revenue_quarter)")]
+    _, celulas = rodadas(antes, depois, docs_depois=(V1, V2))
+    assert {v: c["causa"] for (v, _), c in celulas.items()} == {"ebit_quarter": at.VERSAO1, "ebit_margin": at.VERSAO1, "cfo_quarter": None, "assets": "versao_substituida_20261209"}
+
+
 def test_o_motivo_que_so_ficou_na_integracao_conta(rodadas):
     integracao = [_celula("net_income_owners_ttm", None, reasons=["dre_routes_without_common_route"])]
     _, celulas = rodadas([_celula("net_income_owners_ttm", "-613")], [_celula("net_income_owners_ttm", "-611")], integracao=integracao)

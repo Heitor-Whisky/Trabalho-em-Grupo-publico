@@ -236,13 +236,17 @@ def withdrawn_versions(run: update.Run) -> list:
 
 
 def first_versions(run: update.Run, previous_documents: Path) -> list:
-    """The document_key of the first versions of the RAD the run reads (preparo.json of ``preparar --versao1``: ``por_versao``) and the previous release did not have, or []."""
+    """The document_key of the first versions of the RAD the run added (preparo.json of ``preparar --versao1``: ``por_versao``) and the previous release did not have, or []. One that
+    entered only the restated list counts too (34 of the 59 of the run of 13/12/2026): the engine weighs every version it knows, in both views. In that list, a version the
+    preparation left out with a cause was already in the earlier run, or did not enter."""
     path = run.work / "preparo.json"
-    listed = set((json.loads(path.read_text("utf8")) if path.exists() else {}).get("por_versao") or {})
+    listed = (json.loads(path.read_text("utf8")) if path.exists() else {}).get("por_versao") or {}
     if not listed:
         return []
+    number = lambda k: k.rsplit("|", 1)[-1]
     keys = lambda source: set(pl.read_parquet(source, columns=["document_key"])["document_key"].to_list())
-    return sorted(k for k in keys(pit_documents(run)) - keys(previous_documents) if k.rsplit("|", 1)[-1] in listed)
+    added = {k for k in keys(pit_documents(run)) if number(k) in listed} | {k for k in keys(restated_documents(run)) if not listed.get(number(k), {"causa": True}).get("causa")}
+    return sorted(added - keys(previous_documents))
 
 
 def expected_new_keys(run_keys: pl.DataFrame, previous_keys: pl.DataFrame, changed: list) -> pl.DataFrame:
@@ -360,8 +364,8 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
     cutoff = restated_cutoff(run)
     if cutoff < previous["corte_reapresentado"]:
         raise PublishError(f"o corte do reapresentado voltou: {previous['corte_reapresentado']} no release anterior, {cutoff} na rodada")
-    restated_documents = pl.read_parquet(json.loads(run.config("run_restated").read_text("utf8"))["documents"], columns=["company_id", "document_id", "filing_date"])
-    by_cutoff = seen_by_the_cutoff(restated_documents, previous["corte_reapresentado"], cutoff, changed)
+    restated_rows = pl.read_parquet(restated_documents(run), columns=["company_id", "document_id", "filing_date"])
+    by_cutoff = seen_by_the_cutoff(restated_rows, previous["corte_reapresentado"], cutoff, changed)
     gap_config = json.loads(run.config("lacunas_pit_final").read_text("utf8")) | {"baseline": str(previous["lacunas"])}
     (work / "lacunas.json").write_text(json.dumps(gap_config, ensure_ascii=False, indent=1), encoding="utf8")
     subprocess.run([sys.executable, "-m", "marketdata", "audit-gaps", str(work / "lacunas.json"), str(work / "lacunas")], check=True, cwd=root, stdout=subprocess.DEVNULL)
@@ -400,7 +404,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
         raise PublishError(f"companhia vista só pelo corte do reapresentado mudou fora dele: {stray.head(5).rows()}")
     rule_receipt = rule_check(rules, changes, work / "lacunas", changed, by_cutoff, universe=work / "universo_release.parquet", rewrites=gate.get("reescritas_por_regra", {}),
                               sources=work / "fontes_mudadas.parquet") if rules else None
-    restated_list = Path(json.loads(run.config("run_restated").read_text("utf8"))["documents"])
+    restated_list = Path(restated_documents(run))
     # a replaced version a proof cites (absent from the point-in-time list, which keeps the surviving version only) comes from the restated list, and its filing date counts
     replaced = _slim_lineage(run.work / "pit/reintegrado/analytical_long.parquet", staging / "linhagem_pit.parquet", Path(pit_documents(run)), fallback=restated_list)
     _slim_lineage(run.work / "restated/reintegrado/analytical_long.parquet", staging / "linhagem_reapresentado.parquet", restated_list)
@@ -516,6 +520,10 @@ def decisions_receipt(root: Path, decisions: pl.DataFrame) -> Optional[dict]:
 
 def pit_documents(run: update.Run) -> str:
     return json.loads(run.config("run_pit").read_text("utf8"))["documents"]
+
+
+def restated_documents(run: update.Run) -> str:
+    return json.loads(run.config("run_restated").read_text("utf8"))["documents"]
 
 
 def _write_release_file(folder: Path, receipt: dict, absolute: bool) -> None:
