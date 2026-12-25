@@ -87,6 +87,19 @@
    "source_location": "A DMPL consolidada do próprio documento (5.05.01, 01/01 a 31/03/2021) põe o prejuízo de R$ 240 mil inteiro nos controladores, com zero nos minoritários; o lucro da demonstração individual é o mesmo, e o balanço não tem minoritários (2.03.09 zero). A DRE traz o prejuízo em 3.11.02 e zero em 3.11.01. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava por mil o que a DRE trazia trocado."
   },
   {
+   "company_id": "BR_CVM_023426",
+   "document_id": "130096",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-130096-",
+   "de": "2023-08-10",
+   "para": "2023-08-10",
+   "valores": {
+    "c0aba563b7fc6feb81ed402eff48c1e16a5f3dd80ca3593d881b3b65c7814718": "-170364000"
+   },
+   "reason": "owners_profit_proven_by_other_document",
+   "source_location": "Lucro dos controladores do 1S22: a DRE consolidada traz −192.407 em 3.11.01, com o lucro total e o individual em −170.364 (R$ mil). O ITR 09/2022 (121833, entregue em 11/11/2022) publica os nove meses e o 3T22, cuja diferença dá o semestre com o mesmo total e o mesmo individual, e dá aos controladores o lucro individual. A DMPL do próprio documento também. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava por mil o valor errado."
+  },
+  {
    "company_id": "BR_CVM_003549",
    "document_id": "98645",
    "filing_version": 1,

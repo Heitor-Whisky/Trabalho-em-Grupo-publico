@@ -70,6 +70,7 @@ A versão 1 do RAD (`versionado/live/versao1.json`) não tem arquivo: os documen
 ## Divisão do lucro (25/12/2026)
 
 - `divisao_do_lucro_20261225.json`: a divisão do lucro entre controladores e minoritários pela mutação do patrimônio do mesmo documento (cartão de 25/12/2026, "Usar a mutação do patrimônio"), com a prova em [divisao_do_lucro](../../audits/divisao_do_lucro_20261225/LEIA_ME.md). As marcas `V12-SCALE-` são as da Schlosser, em que o valor entra pela regra de escala do catálogo.
+- `divisao_do_lucro_complemento_20261225.json`: o complemento, em todas as versões (cartão de 25/12/2026, "Usar, com a confirmação exata"), com a prova em [divisao_do_lucro_complemento](../../audits/divisao_do_lucro_complemento_20261225/LEIA_ME.md).
 
 ## Dívida líquida sobre EBITDA nas regras de dívida e caixa (25/12/2026)
 

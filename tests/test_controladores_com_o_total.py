@@ -54,8 +54,9 @@ def test_a_divisao_passa_pelos_controles_do_motor_e_o_total_nao_muda(catalogo, n
             assert linha["quality_status"] == "documentary_restriction"
         else:
             assert linha["quality_status"] == "available" and Decimal(str(linha["analytic_value"])) == Decimal(r["corrected_value"]), r["source_location"]
+    em_branco = {r["match"].get("canonical_id") for r in catalogo if r["rule_id"].startswith("BLANK_QUARTER_")}  # o 2T15 da Cobrasma (59161), que sai dos acumulados
     for r in linhas:
-        if r["account_code"] == "3.11" and r["consolidated"]:
+        if r["account_code"] == "3.11" and r["consolidated"] and r["canonical_id"] not in em_branco:
             assert tratadas[r["canonical_id"]]["quality_status"] == "available" and tratadas[r["canonical_id"]]["analytic_value"] == r["analytic_value"]
 
 
