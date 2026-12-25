@@ -31,14 +31,14 @@ Corrigir só o lucro abriria uma divergência com o lucro antes dos impostos, e 
 | `parcela_na_descontinuada` | A diferença é uma parcela que entrou na 3.10 sem ser operação descontinuada: a parte dos não controladores ou a reversão dos juros sobre o capital próprio | Corrige a 3.10 e o lucro | 12 |
 | `soma_da_propria_demonstracao` | As operações continuadas (3.09) mais as descontinuadas (3.10) já dão o lucro provado | Corrige só o lucro | 1 |
 | `antes_dos_impostos` | O fluxo de caixa do documento traz o lucro antes dos impostos certo | Corrige 3.07, 3.09 e 3.11 | 12 |
-| `conta_sem_prova` | O documento prova o lucro, mas não diz qual conta acima dele está errada | Corrige o lucro. 3.07, 3.08, 3.09 e 3.10 ficam vazias, com causa. A 3.07 fica quando o fluxo de caixa a confirma | 61 |
+| `conta_sem_prova` | O documento prova o lucro, mas não diz qual conta acima dele está errada | Corrige o lucro. 3.07, 3.08, 3.09 e 3.10 ficam vazias, com causa. A 3.07 fica quando o fluxo de caixa a confirma | 53 |
 | `lucro_de_outro_periodo` | Os outros quadros repetem um valor, mas ele é o lucro de outra janela da companhia (`repeticoes.csv`) | Nenhum dos dois números vale: da 3.07 ao lucro, tudo fica vazio, com causa | 2 |
 
 Quatro regras completam:
 
 - **A divisão entre os sócios** que não soma o lucro certo é trocada pela da mutação do patrimônio, que tem uma coluna para cada parte. Sem ela, fica vazia (o comparativo do ITR 06/2026 da Vivara e a versão 1 de três ITR, da Equatorial e da Contax).
 - **O EBIT e as contas acima dele** só são corrigidos quando outro documento mostra a linha. Se ele é posterior, a correção vale desde a entrega dele, como manda a regra da data da prova. São sete casos: Sansuy 2022, Ferrovia Centro-Atlântica 2024, BR Malls 09/2023 e 2023, Log-In 03/2022, Serena 2021 e Cury 03/2023.
-- **O EBIT que nenhum documento confirma** fica como publicado, por decisão do pesquisador (cartão respondido em 25/12/2026, 00:08 UTC: "Manter o publicado"). São 52 janelas de 35 companhias, com `sem_prova` na coluna `ebit`. Nas demais, a coluna traz o documento que o confirma. Quem usar o EBIT dessas janelas deve saber que ele pode carregar o mesmo erro do lucro: onde dá para conferir, o publicado estava errado em 15 de 24 casos.
+- **O EBIT que nenhum documento confirma** fica como publicado, por decisão do pesquisador (cartão respondido em 25/12/2026, 00:08 UTC: "Manter o publicado"). São 44 janelas de 28 companhias, com `sem_prova` na coluna `ebit`. Nas demais, a coluna traz o documento que o confirma. Quem usar o EBIT dessas janelas deve saber que ele pode carregar o mesmo erro do lucro: onde dá para conferir, o publicado estava errado em 15 de 24 casos.
 - **Diferença menor que 1% do lucro**, sem prova de qual conta errou, fica como publicada. Corrigir trocaria um erro pequeno por quatro contas vazias. A Rossi 09/2023 e a Dasa 2024 estão nesse grupo e têm um documento posterior com o lucro certo.
 
 O valor publicado continua guardado. A correção do lucro, da receita e do caixa vale desde a entrega do documento.
@@ -77,18 +77,19 @@ Refazendo os doze meses com a conta que reproduz o valor da base, mudam 61 das 1
 
 ## O que fica de fora
 
-São 18 janelas, com o motivo em `casos_lucro.csv` (coluna `motivo_fora`):
+São 26 janelas, com o motivo em `casos_lucro.csv` (coluna `motivo_fora`):
 
 - **10 com diferença menor que 1% do lucro** e sem a conta provada.
 - **3 com a demonstração do resultado toda zerada.** É outro defeito, o do quadro sem apresentação. A Fica 09/2026 (162709) é a única do próprio período.
 - **2 da PRIO Forte, 03/2024 (142299 e 147791).** Dois quadros trazem 263.751, e o documento seguinte publica 274.144. Falta ler no RAD.
 - **2 da Sergen (50959 e 50961)**, em que o catálogo da v17 já tem regra de escala na mesma linha. Duas regras na mesma linha viram conflito.
 - **1 da Automob (141876)**, que já está vazia: as tabelas trazem dois valores para a conta.
+- **8 em que a coluna inteira é de outro período**, corrigidas em [outra pasta](../colunas_de_outro_periodo_20261224/LEIA_ME.md).
 
 Outros limites:
 
 - **Versões substituídas.** Os dados abertos só trazem a última versão, e a v17 lê também a anterior em 13 dos documentos. Elas foram lidas à parte: sete têm o mesmo erro no lucro, e uma, na receita, e entram aqui. Ficam como publicadas a DFP 2022 v1 da Valid (123969, no próprio ano), a DFP 2011 v1 da Sondotécnica (15872) e a DFP 2010 v1 da Dexxos (6245), em que só um quadro traz o lucro certo. A correção delas começa na versão 2.
-- **Coluna inteira de outro período.** Em Afluente 09/2014, CEG 09/2024, Auren 03/2021, Tecblu 09/2016 e Smiles 06/2020, a coluna errada alcança também a receita e o EBIT. O documento só prova o lucro. As outras contas ficam como publicadas.
+- **Coluna inteira de outro período.** Em oito janelas (Afluente 09/2014, CEG 09/2024, Auren 03/2021, Tecblu 09/2016, Smiles 06/2020, Vivara 06/2025 e Correa Ribeiro 09/2015, em dois documentos), a coluna errada alcança também a receita e o EBIT. Elas são corrigidas inteiras em [colunas de outro período](../colunas_de_outro_periodo_20261224/LEIA_ME.md).
 - **O trimestre isolado** não tem fluxo de caixa nem valor adicionado, e quase nunca dois quadros que provem o lucro. A busca só olhou o acumulado.
 - **Kepler Weber, comparativo de 9M25 no ITR 09/2026 (162281).** O sinal trocado o recusou por R$ 214 mil de diferença no fluxo de caixa. Aqui ele entra, porque a mutação do patrimônio e o valor adicionado trazem o mesmo lucro do documento original (91.518).
 - **Erro repetido em todos os quadros** não aparece nesta busca.

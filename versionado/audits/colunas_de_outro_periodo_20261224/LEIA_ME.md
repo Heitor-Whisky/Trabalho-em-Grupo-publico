@@ -35,4 +35,4 @@ O comando sai com erro quando uma coluna desmentida ainda não foi lida.
 
 Entram ainda as colunas que a revisão do PR 221 nomeou: Correa Ribeiro 09/2015 é a soma do semestre com o terceiro trimestre; na Sergen 09/2012 nenhum documento prova o resto da coluna, e só o lucro fica. Em Docas de Imbituba 03/2010 e no semestre de 2012 da Sergen o lucro também fica vazio: os outros quadros trazem o de outro período.
 
-`python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py --gravar` escreve as regras `WRONG_PERIOD_`: 800 em 30 documentos.
+`python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py --gravar` escreve as regras `WRONG_PERIOD_`: 790 em 30 documentos. As linhas que `erros_de_conta_20261224` já trata em Docas e na Sergen ficam com a regra de lá.

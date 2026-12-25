@@ -89,8 +89,11 @@ def corrigir(caso, linhas, fontes):
 
 def regras():
     linhas, fontes, saida = ler("linhas.csv"), ler("fontes.csv"), []
+    desmentidas = {r["match"]["canonical_id"] for r in json.loads(REGRAS.read_text(encoding="utf8"))["rules"] if r["rule_id"].startswith("STATEMENT_PROOF_")}
     for caso in ler("colunas.csv"):
         for r, acao, valor, texto, data in corrigir(caso, linhas, fontes):
+            if not caso["parcelas"] and r["canonical_id"] in desmentidas:  # erros_de_conta_20261224 já trata esta linha; aqui só o resto da coluna
+                continue
             regra = {"rule_id": f"{PREFIXO}{r['document_id']}_{r['canonical_id'][:18]}",
                      "match": {k: r[k] or None for k in SELETORES} | {"filing_version": int(r["filing_version"]), "consolidated": r["consolidated"] == "True"}, "action": acao}
             if acao == "correct":
