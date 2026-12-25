@@ -80,13 +80,13 @@
  },
  "f1_ff3": {
   "config": "config/ff3/v2_25_pacote.json",
-  "saida": "C:/motor_execucoes/ff3_pacote_v2_25",
-  "controle_depois": "python -m marketdata.ff3.eventos_fora_do_razao C:/motor_execucoes/ff3_pacote_v2_25/camada_dados/dados C:/motor_execucoes/ff3_pacote_v2_25/dados versionado/insumos/ff3/eventos_fora_do_razao_lidos_2_25.csv C:/motor_execucoes/ff3_pacote_v2_25/conferencia/eventos_sem_leitura.csv (saída 1 impede a rodada de valer: cada evento que sobra é lido e entra em eventos_data_ex ou na lista de lidos)",
+  "saida": "C:/motor_execucoes/ff3_pacote_v2_25_final4",
+  "controle_depois": "python -m marketdata.ff3.eventos_fora_do_razao C:/motor_execucoes/ff3_pacote_v2_25_final4/camada_dados/dados C:/motor_execucoes/ff3_pacote_v2_25_final4/dados versionado/insumos/ff3/eventos_fora_do_razao_lidos_2_25.csv C:/motor_execucoes/ff3_pacote_v2_25_final4/conferencia/eventos_sem_leitura.csv (saída 1 impede a rodada de valer: cada evento que sobra é lido e entra em eventos_data_ex ou na lista de lidos)",
   "regras_que_tem_de_estar_ligadas": ["QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_DUAS_PASSADAS", "B2_REFERENCIA_ANTES_DA_APROVACAO", "B2_VIZINHO_CONCORDANTE", "VERSOES_RAD",
                                       "ZERO_E_PASSO", "REINICIO_COM_TESTES", "FRE_TODA_HISTORIA", "PORTAO_FRE_CONFIRMADO", "ANCORA_NA_DATA_EX", "CAPITAL_EM_REAIS_IGNORADO",
                                       "ITR_CONTRA_FRE_ZERO", "EMPATE_ITR_ANTES_DO_FRE"],
   "regras_que_entram_com_os_prs": {"TESOURARIA_POSICAO_MAIS_RECENTE": 114, "FRE_DESMENTIDO_PELO_SEGUINTE": 117, "QUADRO_ANTES_DO_FLUXO": 117, "FRE_SO_O_AUMENTO": 119, "FRE_SO_O_AUMENTO_PELO_17_1": 137, "FLUXO_TOTAL_APOS_O_EVENTO": 137, "CONVERSAO_DESMENTIDA_PELO_BALANCO": 137, "TESOURARIA_BASE_DAS_EMITIDAS": 124, "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": 125, "ANTECIPADO_PELA_QUANTIDADE": 127, "D35_QUADRO_DEPOIS_DA_APROVACAO": 128, "C6_17_3_DO_RAD": 128, "DISTRIBUICAO_NO_RAD": 128, "VIZINHO_COM_QUADRO_DESATUALIZADO": 128, "VERSOES_ENET_COM_17_3_DA_ULTIMA": 130, "TESOURARIA_ESCALA_PELOS_VIZINHOS": 129, "TESOURARIA_NEGATIVA_PELO_MODULO": 129, "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR": 129, "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA": 129, "DISTRIBUICAO_SEM_FLUXO_NO_MEIO": 131, "TESOURARIA_VIZINHA_DISTANTE_IGUAL": 132, "TESOURARIA_ITEM_15_1_CONFIRMA": 132, "MOVIMENTO_SEM_DOCUMENTO_NA": 133, "EMITIDAS_DO_MESMO_DOCUMENTO": 135, "TESOURARIA_DA_SERIE_DAS_EMITIDAS": 134, "TESOURARIA_SEM_O_CANCELADO": 136, "EVENTO_DE_CLASSE_UMA_VEZ": 138, "SUCESSAO_SEM_A_UNIT": 142, "PRECO_COM_EVENTO_DA_CLASSE_PN": 143, "CONVERSAO_PARCIAL_DESFEITA": 144, "ANCORA_COM_QUADRO_ANTERIOR": 145, "QUANTIDADE_DESMENTIDA_DEPOIS": 145, "REAPRESENTACAO_ANTIGA_NAO_CONDENA": 147, "CLASSES_DAS_VERSOES_DO_RAD": 150, "CLASSES_DO_CAPITAL_EMITIDO": 150, "COMPANHIA_PELO_INDICE": 152, "BALANCO_LIQUIDO_DA_TESOURARIA": 152, "D42_UM_SO_ATE_O_QUADRO": 200},
-  "tabela": "C:/motor_execucoes/ff3_pacote_v2_25/dados/capitalizacao_documental.parquet, a linha-base da F2"
+  "tabela": "C:/motor_execucoes/ff3_pacote_v2_25_final4/dados/capitalizacao_documental.parquet, a linha-base da F2"
  },
  "f2_capitalizacao": {
   "regras": "versionado/live/capitalizacao",

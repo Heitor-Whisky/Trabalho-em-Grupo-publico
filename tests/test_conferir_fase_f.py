@@ -171,3 +171,22 @@ def test_o_plano_b_com_o_mercado_estendido_ligado_fica_pendente():
     cadeia = ler("config/cadeia_base/rodada6_base.json")
     item = mod.mercado_parado(ler("config/fase_f/series_canonicas.json"), cadeia, ler(cadeia["retornos_novos"]["declaracao"]))
     assert item["estado"] == mod.PENDENTE and not item["testes"]["a_cadeia_nao_estende_o_mercado"]
+
+
+def test_o_cadastro_vazio_deixa_a_conferencia_pendente(monkeypatch):
+    from marketdata.live import ingest
+
+    mod = _modulo()
+    assert mod.cadastro(no_pc=False)["estado"] == mod.FORA
+
+    def sem_arquivo(root, targets):
+        raise ValueError("Identificadores_CVM linha 2: companhia não resolvida")
+
+    monkeypatch.setattr(ingest, "load_reference", sem_arquivo)
+    item = mod.cadastro(no_pc=True)
+    assert item["estado"] == mod.PENDENTE and "não resolvida" in item["causa"]
+    monkeypatch.setattr(ingest, "load_reference", lambda root, targets: {"Empresas": [{"internal_company_id": c, "selected": True} for c in targets]})
+    assert mod.cadastro(no_pc=True)["estado"] == mod.OK
+    monkeypatch.setattr(ingest, "load_reference", lambda root, targets: {"Empresas": [{"internal_company_id": c, "selected": True} for c in sorted(targets)[1:]]})
+    item = mod.cadastro(no_pc=True)
+    assert item["estado"] == mod.PENDENTE and len(item["sem_cadastro"]) == 1
