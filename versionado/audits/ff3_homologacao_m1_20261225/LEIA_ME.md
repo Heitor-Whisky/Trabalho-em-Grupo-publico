@@ -59,7 +59,7 @@ Simulação das 17 primeiras linhas com as funções do e04 (escolha do document
 
 O critério é o mesmo para todas as companhias, na ordem:
 
-1. Se o documento escreve o primeiro pregão das ações novas ou a liquidação, a ação conta desde esse dia.
+1. Se o documento escreve o primeiro pregão das ações novas, a ação conta desde esse dia; se só escreve a liquidação, desde ela. Na 025640 o pregão é 30/09/2021 e a liquidação, 01/10/2021: vale o pregão.
 2. Se existe uma ata que homologa, conta desde a entrega dela. Um aviso anterior de que o aumento terminou não antecipa a data, porque a própria companhia ainda trata o capital como o de antes.
 3. Se a assembleia ou o conselho registra a subscrição integral no próprio ato, e não há homologação à parte, conta desde a entrega dessa ata.
 4. Quando a ata chega à CVM depois, mas o FRE entregue no mês já traz o total como integralizado e nenhum ato o contradiz, vale o FRE.
@@ -75,7 +75,7 @@ O resultado de cada caso está em `esperam_o_rad.csv`. Os cinco corrigidos:
 Pontos de julgamento nos que ficaram certos:
 
 - **021237, 07/2012:** o aviso de 23/07/2012 diz que tudo foi subscrito e pago, mas anuncia uma reunião para homologar. Pelo item 2, conta desde 13/08/2012, quando a ata foi entregue.
-- **003190, 12/2025 e formação de 2025:** a preferência dos demais acionistas ia até 21/01/2026, mas a controladora já tinha subscrito em bens e créditos, e quem exercesse a preferência pagaria a ela. O balanço de 31/12/2025 registra o aumento de R$ 2.344.350 mil no capital.
+- **003190, 12/2025 e formação de 2025:** a preferência dos demais acionistas ia até 21/01/2026, e a ata de 19/12/2025 só aprova o aumento, com a controladora comprometida a pagar em bens e créditos. A linha se apoia no item 4: o FRE de 27/12/2025 traz o total como integralizado. O balanço de 31/12/2025 registra o aumento de R$ 2.344.350 mil no capital.
 - **020010, 01/2013:** mesmo desenho, com créditos do BNDESPAR. A ata da reunião (IPE 363921) não estava entre os 34 e não foi lida; o que sustenta a linha são o FRE de 25/01/2013 e o aviso de 21/02/2013.
 - **016101, 05/2021:** o aviso só chegou em 12/07/2021, mas a homologação é de 24/05/2021 e o FRE de 31/05/2021 já a traz.
 
