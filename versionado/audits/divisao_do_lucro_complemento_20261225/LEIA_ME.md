@@ -65,6 +65,14 @@ Schlosser (003549), Cobrasma (004448), IGB (006815), CCX (020184), CEG (016616) 
 - **O comparativo com outro total.** 020990, 003204 e 023574 reapresentaram o trimestre: a divisão publicada antes não serve para o total novo.
 - **024392, 03 e 09/2023.** Não é erro da divisão. O 1T23 saiu com −342.578 no ITR de 15/05/2023 e com −238.541 na reapresentação de 21/05/2024 (R$ mil), e o ano de 2022 também foi reapresentado.
 
+## O motor, lido
+
+- **União das correções sem as 271 regras mais recentes do outro documento** (166 companhias): nos controladores, 888 células erradas e 1.616 vazias passam a certas, pelo lucro individual.
+- **As 271 regras restantes** (81 companhias): nenhuma célula se perde, e só mudam o trimestre e os doze meses dos controladores. São 376 células preenchidas e 51 que trocam de valor. Das 427, 396 batem com o lucro individual. As outras 31 foram refeitas à mão com as janelas dos documentos: em 28 não havia como somar o individual, ou ele difere do consolidado em outra janela (020516, 024228, 025496, 025780, 026000, 026441, 027650), e o número sai certo. A 020605 (03/2023) muda R$ 1 mil.
+- **021342, 09/2025 e 03/2026, reapresentada:** −1.469.888 passa a −1.465.387, e −1.149.889 a −1.145.388 (R$ mil). O 1S25 foi reapresentado em 08/2026, e o 3T25 e os nove meses desta entrada ainda são os do ITR 153031. Com o 3T25 dividido, os doze meses passam a somar os quatro trimestres, em vez de usar o acumulado; os dois números misturam versões, e a diferença é de 0,4%. A reapresentação do 3T25 (162513, 13/11/2026) entra com a safra nova, e o número certo passa a −1.510.217.
+
+**Células que pioravam com a primeira entrega sozinha (B15).** `leitura_b15.csv` traz as 130, de 25 companhias, com as 83 da [lista da primeira entrega](../divisao_do_lucro_20261225/motor_a_conferir.csv): 77 estão certas, 52 diferem da referência pelo individual, com o motivo de cada uma, e uma segue vazia, como antes (003174).
+
 ## Conferir
 
 ```
