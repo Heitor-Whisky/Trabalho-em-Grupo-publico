@@ -17,27 +17,28 @@ O pesquisador escolheu em 24/12/2026, 23:24 UTC (cartão "Corrigir o lucro que a
 | Situação | Janelas | Documentos | Companhias | O que acontece |
 | --- | ---: | ---: | ---: | --- |
 | 2.03.09 zerada em todas as datas do balanço, 3.11.02 igual ao total e lucro individual igual ao total (folga de R$ 2 mil) | 285 | 97 | 22 | O total passa a 3.11.01, e 3.11.02 vira zero (`OWNERS_IN_NCI_LINE_`) |
-| 3.11.02 igual ao total, sem uma das outras provas, e lucro individual diferente de zero | 60 | 30 | 17 | As duas linhas ficam vazias, com causa (`OWNERS_ZERO_CONTRADICTED_`) |
-| Lucro individual zero (Tereos, 03/2013) | 1 | 1 | 1 | Fica para o B14: o zero individual é campo em branco, não prova. A DFP 03/2014 traz, na mesma janela, lucro individual e dos controladores de R$ 4 milhões |
+| 3.11.02 igual ao total, sem uma das outras provas, e lucro individual diferente de zero | 54 | 27 | 15 | As duas linhas ficam vazias, com causa (`OWNERS_ZERO_CONTRADICTED_`) |
+| Lucro individual zero (Tereos, 03/2013) | 1 | 1 | 1 | Nada: a DMPL e a DVA do documento também dão zero aos controladores. A DFP 03/2014 reapresentou o número |
+| Prova da DMPL do mesmo documento (`pela_mutacao.csv`) | 6 | 5 | 3 | Corrigidas em [divisao_do_lucro](../divisao_do_lucro_20261225/LEIA_ME.md) |
 | 3.11.02 diferente do total (BrasilAgro 03/2022, nas duas versões, e Eucatex 03/2024) | 3 | 3 | 2 | Nada: os controles já deixam a divisão vazia |
 | Linha com regra do catálogo da v17 (Cemig 09/2021 e Schlosser, três ITR de 2021 e 2022) | 8 | 4 | 2 | Nada: ver abaixo |
 
 O cartão falava em 68 documentos de 17 companhias, contados nos dados abertos, que só guardam a última versão. As tabelas da v17 têm também as versões substituídas e os documentos com o registro antigo da companhia. O critério é o mesmo.
 
-**Por que 60 janelas ficam vazias.** O lucro da demonstração individual é o dos controladores, porque ela traz as subsidiárias por equivalência. Se ele não é zero, o zero publicado em 3.11.01 está errado. Mas com minoritários no balanço (Eucatex, GPS, Panatlântica, João Fortes), ou com lucro individual diferente do total (Imbituba, Americanas), o documento não prova quanto é de cada um. Vale a regra do projeto: valor sem prova fica vazio, com causa.
+**Por que 54 janelas ficam vazias.** O lucro da demonstração individual é o dos controladores, porque ela traz as subsidiárias por equivalência. Se ele não é zero, o zero publicado em 3.11.01 está errado. Mas com minoritários no balanço (Eucatex, GPS, Panatlântica, João Fortes), ou com lucro individual diferente do total (Imbituba, Americanas), o documento não prova quanto é de cada um. Vale a regra do projeto: valor sem prova fica vazio, com causa.
 
 O valor publicado continua guardado. A regra vale desde a entrega do documento. O lucro total não muda, e a base não traz o lucro dos controladores.
 
 ## O que fica de fora
 
-- **Schlosser (104648, 107954 e 115264; prejuízo de R$ 933 mil no maior caso).** O catálogo da v17 multiplica por mil todas as contas desses documentos, e a segunda regra na mesma linha seria conflito, que para o preparo. O zero dos controladores continua errado neles, até o B14.
+- **Schlosser (104648, 107954 e 115264; prejuízo de R$ 933 mil no maior caso).** O catálogo da v17 multiplica por mil todas as contas desses documentos, e a segunda regra na mesma linha seria conflito, que para o preparo. A correção está em [divisao_do_lucro](../divisao_do_lucro_20261225/LEIA_ME.md).
 - **Cemig 09/2021 (109865).** O catálogo já corrige o lucro e a parte dos controladores nas quatro janelas, pelo anexo do documento.
 - **As duas linhas zeradas com lucro no total.** A política `owners_total_without_nci` já trata: vale o total quando 2.03.09 é zero na data final da janela, e a célula fica vazia sem o balanço da data.
 
-- **DRE que divide o lucro de outro jeito que a mutação do patrimônio (bloqueio B14).** A mutação do patrimônio (DMPL) do mesmo documento também divide o lucro entre controladores e minoritários. Comparada com a DRE, ela mostra companhias que dividiram o próprio lucro entre os acionistas delas (a CTEEP, na DFP 2010, dá R$ 305 milhões aos controladores, e o lucro é de R$ 812 milhões) e linhas trocadas (Hapvida 09/2017). São até 639 janelas de 86 companhias nos dados abertos, já com as desta pasta. A Inepar e a Lix da Cunha têm minoritários na DMPL, com o balanço zerado: a divisão publicada está certa.
+- **DRE que divide o lucro de outro jeito que a mutação do patrimônio.** Corrigida em [divisao_do_lucro](../divisao_do_lucro_20261225/LEIA_ME.md), que também conferiu pela DMPL as janelas daqui.
 - **Equatorial 2010 (5913, 6178, 21893 e 21904).** A parte dos controladores, R$ 188,9 milhões, está certa. O total publicado também é só ela: a DMPL dá R$ 286,1 milhões, com R$ 97,2 milhões de minoritários. O total e os minoritários se corrigem no B14.
 
-**Conferido pela DMPL dos dados abertos (revisão independente):** das 285 janelas corrigidas, 171 não têm minoritários no lucro da DMPL, as 4 da Equatorial têm, e 110 não trazem a linha. Essas 110 se conferem pela DMPL das tabelas da v17, no B14.
+**Conferido pela DMPL dos dados abertos (revisão independente):** das 285 janelas corrigidas, 171 não têm minoritários no lucro da DMPL, as 4 da Equatorial têm, e 110 não trazem a linha. A conferência pelas tabelas da v17 está em [divisao_do_lucro](../divisao_do_lucro_20261225/LEIA_ME.md).
 
 ## Efeito no motor
 
@@ -65,4 +66,4 @@ Fora das companhias da soma das partes, só muda o lucro dos controladores: o do
 python versionado/audits/lucro_dos_controladores_20261224/gerar_regras.py
 ```
 
-Sem `--gravar`, só confere que as regras do arquivo são as que saem das linhas. `tests/test_lucro_dos_controladores.py` faz o mesmo e testa o critério. Em 24/12/2026 os controles do motor (`AccountingControls`) rodaram sobre as linhas dos 146 documentos em que o erro aparece ou foi procurado, com e sem as regras: mudam as 690 linhas das regras e nenhuma outra. As linhas vêm das tabelas liberadas da v17.
+Sem `--gravar`, só confere que as regras do arquivo são as que saem das linhas. `tests/test_lucro_dos_controladores.py` faz o mesmo e testa o critério. Em 24/12/2026 os controles do motor (`AccountingControls`) rodaram sobre as linhas dos 146 documentos em que o erro aparece ou foi procurado, com e sem as regras: mudaram as 690 linhas das regras de então e nenhuma outra. As linhas vêm das tabelas liberadas da v17.

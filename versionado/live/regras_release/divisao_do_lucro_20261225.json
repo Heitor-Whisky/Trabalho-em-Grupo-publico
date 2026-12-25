@@ -1,0 +1,38 @@
+{
+ "id": "divisao_do_lucro_20261225",
+ "data": "2026-12-25",
+ "descricao": "Divisão do lucro entre controladores e minoritários pela mutação do patrimônio do mesmo documento (DMPL, 5.05.01), quando ela soma o lucro total e o lucro individual confirma. As regras curadas OWNERS_FROM_EQUITY_STATEMENT_ gravam a divisão certa; as OWNERS_SPLIT_CONTRADICTED_ deixam vazia, com causa, a divisão que o documento desmente sem dar prova da certa (quase sempre o trimestre isolado). Na Schlosser (104648, 107954 e 115264) o valor entra nas regras de escala do catálogo, por datas_de_prova.json. O lucro total não muda. Os padrões são largos porque só cobrem a célula cuja linhagem traz a marca.",
+ "decisao": "pesquisador, cartão de 25/12/2026 00:08 UTC: \"Usar a mutação do patrimônio\"",
+ "documentos": [
+  "versionado/live/regras_curadas.json",
+  "versionado/live/datas_de_prova.json"
+ ],
+ "variaveis": [
+  "*"
+ ],
+ "colunas": [
+  "*"
+ ],
+ "marcas": [
+  "OWNERS_FROM_EQUITY_STATEMENT_",
+  "OWNERS_SPLIT_CONTRADICTED_",
+  "V12-SCALE-104648-",
+  "V12-SCALE-107954-",
+  "V12-SCALE-115264-"
+ ],
+ "derivadas": {},
+ "colunas_derivadas": {
+  "icpc09_agreement_ttm": {
+   "fontes": [
+    "net_income_owners_ttm",
+    "net_income_owners_icpc09_ttm"
+   ]
+  },
+  "icpc09_agreement_quarter": {
+   "fontes": [
+    "net_income_owners_quarter",
+    "net_income_owners_icpc09_quarter"
+   ]
+  }
+ }
+}
