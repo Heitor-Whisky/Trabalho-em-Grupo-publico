@@ -49,7 +49,7 @@ def test_o_b1_fecha_pela_prova_do_pc_e_nao_pela_existencia_de_regra_antiga(tmp_p
     assert mod.prova_b1()["ok"] is False
     saida = tmp_path / b1["prova"]
     saida.parent.mkdir(parents=True)
-    contagem = {"documentos_na_rodada": 61, "regras_na_rodada": 7121, "documentos_de_regra_fora_da_rodada": {"162684 v1": 31, "162721 v1": 16}}
+    contagem = {"documentos_na_rodada": 78, "regras_na_rodada": 7252, "documentos_de_regra_fora_da_rodada": {"162016 v1": 8, "162684 v1": 31, "162721 v1": 16}}
     saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia": 1}, "controles": {"regras_na_rodada": contagem}, "regras_nao_aplicadas": []}), encoding="utf8")
     assert mod.prova_b1()["ok"] is True
     saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia_pela_marca": 1}, "controles": {"regras_na_rodada": contagem}}), encoding="utf8")
@@ -148,3 +148,22 @@ def test_a_saida_e_1_com_item_pendente(monkeypatch, capsys):
     for estado, saida in ((mod.PENDENTE, 1), (mod.A_MAO, 0)):
         monkeypatch.setattr(mod, "conferir", lambda *a: {"resumo": {"x": estado}})
         assert mod.main([]) == saida
+
+
+def test_o_plano_b_so_tira_o_mercado_novo_e_passa_na_mesma_conferencia():
+    """Sem licença da B3 e do Yahoo a base para em 25/11/2026: a cadeia do plano B é a da rodada6 sem o mercado estendido, com nomes próprios."""
+    mod = _modulo()
+    cfg = mod.configuracao(ROOT / "config/fase_f/rodada6_ate_20261125.json")
+    assert mod.cadeia_base_opcoes(cfg)["estado"] == mod.OK and mod.mercado_da_rodada(cfg, no_pc=False)["estado"] == mod.OK
+    plena, parada = (json.loads((ROOT / f"config/cadeia_base/{n}.json").read_text("utf8")) for n in ("rodada6_base", "rodada6_base_ate_20261125"))
+    assert {k for k in {*plena, *parada} if plena.get(k) != parada.get(k)} == {"descricao", "recibos", "base_nova", "rotulos_da_trava", "mercado_estendido", "retornos_novos"}
+    assert {k for k in plena["retornos_novos"] if plena["retornos_novos"][k] != parada["retornos_novos"][k]} == {"series_b3"}
+    assert mod.configuracao() == json.loads((ROOT / "config/fase_f/rodada6.json").read_text("utf8"))
+
+
+def test_o_plano_b_com_o_mercado_estendido_ligado_fica_pendente():
+    mod = _modulo()
+    ler = lambda p: json.loads((ROOT / p).read_text("utf8"))
+    cadeia = ler("config/cadeia_base/rodada6_base.json")
+    item = mod.mercado_parado(ler("config/fase_f/series_canonicas.json"), cadeia, ler(cadeia["retornos_novos"]["declaracao"]))
+    assert item["estado"] == mod.PENDENTE and not item["testes"]["a_cadeia_nao_estende_o_mercado"]

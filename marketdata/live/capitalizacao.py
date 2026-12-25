@@ -2457,6 +2457,52 @@ def ler_cotacoes_unit(caminho, estruturais: dict) -> dict:
     return {(t, d): v for t, d, v in c.iter_rows()}
 
 
+CLASSE_SOMADA = "estrutural:classe_a_somar"
+CLASSE_SOMADA_E_LIQUIDEZ = CLASSE_SOMADA + "+liquidez_classe"
+
+
+def _com_a_classe_somada(tabela: pl.DataFrame, fix_e: pl.DataFrame, estruturais: dict) -> tuple:
+    """(tabela, chaves): a tabela como a regra da liquidez a tem de ver nas linhas mensais em que a estrutura somou uma classe (classe_a_somar), e as chaves
+    (company_id, ano_mes) dessas linhas. Pesquisador, 24/12/2026, cartão "Aplicar, pelo preço da líquida" (auditoria do programa, achado D2): a classe com
+    negócio em menos de MESES_MINIMOS dos meses anteriores vale pelo preço da mais líquida também quando a mais líquida entrou pela estrutura. Sem isto a
+    linha tem uma classe só, a liquidez não a mede, e a classe que quase não negocia vale pelo último negócio isolado (014664 em 2021-06: a ON a 112,01 e
+    a PN a 10,18). Na linha, a quantidade da classe somada passa a ser a da coluna da regra e me_documental, o valor depois da estrutura: é o que a soma
+    de ações vezes preço tem de fechar. Só a medida da liquidez lê esta tabela."""
+    classe = {e["company_id"]: (e["regra"]["coluna_preco"].removeprefix("p_"), e["regra"]["coluna_quantidade"])
+              for e in estruturais["regras"] if e.get("regra", {}).get("tipo") == "classe_a_somar"}
+    linhas = fix_e.filter((pl.col("finalidade") == "mensal") & (pl.col("@correcao") == CLASSE_SOMADA) & pl.col("@depois").is_not_null())
+    if not linhas.height:
+        return tabela, set()
+    out = tabela.join(linhas.select(*KEY, "@depois"), on=KEY, how="left")
+    hit = pl.col("@depois").is_not_null()
+    for k in sorted({k for k, _q in classe.values()}):
+        de = [cid for cid, (kk, _q) in classe.items() if kk == k]
+        desta = hit & pl.col("company_id").is_in(de)
+        quantidade = pl.coalesce([pl.when(pl.col("company_id") == cid).then(pl.col(classe[cid][1]).cast(pl.Float64)) for cid in de])
+        out = out.with_columns(pl.when(desta).then(quantidade).otherwise(pl.col("q_" + k)).cast(tabela.schema["q_" + k]).alias("q_" + k))
+        if "me_" + k in out.columns:
+            out = out.with_columns(pl.when(desta).then(quantidade * pl.col("p_" + k)).otherwise(pl.col("me_" + k)).alias("me_" + k))
+    out = out.with_columns(pl.when(hit).then(pl.col("@depois")).otherwise(pl.col("me_documental")).alias("me_documental")).drop("@depois")
+    return out.select(tabela.columns), set(linhas.select("company_id", "ano_mes").iter_rows())
+
+
+def _estrutura_e_liquidez(decisoes: pl.DataFrame, fix_l: pl.DataFrame, somadas: set) -> tuple:
+    """(decisoes, fix_l): na linha em que a estrutura somou a classe e a liquidez trocou o preço de outra, as duas viram uma decisão só (a linha não pode
+    ser decidida duas vezes): o antes é o da linha-base, o depois é o da liquidez, a correção é CLASSE_SOMADA_E_LIQUIDEZ e o documento junta os dois."""
+    duas = fix_l.filter(pl.struct("company_id", "ano_mes").map_elements(lambda x: (x["company_id"], x["ano_mes"]) in somadas, return_dtype=pl.Boolean))
+    if not duas.height:
+        return decisoes, fix_l
+    j = decisoes.join(duas.select(*KEY, pl.col("@antes").alias("@antes_l"), pl.col("@depois").alias("@depois_l"), pl.col("@documento").alias("@documento_l")),
+                      on=KEY, how="left")
+    hit = pl.col("@documento_l").is_not_null()
+    if j.filter(hit & (_diferente(pl.col("@depois"), pl.col("@antes_l")) | (pl.col("@correcao") != CLASSE_SOMADA))).height or j.filter(hit).height != duas.height:
+        raise SystemExit("liquidez sobre a classe somada pela estrutura: o antes da liquidez não é o depois da estrutura")
+    j = j.with_columns(pl.when(hit).then(pl.col("@depois_l")).otherwise(pl.col("@depois")).alias("@depois"),
+                       pl.when(hit).then(pl.lit(CLASSE_SOMADA_E_LIQUIDEZ)).otherwise(pl.col("@correcao")).alias("@correcao"),
+                       pl.when(hit).then(pl.col("@documento") + pl.lit(" || ") + pl.col("@documento_l")).otherwise(pl.col("@documento")).alias("@documento"))
+    return j.select(decisoes.columns), fix_l.join(duas.select(KEY), on=KEY, how="anti")
+
+
 def parte_b_base_inteira(tabela: pl.DataFrame, decididas: set, fre_lido: list, fre_documentos: list, eventos: pl.DataFrame,
                          emissores: pl.DataFrame, regras: dict, conferidos: dict):
     """A parte B (passo 3) sobre a tabela depois dos passos 1 e 2, com os FREs lidos de 03/12/2026. Uma linha já decidida que B também decidiria
@@ -2560,13 +2606,17 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
         regra_l, cotacoes, conferidas_l, *resto = liquidez
         units_l = resto[0] if resto else None
         cobertura_l = liquidez_classe.conferir_cobertura(base, cotacoes, regra_l, completa=True)
-        classes_l, mapa_l = liquidez_classe.medir(base, cotacoes, regra_l, units_l)
-        fix_l, casos_l = liquidez_classe.decisoes(classes_l, regra_l, decididas, conferidas_l)
+        # a classe somada pela estrutura entra na medida da liquidez (pesquisador, 24/12/2026, cartão "Aplicar, pelo preço da líquida")
+        base_l, somadas = _com_a_classe_somada(base, fix_e, estruturais)
+        classes_l, mapa_l = liquidez_classe.medir(base_l, cotacoes, regra_l, units_l)
+        fix_l, casos_l = liquidez_classe.decisoes(classes_l, regra_l, decididas - somadas, conferidas_l)
+        fix_l_todas = fix_l  # com as linhas que viram uma decisão só com a estrutura: as contagens da regra contam as duas
+        decisoes, fix_l = _estrutura_e_liquidez(decisoes, fix_l.cast(BI_SCHEMA), somadas)
         decididas |= set(fix_l.select("company_id", "ano_mes").iter_rows())
-        decisoes = pl.concat([decisoes, fix_l.cast(BI_SCHEMA)])
+        decisoes = pl.concat([decisoes, fix_l])
         liquidez_saida = {"classes": classes_l, "mapa": mapa_l, "casos": casos_l, "cobertura": cobertura_l,
                           "units": liquidez_classe.conferir_units(units_l, mapa_l, cotacoes),
-                          "contagens": liquidez_classe.contagens(classes_l, fix_l, casos_l, mapa_l)}
+                          "contagens": liquidez_classe.contagens(classes_l, fix_l_todas, casos_l, mapa_l)}
     cur = aplicar_base_inteira(base, decisoes)
     fix_b, contagens_b = parte_b_base_inteira(cur.drop(REGISTRO_BASE_INTEIRA), decididas, fre_lido, fre_documentos, eventos, emissores, regras, conferidos)
     decisoes = pl.concat([decisoes, fix_b])

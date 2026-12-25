@@ -1,0 +1,177 @@
+{
+ "linhas_do_painel": 19537,
+ "linhas_na_amostra": 11599,
+ "vazias": {
+  "celulas": 7452,
+  "companhias": 385,
+  "na_amostra": 4357,
+  "companhias_na_amostra": 280
+ },
+ "sem_ebit": {
+  "celulas": 252,
+  "companhias": 93,
+  "na_amostra": 24,
+  "companhias_na_amostra": 14
+ },
+ "divergencia": {
+  "celulas": 4609,
+  "companhias": 316,
+  "na_amostra": 2810,
+  "companhias_na_amostra": 233
+ },
+ "so_estimado": {
+  "celulas": 2433,
+  "companhias": 262,
+  "na_amostra": 1437,
+  "companhias_na_amostra": 181
+ },
+ "sem_fonte": {
+  "celulas": 158,
+  "companhias": 72,
+  "na_amostra": 86,
+  "companhias_na_amostra": 38
+ },
+ "divergencia_dezembro": {
+  "celulas": 900,
+  "companhias": 246,
+  "na_amostra": 590,
+  "companhias_na_amostra": 187
+ },
+ "divergencia_mar_jun_set": {
+  "celulas": 3709,
+  "companhias": 305,
+  "na_amostra": 2220,
+  "companhias_na_amostra": 223
+ },
+ "trimestre_divergencia": {
+  "celulas": 3238,
+  "companhias": 292,
+  "na_amostra": 1996,
+  "companhias_na_amostra": 223
+ },
+ "divergencia_como_causa_da_celula": {
+  "celulas": 1843,
+  "companhias": 219,
+  "na_amostra": 1085,
+  "companhias_na_amostra": 153
+ },
+ "divergencia_como_causa_dezembro": {
+  "celulas": 405,
+  "companhias": 148,
+  "na_amostra": 255,
+  "companhias_na_amostra": 109
+ },
+ "divergencia_provada": {
+  "celulas": 3282,
+  "companhias": 295,
+  "na_amostra": 1949,
+  "companhias_na_amostra": 212
+ },
+ "divergencia_provada_dezembro": {
+  "celulas": 761,
+  "companhias": 223,
+  "na_amostra": 489,
+  "companhias_na_amostra": 164
+ },
+ "outra_causa_e_fontes_diferem": {
+  "celulas": 1439,
+  "companhias": 205,
+  "na_amostra": 864,
+  "companhias_na_amostra": 132
+ },
+ "outra_causa_e_fontes_diferem_dezembro": {
+  "celulas": 356,
+  "companhias": 119,
+  "na_amostra": 234,
+  "companhias_na_amostra": 84
+ },
+ "divergencia_nao_provada": {
+  "celulas": 1336,
+  "companhias": 216,
+  "na_amostra": 862,
+  "companhias_na_amostra": 147
+ },
+ "divergencia_nao_provada_dezembro": {
+  "celulas": 141,
+  "companhias": 78,
+  "na_amostra": 101,
+  "companhias_na_amostra": 57
+ },
+ "taxas_6a": {
+  "com_release": {
+   "lidos_na_6a": 48,
+   "com_valor": 20,
+   "entram": 17
+  },
+  "sem_release": {
+   "lidos_na_6a": 14,
+   "com_valor": 3,
+   "entram": 3
+  }
+ },
+ "dezembro_todas": {
+  "com_release": 553,
+  "so_demonstracao": 309,
+  "sem_documento": 38,
+  "release_ate_a_dfp": 480,
+  "demonstracao_ate_a_dfp": 214,
+  "ganho_esperado": 262,
+  "ganho_esperado_na_epoca": 216
+ },
+ "dezembro_na_amostra": {
+  "com_release": 477,
+  "so_demonstracao": 109,
+  "sem_documento": 4,
+  "release_ate_a_dfp": 422,
+  "demonstracao_ate_a_dfp": 77,
+  "ganho_esperado": 192,
+  "ganho_esperado_na_epoca": 166
+ },
+ "so_estimado_dezembro": {
+  "celulas": 414,
+  "companhias": 147,
+  "na_amostra": 262,
+  "companhias_na_amostra": 101,
+  "com_release": 237,
+  "documentos": 399,
+  "taxas_6a": {
+   "com_release": {
+    "lidos_na_6a": 18,
+    "com_valor": 8,
+    "entram": 7
+   },
+   "sem_release": {
+    "lidos_na_6a": 0,
+    "com_valor": 0,
+    "entram": 0
+   }
+  }
+ },
+ "mar_jun_set_com_os_quatro_trimestres_ao_alcance": {
+  "celulas": 2044,
+  "companhias": 199,
+  "na_amostra": 1731,
+  "companhias_na_amostra": 183
+ },
+ "documentos_dezembro": {
+  "documentos": 887,
+  "na_amostra": 578,
+  "linhas": 800,
+  "linhas_na_amostra": 524,
+  "por_fonte": {
+   "df_anual": 325,
+   "release": 562
+  },
+  "gb_estimado": 2.6
+ },
+ "documentos_trimestres": {
+  "documentos": 1759,
+  "na_amostra": 1351,
+  "linhas": 1634,
+  "linhas_na_amostra": 1259,
+  "por_fonte": {
+   "release": 1759
+  },
+  "gb_estimado": 4.3
+ }
+}
