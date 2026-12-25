@@ -215,3 +215,22 @@ def test_restated_view_last_resort_takes_the_newest_release_unless_older_than_th
     reason = 'disclosed_EBITDA_older_than_statements_read_in_restated_view'
     assert full['ebitda_disclosed_quarter'].value is None and reason in full['ebitda_disclosed_quarter'].reasons
     assert full['ebitda_quarter'].value is None and full['ebitda_quarter'].calculation['ebitda_last_resort']['source'] is None
+
+
+def test_the_old_catalog_only_refuses_a_cell_it_would_write(tmp_path):
+    """Rehearsal of 25/12/2026: the last resort fills ebitda_disclosed_ttm and the older catalog (disclosed_values, only Suzano) runs after it on every
+    observation. Without a record for the observation it has nothing to say; with one, it still refuses to overwrite."""
+    from test_comparability_policy import disclosure
+    engine, d = engine_and_dictionary(tmp_path)
+    d['disclosed_ebitda_last_resort'] = POLICY
+    cells = ResearchIndicators(engine, d).calculate('2023-09-30')
+    assert cells['ebitda_disclosed_ttm'].value == 777
+    catalog = disclosure(tmp_path)
+    old = catalog['records'][0]
+    obs = engine.observation
+    old.update(company_id='BR_CVM_999999')
+    assert DisclosedValues(catalog).for_observation(engine, cells) == {}
+    old.update(company_id=obs['company_id'], document_key=obs['document_key'], filing_version=obs['filing_version'], filing_date=obs['filing_date'],
+               available_date=obs['filing_date'], consolidated=engine.consolidated)
+    with pytest.raises(ValueError, match='must not overwrite'):
+        DisclosedValues(catalog).for_observation(engine, cells)
