@@ -24,7 +24,8 @@ SOMA = 4000  # reais: a soma das duas partes da DMPL contra o total da DRE, trê
 VALORES = ("total", "controladores", "minoritarios", "individual", "dmpl_controladores", "dmpl_minoritarios", "dmpl_minoritarios_max", "balanco_minoritarios_max",
            "dmpl_acumulado_anterior", "total_acumulado_anterior", "variacao_dos_minoritarios")
 PROVADAS = ("mutação do patrimônio", "trimestre", "trimestre por diferença")
-VAZIAS = ("trimestre desmentido", "o total do trimestre não fecha com os acumulados", "a parte dos minoritários na DMPL não aparece no patrimônio deles")
+VAZIAS = ("trimestre desmentido", "o total do trimestre não fecha com os acumulados", "a parte dos minoritários na DMPL não aparece no patrimônio deles",
+          "não há acumulado anterior para conferir o total do trimestre")
 PARADO = Decimal("0.2")  # o patrimônio dos minoritários ficou parado: mudou menos que esta fração do lucro que a DMPL lhes dá
 
 
@@ -73,6 +74,8 @@ def motivo_do_trimestre(r, acumulado):
     sobra = r["total"] - r["individual"]
     if perto(r["controladores"], r["individual"]) and perto(r["minoritarios"], sobra):
         return "a DRE já está certa"
+    if r["total_acumulado_anterior"] is None:
+        return VAZIAS[3]
     if not perto(acumulado["total"] - r["total"], r["total_acumulado_anterior"], SOMA):
         return VAZIAS[1]
     if perto(sobra, Decimal(0)) or (acumulado["dmpl_minoritarios"] and any(perto(abs(sobra), abs(r[k])) for k in ("controladores", "minoritarios"))):
@@ -123,6 +126,9 @@ def regras(ocupadas=frozenset()):
         elif motivo == VAZIAS[2]:
             prova = (f"DMPL consolidada, 5.05.01: minoritários R$ {r['dmpl_minoritarios'] / 1000:.0f} mil, valor que a DRE não traz, com o patrimônio deles mudando só "
                      f"R$ {r['variacao_dos_minoritarios'] / 1000:.0f} mil; lucro da demonstração individual de R$ {r['individual'] / 1000:.0f} mil. A divisão certa não se prova. Fica vazio.")
+        elif motivo == VAZIAS[3]:
+            prova = ("a companhia não publicou o acumulado anterior até a entrega, e sem ele o total do trimestre não se confere; o acumulado do mesmo documento tinha a divisão errada. "
+                     "Fica vazio.")
         elif motivo == VAZIAS[1]:
             prova = ("o total do trimestre não é o acumulado menos o acumulado anterior "
                      f"(R$ {(acumulados[fim(r)]['total'] - r['total_acumulado_anterior']) / 1000:.0f} mil), e a divisão dele não se prova. Fica vazio.")

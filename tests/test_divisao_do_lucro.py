@@ -85,7 +85,7 @@ def test_o_acumulado_so_e_corrigido_com_as_duas_provas(gerador, muda, motivo):
     ({}, "trimestre desmentido"),
     ({"individual": None}, "sem lucro individual"),
     ({"individual": 100000, "total_acumulado_anterior": -9000}, "o total do trimestre não fecha com os acumulados"),
-    ({"individual": 100000, "total_acumulado_anterior": None}, "o total do trimestre não fecha com os acumulados"),
+    ({"individual": 100000, "total_acumulado_anterior": None}, "não há acumulado anterior para conferir o total do trimestre"),
     ({"controladores": 0, "minoritarios": 0}, "as duas linhas do trimestre zeradas"),
 ])
 def test_o_trimestre_isolado_so_e_corrigido_quando_o_resto_se_prova(gerador, muda, motivo):
