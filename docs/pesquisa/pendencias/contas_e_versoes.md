@@ -9,7 +9,7 @@ Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). Revisto em 24/
 | Item | Quando e onde |
 | --- | --- |
 | Conferir a obra de concessão na rodada: quantas das 408 células o motor soma, as da 015539 de 2019-03 a 2019-09 (acréscimos esperados de 933,0, 2.029,7 e 3.073,8 milhões), quantas param por leitura de documentos diferentes, e a marca nas células preenchidas pelos trimestres aceitos | Fase F, computador |
-| Rodar os geradores das regras do comparativo zerado e do copiado com a safra nova (`scripts/gerar_regras_comparativo.py`) e contar por classe as marcas `MECHANICAL_ZERO_WINDOW_` novas | Fase F, computador (B5) |
+| Geradores das regras do comparativo zerado e do copiado com a safra nova: **feito** em 25/12/2026, 3 regras novas (`FASE_F_RODADA_INTEIRA.md`, B5). Falta contar por classe as marcas `MECHANICAL_ZERO_WINDOW_` novas | Fase F, computador (B5) |
 | O zero desmentido que deixa de disparar a regra da companhia-veículo não deixa marca na célula | Menor, sem efeito em valor. Fica para depois da Base 4.0, porque o módulo está no fecho de imports da rodada |
 | "Ausente no painel" não é "inexistente na CVM": o painel começa em 2011-03 | Limite. O balanço da janela cobre quando existe |
 
