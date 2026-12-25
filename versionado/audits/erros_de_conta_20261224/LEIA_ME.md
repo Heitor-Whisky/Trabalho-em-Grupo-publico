@@ -88,6 +88,7 @@ São 18 janelas, com o motivo em `casos_lucro.csv` (coluna `motivo_fora`):
 
 Outros limites:
 
+- **Divisão entre os sócios no ITR 09/2011 da Equatorial (12197).** As duas linhas dos nove meses já ficam vazias pelas regras do [lucro dos controladores](../lucro_dos_controladores_20261224/LEIA_ME.md). Uma linha só aceita uma regra, e aqui elas não se repetem.
 - **Versões substituídas.** Os dados abertos só trazem a última versão, e a v17 lê também a anterior em 13 dos documentos. Elas foram lidas à parte: sete têm o mesmo erro no lucro, e uma, na receita, e entram aqui. Ficam como publicadas a DFP 2022 v1 da Valid (123969, no próprio ano) e a DFP 2011 v1 da Sondotécnica (15872), em que só um quadro traz o lucro certo. A correção delas começa na versão 2.
 - **Coluna inteira de outro período.** Em Afluente 09/2014, CEG 09/2024, Auren 03/2021, Tecblu 09/2016 e Smiles 06/2020, a coluna errada alcança também a receita e o EBIT. O documento só prova o lucro. As outras contas ficam como publicadas.
 - **O trimestre isolado** não tem fluxo de caixa nem valor adicionado, e quase nunca dois quadros que provem o lucro. A busca só olhou o acumulado.

@@ -542,8 +542,19 @@ def main(argv=None):
     q.add_argument('--limite-reais', type=int, default=1_000_000)
     q.add_argument('--ponderar', metavar='PASTA', help='pasta com insumos_sorteio.json e os pesos')  # PESOS
     q.add_argument('--insumos', metavar='PASTA', help='com --ponderar: pasta com insumos_ponderacao.json e as populacoes (na 6a, ferramentas/)')
+    q = sub.add_parser('montar', help='a coleta final a partir das duas leituras (montagem.py)')
+    q.add_argument('--chaves', required=True)
+    q.add_argument('--titulares', required=True, metavar='PASTA', help='pasta com lote_<N>/')
+    q.add_argument('--reservas', metavar='PASTA')
+    q.add_argument('--escolhidas', nargs='*', default=[], metavar='CSV', help='reservas escolhidas, um arquivo por rodada')
+    q.add_argument('--remocoes', metavar='CSV')
+    q.add_argument('--exame', metavar='PASTA', help='exame das duvidas: parte_*/proposta.csv e conferencia/conferencia.csv')
+    q.add_argument('--saida', required=True, metavar='PASTA')
     a = p.parse_args(argv)
-    if a.acao == 'chaves':
+    if a.acao == 'montar':
+        from marketdata.live.ebitda_coleta import montagem
+        sys.exit(montagem.executar(a.saida, a.chaves, a.titulares, a.reservas, a.escolhidas, a.remocoes, a.exame))
+    elif a.acao == 'chaves':
         print('chaves exportadas:', exportar_chaves(a.amostra, a.saida))
     else:
         if bool(a.ponderar) != bool(a.insumos):
