@@ -120,7 +120,7 @@ companhia,nome,documento,consolidado,inicio,fim,entregue,coluna,lucro_publicado,
 005380,ELECTRO ACO ALTONA S.A.,151109,True,2024-01-01,2024-06-30,2025-08-13,comparativo do ano anterior,31432000,25918000,conta_sem_prova,,,,sem_prova,
 008753,METISA METALURGICA TIMBOENSE S.A.,134803,True,2022-01-01,2022-12-31,2024-03-15,comparativo do ano anterior,93113595,91768946,documento_anterior,3.08,124308,,,
 009040,NADIR FIGUEIREDO IND E COM S.A.,25782,True,2011-01-01,2011-12-31,2013-03-29,comparativo do ano anterior,25966000,24419000,documento_anterior,3.08,15778,,,
-012190,BOMBRIL S.A. - EM RECUPERAÇÃO JUDICIAL,65799,True,2016-01-01,2016-03-31,2017-05-16,comparativo do ano anterior,-23795000,20752000,documento_anterior,3.07,55275,,,
+012190,BOMBRIL S.A. - EM RECUPERAÇÃO JUDICIAL,65799,True,2016-01-01,2016-03-31,2017-05-16,comparativo do ano anterior,-23795000,20752000,,,,,,"a companhia reapresentou 2016, e só a demonstração do resultado foi atualizada: o ITR 06/2017 (semestre menos o segundo trimestre) repete o publicado"
 012190,BOMBRIL S.A. - EM RECUPERAÇÃO JUDICIAL,121826,True,2022-01-01,2022-09-30,2022-11-10,do próprio período,-882000,-1034000,antes_dos_impostos,,,,sem_prova,
 012190,BOMBRIL S.A. - EM RECUPERAÇÃO JUDICIAL,132167,True,2022-01-01,2022-09-30,2023-11-09,comparativo do ano anterior,-882000,-1034000,antes_dos_impostos,,,,sem_prova,
 015423,FASA S.A. - EM RECUPERAÇÃO JUDICIAL,132616,True,2023-01-01,2023-09-30,2023-11-14,do próprio período,835000,858000,pelo_trimestre,,129712,,,

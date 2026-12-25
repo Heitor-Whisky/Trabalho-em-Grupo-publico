@@ -25,7 +25,7 @@ Corrigir só o lucro abriria uma divergência com o lucro antes dos impostos, e 
 
 | Forma | Quando | O que faz | Janelas |
 | --- | --- | --- | ---: |
-| `documento_anterior` | Outro documento já entregue traz a mesma janela com o lucro provado, e só muda a partir de uma conta | Corrige essa conta e os totais até o lucro | 37 |
+| `documento_anterior` | Outro documento já entregue traz a mesma janela com o lucro provado, e só muda a partir de uma conta | Corrige essa conta e os totais até o lucro | 36 |
 | `documento_anterior_inteiro` | O mesmo, com mais de uma conta errada, a mesma receita e uma demonstração que fecha | Corrige todas as contas que mudam | 1 |
 | `pelo_trimestre` | O acumulado até o trimestre anterior mais o trimestre isolado do próprio documento dá o lucro provado e a mesma receita | Corrige as contas em que a soma difere | 7 |
 | `parcela_na_descontinuada` | A diferença é uma parcela que entrou na 3.10 sem ser operação descontinuada: a parte dos não controladores ou a reversão dos juros sobre o capital próprio | Corrige a 3.10 e o lucro | 12 |
@@ -34,12 +34,13 @@ Corrigir só o lucro abriria uma divergência com o lucro antes dos impostos, e 
 | `conta_sem_prova` | O documento prova o lucro, mas não diz qual conta acima dele está errada | Corrige o lucro. 3.07, 3.08, 3.09 e 3.10 ficam vazias, com causa. A 3.07 fica quando o fluxo de caixa a confirma | 51 |
 | `lucro_de_outro_periodo` | Os outros quadros repetem um valor, mas ele é o lucro de outra janela da companhia (`repeticoes.csv`) | Nenhum dos dois números vale: da 3.07 ao lucro, tudo fica vazio, com causa | 2 |
 
-Cinco regras completam:
+Seis regras completam:
 
 - **A divisão entre os sócios** que não soma o lucro certo é trocada pela da mutação do patrimônio, que tem uma coluna para cada parte. Sem ela, fica vazia (o comparativo do ITR 06/2026 da Vivara e a versão 1 de três ITR, da Equatorial e da Contax).
 - **O EBIT e as contas acima dele** só são corrigidos quando outro documento mostra a linha. Se ele é posterior, a correção vale desde a entrega dele, como manda a regra da data da prova. São sete casos: Sansuy 2022, Ferrovia Centro-Atlântica 2024, BR Malls 09/2023 e 2023, Log-In 03/2022, Serena 2021 e Cury 03/2023.
 - **O EBIT que nenhum documento confirma** fica como publicado, por decisão do pesquisador (cartão respondido em 25/12/2026, 00:08 UTC: "Manter o publicado"). São 43 janelas de 27 companhias, com `sem_prova` na coluna `ebit`. Nas demais, a coluna traz o documento que o confirma. Quem usar o EBIT dessas janelas deve saber que ele pode carregar o mesmo erro do lucro: onde dá para conferir, o publicado estava errado em 15 de 24 casos.
 - **Quadros que ficaram no trimestre anterior.** Se o valor dos outros quadros é o acumulado do trimestre anterior, e a demonstração do resultado publicada fecha com ele mais o trimestre, vale a publicada. O gerador confere isso em `acumulado_anterior.csv` e para. Só a CCX 09/2011 cai nela.
+- **Período reapresentado só na demonstração do resultado.** Se um documento posterior, pelo acumulado seguinte menos o trimestre, repete o lucro publicado, vale o publicado: a companhia reapresentou o período e não atualizou os outros quadros. O gerador confere em `acumulado_seguinte.csv` e para. Só a Bombril 03/2016 cai nela.
 - **Diferença menor que 1% do lucro**, sem prova de qual conta errou, fica como publicada. Corrigir trocaria um erro pequeno por quatro contas vazias. A Rossi 09/2023 e a Dasa 2024 estão nesse grupo e têm um documento posterior com o lucro certo.
 
 O valor publicado continua guardado. A correção do lucro, da receita e do caixa vale desde a entrega do documento.
@@ -79,12 +80,13 @@ Refazendo os doze meses com a conta que reproduz o valor da base, mudam 61 das 1
 
 ## O que fica de fora
 
-São 27 janelas, com o motivo em `casos_lucro.csv` (coluna `motivo_fora`):
+São 28 janelas, com o motivo em `casos_lucro.csv` (coluna `motivo_fora`):
 
 - **10 com diferença menor que 1% do lucro** e sem a conta provada.
 - **3 com a demonstração do resultado toda zerada.** É outro defeito, o do quadro sem apresentação. A Fica 09/2026 (162709) é a única do próprio período.
 - **2 da PRIO Forte, 03/2024 (142299 e 147791).** Dois quadros trazem 263.751, e o documento seguinte publica 274.144. Falta ler no RAD.
 - **2 da Sergen (50959 e 50961)**, em que o catálogo da v17 já tem regra de escala na mesma linha. Duas regras na mesma linha viram conflito.
+- **1 da Bombril, 03/2016 no comparativo do ITR 03/2017 (65799).** A mutação e o valor adicionado repetem o número antigo, 20.752. A demonstração do resultado traz −23.795, e o ITR 06/2017 (67900) confirma: −50.640 no semestre menos −26.847 no trimestre. O ano de 2016 também foi reapresentado, de 59.068 para −26.818 (74077).
 - **1 da CCX, 09/2011 (12721).** Os outros quadros trazem −17, que é o lucro do semestre, sem atualizar. A demonstração do resultado fecha com ele mais o trimestre (−17 menos 16 dá −33), e o ITR 09/2012 repete −33. Vale a publicada.
 - **1 da Automob (141876)**, que já está vazia: as tabelas trazem dois valores para a conta.
 - **8 em que a coluna inteira é de outro período**, corrigidas em [outra pasta](../colunas_de_outro_periodo_20261224/LEIA_ME.md).
@@ -104,6 +106,7 @@ Outros limites:
 - `lidos_e_mantidos.csv`: as janelas da segunda leitura que ficam como publicadas, com o motivo.
 - `repeticoes.csv`: os lucros provados que repetem o de outra janela da companhia, com a leitura de cada um. O gerador para numa repetição que não foi lida.
 - `acumulado_anterior.csv`: nos nove meses e semestres em que os dados abertos trazem as duas parcelas, o lucro do trimestre isolado do documento e o acumulado até o trimestre anterior, de cada documento já entregue.
+- `acumulado_seguinte.csv`: o acumulado seguinte e o trimestre dele nos documentos posteriores.
 - `linhas.csv`: as linhas das tabelas que o motor lê, copiadas da v17 (as duas versões, quando ela lê as duas) e, em 162281, 162661, 162698 e 162730, da safra de 07/12/2026.
 - `vizinhos.csv`: a demonstração do resultado de outro documento da companhia para a mesma janela, dos dados abertos da CVM.
 - `gerar_regras.py`: confere cada prova e escreve as regras `STATEMENT_PROOF_` em `versionado/live/regras_curadas.json`.

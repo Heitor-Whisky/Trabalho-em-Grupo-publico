@@ -86,6 +86,14 @@ def conferir_semestre_velho(caso, publicado, anteriores):
                 para(caso, f"os outros quadros trazem o lucro até {r['anterior_fim']}, e a demonstração do resultado fecha com ele: vale a publicada")
 
 
+def conferir_reapresentacao(caso, publicado, seguintes):
+    """A companhia pode ter reapresentado o período e atualizado só a demonstração do resultado: para quando um documento posterior, pelo acumulado seguinte menos o trimestre, repete o publicado."""
+    limite = folga(Decimal(caso["lucro_certo"]) - publicado)
+    for r in seguintes:
+        if all(r[k] == caso[k] for k in ("documento", "consolidado", "inicio", "fim")) and abs(Decimal(r["lucro_acumulado"]) - Decimal(r["lucro_do_trimestre"]) - publicado) <= limite:
+            para(caso, f"o documento {r['posterior']}, de {r['posterior_entregue']}, repete o lucro publicado: vale a publicada")
+
+
 def vizinho(caso, coluna, vizinhos):
     achado = [r for r in vizinhos if r["documento"] == caso[coluna] and all(r[k] == caso[k] for k in ("companhia", "consolidado", "inicio", "fim"))]
     if len(achado) != 1:
@@ -279,6 +287,7 @@ def regras():
     for c in ler("casos_lucro.csv"):
         if c["forma"]:
             conferir_semestre_velho(c, Decimal(c["lucro_publicado"]), ler("acumulado_anterior.csv"))
+            conferir_reapresentacao(c, Decimal(c["lucro_publicado"]), ler("acumulado_seguinte.csv"))
     casos = [("lucro", c, corrigir_lucro(c, linhas, vizinhos)) for c in ler("casos_lucro.csv") if c["forma"]]
     casos += [("receita", c, corrigir_receita(c, linhas)) for c in ler("casos_receita.csv")]
     casos += [("caixa", c, corrigir_caixa(c, linhas)) for c in ler("casos_caixa.csv")]

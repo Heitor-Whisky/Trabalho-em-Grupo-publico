@@ -2756,3 +2756,65 @@ documento,entregue,consolidado,inicio,fim,conta,nome,valor
 59161,2016-08-15,False,2015-01-01,2015-06-30,3.03,Resultado Bruto,14000.00
 59161,2016-08-15,False,2015-01-01,2015-06-30,3.99.02,Lucro Diluído por Ação,0.00
 59161,2016-08-15,False,2015-01-01,2015-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,-219011000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.01,Receita de Venda de Bens e/ou Serviços,1149287000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.01,Receita de Venda de Bens e/ou Serviços,597136000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-613453000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-335823000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.02.01,Custo com energia elétrica,-301375000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.02.01,Custo com energia elétrica,-179263000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.02.02,Custo com operação,-312078000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.02.02,Custo com operação,-156560000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.03,Resultado Bruto,535834000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.03,Resultado Bruto,261313000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.04,Despesas/Receitas Operacionais,37587000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.04,Despesas/Receitas Operacionais,74594000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.04.01,Despesas com Vendas,0.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.04.01,Despesas com Vendas,0.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.04.02,Despesas Gerais e Administrativas,-63221000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.04.02,Despesas Gerais e Administrativas,-29971000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.04.04,Outras Receitas Operacionais,0.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.04.04,Outras Receitas Operacionais,0.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.04.05,Outras Despesas Operacionais,100808000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.04.05,Outras Despesas Operacionais,104565000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.04.05.01,"Outras receitas (despesas) operacionais, líquidas",100808000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.04.05.01,"Outras receitas (despesas) operacionais, líquidas",104565000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.04.06,Resultado de Equivalência Patrimonial,0.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.04.06,Resultado de Equivalência Patrimonial,0.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,573421000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,335907000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.06,Resultado Financeiro,-281178000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.06,Resultado Financeiro,-130175000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.06.01,Receitas Financeiras,25305000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.06.01,Receitas Financeiras,11552000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.06.02,Despesas Financeiras,-306483000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.06.02,Despesas Financeiras,-141727000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,292243000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,205732000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-114249000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-67302000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.08.01,Corrente,-74535000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.08.01,Corrente,-33840000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.08.02,Diferido,-39714000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.08.02,Diferido,-33462000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.09,Resultado Líquido das Operações Continuadas,177994000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.09,Resultado Líquido das Operações Continuadas,138430000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.11,Lucro/Prejuízo Consolidado do Período,177994000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.11,Lucro/Prejuízo Consolidado do Período,138430000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.11.01,Atribuído a Sócios da Empresa Controladora,68374000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.11.01,Atribuído a Sócios da Empresa Controladora,58246000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.11.02,Atribuído a Sócios Não Controladores,109620000.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.11.02,Atribuído a Sócios Não Controladores,80184000.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.99,Lucro por Ação - (Reais / Ação),0.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.99,Lucro por Ação - (Reais / Ação),0.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.99.01,Lucro Básico por Ação,0.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.99.01,Lucro Básico por Ação,0.00
+110702,2021-12-10,True,2020-01-01,2020-06-30,3.99.02,Lucro Diluído por Ação,0.00
+110702,2021-12-10,True,2020-04-01,2020-06-30,3.99.02,Lucro Diluído por Ação,0.00

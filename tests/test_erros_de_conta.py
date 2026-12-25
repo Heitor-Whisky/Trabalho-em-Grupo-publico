@@ -102,3 +102,11 @@ def test_o_acumulado_do_trimestre_anterior_nao_e_prova(gerador):
     assert not caso["forma"] and not [r for r in gerador.regras() if r["match"]["document_id"] == "12721"]
     with pytest.raises(SystemExit, match="vale a publicada"):
         gerador.conferir_semestre_velho(caso, Decimal(caso["lucro_publicado"]), anteriores)
+
+
+def test_o_periodo_reapresentado_fica_como_publicado(gerador):
+    """Bombril 03/2016 no ITR 03/2017: só a demonstração do resultado foi atualizada, e o ITR 06/2017 a confirma."""
+    caso = next(c for c in gerador.ler("casos_lucro.csv") if c["documento"] == "65799")
+    assert not caso["forma"] and not [r for r in gerador.regras() if r["match"]["document_id"] == "65799"]
+    with pytest.raises(SystemExit, match="vale a publicada"):
+        gerador.conferir_reapresentacao(caso, Decimal(caso["lucro_publicado"]), gerador.ler("acumulado_seguinte.csv"))

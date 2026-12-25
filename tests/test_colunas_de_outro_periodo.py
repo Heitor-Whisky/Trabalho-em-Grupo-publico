@@ -70,6 +70,7 @@ def test_a_divisao_entre_os_socios_soma_o_lucro(gerador, tratadas):
     """Na Auren os minoritários levam a maior parte do lucro; no Café Solúvel o semestre não traz a divisão, e ela fica vazia."""
     mudadas = {(r["match"]["document_id"], r["match"]["start_date"], r["match"]["account_code"]): r.get("corrected_value") for r in gerador.regras() if r["match"]["account_code"].startswith("3.11")}
     assert [mudadas["110699", "2021-01-01", c] for c in ("3.11", "3.11.01", "3.11.02")] == ["101083000", "33101000", "67982000"]
+    assert [mudadas["110699", "2020-01-01", c] for c in ("3.11", "3.11.01", "3.11.02")] == ["39564000.00", "10128000.00", "29436000.00"]
     assert mudadas["10985", "2010-04-01", "3.11.01"] is mudadas["10985", "2010-04-01", "3.11.02"] is None
     mexidas = {k[:2] for k in mudadas}
     colunas = {}

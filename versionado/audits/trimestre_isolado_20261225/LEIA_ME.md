@@ -37,7 +37,7 @@ São 32 trimestres, em 32 documentos de 24 companhias, e 160 regras `ISOLATED_QU
 - **Boa Safra, 3T22 no 132165:** a diferença dá 81.265 mil, e o ITR do próprio período traz 87.721. Nada confirma nenhum dos dois contra o publicado, 101.421. Fica como publicado, e a soma dos trimestres não bate com o acumulado.
 - **BHG (020907), 3T12 (22454):** o acumulado e o trimestre estão corrigidos pela regra dos minoritários (−9.286 e −1.052 mil), mas o semestre (20521) e o primeiro trimestre (17264) publicam como total o lucro da individual (−7.524 e −2.549), e a diferença dá −1.762. No semestre, o fluxo de caixa traz −4.111 antes dos impostos, e com o imposto de −4.123 o total seria −8.234, que é a linha dos controladores. A mutação (−7.524) e o valor adicionado (−6.814) não confirmam. No primeiro trimestre, nem o fluxo de caixa confirma. Ficam como publicados.
 - **Trimestre todo em branco (Cobrasma 2T15 e 3T15, Tecblu 3T16):** é da correção da divisão do lucro, que trata o trimestre zerado.
-- **Inepar 2T10 e 2T11 (11098), Bombril 2T16 (67900) e Sergen 3T12 (50959):** o acumulado do documento não foi corrigido, só o anterior, e nada confirma a diferença.
+- **Inepar 2T10 e 2T11 (11098) e Sergen 3T12 (50959):** o acumulado do documento não foi corrigido, só o anterior, e nada confirma a diferença.
 - **Diferença menor que 1%**, como na Wetzel (nove meses de 2021) e na Riosulense (ano de 2021 no comparativo da DFP 2022): fica como publicada, pelo mesmo corte de `erros_de_conta_20261224`.
 
 ## Como refazer
