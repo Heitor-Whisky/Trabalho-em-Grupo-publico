@@ -3,7 +3,8 @@
     python versionado/audits/caixa_divida_20261223/montar_notas.py [--gravar]
 
 Um período vai da primeira à última leitura que confirma, sem nenhuma que negue no meio. A nota de uma DFP vale para os trimestres do mesmo exercício; a de um
-ITR, só para a data dele. Cada ano do período que tenha linha trocada (caixa_linhas.csv) precisa de ao menos uma leitura que confirme. Data antes da primeira leitura ou depois da última fica sem período, e nela vale o caixa do balanço. Sem ``--gravar``, só mostra."""
+ITR, só para a data dele. Cada ano do período que tenha linha trocada (caixa_linhas.csv) precisa de ao menos uma leitura que confirme. Data antes da primeira leitura ou depois da última fica sem período, e nela vale o caixa do balanço. Um ano sem leitura que
+tenha janela em janelas_sem_leitura.csv (a DFC soma as aplicações e ninguém leu a nota) parte o período em dois. Sem ``--gravar``, só mostra."""
 import csv
 import json
 import re
@@ -25,13 +26,29 @@ def readings():
         return sorted(csv.DictReader(f), key=lambda r: (r["company_id"], r["data"]))
 
 
-def periods(rows):
-    """[{company_id, start, end, source}] das leituras ``sim`` seguidas de cada companhia."""
+def unread():
+    """{(company_id, data)} das janelas em que a DFC soma as aplicações e a nota não foi lida (janelas_sem_leitura.csv)."""
+    with open(HERE / "janelas_sem_leitura.csv", encoding="utf-8", newline="") as f:
+        return {(r["company_id"], r["data"]) for r in csv.DictReader(f)}
+
+
+def split_at_unread(run, gaps):
+    """As leituras seguidas de uma companhia, partidas onde há janela sem leitura entre uma e a seguinte."""
+    parts = [[run[0]]]
+    for before, after in zip(run, run[1:]):
+        first = after["data"][:4] + "-01-01" if after["tipo"] == "DFP" else after["data"]
+        if any(c == after["company_id"] and before["data"] < d < first for c, d in gaps):
+            parts.append([])
+        parts[-1].append(after)
+    return parts
+
+
+def periods(rows, gaps=()):
+    """[{company_id, start, end, source}] das leituras ``sim`` seguidas de cada companhia, sem atravessar janela de ``gaps``."""
     out = []
     for company, own in groupby(rows, key=lambda r: r["company_id"]):
         for confirmed, run in groupby([r for r in own if r["confirma"] != "ilegivel"], key=lambda r: r["confirma"] == "sim"):
-            if confirmed:
-                run = list(run)
+            for run in split_at_unread(list(run), gaps) if confirmed else ():
                 first, last = run[0], run[-1]
                 documents = list(dict.fromkeys(r["documento"] + " " + r["protocolo"] for r in (first, last)))
                 start = min(r["data"][:4] + "-01-01" if r["tipo"] == "DFP" else r["data"] for r in run)
@@ -60,7 +77,7 @@ def denied_inside(notes, rows):
 
 
 def policy():
-    return {"enabled": True, "version": VERSION, "source": SOURCE, "tolerance": TOLERANCE, "notes": periods(readings())}
+    return {"enabled": True, "version": VERSION, "source": SOURCE, "tolerance": TOLERANCE, "notes": periods(readings(), unread())}
 
 
 def write_config(value):
