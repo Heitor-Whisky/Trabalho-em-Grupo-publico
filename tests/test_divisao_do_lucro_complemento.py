@@ -163,6 +163,8 @@ JANELA = {"escala_do_catalogo": "", "modo": "janela", "total": 100000, "controla
     ({"controladores": 0, "minoritarios": 0, "prova_total": 120000, "prova_minoritarios": 30000}, False),
     ({"modo": "diferenca", "prova_total": 150000, "prova_controladores": 130000, "prova_minoritarios": 20000, "prova_individual": 130000,
       "trimestre_total": 50000, "trimestre_controladores": 40000, "trimestre_minoritarios": 10000, "trimestre_individual": 40000}, True),
+    ({"modo": "acumulado", "prova_total": 150000, "prova_controladores": 130000, "prova_minoritarios": 20000, "prova_individual": 130000,
+      "trimestre_total": 50000, "trimestre_controladores": 45000, "trimestre_minoritarios": 5000, "trimestre_individual": 40000}, False),  # o acumulado anterior tem a divisão errada
 ])
 def test_a_prova_pede_o_mesmo_total_o_mesmo_individual_e_a_divisao_certa(outro, muda, vale):
     r = dict.fromkeys(outro.VALORES, "") | {k: v if isinstance(v, str) else str(v) for k, v in (JANELA | muda).items()}

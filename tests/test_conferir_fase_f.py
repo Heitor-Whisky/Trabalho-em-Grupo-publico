@@ -49,8 +49,8 @@ def test_o_b1_fecha_pela_prova_do_pc_e_nao_pela_existencia_de_regra_antiga(tmp_p
     assert mod.prova_b1()["ok"] is False
     saida = tmp_path / b1["prova"]
     saida.parent.mkdir(parents=True)
-    contagem = {"documentos_na_rodada": 1315, "regras_na_rodada": 17445,
-                "documentos_de_regra_fora_da_rodada": {"125703 v1": 1, "161641 v1": 2, "161867 v1": 4, "162005 v1": 4, "162007 v1": 2, "162016 v1": 8, "162085 v1": 3, "162281 v1": 11, "162293 v1": 1, "162311 v1": 4, "162317 v1": 2, "162334 v1": 2, "162336 v1": 1, "162430 v1": 4, "162496 v1": 2, "162505 v1": 4, "162550 v1": 1, "162560 v1": 2, "162571 v1": 1, "162590 v1": 2, "162632 v1": 6, "162660 v1": 2, "162661 v1": 5, "162684 v1": 31, "162698 v1": 10, "162721 v1": 16, "162730 v1": 10}}
+    contagem = {"documentos_na_rodada": 1330, "regras_na_rodada": 17479,
+                "documentos_de_regra_fora_da_rodada": {"125703 v1": 1, "161641 v1": 2, "161867 v1": 4, "162005 v1": 4, "162007 v1": 2, "162016 v1": 8, "162085 v1": 3, "162250 v1": 2, "162281 v1": 11, "162293 v1": 1, "162311 v1": 4, "162317 v1": 2, "162324 v1": 2, "162334 v1": 2, "162336 v1": 1, "162430 v1": 4, "162496 v1": 2, "162505 v1": 4, "162550 v1": 1, "162560 v1": 2, "162571 v1": 1, "162590 v1": 2, "162632 v1": 6, "162660 v1": 2, "162661 v1": 5, "162684 v1": 31, "162698 v1": 10, "162721 v1": 16, "162730 v1": 10, "162798 v2": 2}}
     saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia": 1}, "controles": {"regras_na_rodada": contagem}, "regras_nao_aplicadas": []}), encoding="utf8")
     assert mod.prova_b1()["ok"] is True
     saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia_pela_marca": 1}, "controles": {"regras_na_rodada": contagem}}), encoding="utf8")

@@ -48,8 +48,8 @@ def em_reais(r, conta):
 
 
 def provada(r):
-    """Outro documento traz a mesma janela (ou o acumulado e o trimestre seguinte, cuja diferença é a janela) com o mesmo total e o mesmo individual, e a divisão certa. Não vale onde
-    a mutação do patrimônio do próprio documento confirma a parte publicada: são duas demonstrações contra a individual. Partes em branco (zero nas duas, com lucro no total) entram,
+    """Outro documento traz a mesma janela (ou o acumulado e o trimestre seguinte, cuja diferença é a janela; ou o acumulado anterior, que se tira do acumulado deste documento) com o mesmo
+    total e o mesmo individual, e a divisão certa. Não vale onde a mutação do patrimônio do próprio documento confirma a parte publicada: são duas demonstrações contra a individual. Partes em branco (zero nas duas, com lucro no total) entram,
     salvo se o balanço do próprio documento mostra que não há minoritários: aí o motor já resolve."""
     if perto(r["controladores"], r["individual"], SOMA):
         return False
@@ -86,10 +86,13 @@ def regras(ocupadas=frozenset()):
             raise SystemExit(f"janela sem prova: {r['document_id']} {r['start_date']} {r['end_date']}")
         if r["escala_do_catalogo"] or {r["id_total"], r["id_controladores"], r["id_minoritarios"]} & ocupadas:
             continue
-        como = ("a mesma janela com o mesmo total e o mesmo lucro individual" if r["modo"] == "janela" else
-                "o acumulado e o trimestre seguinte, cuja diferença dá esta janela, com o mesmo total e o mesmo lucro individual,")
+        prova = f"O documento {r['prova_documento']}, entregue em {r['prova_entrega']}, publica {{}} e dá aos controladores o lucro individual."
+        prova = {"janela": prova.format("a mesma janela com o mesmo total e o mesmo lucro individual"),
+                 "diferenca": prova.format("o acumulado e o trimestre seguinte, cuja diferença dá esta janela, com o mesmo total e o mesmo lucro individual,"),
+                 "acumulado": f"O acumulado do próprio documento, menos o do documento {r['trimestre_documento']}, dá esta janela, com o mesmo total e o mesmo lucro individual, "
+                              "e os dois dão aos controladores o lucro individual."}[r["modo"]]
         onde = (f"DRE consolidada, {r['start_date']} a {r['end_date']}: lucro de {mil(r['total'])}, 3.11.01 de {mil(r['controladores'])} e 3.11.02 de {mil(r['minoritarios'])}; lucro da "
-                f"demonstração individual de {mil(r['individual'])}. O documento {r['prova_documento']}, entregue em {r['prova_entrega']}, publica {como} e dá aos controladores o lucro individual.")
+                f"demonstração individual de {mil(r['individual'])}. {prova}")
         resto = minoritarios(r)
         for conta, publicado, novo, linha in (("3.11.01", r["controladores"], r["individual"], r["id_controladores"]), ("3.11.02", r["minoritarios"], resto, r["id_minoritarios"])):
             if publicado == novo:
