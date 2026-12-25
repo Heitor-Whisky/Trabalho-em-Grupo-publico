@@ -244,6 +244,17 @@ def test_nenhum_ano_sem_leitura_fica_dentro_de_periodo_do_caixa():
     assert ("BR_CVM_004537", "2019-12-31") in {(n["company_id"], n["end"]) for n in notes.periods(fewer, notes.unread_years(fewer, lines))}
 
 
+def test_a_lista_de_janelas_nao_se_refaz_com_zip_faltando(tmp_path):
+    spec = importlib.util.spec_from_file_location("montar_janelas", Path(__file__).resolve().parents[1] / "versionado/audits/caixa_divida_20261223/montar_janelas.py")
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    for name in ("dfp_cia_aberta_2010.zip", "dfp_cia_aberta_2011.zip", "itr_cia_aberta_2011.zip"):
+        (tmp_path / name).touch()
+    assert build.missing(tmp_path, 2012) == ["itr_cia_aberta_2012.zip"]
+    (tmp_path / "itr_cia_aberta_2012.zip").touch()
+    assert build.missing(tmp_path, 2012) == []
+
+
 def test_nenhum_periodo_do_caixa_contem_leitura_que_nega():
     spec = importlib.util.spec_from_file_location("montar_notas", Path(__file__).resolve().parents[1] / "versionado/audits/caixa_divida_20261223/montar_notas.py")
     notes = importlib.util.module_from_spec(spec)

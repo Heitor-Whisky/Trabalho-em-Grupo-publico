@@ -50,9 +50,19 @@ def windows(path, companies, dictionary):
     return out
 
 
+def missing(folder, last):
+    """Os zips que faltam na pasta: as DFP desde 2010 e os ITR desde 2011, até o ano da última leitura (a DFP desse ano ainda pode não existir)."""
+    names = [f"dfp_cia_aberta_{y}.zip" for y in range(2010, last)] + [f"itr_cia_aberta_{y}.zip" for y in range(2011, last + 1)]
+    return [n for n in names if not (folder / n).is_file()]
+
+
 if __name__ == "__main__":
     with open(HERE / "notas_caixa.csv", encoding="utf-8", newline="") as f:
-        companies = {r["company_id"] for r in csv.DictReader(f)}
+        read = list(csv.DictReader(f))
+    companies, last = {r["company_id"] for r in read}, max(int(r["data"][:4]) for r in read)
+    absent = missing(Path(sys.argv[1]), last)
+    if absent:
+        raise SystemExit(f"faltam zips, e a lista sairia incompleta: {absent}")
     paths, dictionary = sorted(Path(sys.argv[1]).glob("*_cia_aberta_20??.zip")), load(ROOT)
     rows = sorted(w for p in paths for w in windows(p, companies, dictionary))
     print(len(paths), "zips,", len(rows), "janelas,", len({r[0] for r in rows}), "companhias")
