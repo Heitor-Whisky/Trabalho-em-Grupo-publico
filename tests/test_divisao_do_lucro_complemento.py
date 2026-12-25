@@ -107,7 +107,10 @@ def test_o_trimestre_em_branco_sai_da_dre_inteira_e_as_regras_gravadas_sao_as_da
     gravadas = [r for r in todas if r["rule_id"].startswith(em_branco.PREFIXO)]
     outras = {r["match"].get("canonical_id") for r in todas if not r["rule_id"].startswith(em_branco.PREFIXO)}
     assert gravadas == em_branco.regras(outras) and gravadas
-    assert {r["action"] for r in gravadas} == {"mark_not_reported_window"} and {r["match"]["consolidated"] for r in gravadas} == {True, False}
+    vazias = {(r["document_id"], r["account_code"]) for r in em_branco.ler() if r["acumulado_de_outro_periodo"] == "sim"}
+    assert {(r["match"]["document_id"], r["match"]["account_code"]) for r in gravadas if r["action"] == "restrict"} == vazias
+    assert {d for d, _ in vazias} == {"50061", "51805", "59161", "60601", "60908"} and ("60601", "3.11") not in vazias
+    assert {r["action"] for r in gravadas} == {"mark_not_reported_window", "restrict"} and {r["match"]["consolidated"] for r in gravadas} == {True, False}
     vezes = Counter(r["match"].get("canonical_id") for r in todas)
     assert {vezes[r["match"]["canonical_id"]] for r in gravadas} == {1}
     contas = defaultdict(set)
@@ -115,7 +118,7 @@ def test_o_trimestre_em_branco_sai_da_dre_inteira_e_as_regras_gravadas_sao_as_da
         contas[tuple(r["match"][k] for k in ("document_id", "consolidated", "end_date"))].add(r["match"]["account_code"])
     janelas = {tuple(r["match"][k] for k in ("document_id", "consolidated", "end_date")) for r in gravadas}
     # em dois trimestres da 011207, o catálogo da v17 já tem a regra do lucro
-    assert len(janelas) == 107 and sum({"3.01", "3.05", "3.11"} <= contas[j] for j in janelas) >= 105
+    assert len(janelas) == 108 and sum({"3.01", "3.05", "3.11"} <= contas[j] for j in janelas) >= 106
 
 
 @pytest.mark.parametrize("muda, certo", [({}, True), ({"valor": "5"}, False), ({"maior_valor_da_dre": "7000"}, False), ({"acumulado": "100000"}, False), ({"acumulado": "0"}, False)])

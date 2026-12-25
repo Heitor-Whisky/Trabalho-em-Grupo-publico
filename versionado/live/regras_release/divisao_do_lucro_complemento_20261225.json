@@ -1,7 +1,7 @@
 {
  "id": "divisao_do_lucro_complemento_20261225",
  "data": "2026-12-25",
- "descricao": "Complemento da divisão do lucro entre controladores e minoritários, em todas as versões de todos os documentos. As regras curadas OWNERS_CONFIRMED_BY_DOCUMENT_ gravam o lucro individual na parte dos controladores quando o resto do lucro é confirmado por outro número; as BLANK_QUARTER_ marcam como não informado o trimestre isolado em que a DRE inteira está em zero e que o acumulado desmente. O lucro total não muda de valor. Os padrões são largos porque só cobrem a célula cuja linhagem traz a marca.",
+ "descricao": "Complemento da divisão do lucro entre controladores e minoritários, em todas as versões de todos os documentos. As regras curadas OWNERS_CONFIRMED_BY_DOCUMENT_ gravam o lucro individual na parte dos controladores quando o resto do lucro é confirmado por outro número; as BLANK_QUARTER_ marcam como não informado o trimestre isolado em que a DRE inteira está em zero e que o acumulado desmente; onde o acumulado é de outro período, a linha fica vazia. O lucro total não muda de valor. Os padrões são largos porque só cobrem a célula cuja linhagem traz a marca.",
  "decisao": "pesquisador, cartão de 25/12/2026 02:25 UTC: \"Usar, com a confirmação exata\"; e os cartões de 24/12 23:24 UTC e 25/12 00:08 UTC",
  "documentos": [
   "versionado/live/regras_curadas.json"

@@ -38,7 +38,11 @@ Em todos os critérios, os controladores recebem o lucro individual, e os minori
 
 Schlosser (003549), Cobrasma (004448), IGB (006815), CCX (020184), CEG (016616) e outras deixaram em branco a coluna do trimestre isolado, e a CVM guarda zero em todas as contas da DRE. O acumulado do mesmo documento mostra que houve resultado. Na v17, o zero entrava nos doze meses: na CCX, em 06/2016, o EBIT saía −16.607, e pelos acumulados é −300.673 (R$ mil).
 
-`gerar_trimestres_em_branco.py` marca essas contas como não informadas (`mark_not_reported_window`, regras `BLANK_QUARTER_`), no consolidado e no individual. O motor passa a tirar o trimestre da diferença dos acumulados, como faz com qualquer trimestre que a companhia não publica. A regra exige a DRE inteira em zero, o acumulado do lucro diferente de zero e uma mudança dele acima de R$ 4 mil contra o acumulado anterior. São 2.914 regras, uma por conta, em 107 trimestres (40 documentos, 13 companhias). Em dois deles o acumulado anterior veio num documento posterior, e a regra vale desde essa entrega.
+`gerar_trimestres_em_branco.py` marca essas contas como não informadas (`mark_not_reported_window`, regras `BLANK_QUARTER_`), no consolidado e no individual. O motor passa a tirar o trimestre da diferença dos acumulados, como faz com qualquer trimestre que a companhia não publica. A regra exige a DRE inteira em zero, o acumulado do lucro diferente de zero e uma mudança dele acima de R$ 4 mil contra o acumulado anterior. São 2.941 regras, uma por conta, em 108 trimestres (40 documentos, 13 companhias). Quando falta o acumulado anterior consolidado, serve de prova o branco da demonstração individual do mesmo documento (36120 e 51805), e a regra vale desde a entrega: o trimestre fica vazio até haver com o que derivar.
+
+**Quando o acumulado também está errado.** Em dois ITR, a companhia digitou o trimestre na coluna do acumulado: 011215 (60601, 3T16) e Cobrasma individual (50061, 2T15). A diferença sairia errada, e a linha fica vazia (`restrict`, 114 regras). Vale também para os trimestres que usariam esses acumulados (51805) e para o documento que repete o número errado no comparativo (59161 e 60908). A exceção é a linha cujo acumulado já é corrigido desde a mesma entrega em todos os documentos que o publicam: o lucro do 60601. As provas são as das contas que o próprio documento desmente (PR 221). **Esta entrega e o PR 221 têm de entrar na mesma rodada**: sem ele, o lucro do 3T16 da 011215 sairia +2.049, e o certo é −2.281 (R$ mil).
+
+**O que segue em zero.** O comparativo consolidado do 2T20 da Schlosser no 107954: as linhas já têm a regra de escala do catálogo da v17, e uma segunda seria conflito. O zero pode voltar na visão reapresentada a partir de 08/2021.
 
 ## O que fica de fora
 
@@ -56,5 +60,5 @@ python versionado/audits/divisao_do_lucro_complemento_20261225/gerar_trimestres_
 
 Sem `--gravar`, só conferem que as regras do arquivo são as que saem das listas. `tests/test_divisao_do_lucro_complemento.py` faz o mesmo e testa cada critério.
 
-- **Controles do motor** (`AccountingControls`), com e sem as 3.503 regras, nas linhas do lucro, da DMPL e dos minoritários desses documentos, e na DRE inteira dos trimestres em branco: todas as regras são aceitas, nenhuma linha tem duas, e 382 linhas que o controle da soma deixava vazias voltam com o valor publicado, porque a soma fecha. Nenhuma outra célula muda.
+- **Controles do motor** (`AccountingControls`), com e sem as 3.530 regras, nas linhas do lucro, da DMPL e dos minoritários desses documentos, e na DRE inteira dos trimestres em branco: todas as regras são aceitas, nenhuma linha tem duas, e 382 linhas que o controle da soma deixava vazias voltam com o valor publicado, porque a soma fecha. Nenhuma outra célula muda.
 - **Contra outros documentos.** Onde outro documento da companhia publica a mesma janela com o mesmo total e outra divisão, ao menos um traz o valor da regra em todos os casos (70 janelas).

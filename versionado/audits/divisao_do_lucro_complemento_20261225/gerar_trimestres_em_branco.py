@@ -2,7 +2,8 @@
 
 Uso: python versionado/audits/divisao_do_lucro_complemento_20261225/gerar_trimestres_em_branco.py [--gravar]
 
-O mecanismo está em LEIA_ME.md. ``trimestres_em_branco.csv`` traz uma linha por conta da DRE desses trimestres, tirada das tabelas liberadas. O script confere em cada linha que o valor
+O mecanismo está em LEIA_ME.md. A janela em branco conta como não informada, e o motor a tira da diferença dos acumulados. Onde o acumulado está provado como de outro período
+(``acumulado_de_outro_periodo``), a diferença sairia errada, e a linha fica vazia (``restrict``). ``trimestres_em_branco.csv`` traz uma linha por conta da DRE desses trimestres, tirada das tabelas liberadas. O script confere em cada linha que o valor
 é zero e que o acumulado do lucro desmente o zero, e para se uma não atende. Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
 """
 import csv
@@ -44,10 +45,13 @@ def regras(ocupadas=frozenset()):
         consolidado = r["consolidated"] == "true"
         match = {k: r[k] for k in ("company_id", "document_id")} | {"filing_version": int(r["filing_version"]), "statement_type": "DRE", "account_code": r["account_code"], "consolidated": consolidado}
         match |= {k: r[k] for k in ("start_date", "end_date", "currency", "scale")} | {"equity_column": None, "exercise_order": r["exercise_order"], "canonical_id": r["canonical_id"]}
-        onde = (f"DRE {'consolidada' if consolidado else 'individual'}, {r['start_date']} a {r['end_date']}: todas as contas em zero. O lucro acumulado até {r['end_date']} "
+        trocado = r["acumulado_de_outro_periodo"] == "sim"
+        da_individual = " da demonstração individual do mesmo documento" if consolidado and r["prova_no_escopo"] == "individual" else ""
+        onde = (f"DRE {'consolidada' if consolidado else 'individual'}, {r['start_date']} a {r['end_date']}: todas as contas em zero. O lucro acumulado{da_individual} até {r['end_date']} "
                 f"({mil(r['acumulado'])}) menos o do acumulado anterior ({mil(r['anterior'])}, documento {r['anterior_documento']}) dá {mil(Decimal(r['acumulado']) - Decimal(r['anterior']))}: "
-                "a companhia não preencheu o trimestre. A janela não foi informada, e o motor a tira dos acumulados.")
-        saida.append({"rule_id": f"{PREFIXO}{r['document_id']}_{r['canonical_id'][:18]}", "match": match, "action": "mark_not_reported_window", "review_status": "approved",
+                "a companhia não preencheu o trimestre. "
+                + ("O acumulado publicado é o de outro período, e a diferença não vale: a linha fica vazia." if trocado else "A janela não foi informada, e o motor a tira dos acumulados."))
+        saida.append({"rule_id": f"{PREFIXO}{r['document_id']}_{r['canonical_id'][:18]}", "match": match, "action": "restrict" if trocado else "mark_not_reported_window", "review_status": "approved",
                       "reason": "quarter_left_blank_as_zero_contradicted_by_year_to_date", "category": "documentary_contradiction", "expected_normalized_value": "0",
                       "source_url": RAD.format(r["document_id"]), "source_sha256": r["source_sha256"], "source_location": onde,
                       "evidence_available_date": max(r["filing_date"], r["anterior_entrega"]), "review_date": "2026-12-25"})
