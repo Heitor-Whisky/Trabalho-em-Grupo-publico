@@ -17,6 +17,7 @@ RAD = "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoI
 VERSAO = AQUI.name
 SELETORES = ("company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency", "scale", "equity_column", "exercise_order", "canonical_id")
 NOME = re.compile(r"n[ãa]o controladores|minorit[áa]rios|participantes em scps", re.I)
+DIVISAO = "a divisão entre os sócios, que repete a parcela com o mesmo sinal"
 FOLGA = Decimal(2000)  # arredondamento de duas parcelas em milhares
 
 
@@ -44,10 +45,19 @@ def ler_janela(quadros):
     if not perto(dre["3.09"] + dre["3.10"], dre["3.11"]):
         return None, "a_soma_nao_fecha"
     adicionado, fluxo = valor("DVA", "7.08.04"), valor("DFC_MI", "6.01.01.01")
+    mutacao = [valor("DMPL", "5.05.01", c) for c in ("Patrimônio Líquido Consolidado", "Patrimônio Líquido", "Participação dos Não Controladores")]
+    individual = valor("DRE", "3.11", consolidado="False")
+    igual = perto(individual, dre["3.11"])
+    divisao = [dre.get("3.11.01"), dre.get("3.11.02")]
+    # Quando o publicado já soma as duas partes, a 3.10 é mesmo de operação descontinuada, ainda que uma conta dentro dela fale dos minoritários.
+    if not igual and all(divisao) and perto(sum(divisao), dre["3.11"]) and (perto(individual, divisao[0]) or all(map(perto, mutacao, (dre["3.11"], *divisao)))):
+        return None, "o_publicado_ja_soma_as_duas_partes"
     nomes = {c: quadros["True", "DRE", c, ""]["account_name"] for c in dre if c.startswith("3.10.")}
     chamadas = [c for c in nomes if NOME.search(nomes[c]) and dre[c]]
     candidatas = [(sum(dre[c] for c in chamadas), " e ".join(chamadas), chamadas)] if chamadas else [(dre[c], c, []) for c in ("3.10", "3.10.01", "3.10.02") if dre.get(c)]
     for parcela, conta, chamadas in candidatas:
+        if abs(parcela) <= FOLGA:
+            continue
         certo, provas = dre["3.11"] - parcela, []
         if chamadas:
             provas.append("o nome da conta (" + "; ".join(nomes[c] for c in chamadas) + ")")
@@ -56,17 +66,19 @@ def ler_janela(quadros):
         if perto(valor("DMPL", "5.05.01", "Participação dos Não Controladores"), -parcela) and perto(valor("DMPL", "5.05.01", "Patrimônio Líquido Consolidado"), certo):
             provas.append("a mutação do patrimônio (5.05.01)")
         if perto(dre.get("3.11.02"), parcela) and perto(dre.get("3.11.01"), certo) or perto(dre.get("3.11.01"), parcela) and perto(dre.get("3.11.02"), certo):
-            provas.append("a divisão entre os sócios, que repete a parcela com o mesmo sinal")
-        if not provas:
+            provas.append(DIVISAO)
+        tres = all(map(perto, mutacao, (certo, dre["3.11"], -parcela)))
+        if not provas or provas == [DIVISAO] and not igual:  # sozinha, a divisão pode ser a de uma operação descontinuada de verdade
             continue
-        # O total certo soma as duas partes. Outro quadro confirma a dos controladores ou o próprio total, e nenhum terceiro valor aparece em dois quadros.
+        # O total certo soma as duas partes. Outro quadro confirma a dos controladores ou o próprio total, a individual não desmente a dos controladores, e nenhum terceiro
+        # valor aparece em dois quadros.
         confirma = [nome for nome, sim in (
-            ("o lucro da demonstração individual é igual à parte dos controladores", perto(valor("DRE", "3.11", consolidado="False"), dre["3.11"])),
-            ("a mutação do patrimônio traz a mesma parte dos controladores", perto(valor("DMPL", "5.05.01", "Patrimônio Líquido"), dre["3.11"])),
+            ("o lucro da demonstração individual é igual à parte dos controladores", igual),
+            ("a mutação do patrimônio traz a mesma parte dos controladores", perto(mutacao[1], dre["3.11"])),
             ("o valor adicionado traz o mesmo lucro total", perto(adicionado, certo)), ("o fluxo de caixa parte do mesmo lucro total", perto(fluxo, certo))) if sim]
-        if perto(adicionado, fluxo) and not perto(adicionado, certo) and not perto(adicionado, dre["3.11"]):
+        if individual is not None and not igual and not tres or perto(adicionado, fluxo) and not perto(adicionado, certo) and not perto(adicionado, dre["3.11"]):
             confirma = []
-        return {"parcela": parcela, "conta": conta, "provas": provas, "confirma": confirma, "controladores": perto(valor("DRE", "3.11", consolidado="False"), dre["3.11"]), "publicado": dre["3.11"], "certo": certo, "dre": dre,
+        return {"parcela": parcela, "conta": conta, "provas": provas, "confirma": confirma, "controladores": igual, "publicado": dre["3.11"], "certo": certo, "dre": dre,
                 "novas": {"3.10": dre["3.10"] - parcela, "3.11": certo, "3.11.01": dre["3.11"], "3.11.02": -parcela}}, ""
     return None, "nada_diz_que_e_dos_minoritarios"
 

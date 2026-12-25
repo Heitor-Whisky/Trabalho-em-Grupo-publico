@@ -2,8 +2,8 @@
 
     python versionado/audits/minoritarios_na_descontinuada_20261224/buscar.py --linhas "PASTA/accounting_released/*.parquet" --saida faltam.parquet
 
-Aplica ``gerar_regras.ler_janela`` às linhas liberadas e tira o que já está em linhas.csv ou já tem o lucro corrigido por outra regra curada. Sai com 1 quando sobra
-janela sem leitura. ``--saida`` grava as linhas dos documentos que sobram, no formato de linhas.csv.
+Aplica ``gerar_regras.ler_janela`` às linhas liberadas e tira o que já está em linhas.csv ou já tem o lucro corrigido por outra regra curada. O documento entra
+quando alguma janela dele difere 1% ou mais do publicado, e então entram todas; os outros só são contados. Sai com 1 quando sobra janela sem leitura. ``--saida`` grava as linhas dos documentos que sobram, no formato de linhas.csv.
 """
 import argparse
 import csv
@@ -18,6 +18,7 @@ import gerar_regras as gerador
 COLUNAS = ["company_id", "document_id", "filing_version", "filing_date", "statement_type", "account_code", "account_name", "consolidated", "start_date", "end_date", "currency", "scale",
            "equity_column", "exercise_order", "canonical_id", "analytic_value", "source_sha256"]
 JANELA = ["document_id", "start_date", "end_date"]
+CORTE = 0.01
 PARTES = ["Participação dos Não Controladores", "Patrimônio Líquido", "Patrimônio Líquido Consolidado"]
 
 
@@ -50,7 +51,7 @@ def achadas(linhas):
         grupos.setdefault(tuple(r[c] for c in JANELA), {})[str(r["consolidated"]), r["statement_type"], r["account_code"], r["equity_column"] or ""] = texto
     saida = []
     for janela, quadros in sorted(grupos.items()):
-        if not {("True", "DRE", c, "") for c in ("3.09", "3.10", "3.11")} <= set(quadros) or not all(quadros["True", "DRE", c, ""]["analytic_value"] for c in ("3.09", "3.11")):
+        if not all(quadros.get(("True", "DRE", c, ""), {}).get("analytic_value") for c in ("3.09", "3.10", "3.11")):
             continue
         lida, _ = gerador.ler_janela(quadros)
         if lida:
@@ -70,8 +71,9 @@ def main(argv=None):
         lidas = {r["canonical_id"] for r in csv.DictReader(arquivo)}
     lidas |= {r["match"].get("canonical_id") for r in json.loads(gerador.REGRAS.read_text(encoding="utf8"))["rules"]}
     todas = achadas(linhas)
-    faltam = [j for j in todas if j["canonical_id"] not in lidas]
-    print(f"{len(todas)} janelas com o erro; sem leitura: {len(faltam)}, em {len({j['document_id'] for j in faltam})} documentos")
+    grandes = {j["document_id"] for j in todas if abs(int(j["certo"]) - int(j["publicado"])) >= CORTE * abs(int(j["publicado"]))}
+    faltam = [j for j in todas if j["document_id"] in grandes and j["canonical_id"] not in lidas]
+    print(f"{len(todas)} janelas com o erro, {sum(j['document_id'] in grandes for j in todas)} delas em documentos com diferença de 1% ou mais; sem leitura: {len(faltam)}, em {len({j['document_id'] for j in faltam})} documentos")
     for j in faltam:
         print(" ", j["company_id"], j["document_id"], j["start_date"], "a", j["end_date"], j["publicado"], "contra", j["certo"], "|", j["provas"], "|", j["confirma"] or "sem confirmação")
     if args.saida:

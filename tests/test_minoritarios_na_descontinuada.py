@@ -69,10 +69,22 @@ def test_o_total_corrigido_e_a_soma_das_duas_partes(catalogo):
     ({"nome": "Resultado da operação vendida"}, "nada_diz_que_e_dos_minoritarios"),
     ({"3.11": 90}, "a_soma_nao_fecha"),
     ({"3.10": 0}, "sem_valor_na_descontinuada"),
+    ({"3.11.01": 90, "3.11.02": -10, "individual": 90}, "o_publicado_ja_soma_as_duas_partes"),  # Alpargatas 2020: a conta fala dos minoritários da operação vendida
+    ({"nome": "Resultado da operação vendida", "3.11.01": 100, "3.11.02": -20, "individual": 70}, "nada_diz_que_e_dos_minoritarios"),  # Marfrig 06/2012
 ])
 def test_operacao_descontinuada_de_verdade_nao_muda(gerador, troca, motivo):
-    contas = {"3.09": 100, "3.10": -20, "3.10.01": -20, "3.11": 80, "3.11.01": 80, "3.11.02": 0} | {k: v for k, v in troca.items() if k != "nome"}
+    contas = {"3.09": 100, "3.10": -20, "3.10.01": -20, "3.11": 80, "3.11.01": 80, "3.11.02": 0} | {k: v for k, v in troca.items() if k not in ("nome", "individual")}
     quadros = {("True", "DRE", c, ""): {"analytic_value": str(v * 1_000_000), "account_name": troca.get("nome", "Participação de não controladores") if c == "3.10.01" else c}
                for c, v in contas.items()}
-    quadros["False", "DRE", "3.11", ""] = {"analytic_value": "80000000", "account_name": "Lucro"}
+    quadros["False", "DRE", "3.11", ""] = {"analytic_value": str(troca.get("individual", 80) * 1_000_000), "account_name": "Lucro"}
     assert gerador.ler_janela(quadros) == (None, motivo)
+
+
+def test_individual_que_desmente_a_parte_dos_controladores_deixa_vazio(gerador):
+    """Equatorial 2009, na DFP 2010 v1: o valor adicionado diz de quem é a parcela, mas a individual traz outro lucro."""
+    valores = {"3.09": 100, "3.10": -20, "3.11": 80, "3.11.01": 0, "3.11.02": 80}
+    quadros = {("True", "DRE", c, ""): {"analytic_value": str(v * 1_000_000), "account_name": c} for c, v in valores.items()}
+    quadros["True", "DVA", "7.08.04.04", ""] = {"analytic_value": "20000000", "account_name": "Participação dos não controladores"}
+    quadros["False", "DRE", "3.11", ""] = {"analytic_value": "75000000", "account_name": "Lucro"}
+    lida, _ = gerador.ler_janela(quadros)
+    assert lida["confirma"] == [] and not lida["controladores"]
