@@ -20,13 +20,15 @@ The panel comes from panel_release.deliver, the code that made v17, fed with a c
   cells a rule rewrote instead of failing on them. A company has a new input only when its documents (or its account controls) changed (input_changes): a new dictionary reads more
   rows of the same documents of every company, and that is the rules' to explain, not a new input. Without a rule, such a change stops the release.
 - a version left out (marketdata/live/versions.py, run prepared with --versoes-fora): the cells that read it before, or read its restatement now, change because of it, and
-  pit_no_rewrite counts them apart (update.VERSIONS_OUT) instead of failing on them. So are the cells that read a first version of the RAD that entered (update.FIRST_VERSIONS).
+  pit_no_rewrite counts them apart (update.VERSIONS_OUT) instead of failing on them. So are the cells that read a first version of the RAD that entered (update.FIRST_VERSIONS), and those read one by one (update.READ_FILE).
 - the lineage cites some documents by number alone (the proven values of the revenue breaks, versionado/live/quebras_excecoes.json): the release lineage cites the full key, found in the
   run's documents (_slim_lineage), and stops when a number does not have exactly one. The CVM open data keep only the surviving version of a document, so the point-in-time list
   lacks a version filed and then replaced, which a proof may cite (BR_CVM_011207, DFP 2012 v1, 36116). A number absent from the point-in-time list is looked up in the restated
   list, which keeps every version, and taken only when it has exactly one key there and the point-in-time list has a later version (higher filing_version) of the same company,
   type and reference date: a replaced version, not a document the point-in-time run never saw. Its filing date counts in the date a cell is known (tables.known_later,
   ``extra``), and release.json lists it under versoes_substituidas_citadas (key, filing date, the later version). The same rule for every company.
+- the lineage also cites the documents where a company printed its EBITDA (IPE), which are not statements and so are in no list of the run: their filing date comes from the
+  run's own catalog of disclosed EBITDA (disclosed_documents) and counts in the date a cell is known. An IPE outside the catalog still stops the release.
 - suspected scale is not fatal here, unlike in v17: rows nobody reviewed go to the curation queue (marketdata/live/curation.py) instead.
 - the curation queue carries the previous release's open findings and leaves out the ones decided in versionado/live/curadoria_decisoes.json (curation.carry). The registry is checked before
   anything is built, and its sha256 goes to release.json. The previous queue is read, never rewritten; a previous release that lists one stops the release when the file is missing.
@@ -236,13 +238,17 @@ def withdrawn_versions(run: update.Run) -> list:
 
 
 def first_versions(run: update.Run, previous_documents: Path) -> list:
-    """The document_key of the first versions of the RAD the run reads (preparo.json of ``preparar --versao1``: ``por_versao``) and the previous release did not have, or []."""
+    """The document_key of the first versions of the RAD the run added (preparo.json of ``preparar --versao1``: ``por_versao``) and the previous release did not have, or []. One that
+    entered only the restated list counts too (34 of the 59 of the run of 13/12/2026): the engine weighs every version it knows, in both views. In that list, a version the
+    preparation left out with a cause was already in the earlier run, or did not enter."""
     path = run.work / "preparo.json"
-    listed = set((json.loads(path.read_text("utf8")) if path.exists() else {}).get("por_versao") or {})
+    listed = (json.loads(path.read_text("utf8")) if path.exists() else {}).get("por_versao") or {}
     if not listed:
         return []
+    number = lambda k: k.rsplit("|", 1)[-1]
     keys = lambda source: set(pl.read_parquet(source, columns=["document_key"])["document_key"].to_list())
-    return sorted(k for k in keys(pit_documents(run)) - keys(previous_documents) if k.rsplit("|", 1)[-1] in listed)
+    added = {k for k in keys(pit_documents(run)) if number(k) in listed} | {k for k in keys(restated_documents(run)) if not listed.get(number(k), {"causa": True}).get("causa")}
+    return sorted(added - keys(previous_documents))
 
 
 def expected_new_keys(run_keys: pl.DataFrame, previous_keys: pl.DataFrame, changed: list) -> pl.DataFrame:
@@ -353,15 +359,15 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
     gate = update.rewrite_gate(previous["linhagem"], str(previous["documentos"]), run.work / "pit/reintegrado/analytical_long.parquet", rules=rules,
                                allowed_out=work / "reescritas_por_regra.parquet", withdrawn=withdrawn, sources_out=work / "fontes_mudadas.parquet",
                                recipes=recipe_receipt(run), partitions=integration_partitions(run),
-                               first_versions=entered) | {"contra": f"release {previous['nome']}"}
+                               first_versions=entered, read_one_by_one=update.read_rewrites(root)) | {"contra": f"release {previous['nome']}"}
     (work / "gate_pit_no_rewrite.json").write_text(json.dumps(gate, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     if not gate["ok"]:
         raise PublishError(f"pit_no_rewrite contra {previous['nome']}: {gate['reescritas']} células reescritas, por exemplo {gate['exemplos'][:3]}")
     cutoff = restated_cutoff(run)
     if cutoff < previous["corte_reapresentado"]:
         raise PublishError(f"o corte do reapresentado voltou: {previous['corte_reapresentado']} no release anterior, {cutoff} na rodada")
-    restated_documents = pl.read_parquet(json.loads(run.config("run_restated").read_text("utf8"))["documents"], columns=["company_id", "document_id", "filing_date"])
-    by_cutoff = seen_by_the_cutoff(restated_documents, previous["corte_reapresentado"], cutoff, changed)
+    restated_rows = pl.read_parquet(restated_documents(run), columns=["company_id", "document_id", "filing_date"])
+    by_cutoff = seen_by_the_cutoff(restated_rows, previous["corte_reapresentado"], cutoff, changed)
     gap_config = json.loads(run.config("lacunas_pit_final").read_text("utf8")) | {"baseline": str(previous["lacunas"])}
     (work / "lacunas.json").write_text(json.dumps(gap_config, ensure_ascii=False, indent=1), encoding="utf8")
     subprocess.run([sys.executable, "-m", "marketdata", "audit-gaps", str(work / "lacunas.json"), str(work / "lacunas")], check=True, cwd=root, stdout=subprocess.DEVNULL)
@@ -400,7 +406,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
         raise PublishError(f"companhia vista só pelo corte do reapresentado mudou fora dele: {stray.head(5).rows()}")
     rule_receipt = rule_check(rules, changes, work / "lacunas", changed, by_cutoff, universe=work / "universo_release.parquet", rewrites=gate.get("reescritas_por_regra", {}),
                               sources=work / "fontes_mudadas.parquet") if rules else None
-    restated_list = Path(json.loads(run.config("run_restated").read_text("utf8"))["documents"])
+    restated_list = Path(restated_documents(run))
     # a replaced version a proof cites (absent from the point-in-time list, which keeps the surviving version only) comes from the restated list, and its filing date counts
     replaced = _slim_lineage(run.work / "pit/reintegrado/analytical_long.parquet", staging / "linhagem_pit.parquet", Path(pit_documents(run)), fallback=restated_list)
     _slim_lineage(run.work / "restated/reintegrado/analytical_long.parquet", staging / "linhagem_reapresentado.parquet", restated_list)
@@ -409,7 +415,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
     signatures.write_parquet(staging / "assinaturas_companhias.parquet")
     tables.column_classes(staging / "linhagem_pit.parquet", staging / "painel_fundamentos.parquet").write_csv(staging / "colunas.csv")
     known, cells, missing = tables.known_later(staging / "linhagem_pit.parquet", staging / "documentos.parquet", V17_SUBSTITUTED,
-                                               extra={r["chave"]: r["entrega"] for r in replaced} if replaced else None)
+                                               extra={r["chave"]: r["entrega"] for r in replaced} | disclosed_documents(run) or None)
     if missing.len():
         raise PublishError(f"{missing.len()} documentos da linhagem fora da lista de documentos da rodada: {missing.head(4).to_list()}")
     known.write_parquet(staging / "conhecimento_celulas.parquet")
@@ -435,7 +441,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
                "versoes_fora": {"versoes": [e["document_key"] for e in withdrawn], "reescritas_pit": gate.get("reescritas_versoes_fora", 0)} if withdrawn else None,
                "versao1": {"versoes": entered, "reescritas_pit": gate.get("reescritas_versao1", 0)} if entered else None,
                "versoes_substituidas_citadas": replaced or None, "corte_reapresentado": cutoff, "companhias_pelo_corte": by_cutoff,
-               "pit_no_rewrite": {k: gate[k] for k in ("contra", "celulas_conferidas", "reescritas", "reescritas_por_regra", "reescritas_versoes_fora", "reescritas_versao1") if k in gate}, "regras": rule_receipt,
+               "pit_no_rewrite": {k: gate[k] for k in ("contra", "celulas_conferidas", "reescritas", "reescritas_por_regra", "reescritas_versoes_fora", "reescritas_versao1", "reescritas_lidas") if k in gate}, "regras": rule_receipt,
                "colunas_de_resumo": summary_receipt(changes, changed, by_cutoff) if rules else None,
                "chaves_novas": new_keys.height, "linhas": manifest["rows"], "companhias": manifest["companies"],
                "curadoria_pendente": queue.height, "curadoria": carried, "curadoria_decisoes": decisions_receipt(root, decisions), "companhias_propostas": proposed, "celulas_conhecidas_depois": known.height, "celulas_com_valor": cells.height,
@@ -516,6 +522,24 @@ def decisions_receipt(root: Path, decisions: pl.DataFrame) -> Optional[dict]:
 
 def pit_documents(run: update.Run) -> str:
     return json.loads(run.config("run_pit").read_text("utf8"))["documents"]
+
+
+def disclosed_documents(run: update.Run) -> dict:
+    """{document_key: filing date} of the documents where the companies printed the EBITDA the run read (update._disclosed_judge: the catalog its configuration names). They
+    are IPE files, not statements, so no list of documents of the run has them; their filing date counts in the date a cell is known. Empty in a run without the catalog."""
+    config = run.config("current_config_v17")
+    catalog = json.loads(config.read_text("utf8")).get("disclosed_ebitda_judge") if config.exists() else None
+    if not catalog:
+        return {}
+    dates = {}
+    for r in json.loads(Path(catalog).read_text("utf8"))["records"]:
+        if dates.setdefault(r["document_key"], r["filing_date"]) != r["filing_date"]:
+            raise PublishError(f"duas datas de entrega para {r['document_key']} no catálogo do EBITDA divulgado")
+    return dates
+
+
+def restated_documents(run: update.Run) -> str:
+    return json.loads(run.config("run_restated").read_text("utf8"))["documents"]
 
 
 def _write_release_file(folder: Path, receipt: dict, absolute: bool) -> None:

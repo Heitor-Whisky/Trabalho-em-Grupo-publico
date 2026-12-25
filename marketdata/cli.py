@@ -323,7 +323,7 @@ def main() -> None:
     p_ff3 = subparsers.add_parser('ff3', help='The FF3 capitalization chain (share layer, documents, documental capitalization) with declared inputs')
     from marketdata.ff3.executar import adicionar_argumentos as ff3_arguments
     ff3_arguments(p_ff3)
-    p_sources = subparsers.add_parser('fontes', help='Keep a dated vintage of an outside series: NEFIN factors or the BCB CDI')
+    p_sources = subparsers.add_parser('fontes', help='Keep a dated vintage of an outside series (NEFIN, BCB CDI, CVM, market), or download a list of RAD documents')
     from marketdata.fundamentals.command import source_arguments
     source_arguments(p_sources)
     p_study = subparsers.add_parser('estudo', help='A research study on a frozen release: new, prepare, estimate, read, compare')
@@ -568,6 +568,9 @@ def main() -> None:
     if args.command == 'ff3':
         from marketdata.ff3.executar import executar as ff3_run
         raise SystemExit(ff3_run(args))
+    if args.command == 'fontes' and args.fonte == 'rad':  # fora de live/sources.py, que entra no código do mercado da versão da base
+        from marketdata.live.rad_coletor import executar as rad_run
+        raise SystemExit(rad_run(args))
     if args.command == 'fontes':
         from marketdata.live.sources import run as sources_run
         sources_run(args)

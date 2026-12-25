@@ -2,7 +2,7 @@
 
 Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). Leituras e regras de quantidade da FF3 2.25, dos PRs 128 a 147; a continuação está em [ff3_2_25_alertas.md](ff3_2_25_alertas.md), e a tesouraria, em [capitalizacao_no_pacote.md](capitalizacao_no_pacote.md).
 
-**Seguem abertos em 24/12/2026** (cada um no seu lugar abaixo): a 013854, o resto da lista M1 (aumento contado antes da homologação) e as marcas e limites que não mudam valor.
+**Seguem abertos em 25/12/2026:** aplicar, na versão seguinte à Base 4.0, os aumentos contados antes da homologação ([lista de 25/12/2026](../../../versionado/audits/ff3_homologacao_m1_20261225/LEIA_ME.md): 19 linhas de 8 companhias) e ler no RAD os 14 casos da mesma lista; e as marcas e limites que não mudam valor.
 
 ## Linhas com o aumento já homologado e a quantidade antiga (24/12/2026)
 
@@ -14,7 +14,7 @@ A quantidade de cada linha mensal da saída `_r69` foi comparada com a linha do 
 
 As chaves do PR 128 corrigem 011258 2010-12 e 2011-01 (`C6_17_3_DO_RAD`), 013765 2010-11 a 2011-07 (`VIZINHO_COM_QUADRO_DESATUALIZADO`), 016993 2010-08 a 2011-06 (`DISTRIBUICAO_NO_RAD`, as linhas viram NA) e 025461 2026-10 (`D35_QUADRO_DEPOIS_DA_APROVACAO`). Decidido (cartão do Heitor de 21/12/2026 08:21 UTC, "Só se um balanço confirmar"): a versão do FRE do RAD cujo total do quadro difere da distribuição de capital do próprio FRE só sai quando o ITR/DFP mais próximo antes ou depois da entrega, levado pelos eventos, confirma a distribuição. Provas no privado `claude/project-thread-nw6ypo`, `data/audits/conferencia_20261209/pc/parte_ff3_v2_25_r27a`, `_r27e` e `_r27f`. Estado de cada item:
 
-- **Versões que ficam sem balanço que decida.** Das 393 versões em que o quadro e a distribuição divergiam na `_r27f`, 234 ficavam: 92 porque o balanço confirma o quadro, 75 porque nenhum balanço confirmava a distribuição, 53 porque o quadro já está depois de um evento do próprio 17.3 e 14 sem balanço da companhia. Dos casos grandes, têm leitura, descarte ou ato curado a 020060 (FRE 39879), a 021636, a 020028, a 011320, a 025399 e a 013765 (FRE 2243). **Aberta:** a 013854 (10 vezes) não tem nenhuma linha curada. A contagem é de antes dos 11.982 balanços do PR 152: refazer na rodada final e ler a 013854.
+- **Versões que ficam sem balanço que decida.** Das 393 versões em que o quadro e a distribuição divergiam na `_r27f`, 234 ficavam: 92 porque o balanço confirma o quadro, 75 porque nenhum balanço confirmava a distribuição, 53 porque o quadro já está depois de um evento do próprio 17.3 e 14 sem balanço da companhia. Dos casos grandes, têm leitura, descarte ou ato curado a 020060 (FRE 39879), a 021636, a 020028, a 011320, a 025399 e a 013765 (FRE 2243). A 013854 (10 vezes) está certa: é o grupamento de 16/11/2015, e a distribuição do capital traz ali só as ações no mercado ([lista de 25/12/2026](../../../versionado/audits/ff3_homologacao_m1_20261225/LEIA_ME.md)). A contagem é de antes dos 11.982 balanços do PR 152 e não foi refeita: precisa das versões do FRE que estão no computador.
 - **Limitações registradas:** 018961 2010-12 (4,91 contra 5,83 bi na camada) é o critério contemporâneo (os aumentos de 09 e 20/12/2010 só aparecem no FRE de 10/01/2011). 011312 2024-05 (razão 1,0008 na `_r27f`) só volta se a conjunta repetir.
 
 ## PR 130 e PR 131 (21/12/2026)
@@ -49,7 +49,7 @@ Leitura em `pc/parte_ff3_documentos_baixados` (privado). Entraram 71 movimentos 
 - **Evento de ações entre a data do FRE e o documento (varredura das 190 linhas, 22/12/2026):** 9 linhas, 7 companhias. A quantidade está na base de depois na 022330 e na 016632 (crédito até 07/11/2011: 208.849.702 ON em 10/2011 e 358.849.702 em 11/2011), e na de antes na 007811 e na 021725. Na 002453 (12/2013) a bonificação paga em PN também às ON entra só com a parte das ON (129.449.622), porque o evento já traz a das PN.
 - **021725, 07 a 09/2016:** os FRE 58228, 59078 e 59695 trazem 12.549.020 ON; a homologação de 15/06/2016 e os FRE desde 25/10/2016 dão 30.250.395. As 12.549.020 são só a subscrição privada de 15/07/2016, depois cancelada, e não o total: os três quadros foram descartados. A varredura de 22/12/2026 (29.503 leituras de FRE) achou o mesmo defeito, o 17.1 lido traz só a emissão nova, em mais quatro companhias:
   - 017973, 07/2011 a 02/2012, com a formação de 2011: corrigida pelas atas 296206 e 299693.
-  - 020184, 06 a 11/2016: 5.670.764 ON de um aumento cancelado, no lugar de 17.012.293. A regra `FRE_SO_O_AUMENTO_PELO_17_1` (PR 137) foi feita para este defeito, mas a companhia não tem linha curada nem prova escrita: conferir na rodada final.
+  - 020184, 06 a 11/2016: conferida na rodada final, 17.012.293 ON (17.012.000 pelos balanços), sem o aumento cancelado. A regra `FRE_SO_O_AUMENTO_PELO_17_1` (PR 137) foi feita para este defeito.
   - 021636, 03 e 04/2011 e 08 a 12/2011: corrigida em `leituras_curadas` (FRE 4787, 5763, 6620 e 11417).
   - 022284, 05 a 08/2011: corrigida em `leituras_curadas` (FRE 6733, 145.000.000 ON).
 - **018490, 10/2010, e 008605, 04/2016:** os dois eventos entraram em `eventos_data_ex` (IPE 260917 e 513316). A quantidade está certa. Falta ver na rodada final se a base diária ampliada passa a ajustar o preço delas.
@@ -136,7 +136,7 @@ Leituras V a ZA (`pc/parte_ff3_leituras_v` a `parte_ff3_leituras_za` do branch `
 - **Os itens que estavam abertos aqui:**
   - **022020, resolvida:** quatro leituras corrigidas, com a data da prova: 201.329.600 em 01 e 02/2012 e 216.799.134 de 03/2012 em diante. As linhas até 12/2011 usam o capital de antes, porque o ato das 2.439.944 ON só foi entregue em 02/01/2012 (IPE 315887).
   - **024058, resolvida:** a RCA de 26/10/2016 (IPE 535331) homologa a oferta, e valem 114.898.767 ON desde a entrega, em 27/10/2016. A linha de 10/2016 fica sem valor pela tesouraria, que o FRE e o ITR contam de modo diferente.
-  - **Homologação das demais (revisão do PR 142, M1), ABERTA:** a varredura aceitou o quadro que o ITR seguinte confirma, mas ele só prova a quantidade final, não que as ações já existiam no fim do mês. Eram 79 pares de FRE e espécie, de 34 companhias (lista em `pc/parte_ff3_homologacao_m1`, privado). As seis citadas aqui antes (022500, 020354, 020435, 020990, 020605 e 024392) têm leitura curada, e `leituras_curadas` traz hoje 140 linhas de 57 companhias cuja causa cita a homologação. Falta cruzar a lista dos 79 com os insumos de hoje e dizer quantos pares sobram.
+  - **Homologação das demais (revisão do PR 142, M1), lida em 25/12/2026:** o quadro que o ITR seguinte confirma só prova a quantidade final, não que as ações já existiam no fim do mês. Em vez de só os 79 pares, foram varridas todas as altas da rodada final (1.658, 316 com sinal de homologação posterior): 19 linhas de 8 companhias erradas e provadas, e 14 casos que esperam documento do RAD ([lista de 25/12/2026](../../../versionado/audits/ff3_homologacao_m1_20261225/LEIA_ME.md)).
   - **026069:** o desdobramento de 1 para 240 (ata 880835, 02/07/2021) não está no razão de eventos. É de antes da estreia na bolsa; a linha de 07/2021 usa o total da ata (IPE 886486). Fica.
 
 ## Últimas leituras da fase E (E5ar e E5as, 22/12/2026)

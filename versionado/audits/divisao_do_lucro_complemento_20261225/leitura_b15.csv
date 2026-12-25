@@ -1,0 +1,131 @@
+company_id,visao,reference_date,variable,caso,antes_mil,com_o_pr_226_mil,pelo_individual_mil,com_o_complemento_mil,situacao,motivo
+BR_CVM_000140,pit,2011-06-30,net_income_owners_ttm,errada que passa a outro número,94587,95545,95978,95978,certa,
+BR_CVM_000140,pit,2011-09-30,net_income_owners_ttm,errada que passa a outro número,122774,124301,124581,124581,certa,
+BR_CVM_000140,restated,2011-06-30,net_income_owners_ttm,errada que passa a outro número,94586,95698,95978,95978,certa,
+BR_CVM_000140,restated,2011-09-30,net_income_owners_ttm,errada que passa a outro número,122774,124301,124581,124581,certa,
+BR_CVM_003174,pit,2015-03-31,net_income_owners_ttm,errada que passa a outro número,-3481,-3892,-3407,-3481,"diferente do individual, com motivo",A mutação do 1T15 (ITR 49073) confirma a parte publicada: são duas demonstrações contra a individual. Fica como publicado.
+BR_CVM_003174,restated,2015-03-31,net_income_owners_ttm,vazia que ganha outro número,,-3892,-3407,,"vazia, com causa","Segue vazia, como antes das regras. A mutação do 1T15 (ITR 49073) confirma a parte publicada: são duas demonstrações contra a individual. Fica como publicado."
+BR_CVM_003204,restated,2018-06-30,net_income_owners_ttm,errada que passa a outro número,312117,312114,299086,312114,"diferente do individual, com motivo","O 1S18 foi reapresentado (41.628 passou a 13.019), e o 1S17 e o ano de 2017 não. Diferença de R$ 3 mil para o valor de antes."
+BR_CVM_003204,restated,2019-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,errada que passa a outro número,312117,312114,299086,312114,"diferente do individual, com motivo","O 1S18 foi reapresentado (41.628 passou a 13.019), e o 1S17 e o ano de 2017 não. Diferença de R$ 3 mil para o valor de antes."
+BR_CVM_003549,pit,2021-03-31,net_income_owners_quarter,certa que piora,0,-240,-0,-240,"diferente do individual, com motivo",A mutação do 1T21 (ITR 104648) põe o prejuízo de R$ 240 mil nos controladores; a linha da individual está em outra escala no catálogo da v17.
+BR_CVM_003549,pit,2021-03-31,net_income_owners_ttm,certa que piora,-933,-1173,-932,-1108,"diferente do individual, com motivo",A mutação do 1T21 (ITR 104648) põe o prejuízo de R$ 240 mil nos controladores; a linha da individual está em outra escala no catálogo da v17.
+BR_CVM_003549,restated,2020-03-31,net_income_owners_quarter,certa que piora,0,-933,-65,-65,certa,
+BR_CVM_003549,restated,2020-03-31,net_income_owners_ttm,errada que passa a outro número,-5047,-5980,-2967,-2967,certa,
+BR_CVM_003549,restated,2021-03-31,net_income_owners_quarter,certa que piora,0,-240,-0,-240,"diferente do individual, com motivo",A mutação do 1T21 (ITR 104648) põe o prejuízo de R$ 240 mil nos controladores; a linha da individual está em outra escala no catálogo da v17.
+BR_CVM_003549,restated,2021-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,errada que passa a outro número,-5047,-5980,-2967,-2967,certa,
+BR_CVM_004448,pit,2018-06-30,net_income_owners_ttm,vazia que ganha outro número,,-935832,-1134543,-1134543,certa,
+BR_CVM_004448,pit,2018-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-520103,-960109,-960109,certa,
+BR_CVM_004448,pit,2019-03-31,net_income_owners_ttm,certa que piora,-1214007,-1206252,-1213086,-1213086,certa,
+BR_CVM_004448,pit,2019-06-30,net_income_owners_ttm,certa que piora,-1225092,-1209242,-1224652,-1224652,certa,
+BR_CVM_004448,pit,2020-03-31,net_income_owners_ttm,vazia que ganha outro número,,-2105702,-2094007,-2094007,certa,
+BR_CVM_004448,pit,2020-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-1206252,-1213086,-1213086,certa,
+BR_CVM_004448,pit,2020-09-30,net_income_owners_ttm,vazia que ganha outro número,,-2685397,-2673702,-2673702,certa,
+BR_CVM_004448,pit,2021-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-2105702,-2094007,-2094007,certa,
+BR_CVM_004448,pit,2021-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-2685397,-2673702,-2673702,certa,
+BR_CVM_004448,restated,2017-06-30,net_income_owners_ttm,errada que passa a outro número,-721106,-710406,-960109,-960108,certa,
+BR_CVM_004448,restated,2018-03-31,net_income_owners_ttm,vazia que ganha outro número,,-971990,-965157,-965156,certa,
+BR_CVM_004448,restated,2018-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,errada que passa a outro número,-721106,-710406,-960109,-960108,certa,
+BR_CVM_004448,restated,2019-03-31,net_income_owners_ttm,vazia que ganha outro número,,-1206252,-1213086,-1213086,certa,
+BR_CVM_004448,restated,2019-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-971990,-965157,-965156,certa,
+BR_CVM_004448,restated,2020-03-31,net_income_owners_ttm,vazia que ganha outro número,,-2105702,-2094007,-2094007,certa,
+BR_CVM_004448,restated,2020-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-1206252,-1213086,-1213086,certa,
+BR_CVM_004448,restated,2020-09-30,net_income_owners_ttm,vazia que ganha outro número,,-2685397,-2673702,-2673702,certa,
+BR_CVM_004448,restated,2021-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-2105702,-2094007,-2094007,certa,
+BR_CVM_004448,restated,2021-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-2685397,-2673702,-2673702,certa,
+BR_CVM_004537,pit,2021-06-30,net_income_owners_ttm,vazia que ganha outro número,,127581,127322,127581,"diferente do individual, com motivo","A soma dos trimestres difere dos acumulados também no lucro total, em R$ 259 mil."
+BR_CVM_004820,pit,2024-09-30,net_income_owners_ttm,vazia que ganha outro número,,-7247631,-7427631,-7247631,"diferente do individual, com motivo","O individual de 2023 é que está digitado errado (−4.759.000; os controladores são −4.579.000, que somam o total)."
+BR_CVM_006815,restated,2014-06-30,net_income_owners_ttm,errada que passa a outro número,4191,4194,-4768,-9289,"diferente do individual, com motivo","A referência somava o ano de 2013 da primeira entrega; a célula usa a versão mais nova (52126: −48.075) e dá −48.075 + 70.011 − 31.228 = −9.292, a menos do arredondamento de R$ 3 mil."
+BR_CVM_006815,restated,2015-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,errada que passa a outro número,4191,4194,-4768,-9289,"diferente do individual, com motivo","A referência somava o ano de 2013 da primeira entrega; a célula usa a versão mais nova (52126: −48.075) e dá −48.075 + 70.011 − 31.228 = −9.292, a menos do arredondamento de R$ 3 mil."
+BR_CVM_008397,pit,2018-12-31,net_income_owners_quarter,errada que passa a outro número,2129,35975,6297,6297,certa,
+BR_CVM_008397,pit,2019-06-30,net_income_owners_ttm,vazia que ganha outro número,,33557,3879,3879,certa,
+BR_CVM_008397,pit,2019-09-30,net_income_owners_ttm,vazia que ganha outro número,,18794,-10884,-10884,certa,
+BR_CVM_008397,pit,2019-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,errada que passa a outro número,-24077,-73549,-67356,-67356,certa,
+BR_CVM_008397,pit,2019-12-31,net_income_owners_quarter,errada que passa a outro número,3967,15007,10707,10707,certa,
+BR_CVM_008397,pit,2020-03-31,net_income_owners_ttm,vazia que ganha outro número,,-91409,-95709,-95709,certa,
+BR_CVM_008397,pit,2020-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,errada que passa a outro número,-17854,-17064,-46742,-46742,certa,
+BR_CVM_008397,pit,2020-06-30,net_income_owners_ttm,errada que passa a outro número,-121388,-126151,-130451,-130451,certa,
+BR_CVM_008397,pit,2020-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,33557,3879,3879,certa,
+BR_CVM_008397,pit,2020-09-30,net_income_owners_ttm,errada que passa a outro número,-108364,-97324,-101624,-101624,certa,
+BR_CVM_008397,pit,2020-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,18794,-10884,-10884,certa,
+BR_CVM_008397,restated,2017-12-31,net_income_owners_quarter,errada que passa a outro número,-5248,-20874,-14681,-14681,certa,
+BR_CVM_008397,restated,2018-06-30,net_income_owners_ttm,errada que passa a outro número,-17449,-60604,-48816,-48816,certa,
+BR_CVM_008397,restated,2018-09-30,net_income_owners_ttm,errada que passa a outro número,-24077,-73549,-67356,-67356,certa,
+BR_CVM_008397,restated,2018-12-31,net_income_owners_quarter,errada que passa a outro número,2129,35975,6297,6297,certa,
+BR_CVM_008397,restated,2019-03-31,net_income_owners_ttm,errada que passa a outro número,-17854,-17064,-46742,-46742,certa,
+BR_CVM_008397,restated,2019-06-30,net_income_owners_ttm,errada que passa a outro número,6028,33557,3879,3879,certa,
+BR_CVM_008397,restated,2019-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,errada que passa a outro número,-17449,-60604,-48816,-48816,certa,
+BR_CVM_008397,restated,2019-09-30,net_income_owners_ttm,vazia que ganha outro número,,18794,-10884,-10884,certa,
+BR_CVM_008397,restated,2019-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,errada que passa a outro número,-24077,-73549,-67356,-67356,certa,
+BR_CVM_008397,restated,2020-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,errada que passa a outro número,-17854,-17064,-46742,-46742,certa,
+BR_CVM_008397,restated,2020-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,errada que passa a outro número,6028,33557,3879,3879,certa,
+BR_CVM_008397,restated,2020-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,18794,-10884,-10884,certa,
+BR_CVM_014028,pit,2011-03-31,net_income_owners_ttm,errada que passa a outro número,170017,185956,206891,206891,certa,
+BR_CVM_014028,pit,2011-06-30,net_income_owners_ttm,errada que passa a outro número,269790,305396,326331,326331,certa,
+BR_CVM_014028,pit,2011-09-30,net_income_owners_ttm,vazia que ganha outro número,,317715,338650,338650,certa,
+BR_CVM_014028,restated,2010-12-31,net_income_owners_quarter,errada que passa a outro número,49608,41984,62919,62919,certa,
+BR_CVM_014028,restated,2011-03-31,net_income_owners_ttm,errada que passa a outro número,169379,185956,206891,206891,certa,
+BR_CVM_014028,restated,2011-06-30,net_income_owners_ttm,vazia que ganha outro número,,305396,326331,326331,certa,
+BR_CVM_014028,restated,2011-09-30,net_income_owners_ttm,vazia que ganha outro número,,317715,338650,338650,certa,
+BR_CVM_015458,pit,2023-06-30,net_income_owners_ttm,vazia que ganha outro número,,85264,76423,76423,certa,
+BR_CVM_020257,pit,2024-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,933681,932468,933681,"diferente do individual, com motivo","O 1S23 foi reapresentado, e a soma dos trimestres difere dos acumulados também no lucro total."
+BR_CVM_020257,restated,2023-06-30,net_income_owners_ttm,vazia que ganha outro número,,933681,932468,933681,"diferente do individual, com motivo","O 1S23 foi reapresentado, e a soma dos trimestres difere dos acumulados também no lucro total."
+BR_CVM_020257,restated,2024-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,933681,932468,933681,"diferente do individual, com motivo","O 1S23 foi reapresentado, e a soma dos trimestres difere dos acumulados também no lucro total."
+BR_CVM_020605,pit,2020-06-30,net_income_owners_ttm,errada que passa a outro número,581968,580338,596348,580338,"diferente do individual, com motivo","O 1S19 (ITR 86122, 86932 e 96009) divide o lucro em 23.126 e −1.248 com a individual em 7.116, e nenhum documento prova a divisão certa."
+BR_CVM_020605,pit,2021-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,errada que passa a outro número,581968,580338,596348,580338,"diferente do individual, com motivo","O 1S19 (ITR 86122, 86932 e 96009) divide o lucro em 23.126 e −1.248 com a individual em 7.116, e nenhum documento prova a divisão certa."
+BR_CVM_020605,restated,2020-06-30,net_income_owners_ttm,errada que passa a outro número,581968,580338,596348,580338,"diferente do individual, com motivo","O 1S19 (ITR 86122, 86932 e 96009) divide o lucro em 23.126 e −1.248 com a individual em 7.116, e nenhum documento prova a divisão certa."
+BR_CVM_020605,restated,2021-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,errada que passa a outro número,581968,580338,596348,580338,"diferente do individual, com motivo","O 1S19 (ITR 86122, 86932 e 96009) divide o lucro em 23.126 e −1.248 com a individual em 7.116, e nenhum documento prova a divisão certa."
+BR_CVM_020605,restated,2024-06-30,net_income_owners_ttm,certa que piora,573431,572181,573431,573431,certa,
+BR_CVM_020605,restated,2024-09-30,net_income_owners_ttm,vazia que ganha outro número,,604911,606161,606161,certa,
+BR_CVM_020605,restated,2025-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,certa que piora,573431,572181,573431,573431,certa,
+BR_CVM_020605,restated,2025-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,604911,606161,606161,certa,
+BR_CVM_020702,pit,2015-03-31,net_income_owners_ttm,errada que passa a outro número,-243007,-242467,-241995,-242467,"diferente do individual, com motivo","A DFP 2014 (45696) troca o total (−233.824) pela parte dos controladores (−233.352); a DFP 2015 traz os dois no lugar. O total de um documento difere do outro, e o critério não se aplica. Diferença de R$ 472 mil."
+BR_CVM_020702,pit,2015-06-30,net_income_owners_ttm,vazia que ganha outro número,,-205078,-204606,-205078,"diferente do individual, com motivo","A DFP 2014 (45696) troca o total (−233.824) pela parte dos controladores (−233.352); a DFP 2015 traz os dois no lugar. O total de um documento difere do outro, e o critério não se aplica. Diferença de R$ 472 mil."
+BR_CVM_020702,pit,2015-09-30,net_income_owners_ttm,errada que passa a outro número,-234447,-234287,-233815,-234287,"diferente do individual, com motivo","A DFP 2014 (45696) troca o total (−233.824) pela parte dos controladores (−233.352); a DFP 2015 traz os dois no lugar. O total de um documento difere do outro, e o critério não se aplica. Diferença de R$ 472 mil."
+BR_CVM_021342,pit,2023-03-31,net_income_owners_ttm,vazia que ganha outro número,,-142892,-354908,-354908,certa,
+BR_CVM_021342,pit,2023-06-30,net_income_owners_ttm,vazia que ganha outro número,,-147677,-359693,-359693,certa,
+BR_CVM_021342,pit,2024-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-142892,-354908,-354908,certa,
+BR_CVM_021342,pit,2025-03-31,net_income_owners_ttm,errada que passa a outro número,-1588363,-1825922,-1638128,-1630751,"diferente do individual, com motivo",A referência usava o ano de 2024 reapresentado em 31/03/2026; em 31/03/2025 valia o publicado: −1.588.291 + 195.549 − 238.009 = −1.630.751.
+BR_CVM_021342,restated,2023-03-31,net_income_owners_ttm,vazia que ganha outro número,,-142892,-354908,-354908,certa,
+BR_CVM_021342,restated,2024-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-142892,-354908,-354908,certa,
+BR_CVM_021393,pit,2024-06-30,net_income_owners_ttm,certa que piora,45675,45672,45720,45672,"diferente do individual, com motivo","Arredondamento e reapresentação na DFP 2024: diferença de até R$ 49 mil, 0,1%."
+BR_CVM_021393,pit,2024-09-30,net_income_owners_ttm,certa que piora,41396,41386,41435,41386,"diferente do individual, com motivo","Arredondamento e reapresentação na DFP 2024: diferença de até R$ 49 mil, 0,1%."
+BR_CVM_021393,pit,2024-12-31,net_income_owners_quarter,certa que piora,15061,15039,15076,15076,certa,
+BR_CVM_021393,pit,2025-03-31,net_income_owners_ttm,certa que piora,32878,32871,32909,32908,certa,
+BR_CVM_021393,pit,2025-09-30,net_income_owners_ttm,certa que piora,-29534,-29600,-29563,-29563,certa,
+BR_CVM_021393,restated,2024-12-31,net_income_owners_quarter,certa que piora,15061,15039,15076,15076,certa,
+BR_CVM_021393,restated,2025-03-31,net_income_owners_ttm,certa que piora,32878,32871,32909,32908,certa,
+BR_CVM_021393,restated,2025-09-30,net_income_owners_ttm,certa que piora,-29534,-29600,-29563,-29563,certa,
+BR_CVM_021636,pit,2012-12-31,net_income_owners_quarter,errada que passa a outro número,-18373,-19887,-18750,-19887,"diferente do individual, com motivo","Os documentos de 2010 a 2012 dão o lucro inteiro aos controladores, sem nada que prove a parte dos minoritários. Só parte das janelas do ano se corrige."
+BR_CVM_021636,pit,2013-06-30,net_income_owners_ttm,errada que passa a outro número,-14477,-16734,-15976,-16734,"diferente do individual, com motivo","Os documentos de 2010 a 2012 dão o lucro inteiro aos controladores, sem nada que prove a parte dos minoritários. Só parte das janelas do ano se corrige."
+BR_CVM_021636,pit,2013-09-30,net_income_owners_ttm,errada que passa a outro número,-22824,-25081,-23944,-25081,"diferente do individual, com motivo","Os documentos de 2010 a 2012 dão o lucro inteiro aos controladores, sem nada que prove a parte dos minoritários. Só parte das janelas do ano se corrige."
+BR_CVM_021636,pit,2014-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-12282,-11902,-12282,"diferente do individual, com motivo","Os documentos de 2010 a 2012 dão o lucro inteiro aos controladores, sem nada que prove a parte dos minoritários. Só parte das janelas do ano se corrige."
+BR_CVM_021636,pit,2015-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,certa que piora,6683,5940,6683,6683,certa,
+BR_CVM_021636,pit,2015-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,certa que piora,-1721,-2464,-1721,-1721,certa,
+BR_CVM_021636,restated,2011-12-31,net_income_owners_quarter,errada que passa a outro número,-11827,-13339,-12203,-13339,"diferente do individual, com motivo","Os documentos de 2010 a 2012 dão o lucro inteiro aos controladores, sem nada que prove a parte dos minoritários. Só parte das janelas do ano se corrige."
+BR_CVM_021636,restated,2013-03-31,net_income_owners_ttm,vazia que ganha outro número,,-12282,-11902,-12282,"diferente do individual, com motivo","Os documentos de 2010 a 2012 dão o lucro inteiro aos controladores, sem nada que prove a parte dos minoritários. Só parte das janelas do ano se corrige."
+BR_CVM_021636,restated,2014-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-12282,-11902,-12282,"diferente do individual, com motivo","Os documentos de 2010 a 2012 dão o lucro inteiro aos controladores, sem nada que prove a parte dos minoritários. Só parte das janelas do ano se corrige."
+BR_CVM_022020,pit,2022-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,243738,193570,193568,certa,
+BR_CVM_022020,restated,2021-06-30,net_income_owners_ttm,vazia que ganha outro número,,243738,193570,193568,certa,
+BR_CVM_022020,restated,2022-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,243738,193570,193568,certa,
+BR_CVM_022519,pit,2015-12-31,net_income_owners_quarter,certa que piora,653,668,653,668,"diferente do individual, com motivo",A DFP 2015 deixa em branco os R$ 15 mil dos minoritários que os ITR trazem.
+BR_CVM_022519,pit,2016-03-31,net_income_owners_ttm,certa que piora,8265,8280,8265,8280,"diferente do individual, com motivo",A DFP 2015 deixa em branco os R$ 15 mil dos minoritários que os ITR trazem.
+BR_CVM_022519,pit,2016-06-30,net_income_owners_ttm,certa que piora,-9703,-9688,-9703,-9688,"diferente do individual, com motivo",A DFP 2015 deixa em branco os R$ 15 mil dos minoritários que os ITR trazem.
+BR_CVM_022519,pit,2017-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,certa que piora,8265,8280,8265,8280,"diferente do individual, com motivo",A DFP 2015 deixa em branco os R$ 15 mil dos minoritários que os ITR trazem.
+BR_CVM_022519,pit,2017-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,certa que piora,-9703,-9688,-9703,-9688,"diferente do individual, com motivo",A DFP 2015 deixa em branco os R$ 15 mil dos minoritários que os ITR trazem.
+BR_CVM_022519,restated,2015-12-31,net_income_owners_quarter,certa que piora,653,668,653,668,"diferente do individual, com motivo",A DFP 2015 deixa em branco os R$ 15 mil dos minoritários que os ITR trazem.
+BR_CVM_022519,restated,2016-03-31,net_income_owners_ttm,certa que piora,8265,8280,8265,8280,"diferente do individual, com motivo",A DFP 2015 deixa em branco os R$ 15 mil dos minoritários que os ITR trazem.
+BR_CVM_022519,restated,2016-06-30,net_income_owners_ttm,certa que piora,-9703,-9688,-9703,-9688,"diferente do individual, com motivo",A DFP 2015 deixa em branco os R$ 15 mil dos minoritários que os ITR trazem.
+BR_CVM_022519,restated,2017-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,certa que piora,8265,8280,8265,8280,"diferente do individual, com motivo",A DFP 2015 deixa em branco os R$ 15 mil dos minoritários que os ITR trazem.
+BR_CVM_022519,restated,2017-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,certa que piora,-9703,-9688,-9703,-9688,"diferente do individual, com motivo",A DFP 2015 deixa em branco os R$ 15 mil dos minoritários que os ITR trazem.
+BR_CVM_023485,pit,2015-06-30,net_income_owners_ttm,errada que passa a outro número,77658,63141,81730,63141,"diferente do individual, com motivo",O certo é este número: o individual do 1S14 (41.056) não soma os dois trimestres dele (56.061 e 3.584).
+BR_CVM_024112,pit,2024-12-31,net_income_owners_quarter,vazia que ganha outro número,,-4412647,-4373121,-4412647,"diferente do individual, com motivo","4T24: a diferença usa o acumulado de 09/2024, em que a individual e o total diferem em R$ 39.526 mil, sem divisão publicada."
+BR_CVM_025186,restated,2026-03-31,net_income_owners_ttm,certa que piora,1773538,1777868,1773538,1777868,"diferente do individual, com motivo","O 1S25 e o 3T25 foram reapresentados (658.109 passou a 662.439), e o ano não."
+BR_CVM_025704,pit,2026-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,100158,100022,100158,"diferente do individual, com motivo","O 2T24 isolado (4.371) difere em R$ 136 mil do semestre menos o 1T24 (4.235), nos controladores."
+BR_CVM_025704,restated,2025-03-31,net_income_owners_ttm,errada que passa a outro número,99751,100158,100022,100158,"diferente do individual, com motivo","O 2T24 isolado (4.371) difere em R$ 136 mil do semestre menos o 1T24 (4.235), nos controladores."
+BR_CVM_025704,restated,2026-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,errada que passa a outro número,99751,100158,100022,100158,"diferente do individual, com motivo","O 2T24 isolado (4.371) difere em R$ 136 mil do semestre menos o 1T24 (4.235), nos controladores."
+BR_CVM_026077,pit,2026-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-68975,-69198,-68975,"diferente do individual, com motivo","O ano de 2024 foi reapresentado em parte: o 1S24 mudou de −35.732 para −37.332, e os nove meses, de −51.553 para −53.633."
+BR_CVM_026077,restated,2024-12-31,net_income_owners_quarter,vazia que ganha outro número,,-32064,-34144,-32064,"diferente do individual, com motivo","O ano de 2024 foi reapresentado em parte: o 1S24 mudou de −35.732 para −37.332, e os nove meses, de −51.553 para −53.633."
+BR_CVM_026077,restated,2025-06-30,net_income_owners_ttm,vazia que ganha outro número,,-68975,-69198,-68975,"diferente do individual, com motivo","O ano de 2024 foi reapresentado em parte: o 1S24 mudou de −35.732 para −37.332, e os nove meses, de −51.553 para −53.633."
+BR_CVM_026077,restated,2026-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-68975,-69198,-68975,"diferente do individual, com motivo","O ano de 2024 foi reapresentado em parte: o 1S24 mudou de −35.732 para −37.332, e os nove meses, de −51.553 para −53.633."
+BR_CVM_026441,restated,2023-06-30,net_income_owners_ttm,vazia que ganha outro número,,-4367,-4091,-4367,"diferente do individual, com motivo",O ano de 2022 foi reapresentado sem minoritários (−11.016 passou a −8.031).
+BR_CVM_026441,restated,2024-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,vazia que ganha outro número,,-4367,-4091,-4367,"diferente do individual, com motivo",O ano de 2022 foi reapresentado sem minoritários (−11.016 passou a −8.031).

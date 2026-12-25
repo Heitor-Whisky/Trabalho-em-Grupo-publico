@@ -31,13 +31,15 @@ def test_as_regras_gravadas_sao_as_que_saem_das_linhas_e_nenhuma_linha_tem_duas(
 def test_a_divisao_corrigida_soma_o_total_e_a_desmentida_fica_vazia_nas_duas_linhas(gerador):
     total = {(r["document_id"], r["start_date"], r["end_date"]): Decimal(r["analytic_value"]) for r in gerador.ler("linhas.csv")
              if r["consolidated"] == "True" and r["account_code"] == "3.11"}
+    certo = {tuple(r["match"][k] for k in ("document_id", "start_date", "end_date")): Decimal(r["corrected_value"]) for r in json.loads(gerador.REGRAS.read_text("utf8"))["rules"]
+             if r["action"] == "correct" and r["match"].get("account_code") == "3.11" and r["match"]["consolidated"]}
     janelas = defaultdict(dict)
     for r in gerador.regras():
         janelas[tuple(r["match"][k] for k in ("document_id", "start_date", "end_date"))][r["match"]["account_code"]] = r
     for chave, partes in janelas.items():
         assert set(partes) == {"3.11.01", "3.11.02"} and len({r["action"] for r in partes.values()}) == 1
         if partes["3.11.01"]["action"] == "correct":
-            assert Decimal(partes["3.11.01"]["corrected_value"]) == total[chave] != 0 and partes["3.11.02"]["corrected_value"] == "0"
+            assert Decimal(partes["3.11.01"]["corrected_value"]) == certo.get(chave, total[chave]) != 0 and partes["3.11.02"]["corrected_value"] == "0"
         else:
             assert "corrected_value" not in partes["3.11.01"]
     assert janelas[("103629", "2020-07-01", "2021-03-31")]["3.11.01"]["corrected_value"] == "189763000"  # BrasilAgro, o caso que abriu a regra
@@ -62,3 +64,16 @@ def caso(minoritarios="0", individual="100000", segunda="100000"):
 ])
 def test_so_a_janela_com_as_tres_provas_e_corrigida(gerador, linhas, tratadas, motivo):
     assert [m for m, _, _ in gerador.classificar(linhas, tratadas)] == [motivo]
+
+
+def test_a_divisao_se_decide_sobre_o_total_corrigido_por_outra_regra(gerador):
+    linhas = caso()
+    linhas[0]["analytic_value"] = "80000"
+    assert [m for m, _, _ in gerador.classificar(linhas, set())] == ["3.11.02 não é o total"]
+    assert [m for m, _, _ in gerador.classificar(linhas, set(), totais={"3.11True": (Decimal(100000), "2021-05-10")})] == ["provada"]
+    certas = {(r["match"]["start_date"], r["match"]["account_code"]): r["corrected_value"] for r in gerador.regras() if r["match"]["document_id"] == "140597"}
+    assert certas == {("2023-01-01", "3.11.01"): "66621000", ("2023-01-01", "3.11.02"): "0", ("2023-04-01", "3.11.01"): "72167000", ("2023-04-01", "3.11.02"): "0"}
+
+
+def test_a_janela_que_a_mutacao_do_patrimonio_prova_nao_fica_vazia_aqui(gerador):
+    assert [m for m, _, _ in gerador.classificar(caso(individual="103000"), set(), {"3.11.01True"})] == ["a mutação do patrimônio prova a divisão"]

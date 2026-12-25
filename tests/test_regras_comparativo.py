@@ -48,6 +48,19 @@ def test_o_documento_da_safra_ganha_a_regra_que_so_a_v17_nao_dava(tmp_path):
     assert zero["regras_novas"] == zero["regras_novas_em_documento_da_safra"] == len(ACCOUNTS) and zero["regras_novas_em_documento_da_v17"] == 0
     rules = json.loads((out / "zero_comparativo_regras_propostas.json").read_text("utf8"))["rules"]
     assert {r["match"]["document_id"] for r in rules} == {"9000"}
+    assert {r["review_date"] for r in rules} == {"2026-12-14"}  # a versão da regra termina em letra (20261214c)
+
+
+def test_em_processos_separados_o_resultado_e_o_mesmo(tmp_path):
+    """run() troca de processo para devolver a memória; os arquivos saem iguais aos de um processo só."""
+    old, new = tmp_path / "v17.parquet", tmp_path / "safra.parquet"
+    _frame(OWN).write_parquet(old)
+    _frame(_zeros()).write_parquet(new)
+    for separate in (False, True):
+        rc.generate(ROOT, [old], [new], tmp_path / str(separate), buckets=3, separate=separate)
+    names = sorted(p.name for p in (tmp_path / "False").iterdir())
+    assert len(names) >= 4 and names == sorted(p.name for p in (tmp_path / "True").iterdir())
+    assert all((tmp_path / "False" / n).read_bytes() == (tmp_path / "True" / n).read_bytes() for n in names)
 
 
 def test_o_documento_da_v17_desmentido_pela_safra_tambem_ganha_a_regra(tmp_path):
@@ -80,11 +93,48 @@ def test_a_safra_e_tratada_como_no_preparo_sem_o_documento_retirado(tmp_path, mo
     out_of_curation = next(iter(rc.ingest.CURATED_OUT))
     frame = _frame(OWN + _zeros(out_of_curation))
     monkeypatch.setattr(vintage, "archives", lambda folder: [("dfp", 2011, tmp_path / "x.zip"), ("itr", 2011, tmp_path / "y.zip")])
-    monkeypatch.setattr(rc.ingest, "load_reference", lambda root, targets: {})
-    monkeypatch.setattr(rc.ingest, "treat", lambda path, kind, year, reference, start, end: frame if kind == "dfp" else None)
+    lots = []
+    monkeypatch.setattr(rc.ingest, "load_reference", lambda root, targets: lots.append(targets) or targets)
+    company = frame["company_id"][0]
+    monkeypatch.setattr(rc.ingest, "treat", lambda path, kind, year, reference, start, end: frame if kind == "dfp" and company in reference else None)
     paths = rc.vintage_rows(ROOT, tmp_path / "safra_x", tmp_path / "linhas", ["BPA", "BPP"])
-    assert [p.name for p in paths] == ["safra_x_dfp_2011.parquet"] and set(pl.read_parquet(paths[0])["document_id"]) == {"5000"}
+    chosen = pl.read_parquet(ROOT / rc.ingest.SELECTION)["company_id"].to_list()
+    assert len(lots) == rc.LOTS and sorted(c for lot in lots for c in lot) == sorted(set(chosen))  # cada companhia em um lote, e em um só
+    lot = next(i for i, part in enumerate(lots) if company in part)
+    assert [p.name for p in paths] == [f"safra_x_dfp_2011_{lot}.parquet"] and set(pl.read_parquet(paths[0])["document_id"]) == {"5000"}
     (tmp_path / "cheia").mkdir()
     (tmp_path / "cheia/a").write_text("x")
     with pytest.raises(SystemExit, match="pasta nova"):
         rc.run(ROOT, [], tmp_path / "cheia")
+
+
+def test_a_pasta_ja_tratada_so_vale_com_o_recibo_da_leitura_inteira(tmp_path):
+    _frame(OWN).write_parquet(tmp_path / "safra_x_dfp_2011_0.parquet")
+    with pytest.raises(SystemExit, match="sem leitura_inteira.json"):
+        rc.ready_rows(tmp_path)
+    receipt = tmp_path / rc.READ
+    receipt.write_text(json.dumps({"arquivos": {"safra_x_dfp_2011_0.parquet": len(OWN)}}))
+    assert [p.name for p in rc.ready_rows(tmp_path)] == ["safra_x_dfp_2011_0.parquet"]
+    receipt.write_text(json.dumps({"arquivos": {"safra_x_dfp_2011_0.parquet": len(OWN), "safra_x_dfp_2011_1.parquet": 3}}))
+    with pytest.raises(SystemExit, match="não são os do recibo"):
+        rc.ready_rows(tmp_path)
+
+
+def test_a_saida_grava_o_recibo_e_a_seguinte_o_aproveita(tmp_path, monkeypatch):
+    from marketdata.live import update
+
+    old = tmp_path / "v17.parquet"
+    _frame(OWN).write_parquet(old)
+    monkeypatch.setattr(update, "released_paths", lambda root: [old])
+    monkeypatch.setattr(update, "RELEASED_FILES", 1)
+    monkeypatch.setattr(rc, "generate", lambda root, released, fresh, out, buckets, separate: [p.name for p in fresh])
+
+    def rows(root, folder, target, statements, **_):
+        target.mkdir(parents=True)
+        _frame(_zeros()).write_parquet(target / "s_dfp_2011_0.parquet")
+        return [target / "s_dfp_2011_0.parquet"]
+
+    monkeypatch.setattr(rc, "vintage_rows", rows)
+    (tmp_path / "s").mkdir()
+    (tmp_path / "s/manifest.json").write_text("{}")
+    assert rc.run(ROOT, [tmp_path / "s"], tmp_path / "um") == rc.run(ROOT, [tmp_path / "um/safra"], tmp_path / "dois") == ["s_dfp_2011_0.parquet"]

@@ -1,0 +1,84 @@
+company_id,visao,reference_date,variable,valor_antes_mil,valor_depois_mil,pelo_individual_mil,caso,documento_depois
+BR_CVM_003174,restated,2015-03-31,net_income_owners_ttm,,-3892,-3407,vazia que ganha outro número,BR_CVM_003174|ITR|2015-03-31|1|49073
+BR_CVM_003549,pit,2021-03-31,net_income_owners_quarter,0,-240,-0,certa que piora,BR_CVM_003549|ITR|2021-03-31|1|104648
+BR_CVM_003549,pit,2021-03-31,net_income_owners_ttm,-933,-1173,-932,certa que piora,BR_CVM_003549|ITR|2021-03-31|1|104648
+BR_CVM_003549,restated,2020-03-31,net_income_owners_quarter,0,-933,-65,certa que piora,BR_CVM_003549|ITR|2020-03-31|1|97720
+BR_CVM_003549,restated,2021-03-31,net_income_owners_quarter,0,-240,-0,certa que piora,BR_CVM_003549|ITR|2021-03-31|1|104648
+BR_CVM_004448,pit,2018-06-30,net_income_owners_ttm,,-935832,-1134543,vazia que ganha outro número,BR_CVM_004448|ITR|2018-06-30|1|77104
+BR_CVM_004448,pit,2018-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,-520103,-960109,vazia que ganha outro número,BR_CVM_004448|ITR|2018-06-30|1|77104
+BR_CVM_004448,pit,2019-03-31,net_income_owners_ttm,-1214007,-1206252,-1213086,certa que piora,BR_CVM_004448|ITR|2019-03-31|1|83604
+BR_CVM_004448,pit,2019-06-30,net_income_owners_ttm,-1225092,-1209242,-1224652,certa que piora,BR_CVM_004448|ITR|2019-06-30|3|86778
+BR_CVM_004448,pit,2020-03-31,net_income_owners_ttm,,-2105702,-2094007,vazia que ganha outro número,BR_CVM_004448|ITR|2020-03-31|1|94373
+BR_CVM_004448,pit,2020-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-1206252,-1213086,vazia que ganha outro número,BR_CVM_004448|ITR|2020-03-31|1|94373
+BR_CVM_004448,pit,2020-09-30,net_income_owners_ttm,,-2685397,-2673702,vazia que ganha outro número,BR_CVM_004448|ITR|2020-09-30|1|98457
+BR_CVM_004448,pit,2021-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-2105702,-2094007,vazia que ganha outro número,BR_CVM_004448|ITR|2021-03-31|1|104184
+BR_CVM_004448,pit,2021-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,,-2685397,-2673702,vazia que ganha outro número,BR_CVM_004448|ITR|2021-09-30|1|110004
+BR_CVM_004448,restated,2018-03-31,net_income_owners_ttm,,-971990,-965157,vazia que ganha outro número,BR_CVM_004448|ITR|2018-03-31|1|74353
+BR_CVM_004448,restated,2019-03-31,net_income_owners_ttm,,-1206252,-1213086,vazia que ganha outro número,BR_CVM_004448|ITR|2019-03-31|1|83604
+BR_CVM_004448,restated,2019-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-971990,-965157,vazia que ganha outro número,BR_CVM_004448|ITR|2019-03-31|1|83604
+BR_CVM_004448,restated,2020-03-31,net_income_owners_ttm,,-2105702,-2094007,vazia que ganha outro número,BR_CVM_004448|ITR|2020-03-31|1|94373
+BR_CVM_004448,restated,2020-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-1206252,-1213086,vazia que ganha outro número,BR_CVM_004448|ITR|2020-03-31|1|94373
+BR_CVM_004448,restated,2020-09-30,net_income_owners_ttm,,-2685397,-2673702,vazia que ganha outro número,BR_CVM_004448|ITR|2020-09-30|1|98457
+BR_CVM_004448,restated,2021-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-2105702,-2094007,vazia que ganha outro número,BR_CVM_004448|ITR|2021-03-31|1|104184
+BR_CVM_004448,restated,2021-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,,-2685397,-2673702,vazia que ganha outro número,BR_CVM_004448|ITR|2021-09-30|1|110004
+BR_CVM_004537,pit,2021-06-30,net_income_owners_ttm,,127581,127322,vazia que ganha outro número,BR_CVM_004537|ITR|2021-06-30|2|107962
+BR_CVM_004820,pit,2024-09-30,net_income_owners_ttm,,-7247631,-7427631,vazia que ganha outro número,BR_CVM_004820|ITR|2024-09-30|1|142664
+BR_CVM_008397,pit,2019-06-30,net_income_owners_ttm,,33557,3879,vazia que ganha outro número,BR_CVM_008397|ITR|2019-06-30|1|86805
+BR_CVM_008397,pit,2019-09-30,net_income_owners_ttm,,18794,-10884,vazia que ganha outro número,BR_CVM_008397|ITR|2019-09-30|1|89351
+BR_CVM_008397,pit,2020-03-31,net_income_owners_ttm,,-91409,-95709,vazia que ganha outro número,BR_CVM_008397|ITR|2020-03-31|1|94547
+BR_CVM_008397,pit,2020-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,33557,3879,vazia que ganha outro número,BR_CVM_008397|ITR|2020-06-30|1|96682
+BR_CVM_008397,pit,2020-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,,18794,-10884,vazia que ganha outro número,BR_CVM_008397|ITR|2020-09-30|1|98707
+BR_CVM_008397,restated,2019-09-30,net_income_owners_ttm,,18794,-10884,vazia que ganha outro número,BR_CVM_008397|ITR|2019-09-30|1|89351
+BR_CVM_008397,restated,2020-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,,18794,-10884,vazia que ganha outro número,BR_CVM_008397|ITR|2020-09-30|1|98707
+BR_CVM_014028,pit,2011-09-30,net_income_owners_ttm,,317715,338650,vazia que ganha outro número,BR_CVM_014028|ITR|2011-09-30|2|12248
+BR_CVM_014028,restated,2011-06-30,net_income_owners_ttm,,305396,326331,vazia que ganha outro número,BR_CVM_014028|ITR|2011-06-30|1|10412
+BR_CVM_014028,restated,2011-09-30,net_income_owners_ttm,,317715,338650,vazia que ganha outro número,BR_CVM_014028|ITR|2011-09-30|1|12200
+BR_CVM_015458,pit,2023-06-30,net_income_owners_ttm,,85264,76423,vazia que ganha outro número,BR_CVM_015458|ITR|2023-06-30|1|130495
+BR_CVM_020257,pit,2024-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,933681,932468,vazia que ganha outro número,BR_CVM_020257|ITR|2024-06-30|2|140919
+BR_CVM_020257,restated,2023-06-30,net_income_owners_ttm,,933681,932468,vazia que ganha outro número,BR_CVM_020257|ITR|2023-06-30|1|129683
+BR_CVM_020257,restated,2024-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,933681,932468,vazia que ganha outro número,BR_CVM_020257|ITR|2024-06-30|1|140832
+BR_CVM_020605,restated,2024-06-30,net_income_owners_ttm,573431,572181,573431,certa que piora,BR_CVM_020605|ITR|2024-06-30|1|141217
+BR_CVM_020605,restated,2024-09-30,net_income_owners_ttm,,604911,606161,vazia que ganha outro número,BR_CVM_020605|ITR|2024-09-30|1|143365
+BR_CVM_020605,restated,2025-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,573431,572181,573431,certa que piora,BR_CVM_020605|ITR|2025-06-30|1|151437
+BR_CVM_020605,restated,2025-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,,604911,606161,vazia que ganha outro número,BR_CVM_020605|ITR|2025-09-30|1|153258
+BR_CVM_020702,pit,2015-06-30,net_income_owners_ttm,,-205078,-204606,vazia que ganha outro número,BR_CVM_020702|ITR|2015-06-30|1|50109
+BR_CVM_021342,pit,2023-03-31,net_income_owners_ttm,,-142892,-354908,vazia que ganha outro número,BR_CVM_021342|ITR|2023-03-31|1|126550
+BR_CVM_021342,pit,2023-06-30,net_income_owners_ttm,,-147677,-359693,vazia que ganha outro número,BR_CVM_021342|ITR|2023-06-30|1|130196
+BR_CVM_021342,pit,2024-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-142892,-354908,vazia que ganha outro número,BR_CVM_021342|ITR|2024-03-31|1|137156
+BR_CVM_021342,restated,2023-03-31,net_income_owners_ttm,,-142892,-354908,vazia que ganha outro número,BR_CVM_021342|ITR|2023-03-31|1|126550
+BR_CVM_021342,restated,2024-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-142892,-354908,vazia que ganha outro número,BR_CVM_021342|ITR|2024-03-31|1|137156
+BR_CVM_021393,pit,2024-06-30,net_income_owners_ttm,45675,45672,45720,certa que piora,BR_CVM_021393|ITR|2024-06-30|1|140873
+BR_CVM_021393,pit,2024-09-30,net_income_owners_ttm,41396,41386,41435,certa que piora,BR_CVM_021393|ITR|2024-09-30|1|143025
+BR_CVM_021393,pit,2024-12-31,net_income_owners_quarter,15061,15039,15076,certa que piora,BR_CVM_021393|DFP|2024-12-31|1|145895
+BR_CVM_021393,pit,2025-03-31,net_income_owners_ttm,32878,32871,32909,certa que piora,BR_CVM_021393|ITR|2025-03-31|2|147781
+BR_CVM_021393,pit,2025-09-30,net_income_owners_ttm,-29534,-29600,-29563,certa que piora,BR_CVM_021393|ITR|2025-09-30|1|153273
+BR_CVM_021393,restated,2024-12-31,net_income_owners_quarter,15061,15039,15076,certa que piora,BR_CVM_021393|DFP|2024-12-31|1|145895
+BR_CVM_021393,restated,2025-03-31,net_income_owners_ttm,32878,32871,32909,certa que piora,BR_CVM_021393|ITR|2025-03-31|1|147770
+BR_CVM_021393,restated,2025-09-30,net_income_owners_ttm,-29534,-29600,-29563,certa que piora,BR_CVM_021393|ITR|2025-09-30|1|153273
+BR_CVM_021636,pit,2014-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-12282,-11902,vazia que ganha outro número,BR_CVM_021636|ITR|2014-03-31|2|36756
+BR_CVM_021636,pit,2015-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,6683,5940,6683,certa que piora,BR_CVM_021636|ITR|2015-06-30|1|49444
+BR_CVM_021636,pit,2015-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,-1721,-2464,-1721,certa que piora,BR_CVM_021636|ITR|2015-09-30|1|51542
+BR_CVM_021636,restated,2013-03-31,net_income_owners_ttm,,-12282,-11902,vazia que ganha outro número,BR_CVM_021636|ITR|2013-03-31|1|27166
+BR_CVM_021636,restated,2014-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-12282,-11902,vazia que ganha outro número,BR_CVM_021636|ITR|2014-03-31|2|36756
+BR_CVM_022020,pit,2022-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,243738,193570,vazia que ganha outro número,BR_CVM_022020|ITR|2022-06-30|1|119168
+BR_CVM_022020,restated,2021-06-30,net_income_owners_ttm,,243738,193570,vazia que ganha outro número,BR_CVM_022020|ITR|2021-06-30|1|107410
+BR_CVM_022020,restated,2022-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,243738,193570,vazia que ganha outro número,BR_CVM_022020|ITR|2022-06-30|1|119168
+BR_CVM_022519,pit,2015-12-31,net_income_owners_quarter,653,668,653,certa que piora,BR_CVM_022519|DFP|2015-12-31|2|53724
+BR_CVM_022519,pit,2016-03-31,net_income_owners_ttm,8265,8280,8265,certa que piora,BR_CVM_022519|ITR|2016-03-31|1|55362
+BR_CVM_022519,pit,2016-06-30,net_income_owners_ttm,-9703,-9688,-9703,certa que piora,BR_CVM_022519|ITR|2016-06-30|1|58328
+BR_CVM_022519,pit,2017-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,8265,8280,8265,certa que piora,BR_CVM_022519|ITR|2017-03-31|1|65293
+BR_CVM_022519,pit,2017-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,-9703,-9688,-9703,certa que piora,BR_CVM_022519|ITR|2017-06-30|1|67376
+BR_CVM_022519,restated,2015-12-31,net_income_owners_quarter,653,668,653,certa que piora,BR_CVM_022519|DFP|2015-12-31|1|53660
+BR_CVM_022519,restated,2016-03-31,net_income_owners_ttm,8265,8280,8265,certa que piora,BR_CVM_022519|ITR|2016-03-31|1|55362
+BR_CVM_022519,restated,2016-06-30,net_income_owners_ttm,-9703,-9688,-9703,certa que piora,BR_CVM_022519|ITR|2016-06-30|1|58328
+BR_CVM_022519,restated,2017-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,8265,8280,8265,certa que piora,BR_CVM_022519|ITR|2017-03-31|1|65293
+BR_CVM_022519,restated,2017-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,-9703,-9688,-9703,certa que piora,BR_CVM_022519|ITR|2017-06-30|1|67376
+BR_CVM_024112,pit,2024-12-31,net_income_owners_quarter,,-4412647,-4373121,vazia que ganha outro número,BR_CVM_024112|DFP|2024-12-31|1|144942
+BR_CVM_025186,restated,2026-03-31,net_income_owners_ttm,1773538,1777868,1773538,certa que piora,BR_CVM_025186|ITR|2026-03-31|1|157460
+BR_CVM_025704,pit,2026-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,100158,100022,vazia que ganha outro número,BR_CVM_025704|ITR|2026-03-31|1|157331
+BR_CVM_026077,pit,2026-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,-68975,-69198,vazia que ganha outro número,BR_CVM_026077|ITR|2026-06-30|1|160719
+BR_CVM_026077,restated,2024-12-31,net_income_owners_quarter,,-32064,-34144,vazia que ganha outro número,BR_CVM_026077|DFP|2024-12-31|1|145609
+BR_CVM_026077,restated,2025-06-30,net_income_owners_ttm,,-68975,-69198,vazia que ganha outro número,BR_CVM_026077|ITR|2025-06-30|1|151186
+BR_CVM_026077,restated,2026-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,-68975,-69198,vazia que ganha outro número,BR_CVM_026077|ITR|2026-06-30|1|160719
+BR_CVM_026441,restated,2023-06-30,net_income_owners_ttm,,-4367,-4091,vazia que ganha outro número,BR_CVM_026441|ITR|2023-06-30|1|129850
+BR_CVM_026441,restated,2024-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,-4367,-4091,vazia que ganha outro número,BR_CVM_026441|ITR|2024-06-30|1|140967

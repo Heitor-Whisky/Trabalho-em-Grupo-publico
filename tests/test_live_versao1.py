@@ -209,6 +209,15 @@ def test_a_curated_rule_of_the_stored_version_is_copied_only_to_the_same_line_wi
     meta = [{"rule_id": "M", "reason": "data", "match": {"canonical_id": line("3.01")["canonical_id"], "document_key": "BR_CVM_001570|DFP|2015-12-31|2|900"}}]
     copied = versao1.cloned_metadata(meta, new, stored)
     assert copied[0]["match"]["document_key"] == "BR_CVM_001570|DFP|2015-12-31|1|700" and copied[0]["match"]["canonical_id"] == target["canonical_id"]
+    # the proof is the document's own revenue against an earlier ITR: the first version proved it on its own filing, not on the restatement's
+    def dated(revenue="100000", available="2016-06-01", filed=None):
+        rule = meta[0] | {"evidence_available_date": available, "source": {"locator": json.dumps({"evidence": "E2", "revenue_window": revenue, "revenue_9m": "70000",
+                                                                                                  "nine_months_document": "BR_CVM_001570|ITR|2015-09-30|1|600", "available": available})}}
+        return versao1.cloned_metadata([rule], new, stored, filed or {"900": "2016-06-01", "700": "2016-03-30", "600": "2015-11-10"})[0]["evidence_available_date"]
+    assert dated() == "2016-03-30"
+    assert dated(filed={"900": "2016-06-01", "700": "2016-03-30", "600": "2016-04-15"}) == "2016-04-15"  # the ITR came later
+    assert dated(revenue="90000") == "2016-06-01"  # another revenue in the first version: the date of the stored version stays
+    assert dated(available="2016-07-15") == "2016-07-15"  # dated by another document, not by the stored version's filing
 
 
 def test_the_point_in_time_list_leaves_out_a_version_superseded_before_its_first_formation():

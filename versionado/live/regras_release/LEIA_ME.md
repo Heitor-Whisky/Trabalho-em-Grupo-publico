@@ -65,3 +65,17 @@ A versão 1 do RAD (`versionado/live/versao1.json`) não tem arquivo: os documen
 ## Data da prova de escala (24/12/2026)
 
 - `data_prova_escala_20261224.json`: a data nova das regras `V12-SCALE-6725-` (DFP 2010 da IGB, 006815, versões 1 e 2) em `versionado/live/datas_de_prova.json`: 15/06/2011, a entrega do primeiro documento que prova a escala, no lugar de 26/11/2013 (cartão de 24/12/2026, "Sim, desde a primeira prova"). O catálogo da v17 não muda. Só cobre a célula cuja linhagem traz a marca, e as derivadas dela.
+- `data_tardia_herdada_20261224.json`: a data que a conta derivada passa a herdar do componente entregue depois do demonstrativo (PR 202, `versionado/audits/conhecido_depois_20261224`). Tem `so_data`: nunca cobre célula cujo valor mudou.
+
+## Divisão do lucro (25/12/2026)
+
+- `divisao_do_lucro_20261225.json`: a divisão do lucro entre controladores e minoritários pela mutação do patrimônio do mesmo documento (cartão de 25/12/2026, "Usar a mutação do patrimônio"), com a prova em [divisao_do_lucro](../../audits/divisao_do_lucro_20261225/LEIA_ME.md). As marcas `V12-SCALE-` são as da Schlosser, em que o valor entra pela regra de escala do catálogo.
+- `divisao_do_lucro_complemento_20261225.json`: o complemento, em todas as versões (cartão de 25/12/2026, "Usar, com a confirmação exata"), com a prova em [divisao_do_lucro_complemento](../../audits/divisao_do_lucro_complemento_20261225/LEIA_ME.md).
+
+## Dívida líquida sobre EBITDA nas regras de dívida e caixa (25/12/2026)
+
+- `caixa_pela_dfc_20261223.json`, `divida_outras_obrigacoes_20261223.json`, `divida_pela_nota_20261224.json`, `divida_pelas_filhas_20261223.json` e `linha_documento_recente_20261224.json`: cada razão `net_debt_ebitda*` passa a ser derivada da dívida líquida que ela lê: a identificada (também a `net_debt_ebitda`, cópia dela), a com arrendamento ou a sem arrendamento, e o mesmo nas de EBITDA estimado (na última regra, também do EBITDA da razão). A razão é calculada depois do balanço e não leva a marca da regra, só a dívida líquida leva; no ensaio de 25/12/2026, 6.603 células nessa situação pararam a montagem. A razão só é aceita quando a fonte dela mudou na mesma companhia e data com a marca da regra. Nenhum valor muda.
+
+## Depreciação zerada no valor adicionado (25/12/2026)
+
+- `depreciacao_zerada_20261225.json`: as regras curadas `DVA_DEPRECIATION_ZEROED_` ([prova](../../audits/depreciacao_zerada_20261225/LEIA_ME.md)). Mesma forma da regra do trimestre isolado: os padrões são largos, e a marca na linhagem diz a célula.

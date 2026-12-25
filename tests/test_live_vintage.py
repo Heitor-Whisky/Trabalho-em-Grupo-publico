@@ -7,7 +7,16 @@ import polars as pl
 import pytest
 
 from marketdata.live import incremental, ingest, update, vintage
+from marketdata.services.accounting_controls import SELECTORS as SELECTORS_OF_A_RULE
 from marketdata.utils.files import compute_file_sha256
+
+VALIDATED_RULES = ingest.validated_rules
+
+
+@pytest.fixture(autouse=True)
+def rules_of_these_tests(monkeypatch):
+    """The rules here have only the fields the fake controls read; the validation of the whole catalog has its own test."""
+    monkeypatch.setattr(ingest, "validated_rules", lambda catalog: None)
 
 
 def treated(**over):
@@ -50,8 +59,8 @@ def test_curated_rules_add_to_the_catalog_and_never_replace(tmp_path, monkeypatc
     (tmp_path / "v17.json").write_text(json.dumps({"version": "v8", "rules": [{"rule_id": "A"}]}), encoding="utf8")
     assert vintage.release_catalog(tmp_path) == {"version": "v8", "rules": [{"rule_id": "A"}]}
     (tmp_path / vintage.LIVE_RULES).parent.mkdir(parents=True)
-    (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [{"rule_id": "B"}]}), encoding="utf8")
-    assert vintage.release_catalog(tmp_path) == {"version": "v8", "rules": [{"rule_id": "A"}, {"rule_id": "B"}]}
+    (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [{"rule_id": "B", "review_status": "approved"}]}), encoding="utf8")
+    assert vintage.release_catalog(tmp_path) == {"version": "v8", "rules": [{"rule_id": "A"}, {"rule_id": "B", "review_status": "approved"}]}
     (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [{"rule_id": "A"}]}), encoding="utf8")
     with pytest.raises(ValueError, match="id de outra regra"):
         vintage.release_catalog(tmp_path)
@@ -225,7 +234,7 @@ def test_a_new_selection_asks_for_the_free_disk_of_a_full_run(tmp_path, monkeypa
 # curated rules on documents the earlier run already has (brecha das PENDENCIAS, 11/12/2026: the 16 rules of the 004448 in the ITR 3T26)
 
 def curated(rule_id, canonical_id="r1", document_id="162721", version=1, **over):
-    return {"rule_id": rule_id, "match": {"document_id": document_id, "filing_version": version, "canonical_id": canonical_id}, "action": "restrict"} | over
+    return {"rule_id": rule_id, "match": {"document_id": document_id, "filing_version": version, "canonical_id": canonical_id}, "action": "restrict", "review_status": "approved"} | over
 
 
 def fake_controls(frame, catalog, basic_config, allowance, live=None):
@@ -446,6 +455,32 @@ def test_a_vintage_carries_the_inputs_of_the_earlier_run_it_did_not_write(tmp_pa
     assert (inputs / "dicionario_obra_concessao.json").read_text() == "{}" and (inputs / "contas.parquet").read_text() == "com a safra"
 
 
+def test_each_document_is_done_again_with_its_own_rules_only(monkeypatch):
+    """The catalog has rules of every document; the controls of one read only its own, in the order of the catalog, now and in the earlier run."""
+    mine, other = curated("N"), curated("OUTRO")
+    other["match"] = other["match"] | {"document_id": "999"}
+    seen = []
+
+    def controls(frame, catalog, *args, **kwargs):
+        seen.append([r["rule_id"] for r in catalog["rules"]])
+        return fake_controls(frame, catalog, *args, **kwargs)
+
+    monkeypatch.setattr(ingest, "accounting_controls", controls)
+    vintage.refreshed_controls(controls_with([]), {KEY: document_rows()}, {"rules": [other, mine]}, [other, mine], [other], {}, {})
+    assert seen == [[mine["rule_id"]], []]
+
+
+def test_the_whole_catalog_is_validated_even_when_no_document_uses_the_rule():
+    row = {k: None for k in SELECTORS_OF_A_RULE}
+    evidence = dict(source_url="u", source_sha256="s", source_location="l", evidence_available_date="2026-01-01", review_date="2026-01-01")
+    good = {"rule_id": "A", "match": row, "action": "restrict", "review_status": "approved", "reason": "r", "category": "c", "expected_normalized_value": "0", **evidence}
+    VALIDATED_RULES({"rules": [good]})
+    with pytest.raises(ValueError, match="Duplicate"):
+        VALIDATED_RULES({"rules": [good, good]})
+    with pytest.raises(ValueError):
+        VALIDATED_RULES({"rules": [good | {"review_date": "0261-21-4c"}]})
+
+
 def test_a_vintage_with_no_new_document_applies_a_new_curated_rule_and_nothing_else(tmp_path, monkeypatch):
     rule = curated("N")
     earlier = tmp_path / "anterior"
@@ -469,6 +504,8 @@ def test_a_vintage_with_no_new_document_applies_a_new_curated_rule_and_nothing_e
     monkeypatch.setattr(vintage, "released", lambda found, wanted, reference: {"itr_2026": document_rows()} if wanted == ["162721"] else {})
     monkeypatch.setattr(vintage, "release_catalog", lambda root: {"rules": vintage.curated_rules(root)})
     monkeypatch.setattr(ingest, "accounting_controls", fake_controls)
+    validated = []
+    monkeypatch.setattr(ingest, "validated_rules", lambda catalog: validated.append([r["rule_id"] for r in catalog["rules"]]))
     inputs = tmp_path / "insumos"
     inputs.mkdir()
     with pytest.raises(RuntimeError, match="nenhuma regra curada nem a política"):
@@ -476,6 +513,7 @@ def test_a_vintage_with_no_new_document_applies_a_new_curated_rule_and_nothing_e
     (tmp_path / vintage.LIVE_RULES).parent.mkdir(parents=True)
     (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [rule]}))
     receipt = vintage.build(tmp_path, tmp_path, runs, controls, {}, inputs, tmp_path / "trabalho")
+    assert validated == [[rule["rule_id"]]]  # the whole catalog, once
     assert receipt["novos"] == 0 and receipt["controles_refeitos"]["162721 v1"]["estado"] == "refeito"
     assert set(receipt["trocas"]) == {str(p) for p in (*accounts.values(), documents, controls)}
     assert all(pl.read_parquet(inputs / p.name).equals(pl.read_parquet(p)) for p in (*accounts.values(), documents))
@@ -785,6 +823,25 @@ def test_a_proof_date_that_does_not_find_its_rules_stops(rules, entry):
         vintage.with_evidence_dates(rules, [entry])
 
 
+VALUES = ENTRY | {"para": "2013-11-26", "valores": {"r1": "-933000"}}
+
+
+def test_an_entry_with_values_puts_them_in_the_place_of_the_scale_factor_of_its_rows_only():
+    rules = [scale_rule(factor="1000", corrected_scale="MIL"), scale_rule("r2", factor="1000")]
+    for rule in rules:
+        rule.pop("corrected_value", None)
+    out = vintage.with_evidence_dates(rules, [VALUES])
+    assert out[0]["corrected_value"] == "-933000" and "factor" not in out[0] and out[0]["corrected_scale"] == "MIL" and out[0]["reason"] == "nova"
+    assert out[0]["evidence_available_date"] == "2013-11-26" and out[1] is rules[1] and rules[0]["factor"] == "1000"
+
+
+@pytest.mark.parametrize("factor, entry", [({"factor": "1000"}, VALUES | {"valores": {"r1": "1", "outra": "2"}}), ({"factor": "1000"}, VALUES | {"valores": {}}),
+                                           ({"factor": "1000"}, VALUES | {"para": "2014-01-01"}), ({}, VALUES)])
+def test_an_entry_with_values_stops_without_a_scale_rule_for_each_row(factor, entry):
+    with pytest.raises(ValueError, match="datas_de_prova"):
+        vintage.with_evidence_dates([scale_rule(**factor)], [entry])
+
+
 def test_a_full_preparation_dates_the_rule_from_the_first_proof_after_giving_back_the_v17_controls(tmp_path, monkeypatch):
     controls, documents, tables, inputs = dates_setup(tmp_path, monkeypatch)
     before = controls.read_bytes()
@@ -828,10 +885,16 @@ def test_the_run_stops_when_a_proof_date_is_not_in_its_controls(tmp_path, monkey
 def test_the_proof_dates_of_the_repository_name_their_document_and_release_rule():
     root = vintage.Path(__file__).resolve().parents[1]
     entries = vintage.evidence_dates(root)
-    assert [(e["document_id"], e["filing_version"], e["de"], e["para"]) for e in entries] == [
+    quarters = [e for e in entries if e["reason"] == "quarter_column_repeats_year_to_date"]  # tests/test_schlosser_trimestres.py confere os valores
+    assert len(quarters) == 13 and all(e["de"] == e["para"] and e["valores"] for e in quarters)
+    others = [e for e in entries if e not in quarters]
+    assert [(e["document_id"], e["filing_version"], e["de"], e["para"]) for e in others] == [
         ("6707", 1, "2013-11-26", "2011-06-15"), ("6725", 2, "2013-11-26", "2011-06-15"),
-        ("114676", 1, "2023-05-09", "2022-05-10"), ("115809", 2, "2023-05-09", "2022-05-27")]
-    marks = {mark for name in ("data_prova_escala_20261224", "sinal_trocado_20261224")
+        ("114676", 1, "2023-05-09", "2022-05-10"), ("115809", 2, "2023-05-09", "2022-05-27"),
+        ("104648", 1, "2021-05-20", "2021-05-20"), ("107954", 1, "2021-08-16", "2021-08-16"), ("115264", 1, "2022-05-16", "2022-05-16"),
+        ("130096", 1, "2023-08-10", "2023-08-10")]
+    assert [e["document_id"] for e in others if "valores" in e] == ["104648", "107954", "115264", "130096"]
+    marks = {mark for name in ("data_prova_escala_20261224", "sinal_trocado_20261224", "divisao_do_lucro_20261225", "schlosser_trimestres_20261225", "divisao_do_lucro_complemento_20261225")
              for rule in [json.loads((root / f"versionado/live/regras_release/{name}.json").read_text("utf8"))]
              if vintage.EVIDENCE_DATES.as_posix() in rule["documentos"] for mark in rule["marcas"]}
     assert {e["prefixo"] for e in entries} <= marks

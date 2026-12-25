@@ -36,16 +36,25 @@ def evidence_dates(root: Path) -> list:
 def with_evidence_dates(rules: list, entries: list) -> list:
     """``rules`` with evidence_available_date, reason and source_location of each entry in the rules it names (document, version and rule id prefix), as the
     v17 did for two documents of the same company: a second rule on the same row would be a conflict. Every named rule must have the date the entry
-    replaces, and the new date must be earlier; an entry that names no rule stops."""
+    replaces, and the new date must be earlier; an entry that names no rule stops. An entry with "valores" ({canonical_id: value in reais}) reaches only the
+    rules of those rows, all of them, and puts the value in the place of the scale factor: the catalog's rule scaled a number the document itself
+    contradicts, so the date may stay the same."""
     out = list(rules)
     for entry in entries:
-        key = (str(entry["document_id"]), int(entry["filing_version"]))
-        found = [i for i, r in enumerate(out) if r["rule_id"].startswith(entry["prefixo"]) and rule_document(r) == key]
-        if not found or {out[i]["evidence_available_date"] for i in found} != {entry["de"]} or not entry["para"] < entry["de"]:
+        key, values = (str(entry["document_id"]), int(entry["filing_version"])), entry.get("valores")
+        found = [i for i, r in enumerate(out) if r["rule_id"].startswith(entry["prefixo"]) and rule_document(r) == key
+                 and (values is None or r["match"]["canonical_id"] in values)]
+        in_time = entry["para"] < entry["de"] if values is None else entry["para"] <= entry["de"]
+        if not found or {out[i]["evidence_available_date"] for i in found} != {entry["de"]} or not in_time:
             raise ValueError(f"{EVIDENCE_DATES}: {entry['document_id']} v{entry['filing_version']}: {len(found)} regras {entry['prefixo']} no catálogo, que "
                              f"precisam ter a data {entry['de']}, e a data nova tem de ser anterior")
+        if values is not None and (sorted(out[i]["match"]["canonical_id"] for i in found) != sorted(values) or not all("factor" in out[i] for i in found)):
+            raise ValueError(f"{EVIDENCE_DATES}: {entry['document_id']} v{entry['filing_version']}: cada linha de valores precisa de uma regra de escala no catálogo")
         for i in found:
-            out[i] = out[i] | {"evidence_available_date": entry["para"], "reason": entry["reason"], "source_location": entry["source_location"]}
+            rule = out[i] | {"evidence_available_date": entry["para"], "reason": entry["reason"], "source_location": entry["source_location"]}
+            if values is not None:
+                rule = {k: v for k, v in rule.items() if k != "factor"} | {"corrected_value": values[rule["match"]["canonical_id"]]}
+            out[i] = rule
     return out
 
 
@@ -71,6 +80,8 @@ def release_catalog(root: Path, dates: Optional[list] = None) -> dict:
     ids = [r["rule_id"] for r in catalog["rules"]] + [r["rule_id"] for r in added]
     if len(ids) != len(set(ids)):
         raise ValueError(f"{LIVE_RULES}: regra com o id de outra regra")
+    if unread := [r["rule_id"] for r in added if r.get("review_status") != "approved"]:
+        raise ValueError(f"{LIVE_RULES}: {len(unread)} regras sem aprovação, como {unread[0]}")
     return catalog | {"rules": catalog["rules"] + added}
 
 
@@ -301,10 +312,14 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
     before (without_repeated_steps): v17 wrote some documents without them (115809 v2, BrasilAgro, in 24/12/2026), and the receipt lists each row
     that differs only by them, with the dates of both sides, in passo_repetido. A document already up to date stays. A document missing
     from the vintage, or one that does not give its rows back, stops the preparation. Returns the new frame and the receipt."""
-    v17 = [r for r in catalog["rules"] if r["rule_id"] not in {x["rule_id"] for x in rules}]
+    curated_ids = {r["rule_id"] for r in rules}
+    v17 = [r for r in catalog["rules"] if r["rule_id"] not in curated_ids]
     v17_ids = {r["rule_id"] for r in v17}
     v17_before = v17 if before_catalog is None else [r for r in before_catalog["rules"] if r["rule_id"] in v17_ids]
     receipt, replaced, problems = {}, {}, []
+    # every rule names its document and version, so a document's rows give the same result with its own rules as with the whole catalog, whose reading for each
+    # document took most of the time of a full preparation (B1 of 25/12/2026: 1.104 documents, 77 minutes); the callers validate the whole catalog once
+    of_now, of_v17_before, of_ledger = (by_document(x) for x in (v17 + rules, v17_before, ledger or []))
 
     def shaped(frame: pl.DataFrame) -> pl.DataFrame:
         return frame.select(old.columns).cast(old.schema).sort("canonical_id")
@@ -318,7 +333,7 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
                 continue
             problems.append(f"{name}: {source} não traz o documento")
             continue
-        current = ingest.accounting_controls(frame, catalog | {"rules": v17 + rules}, basic_config, allowance)
+        current = ingest.accounting_controls(frame, catalog | {"rules": of_now.get(key, [])}, basic_config, allowance)
         existing = old.filter(pl.col("canonical_id").is_in(current["canonical_id"].to_list())).sort("canonical_id")
         ids = existing["canonical_id"].to_list()
         inside = pl.col("canonical_id").is_in(ids)
@@ -328,14 +343,14 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
             continue
         shown = _ids_in(existing) - v17_ids
         if ledger is None:
-            earlier = [r for r in rules if r["rule_id"] in shown]
+            earlier = [r for r in rules if r["rule_id"] in shown and rule_document(r) == key]
             gone = sorted(shown - {r["rule_id"] for r in rules})
             if gone:
                 problems.append(f"{name}: os controles trazem regra curada que não existe mais ({gone[:3]})")
                 continue
         else:
-            earlier = ledger
-        before = ingest.accounting_controls(frame, catalog | {"rules": v17_before + earlier}, basic_config, allowance, live=before_live)
+            earlier = of_ledger.get(key, [])
+        before = ingest.accounting_controls(frame, catalog | {"rules": of_v17_before.get(key, []) + earlier}, basic_config, allowance, live=before_live)
         again = shaped(before.filter(inside))
         outside, notices, repeated = before.filter(touched() & ~inside), [], []
         if not again.equals(existing) or outside.height:
@@ -431,6 +446,7 @@ def full_controls(root: Path, controls: Path, documents: list, released_paths, b
               for r in rules if rule_document(r) == (d, v) and r["match"]["canonical_id"] not in set(frame["canonical_id"].to_list())]
     if absent:  # M1 of the review of PR 115: a rule whose row the released tables lack stops here, with its document, and not at the guard
         raise RuntimeError(f"preparo completo: {len(absent)} regras curadas selecionam linha que as tabelas liberadas da v17 não têm: {absent[:5]}")
+    ingest.validated_rules(catalog)
     refreshed, receipt = refreshed_controls(pl.read_parquet(controls), rows, catalog, rules, ledger, basic_config, allowance, before_live,
                                             way_out=FULL_WAY_OUT, source="a v17 liberada", before_catalog=before_catalog)
     target = inputs / controls.name
@@ -606,6 +622,7 @@ def build(root: Path, vintage: Path, runs: dict, controls: Path, allowance: dict
     target = inputs / Path(controls).name
     rows = {key: pl.concat([f.filter((pl.col("document_id").cast(pl.String) == key[0]) & (pl.col("filing_version").cast(pl.Int64) == key[1])) for f in everything.values()],
                            how="diagonal_relaxed").with_columns(pl.col("document_id").cast(pl.String)) if everything else None for key in stale}
+    ingest.validated_rules(catalog)
     refreshed, receipt["controles_refeitos"] = refreshed_controls(pl.read_parquet(controls), rows, catalog, rules, ledger, basic_config, allowance, before_live,
                                                                            before_catalog=before_catalog)
     atomic_write_parquet(target, refreshed)

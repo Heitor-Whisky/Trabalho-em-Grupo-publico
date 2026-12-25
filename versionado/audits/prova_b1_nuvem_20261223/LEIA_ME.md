@@ -58,4 +58,49 @@ O PR seguinte acrescenta 744 regras (54 `SIGN_FLIP_` e 690 `OWNERS_`). A prova r
 
 Os dois documentos da BrasilAgro, que antes entravam só pela data da prova, agora têm regra. O arquivo de controles vai de 1.317.635 para 1.325.796 linhas.
 
-Os recibos (`prova_b1.json`, `prova_b1_205.json`) e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`); `prova_b1.json`, aqui, é o recibo mais novo, que `conferir_fase_f.py` lê para fechar o B1.
+## Com as contas que o próprio documento desmente (25/12/2026)
+
+O PR 221 acrescenta 672 regras em 135 documentos. A prova rodou inteira de novo, no head 488bf15b, sobre o PR 219 e sem as do lucro dos controladores.
+
+| Item | Esperado | Achado |
+|---|---|---|
+| Documentos refeitos | 209 (205 das regras curadas, 2 da IGB e 2 da BrasilAgro) | 209 |
+| Documentos com regra na rodada | 205 | 205 |
+| Regras na rodada | 7.904 | 7.904 |
+| Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
+| Fora da rodada | sete documentos da safra | os mesmos (75 regras) |
+| Só o aviso diferente | 110237 v1 | 110237 v1, 112740 v1, 119539 v1, 119307 v1 e 151109 v1 |
+
+Depois desta prova, as seis regras da Dexxos (6250) saíram: são 666 em 134 documentos. Com as do lucro dos controladores no master, duas do 12197 saíram, porque a mesma linha já fica vazia por elas: são 664, e a rodada espera 335 documentos com 8.630 regras. A prova se repete com todas juntas.
+
+**Os quatro avisos novos não mudam valor.** No 112740, no 119539 e no 151109, some da 3.11 o mesmo aviso do 110237, pelo mesmo motivo: a soma dos sócios difere do total em R$ 1 mil, dentro da tolerância de quatro unidades da escala. No 119307, cinco linhas (3.07 a 3.11 do primeiro semestre de 2021) têm os mesmos passos e os mesmos avisos dos dois lados; a diferença está só na escrita do histórico, porque `vintage.warnings_only` recusa qualquer outra.
+
+## Com as entregas do PR 231 (25/12/2026)
+
+A prova rodou uma vez para a união do master, do PR 231 (head aafd23e4) e do PR seguinte, o da divisão do lucro entre os sócios.
+
+| Item | Só o PR 231 | União |
+|---|---|---|
+| Documentos refeitos | 921 com regra curada | 1.216 |
+| Regras na rodada | 13.537 | 17.348 |
+| Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
+
+Das 13.639 regras do catálogo do PR 231, 102 ficam fora: as de nove documentos da safra e as da 125703. As outras 13.537 estão todas no recibo da união. O arquivo de controles vai de 1.317.635 para 1.358.073 linhas. Só o aviso muda em 19 documentos.
+
+O recibo é `prova_b1_uniao_17348.json`, na pasta do projeto (`auditoria_base40_20261224`).
+
+## A prova final, com a divisão do lucro e a depreciação zerada (25/12/2026)
+
+Rodada com o código e o catálogo do PR 239 (75d34414), que já contém os PRs 231 e 238.
+
+| Item | Esperado | Achado |
+|---|---|---|
+| Documentos refeitos | 1.585 (1.568 das regras curadas e 17 das datas de prova) | 1.585 |
+| Documentos com regra na rodada | 1.568 | 1.568 |
+| Regras na rodada | 18.023 | 18.023 |
+| Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
+| Fora da rodada | 31 documentos da safra (152 regras) e o 125703 (uma) | os mesmos |
+
+O arquivo de controles vai de 1.317.635 para 1.372.426 linhas. Só o aviso muda em 21 documentos. A rodada6_1 não foi medida, porque esta prova não monta a safra.
+
+`prova_b1.json`, aqui, é o recibo desta prova, e `conferir_fase_f.py` o lê para fechar o B1. Se uma regra mudar depois dela, a prova se repete. Os recibos anteriores e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`).

@@ -1224,26 +1224,66 @@ def no_rewrite(label: str, after: str, root: Optional[Path] = None) -> dict:
 TRACKED = ("value", "result_available_from", "accepted_series_source_scopes")  # what a summary column of the panel reads from a cell (panel_delivery)
 
 
+REASONS = "reasons"  # with rules that have marks, an empty cell whose reasons changed is a changed cell too (its __gap_cause and __gap_operand columns move)
 ROUTE = "calculation_route"  # with rules that have marks, a cell whose route changed with the same value is a changed cell too (its __route_class and __gap columns move)
 
 
 def _changed_cells(old: pl.DataFrame, new: pl.DataFrame, variables: list) -> pl.DataFrame:
     """Cells of ``variables`` that differ between two lineages, a value gained or lost included, with ``mudou_valor``: the value changed (a derived variable's source), or only
-    its availability, source scopes or route (ROUTE, when both sides read it) did (what the summary and companion columns read)."""
+    its availability, source scopes, route or reasons (ROUTE and REASONS, when both sides read them) did (what the summary and companion columns read). ``campo_unico`` names the field when only one of them moved."""
     key = ["company_id", "reference_date", "variable"]
-    fields = [c for c in (*TRACKED, ROUTE) if c in old.columns and c in new.columns]
+    fields = [c for c in (*TRACKED, ROUTE, REASONS) if c in old.columns and c in new.columns]
+    kind = {c: pl.List(pl.String) if c in ("accepted_series_source_scopes", REASONS) else pl.String for c in fields}
     pick = lambda frame: frame.filter(pl.col("variable").is_in(variables)).select(*key, *fields)
     joined = pick(old).join(pick(new), on=key, how="full", suffix="@novo", coalesce=True, nulls_equal=True)
-    differs = {c: ~pl.col(c).cast(pl.String if c != "accepted_series_source_scopes" else pl.List(pl.String)).eq_missing(
-        pl.col(f"{c}@novo").cast(pl.String if c != "accepted_series_source_scopes" else pl.List(pl.String))) for c in fields}
-    return joined.filter(pl.any_horizontal(*differs.values())).select(*key, differs["value"].alias("mudou_valor"))
+    differs = {c: ~pl.col(c).cast(kind[c]).eq_missing(pl.col(f"{c}@novo").cast(kind[c])) for c in fields}
+    return joined.filter(pl.any_horizontal(*differs.values())).select(
+        *key, differs["value"].alias("mudou_valor"),
+        pl.concat_list(pl.when(d).then(pl.lit(c)) for c, d in differs.items()).list.drop_nulls().alias("_campos")).with_columns(
+        pl.when(pl.col("_campos").list.len() == 1).then(pl.col("_campos").list.first()).alias("campo_unico")).drop("_campos")
 
 
-def _first_version_cells(wrong: pl.DataFrame, first_versions: list) -> pl.Series:
-    """Rewritten cells that read now a first version of the RAD that entered (its document_key, or its number alone) and did not read before."""
+def _first_version_cells(wrong: pl.DataFrame, first_versions: list, old_path: Path, new_path: Path) -> set:
+    """Rewritten cells (``wrong``) a first version of the RAD that entered explains, as (company_id, reference_date, variable): the cell reads it now and did not before
+    (component_documents, by its document_key or its number alone); or its calculation weighs it now and did not before (calculation_json) and the check of the accounting basis,
+    which compares the versions, fails now and did not before (rules.UNPROVEN_BASIS in the reasons: a cited version alone decides nothing, since the check lists every difference
+    between versions, also when it passes); or the cell reads one of these by its own formula (rules.read_from)."""
+    from marketdata.live import rules as rule_files
+
+    key = ["company_id", "reference_date", "variable"]
     ids = sorted({*first_versions, *(k.rsplit("|", 1)[-1] for k in first_versions)})
     cites = lambda column: pl.col(column).fill_null(pl.lit([], dtype=pl.List(pl.String))).list.eval(pl.element().is_in(ids)).list.any()
-    return wrong.select(cites("component_documents@novo") & ~cites("component_documents")).to_series()
+    roots = set(wrong.filter(cites("component_documents@novo") & ~cites("component_documents")).select(key).rows())
+    lineage = _formulas([old_path, new_path], wrong.select(key))
+    unproven = [set(frame.filter(pl.col("_avisos").list.eval(pl.element().is_in(sorted(rule_files.UNPROVEN_BASIS))).list.any()).select(key).rows()) for frame in lineage]
+    failed = wrong.select(key).filter(pl.Series([cell in unproven[1] and cell not in unproven[0] for cell in wrong.select(key).iter_rows()], dtype=pl.Boolean),
+                                      pl.col("company_id").is_in(sorted({k.split("|", 1)[0] for k in first_versions})))
+    if failed.height:
+        weighed, whole = [], "(?:" + "|".join(re.escape(k) for k in sorted(first_versions)) + r")(?:\D|$)"  # number 72 is not number 725
+        for path in (old_path, new_path):
+            text = _read_marks_source(path, failed["company_id"].unique().to_list(), failed, ("calculation_json",))
+            weighed.append(set() if text is None else set(text.filter(pl.col("_texto").str.contains(whole)).select(key).rows()))
+        roots |= weighed[1] - weighed[0]
+    return rule_files.read_from(roots, wrong, lineage) if roots else roots
+
+
+def read_rewrites(root: Path) -> list:
+    """The rewritten cells read one by one (READ_FILE), each with the two values it was read with and the name of its reading."""
+    path = Path(root) / READ_FILE
+    text = json.loads(path.read_text("utf8")) if path.exists() else {"reescritas": [], "leituras": {}}
+    keys = [(e["company_id"], e["reference_date"], e["variable"]) for e in text["reescritas"]]
+    if len(set(keys)) != len(keys) or any(e["leitura"] not in text["leituras"] or {"valor_antes", "valor_depois"} - e.keys() for e in text["reescritas"]):
+        raise ValueError(f"{READ_FILE}: célula repetida, sem os dois valores ou sem leitura")
+    return text["reescritas"]
+
+
+def _read_cells_of(wrong: pl.DataFrame, read_one_by_one: list, old_path: Path, new_path: Path) -> set:
+    """Rewritten cells of ``read_one_by_one`` with exactly the two values they were read with, and those that read one of them by their own formula."""
+    from marketdata.live import rules as rule_files
+
+    known = {(e["company_id"], e["reference_date"], e["variable"], e["valor_antes"], e["valor_depois"]) for e in read_one_by_one}
+    roots = {row[:3] for row in wrong.select("company_id", "reference_date", "variable", "value", "value@novo").iter_rows() if row in known}
+    return rule_files.read_from(roots, wrong, _formulas([old_path, new_path], wrong.select("company_id", "reference_date", "variable"))) if roots else roots
 
 
 def _withdrawn_cells(wrong: pl.DataFrame, withdrawn: list) -> pl.Series:
@@ -1253,6 +1293,9 @@ def _withdrawn_cells(wrong: pl.DataFrame, withdrawn: list) -> pl.Series:
     cites = lambda column, ids: pl.col(column).fill_null(pl.lit([], dtype=pl.List(pl.String))).list.eval(pl.element().is_in(sorted(ids))).list.any()
     # the cell read the left-out version, or reads its restatement now and did not before: a cell that read the restatement on both sides changed for another reason
     return wrong.select(cites("component_documents", gone) | (cites("component_documents@novo", replacing) & ~cites("component_documents", replacing))).to_series()
+
+
+READ_FILE, READ = "versionado/live/reescritas_lidas.json", "lida"  # the rewritten cells no mechanism explains, read one by one, and their receipt line
 
 
 LINEAGE_MARK_COLUMNS = ("calculation_json", "formula", "calculation_route", "calculation_warnings", "reasons", "hypotheses_json", "component_documents")  # where a rule's marks are (R5e, 12/12/2026)
@@ -1275,15 +1318,18 @@ def _read_marks_source(source: Path, companies: list, cells: pl.DataFrame, wante
     files = [f for f in files if f.exists()]
     if not files:
         return None
-    schema = pl.read_parquet_schema(files[0])
-    if not set(key) <= set(schema):
-        return None
-    columns = [c for c in (wanted if wanted is not None else schema) if c in schema and c not in key]
-    if not columns:
-        return None
-    frame = (pl.scan_parquet(files).select(*key, *columns).filter(pl.col("company_id").is_in(companies))
-             .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect())
-    return _as_text(frame.join(cells, on=key, how="semi"))
+    texts = []
+    for file in files:
+        # one file at a time, each with its own schema: a company whose lists are all empty writes them as List(Null), and a scan of several files
+        # takes the types of the first one (rehearsal of 25/12/2026: BR_CVM_000140 first in its batch stopped the assembly)
+        schema = pl.read_parquet_schema(file)
+        columns = [c for c in (wanted if wanted is not None else schema) if c in schema and c not in key]
+        if not set(key) <= set(schema) or not columns:
+            continue
+        frame = (pl.scan_parquet(file).select(*key, *columns).filter(pl.col("company_id").is_in(companies))
+                 .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect())
+        texts.append(_as_text(frame.join(cells, on=key, how="semi")))
+    return pl.concat(texts) if texts else None
 
 
 def _cell_marks(cells: pl.DataFrame, rules: list, new_path: Path, old: pl.DataFrame, extra: list) -> pl.DataFrame:
@@ -1310,17 +1356,47 @@ def _cell_marks(cells: pl.DataFrame, rules: list, new_path: Path, old: pl.DataFr
     return pl.concat(found) if found else rule_files.lineage_marks(pl.DataFrame(schema={k: pl.String for k in [*key, "_texto"]}), rules)
 
 
+def _formulas(paths: list, cells: pl.DataFrame) -> list:
+    """The formula, route and ``_avisos`` (reasons and warnings) of ``cells`` in each lineage file: what rules.cells_read reads."""
+    key, words = ["company_id", "reference_date", "variable"], pl.List(pl.String)
+    columns = {"formula": pl.String, ROUTE: pl.String, "reasons": words, "calculation_warnings": words}
+    companies, frames = cells["company_id"].unique().to_list(), []
+    for path in paths:
+        has = pl.read_parquet_schema(path)
+        frames.append(pl.scan_parquet(path).filter(pl.col("company_id").is_in(companies)).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+                      .select(*key, *[(pl.col(c) if c in has else pl.lit(None)).cast(t).alias(c) for c, t in columns.items()])
+                      .join(cells.lazy(), on=key, how="semi")
+                      .select(*key, "formula", ROUTE, pl.concat_list(pl.col(c).fill_null(pl.lit([], dtype=words)) for c in ("reasons", "calculation_warnings")).alias("_avisos")).collect())
+    return frames
+
+
+def _marks_of_changes(tracked: pl.DataFrame, rules: list, old_path: Path, new_path: Path, old: pl.DataFrame, extra: list) -> pl.DataFrame:
+    """_cell_marks of the changed cells, and those a cell without any takes from the changed cells its formula reads (rules.inherited_marks). The marks of a rule that only
+    moves dates (rules.DATE_ONLY) only count on a cell where nothing but the date moved."""
+    from marketdata.live import rules as rule_files
+
+    key = ["company_id", "reference_date", "variable"]
+    marks = _cell_marks(tracked.select(key), rules, new_path, old, extra)
+    moved = tracked.filter("mudou_valor").select(key)
+    dates = [r["id"] for r in rules if r.get(rule_files.DATE_ONLY)]
+    if dates:
+        only_date = tracked.filter(pl.col("campo_unico") == "result_available_from").select(key)
+        kept = marks.join(only_date, on=key, how="anti").with_columns(pl.col("_marcas").list.set_difference(pl.lit(dates, dtype=pl.List(pl.String)))).filter(pl.col("_marcas").list.len() > 0)
+        marks = pl.concat([marks.join(only_date, on=key, how="semi"), kept])
+    return rule_files.inherited_marks(marks, moved, _formulas([old_path, new_path], moved.join(marks, on=key, how="anti")), rules)
+
+
 def marked_changes(old_path: Path, new_path: Path, rules: list, suffix: str = "", partitions: Optional[Path] = None) -> pl.DataFrame:
     """The cells of two lineages of one view that changed (_changed_cells, the route included) and carry the marks of a rule (rules.MARKS), as
-    (company_id, reference_date, variable + ``suffix``, mudou_valor, _marcas): the restated view's for the panel's ``*_restated`` columns, which update.rewrite_gate (point in time)
+    (company_id, reference_date, variable + ``suffix``, mudou_valor, campo_unico, _marcas): the restated view's for the panel's ``*_restated`` columns, which update.rewrite_gate (point in time)
     does not see. Empty without rules with marks or without the earlier lineage."""
     from marketdata.live import rules as rule_files
 
-    schema = {"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "mudou_valor": pl.Boolean, "_marcas": pl.List(pl.String)}
+    schema = {"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "mudou_valor": pl.Boolean, "campo_unico": pl.String, "_marcas": pl.List(pl.String)}
     if not any(rule_files.marked(r) for r in rules or []) or old_path is None or not Path(old_path).exists() or not Path(new_path).exists():
         return pl.DataFrame(schema=schema)
     both = set(pl.read_parquet_schema(old_path)) & set(pl.read_parquet_schema(new_path))
-    columns = ["company_id", "reference_date", "variable", *[c for c in (*TRACKED, ROUTE, "component_documents") if c in both]]
+    columns = ["company_id", "reference_date", "variable", *[c for c in (*TRACKED, ROUTE, REASONS, "component_documents") if c in both]]
     named = lambda names: sorted(n for n in names if rule_files.rule_of(n, rules, "variaveis", rule_files.ANY_MARK) or any(rule_files.derived_spec(n, r, "variaveis") for r in rules))
     extra = [(Path(partitions), ("reasons", "calculation_warnings", "hypotheses_json"))] if partitions is not None and Path(partitions).exists() else []
     companies = pl.scan_parquet(new_path).select("company_id").unique().collect()["company_id"].sort().to_list()
@@ -1331,15 +1407,22 @@ def marked_changes(old_path: Path, new_path: Path, rules: list, suffix: str = ""
         old, new = read(old_path), read(new_path)
         tracked = _changed_cells(old, new, named(set(old["variable"].unique().to_list()) | set(new["variable"].unique().to_list())))
         if tracked.height:
-            marks = _cell_marks(tracked.select("company_id", "reference_date", "variable"), rules, new_path, old, extra)
+            marks = _marks_of_changes(tracked, rules, old_path, new_path, old, extra)
             found.append(tracked.join(marks, on=["company_id", "reference_date", "variable"], how="inner"))
     if not found:
         return pl.DataFrame(schema=schema)
     return pl.concat(found).with_columns(pl.col("variable") + suffix).select(list(schema)).cast(schema)
 
 
+def _apart(wrong: pl.DataFrame, cells: set, line: str) -> tuple:
+    """(the ``cells`` of ``wrong``, under the receipt line ``line``, and the others)."""
+    mask = pl.Series([cell in cells for cell in wrong.select("company_id", "reference_date", "variable").iter_rows()], dtype=pl.Boolean)
+    return wrong.filter(mask).select("company_id", "reference_date", "variable", "value", "value@novo").with_columns(pl.lit(line).alias("regra")), wrong.filter(~mask)
+
+
 def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Optional[list] = None, allowed_out: Optional[Path] = None, withdrawn: Optional[list] = None,
-                 sources_out: Optional[Path] = None, recipes: Optional[Path] = None, partitions: Optional[Path] = None, first_versions: Optional[list] = None) -> dict:
+                 sources_out: Optional[Path] = None, recipes: Optional[Path] = None, partitions: Optional[Path] = None, first_versions: Optional[list] = None,
+                 read_one_by_one: Optional[list] = None) -> dict:
     """Gate pit_no_rewrite on the first-reported cells of two lineages, by batches of companies: the earlier one with the documents it knew, and the new one. A run folder or a release works
     as the earlier side, since a release keeps its lineage and documents. With ``rules`` (marketdata.live.rules), a rewritten cell a rule covers (rules.attach_cells: a direct variable, or a
     derived one whose source changed) is counted under that rule and written to ``allowed_out``; only the others fail the gate. ``sources_out`` gets the changed cells of every variable a
@@ -1347,21 +1430,22 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
     carries ``_marcas``, the rules whose marks its lineage holds (_cell_marks: the new run's LINEAGE_MARK_COLUMNS, the documents of both sides, ``recipes``, the run's
     integration receipt, and ``partitions``, its integration partitions), read only for the changed cells. ``withdrawn`` (versions.load): a rewritten cell that read a left-out version before, or reads its restatement now, is counted apart (VERSIONS_OUT), before the rules.
     ``first_versions`` (document_key): the first versions of the RAD the run added, known before the restatement the earlier run read in their place (decision of 08/12/2026). A cell no rule
-    covers that reads one now is counted apart (FIRST_VERSIONS): the history changes because the document of the time entered, one rule for every company."""
+    covers and one of them explains (_first_version_cells) is counted apart (FIRST_VERSIONS): the history changes because the document of the time entered, one rule for every company.
+    ``read_one_by_one`` (read_rewrites): what is left and was read cell by cell, with these exact values, is counted apart too (READ)."""
     from marketdata.live import rules as rule_files
 
     old_schema, new_schema = set(pl.read_parquet_schema(old_path)), set(pl.read_parquet_schema(new_path))
     both_schemas = old_schema & new_schema
     with_marks = any(rule_files.marked(r) for r in rules or [])
     columns = ["company_id", "reference_date", "variable", "value", "result_available_from"] + (["component_documents"] if withdrawn or first_versions or (with_marks and "component_documents" in both_schemas) else []) + \
-        (["accepted_series_source_scopes"] if rules and "accepted_series_source_scopes" in both_schemas else []) + ([ROUTE] if with_marks and ROUTE in both_schemas else [])
+        (["accepted_series_source_scopes"] if rules and "accepted_series_source_scopes" in both_schemas else []) + [c for c in (ROUTE, REASONS) if with_marks and c in both_schemas]
     extra = [(Path(path), wanted) for path, wanted in ((recipes, None), (partitions, ("reasons", "calculation_warnings", "hypotheses_json")))
              if with_marks and path is not None and Path(path).exists()]
     sources = {s for r in rules or [] for spec in r.get("derivadas", {}).values() for s in spec["fontes"]}
     named = lambda names: sorted(sources | {n for n in names if rule_files.rule_of(n, rules, "variaveis", rule_files.ANY_MARK) or any(rule_files.derived_spec(n, r, "variaveis") for r in rules)})
     last_known = pl.read_parquet(old_documents, columns=["filing_date"])["filing_date"].cast(pl.String).str.slice(0, 10).max()
     companies = pl.scan_parquet(old_path).select("company_id").unique().collect()["company_id"].sort().to_list()
-    checked, changed, examples, by_rule, allowed, moved, out, first = 0, 0, [], {}, [], [], 0, 0
+    checked, changed, examples, by_rule, allowed, moved, out, first, read_cells = 0, 0, [], {}, [], [], 0, 0, 0
     for start in range(0, len(companies), COMPARE_BATCH):
         part = companies[start:start + COMPARE_BATCH]
         read = lambda path, wanted: pl.scan_parquet(path).select(wanted).filter(pl.col("company_id").is_in(part)).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect()
@@ -1373,10 +1457,11 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
                 out += int(mask.sum())
                 allowed.append(wrong.filter(mask).select("company_id", "reference_date", "variable", "value", "value@novo").with_columns(pl.lit(VERSIONS_OUT).alias("regra")))
             wrong = wrong.filter(~mask)
+        rewritten = wrong
         if rules:
             tracked = _changed_cells(old, new, named(set(old["variable"].unique().to_list()) | set(new["variable"].unique().to_list())))
             if with_marks:
-                marks = _cell_marks(tracked.select("company_id", "reference_date", "variable"), rules, new_path, old, extra)
+                marks = _marks_of_changes(tracked, rules, old_path, new_path, old, extra)
                 tracked = tracked.join(marks, on=["company_id", "reference_date", "variable"], how="left").with_columns(pl.col("_marcas").fill_null(pl.lit([], dtype=pl.List(pl.String))))
                 wrong = wrong.join(marks, on=["company_id", "reference_date", "variable"], how="left").with_columns(pl.col("_marcas").fill_null(pl.lit([], dtype=pl.List(pl.String))))
             moved.append(tracked)
@@ -1389,10 +1474,14 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
             allowed.append(covered.select("company_id", "reference_date", "variable", "value", "value@novo", "regra"))
             wrong = wrong.filter(pl.col("regra").is_null()).drop("_marcas", strict=False)
         if first_versions and wrong.height:
-            mask = _first_version_cells(wrong, first_versions)
-            first += int(mask.sum())
-            allowed.append(wrong.filter(mask).select("company_id", "reference_date", "variable", "value", "value@novo").with_columns(pl.lit(FIRST_VERSIONS).alias("regra")))
-            wrong = wrong.filter(~mask)
+            # among every rewritten cell: what a rule covers may be the source of what it does not
+            taken, wrong = _apart(wrong, _first_version_cells(rewritten, first_versions, old_path, new_path), FIRST_VERSIONS)
+            first += taken.height
+            allowed.append(taken)
+        if read_one_by_one and wrong.height:
+            taken, wrong = _apart(wrong, _read_cells_of(wrong, read_one_by_one, old_path, new_path), READ)
+            read_cells += taken.height
+            allowed.append(taken)
         checked += old.height
         changed += wrong.height
         examples = (examples + wrong.select("company_id", "reference_date", "variable", "value", "value@novo").head(3).rows())[:9]
@@ -1401,11 +1490,13 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
         report["reescritas_versoes_fora"] = out
     if first_versions:
         report["reescritas_versao1"] = first
+    if read_one_by_one:
+        report["reescritas_lidas"] = read_cells
     if rules:
         report["reescritas_por_regra"] = dict(sorted(by_rule.items()))
         if sources_out is not None:
-            (pl.concat(moved) if moved else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "mudou_valor": pl.Boolean})).write_parquet(sources_out)
-    if (rules or withdrawn or first_versions) and allowed_out is not None:
+            (pl.concat(moved) if moved else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "mudou_valor": pl.Boolean, "campo_unico": pl.String})).write_parquet(sources_out)
+    if (rules or withdrawn or first_versions or read_one_by_one) and allowed_out is not None:
         frame = pl.concat(allowed) if allowed else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "value": pl.Float64,
                                                                          "value@novo": pl.Float64, "regra": pl.String})
         frame.sort("regra", "company_id", "reference_date", "variable").write_parquet(allowed_out)
