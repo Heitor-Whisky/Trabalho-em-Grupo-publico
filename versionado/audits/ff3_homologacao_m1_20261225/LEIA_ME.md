@@ -1,6 +1,6 @@
 # Aumentos contados antes da homologação (25/12/2026)
 
-Fecha a lista M1 da FF3 2.25. **Oito companhias têm a quantidade errada, com prova que a nuvem já tem: 19 linhas, 17 mensais e 2 de formação.** Outros 14 casos dependem de documento que só o RAD entrega. Nada foi corrigido aqui: é a lista para a versão seguinte à Base 4.0.
+Fecha a lista M1 da FF3 2.25. **Oito companhias têm a quantidade errada, com prova: 20 linhas, 18 mensais e 2 de formação.** Outros 14 casos dependem de documento que só o RAD entrega. **Dezesseis linhas, de sete companhias, estão corrigidas na curadoria** (seção "O que foi aplicado"); as 4 da 007811 esperam duas atas.
 
 ## O mecanismo
 
@@ -18,7 +18,7 @@ A regra é a que já vale, igual para todas (decisões de 08/12 e 13/12/2026): a
 
 | Arquivo | O que traz |
 | --- | --- |
-| `valores_esperados.csv` | 22 registros (linha e espécie): quantidade de hoje, quantidade certa, por que, e o ato que faz a ação contar |
+| `valores_esperados.csv` | 23 registros (linha e espécie): quantidade de hoje, quantidade certa, por que, e o ato que faz a ação contar |
 | `esperam_o_rad.csv` | 14 casos e os 34 protocolos do IPE a baixar, com o que ler em cada um |
 
 `me_depois` fica vazio nas companhias com ON e PN, porque o valor depende do preço das duas. `variacao_pct` é a da espécie, não a da companhia. Em `esperam_o_rad.csv`, `diferenca_hoje_pct` é quanto a linha está acima da quantidade de antes, e negativo quer dizer que falta contar.
@@ -34,12 +34,21 @@ A regra é a que já vale, igual para todas (decisões de 08/12 e 13/12/2026): a
 | 019305 (Biomm) | 05/2017 | -13% |
 | 020982 | 01 e 02/2017 | -5,5% na ON |
 | 021342 | 11/2012, 02, 05 e 06/2013 | -2% a -4% |
-| 000094 | 10/2014 | -4% na ON |
+| 000094 | 10 e 11/2014 | -4% na ON |
 
-## Curadoria de hoje a rever
+## O que foi aplicado
 
-- **021008, `fluxos_curados`:** a linha do IPE 486017 está classificada como homologação, mas a ata de 30/09/2015 só aprova a emissão; a que homologa é a de 05/10/2015 (IPE 486468).
-- **007811, `leituras_curadas`:** L_007811_20840_ON e L_007811_22691_ON trocam 101.800.000 e 136.800.000 por 135.000.000, com o motivo de que nenhum ato explica o número. O ITR de 30/06/2012 está de acordo com a homologação só em 28/09/2012. Falta explicar as 1.800.000 ações a mais dos dois balanços, talvez da incorporação aprovada em 30/05/2012. Por isso a quantidade certa de 06 a 08/2012 pode ser 101.800.000, 1,8% acima da que está na lista.
+- **`leituras_curadas`, 17 linhas novas:** o FRE ou a DFP que já contava o aumento passa a valer a quantidade de antes. São 12 documentos de seis companhias (000094, 006173, 007595, 019305, 020982 e 021342). A prova é o bloco integralizado do 17.1 ou a ata que escreve os dois totais; o trecho foi copiado do documento e o sha256, calculado dele.
+- **`fluxos_curados`, 1 linha trocada (021008):** a ata de 30/09/2015 (IPE 486017) só aprova a emissão. No lugar dela entra a que homologa, de 05/10/2015 (IPE 486468).
+- **000094, 11/2014, linha nova na lista.** A primeira leitura tomava a RCA de 21/11/2014 como homologação. O texto (IPE 447261) mostra que ela só propõe a homologação à assembleia de 09/12/2014, com crédito das ações em 15/12/2014. Novembro também fica com 13.306.838 ON.
+- **006173:** as 10.174.414 PN vêm de bônus de subscrição exercidos até 31/12/2018, e a RCA que as emite é de 22/01/2019 (IPE 661962). Elas contam desde a entrega do ato, como já se faz com os bônus de 01/2021 e 01/2022 da mesma companhia. A DFP de 31/12/2018 já traz o total novo, mas nenhuma linha a usa.
+- **Prova posterior:** em 000094 10/2014 e 021342 11/2012 o FRE só tem o bloco emitido, e a ata que escreve o total de antes foi entregue depois. As duas linhas saem com a marca de prova posterior.
+
+Simulação com as funções do e04 (escolha do documento, fluxos, conferência do aumento e desmentido) nas sete companhias, em todas as datas: mudam só as 16 linhas, e em 021342 10/2012 some um aviso de quantidade desmentida que vinha do FRE errado. O FRE desmentido e a triagem do e02 dão o mesmo resultado antes e depois. A prova final é a rodada do e02 em diante no computador.
+
+## Falta: 007811, 05 a 08/2012
+
+L_007811_20840_ON e L_007811_22691_ON trocam 101.800.000 e 136.800.000 por 135.000.000, com o motivo de que nenhum ato explica o número. Mas a conta fecha com 1.800.000 ações da incorporação de 30/05/2012: 100.000.000 + 1.800.000 é o ITR de 06/2012; com as 35.000.000 homologadas em 28/09/2012 dá o de 09/2012; com mais 970.363 em 06/2013 dá os 137.770.363 do ITR de 06/2013. Se as atas confirmarem (IPE 339337 e 353027), a quantidade certa é 101.800.000 de 06 a 08/2012 e 136.800.000 de 09/2012 a 05/2013, e as duas leituras saem. Sem as atas, nada muda.
 
 ## Lidas e certas
 
@@ -57,8 +66,6 @@ A regra é a que já vale, igual para todas (decisões de 08/12 e 13/12/2026): a
 - **021490, PN, 04/2013:** sem valor de mercado na linha.
 - A contagem das 393 versões em que o quadro e a distribuição do capital divergiam não foi refeita na rodada final: ela precisa de todas as versões do FRE, que estão no computador do pesquisador. O cruzamento com o balanço, acima, cobre o mesmo risco por outro caminho, mas só nos fins de trimestre.
 
-## Ao aplicar
+## Ao conferir a rodada
 
-1. Depois da Base 4.0, num PR de curadoria com revisão independente.
-2. Simular a triagem em cada data: uma leitura com a quantidade antiga entre dois documentos com a nova pode ser tirada por isolada e derrubar a vizinha.
-3. Contra a rodada final, só estas linhas devem mudar.
+Contra a rodada final (5cef5375), só as 16 linhas de `valores_esperados.csv` fora da 007811 podem mudar por este lote.

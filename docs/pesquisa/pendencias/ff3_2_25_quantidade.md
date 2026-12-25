@@ -2,7 +2,7 @@
 
 Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). Leituras e regras de quantidade da FF3 2.25, dos PRs 128 a 147; a continuação está em [ff3_2_25_alertas.md](ff3_2_25_alertas.md), e a tesouraria, em [capitalizacao_no_pacote.md](capitalizacao_no_pacote.md).
 
-**Seguem abertos em 25/12/2026:** aplicar, na versão seguinte à Base 4.0, os aumentos contados antes da homologação ([lista de 25/12/2026](../../../versionado/audits/ff3_homologacao_m1_20261225/LEIA_ME.md): 19 linhas de 8 companhias) e ler no RAD os 14 casos da mesma lista; e as marcas e limites que não mudam valor.
+**Seguem abertos em 25/12/2026:** os aumentos contados antes da homologação ([lista de 25/12/2026](../../../versionado/audits/ff3_homologacao_m1_20261225/LEIA_ME.md): 16 linhas de sete companhias corrigidas na curadoria, falta a rodada; as 4 da 007811 esperam duas atas do RAD) e ler no RAD os 14 casos da mesma lista; e as marcas e limites que não mudam valor.
 
 ## Linhas com o aumento já homologado e a quantidade antiga (24/12/2026)
 
@@ -136,7 +136,7 @@ Leituras V a ZA (`pc/parte_ff3_leituras_v` a `parte_ff3_leituras_za` do branch `
 - **Os itens que estavam abertos aqui:**
   - **022020, resolvida:** quatro leituras corrigidas, com a data da prova: 201.329.600 em 01 e 02/2012 e 216.799.134 de 03/2012 em diante. As linhas até 12/2011 usam o capital de antes, porque o ato das 2.439.944 ON só foi entregue em 02/01/2012 (IPE 315887).
   - **024058, resolvida:** a RCA de 26/10/2016 (IPE 535331) homologa a oferta, e valem 114.898.767 ON desde a entrega, em 27/10/2016. A linha de 10/2016 fica sem valor pela tesouraria, que o FRE e o ITR contam de modo diferente.
-  - **Homologação das demais (revisão do PR 142, M1), lida em 25/12/2026:** o quadro que o ITR seguinte confirma só prova a quantidade final, não que as ações já existiam no fim do mês. Em vez de só os 79 pares, foram varridas todas as altas da rodada final (1.658, 316 com sinal de homologação posterior): 19 linhas de 8 companhias erradas e provadas, e 14 casos que esperam documento do RAD ([lista de 25/12/2026](../../../versionado/audits/ff3_homologacao_m1_20261225/LEIA_ME.md)).
+  - **Homologação das demais (revisão do PR 142, M1), lida em 25/12/2026:** o quadro que o ITR seguinte confirma só prova a quantidade final, não que as ações já existiam no fim do mês. Em vez de só os 79 pares, foram varridas todas as altas da rodada final (1.658, 316 com sinal de homologação posterior): 20 linhas de 8 companhias erradas e provadas (16 já corrigidas na curadoria), e 14 casos que esperam documento do RAD ([lista de 25/12/2026](../../../versionado/audits/ff3_homologacao_m1_20261225/LEIA_ME.md)).
   - **026069:** o desdobramento de 1 para 240 (ata 880835, 02/07/2021) não está no razão de eventos. É de antes da estreia na bolsa; a linha de 07/2021 usa o total da ata (IPE 886486). Fica.
 
 ## Últimas leituras da fase E (E5ar e E5as, 22/12/2026)
