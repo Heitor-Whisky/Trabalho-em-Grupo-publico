@@ -1020,9 +1020,5 @@
     12
    ]
   }
- },
- "causas": [
-  "route_disagreement",
-  "basis_context_unwaived"
- ]
+ }
 }

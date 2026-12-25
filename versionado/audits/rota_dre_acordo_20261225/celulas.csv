@@ -105,12 +105,9 @@ pit,BR_CVM_020907,2014-03-31,discontinued_profit_ttm,0.0
 pit,BR_CVM_020907,2014-03-31,income_tax_ttm,-14991000.0
 pit,BR_CVM_020907,2014-03-31,revenue_ttm,269770000.0
 pit,BR_CVM_020907,2014-03-31,round7__revenue_ttm,269770000.0
-pit,BR_CVM_021636,2013-09-30,net_income_owners_ttm,-25081000.0
 pit,BR_CVM_022020,2021-06-30,net_income_owners_ttm,193568000.0
 pit,BR_CVM_022020,2021-09-30,net_income_owners_ttm,247030000.0
 pit,BR_CVM_022020,2022-03-31,net_income_owners_ttm,263507000.0
-pit,BR_CVM_022519,2013-06-30,net_income_owners_ttm,29521000.0
-pit,BR_CVM_022519,2013-09-30,net_income_owners_ttm,23900000.0
 pit,BR_CVM_022519,2014-03-31,net_income_owners_ttm,33467000.0
 pit,BR_CVM_022519,2014-06-30,net_income_owners_ttm,40704000.0
 pit,BR_CVM_022519,2014-09-30,net_income_owners_ttm,42479000.0
@@ -211,7 +208,6 @@ restated,BR_CVM_012823,2025-09-30,net_income_owners_ttm,31008000.0
 restated,BR_CVM_013439,2023-03-31,net_income_owners_ttm,68050000.0
 restated,BR_CVM_013439,2024-03-31,net_income_owners_ttm,54947000.0
 restated,BR_CVM_013439,2025-03-31,net_income_owners_ttm,58627000.0
-restated,BR_CVM_013439,2026-03-31,net_income_owners_ttm,62760000.0
 restated,BR_CVM_013781,2023-09-30,net_income_owners_ttm,38385000.0
 restated,BR_CVM_013781,2024-03-31,net_income_owners_ttm,279435000.0
 restated,BR_CVM_013781,2024-06-30,net_income_owners_ttm,247347000.0
@@ -276,7 +272,6 @@ restated,BR_CVM_021440,2024-06-30,net_income_owners_ttm,11468000.0
 restated,BR_CVM_021440,2024-09-30,net_income_owners_ttm,-1625000.0
 restated,BR_CVM_021440,2025-06-30,net_income_owners_ttm,527000.0
 restated,BR_CVM_021440,2025-09-30,net_income_owners_ttm,20244000.0
-restated,BR_CVM_021636,2013-03-31,net_income_owners_ttm,-12282000.0
 restated,BR_CVM_022020,2021-06-30,net_income_owners_ttm,193568000.0
 restated,BR_CVM_022020,2021-09-30,net_income_owners_ttm,247030000.0
 restated,BR_CVM_022020,2022-03-31,net_income_owners_ttm,263507000.0

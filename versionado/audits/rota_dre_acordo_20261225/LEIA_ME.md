@@ -14,14 +14,18 @@ Pesquisador, cartão de 25/12/2026, 22:29 UTC: **"Preencher quando os dois batem
 
 A célula leva a marca `dre_single_route_kept_by_agreement`.
 
+4. **Divisão do lucro misturada (revisão do PR 247).** O acordo compara o lucro total, e o total pode estar certo enquanto a divisão entre os sócios não está. O lucro dos controladores não volta quando o cálculo junta duas janelas de tipos diferentes: uma em que a divisão foi corrigida e outra em que a parte publicada dos controladores é o lucro inteiro, mas a individual do mesmo documento traz outro número. A lista das janelas sai de `gerar_divisao.py` para `divisao.csv` (1.746 janelas de 59 companhias que têm os dois tipos), e a chave `owner_split` a leva ao motor. Quando o catálogo mudar, a lista se refaz com `--ler` e `--gravar`.
+
+O critério tira cinco das 312 células que o acordo devolvia (R$ mil): Renova (021636) em 09/2013 na data, −25.081, e em 03/2013 na reapresentada, −12.282; Technos (022519) em 06 e 09/2013 na data; Riosulense (013439) em 03/2026 na reapresentada.
+
 ## A medição
 
 Na nuvem, com o motor nas 74 companhias em que a definitiva de 25/12/2026 trazia a causa (as que têm linhagem extraída), o contrato com e sem a chave, e o catálogo de 18.176 regras. As células estão em `celulas.csv`.
 
 | Visão | Células que ganham valor | Lucro dos controladores | Perdem ou mudam |
 | --- | ---: | ---: | ---: |
-| Na data | 134 | 94 de 126 vazios | 0 |
-| Reapresentada | 178 | 136 de 173 vazios | 0 |
+| Na data | 131 | 91 de 126 vazios | 0 |
+| Reapresentada | 176 | 134 de 173 vazios | 0 |
 
 Na Eucatex (005770), em 2019 a 2021, o valor que volta é o do lucro total, e não o da rodada5, que trazia o erro dos minoritários já corrigido: em 06/2019, 64.479 mil contra 53.132 mil.
 
@@ -38,6 +42,6 @@ Algumas receitas de doze meses foram lidas nos documentos e decididas uma a uma 
 
 A Hapvida (024392) em 03, 06 e 09/2024 tinha valor provado na visão da data e saiu vazia, pela mesma trava do conflito.
 
-Agora a leitura decide a célula: o conflito entre as rotas fica como aviso, a célula vazia por leitura não volta, e a soma mantida não muda de rota. O valor provado continua fora enquanto a prova não tinha sido entregue. Quando o motor tem uma rota válida, sem conflito, ela continua valendo.
+Agora a leitura decide a célula: o conflito entre as rotas fica como aviso, a célula vazia por leitura não volta, e a soma mantida não muda de rota. O valor provado continua fora enquanto a prova não tinha sido entregue. Quando o motor tem uma rota válida, sem conflito, ela continua valendo. A leitura libera a célula de qualquer impedimento do motor, não só do conflito entre rotas: são 16 exceções, lidas uma a uma.
 
 Entrou uma exceção, da Manguinhos (009989) em 03/2014: 83.786 mil, dos anuais e dos primeiros trimestres com receita líquida ([prova](../receita_apresentacao_20261129/prova_extremos.md)).

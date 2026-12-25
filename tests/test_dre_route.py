@@ -278,3 +278,32 @@ def test_the_sum_a_person_kept_is_not_moved():
     group = _line(revenue_ttm=revenue, ebit_ttm=_row('ebit_ttm', 210, 'A', {'A': 210}))
     dr.apply('C', END, group, RULE, 'v')
     assert group['revenue_ttm']['value'] == 1000 and group['ebit_ttm']['value'] == 210
+
+
+
+@pytest.mark.parametrize('windows, stays', [({'corrected': 'c', 'undivided': 'u'}, False), ({'corrected': 'c', 'undivided': 'o'}, True), ({'corrected': 'o', 'undivided': 'u'}, True)])
+def test_the_owners_do_not_stay_on_a_route_that_mixes_a_corrected_split_with_an_undivided_window(windows, stays):
+    # 021636 in 2013-09 (review of PR 247): the total agrees on both routes, but 2012 has the corrected split and its nine months the published one
+    def ident(letter):
+        return letter * (dr.ID + 5)
+    owners = _row('net_income_owners_ttm', 90, 'A', {'A': 90})
+    calculation = json.loads(owners['calculation_json'])
+    calculation['original_route']['inputs'][0]['accumulated_route']['origins'] = [ident('c'), ident('u')]
+    owners['calculation_json'] = json.dumps(calculation)
+    group = _line(net_income_total_ttm=_row('net_income_total_ttm', 95, 'Q', {'Q': 95, 'A': 95}), profit_before_tax_ttm=_row('profit_before_tax_ttm', 140, 'Q', {'Q': 140, 'A': 150}),
+                  income_tax_ttm=_row('income_tax_ttm', -45, 'Q', {'Q': -45, 'A': -50}), net_income_owners_ttm=owners)
+    split = {'C': {name: [ident(letter)[:dr.ID]] for name, letter in windows.items()}}
+    dr.apply('C', END, group, {**AGREE, 'agreement': {**AGREE['agreement'], 'owner_split': split}}, 'v')
+    assert (group['net_income_owners_ttm']['value'] == 90) is stays
+    assert stays or group['net_income_owners_ttm']['reasons'] == [dr.CAUSE_FOLLOWER]
+
+
+def test_the_owner_split_of_the_rule_is_what_its_table_gives():
+    import runpy
+    from pathlib import Path
+    root = Path(__file__).parents[1]
+    table = runpy.run_path(str(root / 'versionado/audits/rota_dre_acordo_20261225/gerar_divisao.py'))['divisao']()
+    rule = json.loads((root / 'versionado/live/rota_dre.json').read_text('utf8'))
+    assert rule['agreement']['owner_split'] == table and dr.validate(rule)
+    with pytest.raises(ValueError):
+        dr.validate({**AGREE, 'agreement': {**AGREE['agreement'], 'owner_split': {'C': {'corrected': ['x'], 'undivided': []}}}})

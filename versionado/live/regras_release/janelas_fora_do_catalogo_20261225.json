@@ -1,7 +1,7 @@
 {
  "id": "janelas_fora_do_catalogo_20261225",
  "data": "2026-12-25",
- "descricao": "Janelas lidas uma a uma nos documentos: partes do lucro em zero que a individual resolve, sinal dos minoritários, receita e trimestres com segunda prova, e o caixa da CESP em 12/2021. As marcas V12-SCALE- são as linhas em que o valor entra pela regra de escala do catálogo. Os padrões são largos porque só cobrem a célula cuja linhagem traz a marca.",
+ "descricao": "Janelas lidas uma a uma nos documentos: partes do lucro em zero que a individual resolve, sinal dos minoritários, receita e trimestres com segunda prova, e o caixa da CESP em 12/2021. As marcas V12-SCALE-, inteiras, são as doze linhas em que o valor entra pela regra de escala do catálogo. Os padrões são largos porque só cobrem a célula cuja linhagem traz a marca.",
  "decisao": "Aplicação de \"Corrigir lucro, receita e caixa\" (pesquisador, cartão de 24/12/2026)",
  "documentos": [
   "versionado/live/regras_curadas.json",
@@ -16,17 +16,18 @@
  ],
  "marcas": [
   "WINDOW_READ_",
-  "V12-SCALE-126470-",
-  "V12-SCALE-130461-",
-  "V12-SCALE-137390-",
-  "V12-SCALE-141233-",
-  "V12-SCALE-147569-",
-  "V12-SCALE-147895-",
-  "V12-SCALE-150900-",
-  "V12-SCALE-153388-",
-  "V12-SCALE-157228-",
-  "V12-SCALE-157546-",
-  "V12-SCALE-160578-"
+  "V12-SCALE-126470-1219422f3d7cff096b5b",
+  "V12-SCALE-130461-ca0a3df60901293e4d19",
+  "V12-SCALE-137390-337fb1e55f57d8287cf0",
+  "V12-SCALE-141233-9fd053c6a1f0f2dd3e28",
+  "V12-SCALE-147569-061d02df539265a76867",
+  "V12-SCALE-147895-3f6f5d98cc10f948479d",
+  "V12-SCALE-150900-f167fb3f9c4edcf3dfd7",
+  "V12-SCALE-153388-7af4ccd672cbb571a003",
+  "V12-SCALE-153388-203119d7dbf0959e85bb",
+  "V12-SCALE-157228-c46f62f28659782ce106",
+  "V12-SCALE-157546-d1537707b254f2c9d793",
+  "V12-SCALE-160578-65da0183741fcee245db"
  ],
  "derivadas": {
   "asset_turnover_ttm": {
