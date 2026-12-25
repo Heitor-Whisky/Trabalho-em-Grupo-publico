@@ -1,0 +1,53 @@
+# Parte dos controladores que repete o lucro total
+
+O lucro consolidado (3.11) se divide entre os sócios da controladora (3.11.01) e os não controladores, ou minoritários (3.11.02). Alguns documentos repetem o total na linha dos controladores e deixam a dos minoritários zerada, embora o valor adicionado do mesmo documento dê uma parcela aos minoritários. O lucro total está certo; a divisão, não.
+
+A maior parte dos casos já tem prova na mutação do patrimônio e é tratada pela divisão do lucro, em outra entrega. Ficam aqui os que ela não alcança.
+
+## O critério
+
+1. A 3.11.01 é igual à 3.11, e a 3.11.02 é zero ou não existe.
+2. O valor adicionado (7.08.04) soma o mesmo total e separa uma parcela dos não controladores (7.08.04.04) de 1% do lucro ou mais.
+3. O lucro da demonstração individual decide, porque ele é a parte dos controladores:
+   - **igual à parte dos controladores do valor adicionado:** dois quadros do documento concordam, e a divisão recebe os números deles;
+   - **igual ao total publicado:** nada muda;
+   - **diferente dos dois, ou ausente:** nada prova a divisão, e as duas linhas ficam vazias. O total fica como está.
+
+A regra vale desde a entrega do próprio documento.
+
+## O que muda
+
+São 31 janelas em 25 documentos de dez companhias, com 62 regras `OWNERS_REPEAT_TOTAL_`: 23 corrigidas e oito vazias. Valores em milhares de reais.
+
+| Companhia | Janelas corrigidas | Exemplo: total, controladores, minoritários |
+| --- | ---: | --- |
+| Cobrasma (004448) | 12 | 06/2018: −664.230 = −648.820 − 15.410 |
+| Profarma (020346) | 4 | 06/2014: −11.666 = −11.395 − 271 |
+| Amil (021172) | 2 | 06/2010: 91.097 = 86.611 + 4.486 |
+| Technos (022519) | 2 | 09/2013: 2.518 = 2.327 + 191 |
+| Anima (023248) | 2 | 06/2014: 70.826 = 75.024 − 4.198 |
+| Moura Dubeux (021067) | 1 | 09/2016: 30.530 = 23.403 + 7.127 |
+
+Uma janela da Cobrasma e as de outras quatro companhias ficam vazias, porque a individual traz um terceiro número:
+
+| Documento | Total | Controladores no valor adicionado | Individual |
+| --- | ---: | ---: | ---: |
+| Cobrasma, 06/2015 (59161) | −429.072 | −419.316 | −218.863 |
+| Dexxos, 2009 (6245 e 6250) | −7.040 | −14.027 | −16.000 |
+| Dexxos, 2010 (6245 e 6250) | −19.356 | −24.696 | −26.364 |
+| Prumo, 03/2016 (56090) | 22.826 | 7.970 | 6.968 |
+| Anhanguera, 03/2010 (7995) | 44.977 | 44.042 | 45.912 |
+| Baumer, 2018 (81732) | 2.753 | 4.384 | 5.666 |
+
+## O que fica de fora
+
+O valor adicionado só existe no acumulado do ano. O trimestre isolado do mesmo ITR pode ter o mesmo erro, mas nada no documento o prova.
+
+## Conferir
+
+```
+python versionado/audits/controladores_com_o_total_20261224/gerar_regras.py
+python versionado/audits/controladores_com_o_total_20261224/gerar_regras.py --buscar "PASTA/accounting_released/*.parquet" --saida achadas.csv
+```
+
+O primeiro confere que `versionado/live/regras_curadas.json` tem as regras que saem de `linhas.csv`; com `--gravar`, escreve. O segundo procura o caso em todas as versões de todos os documentos e deixa de fora a linha que já tem outra regra. `tests/test_controladores_com_o_total.py` passa as linhas pelos controles do motor.

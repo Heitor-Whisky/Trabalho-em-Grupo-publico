@@ -28,11 +28,12 @@ O comando sai com erro quando uma coluna desmentida ainda não foi lida.
 
 ## A correção
 
-`colunas.csv` traz as 52 colunas que a correção alcança e as parcelas que dão os números certos. Além das que o controle acusou, entram duas companhias achadas na leitura:
+`colunas.csv` traz as 59 colunas que a correção alcança e as parcelas que dão os números certos. Além das que o controle acusou, entram duas companhias achadas na leitura:
 
 - **Bardella, terceiro trimestre de 2023 e de 2024:** o trimestre isolado não é a diferença entre os nove meses e o semestre. O lucro do terceiro trimestre de 2024, por exemplo, vai de 3.655 para −9.694 mil reais. O erro se repete nos comparativos do ano seguinte.
 - **Ybyrá, segundo trimestre e semestre de 2024:** a perda tem um algarismo a mais (−216.042 reais, quando o semestre menos o primeiro trimestre dá −16.042). Os nove meses seguintes, −34.388, confirmam. O ITR 03/2024 é o que dá o primeiro trimestre.
 - **Rede Energia, segundo trimestre de 2014:** a coluna repete o semestre, nas três versões do ITR 06/2014. O certo é o semestre menos o primeiro trimestre (ITR 03/2014 v2, 42819): receita de 1.391.487 e lucro de 1.130.602 mil. No comparativo do ITR 06/2015 (50074), a receita está certa, mas o lucro (1.077.412) não fecha com o semestre e o primeiro trimestre que a companhia publicou em 2015. Lá vale a mesma conta, com esses dois documentos.
+- **Trimestre subtraído ao contrário:** na Nexpe, no segundo trimestre de 2024 (140638, 140647, 141269 e o comparativo no 151341), a coluna traz o primeiro trimestre menos o semestre, com receita de −31.426 e lucro de 11.064 mil. O certo é o semestre menos o primeiro trimestre: 31.425 e −11.064. A demonstração individual da Correa Ribeiro no terceiro trimestre de 2021 (109751 e 121636) e a da Sinqia no segundo de 2019 (86685) têm o mesmo defeito. Uma busca nos ITRs dos dados abertos, com lucro do trimestre acima de R$ 10 mil, não achou outros.
 - **Veste, terceiro trimestre e nove meses de 2011, individual (22515):** as duas colunas trazem o consolidado. Os números certos são os do ITR 09/2011 (12837).
 
 A soma e a diferença só dizem o que as colunas publicadas dizem. No segundo trimestre de 2010 do Café Solúvel, o lucro é o semestre menos o primeiro trimestre das demonstrações do resultado. O valor adicionado e a mutação do patrimônio trazem outros números, mas não concordam entre si, e por isso não provam nenhum outro lucro. A divisão entre os sócios fica vazia sempre que uma das parcelas não a traz.
@@ -46,4 +47,4 @@ Entram ainda as colunas que a revisão do PR 221 nomeou: Correa Ribeiro 09/2015 
 - **Schlosser, ITR 09/2020 (98645):** o trimestre de 2019 traz os nove meses (receita de 547 e lucro de −4.002 mil; o certo, no 89570, é 83 e −1.857). O documento inteiro está fora da escala, e o catálogo da v17 já tem uma regra de escala em cada uma das 216 linhas dele. Duas regras na mesma linha viram conflito, e a célula fica vazia. A coluna fica para a próxima versão do catálogo.
 - **Rede Energia, de 08 a 11/2014:** a versão 1 do ITR 03/2014 (37940) só traz a demonstração individual. O primeiro trimestre consolidado aparece na versão 2 (42819), de 21/11/2014, e é dela a data da prova.
 
-`python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py --gravar` escreve as regras `WRONG_PERIOD_`: 1.025 em 36 documentos. As linhas que `erros_de_conta_20261224` já trata em Docas e na Sergen ficam com a regra de lá.
+`python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py --gravar` escreve as regras `WRONG_PERIOD_`: 1.128 em 42 documentos. As linhas que `erros_de_conta_20261224` já trata em Docas e na Sergen ficam com a regra de lá.
