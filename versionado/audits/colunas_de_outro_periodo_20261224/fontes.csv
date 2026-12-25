@@ -1536,6 +1536,36 @@ documento,entregue,consolidado,inicio,fim,conta,nome,valor
 143502,2024-11-25,False,2024-07-01,2024-09-30,3.99.01.01,ON,0.00
 143502,2024-11-25,False,2024-07-01,2024-09-30,3.01,Receita de Venda de Bens e/ou Serviços,0.00
 143502,2024-11-25,False,2024-07-01,2024-09-30,3.04.06,Resultado de Equivalência Patrimonial,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-34362.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.99,Lucro por Ação - (Reais / Ação),0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.06,Resultado Financeiro,7.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.11,Lucro/Prejuízo do Período,-34355.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.06.02,Despesas Financeiras,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.04.06,Resultado de Equivalência Patrimonial,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.04.01,Despesas com Vendas,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.04.02.03,Despesas de Serviços do Sistema Financeiro,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.06.01,Receitas Financeiras,7.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.04.02.02,Despesas Tributarias,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.99.02,Lucro Diluído por Ação,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.04,Despesas/Receitas Operacionais,-34362.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.04.02.01,Despesas Administrativas,-34362.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.04.04,Outras Receitas Operacionais,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.99.01,Lucro Básico por Ação,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.09,Resultado Líquido das Operações Continuadas,-34355.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.08.01,Corrente,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.99.01.01,ON,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,-34355.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.01,Receita de Venda de Bens e/ou Serviços,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.08.02,Diferido,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.04.02,Despesas Gerais e Administrativas,-34362.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.04.05,Outras Despesas Operacionais,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+151384,2025-08-14,False,2024-01-01,2024-06-30,3.03,Resultado Bruto,0.00
 49645,2015-08-11,True,2015-01-01,2015-06-30,3.01,Receita de Venda de Bens e/ou Serviços,2066000.00
 49645,2015-08-11,True,2015-01-01,2015-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-2112000.00
 49645,2015-08-11,True,2015-01-01,2015-06-30,3.03,Resultado Bruto,-46000.00

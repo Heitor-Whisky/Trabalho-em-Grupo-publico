@@ -28,11 +28,11 @@ O comando sai com erro quando uma coluna desmentida ainda não foi lida.
 
 ## A correção
 
-`colunas.csv` traz as 42 colunas que a correção alcança e as parcelas que dão os números certos. Além das que o controle acusou, entram duas companhias achadas na leitura:
+`colunas.csv` traz as 45 colunas que a correção alcança e as parcelas que dão os números certos. Além das que o controle acusou, entram duas companhias achadas na leitura:
 
 - **Bardella, terceiro trimestre de 2023 e de 2024:** o trimestre isolado não é a diferença entre os nove meses e o semestre. O lucro do terceiro trimestre de 2024, por exemplo, vai de 3.655 para −9.694 mil reais. O erro se repete nos comparativos do ano seguinte.
 - **Ybyrá, segundo trimestre e semestre de 2024:** a perda tem um algarismo a mais (−216.042 reais, quando o semestre menos o primeiro trimestre dá −16.042). Os nove meses seguintes, −34.388, confirmam. O ITR 03/2024 é o que dá o primeiro trimestre.
 
-Entram ainda as colunas que a revisão do PR 221 nomeou: Correa Ribeiro 09/2015 é a soma do semestre com o terceiro trimestre; em Docas de Imbituba 03/2010 e Sergen 09/2012 nenhum documento prova o resto da coluna, e só o lucro fica. No semestre de 2012 da Sergen (50964) o lucro também fica vazio: os outros quadros repetem o do primeiro trimestre, e os nove meses menos o terceiro trimestre dão outro número.
+Entram ainda as colunas que a revisão do PR 221 nomeou: Correa Ribeiro 09/2015 é a soma do semestre com o terceiro trimestre; na Sergen 09/2012 nenhum documento prova o resto da coluna, e só o lucro fica. Em Docas de Imbituba 03/2010 e no semestre de 2012 da Sergen o lucro também fica vazio: os outros quadros trazem o de outro período.
 
-`python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py --gravar` escreve as regras `WRONG_PERIOD_`: 774 em 29 documentos.
+`python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py --gravar` escreve as regras `WRONG_PERIOD_`: 800 em 30 documentos.
