@@ -300,6 +300,8 @@ def _configs_da_rodada_anterior(cfg: dict) -> Path:
 def dicionario(cfg: dict, no_pc: bool) -> dict:
     """O dicionário da rodada é o de origem mais as chaves do roteiro, com versão própria e nada além; no PC, a origem é o dicionário que a rodada
     anterior leu (fora a obra de concessão, que o preparo põe sozinho com uma versão composta)."""
+    from marketdata.utils.paths import localizar
+
     f3 = cfg["f3_motor"]
     origem = json.loads((ROOT / f3["dicionario_de_origem"]).read_text("utf8"))
     path = ROOT / f3["dicionario_novo"]
@@ -314,7 +316,8 @@ def dicionario(cfg: dict, no_pc: bool) -> dict:
     if not no_pc or not config.exists():
         return _item(estado if estado != OK or not no_pc else PENDENTE, "Dicionário da rodada (F3)", **out,
                      rodada_anterior="confere-se com --pc" if not no_pc else f"não achei {config}")
-    lido = json.loads(Path(json.loads(config.read_text("utf8"))["dictionary"]).read_text("utf8"))
+    # a configuração antiga guarda o caminho de antes de 13/12/2026, em data/
+    lido = json.loads(localizar(json.loads(config.read_text("utf8"))["dictionary"], ROOT).read_text("utf8"))
     fora = {"version", "capex_concession_works"}
     out["diferentes_da_rodada_anterior"] = sorted(k for k in (set(lido) | set(origem)) - fora if lido.get(k) != origem.get(k))
     return _item(estado if not out["diferentes_da_rodada_anterior"] else PENDENTE, "Dicionário da rodada (F3)", **out)
@@ -345,6 +348,24 @@ def contas_documentais(cfg: dict, no_pc: bool) -> dict:
     return _item(OK if ok else PENDENTE, titulo, pasta=str(pasta), configs=linhas, causa=None if linhas else "nenhuma configuração com chave documentary:")
 
 
+def cadastro(no_pc: bool) -> dict:
+    """O cadastro de companhias e papéis (companies.parquet e securities.parquet, na geração ativa), que os preparos com safra leem em ingest.load_reference.
+    Sem os arquivos o serviço segue com um cadastro vazio e o preparo só para lá na frente: a limpeza de 15/12/2026 os tirou, e o ensaio de 25/12 parou nisso."""
+    titulo = "Cadastro que resolve as companhias da seleção (preparos com safra)"
+    if not no_pc:
+        return _item(FORA, titulo, causa="a geração ativa só existe no PC: rode com --pc")
+    from marketdata.live import ingest
+
+    import polars as pl
+
+    selecao = set(pl.read_parquet(ROOT / ingest.SELECTION)["company_id"].to_list())
+    try:
+        achadas = {c.get("internal_company_id") for c in ingest.load_reference(ROOT, selecao)["Empresas"] if c.get("selected")}
+    except (ValueError, OSError) as erro:
+        return _item(PENDENTE, titulo, causa=str(erro))
+    return _item(OK if selecao <= achadas else PENDENTE, titulo, companhias_da_selecao=len(selecao), sem_cadastro=sorted(selecao - achadas)[:10])
+
+
 def disco(minimo: float) -> dict:
     try:
         livre = shutil.disk_usage("C:/").free / 2**30
@@ -365,6 +386,7 @@ def conferir(no_pc: bool = False, sha: bool = False, ano_minimo_da_safra: int = 
         "mercado_da_rodada": mercado_da_rodada(cfg, no_pc),
         "campos_do_dia": _item(A_MAO, "Campos da configuração da fase F que se preenchem no dia", campos=por_preencher({k: v for k, v in cfg.items() if k != "portao"})),
         "dicionario": dicionario(cfg, no_pc),
+        "cadastro": cadastro(no_pc),
         "B6_contas_documentais": contas_documentais(cfg, no_pc),
         "disco": disco(cfg["pc"]["disco_livre_minimo_gb"]) if no_pc else _item(FORA, "Disco livre no C:", causa="rode com --pc"),
         "prs": _item(A_MAO, "PRs que precisam entrar antes", prs=cfg["portao"]["prs"], causa="conferir no GitHub: este script não consulta a rede"),
