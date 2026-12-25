@@ -66,7 +66,7 @@ def ler_janela(quadros):
             ("o valor adicionado traz o mesmo lucro total", perto(adicionado, certo)), ("o fluxo de caixa parte do mesmo lucro total", perto(fluxo, certo))) if sim]
         if perto(adicionado, fluxo) and not perto(adicionado, certo) and not perto(adicionado, dre["3.11"]):
             confirma = []
-        return {"parcela": parcela, "conta": conta, "provas": provas, "confirma": confirma, "publicado": dre["3.11"], "certo": certo, "dre": dre,
+        return {"parcela": parcela, "conta": conta, "provas": provas, "confirma": confirma, "controladores": perto(valor("DRE", "3.11", consolidado="False"), dre["3.11"]), "publicado": dre["3.11"], "certo": certo, "dre": dre,
                 "novas": {"3.10": dre["3.10"] - parcela, "3.11": certo, "3.11.01": dre["3.11"], "3.11.02": -parcela}}, ""
     return None, "nada_diz_que_e_dos_minoritarios"
 
@@ -84,14 +84,17 @@ def regras(ocupadas):
             continue
         texto = (f"DRE, {inicio} a {fim}: a parte dos sócios não controladores, {mil(-lida['parcela'])}, foi lançada na conta {lida['conta']}, das operações descontinuadas, e o lucro (3.11) "
                  f"de {mil(lida['publicado'])} ficou sem ela. Mostram de quem é a parcela: {'; '.join(lida['provas'])}. ")
-        texto += f"O lucro total é {mil(lida['certo'])}: {'; '.join(lida['confirma'])}" if lida["confirma"] else "Nenhum outro quadro confirma o lucro total, e a conta fica vazia"
+        texto += f"O lucro total é {mil(lida['certo'])}: {'; '.join(lida['confirma'])}" if lida["confirma"] else "Nenhum outro quadro confirma o lucro total, que fica vazio"
+        if not lida["confirma"] and lida["controladores"]:
+            texto += ". A parte dos controladores é o lucro da demonstração individual"
         for conta, valor in lida["novas"].items():
             r = quadros.get(("True", "DRE", conta, ""))
-            if r is None or lida["dre"].get(conta) == valor and lida["confirma"] or r["canonical_id"] in ocupadas:
+            provada = lida["confirma"] or conta == "3.11.01" and lida["controladores"]
+            if r is None or lida["dre"].get(conta) == valor and provada or r["canonical_id"] in ocupadas:
                 continue
             saida.append({"rule_id": f"{PREFIXO}{documento}_{r['canonical_id'][:18]}",
                           "match": {k: r[k] or None for k in SELETORES} | {"filing_version": int(r["filing_version"]), "consolidated": True},
-                          **({"action": "correct", "corrected_value": f"{valor:.0f}"} if lida["confirma"] else {"action": "restrict"}), "review_status": "approved", "reason": "noncontrolling_share_filed_as_discontinued",
+                          **({"action": "correct", "corrected_value": f"{valor:.0f}"} if provada else {"action": "restrict"}), "review_status": "approved", "reason": "noncontrolling_share_filed_as_discontinued",
                           "category": "documentary_statement_review", "expected_normalized_value": f"{Decimal(r['analytic_value']):.0f}", "source_url": RAD.format(documento),
                           "source_sha256": r["source_sha256"], "source_location": f"{texto}. Regra {VERSAO}", "evidence_available_date": r["filing_date"], "review_date": "2026-12-24"})
     return saida, fora

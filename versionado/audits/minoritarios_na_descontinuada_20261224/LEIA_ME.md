@@ -14,7 +14,7 @@ Exemplo: Helbor, 2013. A companhia publica 460.277 nas operações continuadas (
 
 Então a 3.10 fica sem a parcela, a 3.11 recebe a soma das duas partes, a 3.11.01 recebe o que estava em 3.11, e a 3.11.02, a parcela com o sinal certo. As regras valem desde a entrega do próprio documento, porque a prova está nele.
 
-Sem o item 3, ou quando dois outros quadros concordam num terceiro valor, as quatro contas ficam vazias, com causa: o publicado está errado, e o certo não tem prova.
+Sem o item 3, ou quando dois outros quadros concordam num terceiro valor, a 3.10, a 3.11 e a 3.11.02 ficam vazias, com causa: o publicado está errado, e o certo não tem prova. A 3.11.01 recebe a parte dos controladores quando ela é o lucro da demonstração individual; senão, também fica vazia.
 
 ## O resultado
 

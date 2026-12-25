@@ -253008,7 +253008,7 @@
    "expected_normalized_value": "26056000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12197",
    "source_sha256": "d2bcbc09f0a1759e69b1d860f3d0b4c2c139bb6f035bcccd02c58fe22e1877c9",
-   "source_location": "DRE, 2010-07-01 a 2010-09-30: a parte dos sócios não controladores, R$ -26056 mil, foi lançada na conta 3.10.02.01, das operações descontinuadas, e o lucro (3.11) de R$ -43377 mil ficou sem ela. Mostram de quem é a parcela: o nome da conta (Participação de Acionistas não Controladores). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2010-07-01 a 2010-09-30: a parte dos sócios não controladores, R$ -26056 mil, foi lançada na conta 3.10.02.01, das operações descontinuadas, e o lucro (3.11) de R$ -43377 mil ficou sem ela. Mostram de quem é a parcela: o nome da conta (Participação de Acionistas não Controladores). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2011-10-27",
    "review_date": "2026-12-24"
   },
@@ -253036,7 +253036,7 @@
    "expected_normalized_value": "-43377000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12197",
    "source_sha256": "d2bcbc09f0a1759e69b1d860f3d0b4c2c139bb6f035bcccd02c58fe22e1877c9",
-   "source_location": "DRE, 2010-07-01 a 2010-09-30: a parte dos sócios não controladores, R$ -26056 mil, foi lançada na conta 3.10.02.01, das operações descontinuadas, e o lucro (3.11) de R$ -43377 mil ficou sem ela. Mostram de quem é a parcela: o nome da conta (Participação de Acionistas não Controladores). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2010-07-01 a 2010-09-30: a parte dos sócios não controladores, R$ -26056 mil, foi lançada na conta 3.10.02.01, das operações descontinuadas, e o lucro (3.11) de R$ -43377 mil ficou sem ela. Mostram de quem é a parcela: o nome da conta (Participação de Acionistas não Controladores). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2011-10-27",
    "review_date": "2026-12-24"
   },
@@ -253064,7 +253064,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12197",
    "source_sha256": "d2bcbc09f0a1759e69b1d860f3d0b4c2c139bb6f035bcccd02c58fe22e1877c9",
-   "source_location": "DRE, 2010-07-01 a 2010-09-30: a parte dos sócios não controladores, R$ -26056 mil, foi lançada na conta 3.10.02.01, das operações descontinuadas, e o lucro (3.11) de R$ -43377 mil ficou sem ela. Mostram de quem é a parcela: o nome da conta (Participação de Acionistas não Controladores). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2010-07-01 a 2010-09-30: a parte dos sócios não controladores, R$ -26056 mil, foi lançada na conta 3.10.02.01, das operações descontinuadas, e o lucro (3.11) de R$ -43377 mil ficou sem ela. Mostram de quem é a parcela: o nome da conta (Participação de Acionistas não Controladores). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2011-10-27",
    "review_date": "2026-12-24"
   },
@@ -253092,7 +253092,7 @@
    "expected_normalized_value": "-43377000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12197",
    "source_sha256": "d2bcbc09f0a1759e69b1d860f3d0b4c2c139bb6f035bcccd02c58fe22e1877c9",
-   "source_location": "DRE, 2010-07-01 a 2010-09-30: a parte dos sócios não controladores, R$ -26056 mil, foi lançada na conta 3.10.02.01, das operações descontinuadas, e o lucro (3.11) de R$ -43377 mil ficou sem ela. Mostram de quem é a parcela: o nome da conta (Participação de Acionistas não Controladores). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2010-07-01 a 2010-09-30: a parte dos sócios não controladores, R$ -26056 mil, foi lançada na conta 3.10.02.01, das operações descontinuadas, e o lucro (3.11) de R$ -43377 mil ficou sem ela. Mostram de quem é a parcela: o nome da conta (Participação de Acionistas não Controladores). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2011-10-27",
    "review_date": "2026-12-24"
   },
@@ -254425,7 +254425,7 @@
    "expected_normalized_value": "-97227000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=14391",
    "source_sha256": "27c7e6ae7193a950fc5accd30532be54bfdd83dcd599a776fe830f54da27106c",
-   "source_location": "DRE, 2010-01-01 a 2010-12-31: a parte dos sócios não controladores, R$ 97227 mil, foi lançada na conta 3.10, das operações descontinuadas, e o lucro (3.11) de R$ 188871 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2010-01-01 a 2010-12-31: a parte dos sócios não controladores, R$ 97227 mil, foi lançada na conta 3.10, das operações descontinuadas, e o lucro (3.11) de R$ 188871 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2012-02-16",
    "review_date": "2026-12-24"
   },
@@ -254453,7 +254453,7 @@
    "expected_normalized_value": "188871000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=14391",
    "source_sha256": "27c7e6ae7193a950fc5accd30532be54bfdd83dcd599a776fe830f54da27106c",
-   "source_location": "DRE, 2010-01-01 a 2010-12-31: a parte dos sócios não controladores, R$ 97227 mil, foi lançada na conta 3.10, das operações descontinuadas, e o lucro (3.11) de R$ 188871 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2010-01-01 a 2010-12-31: a parte dos sócios não controladores, R$ 97227 mil, foi lançada na conta 3.10, das operações descontinuadas, e o lucro (3.11) de R$ 188871 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2012-02-16",
    "review_date": "2026-12-24"
   },
@@ -254481,7 +254481,7 @@
    "expected_normalized_value": "188871000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=14391",
    "source_sha256": "27c7e6ae7193a950fc5accd30532be54bfdd83dcd599a776fe830f54da27106c",
-   "source_location": "DRE, 2010-01-01 a 2010-12-31: a parte dos sócios não controladores, R$ 97227 mil, foi lançada na conta 3.10, das operações descontinuadas, e o lucro (3.11) de R$ 188871 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2010-01-01 a 2010-12-31: a parte dos sócios não controladores, R$ 97227 mil, foi lançada na conta 3.10, das operações descontinuadas, e o lucro (3.11) de R$ 188871 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2012-02-16",
    "review_date": "2026-12-24"
   },
@@ -254509,7 +254509,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=14391",
    "source_sha256": "27c7e6ae7193a950fc5accd30532be54bfdd83dcd599a776fe830f54da27106c",
-   "source_location": "DRE, 2010-01-01 a 2010-12-31: a parte dos sócios não controladores, R$ 97227 mil, foi lançada na conta 3.10, das operações descontinuadas, e o lucro (3.11) de R$ 188871 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2010-01-01 a 2010-12-31: a parte dos sócios não controladores, R$ 97227 mil, foi lançada na conta 3.10, das operações descontinuadas, e o lucro (3.11) de R$ 188871 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2012-02-16",
    "review_date": "2026-12-24"
   },
@@ -255784,7 +255784,7 @@
    "expected_normalized_value": "-69189000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=21893",
    "source_sha256": "a26244a85fa38122796774435eac4d8f53ecc755d34a6366a17eea07acb3e917",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. A parte dos controladores é o lucro da demonstração individual. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2012-10-25",
    "review_date": "2026-12-24"
   },
@@ -255812,7 +255812,7 @@
    "expected_normalized_value": "222600000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=21893",
    "source_sha256": "a26244a85fa38122796774435eac4d8f53ecc755d34a6366a17eea07acb3e917",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. A parte dos controladores é o lucro da demonstração individual. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2012-10-25",
    "review_date": "2026-12-24"
   },
@@ -255833,14 +255833,15 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "6309d3a8226c4dc3ab178215978374084f945b840e8525c3bc8dda0573d5df72"
    },
-   "action": "restrict",
+   "action": "correct",
+   "corrected_value": "222600000",
    "review_status": "approved",
    "reason": "noncontrolling_share_filed_as_discontinued",
    "category": "documentary_statement_review",
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=21893",
    "source_sha256": "a26244a85fa38122796774435eac4d8f53ecc755d34a6366a17eea07acb3e917",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. A parte dos controladores é o lucro da demonstração individual. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2012-10-25",
    "review_date": "2026-12-24"
   },
@@ -255868,7 +255869,7 @@
    "expected_normalized_value": "222600000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=21893",
    "source_sha256": "a26244a85fa38122796774435eac4d8f53ecc755d34a6366a17eea07acb3e917",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. A parte dos controladores é o lucro da demonstração individual. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2012-10-25",
    "review_date": "2026-12-24"
   },
@@ -256186,7 +256187,7 @@
    "expected_normalized_value": "-69189000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=21904",
    "source_sha256": "cfc1fb5c8ab3916d3613c7f020f0696d54fba483b1d8762d3e2d3b067988eaed",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. A parte dos controladores é o lucro da demonstração individual. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2012-10-25",
    "review_date": "2026-12-24"
   },
@@ -256214,7 +256215,7 @@
    "expected_normalized_value": "222600000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=21904",
    "source_sha256": "cfc1fb5c8ab3916d3613c7f020f0696d54fba483b1d8762d3e2d3b067988eaed",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. A parte dos controladores é o lucro da demonstração individual. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2012-10-25",
    "review_date": "2026-12-24"
   },
@@ -256235,14 +256236,15 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "59097d214ec1e3a7ab40224334301cdacc9d6726f858a44c70ea75635bd3d9bb"
    },
-   "action": "restrict",
+   "action": "correct",
+   "corrected_value": "222600000",
    "review_status": "approved",
    "reason": "noncontrolling_share_filed_as_discontinued",
    "category": "documentary_statement_review",
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=21904",
    "source_sha256": "cfc1fb5c8ab3916d3613c7f020f0696d54fba483b1d8762d3e2d3b067988eaed",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. A parte dos controladores é o lucro da demonstração individual. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2012-10-25",
    "review_date": "2026-12-24"
   },
@@ -256270,7 +256272,7 @@
    "expected_normalized_value": "222600000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=21904",
    "source_sha256": "cfc1fb5c8ab3916d3613c7f020f0696d54fba483b1d8762d3e2d3b067988eaed",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. A parte dos controladores é o lucro da demonstração individual. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2012-10-25",
    "review_date": "2026-12-24"
   },
@@ -263809,7 +263811,7 @@
    "expected_normalized_value": "-69189000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=5913",
    "source_sha256": "218578500544a92a9d71693735a8356dff21c6b77a492f97ae541616478c8fc5",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2011-03-30",
    "review_date": "2026-12-24"
   },
@@ -263837,7 +263839,7 @@
    "expected_normalized_value": "222600000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=5913",
    "source_sha256": "218578500544a92a9d71693735a8356dff21c6b77a492f97ae541616478c8fc5",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2011-03-30",
    "review_date": "2026-12-24"
   },
@@ -263865,7 +263867,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=5913",
    "source_sha256": "218578500544a92a9d71693735a8356dff21c6b77a492f97ae541616478c8fc5",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2011-03-30",
    "review_date": "2026-12-24"
   },
@@ -263893,7 +263895,7 @@
    "expected_normalized_value": "222600000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=5913",
    "source_sha256": "218578500544a92a9d71693735a8356dff21c6b77a492f97ae541616478c8fc5",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2011-03-30",
    "review_date": "2026-12-24"
   },
@@ -264965,7 +264967,7 @@
    "expected_normalized_value": "-69189000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=6178",
    "source_sha256": "1b0c61148dc29fc6e33b4fc3704e376be03f27b84aef1fcde54df1df4f1a0878",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2011-03-31",
    "review_date": "2026-12-24"
   },
@@ -264993,7 +264995,7 @@
    "expected_normalized_value": "222600000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=6178",
    "source_sha256": "1b0c61148dc29fc6e33b4fc3704e376be03f27b84aef1fcde54df1df4f1a0878",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2011-03-31",
    "review_date": "2026-12-24"
   },
@@ -265021,7 +265023,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=6178",
    "source_sha256": "1b0c61148dc29fc6e33b4fc3704e376be03f27b84aef1fcde54df1df4f1a0878",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2011-03-31",
    "review_date": "2026-12-24"
   },
@@ -265049,7 +265051,7 @@
    "expected_normalized_value": "222600000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=6178",
    "source_sha256": "1b0c61148dc29fc6e33b4fc3704e376be03f27b84aef1fcde54df1df4f1a0878",
-   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, e a conta fica vazia. Regra minoritarios_na_descontinuada_20261224",
+   "source_location": "DRE, 2009-01-01 a 2009-12-31: a parte dos sócios não controladores, R$ 76601 mil, foi lançada na conta 3.10.01, das operações descontinuadas, e o lucro (3.11) de R$ 222600 mil ficou sem ela. Mostram de quem é a parcela: o valor adicionado (7.08.04.04). Nenhum outro quadro confirma o lucro total, que fica vazio. Regra minoritarios_na_descontinuada_20261224",
    "evidence_available_date": "2011-03-31",
    "review_date": "2026-12-24"
   },
