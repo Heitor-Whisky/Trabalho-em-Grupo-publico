@@ -12,6 +12,7 @@ Pela memória, as linhas passam por lotes de companhias; a regra só compara lin
 """
 import json
 import multiprocessing
+import re
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -126,7 +127,7 @@ def generate(root: Path, released: list, fresh: list, out: Path, buckets: int = 
     for name, module in KINDS.items():
         rule, version = settings[name], settings[name]["version"]
         hits = pl.concat(found[name], how="vertical_relaxed") if found[name] else None
-        review = f"{version[-8:-4]}-{version[-4:-2]}-{version[-2:]}"  # a data da regra, não a do dia (revisão do PR 104, B3)
+        review = "-".join(re.search(r"_(\d{4})(\d{2})(\d{2})[a-z]?$", version).groups())  # a data da regra, não a do dia (revisão do PR 104, B3)
         proposed = module.rules(hits, rule, review, ruled) if hits is not None else []
         if hits is not None:
             hits.drop([c for c in hits.columns if hits[c].dtype == pl.List]).write_csv(out / f"{name}_linhas.csv")

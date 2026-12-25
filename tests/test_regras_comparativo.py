@@ -48,6 +48,7 @@ def test_o_documento_da_safra_ganha_a_regra_que_so_a_v17_nao_dava(tmp_path):
     assert zero["regras_novas"] == zero["regras_novas_em_documento_da_safra"] == len(ACCOUNTS) and zero["regras_novas_em_documento_da_v17"] == 0
     rules = json.loads((out / "zero_comparativo_regras_propostas.json").read_text("utf8"))["rules"]
     assert {r["match"]["document_id"] for r in rules} == {"9000"}
+    assert {r["review_date"] for r in rules} == {"2026-12-14"}  # a versão da regra termina em letra (20261214c)
 
 
 def test_em_processos_separados_o_resultado_e_o_mesmo(tmp_path):
