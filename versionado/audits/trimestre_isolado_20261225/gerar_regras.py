@@ -162,7 +162,8 @@ def corrigir(caso, linhas, anteriores, confirmacoes, curadas, desmentidas=frozen
         if v is None:
             saida.append((trimestre[conta], "restrict", None, f"{abre}. A diferença não prova a {conta}, que fica vazia", desde))
         elif abs(v - publicado[conta]) > (0 if conta == "3.11" else 1500):
-            saida.append((trimestre[conta], "correct", v, abre, desde))
+            regra = curadas.get(acumulado[conta]["canonical_id"]) if conta in acumulado else None  # a diferença não vale antes da prova que corrigiu o acumulado
+            saida.append((trimestre[conta], "correct", v, abre, max(desde, regra["evidence_available_date"]) if regra else desde))
     return saida
 
 
@@ -172,6 +173,8 @@ def regras():
     desmentidas = {r["documento"] for r in ler("../erros_de_conta_20261224/individual_desmentido_com_consolidado.csv")}  # individual que os quadros do próprio documento desmentem
     for caso in ler("casos.csv"):
         for r, acao, certo, texto, data in corrigir(caso, linhas, anteriores, confirmacoes, curadas, desmentidas, minoritarios):
+            if r["canonical_id"] in curadas and com_regra(r, curadas) == certo:  # a regra de outra leitura já dá o mesmo valor
+                continue
             regra = {"rule_id": f"{PREFIXO}{r['document_id']}_{r['canonical_id'][:18]}",
                      "match": {k: r[k] or None for k in SELETORES} | {"filing_version": int(r["filing_version"]), "consolidated": r["consolidated"] == "True"}, "action": acao}
             if acao == "correct":

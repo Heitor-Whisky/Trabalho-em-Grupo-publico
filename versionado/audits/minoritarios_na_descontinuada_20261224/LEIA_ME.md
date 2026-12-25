@@ -26,27 +26,29 @@ Três freios:
 
 ## O tamanho do erro
 
-`buscar.py` aplica o critério a todas as linhas liberadas, com todas as versões. Na v17 ele acha 618 janelas, 292 delas em documentos com diferença de 1% ou mais (seis já corrigidas pelas regras de erros de conta). O documento entra quando alguma janela dele difere 1% ou mais do publicado, e então entram todas as janelas dele, para que o trimestre e o acumulado fiquem na mesma base. As janelas dos outros documentos ficam como publicadas; quase todas são da Refinaria de Manguinhos, da Eucatex e da Cambuci, com diferença de milhares de reais.
+`buscar.py` aplica o critério a todas as linhas liberadas, com todas as versões. Na v17 ele acha 618 janelas, 292 delas em documentos com diferença de 1% ou mais (seis já corrigidas pelas regras de erros de conta).
+
+A companhia entra quando alguma janela dela difere 1% ou mais do publicado, e então entram todas as janelas dela, em todos os documentos. Até 25/12/2026 o corte era por documento: a mesma janela ficava corrigida numa versão e publicada na outra, e a rodada definitiva mostrou o efeito, com 45 linhas de 12 companhias em que o comparativo devolvia o número errado e doze meses vazios porque as bases não batiam. Ficam de fora só as cinco companhias em que nenhuma janela chega a 1%: 020656, 022187, 020702, 011070 e 000701.
 
 ## O resultado
 
-São 286 janelas em 111 documentos: 278 corrigidas e 8 vazias (1.066 regras `NCI_IN_DISCONTINUED_`).
+São 591 janelas em 241 documentos (2.207 regras `NCI_IN_DISCONTINUED_`), oito delas vazias.
 
 | Companhia | Janelas |
 | --- | ---: |
-| Cambuci (002100) | 59 |
+| Refinaria de Manguinhos (009989) | 211 |
+| Cambuci (002100) | 101 |
+| Eucatex (005770) | 61 |
 | Dexxos (016632) | 52 |
 | Helbor (020877) | 49 |
 | Equatorial (020010) | 39 |
 | Rumo, antiga ALL (017450) | 30 |
-| Refinaria de Manguinhos (009989) | 16 |
-| Sinqia (022799) | 9 |
+| Sinqia (022799) | 16 |
 | Neoenergia (015539) | 8 |
-| Eucatex (005770) | 6 |
 | BHG (020907) | 5 |
+| Padtec, antiga Ideiasnet (018414) | 6 |
+| JSL (022020) | 5 |
 | Direcional (021350) | 4 |
-| JSL (022020) | 3 |
-| Padtec, antiga Ideiasnet (018414) | 2 |
 | AES Elpa (019313) | 2 |
 | Inepar (007595) | 2 |
 
@@ -63,6 +65,7 @@ Em alguns documentos um quadro isolado traz outro número, sem segunda testemunh
 
 - **Seis janelas, da Equatorial (12197, 12311, 32170 e 32219) e da Helbor (81750, 2018),** com o lucro já corrigido pelas regras de [erros de conta](../erros_de_conta_20261224/LEIA_ME.md). Uma linha só aceita uma regra, e estas não repetem aquelas.
 - **Direcional, segundo trimestre de 2011 e de 2012, no ITR 06/2012 (20112).** O semestre está corrigido. O trimestre isolado tem outro erro: lucro de 134.279 no 2T12, maior que o do semestre inteiro (97.618), contra 48.351 na individual.
+- **Oito janelas em que outra regra dividia o lucro** (Sinqia 09/2018, Eucatex 1T20, Refinaria de Manguinhos 1S18 e 1T23): a divisão partia do total publicado, sem os minoritários, ou deixava a parte deles vazia. A regra antiga saiu da janela inteira, e as duas partes vêm daqui (`REFEITAS` em `gerar_regras.py`).
 - **O documento 5080** estava na primeira lista e não está nas tabelas da v17.
 
 ## Os arquivos

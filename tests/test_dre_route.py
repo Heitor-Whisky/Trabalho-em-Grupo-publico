@@ -214,3 +214,96 @@ def test_an_account_that_changes_route_keeps_its_own_late_date(own, expected, kn
     tax = group['income_tax_ttm']
     assert tax['value'] == -45.0 and tax['formula'] == pi.ROUTE_NAMES['Q']
     assert tax['result_available_from'] == expected and tax['result_known_at_observation_cutoff'] is known
+
+
+AGREE = {**RULE, 'agreement': {'version': 'teste', 'tolerance_units': 0, 'tolerance_relative': 0.001}}
+
+
+def test_the_owners_keep_their_route_when_the_total_is_the_same_on_it():
+    def group(total_by_a):
+        return _line(net_income_total_ttm=_row('net_income_total_ttm', 95, 'Q', {'Q': 95, 'A': total_by_a}),
+                     profit_before_tax_ttm=_row('profit_before_tax_ttm', 140, 'Q', {'Q': 140, 'A': 150}),
+                     income_tax_ttm=_row('income_tax_ttm', -45, 'Q', {'Q': -45, 'A': -50}),
+                     net_income_owners_ttm=_row('net_income_owners_ttm', 90, 'A', {'A': 90}))
+    same = group(95)
+    assert dr.apply('C', END, same, AGREE, 'v') == []
+    owners = same['net_income_owners_ttm']
+    assert owners['value'] == 90 and dr.KEPT in owners['calculation_warnings'] and owners['component_documents'] == ['doc_A']
+    for rows, rule in ((group(100), AGREE), (group(95), RULE)):  # the totals differ, or the rule is off
+        dr.apply('C', END, rows, rule, 'v')
+        assert rows['net_income_owners_ttm']['reasons'] == [dr.CAUSE_FOLLOWER]
+
+
+def test_without_a_common_route_only_the_accounts_whose_two_routes_agree_stay():
+    group = _line(revenue_ttm=_row('revenue_ttm', 1000, 'Q', {'Q': 1000}), ebit_ttm=_row('ebit_ttm', 210, 'A', {'A': 210}),
+                  profit_before_tax_ttm=_row('profit_before_tax_ttm', 150, 'A', {'Q': 150, 'A': 150}),
+                  income_tax_ttm=_row('income_tax_ttm', -50, 'A', {'Q': -45, 'A': -50}),
+                  net_income_total_ttm=_row('net_income_total_ttm', 100, 'A', {'Q': 100, 'A': 100}))
+    dr.apply('C', END, group, AGREE, 'v')
+    assert group['profit_before_tax_ttm']['value'] == 150 and group['net_income_total_ttm']['value'] == 100
+    assert group['net_income_owners_ttm']['value'] == 90
+    for name in ('revenue_ttm', 'ebit_ttm', 'income_tax_ttm'):
+        assert group[name]['value'] is None and group[name]['reasons'] == [dr.CAUSE_NO_ROUTE]
+
+
+def test_profit_lines_that_do_not_close_together_do_not_stay_and_quarter_sums_alone_are_not_two_calculations():
+    group = _line(revenue_ttm=_row('revenue_ttm', 1000, 'Q', {'Q': 1000}), ebit_ttm=_row('ebit_ttm', 210, 'A', {'A': 210}),
+                  profit_before_tax_ttm=_row('profit_before_tax_ttm', 150, 'A', {'Q': 150, 'A': 150}),
+                  income_tax_ttm=_row('income_tax_ttm', 90000, 'A', {'Q': 90000, 'A': 90000}),
+                  net_income_total_ttm=_row('net_income_total_ttm', 100, 'A', {'Q': 100, 'A': 100}))
+    dr.apply('C', END, group, AGREE, 'v')
+    assert all(group[n]['value'] is None for n in ACCOUNTS)
+    sums = _line(revenue_ttm=_row('revenue_ttm', 1000, 'Q', {'R': 1000, 'Q': 1000}), ebit_ttm=_row('ebit_ttm', 210, 'A', {'A': 210}))
+    dr.apply('C', END, sums, AGREE, 'v')
+    assert sums['revenue_ttm']['value'] is None
+
+
+def test_a_malformed_agreement_is_refused():
+    with pytest.raises(ValueError):
+        dr.validate({**RULE, 'agreement': {'version': 'x'}})
+
+
+def test_a_cell_a_person_left_empty_stays_empty_and_does_not_restrict():
+    # 003182 in 2013-09 and 2014-03 (25/12/2026): the rule gave back the quarter sum the reading of the documents had refused
+    revenue = _row('revenue_ttm', None, None, {'Q': 1000})
+    revenue['reasons'] = ['accepted_quarters_presentation_break_route_contradicted_by_documents']
+    group = _line(revenue_ttm=revenue, ebit_ttm=_row('ebit_ttm', 210, 'A', {'A': 210}))
+    dr.apply('C', END, group, RULE, 'v')
+    assert group['revenue_ttm']['value'] is None and group['ebit_ttm']['value'] == 210 and group['net_income_total_ttm']['value'] == 100
+
+
+def test_the_sum_a_person_kept_is_not_moved():
+    revenue = _row('revenue_ttm', 1000, 'S', {'A': 1010})
+    revenue['calculation_warnings'] = ['accepted_quarters_presentation_break_sum_proven_by_documents']
+    group = _line(revenue_ttm=revenue, ebit_ttm=_row('ebit_ttm', 210, 'A', {'A': 210}))
+    dr.apply('C', END, group, RULE, 'v')
+    assert group['revenue_ttm']['value'] == 1000 and group['ebit_ttm']['value'] == 210
+
+
+
+@pytest.mark.parametrize('windows, stays', [({'corrected': 'c', 'undivided': 'u'}, False), ({'corrected': 'c', 'undivided': 'o'}, True), ({'corrected': 'o', 'undivided': 'u'}, True)])
+def test_the_owners_do_not_stay_on_a_route_that_mixes_a_corrected_split_with_an_undivided_window(windows, stays):
+    # 021636 in 2013-09 (review of PR 247): the total agrees on both routes, but 2012 has the corrected split and its nine months the published one
+    def ident(letter):
+        return letter * (dr.ID + 5)
+    owners = _row('net_income_owners_ttm', 90, 'A', {'A': 90})
+    calculation = json.loads(owners['calculation_json'])
+    calculation['original_route']['inputs'][0]['accumulated_route']['origins'] = [ident('c'), ident('u')]
+    owners['calculation_json'] = json.dumps(calculation)
+    group = _line(net_income_total_ttm=_row('net_income_total_ttm', 95, 'Q', {'Q': 95, 'A': 95}), profit_before_tax_ttm=_row('profit_before_tax_ttm', 140, 'Q', {'Q': 140, 'A': 150}),
+                  income_tax_ttm=_row('income_tax_ttm', -45, 'Q', {'Q': -45, 'A': -50}), net_income_owners_ttm=owners)
+    split = {'C': {name: [ident(letter)[:dr.ID]] for name, letter in windows.items()}}
+    dr.apply('C', END, group, {**AGREE, 'agreement': {**AGREE['agreement'], 'owner_split': split}}, 'v')
+    assert (group['net_income_owners_ttm']['value'] == 90) is stays
+    assert stays or group['net_income_owners_ttm']['reasons'] == [dr.CAUSE_FOLLOWER]
+
+
+def test_the_owner_split_of_the_rule_is_what_its_table_gives():
+    import runpy
+    from pathlib import Path
+    root = Path(__file__).parents[1]
+    table = runpy.run_path(str(root / 'versionado/audits/rota_dre_acordo_20261225/gerar_divisao.py'))['divisao']()
+    rule = json.loads((root / 'versionado/live/rota_dre.json').read_text('utf8'))
+    assert rule['agreement']['owner_split'] == table and dr.validate(rule)
+    with pytest.raises(ValueError):
+        dr.validate({**AGREE, 'agreement': {**AGREE['agreement'], 'owner_split': {'C': {'corrected': ['x'], 'undivided': []}}}})

@@ -1,0 +1,135 @@
+{
+ "id": "leitura_de_pessoa_20261225",
+ "data": "2026-12-25",
+ "descricao": "A receita de doze meses que uma pessoa leu nos documentos vale sobre o conflito entre as rotas e sobre a rota única da DRE: 003182 em 09/2013 e 03/2014 fica vazia, 004448 em 03/2026 fica com a soma, 022179 em 09/2014 e 009989 em 03/2014 ficam com o valor provado, e a 024392 em 2024 recebe o valor provado na visão da data. As exceções são as aprovadas em 30/11 e 05/12/2026; muda só o código, que não as respeitava nesses casos, e entra a da 009989.",
+ "decisao": "Decisões do pesquisador de 30/11/2026 e 05/12/2026 (valor provado nos documentos)",
+ "documentos": [
+  "versionado/live/quebras_excecoes.json",
+  "versionado/audits/receita_apresentacao_20261129/prova_extremos.md"
+ ],
+ "variaveis": [
+  "revenue_ttm",
+  "round7__revenue_ttm"
+ ],
+ "colunas": [
+  "revenue_ttm",
+  "revenue_ttm_restated",
+  "round7__revenue_ttm"
+ ],
+ "marcas": [
+  "accepted_quarters_presentation_break_route_contradicted_by_documents",
+  "accepted_quarters_presentation_break_sum_proven_by_documents",
+  "accepted_quarters_presentation_break_value_proven_by_documents",
+  "accepted_quarters_presentation_break_proof_filed_after_cutoff"
+ ],
+ "derivadas": {
+  "revenue_ttm_yoy_panel": {
+   "fontes": [
+    "revenue_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "asset_turnover_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebit_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "net_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  }
+ },
+ "colunas_derivadas": {
+  "revenue_ttm_yoy_panel": {
+   "fontes": [
+    "revenue_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel__prior_restated": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel__prior_restatement_pct": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel_restated": {
+   "fontes": [
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel_restated__basis_alert": {
+   "fontes": [
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "asset_turnover_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebit_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "net_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  }
+ }
+}
