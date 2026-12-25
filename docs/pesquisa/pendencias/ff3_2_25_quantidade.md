@@ -2,13 +2,13 @@
 
 Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). Leituras e regras de quantidade da FF3 2.25, dos PRs 128 a 147; a continuação está em [ff3_2_25_alertas.md](ff3_2_25_alertas.md), e a tesouraria, em [capitalizacao_no_pacote.md](capitalizacao_no_pacote.md).
 
-**Seguem abertos em 24/12/2026** (cada um no seu lugar abaixo): a 013854, o resto da lista M1 (aumento contado antes da homologação), a prova das 58 linhas do segundo lote do RAD na rodada extra, e as marcas e limites que não mudam valor.
+**Seguem abertos em 24/12/2026** (cada um no seu lugar abaixo): a 013854, o resto da lista M1 (aumento contado antes da homologação) e as marcas e limites que não mudam valor.
 
 ## Linhas com o aumento já homologado e a quantidade antiga (24/12/2026)
 
 A quantidade de cada linha mensal da saída `_r69` foi comparada com a linha do tempo do capital do FRE ([quantidade_linha_do_tempo_20261224](../../../versionado/audits/quantidade_linha_do_tempo_20261224/LEIA_ME.md)). Dos 91 blocos que diferiam, 75 estão certos (assembleia antes da homologação, bonificação com data ex posterior, linha de formação já certa). **Em 16 linhas, nenhuma de formação, o ato que homologa ou verifica o aumento foi entregue até o último pregão do mês e a linha ainda usa a quantidade antiga**, de 4,8% a 298% a menos ([lista](../../../versionado/audits/quantidade_linha_do_tempo_20261224/atos_a_ler_r69.csv)).
 
-**Lidos os 16 atos:** 11 linhas se corrigem por `fluxos_curados_2_25.csv` (na 019305, também por um descarte), e cinco ficam como estão: 017434 (ata sem quantidade), 019739, 022608, 025682 e 025747 (ações emitidas ou creditadas depois do último pregão). [Regra, motivos e valores esperados](../../../versionado/audits/ff3_atos_16_aumentos_20261224/LEIA_ME.md). **Provadas na rodada definitiva.** **Segundo lote do RAD:** 77 documentos lidos, 58 linhas de 25 companhias mudam (41 ganham valor), inclusive a 017434 de 04 a 06/2016; [valores esperados e o que segue sem valor](../../../versionado/audits/ff3_quantidades_lote_rad_2_20261224/LEIA_ME.md). Falta a prova na rodada extra.
+**Lidos os 16 atos:** 11 linhas se corrigem por `fluxos_curados_2_25.csv` (na 019305, também por um descarte), e cinco ficam como estão: 017434 (ata sem quantidade), 019739, 022608, 025682 e 025747 (ações emitidas ou creditadas depois do último pregão). [Regra, motivos e valores esperados](../../../versionado/audits/ff3_atos_16_aumentos_20261224/LEIA_ME.md). **Provadas na rodada definitiva.** **Segundo lote do RAD:** 77 documentos lidos, 58 linhas de 25 companhias mudam (41 ganham valor), inclusive a 017434 de 04 a 06/2016; [valores esperados e o que segue sem valor](../../../versionado/audits/ff3_quantidades_lote_rad_2_20261224/LEIA_ME.md). Provadas na rodada final (5cef5375), 58 de 58.
 
 ## PR 128: pendências finais da FF3 2.25 (21/12/2026)
 
