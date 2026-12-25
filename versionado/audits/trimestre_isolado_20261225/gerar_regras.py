@@ -1,0 +1,139 @@
+"""Gera as regras curadas do trimestre isolado que não é a diferença entre os acumulados: o lucro certo é o acumulado provado menos o do trimestre anterior.
+
+Uso: python versionado/audits/trimestre_isolado_20261225/gerar_regras.py [--gravar]
+
+O mecanismo está em LEIA_ME.md. ``casos.csv`` diz o trimestre e o documento do acumulado anterior; ``linhas.csv`` traz o trimestre e o acumulado do documento, das tabelas que o motor
+lê; ``anteriores.csv``, o acumulado anterior, já com as regras curadas dele; ``confirmacoes.csv``, o mesmo trimestre em outra demonstração da companhia. A conta entre o lucro antes dos
+impostos e o lucro só fica quando fecha; sem prova, fica vazia. O resultado operacional segue a diferença só onde o do acumulado já foi corrigido. Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
+"""
+import csv
+import json
+import sys
+from decimal import Decimal
+from pathlib import Path
+
+PASTA = Path(__file__).resolve().parent
+RAIZ = PASTA.parents[2]
+REGRAS = RAIZ / "versionado/live/regras_curadas.json"
+PREFIXO = "ISOLATED_QUARTER_"
+VERSAO = "trimestre_isolado_20261225"
+SELETORES = ("company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency", "scale", "equity_column",
+             "exercise_order", "canonical_id")
+RAD = "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={}"
+FOLGA = Decimal(5000)  # reais: os quadros arredondam em milhares, cada um por si
+PARCELAS = ("3.07", "3.08", "3.09", "3.10")
+SOCIOS = ("3.11.01", "3.11.02")
+
+
+def ler(nome):
+    with open(PASTA / nome, encoding="utf8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def para(caso, texto):
+    raise SystemExit(f"{caso['documento']}, {caso['inicio']} a {caso['fim']}: {texto}")
+
+
+def mil(valor):
+    return f"R$ {valor / 1000:.0f} mil"
+
+
+def janela(linhas, caso, inicio):
+    chave = (caso["documento"], caso["consolidado"], inicio, caso["fim"])
+    return {r["account_code"]: r for r in linhas if (r["document_id"], r["consolidated"], r["start_date"], r["end_date"]) == chave}
+
+
+def valor(texto):
+    return Decimal(texto) if texto != "" else None
+
+
+def com_regra(linha, curadas):
+    """O valor da linha depois da regra curada que já existe para ela; None quando a regra a esvazia."""
+    regra = curadas.get(linha["canonical_id"])
+    return valor(regra.get("corrected_value", "")) if regra else valor(linha["analytic_value"])
+
+
+def provas(caso, publicado, erro, certo, confirmacoes):
+    """O que confirma o lucro pela diferença, além da conta: [texto]."""
+    achadas = []
+    if set(SOCIOS) <= set(publicado) and publicado["3.11.01"] + publicado["3.11.02"] != 0 and abs(publicado["3.11.01"] + publicado["3.11.02"] - certo) <= FOLGA:
+        achadas.append("a soma dos sócios (3.11.01 e 3.11.02) do próprio trimestre")
+    for r in confirmacoes:
+        if all(r[k] == caso[k] for k in ("documento", "consolidado", "inicio", "fim")) and abs(Decimal(r["lucro"]) - certo) <= FOLGA:
+            achadas.append(f"a demonstração {'consolidada' if r['outro_consolidado'] == 'True' else 'individual'} do documento {r['outro_documento']}, de {r['outro_entregue']}")
+            break
+    if erro and abs(publicado["3.11"] - certo - erro) <= FOLGA:
+        achadas.append(f"o erro, que é o mesmo do acumulado ({mil(erro)})")
+    return achadas
+
+
+def corrigir(caso, linhas, anteriores, confirmacoes, curadas):
+    """[(linha, ação, valor, texto, data)] de um trimestre."""
+    trimestre, acumulado = janela(linhas, caso, caso["inicio"]), janela(linhas, caso, caso["inicio_do_acumulado"])
+    antes = [r for r in anteriores if (r["documento"], r["consolidado"], r["inicio"]) == (caso["anterior"], caso["consolidado"], caso["inicio_do_acumulado"]) and r["fim"] < caso["fim"]]
+    if "3.11" not in trimestre or "3.11" not in acumulado or not antes:
+        para(caso, "faltam linhas")
+    entregue = trimestre["3.11"]["filing_date"]
+    if antes[0]["entregue"] > entregue:
+        para(caso, "o acumulado anterior é posterior ao documento")
+    ate = {r["conta"]: valor(r["valor"]) for r in antes}
+    agora = {c: com_regra(r, curadas) for c, r in acumulado.items()}
+    if agora["3.11"] is None or ate["3.11"] is None:
+        para(caso, "o lucro de um dos acumulados está vazio")
+    publicado = {c: Decimal(r["analytic_value"]) for c, r in trimestre.items() if r["analytic_value"] != ""}
+    diferenca = {c: agora[c] - ate[c] for c in trimestre if agora.get(c) is not None and ate.get(c) is not None}
+    certo = diferenca["3.11"]
+    confirma = provas(caso, publicado, Decimal(acumulado["3.11"]["analytic_value"]) - agora["3.11"], certo, confirmacoes)
+    if not confirma or abs(publicado["3.11"] - certo) <= FOLGA < abs(certo):
+        para(caso, "nada confirma a diferença, ou o trimestre já é ela")
+    abre = (f"o lucro (3.11) do trimestre é {mil(publicado['3.11'])}, e o acumulado certo do mesmo documento ({mil(agora['3.11'])}) menos o acumulado até {antes[0]['fim']} do documento "
+            f"{caso['anterior']}, de {antes[0]['entregue']} ({mil(ate['3.11'])}), dá {mil(certo)}. Confirmam: {'; '.join(confirma)}")
+    novo = {c: diferenca.get(c) for c in PARCELAS if c in publicado}
+    if None in novo.values() or abs(novo["3.07"] + novo["3.08"] - novo["3.09"]) > FOLGA or abs(novo["3.09"] + novo["3.10"] - certo) > FOLGA:
+        novo = dict.fromkeys(novo)
+    if "3.05" in diferenca and acumulado["3.05"]["canonical_id"] in curadas:  # o EBIT só segue a diferença quando o do acumulado já foi corrigido
+        novo = {"3.05": diferenca["3.05"]} | novo
+    partes = {c: diferenca.get(c) for c in SOCIOS if c in publicado}
+    if partes and abs(sum(publicado[c] for c in partes) - certo) <= FOLGA and any(publicado[c] for c in partes):
+        partes = {}
+    elif None in partes.values() or abs(sum(partes.values()) - certo) > FOLGA:
+        partes = dict.fromkeys(partes)
+    saida = []
+    for conta, v in ({"3.11": certo} | novo | partes).items():
+        if v is None:
+            saida.append((trimestre[conta], "restrict", None, f"{abre}. A diferença não prova a {conta}, que fica vazia", entregue))
+        elif abs(v - publicado[conta]) > (0 if conta == "3.11" else 1500):
+            saida.append((trimestre[conta], "correct", v, abre, entregue))
+    return saida
+
+
+def regras():
+    linhas, anteriores, confirmacoes, saida = ler("linhas.csv"), ler("anteriores.csv"), ler("confirmacoes.csv"), []
+    curadas = {r["match"]["canonical_id"]: r for r in json.loads(REGRAS.read_text(encoding="utf8"))["rules"] if not r["rule_id"].startswith(PREFIXO)}
+    for caso in ler("casos.csv"):
+        for r, acao, certo, texto, data in corrigir(caso, linhas, anteriores, confirmacoes, curadas):
+            regra = {"rule_id": f"{PREFIXO}{r['document_id']}_{r['canonical_id'][:18]}",
+                     "match": {k: r[k] or None for k in SELETORES} | {"filing_version": int(r["filing_version"]), "consolidated": r["consolidated"] == "True"}, "action": acao}
+            if acao == "correct":
+                regra["corrected_value"] = f"{certo:f}"
+            saida.append(regra | {"review_status": "approved", "reason": "isolated_quarter_contradicts_accumulated", "category": "documentary_statement_review",
+                                  "expected_normalized_value": r["analytic_value"], "source_url": RAD.format(r["document_id"]), "source_sha256": r["source_sha256"],
+                                  "source_location": f"DRE, {caso['inicio']} a {caso['fim']}: {texto}. Regra {VERSAO}", "evidence_available_date": data, "review_date": "2026-12-25"})
+    if len({r["match"]["canonical_id"] for r in saida} - set(curadas)) != len(saida):
+        raise SystemExit("uma linha já tem regra curada")
+    return saida
+
+
+def main(gravar):
+    novas = regras()
+    catalogo = json.loads(REGRAS.read_text(encoding="utf8"))
+    if gravar:
+        outras = [r for r in catalogo["rules"] if not r["rule_id"].startswith(PREFIXO)]
+        REGRAS.write_text(json.dumps(catalogo | {"rules": outras + novas}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+    elif [r for r in catalogo["rules"] if r["rule_id"].startswith(PREFIXO)] != novas:
+        raise SystemExit("regras_curadas.json não tem as regras que este script gera")
+    print(len(novas), "regras em", len({r["match"]["document_id"] for r in novas}), "documentos")
+
+
+if __name__ == "__main__":
+    main("--gravar" in sys.argv[1:])

@@ -58,3 +58,5 @@ companhia,nome,documento,consolidado,inicio,fim,parcelas,lucro_provado,defeito,c
 004863,CORREA RIBEIRO S.A. COMERCIO E INDUSTRIA,109751,False,2021-07-01,2021-09-30,+109751:2021-01-01:2021-09-30 -107764:2021-01-01:2021-06-30,,a subtração feita ao contrário (o semestre menos os nove meses),,
 004863,CORREA RIBEIRO S.A. COMERCIO E INDUSTRIA,121636,False,2021-07-01,2021-09-30,+121636:2021-01-01:2021-09-30 -107764:2021-01-01:2021-06-30,,a subtração feita ao contrário (o semestre menos os nove meses),,
 022799,SINQIA S.A.,86685,False,2019-04-01,2019-06-30,+86685:2019-01-01:2019-06-30 -83711:2019-01-01:2019-03-31,,a subtração feita ao contrário (o primeiro trimestre menos o semestre),,
+004448,COBRASMA S.A.,50061,False,2015-01-01,2015-06-30,+47398:2015-01-01:2015-03-31 +50061:2015-01-01:2015-06-30,,só os números do segundo trimestre,,
+004448,COBRASMA S.A.,59161,False,2015-01-01,2015-06-30,+47398:2015-01-01:2015-03-31 +59161:2015-01-01:2015-06-30,,só os números do segundo trimestre,,

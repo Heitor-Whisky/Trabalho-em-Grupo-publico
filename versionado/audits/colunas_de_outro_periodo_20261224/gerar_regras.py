@@ -23,7 +23,6 @@ SELETORES = ("company_id", "document_id", "filing_version", "statement_type", "a
 RAD = "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={}"
 FOLGA = Decimal(5000)  # reais: os quadros arredondam em milhares, cada um por si
 TOTAL = re.compile(r"3\.\d\d|3\.11\.0[12]")
-ENTRE_EBIT_E_LUCRO = ("3.07", "3.08", "3.09", "3.10")  # uma linha só aceita uma regra: com prova posterior, o publicado voltaria a aparecer até a data dela
 IDENTIDADES = ({"3.01": 1, "3.02": 1, "3.03": -1}, {"3.07": 1, "3.08": 1, "3.09": -1}, {"3.09": 1, "3.10": 1, "3.11": -1})
 
 
@@ -87,7 +86,7 @@ def corrigir(caso, linhas, fontes):
         quando = max(entregue, data)
         if provado is not None and (conta in ("3.11", "3.11.01") or conta == "3.11.02" and (minoritarios or dono != provado)):  # os outros quadros do próprio documento já desmentem o lucro
             certo, texto, quando = {"3.11": provado, "3.11.01": dono, "3.11.02": provado - dono}[conta], f"{abre}. O lucro certo é o que {caso['prova_do_lucro'] or 'a mutação do patrimônio do mesmo documento traz'}", entregue
-        elif provado is not None and data > entregue and conta in ENTRE_EBIT_E_LUCRO:
+        elif provado is not None and data > entregue and not (conta in valor and valor[conta][1] == publicado):
             certo, texto, quando = None, f"{abre}. O próprio documento já desmente a conta, e o número certo só vem depois ({prova}). Ela fica vazia desde a entrega", entregue
         elif difere and conta in ("3.08", "3.09"):
             certo, texto, quando = None, f"{abre}. O documento do próprio período ({prova}) traz outro lucro, e o imposto e o lucro das operações continuadas ficam vazios", entregue
@@ -108,7 +107,7 @@ def regras():
     desmentidas = {r["match"]["canonical_id"] for r in json.loads(REGRAS.read_text(encoding="utf8"))["rules"] if r["rule_id"].startswith("STATEMENT_PROOF_")}
     for caso in ler("colunas.csv"):
         for r, acao, valor, texto, data in corrigir(caso, linhas, fontes):
-            if not caso["parcelas"] and r["canonical_id"] in desmentidas:  # erros_de_conta_20261224 já trata esta linha; aqui só o resto da coluna
+            if r["canonical_id"] in desmentidas:  # erros_de_conta_20261224 já trata esta linha; aqui só o resto da coluna
                 continue
             regra = {"rule_id": f"{PREFIXO}{r['document_id']}_{r['canonical_id'][:18]}",
                      "match": {k: r[k] or None for k in SELETORES} | {"filing_version": int(r["filing_version"]), "consolidated": r["consolidated"] == "True"}, "action": acao}

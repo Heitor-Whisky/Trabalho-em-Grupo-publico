@@ -103,20 +103,22 @@ def ler_csv(nome):
         return list(csv.DictReader(arquivo))
 
 
-def leituras():
-    """[(janela, quadros, leitura, texto)] das janelas com o erro."""
+def leituras(outras):
+    """[(janela, quadros, leitura, texto)] das janelas com o erro. O lucro individual que outra regra curada de ``outras`` já corrige entra corrigido."""
     grupos, anteriores, saida = dict(janelas(ler_csv("linhas.csv"))), ler_csv("acumulados_anteriores.csv"), []
     for janela, quadros in grupos.items():
         if ("True", "7.08.04") not in quadros:
             continue
         documento, inicio, fim = janela
-        lida, motivo = ler_janela(quadros)
+        individual = quadros.get(("False", "3.11"))
+        corrigido = outras.get(individual["canonical_id"], {}).get("corrected_value") if individual else None
+        lida, motivo = ler_janela(quadros | {("False", "3.11"): individual | {"analytic_value": corrigido}} if corrigido else quadros)
         if not lida:
             raise SystemExit(f"{documento}, {inicio} a {fim}: {motivo}")
         texto = (f"DRE, {inicio} a {fim}: a parte dos controladores repete o lucro total, {mil(lida['total'])}, mas o valor adicionado (7.08.04) do mesmo documento o divide em "
                  f"{mil(lida['dono'])} dos controladores e {mil(lida['parcela'])} dos não controladores. ")
         if lida["provada"]:
-            texto += "O lucro da demonstração individual é igual à parte dos controladores"
+            texto += "O lucro da demonstração individual" + (", já corrigido por outra regra curada," if corrigido else "") + " é igual à parte dos controladores"
         else:
             outro = f"é {mil(lida['individual'])}" if lida["individual"] is not None else "não está no documento"
             texto += f"O lucro da demonstração individual {outro} e não confirma nenhum dos dois valores: a divisão fica vazia"
@@ -137,12 +139,12 @@ def leituras():
     return sorted(saida, key=lambda x: x[0])
 
 
-def regras(ocupadas):
+def regras(outras):
     saida = []
-    for (documento, _, _), quadros, lida, texto in leituras():
+    for (documento, _, _), quadros, lida, texto in leituras(outras):
         for conta, certo in (("3.11.01", lida["dono"]), ("3.11.02", lida["parcela"])):
             r = quadros.get(("True", conta))
-            if r is None or r["analytic_value"] == "" or r["canonical_id"] in ocupadas:
+            if r is None or r["analytic_value"] == "" or r["canonical_id"] in outras:
                 continue
             saida.append({"rule_id": f"{PREFIXO}{documento}_{r['canonical_id'][:18]}",
                           "match": {k: r[k] or None for k in SELETORES} | {"filing_version": int(r["filing_version"]), "consolidated": True},
@@ -209,7 +211,7 @@ def main():
         return buscar(args.buscar, args.saida)
     catalogo = json.loads(REGRAS.read_text(encoding="utf8"))
     outras = [r for r in catalogo["rules"] if not r["rule_id"].startswith(PREFIXO)]
-    novas = regras({r["match"].get("canonical_id") for r in outras})
+    novas = regras({r["match"].get("canonical_id"): r for r in outras})
     if args.gravar:
         REGRAS.write_text(json.dumps(catalogo | {"rules": outras + novas}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     elif [r for r in catalogo["rules"] if r["rule_id"].startswith(PREFIXO)] != novas:

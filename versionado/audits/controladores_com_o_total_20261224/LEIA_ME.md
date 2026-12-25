@@ -19,29 +19,30 @@ A regra vale desde a entrega do próprio documento.
 
 ## O que muda
 
-São 31 janelas do acumulado em 25 documentos de dez companhias, 23 corrigidas e oito vazias, e seis trimestres isolados, todos corrigidos. Ao todo, 74 regras `OWNERS_REPEAT_TOTAL_`. Valores em milhares de reais.
+São 31 janelas do acumulado em 25 documentos de dez companhias, 24 corrigidas e sete vazias, e seis trimestres isolados, todos corrigidos. Ao todo, 74 regras `OWNERS_REPEAT_TOTAL_`. Valores em milhares de reais.
 
 | Companhia | Janelas corrigidas | Exemplo: total, controladores, minoritários |
 | --- | ---: | --- |
-| Cobrasma (004448) | 12 | 06/2018: −664.230 = −648.820 − 15.410 |
+| Cobrasma (004448) | 13 | 06/2018: −664.230 = −648.820 − 15.410 |
 | Profarma (020346) | 4 | 06/2014: −11.666 = −11.395 − 271 |
 | Amil (021172) | 2 | 06/2010: 91.097 = 86.611 + 4.486 |
 | Technos (022519) | 2 | 09/2013: 2.518 = 2.327 + 191 |
 | Anima (023248) | 2 | 06/2014: 70.826 = 75.024 − 4.198 |
 | Moura Dubeux (021067) | 1 | 09/2016: 30.530 = 23.403 + 7.127 |
 
-Uma janela da Cobrasma e as de outras quatro companhias ficam vazias, porque a individual traz um terceiro número:
+As janelas de quatro companhias ficam vazias, porque a individual traz um terceiro número:
 
 | Documento | Total | Controladores no valor adicionado | Individual |
 | --- | ---: | ---: | ---: |
-| Cobrasma, 06/2015 (59161) | −429.072 | −419.316 | −218.863 |
 | Dexxos, 2009 (6245 e 6250) | −7.040 | −14.027 | −16.000 |
 | Dexxos, 2010 (6245 e 6250) | −19.356 | −24.696 | −26.364 |
 | Prumo, 03/2016 (56090) | 22.826 | 7.970 | 6.968 |
 | Anhanguera, 03/2010 (7995) | 44.977 | 44.042 | 45.912 |
 | Baumer, 2018 (81732) | 2.753 | 4.384 | 5.666 |
 
-Em duas das oito, um documento posterior traz a mesma divisão do valor adicionado: a DFP 2019 da Baumer (4.384 e −1.631) e o ITR 03/2017 da Prumo (7.970 e 14.856). Elas ficam vazias mesmo assim. A correção só valeria desde a entrega desses documentos, e até lá a linha voltaria a mostrar o número errado.
+Em duas das sete, um documento posterior traz a mesma divisão do valor adicionado: a DFP 2019 da Baumer (4.384 e −1.631) e o ITR 03/2017 da Prumo (7.970 e 14.856). Elas ficam vazias mesmo assim. A correção só valeria desde a entrega desses documentos, e até lá a linha voltaria a mostrar o número errado.
+
+No semestre de 2015 da Cobrasma (59161), a individual publicada (−218.863) é só o segundo trimestre. Com a correção de [colunas_de_outro_periodo_20261224](../colunas_de_outro_periodo_20261224/LEIA_ME.md), ela dá −419.315 e confirma o valor adicionado.
 
 Os trimestres isolados:
 

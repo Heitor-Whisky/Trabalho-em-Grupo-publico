@@ -33,7 +33,7 @@ def novas(catalogo, gerador):
 
 
 def test_as_regras_gravadas_sao_as_que_saem_das_linhas(gerador, catalogo, novas):
-    outras = {r["match"].get("canonical_id") for r in catalogo if not r["rule_id"].startswith(gerador.PREFIXO)}
+    outras = {r["match"].get("canonical_id"): r for r in catalogo if not r["rule_id"].startswith(gerador.PREFIXO)}
     assert novas and gerador.regras(outras) == novas
 
 
@@ -55,7 +55,7 @@ def test_a_divisao_passa_pelos_controles_do_motor_e_o_total_nao_muda(catalogo, n
         else:
             assert linha["quality_status"] == "available" and Decimal(str(linha["analytic_value"])) == Decimal(r["corrected_value"]), r["source_location"]
     for r in linhas:
-        if r["account_code"] == "3.11":
+        if r["account_code"] == "3.11" and r["consolidated"]:
             assert tratadas[r["canonical_id"]]["quality_status"] == "available" and tratadas[r["canonical_id"]]["analytic_value"] == r["analytic_value"]
 
 
