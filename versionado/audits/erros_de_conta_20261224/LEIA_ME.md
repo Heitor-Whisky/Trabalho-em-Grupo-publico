@@ -45,10 +45,11 @@ O valor publicado continua guardado. A correção do lucro, da receita e do caix
 
 ## A segunda leitura, pedida pela revisão
 
-A primeira busca deixava de fora a companhia sem minoritários em que só a 3.11.01 traz o lucro certo, e contava como testemunha a favor o fluxo de caixa que abre pelo lucro antes dos impostos. Sem esses dois filtros, a revisão independente achou mais 93 janelas com diferença de 1% ou mais. Foram lidas uma a uma: 34 têm prova e entraram, com mais três janelas de outros documentos das mesmas companhias, e as outras 59 estão em `lidos_e_mantidos.csv`, com o motivo. A regra que as separa é a mesma para todas:
+A primeira busca deixava de fora a companhia sem minoritários em que só a 3.11.01 traz o lucro certo, e contava como testemunha a favor o fluxo de caixa que abre pelo lucro antes dos impostos. Sem esses dois filtros, a revisão independente achou mais 93 janelas com diferença de 1% ou mais. Foram lidas uma a uma: 34 têm prova e entraram, com mais três janelas de outros documentos das mesmas companhias, e as outras 59 estão em `lidos_e_mantidos.csv`, com o motivo, junto com as duas da Dexxos. A regra que as separa é a mesma para todas:
 
 - **Sem minoritários, a soma dos sócios repete o lucro e não é outra prova.** Vale o que os outros dois quadros dizem.
 - **Com minoritários, a soma dos sócios que repete o lucro publicado é prova a favor dele.** São dois quadros contra dois, e o número fica.
+- **A mutação do patrimônio pode trocar as colunas.** Na DFP 2010 da Dexxos (6250), ela e o fluxo de caixa trazem −24.696, e a demonstração do resultado, −19.356. O publicado é o total: é a soma das próprias contas, e o valor adicionado mostra que os 5.340 de diferença são o lucro dos minoritários. O −24.696 é a parte dos controladores. Fica como publicado, e 2009 também.
 - **Quando só a parte dos minoritários difere,** o publicado também fica. Na JHSF 06/2023, por exemplo, o documento seguinte traz a parte deles que fecha o lucro publicado.
 
 Entre os que entraram estão Boa Vista 06/2023 (de 70.083 para 103.323), Terra Santa 2021 (de 38.024 para 20.757), Helbor 2018 (de −340.931 para −408.181), Altona 06/2024 (de 31.432 para 25.918), Ourofino 03/2024 (de 18.399 para 12.849) e Melhoramentos 09/2026 (de −13.359 para −54.320).
