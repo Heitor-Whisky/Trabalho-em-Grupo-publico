@@ -60,6 +60,21 @@ Uma conferência roda o motor sobre partições de uma rodada para medir uma reg
   - `comparar_celulas(a, b)` compara duas saídas lendo só as chaves e as colunas comparadas, nunca `calculation_json`.
 - **Não faça:** `apply_contract(frame.clone(), ...)` com a partição guardada numa variável, vários contratos ou companhias no mesmo processo, `pl.read_parquet` de uma partição inteira para comparar poucas colunas.
 
+### Antes e depois de uma rodada
+
+As três conferências de uma rodada estão no pacote (`marketdata/live/conferir_rodada.py`), com a rodada como parâmetro:
+
+```bash
+python -m marketdata conferir scripts/conferir_rodada.py inicial rodada6 --pc --sha256 --saida <arquivo.json>        # antes: insumos, regras, bloqueios, disco
+python -m marketdata conferir scripts/conferir_rodada.py leitura rodada6 --release rodada6 --saida <arquivo.json>    # depois: a leitura contra o painel
+python -m marketdata conferir scripts/conferir_rodada.py catalogo rodada6 --release rodada6 --saida <arquivo.json>   # depois: indicadores e múltiplos
+```
+
+- **O que é de cada rodada** (datas, listas de insumos, amostra, omissões conhecidas) fica em `config/conferencias/<rodada>.json`. Uma rodada nova ganha o seu arquivo; o código não muda. `--release` aceita o nome do release ou o caminho absoluto da pasta com `release.json`; sem ele, vale o da configuração (na rodada6, `rodada6_base`).
+- **Saída:** 0 passou; 1 reprovou ou tem item pendente (na inicial com `--pc`, também item que não deu para conferir); 2 faltou configuração, release ou insumo, e nada foi conferido.
+- **Nada passa em branco:** parte que não comparou nenhum par reprova e sai em `sem_conferencia`. Release sem base de formação só passa se estiver em `releases_sem_base`, e o relatório diz que os múltiplos ficaram sem conferir.
+- **Os comandos antigos continuam:** `scripts/conferir_fase_f.py` chama a inicial da rodada6, com a mesma saída. A publicação ainda chama os dois scripts de `versionado/audits/instrumento_20261031`; a troca espera a Base 4.0 ([pendência](../pesquisa/pendencias/rodada_e_publicacao.md)).
+
 ## Retenção no repositório (reorganização de 12/12/2026)
 
 Regra igual para toda pasta de `data/` (desde 13/12/2026, o que fica no git está em `versionado/`, ver [VERSIONADO.md](VERSIONADO.md)): fica no master o que for (1) dado curado ou registro que as regras citam, (2) insumo que o motor, a leitura, as conferências, o CI ou o preparo da base leem, (3) a âncora v17, ou (4) a release vigente e a anterior imediata. O resto sai do master, sem reescrever o histórico: continua no git e na tag `arquivo-pre-reorganizacao` ([lista do que saiu](PASTAS_ARQUIVADAS.txt); para ler, `git show arquivo-pre-reorganizacao:<caminho>`). Uma pasta que fica só porque um leitor antigo ainda a cita sai quando o leitor mudar. Antes de tirar uma pasta, procure o nome dela no código, nas configurações da rodada vigente, no `base_rodada.json` da base vigente e no CI; o mapa do computador de 12/12/2026 fez essa busca para todas.
