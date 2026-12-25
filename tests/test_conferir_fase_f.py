@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,6 +75,22 @@ def test_o_b1_fecha_pela_prova_do_pc_e_nao_pela_existencia_de_regra_antiga(tmp_p
     assert mod.prova_b1(cfg)["ok"] is True
     saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia_pela_marca": 1}, "controles": {"regras_na_rodada": contagem}}), encoding="utf8")
     assert mod.prova_b1(cfg)["ok"] is False
+
+
+def test_o_esperado_no_preparo_e_a_prova_b1_sem_as_versoes_fora():
+    """Definitiva de 25/12/2026: a prova B1 conta o documento que o preparo tira por versoes_fora.json; o número do preparo desconta as regras dele."""
+    cfg = json.loads((ROOT / "config/fase_f/rodada6.json").read_text("utf8"))
+    b1 = next(b for b in cfg["portao"]["bloqueios"] if b["id"] == "B1")
+    ler = lambda p: json.loads((ROOT / p).read_text("utf8"))
+    por_doc = Counter(f"{r['match']['document_id']} v{r['match']['filing_version']}" for r in ler("versionado/live/regras_curadas.json")["rules"])
+    tiradas = {"{} v{}".format(*reversed(v["document_key"].split("|")[-2:])) for v in ler("versionado/live/versoes_fora.json")["versoes"]} & set(por_doc)
+    prova, preparo = b1["esperado"], b1["esperado_no_preparo"]
+    menos = sum(por_doc[d] for d in tiradas)
+    assert preparo["rodada6_0"] == {"documentos_na_rodada": prova["documentos_na_rodada"] - len(tiradas), "regras_na_rodada": prova["regras_na_rodada"] - menos}
+    fora = preparo["rodada6_1"]["documentos_de_regra_fora_da_rodada"]
+    assert set(fora) >= tiradas
+    assert preparo["rodada6_1"]["documentos_na_rodada"] == len(por_doc) - len(fora)
+    assert preparo["rodada6_1"]["regras_na_rodada"] == sum(por_doc.values()) - sum(por_doc[d] for d in fora)
 
 
 def test_b3_so_fecha_com_a_cadeia_da_rodada6_ligando_as_decisoes_do_roteiro(tmp_path, monkeypatch):
