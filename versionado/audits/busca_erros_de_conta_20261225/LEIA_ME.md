@@ -46,5 +46,5 @@ As 38 janelas de trimestre em branco que a revisão levantou (011398, 011762, 01
 
 Medido sobre as ITR de 2025 e 2026 e a DFP de 2025. O motor só troca o caixa do balanço pelo do fluxo de caixa, ou soma certas obrigações à dívida, quando a nota explicativa daquela data foi lida. As leituras do caixa saíram das linhas da base v17, que vão até os documentos de 03/2026.
 
-- **Caixa:** dez companhias ainda atendem à regra do motor em 06 ou 09/2026 e não têm leitura: 002100, 004537, 005762, 007595, 013366, 014664, 020630, 020931, 023272 e 027626. Os 29 documentos a ler, também os de 2025, estão em [documentos_so_no_rad](../../../docs/pesquisa/pendencias/documentos_so_no_rad.md).
+- **Caixa:** dez companhias ainda atendem à regra do motor em 06 ou 09/2026 e não têm leitura: 002100, 004537, 005762, 007595, 013366, 014664, 020630, 020931, 023272 e 027626. Os 29 documentos, também os de 2025 e os da 020451, foram lidos em 25/12/2026 ([caixa](../caixa_divida_20261223/LEIA_ME.md), [dívida](../divida_pela_nota_20261224/LEIA_ME.md)).
 - **Dívida:** a 020451 tem leitura até 06/2025, e a conta "Cessão de recebíveis" segue no passivo até 09/2026.
