@@ -12,13 +12,13 @@ Igual para todas as companhias, nos documentos em que o lucro acumulado, ou o do
 2. Só vale com uma segunda prova: a soma dos sócios do próprio trimestre, o mesmo trimestre em outra demonstração da companhia (outro documento, ou a individual do consolidado) ou o erro do trimestre igual ao do acumulado.
 3. As contas 3.07 a 3.10 seguem a mesma diferença, se a conta fecha até o lucro. Se não fecha, ou se a do acumulado está vazia, ficam vazias, com causa.
 4. O resultado operacional (3.05) segue a diferença só onde o do acumulado já foi corrigido. Nos outros casos fica como publicado (decisão de 25/12/2026).
-5. A divisão entre os sócios fica, se já soma o lucro certo. Senão, vem da diferença, e fica vazia se a diferença não fecha.
+5. A divisão entre os sócios fica, se já soma o lucro certo. Se a parte dos controladores é o lucro da individual do trimestre, ela fica, e só a dos minoritários muda. Nos outros casos a divisão vem da diferença, e fica vazia se a diferença não fecha ou se a individual a desmente.
 
 A correção vale desde a entrega do próprio documento, que é quando as duas parcelas da conta já existiam. A outra demonstração só confirma, e pode ser posterior.
 
 ## O que entra
 
-São 31 trimestres, em 31 documentos de 24 companhias, e 150 regras `ISOLATED_QUARTER_`. Exemplos, em R$ mil:
+São 32 trimestres, em 32 documentos de 25 companhias, e 158 regras `ISOLATED_QUARTER_`. Exemplos, em R$ mil:
 
 | Companhia, trimestre e documento | Publicado | Certo | O que confirma |
 | --- | ---: | ---: | --- |
@@ -26,6 +26,7 @@ São 31 trimestres, em 31 documentos de 24 companhias, e 150 regras `ISOLATED_QU
 | BR Malls, 3T23 (132432) | 76.130 | 36.963 | soma dos sócios e o comparativo do 143280 |
 | BRF, 3T24 (152872) | 1.502.128 | 1.136.541 | soma dos sócios e o ITR 09/2024 |
 | IGB, 3T21 (113393 e 123568) | −16.162 | −17.488 | a individual |
+| Cobrasma, 3T22 (121881) | −525.773 | −534.637 | o comparativo do 132613 |
 | Melhoramentos, 3T24 (153375) | 6.685 | −8.090 | soma dos sócios e o ITR 09/2024 |
 
 `casos.csv` diz o trimestre e o documento do acumulado anterior; `linhas.csv` traz as linhas das tabelas que o motor lê; `anteriores.csv`, o acumulado anterior nos dados abertos, já com a regra curada dele, quando há; `confirmacoes.csv`, o mesmo trimestre em outra demonstração.

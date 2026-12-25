@@ -96,8 +96,12 @@ def corrigir(caso, linhas, anteriores, confirmacoes, curadas):
     partes = {c: diferenca.get(c) for c in SOCIOS if c in publicado}
     if partes and abs(sum(publicado[c] for c in partes) - certo) <= FOLGA and any(publicado[c] for c in partes):
         partes = {}
-    elif None in partes.values() or abs(sum(partes.values()) - certo) > FOLGA:
-        partes = dict.fromkeys(partes)
+    elif partes:
+        individual = valor(caso["individual"])  # o lucro da demonstração individual do trimestre é a parte dos controladores
+        if individual is not None and individual != 0 and abs(publicado["3.11.01"] - individual) <= FOLGA:
+            partes = {"3.11.01": publicado["3.11.01"], "3.11.02": certo - publicado["3.11.01"]}
+        elif None in partes.values() or abs(sum(partes.values()) - certo) > FOLGA or individual and partes["3.11.02"] != 0 and abs(partes["3.11.01"] - individual) > FOLGA:
+            partes = dict.fromkeys(partes)
     saida = []
     for conta, v in ({"3.11": certo} | novo | partes).items():
         if v is None:
