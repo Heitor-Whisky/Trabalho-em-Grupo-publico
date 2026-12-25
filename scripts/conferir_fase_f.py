@@ -348,6 +348,21 @@ def contas_documentais(cfg: dict, no_pc: bool) -> dict:
     return _item(OK if ok else PENDENTE, titulo, pasta=str(pasta), configs=linhas, causa=None if linhas else "nenhuma configuração com chave documentary:")
 
 
+def cadastro(no_pc: bool) -> dict:
+    """O cadastro de companhias e papéis (companies.parquet e securities.parquet, na geração ativa), que os preparos com safra leem em ingest.load_reference.
+    Sem os arquivos o serviço segue com um cadastro vazio e o preparo só para lá na frente: a limpeza de 15/12/2026 os tirou, e o ensaio de 25/12 parou nisso."""
+    titulo = "Cadastro que resolve as companhias da seleção (preparos com safra)"
+    if not no_pc:
+        return _item(FORA, titulo, causa="a geração ativa só existe no PC: rode com --pc")
+    from marketdata.live import ingest
+
+    try:
+        resolvidas = sum(bool(c.get("internal_company_id")) for c in ingest.load_reference(ROOT, set())["Empresas"])
+    except (ValueError, OSError) as erro:
+        return _item(PENDENTE, titulo, causa=str(erro))
+    return _item(OK if resolvidas else PENDENTE, titulo, companhias_resolvidas=resolvidas)
+
+
 def disco(minimo: float) -> dict:
     try:
         livre = shutil.disk_usage("C:/").free / 2**30
@@ -368,6 +383,7 @@ def conferir(no_pc: bool = False, sha: bool = False, ano_minimo_da_safra: int = 
         "mercado_da_rodada": mercado_da_rodada(cfg, no_pc),
         "campos_do_dia": _item(A_MAO, "Campos da configuração da fase F que se preenchem no dia", campos=por_preencher({k: v for k, v in cfg.items() if k != "portao"})),
         "dicionario": dicionario(cfg, no_pc),
+        "cadastro": cadastro(no_pc),
         "B6_contas_documentais": contas_documentais(cfg, no_pc),
         "disco": disco(cfg["pc"]["disco_livre_minimo_gb"]) if no_pc else _item(FORA, "Disco livre no C:", causa="rode com --pc"),
         "prs": _item(A_MAO, "PRs que precisam entrar antes", prs=cfg["portao"]["prs"], causa="conferir no GitHub: este script não consulta a rede"),

@@ -1,6 +1,6 @@
 # O registro do erro provado contra a FF3 2.25 (24/12/2026)
 
-A base inteira da capitalização para quando a FF3 nova dá um valor que não é o `antes` nem o `depois` do registro do erro provado. Com a rodada definitiva da 2.25 (e8307ebf) isso acontece em 468 linhas: 455 mensais e 13 `dezembro_formacao`. A primeira leitura foi sobre a rodada d91bc286 (428 linhas); o que mudou está no fim.
+A base inteira da capitalização para quando a FF3 nova dá um valor que não é o `antes` nem o `depois` do registro do erro provado. Com a 2.25 isso acontece em 468 linhas: 455 mensais e 13 `dezembro_formacao`. A lista vale para a rodada final4 (código 5cef5375, 24/12/2026). As leituras anteriores foram sobre a d91bc286 (428 linhas) e a e8307ebf (468); o que mudou está no fim.
 
 Decisão do pesquisador (24/12/2026, cartão): **"O documento mais novo na data"**. Vale a quantidade do documento mais recente entregue até a data da linha, seja da FF3 ou da prova antiga, e cada linha fica listada com o motivo. Na `dezembro_formacao`, a data é 30 de junho do ano seguinte.
 
@@ -14,8 +14,7 @@ Decisão do pesquisador (24/12/2026, cartão): **"O documento mais novo na data"
 | FF3 2.25 | a prova corrigiu só parte da linha, ou a conta dela erra | 108 | 6 |
 | registro | a FF3 não tem o preço pela unit, um aumento, uma conversão ou uma tesouraria já entregues | 17 | 5 |
 | registro | a prova é mais nova que a tesouraria da FF3 | 20 | 9 |
-| registro | a FF3 deixa a linha vazia (GOL de 03/2015) | 1 | 1 |
-| estrutura | a quantidade já está certa e falta a regra de `estruturais.json` (GOL e Schulz) | 24 | 2 |
+| estrutura | a quantidade já está certa e falta a regra de `estruturais.json` (GOL e Schulz) | 25 | 2 |
 
 As datas são conferidas pela leitura da lista (`capitalizacao.ler_contra_base`), e não só escritas.
 
@@ -26,7 +25,11 @@ As datas são conferidas pela leitura da lista (`capitalizacao.ler_contra_base`)
 - **GOL (019569), 07 e 08/2015: o erro é da FF3.** Os FRE 49208 e 50370 já contam 64.065.611 PN de um aumento aprovado em 14/07/2015 e homologado só em 04/09/2015. Na data valem 139.318.357 (achado da revisão independente). A rodada definitiva já lê certo, e as duas linhas esperam só a regra de estrutura.
 - **000094, 2018-11, e 017973, 2012-09.** A ata chegou à CVM no mês seguinte. Na data vale a quantidade de antes.
 
-## O que mudou da rodada d91bc286 para a definitiva
+## O que mudou da rodada e8307ebf para a final4
+
+Uma linha só, a GOL (019569) de 03/2015. A FF3 deixava a linha vazia, e agora lê a ata de 23/03/2015 (460478, entregue em 31/03), com 5.035.037.140 ON. A quantidade é a do documento, e falta a regra de estrutura, que vale desde 23/03/2015, como nos meses seguintes. O desfecho passa de registro para estrutura. As outras 467 linhas saem iguais, e nenhuma ficou sem leitura.
+
+## O que mudou da rodada d91bc286 para a e8307ebf
 
 - **47 linhas novas.** 46 só diferem por arredondamento (40 da 016616 e 6 da 019100), porque a FF3 passou a ler certo a tesouraria delas. A outra é a 023485 de 12/2017: o FRE 70535 traz 518.650 ações em tesouraria, e a FF3 usa a posição do fim de 2016, 869.900. Vale o registro.
 - **7 linhas deixaram de divergir:** 008605 (11 e 12/2022), 008672 (03 e 04/2017), 020788 (09/2025) e 022500 (06 e 09/2012).
