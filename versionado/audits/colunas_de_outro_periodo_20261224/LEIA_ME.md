@@ -41,4 +41,9 @@ A correção vale desde que a última parcela estava entregue. Se o próprio doc
 
 Entram ainda as colunas que a revisão do PR 221 nomeou: Correa Ribeiro 09/2015 é a soma do semestre com o terceiro trimestre; na Sergen 09/2012 nenhum documento prova o resto da coluna, e só o lucro fica. Em Docas de Imbituba 03/2010 e no semestre de 2012 da Sergen o lucro também fica vazio: os outros quadros trazem o de outro período.
 
+## O que fica de fora
+
+- **Schlosser, ITR 09/2020 (98645):** o trimestre de 2019 traz os nove meses (receita de 547 e lucro de −4.002 mil; o certo, no 89570, é 83 e −1.857). O documento inteiro está fora da escala, e o catálogo da v17 já tem uma regra de escala em cada uma das 216 linhas dele. Duas regras na mesma linha viram conflito, e a célula fica vazia. A coluna fica para a próxima versão do catálogo.
+- **Rede Energia, de 08 a 11/2014:** a versão 1 do ITR 03/2014 (37940) só traz a demonstração individual. O primeiro trimestre consolidado aparece na versão 2 (42819), de 21/11/2014, e é dela a data da prova.
+
 `python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py --gravar` escreve as regras `WRONG_PERIOD_`: 1.025 em 36 documentos. As linhas que `erros_de_conta_20261224` já trata em Docas e na Sergen ficam com a regra de lá.
