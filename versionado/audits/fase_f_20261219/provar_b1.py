@@ -7,8 +7,8 @@ No PC, sempre pelo comando de conferência (uma por vez, teto de 4 GB, nunca dur
 
     python -m marketdata conferir --teto 4 versionado/audits/fase_f_20261219/provar_b1.py C:/motor_execucoes/prova_b1_20261219
 
-Pronto quando: os 562 documentos (557 das regras curadas, com os dois da BrasilAgro, e, de datas_de_prova.json, os dois da IGB e os três da Schlosser) saem "refeito" (ou "em_dia"), nenhum canonical_id repetido com conteúdo diferente (o preparo para), regras_na_rodada
-diz 557 documentos e 9.192 regras, regras_nao_aplicadas vazia (vintage.unapplied no arquivo escrito), e documentos_de_regra_fora_da_rodada lista só 162005 v1, 162016 v1, 162632 v1, 162684 v1 e 162721 v1 (65 regras, que chegam com a safra). O pico de
+Pronto quando: os 561 documentos (556 das regras curadas, com os dois da BrasilAgro, e, de datas_de_prova.json, os dois da IGB e os três da Schlosser) saem "refeito" (ou "em_dia"), nenhum canonical_id repetido com conteúdo diferente (o preparo para), regras_na_rodada
+diz 556 documentos e 9.191 regras, regras_nao_aplicadas vazia (vintage.unapplied no arquivo escrito), e documentos_de_regra_fora_da_rodada lista só 162005 v1, 162016 v1, 162632 v1, 162684 v1 e 162721 v1 (65 regras, que chegam com a safra) e 125703 v1 (uma regra, fora da lista da rodada). O pico de
 memória fica em C:/motor_execucoes/conferencias.jsonl. Documento que só difere num aviso que o motor não lê é refeito e
 sai em so_aviso_diferente (vintage.warnings_only, 23/12/2026); com qualquer outra diferença, o preparo para com o documento: o caso vai
 ao pesquisador como decisão de método, com o mecanismo explicado, e não se contorna no código.
