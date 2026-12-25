@@ -66,9 +66,9 @@ def corrigir(caso, linhas, fontes):
     entregue, saida = coluna[0]["filing_date"], []
     valor, prova, data = certos(caso, fontes) if caso["parcelas"] else ({}, "", entregue)
     provado = Decimal(caso["lucro_provado"]) if caso["lucro_provado"] else None
-    if provado is not None and abs(valor["3.11"][1] - provado) > max(FOLGA, abs(provado) / 100):
+    if provado is not None and valor and abs(valor["3.11"][1] - provado) > max(FOLGA, abs(provado) / 100):
         para(caso, "a coluna certa não traz o lucro que os outros quadros do documento provam")
-    difere = provado is not None and valor["3.11"][1] != provado
+    difere = provado is not None and valor and valor["3.11"][1] != provado
     abre = f"A coluna traz {caso['defeito'] or 'os números de outro período'}"
     for r in coluna:
         conta, publicado = r["account_code"], Decimal(r["analytic_value"] or 0)
