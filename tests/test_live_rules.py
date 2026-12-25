@@ -1,5 +1,6 @@
 """Rule releases: the rule file, the rewrite gate with rules, and the check that holds every other company to the rules' columns and variables."""
 import json
+from pathlib import Path
 
 import polars as pl
 import pytest
@@ -531,3 +532,19 @@ def test_the_marks_of_a_company_whose_lists_are_all_empty_do_not_stop_the_batch(
     assert "marca_da_regra" in texts["B"] and "f" in texts["B"].split() and "marca" not in texts["A"]  # B's formula too, a column A does not have
     assert texts == read(["B", "A"])
     assert update._read_marks_source(tmp_path, ["C"], cells) is None
+
+
+@pytest.mark.parametrize("name", ["caixa_pela_dfc_20261223", "divida_outras_obrigacoes_20261223", "divida_pela_nota_20261224", "divida_pelas_filhas_20261223",
+                                  "linha_documento_recente_20261224"])
+def test_the_leverage_ratio_follows_the_net_debt_a_debt_or_cash_rule_changed(name):
+    # rehearsal of 25/12/2026: the ratio is worked out after the balance and does not carry the rule's mark, only the net debt does (6,603 cells stopped the assembly)
+    root = Path(__file__).resolve().parents[1]
+    (rule,) = rules.load([f"versionado/live/regras_release/{name}.json"], root)
+    ratios = ["net_debt_ebitda", "net_debt_ebitda_with_leases", "net_debt_ebitda_estimated_identified"]
+    cell = lambda company, variable, marks: {"company_id": company, "reference_date": "2020-12-31", "variable": variable, "_marcas": marks}
+    sources = pl.DataFrame([cell("A", "net_debt_identified", [rule["id"]]), cell("B", "net_debt_identified", [])], schema_overrides={"_marcas": pl.List(pl.String)})
+    frame = pl.DataFrame([cell(c, v, []) for c in "ABC" for v in ratios] + [cell("A", "roic", [])], schema_overrides={"_marcas": pl.List(pl.String)})
+    covered = rules.attach_cells(frame, [rule], sources).filter(pl.col("regra").is_not_null())
+    assert sorted(covered.select("company_id", "variable").rows()) == sorted(("A", v) for v in ratios)  # not B, whose net debt changed without the mark, nor C
+    own = rules.attach_cells(pl.DataFrame([cell("C", "net_debt_ebitda", [rule["id"]])]), [rule], sources)
+    assert own["regra"].to_list() == [rule["id"]]  # the ratio that does carry the mark is still covered

@@ -65,3 +65,7 @@ A versão 1 do RAD (`versionado/live/versao1.json`) não tem arquivo: os documen
 ## Data da prova de escala (24/12/2026)
 
 - `data_prova_escala_20261224.json`: a data nova das regras `V12-SCALE-6725-` (DFP 2010 da IGB, 006815, versões 1 e 2) em `versionado/live/datas_de_prova.json`: 15/06/2011, a entrega do primeiro documento que prova a escala, no lugar de 26/11/2013 (cartão de 24/12/2026, "Sim, desde a primeira prova"). O catálogo da v17 não muda. Só cobre a célula cuja linhagem traz a marca, e as derivadas dela.
+
+## Dívida líquida sobre EBITDA nas regras de dívida e caixa (25/12/2026)
+
+- `caixa_pela_dfc_20261223.json`, `divida_outras_obrigacoes_20261223.json`, `divida_pela_nota_20261224.json`, `divida_pelas_filhas_20261223.json` e `linha_documento_recente_20261224.json`: `net_debt_ebitda*` passa a ser derivada das dívidas líquidas (na última, também do EBITDA e da D&A). A razão é calculada depois do balanço e não leva a marca da regra, só a dívida líquida leva; no ensaio de 25/12/2026, 6.603 células nessa situação pararam a montagem. A razão só é aceita quando a fonte dela mudou na mesma companhia e data com a marca da regra. Nenhum valor muda.
