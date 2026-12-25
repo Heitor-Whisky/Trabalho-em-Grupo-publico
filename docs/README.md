@@ -6,6 +6,7 @@
 |---|---|
 | [Base de conhecimento](conhecimento/LEIA_ME.md) | Peculiaridades da CVM, decisões metodológicas e achados de pesquisa |
 | [CONSULTA.md](operacao/CONSULTA.md) | Ler fundamentos sem look-ahead |
+| [COLETA_MERCADO_JANEIRO.md](operacao/COLETA_MERCADO_JANEIRO.md) | Coletar o mercado em 05/01/2027, ou fechar a base sem ele |
 | [ESTUDOS.md](operacao/ESTUDOS.md) | Testar uma hipótese nova sobre a base congelada |
 | [ATUALIZACAO.md](operacao/ATUALIZACAO.md) | Levar documentos novos da CVM ao painel, e quando o incremental compensa |
 

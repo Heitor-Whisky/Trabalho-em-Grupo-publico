@@ -1,0 +1,299 @@
+{
+ "cotahist_sem_o_arquivo_de_2027": {
+  "ok": false,
+  "erro": "RuntimeError: COTAHIST_A2027: Resource not found",
+  "segundos": 1.2
+ },
+ "b3_cai_no_meio_dos_eventos": {
+  "ok": false,
+  "erro": "RuntimeError: supplement_PETR: sem resposta válida depois de 6 tentativas (HTTP 503)",
+  "segundos": 3.3
+ },
+ "b3_ainda_sem_os_proventos_de_dezembro": {
+  "ok": false,
+  "erro": "RuntimeError: a B3 ainda não lista os proventos de 12/2026 (guardado em <raiz>/data/research/eventos_b3_20270105.sem_o_mes_1): colete os eventos de novo mais tarde, antes de montar as séries",
+  "segundos": 1.3
+ },
+ "b3_de_novo_no_mesmo_dia": {
+  "ok": true,
+  "resultado": {
+   "cotahist": {
+    "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A2027.ZIP",
+    "origem": "coleta",
+    "baixado_em": "2027-01-05",
+    "ano": 2027,
+    "arquivo": "COTAHIST_A2027.ZIP",
+    "sha256": "381b1b012e94bd2c753972f16c024a4b2d1c13e739eb5b2d8890e4ade512b09b",
+    "vista": {
+     "arquivo": "vista/COTAHIST_VISTA_2027.parquet",
+     "sha256": "420d91ce16791531dd39673fb73169d0ac23dd5148840d57bb0189b3f001ff30",
+     "linhas": 1856,
+     "primeiro_pregao": "2027-01-04",
+     "ultimo_pregao": "2027-01-04",
+     "linhas_de_outro_mercado_com_tamanho_errado": []
+    },
+    "anos_anteriores": [
+     {
+      "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A2026.ZIP",
+      "origem": "coleta",
+      "baixado_em": "2027-01-05",
+      "ano": 2026,
+      "arquivo": "COTAHIST_A2026.ZIP",
+      "sha256": "9b06ba1a362f2e51355f7b9c49e71e23f908809b2a375c6de277392adef68ccc",
+      "vista": {
+       "arquivo": "vista/COTAHIST_VISTA_2026.parquet",
+       "sha256": "3f667b9587d0bcde53c7626461195d686a5cc9bf8853cb6fa6fbac9e270dca67",
+       "linhas": 362655,
+       "primeiro_pregao": "2026-01-02",
+       "ultimo_pregao": "2026-12-30",
+       "linhas_de_outro_mercado_com_tamanho_errado": []
+      }
+     }
+    ],
+    "safra": "<raiz>/data/research/cotahist_b3_20270105",
+    "ja_existia": true
+   },
+   "eventos": {
+    "safra": "<raiz>/data/research/eventos_b3_20270105",
+    "codigos": 525,
+    "codigos_das_series": 492,
+    "codigos_compartilhados": [
+     "AMBV",
+     "GETI",
+     "IMCH"
+    ],
+    "codigos_acrescentados": [
+     "ABCB",
+     "ARND",
+     "AUAU",
+     "B100",
+     "B3SA",
+     "BAZA",
+     "BBAS",
+     "BBDC",
+     "BBSE",
+     "BEES",
+     "BGIP",
+     "BMEB",
+     "BMGB",
+     "BMIN",
+     "BNBR",
+     "BRBI",
+     "BRSR",
+     "BSLI",
+     "CXSE",
+     "EQMA",
+     "FASA",
+     "FIGE",
+     "HBTS",
+     "IRBR",
+     "ITSA",
+     "ITUB",
+     "PASS",
+     "PINE",
+     "PSSA",
+     "QUAL",
+     "RPAD",
+     "SANB",
+     "WIZC"
+    ],
+    "codigos_sem_companhia": [
+     "BPAC",
+     "IBOV",
+     "MRSA",
+     "OBTC"
+    ],
+    "acrescentados_que_estrearam_depois_das_series": [],
+    "acrescentados_com_codigo_cvm_da_b3_diferente": [],
+    "requests_this_run": 1115,
+    "cash_events": 21567,
+    "stock_events": 756,
+    "issuers_by_status": [
+     {
+      "status": "nome_cotahist",
+      "len": 101
+     },
+     {
+      "status": "nome_cotahist_emissor_divergente",
+      "len": 9
+     },
+     {
+      "status": "ok",
+      "len": 415
+     }
+    ]
+   }
+  },
+  "segundos": 2.2
+ },
+ "yahoo_na_noite_de_04_01": {
+  "ok": false,
+  "erro": "ValueError: o fim (2027-01-04) tem de ser um pregão encerrado, antes de 2027-01-04",
+  "segundos": 0.0
+ },
+ "yahoo_recusa_dois_e_falta_uma_barra": {
+  "ok": false,
+  "erro": "RuntimeError: coleta do Yahoo incompleta, guardada em <raiz>/data/research/precos_yahoo_20270105.parcial: 2 pedidos falharam ['PETR4.SA', 'VALE3.SA'] e 1 símbolos vieram sem o pregão de 2027-01-04 ['WEGE3.SA']. Rode de novo para pedir só esses, ou use --aceitar-faltas para publicar com a lista no manifesto",
+  "segundos": 29.4
+ },
+ "yahoo_de_novo_no_mesmo_dia": {
+  "ok": true,
+  "resultado": {
+   "baixado_em": "2027-01-05",
+   "configuracao": "versionado/audits/formacao_v17_20261030/formacao_v17.json",
+   "inicio": "2010-01-01",
+   "fim": "2027-01-04",
+   "simbolos": 360,
+   "por_situacao": [
+    {
+     "status": "observed",
+     "len": 359
+    },
+    {
+     "status": "provider_symbol_not_found",
+     "len": 1
+    }
+   ],
+   "linhas": 1250134,
+   "pedidos_que_falharam": [],
+   "sem_o_ultimo_pregao": [],
+   "ultimo_pregao_conferido_na_cotahist": true,
+   "sha256": {
+    "precos.parquet": "3b2beb2cddef51da63156209686d9243955d776dc7e7174cccf40ddcb0363550",
+    "fontes.csv": "b8ea446a0cf8651cf2f02c5160eb1adad163bf32a3e79426e23394ad6274791e",
+    "cobertura.csv": "9accb828c7d31e5ea9f02a6ef57f785dc7231b757f9f856699fb51efc66ffd64"
+   },
+   "safra": "<raiz>/data/research/precos_yahoo_20270105"
+  },
+  "segundos": 15.2
+ },
+ "cdi_cai_no_meio": {
+  "ok": false,
+  "erro": "RuntimeError: 12_2015: sem resposta válida depois de 6 tentativas (HTTP 503)",
+  "segundos": 0.0
+ },
+ "cdi_sem_taxa_nenhuma_de_2027": {
+  "ok": false,
+  "erro": "RuntimeError: o CDI do Banco Central vai até 2026-12-30, e o último pregão da safra do COTAHIST é 2027-01-04: a taxa do dia ainda não saiu. O que já veio está em <raiz>/data/research/cdi_bcb_20270105.parcial; rode de novo mais tarde",
+  "segundos": 0.2
+ },
+ "cdi_com_a_taxa_de_04_01": {
+  "ok": true,
+  "resultado": {
+   "novo": true,
+   "safra": "<raiz>/data/research/cdi_bcb_20270105",
+   "linhas": 4267,
+   "fim": "2027-01-04",
+   "manifesto": [
+    "files",
+    "first",
+    "last",
+    "obtained_at"
+   ]
+  },
+  "segundos": 0.0
+ },
+ "nefin_igual": {
+  "ok": true,
+  "resultado": {
+   "novo": false,
+   "safra": "<raiz>/versionado/research/nefin_20261018",
+   "fim": "2026-09-08",
+   "sha256": "6d6b60351c119238aa8767da05ad4566966442d511e73210b58c04007c64e813"
+  },
+  "segundos": 0.0
+ },
+ "nefin_fora_do_ar": {
+  "ok": false,
+  "erro": "HTTPStatusError: Server error '503 Service Unavailable' for url 'https://nefin.com.br/nefindata/risk-factors/nefin_factors.csv'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+  "segundos": 0.0
+ },
+ "precos_do_bloco8": {
+  "ok": true,
+  "resultado": {
+   "linhas_da_emenda": 12816
+  },
+  "segundos": 38.2
+ },
+ "mercado_estendido": {
+  "ok": true,
+  "resultado": {
+   "fim": "2027-01-04",
+   "saidas": {
+    "precos.parquet": {
+     "linhas": 1260998,
+     "linhas_depois_do_corte": 7656
+    },
+    "fontes_extensao.csv": {
+     "linhas": 319,
+     "linhas_depois_do_corte": null
+    },
+    "volumes_liquidez.parquet": {
+     "linhas": 1226387,
+     "linhas_depois_do_corte": 7656
+    },
+    "series/serie_b3_v15_20261024__serie_b3_20261002.parquet.parquet": {
+     "linhas": 930684,
+     "linhas_depois_do_corte": 5976
+    },
+    "series/serie_b3_recuperadas_20261003.parquet.parquet": {
+     "linhas": 209546,
+     "linhas_depois_do_corte": 1008
+    },
+    "series/serie_b3_v15_20261024__serie_b3_v11_20261004.parquet.parquet": {
+     "linhas": 39071,
+     "linhas_depois_do_corte": 432
+    },
+    "series/serie_b3_sucessoes_v11_20261004.parquet.parquet": {
+     "linhas": 6440,
+     "linhas_depois_do_corte": 24
+    },
+    "series/serie_b3_v15_20261024__serie_b3_v12_20261017.parquet.parquet": {
+     "linhas": 38106,
+     "linhas_depois_do_corte": 168
+    },
+    "series_b3_formacao.parquet": {
+     "linhas": 286292,
+     "linhas_depois_do_corte": 72
+    },
+    "fila_mercado.csv": {
+     "linhas": 101,
+     "linhas_depois_do_corte": null
+    }
+   },
+   "fila": {
+    "codigo_trocado_antes_do_corte": 2,
+    "sem_barra_nova": 93,
+    "yahoo_sem_barra_comum": 5,
+    "yahoo_sem_captura": 1
+   }
+  },
+  "segundos": 10.1
+ },
+ "series_canonicas": {
+  "ok": true,
+  "resultado": {
+   "simbolos": 639,
+   "fim": "2027-01-04",
+   "fila": {
+    "dia_sem_causa": 4,
+    "provento_repetido_sem_prova": 156,
+    "salto_sem_evento": 35
+   }
+  },
+  "segundos": 10.2
+ },
+ "provento_simulado": {
+  "ok": true,
+  "resultado": [
+   {
+    "date": "2026-12-11",
+    "close": 38.85,
+    "cash_per_share": 1.0,
+    "ex_marks": "D",
+    "break_reason": null
+   }
+  ],
+  "segundos": 0.1
+ }
+}
