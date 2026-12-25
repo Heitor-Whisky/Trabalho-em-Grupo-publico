@@ -100,7 +100,7 @@ def ebitda_everywhere(f):
     added = pl.col("ebit_ttm") + pl.col("dda_dva_ttm")
     printed = printed.with_columns((pl.col("d") / pl.col("ebitda_ttm").abs()).alias("relativa"))
     ratio = pl.col("ebitda_ttm") / added
-    far = printed.filter(((ratio >= 10) | (ratio <= 0.1)).fill_nan(True).fill_null(True))
+    far = printed.filter((ratio >= 10) | (ratio <= 0.1))
     unexplained = differ.filter((pl.col("d") - pl.col("dda")).abs().fill_null(float("inf")) > 0.5)
     return {"linhas_com_os_dois": both.height, "diferem": differ.select("company_id", "reference_date", "d").to_dicts(), "sem_ser_pela_dda": unexplained.height} | (
         {"divulgado_pela_companhia": printed.select("company_id", "reference_date", "ebitda_ttm", "d", "relativa").to_dicts(), "divulgado_longe_da_soma": far.height} if printed.height else {})
