@@ -113,6 +113,7 @@ def _vehicle_flow_keys(contract, frame):
 
 LAST_RESORT = 'ebitda_last_resort'  # record the engine writes on every EBITDA cell (ResearchIndicators._disclosed_ebitda_last_resort)
 LAST_RESORT_DISCLOSED, LAST_RESORT_CALCULATED, LAST_RESORT_ESTIMATED = 'divulgado', 'calculado', 'estimado'
+DISCLOSED = '__disclosed_last_resort'  # working column of the identity check; never written
 
 
 def _last_resort_record(row):
@@ -430,7 +431,7 @@ def apply_contract_to_parquet(frame, contract, path, rows=2048, live_bytes=512 *
                 missing = [pl.lit(None, dtype=dtype).alias(name) for name, dtype in schema.items() if name not in part.columns]
                 part = part.with_columns(missing).select(list(schema)).cast(dict(schema))
             part = refresh_result_metadata(part)
-            light.append(part.select(KEYS + ['variable', 'value']))
+            light.append(_identity_rows(part))
             yield part
     total = _write_frames(aligned(), path, rows, buffer_bytes)
     validate_contract(pl.concat(light), contract)
@@ -569,17 +570,57 @@ def _contract_parts(box, contract, stage, predecessors=None):
     return segments, (stage(_frame_from_rows(extra)) if extra else None), changes
 
 
+def _without_last_resort(broken, name, terms, disclosed):
+    """The rows that break an identity, without the disclosed EBITDA of last resort that explains itself (see ``validate_contract``)."""
+    def marked(variable):
+        return disclosed.filter(pl.col('variable') == variable).select(KEYS)
+    own = broken.join(marked(name), on=KEYS, how='semi')
+    sibling = name.replace('_estimated', '')
+    if sibling != name:
+        if sibling not in broken.columns:
+            return broken
+        explained = own.join(marked(sibling), on=KEYS, how='semi').filter(pl.col(name) == pl.col(sibling))
+    else:
+        explained = own.filter(pl.any_horizontal(pl.col(c).is_null() for c in terms))
+    return broken.join(explained.select(KEYS), on=KEYS, how='anti')
+
+
+def _identity_rows(frame):
+    """The columns ``validate_contract`` reads: key, variable, value and, in ``DISCLOSED``, whether the cell is the disclosed EBITDA of last resort."""
+    plain = frame.select(KEYS + ['variable', 'value'])
+    if 'calculation_json' not in frame.columns:
+        return plain.with_columns(pl.lit(False).alias(DISCLOSED))
+    texts = frame.get_column('calculation_json').cast(pl.String)
+    marked = texts.str.contains(LAST_RESORT, literal=True).fill_null(False).arg_true()
+    flags = [False] * frame.height
+    for i, text in zip(marked, texts.gather(marked)):
+        flags[i] = (_last_resort_record({'calculation_json': text}) or {}).get('source') == LAST_RESORT_DISCLOSED
+    return plain.with_columns(pl.Series(DISCLOSED, flags, dtype=pl.Boolean))
+
+
 def validate_contract(frame, contract):
-    """Fail closed on changed values, stale aliases or contradictory components."""
+    """Fail closed on changed values, stale aliases or contradictory components.
+
+    An EBITDA of last resort (``ebitda_last_resort.source`` = divulgado) is not a sum of components: the engine left the D&A empty because it
+    could not choose it. Its identity accepts that empty component, and only that: with every component filled the sum is still required. The
+    estimated column takes the disclosed value ahead of its own D&A estimate, which stays filled, so there the cell must equal the calculated
+    column's, itself disclosed."""
+    if DISCLOSED not in frame.columns:
+        frame = _identity_rows(frame)
     wide = frame.select(KEYS+['variable','value']).pivot(on='variable', index=KEYS, values='value')
+    disclosed = frame.filter(pl.col(DISCLOSED)).select(KEYS + ['variable'])
     for rule in contract.get('identities', []):
+        name = rule['variable']
         terms = rule['components']; weights = rule.get('weights', [1]*len(terms))
         expected = sum((pl.col(c)*w for c,w in zip(terms,weights)), pl.lit(0.0))
-        target = pl.col(rule['variable'])
+        target = pl.col(name)
         valid = pl.all_horizontal(pl.col(c).is_not_null() for c in terms)
         mismatch = valid & target.is_not_null() & ((target-expected).abs() > float(rule.get('tolerance', '.01')))
         if rule.get('require_components', True):mismatch |= target.is_not_null() & ~valid
         if rule.get('require_available', False):mismatch |= valid & target.is_null()
-        if wide.filter(mismatch).height:
-            raise ValueError('Analytical identity violated: '+rule['variable'])
+        broken = wide.filter(mismatch)
+        if broken.height:
+            broken = _without_last_resort(broken, name, terms, disclosed)
+        if broken.height:
+            raise ValueError('Analytical identity violated: '+name)
     return True

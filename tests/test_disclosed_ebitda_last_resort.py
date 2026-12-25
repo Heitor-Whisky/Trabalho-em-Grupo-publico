@@ -7,6 +7,7 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
+import polars as pl
 import pytest
 
 from marketdata.analytics.advanced_indicators import unavailable
@@ -234,3 +235,47 @@ def test_the_old_catalog_only_refuses_a_cell_it_would_write(tmp_path):
                available_date=obs['filing_date'], consolidated=engine.consolidated)
     with pytest.raises(ValueError, match='must not overwrite'):
         DisclosedValues(catalog).for_observation(engine, cells)
+
+
+def _contrato_inteiro(tmp_path, group, nome='integracao', sufixo='ttm'):
+    """O contrato da v17 pelo caminho da rodada (apply_contract_to_parquet), só com as receitas e as identidades de EBITDA."""
+    from marketdata.services.analytical_contract import apply_contract, apply_contract_to_parquet
+    full = json.loads((Path(__file__).parents[1] / f'versionado/audits/v17_20261030/dependency_contract_{nome}_v17.json').read_text('utf8'))
+    names = [f'ebitda_{sufixo}', f'ebitda_estimated_{sufixo}'] + (['ebitda', 'ebitda_margin'] if sufixo == 'ttm' else [])
+    contract = {'schema_version': 1, 'version': 't'} | {k: [r for r in full[k] if r['variable'] in names] for k in ('recipes', 'identities')}
+    assert {r['variable'] for r in contract['identities']} == set(names) - {'ebitda_margin'}
+    rows = [r | {'variable': r['variable'].replace('_ttm', '_' + sufixo)} for r in group.values()]
+    frame = pl.DataFrame(rows, infer_schema_length=None)
+    whole, _ = apply_contract(frame, contract)
+    apply_contract_to_parquet(frame, contract, tmp_path / 'saida.parquet')
+    out = pl.read_parquet(tmp_path / 'saida.parquet')
+    assert out.columns == whole.columns and not [c for c in out.columns if c.startswith('__')]
+    return dict(out.select('variable', 'value').iter_rows())
+
+
+@pytest.mark.parametrize('nome', ['integracao', 'reintegracao'])
+@pytest.mark.parametrize('sufixo', ['ttm', 'quarter'])
+def test_a_identidade_aceita_o_divulgado_com_a_parcela_vazia(tmp_path, nome, sufixo):
+    # 025089 em 31/12/2024: a D&A ficou vazia porque o juiz não escolheu; a estimada segue preenchida, e o estimado também leva o divulgado
+    out = _contrato_inteiro(tmp_path, _group(777.0, 777.0, None, 'divulgado', 'divulgado'), nome, sufixo)
+    assert out[f'ebitda_{sufixo}'] == out[f'ebitda_estimated_{sufixo}'] == 777.0
+
+
+def _identidades(ebitda, estimated, dda, source, estimated_source):
+    from marketdata.services.analytical_contract import validate_contract
+    identities = [{'variable': 'ebitda_ttm', 'components': ['ebit_ttm', 'dda_income_ttm']},
+                  {'variable': 'ebitda_estimated_ttm', 'components': ['ebit_ttm', 'dda_estimated_ttm']}]
+    return validate_contract(pl.DataFrame(list(_group(ebitda, estimated, dda, source, estimated_source).values()), infer_schema_length=None), {'identities': identities})
+
+
+def test_a_identidade_continua_obrigatoria_fora_do_ultimo_recurso():
+    assert _identidades(120.0, 130.0, 20.0, 'calculado', 'estimado')
+    assert _identidades(777.0, 777.0, None, 'divulgado', 'divulgado')
+    for caso in [(777.0, 777.0, 20.0, 'divulgado', 'divulgado'),    # as duas parcelas preenchidas: a conta vale mesmo com a marca
+                 (777.0, 130.0, None, 'calculado', 'estimado'),     # parcela vazia sem a marca
+                 (777.0, 130.0, None, None, 'estimado')]:
+        with pytest.raises(ValueError, match='identity violated: ebitda_ttm'): _identidades(*caso)
+    for caso in [(777.0, 778.0, None, 'divulgado', 'divulgado'),    # o estimado marcado tem de ser o divulgado da coluna calculada
+                 (120.0, 777.0, 20.0, 'calculado', 'divulgado'),    # e a calculada tem de ser ela mesma divulgada
+                 (777.0, 777.0, None, 'divulgado', 'estimado')]:
+        with pytest.raises(ValueError, match='identity violated: ebitda_estimated_ttm'): _identidades(*caso)
