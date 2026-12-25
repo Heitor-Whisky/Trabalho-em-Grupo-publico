@@ -70,6 +70,8 @@ A Log-In estava lida como coincidência, porque a conta é negativa e se chama d
 
 A soma das partes não prova nada quando a companhia dividiu o lucro errado, como fez a Mahle. Nesse caso ela fecha com o erro, e a busca não acusa.
 
+**Cobrasma, DFP 2025 (155957): as partes vêm do valor adicionado.** A conta 3.04.05 (Outras despesas operacionais) entrou positiva, 35.365, e a parte dos controladores (3.11.01) também está com o sinal trocado, 4.312.258. A soma das partes na DRE não serve, mas a DVA do mesmo documento repete o lucro e a divisão: −4.414.101 (7.08.04), com −4.312.258 dos controladores e −101.843 dos não controladores. Com a conta no sinal certo, o lucro passa de −4.343.371 para −4.414.101, igual ao da DVA. A demonstração individual confirma os −4.312.258. A regra (`valor_adicionado` em `casos.csv`) pede que a DVA some o lucro corrigido e que cada parte da DRE seja a da DVA, a menos do sinal; a parte trocada também é corrigida.
+
 ## O que o catálogo da v17 já corrigia
 
 - **Guararapes 06/2024 (140549) e Arteris 06/2022 (119804):** corrigidas desde a entrega, pelo anexo do mesmo documento. Nada muda.
@@ -82,6 +84,19 @@ Outras oito correções do catálogo também têm prova posterior à entrega. S�
 ## A demonstração que fica vazia
 
 **Ybyrá, ITR 09/2025 (153389).** A demonstração dos nove meses repete a do trimestre (prejuízo de R$ 32.340), e a do trimestre repete a do trimestre anterior. O fluxo de caixa do mesmo documento abre com R$ −290.538, o mesmo do ITR 06/2025. Nenhuma conta trocada explica a diferença, e não há prova de qual é o número certo de cada linha. As duas janelas ficam vazias, com causa (`contraditas.csv`, regras `DFC_CONTRADICTS_`), junto com a divisão entre os sócios, que está zerada: sem o total, o motor leria esse zero. É o que já se fez com a demonstração que a DVA desmente. Sem isso, a correção do primeiro trimestre abriria a conta de doze meses de 09/2025 com R$ −47.925, que é errado.
+
+**Cobrasma, ITR 06/2025 (151454), o comparativo dele no ITR 06/2026 (160871) e ITR 03/2026 (157567).** A despesa financeira entrou positiva (e, em 03/2026, as outras despesas também), e o prejuízo virou lucro. A DVA do mesmo documento traz o prejuízo, mas a troca do sinal não chega nele dentro da folga de R$ 5 mil:
+
+| Janela | Lucro publicado (R$ mil) | Com o sinal trocado | DVA (7.08.04) | Diferença |
+| --- | ---: | ---: | ---: | ---: |
+| 1º semestre de 2025 | 1.937.473 | −1.968.485 | −1.968.631 | 146 |
+| 1º trimestre de 2026 | 1.403.811 | −1.403.403 | −1.403.356 | 47 |
+
+O fluxo de caixa não traz o lucro, e a mutação do patrimônio só traz a parte dos controladores: não há segunda prova do valor exato. As contas trocadas, os totais que as somam e a divisão do lucro ficam vazios, com causa (`contraditas_pela_dva.csv`, regras `DVA_CONTRADICTS_`), como já estava no ITR 09/2026 da mesma companhia (cartão de 10/12/2026, "Vazio com causa"). As contas certas, como a receita e a despesa administrativa, ficam.
+
+A parte dos controladores da companhia também está errada nos trimestres de 03, 06 e 09/2025 e zerada em 06/2026. Ela não soma o total, e os controles já a deixam vazia: não precisa de regra.
+
+Em 25/12/2026 a busca foi refeita com a DVA como prova: diferença entre a DRE e a DVA igual ao dobro de uma conta, com a folga de R$ 5 mil, em todos os documentos dos dados abertos. Entre as candidatas com despesa positiva e diferença acima de 2%, a DFP 2025 da Cobrasma era a única de companhia da base, no consolidado, sem regra e sem motivo escrito.
 
 ## Como foi procurado, e o que foi recusado
 

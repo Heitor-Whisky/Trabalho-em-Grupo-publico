@@ -20,8 +20,9 @@ def gerador():
 
 
 def test_as_regras_gravadas_sao_as_que_saem_das_linhas(gerador):
-    gravadas = [r for r in json.loads(gerador.REGRAS.read_text("utf8"))["rules"] if r["rule_id"].startswith(gerador.PREFIXOS)]
-    assert gravadas == gerador.regras() + gerador.regras_de_vazio() and len({r["match"]["canonical_id"] for r in gravadas}) == len(gravadas) > 0
+    vazias = {c["documento"] for c in gerador.ler("contraditas_pela_dva.csv")}
+    gravadas = [r for r in json.loads(gerador.REGRAS.read_text("utf8"))["rules"] if gerador.e_daqui(r, vazias)]
+    assert gravadas == gerador.regras() + gerador.regras_de_vazio() + gerador.regras_de_vazio_pela_dva() and len({r["match"]["canonical_id"] for r in gravadas}) == len(gravadas) > 0
 
 
 def test_a_demonstracao_corrigida_fecha_em_todas_as_somas(gerador):
@@ -81,3 +82,30 @@ def test_a_demonstracao_desmentida_so_fica_vazia_se_o_fluxo_de_caixa_a_desmente(
     monkeypatch.setattr(gerador, "ler", lambda nome: certas if nome == "linhas.csv" else ler(nome))
     with pytest.raises(SystemExit, match="confirma o lucro"):
         gerador.regras_de_vazio()
+
+
+def test_a_soma_das_partes_pelo_valor_adicionado_corrige_tambem_a_parte_trocada(gerador):
+    linhas = gerador.ler("linhas.csv")
+    caso = next(c for c in gerador.ler("casos.csv") if c["prova_contas"] == "valor_adicionado")
+    dre = [r for r in gerador.janela(linhas, caso["documento"], caso["consolidado"], caso["inicio"], caso["fim"]) if r["statement_type"] == "DRE"]
+    tudo = gerador.corrigida(dre, caso["conta"])[1]
+    assert tudo["3.11"] == Decimal("-4414101000")
+    assert gerador.provar_pelo_valor_adicionado(caso, linhas, tudo)[1:] == ("2026-03-31", {"3.11.01": Decimal("-4312258000")})
+    with pytest.raises(SystemExit, match="a DVA traz lucro"):
+        gerador.provar_pelo_valor_adicionado(caso, linhas, tudo | {"3.11": Decimal("-4343371000")})
+    with pytest.raises(SystemExit, match="não são as da DVA"):
+        gerador.provar_pelo_valor_adicionado(caso, [r | {"analytic_value": "1000000"} if r["account_code"] == "3.11.02" else r for r in linhas], tudo)
+    with pytest.raises(SystemExit, match="faltam as linhas"):
+        gerador.provar_pelo_valor_adicionado(caso, [r for r in linhas if r["account_code"] != "7.08.04.03"], tudo)
+
+
+def test_a_dva_desmente_so_o_que_a_conta_trocada_alcanca(gerador, monkeypatch):
+    regras, ler = gerador.regras_de_vazio_pela_dva(), gerador.ler
+    contas = {d: {r["match"]["account_code"] for r in regras if r["match"]["document_id"] == d} for d in ("151454", "160871", "157567")}
+    lucro = {"3.06", "3.06.02", "3.07", "3.09", "3.11", "3.11.01", "3.11.02"}
+    assert contas == {"151454": lucro, "160871": lucro, "157567": lucro | {"3.04", "3.04.05", "3.05"}} and {r["action"] for r in regras} == {"restrict"}
+    for valor, texto in (("1937473000", "a DVA confirma"), ("-1968485000", "a correção tem prova")):
+        trocadas = [r | {"analytic_value": valor} if r["document_id"] == "151454" and r["account_code"] == "7.08.04" else r for r in ler("linhas.csv")]
+        monkeypatch.setattr(gerador, "ler", lambda nome, trocadas=trocadas: trocadas if nome == "linhas.csv" else ler(nome))
+        with pytest.raises(SystemExit, match=texto):
+            gerador.regras_de_vazio_pela_dva()
