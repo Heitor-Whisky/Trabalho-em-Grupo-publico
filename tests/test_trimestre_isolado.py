@@ -53,9 +53,11 @@ def test_o_trimestre_e_a_diferenca_dos_acumulados_depois_dos_controles(gerador, 
     assert len(casos) > 25
 
 
-def test_a_valid_recebe_o_trimestre_que_o_ano_seguinte_repete(gerador):
-    valid = {r["match"]["account_code"]: r for r in gerador.regras() if r["match"]["document_id"] == "121442"}
-    assert valid["3.11"]["corrected_value"] == "21403000" and valid["3.11"]["evidence_available_date"] == "2022-11-08"
+@pytest.mark.parametrize(("inicio", "certo"), [("2022-07-01", "21403000"), ("2021-07-01", "52820000")])
+def test_a_valid_recebe_o_trimestre_certo_nas_duas_colunas(gerador, inicio, certo):
+    """A operação descontinuada ficou de fora do trimestre e do comparativo dele; a soma dos sócios traz o lucro certo nos dois."""
+    valid = {r["match"]["account_code"]: r for r in gerador.regras() if (r["match"]["document_id"], r["match"]["start_date"]) == ("121442", inicio)}
+    assert valid["3.11"]["corrected_value"] == certo and valid["3.11"]["evidence_available_date"] == "2022-11-08"
     assert {c for c, r in valid.items() if r["action"] == "restrict"} == {"3.07", "3.08", "3.09", "3.10"}
 
 

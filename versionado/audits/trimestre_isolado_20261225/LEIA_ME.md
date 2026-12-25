@@ -20,11 +20,12 @@ A correção vale desde a entrega do próprio documento, quando a segunda prova 
 
 ## O que entra
 
-São 101 trimestres, em 99 documentos de 61 companhias, e 492 regras `ISOLATED_QUARTER_`. Em 94 o lucro é corrigido. Em sete ele fica vazio. Em cinco só a parte dos controladores tem prova: Springer 2T15 (50045 e 59335), Aliperti 2T16 (58645 e 67937) e Sultepa 3T10 (12671). Na Boa Safra, 3T22 (132165), o publicado é 101.421, a diferença dá 81.265 e o ITR do próprio período traz 87.721: nenhum quadro repete o publicado, e nada mais confirma os outros dois. Com ele, os doze meses reapresentados de 03/2023 dariam 188.872, contra 168.716 pela diferença. Na Nordon, 3T25 (162698), o publicado é −86, o acumulado certo (−10.201) menos o semestre reapresentado em 08/2026 (−8.050) dá −2.151, e nada mais confirma. Exemplos, em R$ mil:
+São 102 trimestres, em 99 documentos de 61 companhias, e 497 regras `ISOLATED_QUARTER_`. Em 95 o lucro é corrigido. Em sete ele fica vazio. Em cinco só a parte dos controladores tem prova: Springer 2T15 (50045 e 59335), Aliperti 2T16 (58645 e 67937) e Sultepa 3T10 (12671). Na Boa Safra, 3T22 (132165), o publicado é 101.421, a diferença dá 81.265 e o ITR do próprio período traz 87.721: nenhum quadro repete o publicado, e nada mais confirma os outros dois. Com ele, os doze meses reapresentados de 03/2023 dariam 188.872, contra 168.716 pela diferença. Na Nordon, 3T25 (162698), o publicado é −86, o acumulado certo (−10.201) menos o semestre reapresentado em 08/2026 (−8.050) dá −2.151, e nada mais confirma. Exemplos, em R$ mil:
 
 | Companhia, trimestre e documento | Publicado | Certo | O que confirma |
 | --- | ---: | ---: | --- |
 | Valid, 3T22 (121442) | 38.717 | 21.403 | soma dos sócios e o comparativo do 131855 |
+| Valid, 3T21, no comparativo do mesmo documento | 55.614 | 52.820 | soma dos sócios |
 | BR Malls, 3T23 (132432) | 76.130 | 36.963 | soma dos sócios e o comparativo do 143280 |
 | BRF, 3T24 (152872) | 1.502.128 | 1.136.541 | soma dos sócios e o ITR 09/2024 |
 | IGB, 3T21 (113393 e 123568) | −16.162 | −17.488 | a individual |
@@ -44,12 +45,12 @@ A primeira só olhava documentos com o acumulado corrigido. O motor mostrou um c
 | Leitura | Trimestres |
 | --- | ---: |
 | A coluna inteira é os nove meses menos o segundo trimestre, e não menos o semestre: vai para [colunas de outro período](../colunas_de_outro_periodo_20261224/LEIA_ME.md) | 13 |
-| O lucro tem a segunda prova: entra aqui | 53 |
+| O lucro tem a segunda prova: entra aqui | 54 |
 | Só a parte dos controladores tem prova: entra aqui | 5 |
 | A individual repete o erro, mas outro documento prova o trimestre: entra aqui | 10 |
 | A individual repete o publicado: o acumulado anterior é que mudou, ou a individual não ajuda | 214 |
 | Trimestre todo em branco: é da correção da divisão do lucro | 61 |
-| Nada mais confirma nenhum dos dois | 64 |
+| Nada mais confirma nenhum dos dois | 63 |
 
 Os três últimos grupos ficam como publicados e estão em `lidos_e_mantidos.csv`. Os trimestres que já tinham regra não entram na conta.
 
