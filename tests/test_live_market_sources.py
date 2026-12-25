@@ -52,8 +52,9 @@ def test_a_vintage_of_january_brings_the_year_the_old_folder_has_in_part(tmp_pat
     def parse(archive, target):
         year = archive.stem[-4:]
         target.parent.mkdir(parents=True, exist_ok=True)
-        pl.DataFrame({"date": [f"{year}-01-04"]}).write_parquet(target)
-        return {"source_sha256": "a", "target_sha256": "b", "rows": 1, "first": f"{year}-01-04", "last": f"{year}-01-04", "other_market_lines_of_wrong_length": []}
+        last = "2026-12-30" if year == "2026" else f"{year}-01-04"
+        pl.DataFrame({"date": [last]}).write_parquet(target)
+        return {"source_sha256": "a", "target_sha256": "b", "rows": 1, "first": f"{year}-01-04", "last": last, "other_market_lines_of_wrong_length": []}
 
     monkeypatch.setattr(ms.market, "parse_cotahist_vista", parse)
     (tmp_path / ms.OLD_VISTA).mkdir(parents=True)
@@ -111,7 +112,8 @@ def test_renew_yahoo_repeats_the_formation_request_up_to_a_closed_session(tmp_pa
     with pytest.raises(ValueError, match="encerrado"):
         ms.renew_yahoo(tmp_path, date(2026, 11, 26), date(2026, 11, 26), config=config, source=FakeYahoo(research))
     fake = FakeYahoo(research)
-    out = ms.renew_yahoo(tmp_path, date(2026, 11, 26), date(2026, 11, 25), config=config, source=fake)
+    out = ms.renew_yahoo(tmp_path, date(2026, 11, 26), date(2026, 11, 25), config=config, source=fake, accept_missing=True)
+    assert out["pedidos_que_falharam"] == ["^BVSP"]
     assert fake.request.identifiers == ["ABCD3.SA", "^BVSP"] and fake.request.bindings == {"ABCD3.SA": {"isin": "BR1"}}
     assert str(fake.request.start) == "2010-01-01" and str(fake.request.end) == "2026-11-25"
     folder = tmp_path / "data/research/precos_yahoo_20261126"
