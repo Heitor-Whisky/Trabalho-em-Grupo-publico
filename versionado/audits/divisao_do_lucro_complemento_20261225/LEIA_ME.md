@@ -38,7 +38,7 @@ Em todos os critérios, os controladores recebem o lucro individual, e os minori
 
 Schlosser (003549), Cobrasma (004448), IGB (006815), CCX (020184), CEG (016616) e outras deixaram em branco a coluna do trimestre isolado, e a CVM guarda zero em todas as contas da DRE. O acumulado do mesmo documento mostra que houve resultado. Na v17, o zero entrava nos doze meses: na CCX, em 06/2016, o EBIT saía −16.607, e pelos acumulados é −300.673 (R$ mil).
 
-`gerar_trimestres_em_branco.py` marca essas contas como não informadas (`mark_not_reported_window`, regras `BLANK_QUARTER_`), no consolidado e no individual. O motor passa a tirar o trimestre da diferença dos acumulados, como faz com qualquer trimestre que a companhia não publica. A regra exige a DRE inteira em zero, o acumulado do lucro diferente de zero e uma mudança dele acima de R$ 4 mil contra o acumulado anterior. @@BRANCO@@
+`gerar_trimestres_em_branco.py` marca essas contas como não informadas (`mark_not_reported_window`, regras `BLANK_QUARTER_`), no consolidado e no individual. O motor passa a tirar o trimestre da diferença dos acumulados, como faz com qualquer trimestre que a companhia não publica. A regra exige a DRE inteira em zero, o acumulado do lucro diferente de zero e uma mudança dele acima de R$ 4 mil contra o acumulado anterior. São 2.914 regras, uma por conta, em 107 trimestres (40 documentos, 13 companhias). Em dois deles o acumulado anterior veio num documento posterior, e a regra vale desde essa entrega.
 
 ## O que fica de fora
 
@@ -51,9 +51,10 @@ Schlosser (003549), Cobrasma (004448), IGB (006815), CCX (020184), CEG (016616) 
 
 ```
 python versionado/audits/divisao_do_lucro_complemento_20261225/gerar_regras.py
+python versionado/audits/divisao_do_lucro_complemento_20261225/gerar_trimestres_em_branco.py
 ```
 
-Sem `--gravar`, só confere que as regras do arquivo são as que saem das janelas. `tests/test_divisao_do_lucro_complemento.py` faz o mesmo e testa cada critério.
+Sem `--gravar`, só conferem que as regras do arquivo são as que saem das listas. `tests/test_divisao_do_lucro_complemento.py` faz o mesmo e testa cada critério.
 
-- **Controles do motor** (`AccountingControls`), com e sem as 696 regras, nas linhas do lucro, da DMPL e dos minoritários dos 278 documentos: todas as regras são aceitas, nenhuma linha tem duas, e 341 linhas que o controle da soma deixava vazias voltam com o valor publicado, porque a soma fecha. Nenhuma outra célula muda.
-- **Contra outros documentos.** Onde outro documento da companhia publica a mesma janela com o mesmo total e outra divisão, ao menos um traz o valor da regra em todos os casos (64 janelas).
+- **Controles do motor** (`AccountingControls`), com e sem as 3.503 regras, nas linhas do lucro, da DMPL e dos minoritários desses documentos, e na DRE inteira dos trimestres em branco: todas as regras são aceitas, nenhuma linha tem duas, e 382 linhas que o controle da soma deixava vazias voltam com o valor publicado, porque a soma fecha. Nenhuma outra célula muda.
+- **Contra outros documentos.** Onde outro documento da companhia publica a mesma janela com o mesmo total e outra divisão, ao menos um traz o valor da regra em todos os casos (70 janelas).

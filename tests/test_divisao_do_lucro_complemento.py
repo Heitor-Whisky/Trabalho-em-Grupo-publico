@@ -111,9 +111,11 @@ def test_o_trimestre_em_branco_sai_da_dre_inteira_e_as_regras_gravadas_sao_as_da
     vezes = Counter(r["match"].get("canonical_id") for r in todas)
     assert {vezes[r["match"]["canonical_id"]] for r in gravadas} == {1}
     contas = defaultdict(set)
-    for r in gravadas:
+    for r in todas:
         contas[tuple(r["match"][k] for k in ("document_id", "consolidated", "end_date"))].add(r["match"]["account_code"])
-    assert all({"3.01", "3.05", "3.11"} <= c for c in contas.values())
+    janelas = {tuple(r["match"][k] for k in ("document_id", "consolidated", "end_date")) for r in gravadas}
+    # em dois trimestres da 011207, o catálogo da v17 já tem a regra do lucro
+    assert len(janelas) == 107 and sum({"3.01", "3.05", "3.11"} <= contas[j] for j in janelas) >= 105
 
 
 @pytest.mark.parametrize("muda, certo", [({}, True), ({"valor": "5"}, False), ({"maior_valor_da_dre": "7000"}, False), ({"acumulado": "100000"}, False), ({"acumulado": "0"}, False)])
