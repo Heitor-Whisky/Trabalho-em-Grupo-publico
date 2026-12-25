@@ -233867,16 +233867,15 @@
     "exercise_order": "ÚLTIMO",
     "canonical_id": "957246d92dc3cd6bfee092858c5d49482feb1c00de2265258cf2cc9f2c945817"
    },
-   "action": "correct",
-   "corrected_value": "-6614000.00",
+   "action": "restrict",
    "review_status": "approved",
    "reason": "column_filed_with_another_period",
    "category": "documentary_statement_review",
    "expected_normalized_value": "-2281000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60601",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE, 2016-01-01 a 2016-09-30: A coluna traz os números de outro período. Os números certos vêm de 2016-01-01 a 2016-09-30 do documento 69922, de 2017-11-14. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2017-11-14",
+   "source_location": "DRE, 2016-01-01 a 2016-09-30: A coluna traz os números de outro período. O próprio documento já desmente a conta, e o número certo só vem depois (2016-01-01 a 2016-09-30 do documento 69922, de 2017-11-14). Ela fica vazia desde a entrega. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2016-11-10",
    "review_date": "2026-12-24"
   },
   {
@@ -233896,16 +233895,15 @@
     "exercise_order": "ÚLTIMO",
     "canonical_id": "c6d60328e7420f7ba5108a0ef706fe0dbc41b3798767cfbb35e5051ddb29bde6"
    },
-   "action": "correct",
-   "corrected_value": "-6614000.00",
+   "action": "restrict",
    "review_status": "approved",
    "reason": "column_filed_with_another_period",
    "category": "documentary_statement_review",
    "expected_normalized_value": "-2281000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60601",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE, 2016-01-01 a 2016-09-30: A coluna traz os números de outro período. Os números certos vêm de 2016-01-01 a 2016-09-30 do documento 69922, de 2017-11-14. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2017-11-14",
+   "source_location": "DRE, 2016-01-01 a 2016-09-30: A coluna traz os números de outro período. O próprio documento já desmente a conta, e o número certo só vem depois (2016-01-01 a 2016-09-30 do documento 69922, de 2017-11-14). Ela fica vazia desde a entrega. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2016-11-10",
    "review_date": "2026-12-24"
   },
   {
@@ -233962,8 +233960,8 @@
    "expected_normalized_value": "552151000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -233991,8 +233989,8 @@
    "expected_normalized_value": "-277630000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234020,8 +234018,8 @@
    "expected_normalized_value": "-122112000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234049,8 +234047,8 @@
    "expected_normalized_value": "-155518000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234078,8 +234076,8 @@
    "expected_normalized_value": "274521000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234107,8 +234105,8 @@
    "expected_normalized_value": "-37007000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234136,37 +234134,8 @@
    "expected_normalized_value": "-33250000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "WRONG_PERIOD_110699_c0aeea4b5e7b2c990e",
-   "match": {
-    "company_id": "BR_CVM_026620",
-    "document_id": "110699",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.04.04",
-    "consolidated": true,
-    "start_date": "2021-01-01",
-    "end_date": "2021-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "c0aeea4b5e7b2c990ef2023c872ba832bd93c5bc7e88c6094c32738465e6411d"
-   },
-   "action": "correct",
-   "corrected_value": "177204000.00",
-   "review_status": "approved",
-   "reason": "column_filed_with_another_period",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "0.00",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
-   "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234187,15 +234156,15 @@
     "canonical_id": "725e60e4e80197cb1cd414fb59fdd16bf453529494daf63edb6fadc190d4f4d3"
    },
    "action": "correct",
-   "corrected_value": "0.00",
+   "corrected_value": "177204000.00",
    "review_status": "approved",
    "reason": "column_filed_with_another_period",
    "category": "documentary_statement_review",
    "expected_normalized_value": "-3757000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234223,8 +234192,8 @@
    "expected_normalized_value": "237514000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234252,8 +234221,8 @@
    "expected_normalized_value": "-151003000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234274,15 +234243,15 @@
     "canonical_id": "e2b77211849fd43870bab215074d5ce37ad7e87323862ffa9c9c44d70f9c739c"
    },
    "action": "correct",
-   "corrected_value": "8078000.00",
+   "corrected_value": "8288000.00",
    "review_status": "approved",
    "reason": "column_filed_with_another_period",
    "category": "documentary_statement_review",
    "expected_normalized_value": "13753000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234303,15 +234272,15 @@
     "canonical_id": "3a58b5fec0412d5738207c2c7516bbc6441c84f4d0fcd3e2fc02d1618ebde8aa"
    },
    "action": "correct",
-   "corrected_value": "-218011000.00",
+   "corrected_value": "-218221000.00",
    "review_status": "approved",
    "reason": "column_filed_with_another_period",
    "category": "documentary_statement_review",
    "expected_normalized_value": "-164756000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234339,8 +234308,8 @@
    "expected_normalized_value": "86511000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234368,8 +234337,8 @@
    "expected_normalized_value": "-46947000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234397,8 +234366,8 @@
    "expected_normalized_value": "-40695000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234426,8 +234395,8 @@
    "expected_normalized_value": "-6252000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234455,8 +234424,8 @@
    "expected_normalized_value": "39564000.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
+   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-06-30 do documento 110702, de 2021-12-10 menos 2021-04-01 a 2021-06-30 do documento 110702, de 2021-12-10. Regra colunas_de_outro_periodo_20261224",
+   "evidence_available_date": "2021-12-10",
    "review_date": "2026-12-24"
   },
   {
@@ -234544,64 +234513,6 @@
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
    "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. O lucro certo é o que a mutação do patrimônio do mesmo documento traz. Regra colunas_de_outro_periodo_20261224",
    "evidence_available_date": "2021-12-10",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "WRONG_PERIOD_110699_0e79be6c27f2060a32",
-   "match": {
-    "company_id": "BR_CVM_026620",
-    "document_id": "110699",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.99",
-    "consolidated": true,
-    "start_date": "2021-01-01",
-    "end_date": "2021-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "0e79be6c27f2060a32ab0b60bc34f4672cef1280b953032a6fd78c81a1cb7b6a"
-   },
-   "action": "correct",
-   "corrected_value": "50.92",
-   "review_status": "approved",
-   "reason": "column_filed_with_another_period",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "0.00",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
-   "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "WRONG_PERIOD_110699_1924e380d83a9b0c80",
-   "match": {
-    "company_id": "BR_CVM_026620",
-    "document_id": "110699",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.99.01",
-    "consolidated": true,
-    "start_date": "2021-01-01",
-    "end_date": "2021-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "1924e380d83a9b0c80912cd0379b3e48e0f5d93e745cf5a39f91ccf64d9fa08e"
-   },
-   "action": "correct",
-   "corrected_value": "50.92",
-   "review_status": "approved",
-   "reason": "column_filed_with_another_period",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "0.00",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=110699",
-   "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
-   "source_location": "DRE, 2021-01-01 a 2021-03-31: A coluna traz os números de outro período. Os números certos vêm de 2021-01-01 a 2021-03-31 do documento 120735, de 2022-09-23. Regra colunas_de_outro_periodo_20261224",
-   "evidence_available_date": "2022-09-23",
    "review_date": "2026-12-24"
   },
   {

@@ -79,3 +79,12 @@ def test_a_divisao_entre_os_socios_soma_o_lucro(gerador, tratadas):
     completas = {k: v for k, v in colunas.items() if len(v) == 3 and (v["3.11.01"] or v["3.11.02"])}
     fora = {k[0] for k, v in completas.items() if abs(v["3.11.01"] + v["3.11.02"] - v["3.11"]) > 5000}
     assert len(completas) > 10 and fora <= {"160188"}  # o ITR da própria Vivara traz R$ 1 milhão de diferença no trimestre
+
+
+def test_a_conta_que_o_documento_desmente_nao_volta_a_mostrar_o_publicado(gerador):
+    entregue = {r["document_id"]: r["filing_date"] for r in gerador.ler("linhas.csv")}
+    provadas = {(c["documento"], c["inicio"], c["fim"]) for c in gerador.ler("colunas.csv") if c["lucro_provado"]}
+    contas = [r for r in gerador.regras() if (r["match"]["document_id"], r["match"]["start_date"], r["match"]["end_date"]) in provadas
+              and r["match"]["account_code"] in ("3.07", "3.08", "3.09", "3.10", "3.11", "3.11.01", "3.11.02")]
+    assert {r["match"]["document_id"] for r in contas} >= {"60601", "110699", "160188"}
+    assert all(r["evidence_available_date"] == entregue[r["match"]["document_id"]] for r in contas)

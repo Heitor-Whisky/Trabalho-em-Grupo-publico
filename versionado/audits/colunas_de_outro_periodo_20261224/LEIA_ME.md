@@ -37,6 +37,8 @@ O comando sai com erro quando uma coluna desmentida ainda não foi lida.
 
 A soma e a diferença só dizem o que as colunas publicadas dizem. No segundo trimestre de 2010 do Café Solúvel, o lucro é o semestre menos o primeiro trimestre das demonstrações do resultado. O valor adicionado e a mutação do patrimônio trazem outros números, mas não concordam entre si, e por isso não provam nenhum outro lucro. A divisão entre os sócios fica vazia sempre que uma das parcelas não a traz.
 
+A correção vale desde que a última parcela estava entregue. Se o próprio documento já desmente o lucro e a prova das outras contas só vem depois (Tecblu, nove meses de 2016), as contas entre o EBIT e o lucro ficam vazias desde a entrega. Uma linha só aceita uma regra, e esperar a prova deixaria o número errado à vista até lá.
+
 Entram ainda as colunas que a revisão do PR 221 nomeou: Correa Ribeiro 09/2015 é a soma do semestre com o terceiro trimestre; na Sergen 09/2012 nenhum documento prova o resto da coluna, e só o lucro fica. Em Docas de Imbituba 03/2010 e no semestre de 2012 da Sergen o lucro também fica vazio: os outros quadros trazem o de outro período.
 
-`python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py --gravar` escreve as regras `WRONG_PERIOD_`: 1.028 em 36 documentos. As linhas que `erros_de_conta_20261224` já trata em Docas e na Sergen ficam com a regra de lá.
+`python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py --gravar` escreve as regras `WRONG_PERIOD_`: 1.025 em 36 documentos. As linhas que `erros_de_conta_20261224` já trata em Docas e na Sergen ficam com a regra de lá.
