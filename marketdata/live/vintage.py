@@ -80,6 +80,8 @@ def release_catalog(root: Path, dates: Optional[list] = None) -> dict:
     ids = [r["rule_id"] for r in catalog["rules"]] + [r["rule_id"] for r in added]
     if len(ids) != len(set(ids)):
         raise ValueError(f"{LIVE_RULES}: regra com o id de outra regra")
+    if unread := [r["rule_id"] for r in added if r.get("review_status") != "approved"]:
+        raise ValueError(f"{LIVE_RULES}: {len(unread)} regras sem aprovação, como {unread[0]}")
     return catalog | {"rules": catalog["rules"] + added}
 
 

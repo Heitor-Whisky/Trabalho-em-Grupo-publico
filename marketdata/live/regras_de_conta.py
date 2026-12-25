@@ -6,19 +6,22 @@ marketdata/live/regras_comparativo.py (as linhas liberadas da v17 mais as de cad
 Nada aqui escreve em regras_curadas.json. A pasta de saída traz, para ler antes:
 - ``regras_propostas.json``: as regras com a prova completa, no formato do catálogo, só para linhas que ainda não têm regra;
 - ``a_ler.csv``: as janelas em que a conta não fecha, mas a máquina não separa o erro da coincidência ou da reapresentação, com o motivo;
+- ``ja_lidas.csv``: janelas acusadas que alguém já leu e deixou como publicadas (``LIDAS``), com o motivo. Se um documento posterior à leitura traz a mesma janela, ela volta para ``a_ler.csv``;
 - ``colunas_a_ler.csv``: colunas da DRE com os números de outro período (marketdata/live/coluna_de_outro_periodo.py, que só acusa);
 - ``notas_vencidas.csv``: contas que só somam à dívida ou ao caixa com a nota lida, em balanço posterior à última leitura (marketdata/live/notas_vencidas.py);
 - ``resumo.json``.
 
+As regras saem com ``review_status`` igual a ``proposed``: a leitura do catálogo (``vintage.release_catalog``) recusa uma curada que não esteja ``approved``, e quem lê é que troca.
 PR de regra: o que sai daqui entra em regras_curadas.json só depois de lido e com revisão independente (decisão de 12/12/2026).
 """
 import csv
 import json
 import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
+from typing import Optional
 
 import polars as pl
 
@@ -30,6 +33,10 @@ COLUMNS = [*SELECTORS, "canonical_id", "filing_date", "account_name", "analytic_
 STATEMENTS = ["DRE", "DVA", "DFC_MI", "DFC_MD", "DMPL", "BPP", "BPA"]
 BUCKETS = 64
 TYPES = {reason: tipo for tipo, (_, reason, *_) in erros_de_conta.TIPOS.items()}  # a regra já catalogada vale como o achado do mesmo tipo
+PROPOSED = "proposed"
+LIDAS = (("versionado/audits/erros_de_conta_20261224/lidos_e_mantidos.csv", ("lucro", "trimestre_isolado"), "motivo", "2026-12-24"),
+         ("versionado/audits/erros_de_conta_20261224/casos_lucro.csv", ("lucro", "trimestre_isolado"), "motivo_fora", "2026-12-24"),
+         ("versionado/audits/trimestre_isolado_20261225/lidos_e_mantidos.csv", ("trimestre_isolado",), "motivo", "2026-12-25"))  # (lista, tipos que ela decidiu, coluna do motivo, dia da leitura)
 REPORT = ("tipo", "company_id", "document_id", "filing_version", "consolidado", "inicio", "fim", "ordem", "entregue", "contas", "leitura", "texto")
 
 
@@ -65,11 +72,24 @@ def exact(value) -> str:
     return format(d.quantize(Decimal(1)) if d == d.to_integral_value() else d, "f")
 
 
+def already_read(root: Path) -> dict:
+    """{(documento, início, fim): (tipos, motivo, dia)} das janelas lidas e mantidas (``LIDAS``). A lista dos trimestres não traz o fim."""
+    out = {}
+    for path, types, column, day in LIDAS:
+        with open(Path(root) / path, encoding="utf8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r[column]:
+                    start = date.fromisoformat(r["inicio"])
+                    end = r.get("fim") or (date(start.year + (start.month + 2) // 12, (start.month + 2) % 12 + 1, 1) - timedelta(1)).isoformat()
+                    out[r["documento"], r["inicio"], end] = (types, r[column], day)
+    return out
+
+
 def rules(found: list, review_date: str) -> list:
     """As regras dos achados com a prova completa, no formato de marketdata/services/accounting_controls.py."""
     out = []
     for a in found:
-        if a.leitura:
+        if a.leitura or a.mantida:
             continue
         prefix, reason, category, folder = erros_de_conta.TIPOS[a.tipo]
         for r, value in a.mudancas:
@@ -77,25 +97,26 @@ def rules(found: list, review_date: str) -> list:
             why, kind = erros_de_conta.VAZIAS.get(a.tipo, (reason, category)) if value is None and not a.marca else (reason, category)
             scope = "consolidado" if r["consolidated"] else "individual"
             out.append({"rule_id": f"{prefix}{r['document_id']}_{r['canonical_id'][:18]}", "match": {k: r[k] for k in SELECTORS} | {"canonical_id": r["canonical_id"]}, **action,
-                        "review_status": "approved", "reason": why, "category": kind, "expected_normalized_value": exact(r["analytic_value"]), "source_url": RAD.format(r["document_id"]),
+                        "review_status": PROPOSED, "reason": why, "category": kind, "expected_normalized_value": exact(r["analytic_value"]), "source_url": RAD.format(r["document_id"]),
                         "source_sha256": r["source_sha256"], "source_location": f"{r['statement_type']} {scope}, {a.janela.inicio} a {a.janela.fim}: {a.texto}. Critério {folder}, busca {VERSION}",
                         "evidence_available_date": a.desde, "review_date": review_date})
     return out
 
 
 def report(company: str, found: list) -> list:
-    """Uma linha por janela que pede leitura."""
+    """Uma linha por janela que pede leitura, ou que já foi lida e mantida."""
     return [dict(zip(REPORT, (a.tipo, company, a.janela.documento, a.janela.versao, a.mudancas[0][0]["consolidated"], a.janela.inicio, a.janela.fim, a.janela.ordem, a.janela.entregue,
-                              " ".join(f"{r['account_code']}={'vazia' if v is None else exact(round(v, 2))}" for r, v in a.mudancas), a.leitura, a.texto))) for a in found if a.leitura]
+                              " ".join(f"{r['account_code']}={'vazia' if v is None else exact(round(v, 2))}" for r, v in a.mudancas), a.leitura or a.mantida, a.texto))) for a in found if a.leitura or a.mantida]
 
 
-def search(rows: pl.DataFrame, catalog: dict, review_date: str) -> dict:
-    """Os critérios sobre as linhas de algumas companhias. ``rows``: todas as versões de todos os documentos delas (``COLUMNS``)."""
-    result = {"regras": [], "a_ler": [], "colunas": coluna_de_outro_periodo.suspects(rows)}
+def search(rows: pl.DataFrame, catalog: dict, review_date: str, read: Optional[dict] = None) -> dict:
+    """Os critérios sobre as linhas de algumas companhias. ``rows``: todas as versões de todos os documentos delas (``COLUMNS``); ``read``: ``already_read``."""
+    result = {"regras": [], "a_ler": [], "ja_lidas": [], "colunas": coluna_de_outro_periodo.suspects(rows)}
     for (company,), part in rows.filter(account_rows() & pl.col("analytic_value").is_not_null()).partition_by("company_id", as_dict=True, maintain_order=True).items():
-        found = erros_de_conta.procurar(erros_de_conta.Companhia(prepared(part, catalog)))
+        found = erros_de_conta.procurar(erros_de_conta.Companhia(prepared(part, catalog), read))
         result["regras"] += rules(found, review_date)
-        result["a_ler"] += report(company, found)
+        result["a_ler"] += report(company, [a for a in found if not a.mantida])
+        result["ja_lidas"] += report(company, [a for a in found if a.mantida])
     return result
 
 
@@ -105,13 +126,13 @@ def _bucket(paths: list, bucket: int, buckets: int):
     return pl.concat(parts, how="vertical_relaxed").unique("canonical_id", keep="first", maintain_order=True) if parts else None
 
 
-def _search_bucket(released: list, fresh: list, bucket: int, buckets: int, catalog: dict, review_date: str):
+def _search_bucket(released: list, fresh: list, bucket: int, buckets: int, catalog: dict, review_date: str, read: dict):
     # a mesma linha nas duas fontes fica a da v17 (regras_comparativo.py conta as divergentes)
     rows = _bucket([*released, *fresh], bucket, buckets)
     if rows is None:
         return None
     ids = set(rows["canonical_id"].to_list())
-    return search(rows, {k: v for k, v in catalog.items() if k in ids}, review_date) | {"lidas": rows.height}
+    return search(rows, {k: v for k, v in catalog.items() if k in ids}, review_date, read) | {"lidas": rows.height}
 
 
 def _write_csv(path: Path, header, rows: list):
@@ -129,15 +150,15 @@ def generate(root: Path, released: list, fresh: list, out: Path, buckets: int = 
         if missing := sorted(set(COLUMNS) - set(pl.scan_parquet(path).collect_schema().names())):
             raise SystemExit(f"{path}: faltam {missing}")
     catalog = {r["match"]["canonical_id"]: r for r in vintage.release_catalog(root)["rules"] if r["match"].get("canonical_id")}
-    review_date = review_date or date.today().isoformat()
-    tasks = [(released, fresh, b, buckets, catalog, review_date) for b in range(buckets)]
+    review_date, read = review_date or date.today().isoformat(), already_read(root)
+    tasks = [(released, fresh, b, buckets, catalog, review_date, read) for b in range(buckets)]
     if separate:  # troca de processo, para devolver a memória do polars
         with ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn"), max_tasks_per_child=regras_comparativo.BUCKETS_PER_PROCESS) as pool:
             parts = [p for p in pool.map(_search_bucket, *zip(*tasks)) if p]
     else:
         parts = [p for t in tasks if (p := _search_bucket(*t))]
     proposed = sorted((r for p in parts for r in p["regras"]), key=lambda r: (r["match"]["company_id"], r["match"]["document_id"], r["rule_id"]))
-    to_read = sorted((r for p in parts for r in p["a_ler"]), key=lambda r: tuple(str(r[c]) for c in REPORT[:8]))
+    to_read, kept = (sorted((r for p in parts for r in p[name]), key=lambda r: tuple(str(r[c]) for c in REPORT[:8])) for name in ("a_ler", "ja_lidas"))
     columns = pl.concat([p["colunas"] for p in parts]) if parts else pl.DataFrame(schema=coluna_de_outro_periodo.OUTPUT)
     columns = _without_rule(columns, catalog, released + fresh)
     notes = notas_vencidas.expired(fresh, notas_vencidas.load(root), notas_vencidas.readings(root))
@@ -145,6 +166,7 @@ def generate(root: Path, released: list, fresh: list, out: Path, buckets: int = 
         raise ValueError("duas regras propostas para a mesma linha")
     (out / "regras_propostas.json").write_text(json.dumps({"version": VERSION, "rules": proposed}, ensure_ascii=False, indent=1), encoding="utf8")
     _write_csv(out / "a_ler.csv", REPORT, to_read)
+    _write_csv(out / "ja_lidas.csv", REPORT, kept)
     columns.write_csv(out / "colunas_a_ler.csv")
     notes.write_csv(out / "notas_vencidas.csv")
     by_type = {}
@@ -153,7 +175,7 @@ def generate(root: Path, released: list, fresh: list, out: Path, buckets: int = 
         mine, reading = [r for r in proposed if r["reason"] in reasons], [r for r in to_read if r["tipo"] == tipo]
         by_type[tipo] = {"regras": len(mine), "documentos": len({r["match"]["document_id"] for r in mine}), "companhias": len({r["match"]["company_id"] for r in mine}), "janelas_a_ler": len(reading)}
     summary = {"versao": VERSION, "arquivos_v17": len(released), "arquivos_safra": len(fresh), "linhas_lidas": sum(p["lidas"] for p in parts), "regras_propostas": len(proposed),
-               "janelas_a_ler": len(to_read), "colunas_a_ler": columns.height, "notas_vencidas": notes.height, "tipos": by_type}
+               "janelas_a_ler": len(to_read), "janelas_ja_lidas": len(kept), "colunas_a_ler": columns.height, "notas_vencidas": notes.height, "tipos": by_type}
     (out / "resumo.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf8")
     return summary
 

@@ -35,8 +35,8 @@ def _quadro(linhas):
     return pl.DataFrame(linhas, schema_overrides={"start_date": pl.String, "equity_column": pl.String}, infer_schema_length=None)
 
 
-def _busca(*documentos, catalogo=None):
-    return rc.search(_quadro([r for d in documentos for r in d]), catalogo or {}, "2026-12-25")
+def _busca(*documentos, catalogo=None, lidas=None):
+    return rc.search(_quadro([r for d in documentos for r in d]), catalogo or {}, "2026-12-25", lidas)
 
 
 def _novos(resultado):
@@ -105,6 +105,48 @@ def test_o_trimestre_que_nao_e_a_diferenca_dos_acumulados():
     assert not solto["regras"] and [r["tipo"] for r in solto["a_ler"]] == ["trimestre_isolado"]
 
 
+@pytest.mark.parametrize("tri, meio, primeiro, reapresentado, conta", [
+    # os números dos três documentos, em R$ mil: (3.07, 3.08, 3.11, 3.11.01, 3.11.02) de cada janela; o lucro da individual é a 3.11.01
+    pytest.param((258206, -33111, 225095, 182687, 42408), (499733, -60091, 439642, 361706, 77936), (262314, -35301, 227013, 179019, 47994), (241527, -26980, 214547, 179019, 35528), "3.11", id="014460 2T13"),
+    pytest.param((558253, -88709, 469544, 469544, 0), (1182091, -88763, 1093328, 1093328, 0), (762161, -143607, 618554, 623784, -5230), (623838, -54, 623784, 623784, 0), "3.11", id="018724 2T11"),
+    pytest.param((124335, -21243, 101896, 101026, 870), (184437, -29217, 165619, 165966, -347), (107960, -13457, 94503, 64939, 29564), (60100, -7975, 94503, 64939, 29564), "3.07", id="020524 2T24")])
+def test_o_trimestre_que_fecha_com_o_acumulado_anterior_reapresentado_nao_muda(tri, meio, primeiro, reapresentado, conta):
+    def documento(numero, entregue, periodo, v):
+        return _documento(numero, entregue, periodo, {"DRE 3.07": v[0], "DRE 3.08": v[1], "DRE 3.09": v[0] + v[1], "DRE 3.10": v[2] - v[0] - v[1], "DRE 3.11": v[2], "DRE 3.11.01": v[3],
+                                                      "DRE 3.11.02": v[4]} | ({OUTROS: v[4]} if periodo != TRI else {}), {"DRE 3.11": v[3]})
+
+    segundo = documento("2", "2024-08-10", MEIO, meio) + documento("2", "2024-08-10", TRI, tri)
+    achados = _busca(documento("1", "2024-05-10", PRIMEIRO, primeiro), segundo, documento("3", "2025-05-10", PRIMEIRO, reapresentado))
+    do_trimestre = [r for r in achados["a_ler"] if r["tipo"] == "trimestre_isolado"]
+    assert not [r for r in achados["regras"] if r["match"]["start_date"] == TRI[0]]
+    assert len(do_trimestre) == 1 and f"reapresentação: a conta {conta} publicada fecha" in do_trimestre[0]["leitura"] and "documento 3" in do_trimestre[0]["leitura"]
+
+
+def test_a_janela_ja_lida_e_mantida_fica_fora_das_propostas():
+    ano, certo = ("2024-01-01", "2024-12-31"), {"DVA 7.08.04": 1000, TOTAL: 1000, DELES: 1000}
+    documento = _documento("1", "2025-03-10", ano, _dre(1000, 1000, 0) | {"DRE 3.11": 1700} | certo, {"DRE 3.11": 1000})
+    lidas = {("1", *ano): (("lucro",), "é o lucro das operações continuadas", "2025-04-01")}
+    assert _busca(documento)["regras"]
+    achados = _busca(documento, lidas=lidas)
+    assert not achados["regras"] and not achados["a_ler"] and "operações continuadas" in achados["ja_lidas"][0]["leitura"]
+    # um documento entregue depois da leitura traz a mesma janela: alguém lê de novo
+    achados = _busca(documento, _documento("9", "2026-03-10", ano, _dre(1000, 1000, 0) | certo, {"DRE 3.11": 1000}), lidas=lidas)
+    assert not achados["regras"] and not achados["ja_lidas"] and "posterior à leitura" in achados["a_ler"][0]["leitura"]
+
+
+def test_as_listas_de_janelas_lidas_do_repositorio():
+    lidas = rc.already_read(ROOT)
+    assert lidas["145811", "2023-01-01", "2023-12-31"][0] == ("lucro", "trimestre_isolado") and lidas["30741", "2013-04-01", "2013-06-30"][0] == ("trimestre_isolado",)
+
+
+def test_o_catalogo_recusa_regra_sem_aprovacao(tmp_path):
+    for caminho, regras in ((vintage.CATALOG, []), (vintage.LIVE_RULES, [{"rule_id": "a", "review_status": rc.PROPOSED}])):
+        (tmp_path / caminho).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / caminho).write_text(json.dumps({"rules": regras}), encoding="utf8")
+    with pytest.raises(ValueError, match="1 regras sem aprovação, como a"):
+        vintage.release_catalog(tmp_path)
+
+
 def test_a_subtracao_errada_da_companhia_vai_para_a_leitura():
     def coluna(receita, lucro):
         return {"DRE 3.01": receita, "DRE 3.05": lucro + 50, "DRE 3.07": lucro + 20, "DRE 3.11": lucro}
@@ -164,7 +206,7 @@ def test_a_regra_sai_no_formato_do_catalogo_e_a_pasta_traz_o_que_ler(tmp_path, m
     for separado in (False, True):
         resumo = rc.generate(ROOT, [], [origem], tmp_path / str(separado), buckets=2, separate=separado, review_date="2026-12-25")
         saidas[separado] = {p.name: p.read_bytes() for p in (tmp_path / str(separado)).iterdir()}
-    assert saidas[False] == saidas[True] and set(saidas[True]) == {"regras_propostas.json", "a_ler.csv", "colunas_a_ler.csv", "notas_vencidas.csv", "resumo.json"}
+    assert saidas[False] == saidas[True] and set(saidas[True]) == {"regras_propostas.json", "a_ler.csv", "ja_lidas.csv", "colunas_a_ler.csv", "notas_vencidas.csv", "resumo.json"}
     assert resumo["tipos"]["lucro_na_linha_dos_minoritarios"] == {"regras": 2, "documentos": 1, "companhias": 1, "janelas_a_ler": 0}
     regras = json.loads(saidas[True]["regras_propostas.json"])["rules"]
     curadas = [r for r in json.loads((ROOT / "versionado/live/regras_curadas.json").read_text("utf8"))["rules"] if r["reason"] == "owners_profit_filed_as_non_controlling"]

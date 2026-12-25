@@ -24,6 +24,7 @@ EXATA = 1000.0  # a última casa do milhar
 QUADROS = 5000.0  # a DRE soma linhas arredondadas, e os outros quadros arredondam uma vez só
 CORTE = 0.01  # diferença menor que 1% do lucro fica como publicada
 PARADO = 0.2  # o patrimônio dos minoritários ficou parado: mudou menos que esta fração do lucro que a DMPL lhes dá
+PELA_INDIVIDUAL = "o lucro da demonstração individual no trimestre"
 TOTAIS = {"3.03": 2, "3.05": 4, "3.07": 6, "3.09": 8, "3.11": 10}  # o total soma as contas de primeiro nível até esse número
 PARCELAS, SOCIOS = ("3.07", "3.08", "3.09", "3.10"), ("3.11.01", "3.11.02")
 CONTROLADORES, MINORITARIOS, TODOS = "Patrimônio Líquido", "Participação dos Não Controladores", "Patrimônio Líquido Consolidado"  # as colunas da DMPL
@@ -70,6 +71,7 @@ class Achado:
     texto: str
     desde: str
     leitura: str = ""  # por que alguém tem de ler o documento antes; vazia, a prova está completa
+    mantida: str = ""  # a janela já foi lida e ficou como publicada: o porquê
     marca: bool = False  # a janela não foi informada (mark_not_reported_window), em vez de valor vazio
     apoio: tuple = ()  # as linhas de que a conta parte: se uma delas foi corrigida, o achado só vale desde a data da correção
 
@@ -133,9 +135,10 @@ def vespera(dia: str) -> str:
 
 class Companhia:
     """As janelas de uma companhia, em todas as versões de todos os documentos. ``linhas``: dicts com ``valor`` (o que vale depois do catálogo; None, vazio) e ``regra`` (a
-    linha já tem regra curada, e não recebe outra)."""
+    linha já tem regra curada, e não recebe outra). ``lidas``: {(documento, início, fim): (tipos, motivo, dia da leitura)} das janelas já lidas e mantidas."""
 
-    def __init__(self, linhas: list):
+    def __init__(self, linhas: list, lidas: Optional[dict] = None):
+        self.lidas = lidas or {}
         self.janelas, self.balanco, self._na_descontinuada = {}, defaultdict(dict), {}
         for r in linhas:
             if r["statement_type"] in ("BPP", "BPA"):
@@ -192,7 +195,15 @@ class Companhia:
         if not achado.mudancas:
             return None
         achado.desde = max([achado.desde, *(r["desde"] for r in achado.apoio if r)])
-        if not achado.leitura:
+        j = achado.janela
+        tipos, motivo, dia = self.lidas.get((j.documento, j.inicio, j.fim), ((), "", ""))
+        if achado.tipo in tipos:
+            novo = next((o for o in reversed(self.outras(j)) if o.entregue > dia), None)
+            if novo:
+                achado.leitura = f"lida em {dia} e mantida ({motivo}); o documento {novo.documento}, de {novo.entregue}, é posterior à leitura e traz a mesma janela"
+            else:
+                achado.mantida = f"lida em {dia} e mantida: {motivo}"
+        if not achado.leitura and not achado.mantida:
             for r, v in achado.mudancas:
                 r["valor"], r["regra"], r["desde"] = v, achado.tipo, achado.desde
         return achado
@@ -598,7 +609,7 @@ def trimestre_isolado(cia: Companhia, j: Janela, con: bool):
     if con and individual and min((p[0] for p in provas), default="9") > j.entregue and _minoritarios_confirmados(cia, antes) and _minoritarios_confirmados(cia, acumulado):
         pela_individual = individual + acumulado.dre("3.11.02") - antes.dre("3.11.02")
         if perto(pela_individual, certo, QUADROS):
-            provas.append((j.entregue, f"o lucro da demonstração individual no trimestre mais a variação da parte dos não controladores no acumulado ({mil(pela_individual)})", None))
+            provas.append((j.entregue, f"{PELA_INDIVIDUAL} mais a variação da parte dos não controladores no acumulado ({mil(pela_individual)})", None))
     apoio = (r, antes.linha("DRE", "3.11", "", con))
     corrigido = any(x["regra"] for x in apoio)
     texto = (f"o lucro (3.11) do trimestre é {mil(publicado)}, e o acumulado do mesmo documento ({mil(agora['3.11'])}) menos o acumulado até {antes.fim} do documento {antes.documento}, de "
@@ -626,9 +637,26 @@ def trimestre_isolado(cia: Companhia, j: Janela, con: bool):
     elif partes and (None in partes.values() or abs(sum(partes.values()) - certo) > QUADROS or individual and partes.get("3.11.02") and not perto(partes["3.11.01"], individual, QUADROS)):
         partes = dict.fromkeys(partes)
     muda = {"3.11": certo} | {c: v for c, v in (novo | partes).items() if v is None or abs(v - dre[c]) > 1500}
+    velho = _outro_acumulado_anterior(cia, j, con, acumulado, antes, [c for c in muda if c in diferenca])
     # sem nenhum acumulado corrigido, a prova só por documento posterior não separa o erro da reapresentação
     leitura = "" if corrigido or desde == j.entregue else "só um documento posterior confirma, e nenhum dos acumulados foi corrigido: confira se não houve reapresentação"
-    yield Achado("trimestre_isolado", j, [(linhas[c], v) for c, v in muda.items()], f"{texto}. Confirmam: {'; '.join(p[1] for p in provas)}", desde, leitura, apoio=apoio)
+    if not corrigido and not leitura and len(provas) == 1 and provas[0][1].startswith(PELA_INDIVIDUAL):
+        leitura = "a individual fecha dos dois lados, e só a parte dos minoritários no acumulado sustenta a diferença: confira se não foi ela que mudou"
+    yield Achado("trimestre_isolado", j, [(linhas[c], v) for c, v in muda.items()], f"{texto}. Confirmam: {'; '.join(p[1] for p in provas)}", desde, velho or leitura, apoio=apoio)
+
+
+def _outro_acumulado_anterior(cia, j, con, acumulado, antes, contas) -> str:
+    """O trimestre publicado fecha com outra versão do acumulado anterior: quem mudou foi o acumulado anterior, reapresentado, e o trimestre pode estar certo. Uma conta basta."""
+    for c in contas:
+        agora, ate = acumulado.linha("DRE", c, "", con), antes.linha("DRE", c, "", con)
+        if agora["regra"] or ate["regra"]:
+            continue
+        for o in cia.por_periodo[antes.inicio, antes.fim]:
+            r = o.linha("DRE", c, "", con)
+            if r and r["publicado"] is not None and not perto(r["publicado"], ate["valor"], QUADROS) and perto(j.dre(c, con), agora["valor"] - r["publicado"], QUADROS):
+                return (f"reapresentação: a conta {c} publicada fecha com o acumulado até {o.fim} do documento {o.documento}, de {o.entregue} ({mil(r['publicado'])}); "
+                        "o acumulado anterior é que mudou, e o trimestre pode estar certo")
+    return ""
 
 
 def subtracao_errada(cia: Companhia, j: Janela, con: bool):
