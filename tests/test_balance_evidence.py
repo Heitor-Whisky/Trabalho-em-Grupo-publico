@@ -190,7 +190,7 @@ def test_cada_ano_com_linha_trocada_tem_uma_leitura_que_confirma():
     notes = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(notes)
     readings, lines = notes.readings(), notes.replaced_lines()
-    periods = notes.periods(readings, notes.unread())
+    periods = notes.policy()["notes"]
     assert lines and notes.years_without_reading(periods, readings, lines) == []
     # Inepar 2019: sem a leitura do meio, o ano aparece
     assert notes.years_without_reading(periods, [r for r in readings if (r["company_id"], r["data"][:4]) != ("BR_CVM_007595", "2019")], lines) == [("BR_CVM_007595", "2019")]
@@ -218,10 +218,30 @@ def test_o_periodo_do_caixa_nao_atravessa_janela_que_ninguem_leu():
     rows = [row("2017-12-31", "DFP"), row("2026-06-30", "ITR")]
     assert spans(rows, {("c", "2020-03-31")}) == [("2017-01-01", "2017-12-31"), ("2026-06-30", "2026-06-30")]
     assert spans(rows, {("outra", "2020-03-31")}) == [("2017-01-01", "2026-06-30")]
-    # a DFP responde pelos trimestres do próprio exercício
-    assert spans([row("2024-12-31", "DFP"), row("2025-12-31", "DFP")], {("c", "2025-06-30")}) == [("2024-01-01", "2025-12-31")]
-    inside = [g for g in notes.unread() for n in notes.policy()["notes"] if n["company_id"] == g[0] and n["start"] <= g[1] <= n["end"]]
-    assert notes.unread() and not inside
+    # só parte o ano sem nenhuma leitura que confirme: um ITR do ano, ou a DFP dele, basta; a leitura que nega não
+    window = lambda data: {"company_id": "c", "data": data}
+    assert notes.unread_years([row("2024-06-30", "ITR")], [window("2024-03-31"), window("2023-03-31")]) == {("c", "2023-03-31")}
+    assert notes.unread_years([row("2024-06-30", "ITR") | {"confirma": "nao"}], [window("2024-03-31")]) == {("c", "2024-03-31")}
+    # sem leitura própria: nem da data, nem da DFP do exercício
+    assert notes.unread([row("2024-06-30", "ITR"), row("2025-12-31", "DFP")], [window("2024-03-31"), window("2024-06-30"), window("2025-03-31")]) == {("c", "2024-03-31")}
+
+
+def test_nenhum_ano_sem_leitura_fica_dentro_de_periodo_do_caixa():
+    """Contra a conta completa: todas as janelas em que a chave trocaria o caixa, de todos os documentos."""
+    spec = importlib.util.spec_from_file_location("montar_notas", Path(__file__).resolve().parents[1] / "versionado/audits/caixa_divida_20261223/montar_notas.py")
+    notes = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(notes)
+    rows, lines, spans = notes.readings(), notes.windows(), notes.policy()["notes"]
+    inside = lambda k: any(n["company_id"] == k[0] and n["start"] <= k[1] <= n["end"] for n in spans)
+    assert not [k for k in notes.unread_years(rows, lines) if inside(k)]
+    # a lista tem as janelas lidas, as não lidas de fora e as de dentro: sem as de dentro, o teste passaria por construção
+    todo = notes.unread(rows, lines)
+    assert any(inside(k) for k in todo) and any(not inside(k) for k in todo)
+    # as linhas da base em que a troca vale estão na lista
+    assert {(r["company_id"], r["DT_REFER"]) for r in notes.replaced_lines() if inside((r["company_id"], r["DT_REFER"]))} <= {(w["company_id"], w["data"]) for w in lines}
+    # sem a leitura da coluna de 2020, o período da Grazziotin se partiria ali
+    fewer = [r for r in rows if (r["company_id"], r["data"][:4]) != ("BR_CVM_004537", "2020")]
+    assert ("BR_CVM_004537", "2019-12-31") in {(n["company_id"], n["end"]) for n in notes.periods(fewer, notes.unread_years(fewer, lines))}
 
 
 def test_nenhum_periodo_do_caixa_contem_leitura_que_nega():
