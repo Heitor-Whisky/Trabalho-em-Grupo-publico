@@ -249260,7 +249260,7 @@
    "expected_normalized_value": "-6470233.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160188",
    "source_sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b",
-   "source_location": "DRE, 2025-01-01 a 2025-06-30: A coluna traz os números de outro período. O documento do próprio período (2025-01-01 a 2025-06-30 do documento 150756, de 2025-08-07) traz outro lucro, e o imposto fica vazio. Regra colunas_de_outro_periodo_20261224",
+   "source_location": "DRE, 2025-01-01 a 2025-06-30: A coluna traz os números de outro período. O documento do próprio período (2025-01-01 a 2025-06-30 do documento 150756, de 2025-08-07) traz outro lucro, e o imposto e o lucro das operações continuadas ficam vazios. Regra colunas_de_outro_periodo_20261224",
    "evidence_available_date": "2026-08-05",
    "review_date": "2026-12-24"
   },
@@ -249346,7 +249346,7 @@
    "expected_normalized_value": "246770680.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160188",
    "source_sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b",
-   "source_location": "DRE, 2025-01-01 a 2025-06-30: A coluna traz os números de outro período. O documento do próprio período (2025-01-01 a 2025-06-30 do documento 150756, de 2025-08-07) traz outro lucro, e o imposto fica vazio. Regra colunas_de_outro_periodo_20261224",
+   "source_location": "DRE, 2025-01-01 a 2025-06-30: A coluna traz os números de outro período. O documento do próprio período (2025-01-01 a 2025-06-30 do documento 150756, de 2025-08-07) traz outro lucro, e o imposto e o lucro das operações continuadas ficam vazios. Regra colunas_de_outro_periodo_20261224",
    "evidence_available_date": "2026-08-05",
    "review_date": "2026-12-24"
   },
@@ -250099,7 +250099,7 @@
    "expected_normalized_value": "-16432957.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160188",
    "source_sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b",
-   "source_location": "DRE, 2025-04-01 a 2025-06-30: A coluna traz os números de outro período. O documento do próprio período (2025-04-01 a 2025-06-30 do documento 150756, de 2025-08-07) traz outro lucro, e o imposto fica vazio. Regra colunas_de_outro_periodo_20261224",
+   "source_location": "DRE, 2025-04-01 a 2025-06-30: A coluna traz os números de outro período. O documento do próprio período (2025-04-01 a 2025-06-30 do documento 150756, de 2025-08-07) traz outro lucro, e o imposto e o lucro das operações continuadas ficam vazios. Regra colunas_de_outro_periodo_20261224",
    "evidence_available_date": "2026-08-05",
    "review_date": "2026-12-24"
   },
@@ -250185,7 +250185,7 @@
    "expected_normalized_value": "210961496.00",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160188",
    "source_sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b",
-   "source_location": "DRE, 2025-04-01 a 2025-06-30: A coluna traz os números de outro período. O documento do próprio período (2025-04-01 a 2025-06-30 do documento 150756, de 2025-08-07) traz outro lucro, e o imposto fica vazio. Regra colunas_de_outro_periodo_20261224",
+   "source_location": "DRE, 2025-04-01 a 2025-06-30: A coluna traz os números de outro período. O documento do próprio período (2025-04-01 a 2025-06-30 do documento 150756, de 2025-08-07) traz outro lucro, e o imposto e o lucro das operações continuadas ficam vazios. Regra colunas_de_outro_periodo_20261224",
    "evidence_available_date": "2026-08-05",
    "review_date": "2026-12-24"
   },

@@ -90,7 +90,7 @@ def corrigir(caso, linhas, fontes):
         elif provado is not None and data > entregue and conta in ENTRE_EBIT_E_LUCRO:
             certo, texto, quando = None, f"{abre}. O próprio documento já desmente a conta, e o número certo só vem depois ({prova}). Ela fica vazia desde a entrega", entregue
         elif difere and conta in ("3.08", "3.09"):
-            certo, texto, quando = None, f"{abre}. O documento do próprio período ({prova}) traz outro lucro, e o imposto fica vazio", entregue
+            certo, texto, quando = None, f"{abre}. O documento do próprio período ({prova}) traz outro lucro, e o imposto e o lucro das operações continuadas ficam vazios", entregue
         elif sem_divisao and conta in ("3.11.01", "3.11.02"):
             certo, texto, quando = None, f"{abre}. As parcelas ({prova}) não trazem todas a divisão entre os sócios, que fica vazia", entregue
         elif conta in valor and (TOTAL.fullmatch(conta) or nome(valor[conta][0]) == nome(r["account_name"])):
