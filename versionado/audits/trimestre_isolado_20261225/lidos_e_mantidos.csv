@@ -102,7 +102,6 @@ companhia,documento,entregue,inicio,anterior,publicado_mil,diferenca_mil,individ
 008427,12727,2011-11-11,2010-07-01,11045,-1993.0,-27198.0,-1993.0,a individual repete o publicado
 008427,121992,2022-11-11,2022-07-01,119707,-6946.0,-7149.0,-13829.0,nada mais confirma nenhum dos dois
 008427,132639,2023-11-14,2022-07-01,130419,-6946.0,-7149.0,-13829.0,nada mais confirma nenhum dos dois
-008672,20715,2012-08-15,2011-04-01,18431,97441.0,72437.0,17245.0,a individual repete o publicado
 009040,11127,2011-08-15,2010-04-01,8406,3834.0,3954.0,3548.0,nada mais confirma nenhum dos dois
 009040,11127,2011-08-15,2011-04-01,8406,6391.0,6654.0,6164.0,a individual repete o publicado
 009040,20599,2012-08-14,2011-04-01,17768,6391.0,6654.0,6164.0,a individual repete o publicado
@@ -112,14 +111,11 @@ companhia,documento,entregue,inicio,anterior,publicado_mil,diferenca_mil,individ
 009040,40532,2014-08-14,2013-04-01,37842,-3476.0,-3351.0,-3849.0,a individual repete o publicado
 009040,32783,2013-11-13,2013-07-01,30931,-2117.0,-2368.0,-2348.0,a individual repete o publicado
 009040,42401,2014-11-13,2013-07-01,40532,-2117.0,-2368.0,-2348.0,a individual repete o publicado
-009989,81044,2019-03-04,2018-04-01,78367,-16676.0,10187.0,-16676.0,a individual repete o publicado
 010880,11126,2011-08-15,2011-04-01,7920,2585.0,2778.0,2585.0,a individual repete o publicado
 010880,32701,2013-11-13,2013-07-01,31033,6334.0,-7526.0,6334.0,a individual repete o publicado
 010880,58793,2016-08-11,2015-04-01,56151,-13.0,-38.0,-14.0,a individual repete o publicado
 010880,58793,2016-08-11,2016-04-01,56151,-1751.0,-1774.0,-1748.0,a individual repete o publicado
 010880,68105,2017-08-14,2016-04-01,65661,-1751.0,-1774.0,-1748.0,a individual repete o publicado
-010880,68105,2017-08-14,2017-04-01,65661,2769.0,2310.0,2769.0,a individual repete o publicado
-010880,77347,2018-08-14,2017-04-01,74619,2769.0,2310.0,2769.0,a individual repete o publicado
 011258,59131,2016-08-15,2015-04-01,56272,-63023.0,-50851.0,-63023.0,a individual repete o publicado
 011398,11033,2011-08-15,2010-04-01,7922,-12335.0,-18399.0,-12335.0,a individual repete o publicado
 011398,42388,2014-11-13,2014-07-01,40405,-17548.0,-17936.0,-17548.0,a individual repete o publicado
@@ -147,7 +143,6 @@ companhia,documento,entregue,inicio,anterior,publicado_mil,diferenca_mil,individ
 012190,13789,2012-01-13,2010-07-01,11142,26066.0,29262.0,26702.0,a individual repete o publicado
 012190,13789,2012-01-13,2011-07-01,11142,-47723.0,-46774.0,-46529.0,a individual repete o publicado
 012190,30998,2013-08-16,2012-04-01,28054,-31110.0,-30702.0,-30873.0,a individual repete o publicado
-012262,20712,2012-08-15,2011-04-01,18430,56682.0,31678.0,-4655.0,a individual repete o publicado
 012319,60494,2016-11-09,2015-04-01,60492,-1798.0,-1488.0,-1838.0,nada mais confirma nenhum dos dois
 012319,62696,2017-02-22,2015-04-01,60492,-1798.0,-1488.0,-1838.0,nada mais confirma nenhum dos dois
 012319,64205,2017-04-11,2015-07-01,62696,-1154.0,-1712.0,-1154.0,a individual repete o publicado
@@ -170,7 +165,6 @@ companhia,documento,entregue,inicio,anterior,publicado_mil,diferenca_mil,individ
 014133,60648,2016-11-10,2016-07-01,59005,-4647.0,-4510.0,-4647.0,a individual repete o publicado
 014133,70019,2017-11-14,2016-07-01,68248,-4647.0,-4510.0,-4647.0,a individual repete o publicado
 014311,86668,2019-08-14,2018-04-01,74822,355341.0,371615.0,349945.0,a individual repete o publicado
-014346,86877,2019-08-19,2019-04-01,83255,173308.0,187704.0,172239.0,a individual repete o publicado
 014443,142894,2024-11-11,2023-07-01,140663,846295.0,2337250.0,846295.0,a individual repete o publicado
 014451,89569,2019-11-14,2019-07-01,86621,0.0,49534.0,0.0,em_branco
 014451,142992,2024-11-12,2024-07-01,140931,56968.0,57751.0,47829.0,a individual repete o publicado
@@ -265,7 +259,6 @@ companhia,documento,entregue,inicio,anterior,publicado_mil,diferenca_mil,individ
 020630,122151,2022-11-14,2022-07-01,120007,-2487.0,-3718.0,-2468.0,a individual repete o publicado
 020907,12628,2011-11-10,2010-07-01,10963,428.0,1209.0,-501.0,nada mais confirma nenhum dos dois
 021016,59024,2016-08-12,2015-04-01,55631,133297.0,129751.0,133297.0,a individual repete o publicado
-021016,59024,2016-08-12,2016-04-01,55631,-19956.0,-20383.0,-19956.0,a individual repete o publicado
 021067,19550,2012-07-04,2010-07-01,14139,14337.0,16327.0,11013.0,a individual repete o publicado
 021067,90012,2019-12-09,2019-04-01,90011,-56303.0,-39602.0,-54068.0,a individual repete o publicado
 021180,130043,2023-08-10,2023-04-01,126672,29871.0,-22553.0,-8577.0,nada mais confirma nenhum dos dois
@@ -298,7 +291,6 @@ companhia,documento,entregue,inicio,anterior,publicado_mil,diferenca_mil,individ
 022519,10666,2011-08-10,2011-04-01,9927,19454.0,25197.0,19454.0,a individual repete o publicado
 022675,20725,2012-08-15,2011-04-01,17827,-2169.0,-4530.0,-2169.0,a individual repete o publicado
 022675,150883,2025-08-11,2024-04-01,146794,-63018.0,-61623.0,-63018.0,a individual repete o publicado
-022691,17599,2012-05-15,2011-07-01,17600,5747.0,6099.0,5747.0,a individual repete o publicado
 022691,77083,2018-08-13,2017-04-01,77086,9866.0,22308.0,9866.0,a individual repete o publicado
 022780,30248,2013-08-06,2012-04-01,27246,0.0,-13968.0,5720.0,em_branco
 023221,31972,2013-10-23,2012-04-01,31971,17750.0,18112.0,17819.0,nada mais confirma nenhum dos dois
@@ -321,7 +313,6 @@ companhia,documento,entregue,inicio,anterior,publicado_mil,diferenca_mil,individ
 025186,153261,2025-11-14,2024-07-01,151037,355261.0,381681.0,351961.0,nada mais confirma nenhum dos dois
 025232,110627,2021-12-07,2020-07-01,107957,4733.0,17425.0,4733.0,a individual repete o publicado
 025275,96111,2020-10-30,2019-04-01,96110,-222667.0,-240768.0,-9.0,a individual repete o publicado
-025275,96111,2020-10-30,2020-04-01,96110,-88703.0,-116312.0,-1007.0,a individual repete o publicado
 025283,107531,2021-08-11,2020-04-01,103920,24521.0,24142.0,24521.0,a individual repete o publicado
 025399,107648,2021-08-12,2020-04-01,103302,2.0,-2908.0,2.0,a individual repete o publicado
 025399,107648,2021-08-12,2021-04-01,103302,9.0,-6319.0,9.0,a individual repete o publicado
@@ -333,7 +324,6 @@ companhia,documento,entregue,inicio,anterior,publicado_mil,diferenca_mil,individ
 025704,130106,2023-08-10,2022-04-01,126389,6199.0,-802.0,6199.0,a individual repete o publicado
 025704,122013,2022-11-14,2022-07-01,120013,87721.0,81265.0,87721.0,a individual repete o publicado
 025704,123640,2023-02-22,2022-07-01,120013,87721.0,81265.0,87721.0,a individual repete o publicado
-025704,150778,2025-08-07,2025-04-01,147546,21633.0,24808.0,5628.0,a individual repete o publicado
 025836,109618,2021-11-09,2021-07-01,107569,-24073.0,-23803.0,-24073.0,a individual repete o publicado
 025836,122157,2022-11-14,2021-07-01,120031,-24073.0,-23803.0,-24073.0,a individual repete o publicado
 025895,152708,2025-11-05,2025-07-01,150977,-2535.0,-2490.0,-2588.0,a individual repete o publicado

@@ -73,14 +73,17 @@ def test_a_individual_mais_os_nao_controladores_prova_na_entrega(gerador, curada
     caso = next(c for c in gerador.ler("casos.csv") if c["documento"] == "121881")
     outras = {k: r for k, r in curadas.items() if not r["rule_id"].startswith(gerador.PREFIXO)}
     dados = gerador.ler("linhas.csv"), gerador.ler("anteriores.csv"), gerador.ler("confirmacoes.csv"), outras
-    assert {x[4] for x in gerador.corrigir(caso, *dados)} == {"2022-11-11"}
-    assert {x[4] for x in gerador.corrigir(caso, *dados, {"120018"})} == {"2023-11-14"}
+    minoritarios = gerador.ler("minoritarios.csv")
+    assert {x[4] for x in gerador.corrigir(caso, *dados, frozenset(), minoritarios)} == {"2022-11-11"}
+    assert {x[4] for x in gerador.corrigir(caso, *dados, {"120018"}, minoritarios)} == {"2023-11-14"}
+    assert {x[4] for x in gerador.corrigir(caso, *dados)} == {"2023-11-14"}  # sem a mutação nem o balanço, a conta só repete a diferença
 
 
 def test_a_unica_prova_posterior_da_a_data(gerador):
     adiadas = {(r["match"]["document_id"], r["evidence_available_date"]) for r in gerador.regras()
                if r["evidence_available_date"] > next(x["filing_date"] for x in gerador.ler("linhas.csv") if x["document_id"] == r["match"]["document_id"])}
-    assert adiadas == {("130505", "2024-08-13"), ("121935", "2023-11-03"), ("20256", "2013-08-12")}
+    assert adiadas == {("130505", "2024-08-13"), ("121935", "2023-11-03"), ("20256", "2013-08-12"), ("68105", "2017-11-14"), ("17599", "2012-11-12"),
+                       ("81044", "2019-08-19"), ("86877", "2020-08-14"), ("96111", "2021-08-12"), ("150778", "2026-08-14")}
 
 
 def test_sem_segunda_prova_o_trimestre_fica_vazio(gerador):
@@ -88,3 +91,22 @@ def test_sem_segunda_prova_o_trimestre_fica_vazio(gerador):
     nordon = [r for r in gerador.regras() if r["match"]["document_id"] == "162698"]
     assert {r["match"]["account_code"] for r in nordon} == {"3.07", "3.08", "3.09", "3.10", "3.11"} and {r["action"] for r in nordon} == {"restrict"}
     assert "160606" in nordon[0]["source_location"]
+
+
+def test_com_os_nao_controladores_desmentidos_so_os_controladores_tem_prova(gerador):
+    """Springer 2T15: o primeiro trimestre traz −2.559 de não controladores, e a mutação e o balanço dele não confirmam."""
+    springer = {r["match"]["account_code"]: r for r in gerador.regras() if r["match"]["document_id"] == "50045"}
+    assert {c: r.get("corrected_value") for c, r in springer.items() if r["action"] == "correct"} == {"3.11.01": "-2325000"}
+    assert {c for c, r in springer.items() if r["action"] == "restrict"} == {"3.07", "3.08", "3.09", "3.10", "3.11", "3.11.02"}
+
+
+def test_a_divisao_vem_do_documento_que_prova_o_trimestre(gerador):
+    """Alphaville 2T20: a individual repete o erro do consolidado, e o ITR do ano seguinte traz o trimestre e a divisão certos."""
+    regras = {r["match"]["account_code"]: r for r in gerador.regras() if r["match"]["document_id"] == "96111"}
+    assert [regras[c]["corrected_value"] for c in ("3.11", "3.05", "3.11.01", "3.11.02")] == ["-116312000", "-92884000", "-56625000", "-59687000"]
+    assert {r["evidence_available_date"] for r in regras.values()} == {"2021-08-12"}
+
+
+def test_a_sondotecnica_corrige_os_dois_trimestres_que_erram_em_sentido_oposto(gerador):
+    lucro = {r["match"]["document_id"]: r["corrected_value"] for r in gerador.regras() if r["match"]["account_code"] == "3.11" and r["match"]["company_id"] == "BR_CVM_010880"}
+    assert lucro.items() >= {"68105": "2310000", "77347": "2310000", "69996": "-2640000", "79219": "-2640000"}.items()
