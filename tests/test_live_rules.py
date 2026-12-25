@@ -540,11 +540,15 @@ def test_the_leverage_ratio_follows_the_net_debt_a_debt_or_cash_rule_changed(nam
     # rehearsal of 25/12/2026: the ratio is worked out after the balance and does not carry the rule's mark, only the net debt does (6,603 cells stopped the assembly)
     root = Path(__file__).resolve().parents[1]
     (rule,) = rules.load([f"versionado/live/regras_release/{name}.json"], root)
-    ratios = ["net_debt_ebitda", "net_debt_ebitda_with_leases", "net_debt_ebitda_estimated_identified"]
+    ratios = {"net_debt_ebitda": "identified", **{f"net_debt_ebitda{e}_{kind}": kind for e in ("", "_estimated") for kind in ("identified", "with_leases", "without_leases")}}
     cell = lambda company, variable, marks: {"company_id": company, "reference_date": "2020-12-31", "variable": variable, "_marcas": marks}
-    sources = pl.DataFrame([cell("A", "net_debt_identified", [rule["id"]]), cell("B", "net_debt_identified", [])], schema_overrides={"_marcas": pl.List(pl.String)})
-    frame = pl.DataFrame([cell(c, v, []) for c in "ABC" for v in ratios] + [cell("A", "roic", [])], schema_overrides={"_marcas": pl.List(pl.String)})
-    covered = rules.attach_cells(frame, [rule], sources).filter(pl.col("regra").is_not_null())
-    assert sorted(covered.select("company_id", "variable").rows()) == sorted(("A", v) for v in ratios)  # not B, whose net debt changed without the mark, nor C
+    typed = {"_marcas": pl.List(pl.String)}
+    frame = pl.DataFrame([cell(c, v, []) for c in "ABC" for v in ratios] + [cell("A", "roic", [])], schema_overrides=typed)
+    for kind in ("identified", "with_leases", "without_leases"):
+        sources = pl.DataFrame([cell("A", f"net_debt_{kind}", [rule["id"]]), cell("B", f"net_debt_{kind}", [])], schema_overrides=typed)
+        covered = rules.attach_cells(frame, [rule], sources).filter(pl.col("regra").is_not_null())
+        # not the ratios that read another net debt, nor B, whose net debt changed without the mark, nor C
+        assert sorted(covered.select("company_id", "variable").rows()) == sorted(("A", v) for v, read in ratios.items() if read == kind)
     own = rules.attach_cells(pl.DataFrame([cell("C", "net_debt_ebitda", [rule["id"]])]), [rule], sources)
     assert own["regra"].to_list() == [rule["id"]]  # the ratio that does carry the mark is still covered
+    assert rule["colunas_derivadas"] == rule["derivadas"]
