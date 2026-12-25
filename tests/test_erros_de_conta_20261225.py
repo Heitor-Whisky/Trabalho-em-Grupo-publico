@@ -180,7 +180,7 @@ def test_trimestre_e_acumulados_corrigidos_fecham(geradores):
     gerador = geradores["minoritarios"]
     lidas, _ = gerador.ler_todas(gerador.janelas())
     acrescentadas = {j: v for j, v in lidas.items() if "total_adicionado" in v}
-    assert len(acrescentadas) == 20 and all(v["provas"] and v["parte"] is not None for v in acrescentadas.values())
+    assert len(acrescentadas) == 24 and all(v["provas"] and v["parte"] is not None for v in acrescentadas.values())
     por_janela = {}
     for j, v in lidas.items():
         por_janela.setdefault((v["companhia"], *j[1:]), []).append(v)

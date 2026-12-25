@@ -47,7 +47,7 @@ Os mesmos erros foram procurados em todos os documentos liberados. Depois da rod
 
 - **Hotéis Othon (006700), ITR 09/2026 (162570):** os minoritários estão dentro do resultado operacional (−349 mil nos nove meses de 2025). Só a parte dos controladores entra aqui.
 - **Mesma receita desencontrada em outras companhias.** A lista [receita_a_ler.csv](receita_a_ler.csv) traz 419 colunas de 110 companhias (166 consolidadas, de 53) em que o resultado bruto fecha com a diferença dos acumulados e a receita não. Mais da metade das consolidadas (89) é comparativa, e várias são reclassificação legítima: a 023310 tem a mesma distância em todo segundo trimestre de 2014 a 2017, e a 022616 e a 024392 mudam entre receita bruta e líquida. Só corrigir com segunda prova, como a coluna do ano seguinte ou a nota.
-- **Refinaria de Manguinhos (009989), 2013.** Os ITR 06 e 09/2013 trazem a receita bruta na conta 3.01 (141.803 no semestre; o valor adicionado diz 139.323), e o primeiro trimestre (53.585) e o ano (115.915) trazem a líquida. Nenhuma diferença entre eles é receita de verdade: por isso o 2T13 fica como publicado, 51.080. Os trimestres líquidos, 35.458 e 13.834, estão em `versionado/audits/receita_apresentacao_20261129/prova_extremos.md`; falta reler a nota antes de usá-los.
+- **Refinaria de Manguinhos (009989), 2013.** Os ITR 06 e 09/2013 trazem a receita bruta na conta 3.01 (141.803 no semestre; o valor adicionado diz 139.323), e o primeiro trimestre (53.585) e o ano (115.915) trazem a líquida. Nenhuma diferença entre eles é receita de verdade: por isso o 2T13 fica como publicado, 51.080. Os trimestres líquidos, 35.458 e 13.834, estão em `versionado/audits/receita_apresentacao_20261129/prova_extremos.md`; a nota 20 dos ITR 34246 e 41005, lida no RAD em 25/12/2026, os confirma. Com eles, os seis meses líquidos são 89.043 e os nove, 102.877. Trocar a receita bruta pela líquida nesses documentos muda também o custo (3.02) e a versão reapresentada em 2017, e fica para a próxima versão.
 
 - **25 janelas de trimestre isolado** diferem do acumulado menos o acumulado anterior, e nada além disso diz qual dos dois números vale. A lista está em `janelas_lidas_lista_nova.csv`. A maior é a da TIM (024929), 3T19: 744.774 publicados, contra 871.016.
 - **003549, 2T20 (107954):** a coluna consolidada está em branco, com zeros, e a regra de escala da v17 já ocupa as linhas.
@@ -57,7 +57,7 @@ Os mesmos erros foram procurados em todos os documentos liberados. Depois da rod
 - **001520, 2T25:** o lucro do trimestre, -8.514, não fecha com o semestre, -11.879.
 
 - **50 janelas com partes em zero e lucro da individual diferente do total** (Riosulense, Padtec, Conservas Oderich e outras) ficam como estão: falta prova da divisão.
-- **PRIO Forte (027740), 1T24:** três documentos, dois totais (273.234 e 274.144). Precisa ser lida no RAD.
+- **PRIO Forte (027740), 1T24:** três documentos, dois totais (273.234 e 274.144). Lida no RAD: a demonstração do resultado fecha em 273.234, e os quadros que trazem 263.751 copiam a individual. Fica o publicado.
 - **Fora das tabelas da rodada:** as quatro janelas marcadas "espera a próxima atualização", com o valor certo já anotado quando há prova.
 
 ## Como conferir

@@ -229,6 +229,7 @@ def ler_todas(grupos):
         v = lidas[j]
         do_documento = [p for d, p in acumuladas[v["companhia"], j[2]] if d == j[0]]
         anterior = {p for _, p in acumuladas[v["companhia"], (date.fromisoformat(j[1]) - UM_DIA).isoformat()]}
+        anterior = anterior - {None} or anterior  # a versão que não deixa saber não apaga a que prova
         v["provas"] = []
         if do_documento == [None] or None in anterior and not v["dos_controladores"]:
             v |= {"parte": None, "porque": "o acumulado do mesmo documento também não deixa saber qual é"}
