@@ -20,6 +20,7 @@ O que a base não sabe, não corrige ou só marca. São os limites já conhecido
 - **"Ausente no painel" não é "inexistente na CVM".** O painel começa em 03/2011.
 - **EBIT sem confirmação em 43 janelas de 27 companhias.** O lucro do documento foi corrigido ou esvaziado, mas nada confirma nem desmente o EBIT, que ficou como publicado ([lista](../../../versionado/audits/erros_de_conta_20261224/casos_lucro.csv), coluna `ebit`).
 - **Cobrasma, doze meses de 09/2022 a 06/2023, na data.** O lucro do terceiro trimestre de 2022 foi publicado com erro de R$ 8.864 mil (−525.773 em vez de −534.637), e a única prova é de 14/11/2023. Antes dela, a soma dos trimestres traz o erro: 0,35% dos doze meses em 03/2023, dentro da folga de 0,5% que o motor aplica a todas as companhias ([detalhe](../../../versionado/audits/trimestre_isolado_20261225/LEIA_ME.md)).
+- **BHG (020907), 2011 a 2014.** A companhia publicou como lucro total a parte dos controladores, e os outros quadros não concordam num total. O lucro de doze meses fica vazio em parte dessas datas, o dos controladores junto. O primeiro trimestre de 2012 segue como publicado: o fluxo de caixa não o desmente do mesmo modo nos dois documentos que o trazem, e a troca tira ou põe R$ 367 mil nos doze meses que o usam ([detalhe](../../../versionado/audits/total_da_individual_20261225/LEIA_ME.md)).
 
 ## Valor de mercado
 
