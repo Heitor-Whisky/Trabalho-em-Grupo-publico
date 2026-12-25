@@ -899,4 +899,5 @@ def test_the_proof_dates_of_the_repository_name_their_document_and_release_rule(
     marks = {mark for name in ("data_prova_escala_20261224", "sinal_trocado_20261224", "divisao_do_lucro_20261225", "schlosser_trimestres_20261225", "divisao_do_lucro_complemento_20261225", "janelas_fora_do_catalogo_20261225")
              for rule in [json.loads((root / f"versionado/live/regras_release/{name}.json").read_text("utf8"))]
              if vintage.EVIDENCE_DATES.as_posix() in rule["documentos"] for mark in rule["marcas"]}
-    assert {e["prefixo"] for e in entries} <= marks
+    assert {e["prefixo"] for e in entries if e not in alone} <= marks
+    assert {e["prefixo"] + row[:20] for e in alone for row in e["valores"]} == {mark for mark in marks if mark.startswith("V12-SCALE-") and not mark.endswith("-")}  # a marca inteira: a regra explica só as doze linhas
