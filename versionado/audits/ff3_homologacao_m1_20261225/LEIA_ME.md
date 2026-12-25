@@ -1,6 +1,6 @@
 # Aumentos contados antes da homologação (25/12/2026)
 
-Fecha a lista M1 da FF3 2.25. **Oito companhias têm a quantidade errada, com prova: 20 linhas, 18 mensais e 2 de formação.** Outros 14 casos dependem de documento que só o RAD entrega. **Dezesseis linhas, de sete companhias, estão corrigidas na curadoria** (seção "O que foi aplicado"); as 4 da 007811 esperam duas atas.
+Fecha a lista M1 da FF3 2.25. **Oito companhias têm a quantidade errada, com prova: 21 linhas, 19 mensais e 2 de formação.** Outros 14 casos dependem de documento que só o RAD entrega. **Dezessete linhas, de sete companhias, estão corrigidas na curadoria** (seção "O que foi aplicado"); as 4 da 007811 esperam duas atas.
 
 ## O mecanismo
 
@@ -18,7 +18,7 @@ A regra é a que já vale, igual para todas (decisões de 08/12 e 13/12/2026): a
 
 | Arquivo | O que traz |
 | --- | --- |
-| `valores_esperados.csv` | 23 registros (linha e espécie): quantidade de hoje, quantidade certa, por que, e o ato que faz a ação contar |
+| `valores_esperados.csv` | 24 registros (linha e espécie): quantidade de hoje, quantidade certa, por que, e o ato que faz a ação contar |
 | `esperam_o_rad.csv` | 14 casos e os 34 protocolos do IPE a baixar, com o que ler em cada um |
 
 `me_depois` fica vazio nas companhias com ON e PN, porque o valor depende do preço das duas. `variacao_pct` é a da espécie, não a da companhia. Em `esperam_o_rad.csv`, `diferenca_hoje_pct` é quanto a linha está acima da quantidade de antes, e negativo quer dizer que falta contar.
@@ -33,18 +33,22 @@ A regra é a que já vale, igual para todas (decisões de 08/12 e 13/12/2026): a
 | 021008 (General Shopping) | 09/2015 | -22% |
 | 019305 (Biomm) | 05/2017 | -13% |
 | 020982 | 01 e 02/2017 | -5,5% na ON |
-| 021342 | 11/2012, 02, 05 e 06/2013 | -2% a -4% |
+| 021342 | 11/2012, 02, 03, 05 e 06/2013 | -2% a -4% |
 | 000094 | 10 e 11/2014 | -4% na ON |
 
 ## O que foi aplicado
 
-- **`leituras_curadas`, 17 linhas novas:** o FRE ou a DFP que já contava o aumento passa a valer a quantidade de antes. São 12 documentos de seis companhias (000094, 006173, 007595, 019305, 020982 e 021342). A prova é o bloco integralizado do 17.1 ou a ata que escreve os dois totais; o trecho foi copiado do documento e o sha256, calculado dele.
+- **`leituras_curadas`, 18 linhas novas:** o FRE ou a DFP que já contava o aumento passa a valer a quantidade de antes. São 14 documentos de seis companhias (000094, 006173, 007595, 019305, 020982 e 021342). A prova é o bloco integralizado do 17.1 ou a ata que escreve os dois totais; o trecho foi copiado do documento e o sha256, calculado dele.
 - **`fluxos_curados`, 1 linha trocada (021008):** a ata de 30/09/2015 (IPE 486017) só aprova a emissão. No lugar dela entra a que homologa, de 05/10/2015 (IPE 486468).
 - **000094, 11/2014, linha nova na lista.** A primeira leitura tomava a RCA de 21/11/2014 como homologação. O texto (IPE 447261) mostra que ela só propõe a homologação à assembleia de 09/12/2014, com crédito das ações em 15/12/2014. Novembro também fica com 13.306.838 ON.
 - **006173:** as 10.174.414 PN vêm de bônus de subscrição exercidos até 31/12/2018, e a RCA que as emite é de 22/01/2019 (IPE 661962). Elas contam desde a entrega do ato, como já se faz com os bônus de 01/2021 e 01/2022 da mesma companhia. A DFP de 31/12/2018 já traz o total novo, mas nenhuma linha a usa.
-- **Prova posterior:** em 000094 10/2014 e 021342 11/2012 o FRE só tem o bloco emitido, e a ata que escreve o total de antes foi entregue depois. As duas linhas saem com a marca de prova posterior.
+- **021342, 03/2013, linha nova na lista.** Achada na revisão independente. O FRE 25753 é de 28/03/2013, o dia da homologação, mas ainda traz 293.712.408 no integralizado, e a ata só foi entregue em 06/05/2013. A primeira varredura usava a data da reunião, e a regra pede a entrega. Refeita pela data de entrega, ela dá 24 aumentos em que a ata chegou à CVM depois do mês:
+  - em 21, o FRE usado, entregue no mês, já traz o total novo como integralizado: certos;
+  - um é esta linha;
+  - dois são da 019925 (07 e 08/2011): o bloco usado é o subscrito, com a data de 29/06 e de 29/07/2011, a mesma da reunião que verifica a oferta pública (29/06) e da que aprova o lote suplementar (29/07). A oferta de junho já estava lida como certa. O lote suplementar (5.250.000 ON, 3%) foi homologado em 01/08/2011, com a ata entregue em 13/09. As duas linhas ficam. A liquidação das ofertas não foi lida.
+- **Sem prova posterior:** em 000094 e em 021342 11/2012 a prova é o bloco integralizado do FRE anterior (38381, de 28/05/2014, e 21819, de 22/10/2012), já entregue no fim do mês.
 
-Simulação com as funções do e04 (escolha do documento, fluxos, conferência do aumento e desmentido) nas sete companhias, em todas as datas: mudam só as 16 linhas, e em 021342 10/2012 some um aviso de quantidade desmentida que vinha do FRE errado. O FRE desmentido e a triagem do e02 dão o mesmo resultado antes e depois. A prova final é a rodada do e02 em diante no computador.
+Simulação com as funções do e04 (escolha do documento, fluxos, conferência do aumento e desmentido) nas sete companhias, em todas as datas: mudam só as 17 linhas, e em 021342 10/2012 some um aviso de quantidade desmentida que vinha do FRE errado. Em 021342 01/2013 muda o campo `quantidade_desmentida_confirmada`, de sim para não, sem efeito no valor. O FRE desmentido e a triagem do e02 dão o mesmo resultado antes e depois. A prova final é a rodada do e02 em diante no computador.
 
 ## Falta: 007811, 05 a 08/2012
 
@@ -68,4 +72,4 @@ L_007811_20840_ON e L_007811_22691_ON trocam 101.800.000 e 136.800.000 por 135.0
 
 ## Ao conferir a rodada
 
-Contra a rodada final (5cef5375), só as 16 linhas de `valores_esperados.csv` fora da 007811 podem mudar por este lote.
+Contra a rodada final (5cef5375), só as 17 linhas de `valores_esperados.csv` fora da 007811 podem mudar por este lote.
