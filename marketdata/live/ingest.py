@@ -218,6 +218,13 @@ def control_policy() -> dict:
     return CONTROL_RULES | LIVE_CONTROL_RULES
 
 
+def validated_rules(catalog: dict) -> None:
+    """Stops at a malformed or repeated rule of the catalog, as the controls do when they read it."""
+    from marketdata.services.accounting_controls import AccountingControls
+
+    AccountingControls(catalog, dict(CONTROL_RULES))
+
+
 def accounting_controls(frame: pl.DataFrame, catalog: dict, basic_config: dict, comparison_allowance: dict, live: Optional[dict] = None) -> pl.DataFrame:
     """Reviewed rows of released documents, with the rules of the catalog."""
     from marketdata.services.accounting_controls import AccountingControls

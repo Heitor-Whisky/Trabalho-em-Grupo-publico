@@ -310,10 +310,14 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
     before (without_repeated_steps): v17 wrote some documents without them (115809 v2, BrasilAgro, in 24/12/2026), and the receipt lists each row
     that differs only by them, with the dates of both sides, in passo_repetido. A document already up to date stays. A document missing
     from the vintage, or one that does not give its rows back, stops the preparation. Returns the new frame and the receipt."""
-    v17 = [r for r in catalog["rules"] if r["rule_id"] not in {x["rule_id"] for x in rules}]
+    curated_ids = {r["rule_id"] for r in rules}
+    v17 = [r for r in catalog["rules"] if r["rule_id"] not in curated_ids]
     v17_ids = {r["rule_id"] for r in v17}
     v17_before = v17 if before_catalog is None else [r for r in before_catalog["rules"] if r["rule_id"] in v17_ids]
     receipt, replaced, problems = {}, {}, []
+    # every rule names its document and version, so a document's rows give the same result with its own rules as with the whole catalog, whose reading for each
+    # document took most of the time of a full preparation (B1 of 25/12/2026: 1.104 documents, 77 minutes); the callers validate the whole catalog once
+    of_now, of_v17_before, of_ledger = (by_document(x) for x in (v17 + rules, v17_before, ledger or []))
 
     def shaped(frame: pl.DataFrame) -> pl.DataFrame:
         return frame.select(old.columns).cast(old.schema).sort("canonical_id")
@@ -327,7 +331,7 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
                 continue
             problems.append(f"{name}: {source} não traz o documento")
             continue
-        current = ingest.accounting_controls(frame, catalog | {"rules": v17 + rules}, basic_config, allowance)
+        current = ingest.accounting_controls(frame, catalog | {"rules": of_now.get(key, [])}, basic_config, allowance)
         existing = old.filter(pl.col("canonical_id").is_in(current["canonical_id"].to_list())).sort("canonical_id")
         ids = existing["canonical_id"].to_list()
         inside = pl.col("canonical_id").is_in(ids)
@@ -337,14 +341,14 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
             continue
         shown = _ids_in(existing) - v17_ids
         if ledger is None:
-            earlier = [r for r in rules if r["rule_id"] in shown]
+            earlier = [r for r in rules if r["rule_id"] in shown and rule_document(r) == key]
             gone = sorted(shown - {r["rule_id"] for r in rules})
             if gone:
                 problems.append(f"{name}: os controles trazem regra curada que não existe mais ({gone[:3]})")
                 continue
         else:
-            earlier = ledger
-        before = ingest.accounting_controls(frame, catalog | {"rules": v17_before + earlier}, basic_config, allowance, live=before_live)
+            earlier = of_ledger.get(key, [])
+        before = ingest.accounting_controls(frame, catalog | {"rules": of_v17_before.get(key, []) + earlier}, basic_config, allowance, live=before_live)
         again = shaped(before.filter(inside))
         outside, notices, repeated = before.filter(touched() & ~inside), [], []
         if not again.equals(existing) or outside.height:
@@ -440,6 +444,7 @@ def full_controls(root: Path, controls: Path, documents: list, released_paths, b
               for r in rules if rule_document(r) == (d, v) and r["match"]["canonical_id"] not in set(frame["canonical_id"].to_list())]
     if absent:  # M1 of the review of PR 115: a rule whose row the released tables lack stops here, with its document, and not at the guard
         raise RuntimeError(f"preparo completo: {len(absent)} regras curadas selecionam linha que as tabelas liberadas da v17 não têm: {absent[:5]}")
+    ingest.validated_rules(catalog)
     refreshed, receipt = refreshed_controls(pl.read_parquet(controls), rows, catalog, rules, ledger, basic_config, allowance, before_live,
                                             way_out=FULL_WAY_OUT, source="a v17 liberada", before_catalog=before_catalog)
     target = inputs / controls.name
@@ -615,6 +620,7 @@ def build(root: Path, vintage: Path, runs: dict, controls: Path, allowance: dict
     target = inputs / Path(controls).name
     rows = {key: pl.concat([f.filter((pl.col("document_id").cast(pl.String) == key[0]) & (pl.col("filing_version").cast(pl.Int64) == key[1])) for f in everything.values()],
                            how="diagonal_relaxed").with_columns(pl.col("document_id").cast(pl.String)) if everything else None for key in stale}
+    ingest.validated_rules(catalog)
     refreshed, receipt["controles_refeitos"] = refreshed_controls(pl.read_parquet(controls), rows, catalog, rules, ledger, basic_config, allowance, before_live,
                                                                            before_catalog=before_catalog)
     atomic_write_parquet(target, refreshed)
