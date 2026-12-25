@@ -3,7 +3,7 @@
 Uso: python versionado/audits/divisao_do_lucro_20261225/gerar_regras.py [--gravar]
 
 O mecanismo está em LEIA_ME.md. ``janelas.csv`` traz, das tabelas liberadas que o motor lê, uma linha por janela consolidada em que a DRE (3.11.01 e 3.11.02) discorda da DMPL
-(5.05.01), e os trimestres isolados com o mesmo fim, que a DMPL não traz. O script aplica o critério a todas, sem lista à mão. Sem ``--gravar`` só confere que as regras de
+(5.05.01), e os trimestres isolados com o mesmo fim, que a DMPL não traz. ``fora.csv`` traz as janelas que outra correção já grava. O script aplica o critério a todas, sem lista à mão. Sem ``--gravar`` só confere que as regras de
 regras_curadas.json são as que ele gera. ``--resumo`` grava resumo.csv, uma linha por janela com o motivo.
 """
 import csv
@@ -16,18 +16,20 @@ from pathlib import Path
 PASTA = Path(__file__).resolve().parent
 RAIZ = PASTA.parents[2]
 REGRAS = RAIZ / "versionado/live/regras_curadas.json"
-PREFIXO = "OWNERS_FROM_EQUITY_STATEMENT_"
+PREFIXO, PREFIXO_VAZIO = PREFIXOS = ("OWNERS_FROM_EQUITY_STATEMENT_", "OWNERS_QUARTER_CONTRADICTED_")
 VERSAO = "divisao_do_lucro_20261225"
 RAD = "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={}"
 FOLGA = 2000  # reais: cada demonstração arredonda em milhares por si
 SOMA = 4000  # reais: a soma das duas partes da DMPL contra o total da DRE, três arredondamentos
-VALORES = ("total", "controladores", "minoritarios", "individual", "dmpl_controladores", "dmpl_minoritarios", "dmpl_minoritarios_max", "balanco_minoritarios_max")
-PROVADAS = ("mutação do patrimônio", "trimestre")
+VALORES = ("total", "controladores", "minoritarios", "individual", "dmpl_controladores", "dmpl_minoritarios", "dmpl_minoritarios_max", "balanco_minoritarios_max",
+           "dmpl_acumulado_anterior")
+PROVADAS = ("mutação do patrimônio", "trimestre", "trimestre por diferença")
+VAZIA = "trimestre desmentido"
 
 
-def ler():
-    with open(PASTA / "janelas.csv", encoding="utf8", newline="") as f:
-        return [r | {k: Decimal(r[k]) if r[k] else None for k in VALORES} for r in csv.DictReader(f)]
+def ler(nome="janelas.csv"):
+    with open(PASTA / nome, encoding="utf8", newline="") as f:
+        return [r | {k: Decimal(r[k]) if r[k] else None for k in VALORES if k in r} for r in csv.DictReader(f)]
 
 
 def perto(a, b, folga=FOLGA):
@@ -41,8 +43,8 @@ def motivo_do_acumulado(r):
         return "a DMPL não soma o total"
     if not perto(r["individual"], r["dmpl_controladores"]):
         return "o lucro individual não confirma"
-    if not minoritarios and r["dmpl_minoritarios_max"]:
-        return "a DMPL tem minoritários no patrimônio e nenhum no lucro"
+    if not minoritarios and (r["dmpl_minoritarios_max"] or r["balanco_minoritarios_max"]):
+        return "há minoritários no patrimônio e nenhum no lucro da DMPL"
     if perto(r["controladores"], r["dmpl_controladores"]) and perto(r["minoritarios"], minoritarios):
         return "a DRE já está certa"
     return "mutação do patrimônio"
@@ -50,7 +52,9 @@ def motivo_do_acumulado(r):
 
 def motivo_do_trimestre(r, acumulado):
     """O trimestre isolado não está na DMPL. Onde o acumulado do mesmo documento foi corrigido, a parte dos controladores é o lucro individual, se o que sobra também se prova:
-    zero, quando a DMPL não tem minoritários, ou um valor que a companhia pôs numa das duas linhas do trimestre, com o sinal que for."""
+    zero, quando a DMPL não tem minoritários, ou um valor que a companhia pôs numa das duas linhas do trimestre, com o sinal que for. A outra prova é a diferença: a parte dos
+    controladores na DMPL deste documento menos a do acumulado anterior do mesmo ano, na DMPL do último documento já entregue, dá o lucro individual do trimestre. Sem nenhuma
+    das duas, e com a DRE longe do lucro individual, o trimestre fica vazio, com causa: a divisão dele repete o erro do acumulado."""
     if acumulado is None:
         return "o acumulado do documento não foi corrigido"
     if r["individual"] is None:
@@ -60,15 +64,25 @@ def motivo_do_trimestre(r, acumulado):
         return "a DRE já está certa"
     if perto(sobra, Decimal(0)) or (acumulado["dmpl_minoritarios"] and any(perto(abs(sobra), abs(r[k])) for k in ("controladores", "minoritarios"))):
         return "trimestre"
-    return "o trimestre não se prova"
+    if r["dmpl_acumulado_anterior"] is not None and perto(acumulado["dmpl_controladores"] - r["dmpl_acumulado_anterior"], r["individual"], SOMA):
+        return "trimestre por diferença"
+    if not r["controladores"] and not r["minoritarios"]:
+        return "as duas linhas do trimestre zeradas"  # os controles já deixam vazio
+    if perto(r["controladores"], r["individual"], SOMA):
+        return "diferença de arredondamento no trimestre"
+    return VAZIA
 
 
 def classificar(janelas):
     """[(motivo, janela, parte dos controladores)], uma por janela."""
     fim = lambda r: (r["document_id"], r["filing_version"], r["end_date"])
+    fora = ler("fora.csv")
+    documentos, linhas = {r["document_id"] for r in fora if not r["canonical_id"]}, {r["canonical_id"] for r in fora if r["canonical_id"]}
     motivos, acumulados = {}, {}
     for i, r in enumerate(janelas):
-        if r["dmpl_controladores"] is not None:
+        if r["document_id"] in documentos or {r["id_total"], r["id_controladores"], r["id_minoritarios"]} & linhas:
+            motivos[i] = "outra correção grava a janela"
+        elif r["dmpl_controladores"] is not None:
             motivos[i] = "o catálogo da v17 já tem regra na linha" if r["regra_do_catalogo"] else motivo_do_acumulado(r)
             if motivos[i] == "mutação do patrimônio":
                 acumulados[fim(r)] = r
@@ -82,22 +96,31 @@ def regras(ocupadas=frozenset()):
     """As regras das janelas provadas, menos as que têm uma das linhas em ``ocupadas`` (canonical_id com outra regra curada, que já corrige a mesma janela)."""
     saida = []
     for motivo, r, deles in classificar(ler()):
-        if motivo not in PROVADAS or {r["id_controladores"], r["id_minoritarios"]} & ocupadas:
+        if motivo not in (*PROVADAS, VAZIA) or {r["id_controladores"], r["id_minoritarios"]} & ocupadas:
             continue
         if motivo == "trimestre":
             prova = f"lucro da demonstração individual do trimestre, R$ {r['individual'] / 1000:.0f} mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca."
+        elif motivo == "trimestre por diferença":
+            prova = (f"lucro da demonstração individual do trimestre, R$ {r['individual'] / 1000:.0f} mil, igual à parte dos controladores na DMPL do acumulado menos a do acumulado "
+                     f"anterior (R$ {r['dmpl_acumulado_anterior'] / 1000:.0f} mil, documento {r['documento_do_anterior']}).")
+        elif motivo == VAZIA:
+            prova = (f"lucro da demonstração individual do trimestre, R$ {r['individual'] / 1000:.0f} mil, que desmente a divisão; no acumulado, a DMPL mostra o mesmo erro. O número certo não "
+                     "se prova. Fica vazio.")
         else:
             prova = (f"DMPL consolidada, 5.05.01: controladores R$ {r['dmpl_controladores'] / 1000:.0f} mil e minoritários R$ {(r['dmpl_minoritarios'] or 0) / 1000:.0f} mil, que somam o total; "
                      f"lucro da demonstração individual de R$ {r['individual'] / 1000:.0f} mil.")
         onde = (f"DRE consolidada, {r['start_date']} a {r['end_date']}: lucro de R$ {r['total'] / 1000:.0f} mil, 3.11.01 de R$ {r['controladores'] / 1000:.0f} mil e 3.11.02 de "
                 f"R$ {r['minoritarios'] / 1000:.0f} mil. Prova, no mesmo documento: {prova} Regra {VERSAO}")
         for conta, publicado, novo, linha in (("3.11.01", r["controladores"], deles, r["id_controladores"]), ("3.11.02", r["minoritarios"], r["total"] - deles, r["id_minoritarios"])):
-            if publicado == novo:
+            if motivo != VAZIA and publicado == novo:
                 continue
+            if motivo == VAZIA:
+                acao = {"action": "restrict", "reason": "quarter_profit_split_contradicted_by_individual_statement", "category": "documentary_contradiction"}
+            else:
+                acao = {"action": "correct", "corrected_value": f"{novo:.0f}", "reason": "profit_split_from_statement_of_changes_in_equity", "category": "documentary_attribution_review"}
             match = {k: r[k] for k in ("company_id", "document_id")} | {"filing_version": int(r["filing_version"]), "statement_type": "DRE", "account_code": conta, "consolidated": True}
             match |= {k: r[k] for k in ("start_date", "end_date", "currency", "scale")} | {"equity_column": None, "exercise_order": r["exercise_order"], "canonical_id": linha}
-            saida.append({"rule_id": f"{PREFIXO}{r['document_id']}_{linha[:18]}", "match": match, "action": "correct", "corrected_value": f"{novo:.0f}",
-                          "reason": "profit_split_from_statement_of_changes_in_equity", "category": "documentary_attribution_review", "review_status": "approved",
+            saida.append({"rule_id": f"{PREFIXO_VAZIO if motivo == VAZIA else PREFIXO}{r['document_id']}_{linha[:18]}", "match": match, **acao, "review_status": "approved",
                           "expected_normalized_value": f"{publicado:.0f}", "source_url": RAD.format(r["document_id"]), "source_sha256": r["source_sha256"], "source_location": onde,
                           "evidence_available_date": r["filing_date"], "review_date": "2026-12-25"})
     return saida
@@ -105,11 +128,11 @@ def regras(ocupadas=frozenset()):
 
 def main(argumentos):
     catalogo = json.loads(REGRAS.read_text(encoding="utf8"))
-    antigas = [r for r in catalogo["rules"] if not r["rule_id"].startswith(PREFIXO)]
+    antigas = [r for r in catalogo["rules"] if not r["rule_id"].startswith(PREFIXOS)]
     novas = regras({r["match"].get("canonical_id") for r in antigas})
     if "--gravar" in argumentos:
         REGRAS.write_text(json.dumps(catalogo | {"rules": antigas + novas}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
-    elif [r for r in catalogo["rules"] if r["rule_id"].startswith(PREFIXO)] != novas:
+    elif [r for r in catalogo["rules"] if r["rule_id"].startswith(PREFIXOS)] != novas:
         raise SystemExit("regras_curadas.json não tem as regras que este script gera")
     if "--resumo" in argumentos:
         with open(PASTA / "resumo.csv", "w", encoding="utf8", newline="") as f:
