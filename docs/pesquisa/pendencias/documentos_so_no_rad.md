@@ -8,16 +8,14 @@ Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). O RAD da CVM r
 | --- | --- |
 | Notas de ITR e DFP e formulários mensais da tesouraria contraditória | [ff3_2_25_alertas.md](ff3_2_25_alertas.md) |
 
+**Lidos em 24/12/2026:** os 77 documentos do segundo lote, com as 58 linhas da FF3 que mudam e as que seguem sem valor ([leitura](../../../versionado/audits/ff3_quantidades_lote_rad_2_20261224/LEIA_ME.md)).
+
 ## Para o pedido seguinte
 
 Em ordem de efeito. Nenhum impede a Base 4.0: sem o documento, a linha fica como está ou sem valor, com a causa.
 
 | Documento | Companhia e linhas | O que ler |
 | --- | --- | --- |
-| IPE 721133 e 733123 | Inepar (007595), 08/2019 a 01/2020 | Quando as 398.266 ON da assembleia de 12/08/2019 foram subscritas (aviso de 12/11/2019) e a homologação das 37.091 ON de 31/01/2020 |
-| 18 FRE, item 15.1 (cerca de 133 MB) | 55 posições de 12 companhias; 41 linhas sem valor na última contagem | A tesouraria, que os dados abertos não trazem nesses casos; recontar na 2.25 definitiva antes de baixar ([ff3_2_25_quantidade.md](ff3_2_25_quantidade.md)) |
-| ITR de 30/09/2012, versão 1 (23412), e DFP de 31/12/2012, versão 2 (26437) | Rede Energia (003190), só o painel | Os números de antes da reapresentação de 21/11/2014 ([v17_errata_e_antigos.md](v17_errata_e_antigos.md)) |
-| Nota de empréstimos dos ITR de 03/2021 e 06/2021 | CR2, 0,01% do ativo ([lista](../../../versionado/audits/divida_pela_nota_20261224/ler_antes_da_rodada.csv)) | Se a conta é dívida |
-| IPE 1300404 (aviso de 07/11/2024) | Infracommerce (IFCM3), janela de 09/2024 | A relação exata de direitos por ação; só para registro, porque a janela fica suspensa com qualquer relação acima de 0,12 ([leitura](../../../versionado/audits/distribuicao_sem_marca_20261224/LEIA_ME.md)) |
-| IPE 512195 (proposta da administração, 26/04/2016) | Longdis (017434), 04/2016 | A quantidade do aumento homologado em 29/04/2016 (575.184 ON no FRE 56262, que só saiu em 12/05), escrita até o fim do mês |
-| Avisos de fevereiro e março de 2013 | Recrusul PN (RCSL4), 01/03/2013 | A causa do fator do Yahoo sem data ex na B3 ([estresse_retornos_cadastro.md](estresse_retornos_cadastro.md)) |
+| Aviso de 30/10/2025 sobre a venda de ações em tesouraria | OranjeBTC (027910), 10/2025 | Se escreve o saldo da tesouraria depois da conversão de 02/10/2025 |
+| ITR de 30/09/2012, versão 1 (23412) | Rede Energia (003190), só o painel | Os números de antes da reapresentação de 21/11/2014; a DFP de 31/12/2012, versão 2, já foi baixada ([v17_errata_e_antigos.md](v17_errata_e_antigos.md)) |
+| FRE 161755, versão 6 (20/10/2026), direito das ações | Schulz (014664), 10 e 11/2026, depois do mês de cobertura | Se a PN continua sem múltiplo sobre a ON (até 2022, "dividendo 10% maior"); é o que falta para as duas linhas saírem da trava da liquidez |

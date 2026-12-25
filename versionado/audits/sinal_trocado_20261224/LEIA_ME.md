@@ -117,6 +117,10 @@ São 201 células que ganham valor e 25 que o perdem, todas em `motor_perdidas.c
 
 **Uma célula fica errada até a correção seguinte:** BrasilAgro 03/2022, `net_income_owners_ttm`, com 806.635 em vez de 616.872. A companhia lançou o lucro dos controladores na linha dos minoritários; é o bloqueio B12 de `config/fase_f/rodada6.json`.
 
+**Ybyrá, com as versões 1 e 2 e o ITR 09/2025:** mudam 66 células na época e 52 na reapresentada, em `motor_perdidas_ybyra.csv` as 32 que ficam vazias (trimestres de 09 e 12/2025). O lucro do trimestre de 03/2025 passa de R$ 290.280 para R$ −290.234. Os doze meses dos controladores de 03 e 06/2025, na época, seguem errados por outro erro da companhia, no 2T24: bloqueio B13.
+
+**Soma das partes, seis companhias:** mudam 290 de 53.600 células na época e 225 de 57.440 na reapresentada. Dez se perdem (`motor_perdidas_soma_das_partes.csv`): oito da Bardella, porque o 3T23 e o 3T24 isolados não cabem nos acumulados que ela publicou, o que já era assim (B13), e duas da Viver, em que o valor antigo misturava a DFP 2024 reapresentada com o ITR original de 2025. A revisão independente refez os 46 valores de doze meses pelos dados abertos, e todos batem.
+
 ## Conferir
 
 ```
