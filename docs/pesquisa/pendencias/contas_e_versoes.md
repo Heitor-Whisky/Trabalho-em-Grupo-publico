@@ -55,3 +55,12 @@ A base principal não tem coluna de capex; o efeito é no painel. Código em `ma
 - **Limites:** a regra curada não tem fim, então uma versão posterior do próprio período que volte a zerar as contas não a desfaz. Na leitura de época, a 003190 fica com o zero de 19/09 a 20/11/2014, antes da entrega do próprio período reentregue.
 - **Errata da rodada5:** 115 células de época e 386 reapresentadas com valor copiado ([E9p](../../../versionado/audits/fase_e_20261213/pc/parte_e9p/LEIA_ME.md)).
 - O preparo incremental parava nos documentos antigos dessas regras. Resolvido nos PRs 46 e 115: o preparo refaz os controles pelas linhas liberadas da v17, com prova.
+
+## Contas que o próprio documento desmente: o que ficou aberto (24/12/2026)
+
+A regra e os casos estão em [erros_de_conta_20261224](../../../versionado/audits/erros_de_conta_20261224/LEIA_ME.md). Faltam:
+
+- **PRIO Forte (027740), 03/2024:** dois quadros do ITR 142299 trazem o lucro de 263.751, e o ITR 03/2025 publica 274.144. Ler no RAD antes de corrigir.
+- **Equatorial (020010), DFP 2011 v1 (14391):** a base usa 159.996, igual à parte dos controladores, e a versão 3 traz 246.169 no total. Alcança as formações 12/2011, 03/2012 e 06/2012. Ler no RAD.
+- **Coluna inteira de outro período:** Afluente 09/2014 (42296), CEG 09/2024 (142800), Auren 03/2021 (110699), Tecblu 09/2016 (60601) e Smiles 06/2020 (95060). O lucro está corrigido. A receita e o EBIT dessas colunas ficam como publicados, porque o documento não os prova.
+- **Fica (020630), ITR 09/2026 (162709):** a demonstração do resultado dos nove meses está toda zerada, com prejuízo de 5.130 nos outros quadros.
