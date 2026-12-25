@@ -91,6 +91,10 @@ def test_o_dicionario_da_rodada_e_o_de_origem_mais_as_chaves_do_roteiro(tmp_path
     lido.write_text(json.dumps(origem | {"version": "x", "capex_concession_works": {"enabled": True}}), encoding="utf8")
     assert mod.dicionario(cfg, no_pc=True)["estado"] == mod.OK
     velho = ROOT / "versionado/audits/ebitda_dfc_20261128/current_dictionary_20261128.json"
+    # o caminho de antes de 13/12/2026, em data/, é achado em versionado/, onde o arquivo está hoje
+    (configs / "current_config_v17.json").write_text(json.dumps({"dictionary": str(ROOT / "data" / velho.relative_to(ROOT / "versionado"))}), encoding="utf8")
+    assert mod.dicionario(cfg, no_pc=True)["estado"] == mod.PENDENTE
+    (configs / "current_config_v17.json").write_text(json.dumps({"dictionary": str(lido)}), encoding="utf8")
     lido.write_text(velho.read_text("utf8"), encoding="utf8")
     item = mod.dicionario(cfg, no_pc=True)
     assert item["estado"] == mod.PENDENTE and "dda_dfc_alternatives" in item["diferentes_da_rodada_anterior"]
