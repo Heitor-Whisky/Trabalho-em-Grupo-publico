@@ -552,3 +552,34 @@ def test_the_leverage_ratio_follows_the_net_debt_a_debt_or_cash_rule_changed(nam
     own = rules.attach_cells(pl.DataFrame([cell("C", "net_debt_ebitda", [rule["id"]])]), [rule], sources)
     assert own["regra"].to_list() == [rule["id"]]  # the ratio that does carry the mark is still covered
     assert rule["colunas_derivadas"] == rule["derivadas"]
+
+
+def test_a_cell_takes_the_marks_of_what_its_formula_reads_along_the_chain(tmp_path):
+    # rehearsal of 25/12/2026: averages, ratios and sums of quarters worked out after the rule do not carry its mark
+    types = {"reasons": pl.List(pl.String), "calculation_warnings": pl.List(pl.String), "component_documents": pl.List(pl.String), "formula": pl.String,
+             "calculation_route": pl.String, "result_available_from": pl.String}
+    cell = lambda company, variable, value, formula=None, day="2020-12-31", mark=None, warnings=(): {
+        "company_id": company, "reference_date": day, "variable": variable, "value": value, "formula": formula, "calculation_route": formula, "reasons": [mark] if mark else [],
+        "calculation_warnings": list(warnings), "component_documents": [], "result_available_from": None}
+    accepted, owners = rules.ACCEPTED, (rules.OWNERS_COPY,)
+
+    def view(value, mark=None):
+        rows = [cell("A", "assets_prior", value, "reported", mark=mark), cell("B", "assets_prior", value, "reported"), cell("A", "dda_quarter", value, "reported", "2020-06-30", mark),
+                cell("A", "dda_ttm", value, accepted), cell("A", "net_income_total_ttm", value, "reported", mark=mark),
+                cell("A", "net_income_owners_ttm", value, "reported", warnings=owners), cell("A", "stray", value, "reported"), cell("A", "unnamed_ratio", value, "ratio(assets_prior,cash)")]
+        for company in "AB":
+            rows += [cell(company, "assets_average", value, "average(assets,assets_prior)"), cell(company, "asset_turnover", value, "ratio(revenue_ttm,assets_average)")]
+        return pl.DataFrame(rows, schema_overrides=types)
+    view(1.0).write_parquet(tmp_path / "old.parquet")
+    view(2.0, "marca_da_regra").write_parquet(tmp_path / "new.parquet")
+    pl.DataFrame({"filing_date": ["2026-08-10"]}).write_parquet(tmp_path / "docs.parquet")
+    loaded = rules.load([_rule(tmp_path, marcas=["marca_da_regra"], variaveis=["assets_*", "asset_*", "dda_*", "net_income_*", "stray"])], tmp_path)
+    gate = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", rules=loaded, allowed_out=tmp_path / "ok.parquet",
+                               sources_out=tmp_path / "moved.parquet")
+    covered = {(r["company_id"], r["variable"]) for r in pl.read_parquet(tmp_path / "ok.parquet").iter_rows(named=True)}
+    assert covered == {("A", v) for v in ("assets_prior", "assets_average", "asset_turnover", "dda_quarter", "dda_ttm", "net_income_total_ttm", "net_income_owners_ttm")}
+    assert gate["reescritas"] == 5  # company B, the cell that reads nothing of the rule, and the ratio the rule does not name
+    marks = {(r["company_id"], r["variable"]): r["_marcas"] for r in pl.read_parquet(tmp_path / "moved.parquet").iter_rows(named=True)}
+    assert marks["A", "asset_turnover"] == ["ebitda_dfc"] and marks["B", "asset_turnover"] == [] and marks["A", "stray"] == []
+    restated = update.marked_changes(tmp_path / "old.parquet", tmp_path / "new.parquet", loaded, suffix="_restated")
+    assert "asset_turnover_restated" in restated["variable"].to_list() and set(restated["company_id"]) == {"A"}

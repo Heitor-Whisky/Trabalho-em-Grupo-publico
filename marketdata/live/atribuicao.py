@@ -33,7 +33,6 @@ from marketdata.live import rules as rule_files, update
 from marketdata.live.release import integration_partitions
 from marketdata.services.accepted_quarters import BREAK_ROUTE, PRESENTATION_BREAK, PROVEN_ROUTE
 from marketdata.services.dre_route import EXCEPTION
-from marketdata.services.profit_identity import ROUTE_NAMES
 from marketdata.utils.paths import localizar_textos
 
 REGRAS = "versionado/live/regras_release"
@@ -47,9 +46,7 @@ MARCAS_FORA = {EXCEPTION, "conflito_rotas_desempate_20261213"}
 MARCAS_A_MAIS = {"quebras_receita_20261130": [PRESENTATION_BREAK, BREAK_ROUTE, PROVEN_ROUTE]}  # regra de antes das marcas
 # das regras antigas, a ordem da R5; a que não está aqui vem depois
 ORDEM = ["acumulado_contraditado", "versao_substituida", "rota_dre", "identidade_lucro", "dva_contradiz", "conflito_rotas", "veiculo"]
-CRUZADA = re.compile(r"(\w+)\(t\)/\1\(t-(\d+)q\)-1")  # panel_growth.cross_row_for_key
-ACEITOS = ROUTE_NAMES["S"]
-COPIA = re.compile(r"explicit_alias_(\w+)")  # a célula que repete outra da mesma data: net_debt_ebitda é a net_debt_ebitda_identified
+ACEITOS = rule_files.ACCEPTED
 SAIDA = {"lado": pl.String, "company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "tipo": pl.String, "valor_antes": pl.String,
          "valor_depois": pl.String, "status_antes": pl.String, "status_depois": pl.String, "formula_antes": pl.String, "formula_depois": pl.String,
          "rota_antes": pl.String, "rota_depois": pl.String, "causa": pl.String, "derivada": pl.Boolean, "fonte": pl.String, "causas": pl.List(pl.String),
@@ -135,7 +132,8 @@ def _marcas(path: Optional[Path], chaves: pl.DataFrame, colunas, marcas: list) -
 
 
 def _origem(path: Path, chaves: pl.DataFrame) -> pl.DataFrame:
-    colunas = {"formula": pl.String, "calculation_route": pl.String, "observation_document": pl.String, "component_documents": pl.List(pl.String)}
+    colunas = {"formula": pl.String, "calculation_route": pl.String, "observation_document": pl.String, "component_documents": pl.List(pl.String),
+               "calculation_warnings": pl.List(pl.String)}
     if not path.exists():
         return pl.DataFrame(schema={**{k: pl.String for k in KEY}, **colunas})
     tem = pl.read_parquet_schema(path)
@@ -164,7 +162,7 @@ def celulas_mudadas(antes: Path, depois: Path, marcas: list, integracao: tuple =
         lidas = pl.concat([_marcas(path, chaves, update.LINEAGE_MARK_COLUMNS, marcas), _marcas(extra, chaves, ("reasons", "calculation_warnings", "hypotheses_json"), marcas)])
         por_celula = lidas.group_by(KEY).agg(pl.col("_m").explode().drop_nulls().unique())
         lados.append({tuple(r[k] for k in KEY): r for r in _origem(path, chaves).join(por_celula, on=KEY, how="left").iter_rows(named=True)})
-    vazia = {"formula": None, "calculation_route": None, "observation_document": None, "component_documents": None, "_m": None}
+    vazia = {"formula": None, "calculation_route": None, "observation_document": None, "component_documents": None, "calculation_warnings": None, "_m": None}
     celulas = []
     for r in junto.sort(KEY).iter_rows(named=True):
         velha, nova = (lado.get(tuple(r[k] for k in KEY), vazia) for lado in lados)
@@ -172,30 +170,18 @@ def celulas_mudadas(antes: Path, depois: Path, marcas: list, integracao: tuple =
         celulas.append({**{k: r[k] for k in KEY}, "tipo": tipo(r["value_decimal"], r["value_decimal@d"], bool(r["_ha"]), bool(r["_ha@d"])),
                         "valor_antes": r["value_decimal"], "valor_depois": r["value_decimal@d"], "status_antes": r["status"], "status_depois": r["status@d"],
                         "formula_antes": velha["formula"], "formula_depois": nova["formula"], "rota_antes": velha["calculation_route"],
-                        "rota_depois": nova["calculation_route"], "_antes": set(velha["_m"] or []), "_depois": set(nova["_m"] or []), "_documentos": citados})
+                        "rota_depois": nova["calculation_route"], "avisos_antes": velha["calculation_warnings"], "avisos_depois": nova["calculation_warnings"], "_antes": set(velha["_m"] or []), "_depois": set(nova["_m"] or []), "_documentos": citados})
     return a.height, b.height, celulas
 
 
 def fontes(celula: dict, regras: list) -> set:
-    """Os pares (data, variável) que a célula lê, pela fórmula das duas rodadas; só a fórmula que é um código, sem os nomes, usa a tabela ``derivadas`` das regras."""
-    data, nome, lidas, escrita = celula["reference_date"], celula["variable"], set(), False
-    for formula, rota in ((celula["formula_antes"], celula["rota_antes"]), (celula["formula_depois"], celula["rota_depois"])):
-        if rota == ACEITOS or formula == ACEITOS:
-            escrita = True
-            lidas |= {(quarter_end(data, -i), nome.removesuffix("_ttm") + "_quarter") for i in range(4)}
-        elif formula and (cruzada := CRUZADA.fullmatch(formula)):
-            escrita = True
-            lidas |= {(data, cruzada[1]), (quarter_end(data, -int(cruzada[2])), cruzada[1])}
-        elif formula and (copia := COPIA.fullmatch(formula)):
-            escrita = True
-            lidas.add((data, copia[1]))
-        elif formula and re.search(r"[(/+]", formula):
-            escrita = True
-            lidas |= {(data, n) for n in re.findall(r"\w+", formula)}
-    if not escrita:
-        for regra in regras:
-            if spec := rule_files.derived_spec(nome, regra, "variaveis"):
-                lidas |= {(quarter_end(data, -(m // 3)), f) for f in spec["fontes"] for m in spec.get("meses", [0])}
+    """Os pares (data, variável) que a célula lê, pela fórmula das duas rodadas (rules.cells_read); só a fórmula que é um código, sem os nomes, usa a tabela
+    ``derivadas`` das regras."""
+    data, nome = celula["reference_date"], celula["variable"]
+    lidas = rule_files.cells_read(data, nome, [(celula[f"formula_{q}"], celula[f"rota_{q}"], celula.get(f"avisos_{q}")) for q in ("antes", "depois")])
+    if lidas is None:
+        lidas = {(quarter_end(data, -(m // 3)), f) for regra in regras if (spec := rule_files.derived_spec(nome, regra, "variaveis"))
+                 for f in spec["fontes"] for m in spec.get("meses", [0])}
     return lidas - {(data, nome)}
 
 

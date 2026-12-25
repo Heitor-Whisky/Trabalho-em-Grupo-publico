@@ -1313,6 +1313,28 @@ def _cell_marks(cells: pl.DataFrame, rules: list, new_path: Path, old: pl.DataFr
     return pl.concat(found) if found else rule_files.lineage_marks(pl.DataFrame(schema={k: pl.String for k in [*key, "_texto"]}), rules)
 
 
+def _formulas(paths: list, cells: pl.DataFrame) -> list:
+    """The formula, route and warnings of ``cells`` in each lineage file: what rules.inherited_marks reads."""
+    columns = {"formula": pl.String, ROUTE: pl.String, "calculation_warnings": pl.List(pl.String)}
+    companies, frames = cells["company_id"].unique().to_list(), []
+    for path in paths:
+        has = pl.read_parquet_schema(path)
+        frames.append(pl.scan_parquet(path).filter(pl.col("company_id").is_in(companies)).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+                      .select("company_id", "reference_date", "variable", *[(pl.col(c) if c in has else pl.lit(None)).cast(t).alias(c) for c, t in columns.items()])
+                      .join(cells.lazy(), on=["company_id", "reference_date", "variable"], how="semi").collect())
+    return frames
+
+
+def _marks_of_changes(tracked: pl.DataFrame, rules: list, old_path: Path, new_path: Path, old: pl.DataFrame, extra: list) -> pl.DataFrame:
+    """_cell_marks of the changed cells, and those a cell without any takes from the changed cells its formula reads (rules.inherited_marks)."""
+    from marketdata.live import rules as rule_files
+
+    key = ["company_id", "reference_date", "variable"]
+    marks = _cell_marks(tracked.select(key), rules, new_path, old, extra)
+    moved = tracked.filter("mudou_valor").select(key)
+    return rule_files.inherited_marks(marks, moved, _formulas([old_path, new_path], moved.join(marks, on=key, how="anti")), rules)
+
+
 def marked_changes(old_path: Path, new_path: Path, rules: list, suffix: str = "", partitions: Optional[Path] = None) -> pl.DataFrame:
     """The cells of two lineages of one view that changed (_changed_cells, the route included) and carry the marks of a rule (rules.MARKS), as
     (company_id, reference_date, variable + ``suffix``, mudou_valor, _marcas): the restated view's for the panel's ``*_restated`` columns, which update.rewrite_gate (point in time)
@@ -1334,7 +1356,7 @@ def marked_changes(old_path: Path, new_path: Path, rules: list, suffix: str = ""
         old, new = read(old_path), read(new_path)
         tracked = _changed_cells(old, new, named(set(old["variable"].unique().to_list()) | set(new["variable"].unique().to_list())))
         if tracked.height:
-            marks = _cell_marks(tracked.select("company_id", "reference_date", "variable"), rules, new_path, old, extra)
+            marks = _marks_of_changes(tracked, rules, old_path, new_path, old, extra)
             found.append(tracked.join(marks, on=["company_id", "reference_date", "variable"], how="inner"))
     if not found:
         return pl.DataFrame(schema=schema)
@@ -1379,7 +1401,7 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
         if rules:
             tracked = _changed_cells(old, new, named(set(old["variable"].unique().to_list()) | set(new["variable"].unique().to_list())))
             if with_marks:
-                marks = _cell_marks(tracked.select("company_id", "reference_date", "variable"), rules, new_path, old, extra)
+                marks = _marks_of_changes(tracked, rules, old_path, new_path, old, extra)
                 tracked = tracked.join(marks, on=["company_id", "reference_date", "variable"], how="left").with_columns(pl.col("_marcas").fill_null(pl.lit([], dtype=pl.List(pl.String))))
                 wrong = wrong.join(marks, on=["company_id", "reference_date", "variable"], how="left").with_columns(pl.col("_marcas").fill_null(pl.lit([], dtype=pl.List(pl.String))))
             moved.append(tracked)
