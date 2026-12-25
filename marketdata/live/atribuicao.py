@@ -6,14 +6,15 @@ Lê as partições finais das duas rodadas (``<lado>/reintegrado/partitions``), 
 em que ``value_decimal`` ou ``status`` difere, ou que só existe numa das rodadas. Fica no lugar dos scripts da R5 e da R5b (11/12/2026,
 versionado/audits/conferencia_20261209/pc/parte_r5 e parte_r5b), que precisaram de duas passadas.
 
-As causas vêm de três fontes:
+As causas vêm de quatro fontes:
 - **regra**: as ``marcas`` dos arquivos de versionado/live/regras_release (marketdata/live/rules.py), os mesmos que a publicação lê, na linhagem da célula
   (``update.LINEAGE_MARK_COLUMNS``) e nas partições da integração. Só conta a marca que está na rodada nova e não estava na anterior: a que já estava não
   explica mudança e a que saiu não diz por quê, e as duas ficam como pista (``marcas_nas_duas``, ``marcas_que_sairam``). ``--regra`` diz quais regras são novas nesta rodada; as outras são as antigas;
+- **variável nova**: a variável que a rodada anterior não tinha em companhia nenhuma tem por causa a regra que a declara pelo nome, também na célula vazia;
 - **documento**: a célula nova cita documento que a rodada anterior não tinha (ou que o corte dela não alcançava), ou a antiga citava um que saiu. A
   versão anterior de um documento que a rodada anterior só tinha reapresentado é a versão 1 do RAD (``VERSAO1``);
 - **derivada**: a célula sem causa própria que lê outra célula mudada herda a causa dela, seguindo a fórmula: na mesma data (receitas), doze meses antes
-  (``cross_row_panel_ratio``) ou nos quatro trimestres aceitos. A R5 dava a causa mais comum da data; aqui a fonte tem de ser lida pela célula.
+  (``cross_row_panel_ratio``) ou nos quatro trimestres aceitos; a cópia (``explicit_alias_``) lê a célula que repete. A R5 dava a causa mais comum da data; aqui a fonte tem de ser lida pela célula.
 
 Ordem quando há mais de uma: regra nova, documento, regra antiga (marca antiga que aparece por causa de um documento novo é efeito dele); na célula que só
 existe num lado, o documento primeiro. ``causas`` guarda todas. O que sobra vai para ``sem_causa.csv``, e o comando sai com código 1.
@@ -48,6 +49,7 @@ MARCAS_A_MAIS = {"quebras_receita_20261130": [PRESENTATION_BREAK, BREAK_ROUTE, P
 ORDEM = ["acumulado_contraditado", "versao_substituida", "rota_dre", "identidade_lucro", "dva_contradiz", "conflito_rotas", "veiculo"]
 CRUZADA = re.compile(r"(\w+)\(t\)/\1\(t-(\d+)q\)-1")  # panel_growth.cross_row_for_key
 ACEITOS = ROUTE_NAMES["S"]
+COPIA = re.compile(r"explicit_alias_(\w+)")  # a célula que repete outra da mesma data: net_debt_ebitda é a net_debt_ebitda_identified
 SAIDA = {"lado": pl.String, "company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "tipo": pl.String, "valor_antes": pl.String,
          "valor_depois": pl.String, "status_antes": pl.String, "status_depois": pl.String, "formula_antes": pl.String, "formula_depois": pl.String,
          "rota_antes": pl.String, "rota_depois": pl.String, "causa": pl.String, "derivada": pl.Boolean, "fonte": pl.String, "causas": pl.List(pl.String),
@@ -72,9 +74,9 @@ def carregar_regras(root: Path, novas=()) -> list:
     for nova, regra in [(True, r) for r in pedidas] + [(False, antigas[f]) for f in velhas]:
         marcas = [m for m in regra["marcas"] if m not in MARCAS_FORA]
         if any(PRIMEIRO_TRIMESTRE in m for m in marcas):
-            saida.append({"id": "primeiro_trimestre", "marcas": [PRIMEIRO_TRIMESTRE], "nova": nova, "derivadas": {}})
+            saida.append({"id": "primeiro_trimestre", "marcas": [PRIMEIRO_TRIMESTRE], "nova": nova, "derivadas": {}, "variaveis": []})
             marcas = [m for m in marcas if PRIMEIRO_TRIMESTRE not in m]
-        saida.append({"id": regra["id"], "marcas": marcas, "nova": nova, "derivadas": regra.get("derivadas", {})})
+        saida.append({"id": regra["id"], "marcas": marcas, "nova": nova, "derivadas": regra.get("derivadas", {}), "variaveis": regra["variaveis"]})
     return saida
 
 
@@ -184,6 +186,9 @@ def fontes(celula: dict, regras: list) -> set:
         elif formula and (cruzada := CRUZADA.fullmatch(formula)):
             escrita = True
             lidas |= {(data, cruzada[1]), (quarter_end(data, -int(cruzada[2])), cruzada[1])}
+        elif formula and (copia := COPIA.fullmatch(formula)):
+            escrita = True
+            lidas.add((data, copia[1]))
         elif formula and re.search(r"[(/+]", formula):
             escrita = True
             lidas |= {(data, n) for n in re.findall(r"\w+", formula)}
@@ -194,15 +199,24 @@ def fontes(celula: dict, regras: list) -> set:
     return lidas - {(data, nome)}
 
 
-def atribuir(celulas: list, regras: list, entrou: Optional[dict] = None, saiu: frozenset = frozenset()) -> list:
-    """As células mudadas de uma companhia (``celulas_mudadas``) com ``causa``, ``derivada``, ``fonte`` e as pistas do que ficou sem causa."""
+def variaveis_novas(antes: Path, depois: Path) -> set:
+    """As variáveis que as partições de ``depois`` têm e nenhuma de ``antes`` tinha."""
+    antes_, depois_ = (set(pl.scan_parquet(pasta / "*.parquet").select(pl.col("variable").cast(pl.String).unique()).collect(engine="streaming")["variable"])
+                       for pasta in (antes, depois))
+    return depois_ - antes_
+
+
+def atribuir(celulas: list, regras: list, entrou: Optional[dict] = None, saiu: frozenset = frozenset(), criadas: frozenset = frozenset()) -> list:
+    """As células mudadas de uma companhia (``celulas_mudadas``) com ``causa``, ``derivada``, ``fonte`` e as pistas do que ficou sem causa. ``criadas``: as
+    variáveis que a rodada anterior não tinha (``variaveis_novas``); a causa da célula dela é a regra que a declara pelo nome, com valor ou vazia."""
+    criou = {v: r["id"] for r in regras for v in r["variaveis"] if v in criadas}
     entrou = entrou or {}
     ids = lambda nova: [r["id"] for r in regras if r["nova"] == nova]
     ordem = {c: i for i, c in enumerate([*ids(True), VERSAO1, DOCUMENTO, RETIRADO, *ids(False)])}
     indice = {(c["reference_date"], c["variable"]): c for c in celulas}
     for c in celulas:
         apareceu = c["_depois"] - c["_antes"]
-        achadas = regras_da_celula(apareceu, c["_depois"], regras)
+        achadas = regras_da_celula(apareceu, c["_depois"], regras) or [criou[v] for v in [c["variable"]] if v in criou]
         antes, depois = c["_documentos"]
         documento = {entrou[d] for d in depois - antes if d in entrou} | ({RETIRADO} if (antes - depois) & saiu else set())
         so_um_lado = c["tipo"] in ("so_nova", "so_anterior")
@@ -248,13 +262,15 @@ def executar(rotulo: str, anterior: str, novas=(), saida: Optional[Path] = None,
         entrou, saiu = documentos_mudados(_documentos(antes, lado), _documentos(run, lado))
         integracao = [integration_partitions(r, lado) for r in (antes, run)]
         conta = {"celulas_antes": 0, "celulas_depois": 0, "companhias_so_antes": sorted(nomes[0] - nomes[1]), "companhias_so_depois": sorted(nomes[1] - nomes[0])}
+        criadas = variaveis_novas(*pastas)
+        conta["variaveis_novas"] = sorted(criadas)
         partes = []
         for nome in sorted(nomes[0] | nomes[1]):
             n_antes, n_depois, celulas = celulas_mudadas(*[p / nome for p in pastas], marcas, tuple(p / nome if p else None for p in integracao))
             conta["celulas_antes"] += n_antes
             conta["celulas_depois"] += n_depois
             if celulas:
-                linhas = [{k: c.get(k) for k in SAIDA} | {"lado": lado} for c in atribuir(celulas, regras, entrou, saiu)]
+                linhas = [{k: c.get(k) for k in SAIDA} | {"lado": lado} for c in atribuir(celulas, regras, entrou, saiu, criadas)]
                 partes.append(pl.DataFrame(linhas, schema=SAIDA))
         tabela = pl.concat(partes) if partes else pl.DataFrame(schema=SAIDA)
         tabela.write_parquet(saida / f"celulas_{lado}.parquet")
