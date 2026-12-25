@@ -16,17 +16,22 @@ O pesquisador escolheu em 25/12/2026, 00:08 UTC, **usar a mutação do patrimôn
 
 | Situação | Janelas | Documentos | O que acontece |
 | --- | ---: | ---: | --- |
-| As duas partes da DMPL somam o total (folga de R$ 4 mil) e o lucro individual é o dos controladores (folga de R$ 2 mil) | 609 | 428 | Vale a DMPL |
-| Trimestre isolado de um acumulado corrigido; a parte dos controladores é o lucro individual, e o resto é zero ou um valor que a companhia pôs numa das duas linhas | 186 | 124 | Vale o lucro individual |
-| Trimestre isolado de um acumulado corrigido, em que a DMPL deste documento menos a do acumulado anterior dá o lucro individual | 44 | 33 | Vale o lucro individual |
-| Trimestre isolado de um acumulado corrigido, com o lucro individual longe do publicado e sem prova da divisão | 27 | 25 | As duas linhas ficam vazias, com causa |
+| As duas partes da DMPL somam o total (folga de R$ 4 mil) e o lucro individual é o dos controladores (folga de R$ 2 mil) | 592 | 413 | Vale a DMPL |
+| Trimestre isolado de um acumulado corrigido; a parte dos controladores é o lucro individual, e o resto é zero ou um valor que a companhia pôs numa das duas linhas | 177 | 116 | Vale o lucro individual |
+| Trimestre isolado de um acumulado corrigido, em que a DMPL deste documento menos a do acumulado anterior dá o lucro individual | 42 | 32 | Vale o lucro individual |
+| Trimestre isolado de um acumulado corrigido, com o lucro individual longe do publicado e sem prova da divisão | 24 | 22 | As duas linhas ficam vazias, com causa |
+| Trimestre isolado cujo lucro total não é o acumulado menos o anterior | 9 | 9 | As duas linhas ficam vazias, com causa |
+| A DMPL dá aos minoritários um lucro que a DRE não traz, e o patrimônio deles fica parado (JHSF, 09/2019) | 2 | 2 | As duas linhas ficam vazias, com causa |
+| A soma falha exatamente pela parte dos minoritários, e a dos controladores só difere por arredondamento | 15 | 13 | Nada: na DRE falta somar os minoritários ao total |
 | Há minoritários no patrimônio (DMPL ou balanço), e a DMPL não lhes dá lucro nenhum | 379 | 271 | Nada: o branco da DMPL não prova zero |
-| O acumulado do documento não foi corrigido | 339 | 227 | Nada |
+| O acumulado do documento não foi corrigido | 347 | 227 | Nada |
 | A DMPL não soma o total | 140 | 138 | Nada |
 | O lucro individual não confirma | 118 | 89 | Nada |
-| Outros: as duas linhas já vazias (23), diferença de arredondamento (9), DRE certa (31), outra correção (8), regra do catálogo da v17 (6) | 77 | | Nada |
+| Outros: as duas linhas já vazias (22), diferença de arredondamento (9), DRE certa (29), outra correção (8), regra do catálogo da v17 (6) | 74 | | Nada |
 
-As janelas corrigidas que a regra `OWNERS_IN_NCI_LINE_` já grava ficam com ela, porque o valor é o mesmo. As demais dão 1.205 regras `OWNERS_FROM_EQUITY_STATEMENT_` e 54 `OWNERS_QUARTER_CONTRADICTED_`, em 367 documentos de 122 companhias. A DMPL não traz trimestre isolado, e por isso ele tem critério próprio.
+As janelas corrigidas que a regra `OWNERS_IN_NCI_LINE_` já grava ficam com ela, porque o valor é o mesmo. As demais dão 1.151 regras `OWNERS_FROM_EQUITY_STATEMENT_` e 70 `OWNERS_SPLIT_CONTRADICTED_`, em 354 documentos de 120 companhias. A DMPL não traz trimestre isolado, e por isso ele tem critério próprio. O acumulado anterior é o do último documento já entregue; onde as tabelas extraídas não o trazem, o total vem dos dados abertos da CVM.
+
+**Exceção escrita.** Há janelas em que a soma também falha pela parte dos minoritários, de R$ 1 a 3 mil, mas a dos controladores está errada em milhões: o Mercantil do Brasil (005770, 03/2021, 03/2024 e 03/2025, publica zero) e a 011070 (06 e 09/2014, partilha entre os acionistas). Nelas vale a DMPL para os controladores, e a linha dos minoritários recebe o que falta para o total, até R$ 4 mil.
 
 A regra vale desde a entrega do documento, porque a prova está nele. O valor publicado continua guardado.
 
@@ -38,6 +43,7 @@ A regra vale desde a entrega do documento, porque a prova está nele. O valor pu
 
 - **Inepar, Lix da Cunha, Cambuci e Aliança da Bahia.** Têm minoritários de verdade, e a DMPL só deixa a coluna deles em branco no lucro. A divisão da DRE está certa.
 - **Springer, 03/2017.** A divisão certa é −4.411 e +54 (R$ mil), mas a DMPL do documento não traz os minoritários e não soma o total. Fica como publicada.
+- **021180, 2T24 (141269 e 151341).** O lucro total do trimestre está com o sinal trocado (+11.064; os acumulados dão −11.064). A divisão fica vazia aqui, e o total é da correção do sinal.
 - **Tereos, DFP 03/2013 (29333).** Não é erro: a DMPL, a DVA e o lucro individual do documento dão zero aos controladores. A DFP 03/2014 reapresentou o número.
 - **Lucro dos minoritários lançado como operação descontinuada** (25858 e 60900, e a Equatorial). O total também muda, e a correção é outra.
 
@@ -49,6 +55,6 @@ python versionado/audits/divisao_do_lucro_20261225/gerar_regras.py
 
 Sem `--gravar`, só confere que as regras do arquivo são as que saem das janelas. `tests/test_divisao_do_lucro.py` faz o mesmo e testa o critério.
 
-- **Contra outros documentos.** Onde outro documento da companhia publica a mesma janela com o mesmo total e uma divisão, 160 batem com o valor da regra e 16 diferem. Nas 16, ou o outro documento repete o erro, ou o próprio documento tem três fontes de acordo contra ele (121195 e 124689).
-- **Controles do motor** (`AccountingControls`), com e sem as regras `OWNERS_`, nas linhas da DRE, da DMPL e do balanço desses documentos: mudam as linhas das regras e 356 que o controle da soma deixava vazias e que voltam com o valor publicado, porque a soma agora fecha. Nenhuma outra célula muda.
+- **Contra outros documentos.** Onde outro documento da companhia publica a mesma janela com o mesmo total e uma divisão, 159 batem com o valor da regra e 18 diferem. Nas 18, ou o outro documento repete o erro, ou o próprio documento tem três fontes de acordo contra ele (124689 e 121195). O 121195 (024716, comparativo de 09/2021 no ITR 09/2022) é reapresentação: o ITR original traz 283.697 e 940, com todas as fontes dele de acordo. A regra vale desde a entrega do 121195, 27/10/2022.
+- **Controles do motor** (`AccountingControls`), com e sem as regras `OWNERS_`, nas linhas da DRE, da DMPL e do balanço desses documentos: mudam as linhas das regras e 344 que o controle da soma deixava vazias e que voltam com o valor publicado, porque a soma agora fecha. Nenhuma outra célula muda.
 - **As 285 janelas corrigidas no PR anterior**, conferidas pela DMPL das tabelas da v17: 114 batem; 162 não têm a linha (101 são trimestres isolados, e em 70 deles o acumulado do documento tem DMPL); 9 divergem porque a DMPL está em branco ou traz outro período, com o total e o lucro individual confirmando a correção. Nenhum desses documentos traz minoritários no período corrigido.

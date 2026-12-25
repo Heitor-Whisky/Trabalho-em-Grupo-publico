@@ -49,7 +49,7 @@ def test_o_b1_fecha_pela_prova_do_pc_e_nao_pela_existencia_de_regra_antiga(tmp_p
     assert mod.prova_b1()["ok"] is False
     saida = tmp_path / b1["prova"]
     saida.parent.mkdir(parents=True)
-    contagem = {"documentos_na_rodada": 569, "regras_na_rodada": 9233, "documentos_de_regra_fora_da_rodada": {"162005 v1": 4, "162016 v1": 8, "162632 v1": 6, "162684 v1": 31, "162721 v1": 16}}
+    contagem = {"documentos_na_rodada": 557, "regras_na_rodada": 9195, "documentos_de_regra_fora_da_rodada": {"162005 v1": 4, "162016 v1": 8, "162632 v1": 6, "162684 v1": 31, "162721 v1": 16}}
     saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia": 1}, "controles": {"regras_na_rodada": contagem}, "regras_nao_aplicadas": []}), encoding="utf8")
     assert mod.prova_b1()["ok"] is True
     saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia_pela_marca": 1}, "controles": {"regras_na_rodada": contagem}}), encoding="utf8")

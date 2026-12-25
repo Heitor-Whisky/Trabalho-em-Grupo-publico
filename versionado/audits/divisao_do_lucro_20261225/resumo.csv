@@ -359,22 +359,22 @@ há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_004774,33098,2
 o acumulado do documento não foi corrigido,BR_CVM_004774,33098,2,2013-07-01,2013-09-30,2072000,1974000,98000,
 a DMPL não soma o total,BR_CVM_004774,40827,1,2013-01-01,2013-06-30,-6049000,-6343000,294000,
 o acumulado do documento não foi corrigido,BR_CVM_004774,40827,1,2013-04-01,2013-06-30,-3908000,-4061000,153000,
-mutação do patrimônio,BR_CVM_004774,40827,1,2014-01-01,2014-06-30,-3804000,-3808000,4000,-3804000
-trimestre,BR_CVM_004774,40827,1,2014-04-01,2014-06-30,-2372000,-2556000,184000,-2372000
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_004774,40827,1,2014-01-01,2014-06-30,-3804000,-3808000,4000,
+o acumulado do documento não foi corrigido,BR_CVM_004774,40827,1,2014-04-01,2014-06-30,-2372000,-2556000,184000,
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_004774,42685,1,2013-01-01,2013-09-30,-4272000,-4664000,392000,
 o acumulado do documento não foi corrigido,BR_CVM_004774,42685,1,2013-07-01,2013-09-30,2072000,1974000,98000,
 a DMPL não soma o total,BR_CVM_004774,42685,1,2014-01-01,2014-09-30,14807000,14748000,59000,
 o acumulado do documento não foi corrigido,BR_CVM_004774,42685,1,2014-07-01,2014-09-30,18612000,18557000,55000,
-mutação do patrimônio,BR_CVM_004774,50159,1,2014-01-01,2014-06-30,-3804000,-3808000,4000,-3804000
-trimestre,BR_CVM_004774,50159,1,2014-04-01,2014-06-30,-2372000,-2556000,184000,-2372000
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_004774,50159,1,2014-01-01,2014-06-30,-3804000,-3808000,4000,
+o acumulado do documento não foi corrigido,BR_CVM_004774,50159,1,2014-04-01,2014-06-30,-2372000,-2556000,184000,
 a DMPL não soma o total,BR_CVM_004774,50159,1,2015-01-01,2015-06-30,-4655000,-4925000,270000,
 o acumulado do documento não foi corrigido,BR_CVM_004774,50159,1,2015-04-01,2015-06-30,-2081000,-2221000,140000,
 a DMPL não soma o total,BR_CVM_004774,79995,2,2015-01-01,2015-06-30,-4655000,-4925000,270000,
 o acumulado do documento não foi corrigido,BR_CVM_004774,79995,2,2015-04-01,2015-06-30,-2081000,-2221000,140000,
-mutação do patrimônio,BR_CVM_004774,79995,2,2016-01-01,2016-06-30,-10912000,-10915000,3000,-10912000
-trimestre,BR_CVM_004774,79995,2,2016-04-01,2016-06-30,-8182000,-8019000,-163000,-8181000
-mutação do patrimônio,BR_CVM_004774,79999,3,2016-01-01,2016-06-30,-10912000,-10915000,3000,-10912000
-trimestre,BR_CVM_004774,79999,3,2016-04-01,2016-06-30,-8182000,-8019000,-163000,-8181000
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_004774,79995,2,2016-01-01,2016-06-30,-10912000,-10915000,3000,
+o acumulado do documento não foi corrigido,BR_CVM_004774,79995,2,2016-04-01,2016-06-30,-8182000,-8019000,-163000,
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_004774,79999,3,2016-01-01,2016-06-30,-10912000,-10915000,3000,
+o acumulado do documento não foi corrigido,BR_CVM_004774,79999,3,2016-04-01,2016-06-30,-8182000,-8019000,-163000,
 a DMPL não soma o total,BR_CVM_004774,79999,3,2017-01-01,2017-06-30,-3289000,-3523000,234000,
 o acumulado do documento não foi corrigido,BR_CVM_004774,79999,3,2017-04-01,2017-06-30,-2375000,-2504000,129000,
 mutação do patrimônio,BR_CVM_004820,142664,1,2024-01-01,2024-09-30,-6165000000,-6161000000,-492000000,-5673000000
@@ -456,13 +456,13 @@ há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_005770,26520,2
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_005770,32384,1,2012-01-01,2012-09-30,53841000,53837000,4000,
 o acumulado do documento não foi corrigido,BR_CVM_005770,32384,1,2012-07-01,2012-09-30,24116000,24116000,0,
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_005770,36898,1,2013-01-01,2013-03-31,20123000,20144000,-21000,
-mutação do patrimônio,BR_CVM_005770,46516,1,2015-01-01,2015-03-31,2147000,2143000,4000,2147000
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_005770,46516,1,2015-01-01,2015-03-31,2147000,2143000,4000,
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_005770,49660,1,2015-01-01,2015-06-30,9654000,9647000,7000,
 o acumulado do documento não foi corrigido,BR_CVM_005770,49660,1,2015-04-01,2015-06-30,7508000,7504000,4000,
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_005770,51524,1,2015-01-01,2015-09-30,9817000,9807000,10000,
 o acumulado do documento não foi corrigido,BR_CVM_005770,51524,1,2015-07-01,2015-09-30,163000,160000,3000,
-mutação do patrimônio,BR_CVM_005770,56060,1,2015-01-01,2015-03-31,2147000,2143000,4000,2147000
-mutação do patrimônio,BR_CVM_005770,56060,1,2016-01-01,2016-03-31,4448000,4445000,3000,4448000
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_005770,56060,1,2015-01-01,2015-03-31,2147000,2143000,4000,
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_005770,56060,1,2016-01-01,2016-03-31,4448000,4445000,3000,
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_005770,58723,1,2015-01-01,2015-06-30,9654000,9647000,7000,
 o acumulado do documento não foi corrigido,BR_CVM_005770,58723,1,2015-04-01,2015-06-30,7508000,7505000,3000,
 a DMPL não soma o total,BR_CVM_005770,58723,1,2016-01-01,2016-06-30,18274000,18268000,6000,
@@ -471,7 +471,7 @@ há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_005770,60548,1
 o acumulado do documento não foi corrigido,BR_CVM_005770,60548,1,2015-07-01,2015-09-30,163000,160000,3000,
 a DMPL não soma o total,BR_CVM_005770,60548,1,2016-01-01,2016-09-30,22460000,22457000,3000,
 o acumulado do documento não foi corrigido,BR_CVM_005770,60548,1,2016-07-01,2016-09-30,4187000,4190000,-3000,
-mutação do patrimônio,BR_CVM_005770,65731,1,2017-01-01,2017-03-31,6441000,6437000,4000,6441000
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_005770,65731,1,2017-01-01,2017-03-31,6441000,6437000,4000,
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_005770,67677,1,2016-01-01,2016-06-30,18274000,18268000,6000,
 o acumulado do documento não foi corrigido,BR_CVM_005770,67677,1,2016-04-01,2016-06-30,13826000,13822000,4000,
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_005770,67677,1,2017-01-01,2017-06-30,9403000,9389000,14000,
@@ -480,16 +480,16 @@ há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_005770,69577,1
 o acumulado do documento não foi corrigido,BR_CVM_005770,69577,1,2016-07-01,2016-09-30,4186000,4189000,-3000,
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_005770,69577,1,2017-01-01,2017-09-30,39668000,39650000,18000,
 o acumulado do documento não foi corrigido,BR_CVM_005770,69577,1,2017-07-01,2017-09-30,30266000,30262000,4000,
-mutação do patrimônio,BR_CVM_005770,73986,1,2017-01-01,2017-03-31,6441000,6437000,4000,6441000
-mutação do patrimônio,BR_CVM_005770,73986,1,2018-01-01,2018-03-31,1726000,1724000,2000,1726000
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_005770,73986,1,2017-01-01,2017-03-31,6441000,6437000,4000,
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_005770,73986,1,2018-01-01,2018-03-31,1726000,1724000,2000,
 a DMPL não soma o total,BR_CVM_005770,78771,1,2017-01-01,2017-09-30,39668000,39650000,18000,
 o acumulado do documento não foi corrigido,BR_CVM_005770,78771,1,2017-07-01,2017-09-30,30266000,30262000,4000,
-mutação do patrimônio,BR_CVM_005770,78771,1,2018-01-01,2018-09-30,-7139000,-7142000,3000,-7139000
-a DRE já está certa,BR_CVM_005770,78771,1,2018-07-01,2018-09-30,2786000,2784000,2000,
-mutação do patrimônio,BR_CVM_005770,83708,1,2018-01-01,2018-03-31,1726000,1724000,2000,1726000
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_005770,78771,1,2018-01-01,2018-09-30,-7139000,-7142000,3000,
+o acumulado do documento não foi corrigido,BR_CVM_005770,78771,1,2018-07-01,2018-09-30,2786000,2784000,2000,
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_005770,83708,1,2018-01-01,2018-03-31,1726000,1724000,2000,
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_005770,83708,1,2019-01-01,2019-03-31,11349000,0,11349000,
-mutação do patrimônio,BR_CVM_005770,89337,1,2018-01-01,2018-09-30,-7139000,-7142000,3000,-7139000
-a DRE já está certa,BR_CVM_005770,89337,1,2018-07-01,2018-09-30,2786000,2784000,2000,
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_005770,89337,1,2018-01-01,2018-09-30,-7139000,-7142000,3000,
+o acumulado do documento não foi corrigido,BR_CVM_005770,89337,1,2018-07-01,2018-09-30,2786000,2784000,2000,
 a DMPL não soma o total,BR_CVM_005770,89337,1,2019-01-01,2019-09-30,45449000,45431000,18000,
 o acumulado do documento não foi corrigido,BR_CVM_005770,89337,1,2019-07-01,2019-09-30,19865000,19861000,4000,
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_005770,94248,1,2019-01-01,2019-03-31,11349000,0,11349000,
@@ -687,12 +687,12 @@ a DMPL não soma o total,BR_CVM_009989,62832,2,2013-01-01,2013-03-31,-53538000,-
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_009989,62832,2,2014-01-01,2014-03-31,-6154000,-6135000,-19000,
 a DMPL não soma o total,BR_CVM_009989,62834,2,2013-01-01,2013-09-30,-453569000,-454659000,1090000,
 o acumulado do documento não foi corrigido,BR_CVM_009989,62834,2,2013-07-01,2013-09-30,-272884000,-272948000,64000,
-mutação do patrimônio,BR_CVM_009989,62834,2,2014-01-01,2014-09-30,-83321000,-83325000,4000,-83321000
-trimestre,BR_CVM_009989,62834,2,2014-07-01,2014-09-30,-26706000,-26703000,-3000,-26706000
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_009989,62834,2,2014-01-01,2014-09-30,-83321000,-83325000,4000,
+o acumulado do documento não foi corrigido,BR_CVM_009989,62834,2,2014-07-01,2014-09-30,-26706000,-26703000,-3000,
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_009989,63022,2,2014-01-01,2014-03-31,-6154000,-6135000,-19000,
 a DMPL não soma o total,BR_CVM_009989,63022,2,2015-01-01,2015-03-31,-83388000,-83400000,12000,
-mutação do patrimônio,BR_CVM_009989,63026,2,2014-01-01,2014-09-30,-83321000,-83325000,4000,-83321000
-trimestre,BR_CVM_009989,63026,2,2014-07-01,2014-09-30,-26706000,-26703000,-3000,-26706000
+"a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento",BR_CVM_009989,63026,2,2014-01-01,2014-09-30,-83321000,-83325000,4000,
+o acumulado do documento não foi corrigido,BR_CVM_009989,63026,2,2014-07-01,2014-09-30,-26706000,-26703000,-3000,
 a DMPL não soma o total,BR_CVM_009989,63026,2,2015-01-01,2015-09-30,-312625000,-312671000,46000,
 o acumulado do documento não foi corrigido,BR_CVM_009989,63026,2,2015-07-01,2015-09-30,-140431000,-140450000,19000,
 a DMPL não soma o total,BR_CVM_009989,81118,1,2017-01-01,2017-09-30,-191882000,-191901000,19000,
@@ -1288,10 +1288,10 @@ a DRE já está certa,BR_CVM_020605,143365,1,2023-07-01,2023-09-30,115800000,115
 o lucro individual não confirma,BR_CVM_020605,35522,1,2013-01-01,2013-12-31,319932000,319332000,600000,
 a DMPL não soma o total,BR_CVM_020605,88914,1,2018-01-01,2018-09-30,115122000,114863000,259000,
 o acumulado do documento não foi corrigido,BR_CVM_020605,88914,1,2018-07-01,2018-09-30,118361000,118580000,-219000,
-mutação do patrimônio,BR_CVM_020605,88914,1,2019-01-01,2019-09-30,114235000,115616000,-1381000,91052000
-trimestre desmentido,BR_CVM_020605,88914,1,2019-07-01,2019-09-30,93987000,94120000,-133000,
-mutação do patrimônio,BR_CVM_020605,98070,1,2019-01-01,2019-09-30,114235000,115616000,-1381000,91052000
-trimestre desmentido,BR_CVM_020605,98070,1,2019-07-01,2019-09-30,93987000,94120000,-133000,
+a parte dos minoritários na DMPL não aparece no patrimônio deles,BR_CVM_020605,88914,1,2019-01-01,2019-09-30,114235000,115616000,-1381000,
+o total do trimestre não fecha com os acumulados,BR_CVM_020605,88914,1,2019-07-01,2019-09-30,93987000,94120000,-133000,
+a parte dos minoritários na DMPL não aparece no patrimônio deles,BR_CVM_020605,98070,1,2019-01-01,2019-09-30,114235000,115616000,-1381000,
+o total do trimestre não fecha com os acumulados,BR_CVM_020605,98070,1,2019-07-01,2019-09-30,93987000,94120000,-133000,
 mutação do patrimônio,BR_CVM_020630,124741,1,2022-01-01,2022-12-31,-7551000,7507000,-44000,-7507000
 mutação do patrimônio,BR_CVM_020630,126875,2,2023-01-01,2023-03-31,-1905000,0,0,-1898000
 mutação do patrimônio,BR_CVM_020630,130452,1,2023-01-01,2023-06-30,-4823000,0,0,-4633000
@@ -1399,10 +1399,10 @@ mutação do patrimônio,BR_CVM_021180,139528,2,2024-01-01,2024-03-31,-12459000,
 a DMPL não soma o total,BR_CVM_021180,141269,3,2023-01-01,2023-06-30,-40396000,-42234000,1838000,
 o acumulado do documento não foi corrigido,BR_CVM_021180,141269,3,2023-04-01,2023-06-30,29871000,-9000,0,
 mutação do patrimônio,BR_CVM_021180,141269,3,2024-01-01,2024-06-30,-23523000,0,0,-23573000
-trimestre por diferença,BR_CVM_021180,141269,3,2024-04-01,2024-06-30,11064000,0,0,-11119000
+o total do trimestre não fecha com os acumulados,BR_CVM_021180,141269,3,2024-04-01,2024-06-30,11064000,0,0,
 mutação do patrimônio,BR_CVM_021180,147887,1,2024-01-01,2024-03-31,-12459000,0,0,-12454000
 mutação do patrimônio,BR_CVM_021180,151341,1,2024-01-01,2024-06-30,-23523000,0,0,-23573000
-trimestre por diferença,BR_CVM_021180,151341,1,2024-04-01,2024-06-30,11064000,0,0,-11119000
+o total do trimestre não fecha com os acumulados,BR_CVM_021180,151341,1,2024-04-01,2024-06-30,11064000,0,0,
 mutação do patrimônio,BR_CVM_021180,151341,1,2025-01-01,2025-06-30,131739000,0,0,131760000
 trimestre por diferença,BR_CVM_021180,151341,1,2025-04-01,2025-06-30,-3967000,0,0,-3955000
 mutação do patrimônio,BR_CVM_021180,160699,1,2025-01-01,2025-06-30,131739000,0,0,131760000
@@ -1442,7 +1442,7 @@ o lucro individual não confirma,BR_CVM_021393,104589,3,2020-01-01,2020-03-31,37
 o lucro individual não confirma,BR_CVM_021393,104589,3,2021-01-01,2021-03-31,43378000,43378000,0,
 mutação do patrimônio,BR_CVM_021393,137231,1,2024-01-01,2024-03-31,10938000,10927000,11000,10938000
 mutação do patrimônio,BR_CVM_021393,140873,1,2023-01-01,2023-06-30,23250000,23227000,23000,23250000
-trimestre,BR_CVM_021393,140873,1,2023-04-01,2023-06-30,12243000,12231000,12000,12243000
+o total do trimestre não fecha com os acumulados,BR_CVM_021393,140873,1,2023-04-01,2023-06-30,12243000,12231000,12000,
 mutação do patrimônio,BR_CVM_021393,140873,1,2024-01-01,2024-06-30,20239000,20219000,20000,20239000
 trimestre,BR_CVM_021393,140873,1,2024-04-01,2024-06-30,9301000,9292000,9000,9301000
 mutação do patrimônio,BR_CVM_021393,143025,1,2023-01-01,2023-09-30,29706000,29676000,30000,29706000
@@ -1638,7 +1638,7 @@ o acumulado do documento não foi corrigido,BR_CVM_022799,89460,1,2019-07-01,201
 mutação do patrimônio,BR_CVM_023035,24197,1,2010-01-01,2010-12-31,22551000,0,22551000,22551000
 mutação do patrimônio,BR_CVM_023035,24197,1,2011-01-01,2011-12-31,21036000,0,21036000,21036000
 mutação do patrimônio,BR_CVM_023221,31972,1,2012-01-01,2012-06-30,37673000,37673000,0,37655000
-trimestre desmentido,BR_CVM_023221,31972,1,2012-04-01,2012-06-30,17750000,17750000,0,
+o total do trimestre não fecha com os acumulados,BR_CVM_023221,31972,1,2012-04-01,2012-06-30,17750000,17750000,0,
 mutação do patrimônio,BR_CVM_023221,31972,1,2013-01-01,2013-06-30,68809000,68809000,0,68832000
 a DRE já está certa,BR_CVM_023221,31972,1,2013-04-01,2013-06-30,29075000,29075000,0,
 mutação do patrimônio,BR_CVM_023221,40780,1,2013-01-01,2013-06-30,68809000,68809000,0,68832000
@@ -1775,7 +1775,7 @@ trimestre,BR_CVM_025186,142884,1,2024-07-01,2024-09-30,379170000,0,6032000,37313
 o lucro individual não confirma,BR_CVM_025186,153261,1,2024-01-01,2024-09-30,949402000,0,11746000,
 o acumulado do documento não foi corrigido,BR_CVM_025186,153261,1,2024-07-01,2024-09-30,355261000,0,6032000,
 mutação do patrimônio,BR_CVM_025186,153261,1,2025-01-01,2025-09-30,1514341000,0,5686000,1508655000
-trimestre,BR_CVM_025186,153261,1,2025-07-01,2025-09-30,846573000,0,-3973000,850546000
+o total do trimestre não fecha com os acumulados,BR_CVM_025186,153261,1,2025-07-01,2025-09-30,846573000,0,-3973000,
 o lucro individual não confirma,BR_CVM_025208,107645,1,2020-01-01,2020-06-30,-1947000,-1947000,0,
 o acumulado do documento não foi corrigido,BR_CVM_025208,107645,1,2020-04-01,2020-06-30,-1381000,-1381000,0,
 a DMPL não soma o total,BR_CVM_025208,107645,1,2021-01-01,2021-06-30,20608000,20608000,0,
@@ -1860,7 +1860,7 @@ as duas linhas do trimestre zeradas,BR_CVM_025690,130047,1,2022-04-01,2022-06-30
 mutação do patrimônio,BR_CVM_025690,130047,1,2023-01-01,2023-06-30,77526000,0,0,65305000
 as duas linhas do trimestre zeradas,BR_CVM_025690,130047,1,2023-04-01,2023-06-30,44944000,0,0,
 mutação do patrimônio,BR_CVM_025704,123640,3,2022-01-01,2022-09-30,80463000,0,0,79663000
-trimestre,BR_CVM_025704,123640,3,2022-07-01,2022-09-30,87721000,0,0,87721000
+o total do trimestre não fecha com os acumulados,BR_CVM_025704,123640,3,2022-07-01,2022-09-30,87721000,0,0,
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_025704,130106,1,2022-01-01,2022-06-30,-802000,0,0,
 o acumulado do documento não foi corrigido,BR_CVM_025704,130106,1,2022-04-01,2022-06-30,6199000,0,0,
 mutação do patrimônio,BR_CVM_025704,157331,1,2025-01-01,2025-03-31,16854000,311000,16543000,718000
@@ -1870,7 +1870,7 @@ o acumulado do documento não foi corrigido,BR_CVM_025712,107483,1,2020-04-01,20
 há minoritários no patrimônio e nenhum no lucro da DMPL,BR_CVM_025712,107483,1,2021-01-01,2021-06-30,157204000,0,157204000,
 o acumulado do documento não foi corrigido,BR_CVM_025712,107483,1,2021-04-01,2021-06-30,80837000,0,80837000,
 mutação do patrimônio,BR_CVM_025763,107423,1,2021-01-01,2021-06-30,8885000,0,0,8617000
-as duas linhas do trimestre zeradas,BR_CVM_025763,107423,1,2021-04-01,2021-06-30,-3785000,0,0,
+o total do trimestre não fecha com os acumulados,BR_CVM_025763,107423,1,2021-04-01,2021-06-30,-3785000,0,0,
 a DMPL não soma o total,BR_CVM_025836,120031,1,2021-01-01,2021-06-30,-33844000,-33844000,0,
 o acumulado do documento não foi corrigido,BR_CVM_025836,120031,1,2021-04-01,2021-06-30,-11777000,-11777000,0,
 a DMPL não soma o total,BR_CVM_025836,122157,1,2021-01-01,2021-09-30,-57647000,-57917000,0,

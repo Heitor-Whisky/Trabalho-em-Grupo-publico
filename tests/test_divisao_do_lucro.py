@@ -1,4 +1,4 @@
-"""As regras OWNERS_FROM_EQUITY_STATEMENT_ e OWNERS_QUARTER_CONTRADICTED_ de regras_curadas.json (versionado/audits/divisao_do_lucro_20261225)."""
+"""As regras OWNERS_FROM_EQUITY_STATEMENT_ e OWNERS_SPLIT_CONTRADICTED_ de regras_curadas.json (versionado/audits/divisao_do_lucro_20261225)."""
 import importlib.util
 import json
 from collections import Counter, defaultdict
@@ -56,7 +56,7 @@ def test_as_duas_partes_corrigidas_somam_o_total(gerador):
 
 def caso(**muda):
     base = {"total": 100000, "controladores": 40000, "minoritarios": 60000, "individual": 90000, "dmpl_controladores": 90000, "dmpl_minoritarios": 10000, "dmpl_minoritarios_max": 50000,
-            "balanco_minoritarios_max": 50000, "dmpl_acumulado_anterior": None} | muda
+            "balanco_minoritarios_max": 50000, "dmpl_acumulado_anterior": None, "total_acumulado_anterior": 0, "variacao_dos_minoritarios": 10000} | muda
     return {k: None if v is None else Decimal(v) for k, v in base.items()}
 
 
@@ -68,6 +68,11 @@ def caso(**muda):
     ({"dmpl_controladores": 100000, "individual": 100000, "dmpl_minoritarios": None}, "há minoritários no patrimônio e nenhum no lucro da DMPL"),
     ({"dmpl_controladores": 100000, "individual": 100000, "dmpl_minoritarios": None, "dmpl_minoritarios_max": 0, "balanco_minoritarios_max": 0}, "mutação do patrimônio"),
     ({"controladores": 90000, "minoritarios": 10000}, "a DRE já está certa"),
+    ({"variacao_dos_minoritarios": 1000}, "a parte dos minoritários na DMPL não aparece no patrimônio deles"),
+    ({"variacao_dos_minoritarios": 1000, "controladores": 10000, "minoritarios": 90000}, "mutação do patrimônio"),  # as linhas trocadas: a DRE traz o mesmo valor
+    ({"controladores": 104000, "minoritarios": -4000, "individual": 100000, "dmpl_controladores": 100000, "dmpl_minoritarios": 4000},
+     "a soma falha pelos minoritários, e a parte dos controladores difere por arredondamento"),
+    ({"controladores": 0, "minoritarios": 100000, "individual": 100000, "dmpl_controladores": 100000, "dmpl_minoritarios": 3000}, "mutação do patrimônio"),
 ])
 def test_o_acumulado_so_e_corrigido_com_as_duas_provas(gerador, muda, motivo):
     assert gerador.motivo_do_acumulado(caso(**muda)) == motivo
@@ -79,6 +84,8 @@ def test_o_acumulado_so_e_corrigido_com_as_duas_provas(gerador, muda, motivo):
     ({"dmpl_acumulado_anterior": 0}, "trimestre por diferença"),
     ({}, "trimestre desmentido"),
     ({"individual": None}, "sem lucro individual"),
+    ({"individual": 100000, "total_acumulado_anterior": -9000}, "o total do trimestre não fecha com os acumulados"),
+    ({"individual": 100000, "total_acumulado_anterior": None}, "o total do trimestre não fecha com os acumulados"),
     ({"controladores": 0, "minoritarios": 0}, "as duas linhas do trimestre zeradas"),
 ])
 def test_o_trimestre_isolado_so_e_corrigido_quando_o_resto_se_prova(gerador, muda, motivo):

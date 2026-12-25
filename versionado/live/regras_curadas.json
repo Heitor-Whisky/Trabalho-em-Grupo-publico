@@ -226668,7 +226668,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_150691_de78c957c9da76c11a",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_150691_de78c957c9da76c11a",
    "match": {
     "company_id": "BR_CVM_002437",
     "document_id": "150691",
@@ -226685,7 +226685,7 @@
     "canonical_id": "de78c957c9da76c11a4f00f0004c5d618f34bee1f386f4955a090b66addc5e9f"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "1742677000",
@@ -226696,7 +226696,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_150691_999fec06f888749e80",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_150691_999fec06f888749e80",
    "match": {
     "company_id": "BR_CVM_002437",
     "document_id": "150691",
@@ -226713,7 +226713,7 @@
     "canonical_id": "999fec06f888749e80046026c64a3aaa2434eab8ace5eb7c7f6fc6da3e05cc60"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -226782,7 +226782,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_150691_35209070a75b632a24",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_150691_35209070a75b632a24",
    "match": {
     "company_id": "BR_CVM_002437",
     "document_id": "150691",
@@ -226799,7 +226799,7 @@
     "canonical_id": "35209070a75b632a24de719a654d64c6d46bcb99898dceb7dd1a06eacf866ffd"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-1325105000",
@@ -226810,7 +226810,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_150691_8f3060ffa23642a6ad",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_150691_8f3060ffa23642a6ad",
    "match": {
     "company_id": "BR_CVM_002437",
     "document_id": "150691",
@@ -226827,7 +226827,7 @@
     "canonical_id": "8f3060ffa23642a6ad6099b754383a61490c4d2c113f0d583fde6318deef57ee"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -227302,7 +227302,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_129725_54a7be19901abd3df8",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_129725_54a7be19901abd3df8",
    "match": {
     "company_id": "BR_CVM_002453",
     "document_id": "129725",
@@ -227319,7 +227319,7 @@
     "canonical_id": "54a7be19901abd3df8ffac047e80fb7b4f88b7a7d8139b6c921891826f179607"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "2642221000",
@@ -227330,7 +227330,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_129725_22a133a132414d9ecb",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_129725_22a133a132414d9ecb",
    "match": {
     "company_id": "BR_CVM_002453",
     "document_id": "129725",
@@ -227347,7 +227347,7 @@
     "canonical_id": "22a133a132414d9ecb25dff2315aed271d942b5522e3963d5e6500afbc5fa59f"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "1367000",
@@ -227445,7 +227445,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_41294_288dd4b143243543b0",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_41294_288dd4b143243543b0",
    "match": {
     "company_id": "BR_CVM_003174",
     "document_id": "41294",
@@ -227462,7 +227462,7 @@
     "canonical_id": "288dd4b143243543b02990b717eb4180bce97da4cc5208c85d7fc4c8fe016998"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-834000",
@@ -227473,7 +227473,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_41294_9110222a93761345b3",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_41294_9110222a93761345b3",
    "match": {
     "company_id": "BR_CVM_003174",
     "document_id": "41294",
@@ -227490,7 +227490,7 @@
     "canonical_id": "9110222a93761345b39efb8c5b6cc63bf60cc8f949bd8731eca8997c2c8755c6"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-173000",
@@ -231387,7 +231387,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_86778_7da9da1e3e06e99887",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_86778_7da9da1e3e06e99887",
    "match": {
     "company_id": "BR_CVM_004448",
     "document_id": "86778",
@@ -231404,7 +231404,7 @@
     "canonical_id": "7da9da1e3e06e99887e5f85271c53ad18b912eb8b51e8fbb921ca19e92c686d4"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-368267000",
@@ -231415,7 +231415,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_86778_56adef65adf0181226",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_86778_56adef65adf0181226",
    "match": {
     "company_id": "BR_CVM_004448",
     "document_id": "86778",
@@ -231432,7 +231432,7 @@
     "canonical_id": "56adef65adf018122663063c447bda3c75a355208ecdf2198a187316d50bed3d"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -231733,7 +231733,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_86830_29911fa8dc27cfe83b",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_86830_29911fa8dc27cfe83b",
    "match": {
     "company_id": "BR_CVM_004448",
     "document_id": "86830",
@@ -231750,7 +231750,7 @@
     "canonical_id": "29911fa8dc27cfe83bfa8ff9ab073988352d7b11cc79233c0f28cfc3da829834"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-368267000",
@@ -231761,7 +231761,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_86830_70b1a4e8d69ef5c7f0",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_86830_70b1a4e8d69ef5c7f0",
    "match": {
     "company_id": "BR_CVM_004448",
     "document_id": "86830",
@@ -231778,7 +231778,7 @@
     "canonical_id": "70b1a4e8d69ef5c7f0fdd15db54f67ae66bda98c680622eb9ea040d472880315"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -232192,470 +232192,6 @@
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
    "source_location": "DRE consolidada, 2021-04-01 a 2021-06-30: lucro de R$ 63655 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ 63655 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2021-08-16",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_40827_bf906872efe68a5a0c",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "40827",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2014-01-01",
-    "end_date": "2014-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "bf906872efe68a5a0c090086fc763f96e94a55cec1b3d805cf5afd967d872999"
-   },
-   "action": "correct",
-   "corrected_value": "-3804000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-3808000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=40827",
-   "source_sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
-   "source_location": "DRE consolidada, 2014-01-01 a 2014-06-30: lucro de R$ -3804 mil, 3.11.01 de R$ -3808 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -3804 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ -3804 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2014-08-15",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_40827_93ad079aca8452bc0e",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "40827",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2014-01-01",
-    "end_date": "2014-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "93ad079aca8452bc0e6eaf8e0eca76c1fe99c8607dc757a0ffab032f96bf09b9"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "4000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=40827",
-   "source_sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
-   "source_location": "DRE consolidada, 2014-01-01 a 2014-06-30: lucro de R$ -3804 mil, 3.11.01 de R$ -3808 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -3804 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ -3804 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2014-08-15",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_40827_9da89286e9744b114c",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "40827",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2014-04-01",
-    "end_date": "2014-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "9da89286e9744b114c5d8ef57be554f64f9a6382607929d2c9cc06d7374eee8d"
-   },
-   "action": "correct",
-   "corrected_value": "-2372000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-2556000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=40827",
-   "source_sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
-   "source_location": "DRE consolidada, 2014-04-01 a 2014-06-30: lucro de R$ -2372 mil, 3.11.01 de R$ -2556 mil e 3.11.02 de R$ 184 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -2372 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2014-08-15",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_40827_f7883fea25b4acafcb",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "40827",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2014-04-01",
-    "end_date": "2014-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "f7883fea25b4acafcbb46b37a9fc7ef4aa93173f44b8e672a96faa0cd55364d8"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "184000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=40827",
-   "source_sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
-   "source_location": "DRE consolidada, 2014-04-01 a 2014-06-30: lucro de R$ -2372 mil, 3.11.01 de R$ -2556 mil e 3.11.02 de R$ 184 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -2372 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2014-08-15",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_50159_c3935eaa797c047b68",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "50159",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2014-01-01",
-    "end_date": "2014-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "c3935eaa797c047b689bf0bdc22d3bcc5dae30e95b08f4f11c499dc09c9e964d"
-   },
-   "action": "correct",
-   "corrected_value": "-3804000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-3808000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50159",
-   "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE consolidada, 2014-01-01 a 2014-06-30: lucro de R$ -3804 mil, 3.11.01 de R$ -3808 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -3804 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ -3804 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2015-08-14",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_50159_a45e6c8cea45606b60",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "50159",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2014-01-01",
-    "end_date": "2014-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "a45e6c8cea45606b60085d41a0f4932aa144555fc4392bf955ec396f03930906"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "4000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50159",
-   "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE consolidada, 2014-01-01 a 2014-06-30: lucro de R$ -3804 mil, 3.11.01 de R$ -3808 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -3804 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ -3804 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2015-08-14",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_50159_726fcb808bf8c3062e",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "50159",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2014-04-01",
-    "end_date": "2014-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "726fcb808bf8c3062e0dcc25ca31c1305bb2d2eed05352da650739752a45a32d"
-   },
-   "action": "correct",
-   "corrected_value": "-2372000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-2556000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50159",
-   "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE consolidada, 2014-04-01 a 2014-06-30: lucro de R$ -2372 mil, 3.11.01 de R$ -2556 mil e 3.11.02 de R$ 184 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -2372 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2015-08-14",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_50159_633290de1f7d9ba51a",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "50159",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2014-04-01",
-    "end_date": "2014-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "633290de1f7d9ba51a7368d1f9ba7f06be42999d396a988e179275f9442d39a2"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "184000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50159",
-   "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE consolidada, 2014-04-01 a 2014-06-30: lucro de R$ -2372 mil, 3.11.01 de R$ -2556 mil e 3.11.02 de R$ 184 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -2372 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2015-08-14",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_79995_902c564415f243cc7a",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "79995",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2016-01-01",
-    "end_date": "2016-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "902c564415f243cc7a4e68ee0e85580cccd2e6ccebc58b8206ed1a7313e86de0"
-   },
-   "action": "correct",
-   "corrected_value": "-10912000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-10915000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=79995",
-   "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE consolidada, 2016-01-01 a 2016-06-30: lucro de R$ -10912 mil, 3.11.01 de R$ -10915 mil e 3.11.02 de R$ 3 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -10912 mil e minoritários R$ -3 mil, que somam o total; lucro da demonstração individual de R$ -10912 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2019-01-04",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_79995_ef7e65f2ba9831897d",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "79995",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2016-01-01",
-    "end_date": "2016-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "ef7e65f2ba9831897dcb1f1c65d046083ed11a55b17cb73eed0f01b4def5fe72"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "3000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=79995",
-   "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE consolidada, 2016-01-01 a 2016-06-30: lucro de R$ -10912 mil, 3.11.01 de R$ -10915 mil e 3.11.02 de R$ 3 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -10912 mil e minoritários R$ -3 mil, que somam o total; lucro da demonstração individual de R$ -10912 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2019-01-04",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_79995_7698a816a08067390f",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "79995",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2016-04-01",
-    "end_date": "2016-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "7698a816a08067390fee49196397eb2a5827a1a7d49b77dec5ed77f6d812035d"
-   },
-   "action": "correct",
-   "corrected_value": "-8181000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-8019000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=79995",
-   "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE consolidada, 2016-04-01 a 2016-06-30: lucro de R$ -8182 mil, 3.11.01 de R$ -8019 mil e 3.11.02 de R$ -163 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -8181 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2019-01-04",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_79995_51d18e928a9088e6c3",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "79995",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2016-04-01",
-    "end_date": "2016-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "51d18e928a9088e6c36c4f11dfe91b12ad62aa970e91d029b3f2c69be3629d0a"
-   },
-   "action": "correct",
-   "corrected_value": "-1000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-163000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=79995",
-   "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE consolidada, 2016-04-01 a 2016-06-30: lucro de R$ -8182 mil, 3.11.01 de R$ -8019 mil e 3.11.02 de R$ -163 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -8181 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2019-01-04",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_79999_307f1c526180b92364",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "79999",
-    "filing_version": 3,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2016-01-01",
-    "end_date": "2016-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "307f1c526180b92364e9862be9c89af60ff4efbf8b7ee2e2119edb4781663521"
-   },
-   "action": "correct",
-   "corrected_value": "-10912000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-10915000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=79999",
-   "source_sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
-   "source_location": "DRE consolidada, 2016-01-01 a 2016-06-30: lucro de R$ -10912 mil, 3.11.01 de R$ -10915 mil e 3.11.02 de R$ 3 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -10912 mil e minoritários R$ -3 mil, que somam o total; lucro da demonstração individual de R$ -10912 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2019-01-04",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_79999_4decdc4dc74f9b74f8",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "79999",
-    "filing_version": 3,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2016-01-01",
-    "end_date": "2016-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "4decdc4dc74f9b74f8fe5be774d2f911815ddbf94eed53dc5a9173bde8bd40f8"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "3000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=79999",
-   "source_sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
-   "source_location": "DRE consolidada, 2016-01-01 a 2016-06-30: lucro de R$ -10912 mil, 3.11.01 de R$ -10915 mil e 3.11.02 de R$ 3 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -10912 mil e minoritários R$ -3 mil, que somam o total; lucro da demonstração individual de R$ -10912 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2019-01-04",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_79999_aba98e10b8e7803406",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "79999",
-    "filing_version": 3,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2016-04-01",
-    "end_date": "2016-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "aba98e10b8e78034069d89f539d18361967e8177cdf05a5f0722703e92e74741"
-   },
-   "action": "correct",
-   "corrected_value": "-8181000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-8019000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=79999",
-   "source_sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
-   "source_location": "DRE consolidada, 2016-04-01 a 2016-06-30: lucro de R$ -8182 mil, 3.11.01 de R$ -8019 mil e 3.11.02 de R$ -163 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -8181 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2019-01-04",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_79999_1baad579914453e0dc",
-   "match": {
-    "company_id": "BR_CVM_004774",
-    "document_id": "79999",
-    "filing_version": 3,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2016-04-01",
-    "end_date": "2016-06-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "1baad579914453e0dcafec4cdccf27ec18cf55492100bce7a7138d1d1d1888c9"
-   },
-   "action": "correct",
-   "corrected_value": "-1000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-163000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=79999",
-   "source_sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
-   "source_location": "DRE consolidada, 2016-04-01 a 2016-06-30: lucro de R$ -8182 mil, 3.11.01 de R$ -8019 mil e 3.11.02 de R$ -163 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -8181 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2019-01-04",
    "review_date": "2026-12-25"
   },
   {
@@ -233294,528 +232830,6 @@
    "source_sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b",
    "source_location": "DRE consolidada, 2026-04-01 a 2026-06-30: lucro de R$ 76410 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ -4 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ 76414 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2026-08-11",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_46516_b8b3baddb4683f5948",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "46516",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2015-01-01",
-    "end_date": "2015-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "b8b3baddb4683f5948f14f32a50c758ce115239af221522d3e2f3813a8a9c6d6"
-   },
-   "action": "correct",
-   "corrected_value": "2147000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "2143000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=46516",
-   "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE consolidada, 2015-01-01 a 2015-03-31: lucro de R$ 2147 mil, 3.11.01 de R$ 2143 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 2147 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ 2147 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2015-05-06",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_46516_cf7b9409d3434ee41e",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "46516",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2015-01-01",
-    "end_date": "2015-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "cf7b9409d3434ee41e7cfe5810739cd7642b4bf89e40fb75f72808a0bbf32d54"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "4000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=46516",
-   "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE consolidada, 2015-01-01 a 2015-03-31: lucro de R$ 2147 mil, 3.11.01 de R$ 2143 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 2147 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ 2147 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2015-05-06",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_56060_2281ec99585aeb27a9",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "56060",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2015-01-01",
-    "end_date": "2015-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "2281ec99585aeb27a997cbc54c383343cf735a3ea91cde549d796dfcb8a336b3"
-   },
-   "action": "correct",
-   "corrected_value": "2147000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "2143000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=56060",
-   "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE consolidada, 2015-01-01 a 2015-03-31: lucro de R$ 2147 mil, 3.11.01 de R$ 2143 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 2147 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ 2147 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2016-05-11",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_56060_769005727784b6761f",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "56060",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2015-01-01",
-    "end_date": "2015-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "769005727784b6761f2d77f48cfbf0275ef283a4c9e599b9ef758645bda3b6ac"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "4000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=56060",
-   "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE consolidada, 2015-01-01 a 2015-03-31: lucro de R$ 2147 mil, 3.11.01 de R$ 2143 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 2147 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ 2147 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2016-05-11",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_56060_ced008d7375179116d",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "56060",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2016-01-01",
-    "end_date": "2016-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "ced008d7375179116d814cbb210bfdaa23cf6f9c57399ae45692a60dca93dbfa"
-   },
-   "action": "correct",
-   "corrected_value": "4448000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "4445000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=56060",
-   "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE consolidada, 2016-01-01 a 2016-03-31: lucro de R$ 4448 mil, 3.11.01 de R$ 4445 mil e 3.11.02 de R$ 3 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 4448 mil e minoritários R$ 3 mil, que somam o total; lucro da demonstração individual de R$ 4448 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2016-05-11",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_56060_69a1a5175ce1f02b06",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "56060",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2016-01-01",
-    "end_date": "2016-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "69a1a5175ce1f02b0680a62b6f3551e960652a2adc3b2fbae7249b989aac6565"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "3000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=56060",
-   "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DRE consolidada, 2016-01-01 a 2016-03-31: lucro de R$ 4448 mil, 3.11.01 de R$ 4445 mil e 3.11.02 de R$ 3 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 4448 mil e minoritários R$ 3 mil, que somam o total; lucro da demonstração individual de R$ 4448 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2016-05-11",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_65731_e114e32351fd9df570",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "65731",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2017-01-01",
-    "end_date": "2017-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "e114e32351fd9df5704c89daab9b9175da245d197876fdcd7b2b0af1052ca169"
-   },
-   "action": "correct",
-   "corrected_value": "6441000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "6437000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=65731",
-   "source_sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
-   "source_location": "DRE consolidada, 2017-01-01 a 2017-03-31: lucro de R$ 6441 mil, 3.11.01 de R$ 6437 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 6441 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ 6441 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2017-05-15",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_65731_1f2e6a8c28d177d05e",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "65731",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2017-01-01",
-    "end_date": "2017-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "1f2e6a8c28d177d05e6271a7c5bc0760d903383d60aca9d461df9b419d27d378"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "4000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=65731",
-   "source_sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
-   "source_location": "DRE consolidada, 2017-01-01 a 2017-03-31: lucro de R$ 6441 mil, 3.11.01 de R$ 6437 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 6441 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ 6441 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2017-05-15",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_73986_17f4f3c822dbc1494f",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "73986",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2017-01-01",
-    "end_date": "2017-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "17f4f3c822dbc1494f62d66f3635e7429a9fd7c276ffa6307755d4a9c6584a18"
-   },
-   "action": "correct",
-   "corrected_value": "6441000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "6437000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=73986",
-   "source_sha256": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b",
-   "source_location": "DRE consolidada, 2017-01-01 a 2017-03-31: lucro de R$ 6441 mil, 3.11.01 de R$ 6437 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 6441 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ 6441 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2018-05-08",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_73986_d708604e6f19f4d630",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "73986",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2017-01-01",
-    "end_date": "2017-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "d708604e6f19f4d63056ee3c952a76fcc921e506045c7d69683e67f055f65502"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "4000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=73986",
-   "source_sha256": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b",
-   "source_location": "DRE consolidada, 2017-01-01 a 2017-03-31: lucro de R$ 6441 mil, 3.11.01 de R$ 6437 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 6441 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ 6441 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2018-05-08",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_73986_4ba2d43e7208116388",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "73986",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2018-01-01",
-    "end_date": "2018-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "4ba2d43e7208116388da21c5b31f2ab224a57d3e6193e7c3dbe2095ca7b4d5ea"
-   },
-   "action": "correct",
-   "corrected_value": "1726000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "1724000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=73986",
-   "source_sha256": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b",
-   "source_location": "DRE consolidada, 2018-01-01 a 2018-03-31: lucro de R$ 1726 mil, 3.11.01 de R$ 1724 mil e 3.11.02 de R$ 2 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 1726 mil e minoritários R$ -2 mil, que somam o total; lucro da demonstração individual de R$ 1726 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2018-05-08",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_73986_daa2f6654fc50e2da0",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "73986",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2018-01-01",
-    "end_date": "2018-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "daa2f6654fc50e2da0ff9e86e57dd055e85517250434f9b05d62734c71cff33b"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "2000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=73986",
-   "source_sha256": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b",
-   "source_location": "DRE consolidada, 2018-01-01 a 2018-03-31: lucro de R$ 1726 mil, 3.11.01 de R$ 1724 mil e 3.11.02 de R$ 2 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 1726 mil e minoritários R$ -2 mil, que somam o total; lucro da demonstração individual de R$ 1726 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2018-05-08",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_78771_f647b856fd698d3abd",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "78771",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2018-01-01",
-    "end_date": "2018-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "f647b856fd698d3abddbcd4ea26bd9eded4b0a3547714d92c914b7801912a1b8"
-   },
-   "action": "correct",
-   "corrected_value": "-7139000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-7142000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=78771",
-   "source_sha256": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b",
-   "source_location": "DRE consolidada, 2018-01-01 a 2018-09-30: lucro de R$ -7139 mil, 3.11.01 de R$ -7142 mil e 3.11.02 de R$ 3 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -7139 mil e minoritários R$ 3 mil, que somam o total; lucro da demonstração individual de R$ -7139 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2018-11-07",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_78771_fcb4c0fabc4bf63cab",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "78771",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2018-01-01",
-    "end_date": "2018-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "fcb4c0fabc4bf63cab28ed0f528cace0e7eb9d04f7c04b2470a9f763dfae3053"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "3000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=78771",
-   "source_sha256": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b",
-   "source_location": "DRE consolidada, 2018-01-01 a 2018-09-30: lucro de R$ -7139 mil, 3.11.01 de R$ -7142 mil e 3.11.02 de R$ 3 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -7139 mil e minoritários R$ 3 mil, que somam o total; lucro da demonstração individual de R$ -7139 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2018-11-07",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_83708_b4e7147f25fd95926d",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "83708",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2018-01-01",
-    "end_date": "2018-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "b4e7147f25fd95926dfcdd20d6f9d9c56c6af44f183c7c28863a6e64a7e5658f"
-   },
-   "action": "correct",
-   "corrected_value": "1726000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "1724000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=83708",
-   "source_sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
-   "source_location": "DRE consolidada, 2018-01-01 a 2018-03-31: lucro de R$ 1726 mil, 3.11.01 de R$ 1724 mil e 3.11.02 de R$ 2 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 1726 mil e minoritários R$ -2 mil, que somam o total; lucro da demonstração individual de R$ 1726 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2019-05-15",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_83708_218cb1f84ccf79b472",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "83708",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2018-01-01",
-    "end_date": "2018-03-31",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "218cb1f84ccf79b4723b019e0f4971df5bfe921de16904986f4d2a08fec2714e"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "2000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=83708",
-   "source_sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
-   "source_location": "DRE consolidada, 2018-01-01 a 2018-03-31: lucro de R$ 1726 mil, 3.11.01 de R$ 1724 mil e 3.11.02 de R$ 2 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 1726 mil e minoritários R$ -2 mil, que somam o total; lucro da demonstração individual de R$ 1726 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2019-05-15",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_89337_d8616f93843431e443",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "89337",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2018-01-01",
-    "end_date": "2018-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "d8616f93843431e4438cbd887c04e9ec699716ac5a6c1e862cb9072a241255ff"
-   },
-   "action": "correct",
-   "corrected_value": "-7139000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-7142000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=89337",
-   "source_sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
-   "source_location": "DRE consolidada, 2018-01-01 a 2018-09-30: lucro de R$ -7139 mil, 3.11.01 de R$ -7142 mil e 3.11.02 de R$ 3 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -7139 mil e minoritários R$ 3 mil, que somam o total; lucro da demonstração individual de R$ -7139 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2019-11-12",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_89337_c708ea5195912ca647",
-   "match": {
-    "company_id": "BR_CVM_005770",
-    "document_id": "89337",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2018-01-01",
-    "end_date": "2018-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "c708ea5195912ca647111ed51b108f8b828e42f27d2f1f1752a744a90ecf890f"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "3000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=89337",
-   "source_sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
-   "source_location": "DRE consolidada, 2018-01-01 a 2018-09-30: lucro de R$ -7139 mil, 3.11.01 de R$ -7142 mil e 3.11.02 de R$ 3 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -7139 mil e minoritários R$ 3 mil, que somam o total; lucro da demonstração individual de R$ -7139 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2019-11-12",
    "review_date": "2026-12-25"
   },
   {
@@ -240344,7 +239358,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_107244_ca7ac0e8d3704cc849",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_107244_ca7ac0e8d3704cc849",
    "match": {
     "company_id": "BR_CVM_008656",
     "document_id": "107244",
@@ -240361,7 +239375,7 @@
     "canonical_id": "ca7ac0e8d3704cc849eb691d4cf285cffca6b8c8b324b9e098a972252ada169d"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "1103087000",
@@ -240372,7 +239386,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_107244_8a6d4daa2f31e9d360",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_107244_8a6d4daa2f31e9d360",
    "match": {
     "company_id": "BR_CVM_008656",
     "document_id": "107244",
@@ -240389,7 +239403,7 @@
     "canonical_id": "8a6d4daa2f31e9d3606112aaff45e53386d56794b57df43c12a17c0000aa5bfb"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "2272954000",
@@ -240890,238 +239904,6 @@
    "source_sha256": "5082a00a99a2779e2d61e5bfc6c70393d4c6b321468bd54843b71be90b627719",
    "source_location": "DRE consolidada, 2024-07-01 a 2024-09-30: lucro de R$ 13423 mil, 3.11.01 de R$ 14600 mil e 3.11.02 de R$ -4131 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 9292 mil e minoritários R$ 4131 mil, que somam o total; lucro da demonstração individual de R$ 9292 mil. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2024-11-13",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_62834_16952e8a90e4535c34",
-   "match": {
-    "company_id": "BR_CVM_009989",
-    "document_id": "62834",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2014-01-01",
-    "end_date": "2014-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "16952e8a90e4535c342be2e72d85183d0f235571086eb8d4911f14650e701d1e"
-   },
-   "action": "correct",
-   "corrected_value": "-83321000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-83325000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=62834",
-   "source_sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
-   "source_location": "DRE consolidada, 2014-01-01 a 2014-09-30: lucro de R$ -83321 mil, 3.11.01 de R$ -83325 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -83321 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ -83321 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2017-03-01",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_62834_915d51b5aae318b5d6",
-   "match": {
-    "company_id": "BR_CVM_009989",
-    "document_id": "62834",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2014-01-01",
-    "end_date": "2014-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "915d51b5aae318b5d6d2e77b5e8503f07d12fa516b29a79421a397ef3c203661"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "4000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=62834",
-   "source_sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
-   "source_location": "DRE consolidada, 2014-01-01 a 2014-09-30: lucro de R$ -83321 mil, 3.11.01 de R$ -83325 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -83321 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ -83321 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2017-03-01",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_62834_61b74722ed269305f0",
-   "match": {
-    "company_id": "BR_CVM_009989",
-    "document_id": "62834",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2014-07-01",
-    "end_date": "2014-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "61b74722ed269305f0b4701e4be8515abd6da9a9aad56f0be2c670bfb62e2a78"
-   },
-   "action": "correct",
-   "corrected_value": "-26706000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-26703000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=62834",
-   "source_sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
-   "source_location": "DRE consolidada, 2014-07-01 a 2014-09-30: lucro de R$ -26706 mil, 3.11.01 de R$ -26703 mil e 3.11.02 de R$ -3 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -26706 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2017-03-01",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_62834_cc7131c10892a6a9d1",
-   "match": {
-    "company_id": "BR_CVM_009989",
-    "document_id": "62834",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2014-07-01",
-    "end_date": "2014-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "cc7131c10892a6a9d1b0cca775897399c083e578523f21cb9cfe1e23a40b0e31"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-3000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=62834",
-   "source_sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
-   "source_location": "DRE consolidada, 2014-07-01 a 2014-09-30: lucro de R$ -26706 mil, 3.11.01 de R$ -26703 mil e 3.11.02 de R$ -3 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -26706 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2017-03-01",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_63026_8e15c5b64012af7fc8",
-   "match": {
-    "company_id": "BR_CVM_009989",
-    "document_id": "63026",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2014-01-01",
-    "end_date": "2014-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "8e15c5b64012af7fc84b4e0e97e16b6804773de26c88f1572ccd7355b4a5d332"
-   },
-   "action": "correct",
-   "corrected_value": "-83321000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-83325000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=63026",
-   "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE consolidada, 2014-01-01 a 2014-09-30: lucro de R$ -83321 mil, 3.11.01 de R$ -83325 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -83321 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ -83321 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2017-03-09",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_63026_d3976ed65ad323916a",
-   "match": {
-    "company_id": "BR_CVM_009989",
-    "document_id": "63026",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2014-01-01",
-    "end_date": "2014-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "d3976ed65ad323916a07deb37614a4d0abf35ba5d17aa65ab555416921dd8c45"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "4000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=63026",
-   "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE consolidada, 2014-01-01 a 2014-09-30: lucro de R$ -83321 mil, 3.11.01 de R$ -83325 mil e 3.11.02 de R$ 4 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ -83321 mil e minoritários R$ -4 mil, que somam o total; lucro da demonstração individual de R$ -83321 mil. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2017-03-09",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_63026_903d1ee90eec05529e",
-   "match": {
-    "company_id": "BR_CVM_009989",
-    "document_id": "63026",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.11.01",
-    "consolidated": true,
-    "start_date": "2014-07-01",
-    "end_date": "2014-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "903d1ee90eec05529ec74afc1683e959198791295370528c5e29e75be14b2412"
-   },
-   "action": "correct",
-   "corrected_value": "-26706000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-26703000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=63026",
-   "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE consolidada, 2014-07-01 a 2014-09-30: lucro de R$ -26706 mil, 3.11.01 de R$ -26703 mil e 3.11.02 de R$ -3 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -26706 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2017-03-09",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_63026_f5d7028bf8ef9d2d67",
-   "match": {
-    "company_id": "BR_CVM_009989",
-    "document_id": "63026",
-    "filing_version": 2,
-    "statement_type": "DRE",
-    "account_code": "3.11.02",
-    "consolidated": true,
-    "start_date": "2014-07-01",
-    "end_date": "2014-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "PENÚLTIMO",
-    "canonical_id": "f5d7028bf8ef9d2d6792ae835645d49d7c52e84ce21d04834a4ae696046ae5dc"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
-   "review_status": "approved",
-   "expected_normalized_value": "-3000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=63026",
-   "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
-   "source_location": "DRE consolidada, 2014-07-01 a 2014-09-30: lucro de R$ -26706 mil, 3.11.01 de R$ -26703 mil e 3.11.02 de R$ -3 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -26706 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
-   "evidence_available_date": "2017-03-09",
    "review_date": "2026-12-25"
   },
   {
@@ -241647,7 +240429,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_59164_f6e29e7167aaeca4a6",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_59164_f6e29e7167aaeca4a6",
    "match": {
     "company_id": "BR_CVM_011975",
     "document_id": "59164",
@@ -241664,7 +240446,7 @@
     "canonical_id": "f6e29e7167aaeca4a69713489e486e9329d87ae20c2045b049819325b6b6a00f"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-5640000",
@@ -241675,7 +240457,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_59164_2c5e5a23fc9bdde8d9",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_59164_2c5e5a23fc9bdde8d9",
    "match": {
     "company_id": "BR_CVM_011975",
     "document_id": "59164",
@@ -241692,7 +240474,7 @@
     "canonical_id": "2c5e5a23fc9bdde8d9d503c99ceeb7e2f40c0c7a478c0497d09a918183c3095a"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-8102000",
@@ -241790,7 +240572,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_121655_75aca0faaff2f9a324",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_121655_75aca0faaff2f9a324",
    "match": {
     "company_id": "BR_CVM_012572",
     "document_id": "121655",
@@ -241807,7 +240589,7 @@
     "canonical_id": "75aca0faaff2f9a324d285763bf578f6f352889a435572eb9763a563cb3b4638"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -241818,7 +240600,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_121655_d8dcdd672873317403",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_121655_d8dcdd672873317403",
    "match": {
     "company_id": "BR_CVM_012572",
     "document_id": "121655",
@@ -241835,7 +240617,7 @@
     "canonical_id": "d8dcdd67287331740303de686709a3b24ec356c5ed6346393ca752d751974767"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "13000",
@@ -241875,7 +240657,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_131916_1f806ad6e2ba865044",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_131916_1f806ad6e2ba865044",
    "match": {
     "company_id": "BR_CVM_012572",
     "document_id": "131916",
@@ -241892,7 +240674,7 @@
     "canonical_id": "1f806ad6e2ba86504447315034fcc7f6a39980646ee81901760adbfed35f41f5"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -241903,7 +240685,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_131916_176a4427ec24cb7343",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_131916_176a4427ec24cb7343",
    "match": {
     "company_id": "BR_CVM_012572",
     "document_id": "131916",
@@ -241920,7 +240702,7 @@
     "canonical_id": "176a4427ec24cb734347a34c036fd2be9d526f21ec6364ca3bfb50ca6e1a0658"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "13000",
@@ -245585,7 +244367,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_88914_ad0c6f3b5758493de8",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_88914_ad0c6f3b5758493de8",
    "match": {
     "company_id": "BR_CVM_020605",
     "document_id": "88914",
@@ -245601,20 +244383,19 @@
     "exercise_order": "ÚLTIMO",
     "canonical_id": "ad0c6f3b5758493de8799faaa3d7bd5749896b560ae64fe12b324c63ff1f3e29"
    },
-   "action": "correct",
-   "corrected_value": "91052000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "115616000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=88914",
    "source_sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
-   "source_location": "DRE consolidada, 2019-01-01 a 2019-09-30: lucro de R$ 114235 mil, 3.11.01 de R$ 115616 mil e 3.11.02 de R$ -1381 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 91052 mil e minoritários R$ 23183 mil, que somam o total; lucro da demonstração individual de R$ 91052 mil. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2019-01-01 a 2019-09-30: lucro de R$ 114235 mil, 3.11.01 de R$ 115616 mil e 3.11.02 de R$ -1381 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: minoritários R$ 23183 mil, valor que a DRE não traz, com o patrimônio deles mudando só R$ -1381 mil; lucro da demonstração individual de R$ 91052 mil. A divisão certa não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2019-10-30",
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_88914_3f60238e075602b5fa",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_88914_3f60238e075602b5fa",
    "match": {
     "company_id": "BR_CVM_020605",
     "document_id": "88914",
@@ -245630,20 +244411,19 @@
     "exercise_order": "ÚLTIMO",
     "canonical_id": "3f60238e075602b5fa6d2dcf9bf886ab85f38c37b11af021b2de79c48e4ae008"
    },
-   "action": "correct",
-   "corrected_value": "23183000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-1381000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=88914",
    "source_sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
-   "source_location": "DRE consolidada, 2019-01-01 a 2019-09-30: lucro de R$ 114235 mil, 3.11.01 de R$ 115616 mil e 3.11.02 de R$ -1381 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 91052 mil e minoritários R$ 23183 mil, que somam o total; lucro da demonstração individual de R$ 91052 mil. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2019-01-01 a 2019-09-30: lucro de R$ 114235 mil, 3.11.01 de R$ 115616 mil e 3.11.02 de R$ -1381 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: minoritários R$ 23183 mil, valor que a DRE não traz, com o patrimônio deles mudando só R$ -1381 mil; lucro da demonstração individual de R$ 91052 mil. A divisão certa não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2019-10-30",
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_88914_f6b3c50f00ebb4af7c",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_88914_f6b3c50f00ebb4af7c",
    "match": {
     "company_id": "BR_CVM_020605",
     "document_id": "88914",
@@ -245660,18 +244440,18 @@
     "canonical_id": "f6b3c50f00ebb4af7cb42941374ec3c729e5f9761d1392772dd8a635bec84924"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "94120000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=88914",
    "source_sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
-   "source_location": "DRE consolidada, 2019-07-01 a 2019-09-30: lucro de R$ 93987 mil, 3.11.01 de R$ 94120 mil e 3.11.02 de R$ -133 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ 83935 mil, que desmente a divisão; no acumulado, a DMPL mostra o mesmo erro. O número certo não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2019-07-01 a 2019-09-30: lucro de R$ 93987 mil, 3.11.01 de R$ 94120 mil e 3.11.02 de R$ -133 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 92357 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2019-10-30",
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_88914_66e1abcf61b3e0ba21",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_88914_66e1abcf61b3e0ba21",
    "match": {
     "company_id": "BR_CVM_020605",
     "document_id": "88914",
@@ -245688,18 +244468,18 @@
     "canonical_id": "66e1abcf61b3e0ba2143803de31075504b0e5827339ee3064ff4de81686f5ba0"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-133000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=88914",
    "source_sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
-   "source_location": "DRE consolidada, 2019-07-01 a 2019-09-30: lucro de R$ 93987 mil, 3.11.01 de R$ 94120 mil e 3.11.02 de R$ -133 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ 83935 mil, que desmente a divisão; no acumulado, a DMPL mostra o mesmo erro. O número certo não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2019-07-01 a 2019-09-30: lucro de R$ 93987 mil, 3.11.01 de R$ 94120 mil e 3.11.02 de R$ -133 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 92357 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2019-10-30",
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_98070_037111e246a2442db4",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_98070_037111e246a2442db4",
    "match": {
     "company_id": "BR_CVM_020605",
     "document_id": "98070",
@@ -245715,20 +244495,19 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "037111e246a2442db42f1ab3da64b09b24383c8b8c8795d9f24f9b61a3abc086"
    },
-   "action": "correct",
-   "corrected_value": "91052000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "115616000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=98070",
    "source_sha256": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a",
-   "source_location": "DRE consolidada, 2019-01-01 a 2019-09-30: lucro de R$ 114235 mil, 3.11.01 de R$ 115616 mil e 3.11.02 de R$ -1381 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 91052 mil e minoritários R$ 23183 mil, que somam o total; lucro da demonstração individual de R$ 91052 mil. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2019-01-01 a 2019-09-30: lucro de R$ 114235 mil, 3.11.01 de R$ 115616 mil e 3.11.02 de R$ -1381 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: minoritários R$ 23183 mil, valor que a DRE não traz, com o patrimônio deles mudando só R$ -1381 mil; lucro da demonstração individual de R$ 91052 mil. A divisão certa não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2020-11-05",
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_98070_f79f83adcd7c9bf7bf",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_98070_f79f83adcd7c9bf7bf",
    "match": {
     "company_id": "BR_CVM_020605",
     "document_id": "98070",
@@ -245744,20 +244523,19 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "f79f83adcd7c9bf7bf6a1714f549f9bc02680f685596f0d02eccdb80bb18cd0f"
    },
-   "action": "correct",
-   "corrected_value": "23183000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-1381000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=98070",
    "source_sha256": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a",
-   "source_location": "DRE consolidada, 2019-01-01 a 2019-09-30: lucro de R$ 114235 mil, 3.11.01 de R$ 115616 mil e 3.11.02 de R$ -1381 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 91052 mil e minoritários R$ 23183 mil, que somam o total; lucro da demonstração individual de R$ 91052 mil. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2019-01-01 a 2019-09-30: lucro de R$ 114235 mil, 3.11.01 de R$ 115616 mil e 3.11.02 de R$ -1381 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: minoritários R$ 23183 mil, valor que a DRE não traz, com o patrimônio deles mudando só R$ -1381 mil; lucro da demonstração individual de R$ 91052 mil. A divisão certa não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2020-11-05",
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_98070_f573dcaf3452237c61",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_98070_f573dcaf3452237c61",
    "match": {
     "company_id": "BR_CVM_020605",
     "document_id": "98070",
@@ -245774,18 +244552,18 @@
     "canonical_id": "f573dcaf3452237c6161e1167a7835c78fc179e519a95d1a01875fd93ae92436"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "94120000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=98070",
    "source_sha256": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a",
-   "source_location": "DRE consolidada, 2019-07-01 a 2019-09-30: lucro de R$ 93987 mil, 3.11.01 de R$ 94120 mil e 3.11.02 de R$ -133 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ 83935 mil, que desmente a divisão; no acumulado, a DMPL mostra o mesmo erro. O número certo não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2019-07-01 a 2019-09-30: lucro de R$ 93987 mil, 3.11.01 de R$ 94120 mil e 3.11.02 de R$ -133 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 92357 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2020-11-05",
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_98070_a1c9090ae7df28f892",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_98070_a1c9090ae7df28f892",
    "match": {
     "company_id": "BR_CVM_020605",
     "document_id": "98070",
@@ -245802,13 +244580,13 @@
     "canonical_id": "a1c9090ae7df28f892826a0479d2e628fcf13a42f9051dc99b65c192282f745a"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-133000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=98070",
    "source_sha256": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a",
-   "source_location": "DRE consolidada, 2019-07-01 a 2019-09-30: lucro de R$ 93987 mil, 3.11.01 de R$ 94120 mil e 3.11.02 de R$ -133 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ 83935 mil, que desmente a divisão; no acumulado, a DMPL mostra o mesmo erro. O número certo não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2019-07-01 a 2019-09-30: lucro de R$ 93987 mil, 3.11.01 de R$ 94120 mil e 3.11.02 de R$ -133 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 92357 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2020-11-05",
    "review_date": "2026-12-25"
   },
@@ -247756,7 +246534,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_79461_5c7f6f1cc7e3044163",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_79461_5c7f6f1cc7e3044163",
    "match": {
     "company_id": "BR_CVM_020710",
     "document_id": "79461",
@@ -247773,7 +246551,7 @@
     "canonical_id": "5c7f6f1cc7e3044163b13658a4b91c4690f4927f31ed71c4251c3f5802ab26cb"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "1968000",
@@ -247784,7 +246562,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_79461_b67b2510072eb84f51",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_79461_b67b2510072eb84f51",
    "match": {
     "company_id": "BR_CVM_020710",
     "document_id": "79461",
@@ -247801,7 +246579,7 @@
     "canonical_id": "b67b2510072eb84f51728e289d9f799366bcc309919f8ac91cb236f1292882cc"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -247870,7 +246648,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_119650_cd126354358c9a2f70",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_119650_cd126354358c9a2f70",
    "match": {
     "company_id": "BR_CVM_020788",
     "document_id": "119650",
@@ -247887,7 +246665,7 @@
     "canonical_id": "cd126354358c9a2f700105393edb6f0f0c9f549f62255e21e4ee088e30f2d3fd"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "4260166000",
@@ -247898,7 +246676,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_119650_1d929dbe4f1a2cb7a9",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_119650_1d929dbe4f1a2cb7a9",
    "match": {
     "company_id": "BR_CVM_020788",
     "document_id": "119650",
@@ -247915,7 +246693,7 @@
     "canonical_id": "1d929dbe4f1a2cb7a994e763942eefdaf9f9c3bf7917d07d46d986502e587271"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-391279000",
@@ -247984,7 +246762,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_130372_a4e974588764ddedd9",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_130372_a4e974588764ddedd9",
    "match": {
     "company_id": "BR_CVM_020788",
     "document_id": "130372",
@@ -248001,7 +246779,7 @@
     "canonical_id": "a4e974588764ddedd915059e2a1f6cca26139dcd7010ae42c7e0a3974b14935a"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "4260166000",
@@ -248012,7 +246790,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_130372_d45916d284ac2c1a7e",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_130372_d45916d284ac2c1a7e",
    "match": {
     "company_id": "BR_CVM_020788",
     "document_id": "130372",
@@ -248029,7 +246807,7 @@
     "canonical_id": "d45916d284ac2c1a7e880f5912cd773fd147225a8e142fe8cb8c3e8cb0b0d7be"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-391279000",
@@ -248533,7 +247311,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_141269_fcf8375d0caa88f268",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_141269_fcf8375d0caa88f268",
    "match": {
     "company_id": "BR_CVM_021180",
     "document_id": "141269",
@@ -248549,20 +247327,19 @@
     "exercise_order": "ÚLTIMO",
     "canonical_id": "fcf8375d0caa88f268a851ec728ace35420b196f063b964a98b8f0f475516a08"
    },
-   "action": "correct",
-   "corrected_value": "-11119000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=141269",
    "source_sha256": "5082a00a99a2779e2d61e5bfc6c70393d4c6b321468bd54843b71be90b627719",
-   "source_location": "DRE consolidada, 2024-04-01 a 2024-06-30: lucro de R$ 11064 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -11119 mil, igual à parte dos controladores na DMPL do acumulado menos a do acumulado anterior (R$ -12454 mil, documento 139528). Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2024-04-01 a 2024-06-30: lucro de R$ 11064 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ -11064 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2024-08-16",
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_141269_8802a820e0306180f2",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_141269_8802a820e0306180f2",
    "match": {
     "company_id": "BR_CVM_021180",
     "document_id": "141269",
@@ -248578,15 +247355,14 @@
     "exercise_order": "ÚLTIMO",
     "canonical_id": "8802a820e0306180f2c30a8db1faa02f7e3b6d728c57a21431bb11a670e8e42c"
    },
-   "action": "correct",
-   "corrected_value": "22183000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=141269",
    "source_sha256": "5082a00a99a2779e2d61e5bfc6c70393d4c6b321468bd54843b71be90b627719",
-   "source_location": "DRE consolidada, 2024-04-01 a 2024-06-30: lucro de R$ 11064 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -11119 mil, igual à parte dos controladores na DMPL do acumulado menos a do acumulado anterior (R$ -12454 mil, documento 139528). Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2024-04-01 a 2024-06-30: lucro de R$ 11064 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ -11064 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2024-08-16",
    "review_date": "2026-12-25"
   },
@@ -248707,7 +247483,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_151341_731398415928f9f22a",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_151341_731398415928f9f22a",
    "match": {
     "company_id": "BR_CVM_021180",
     "document_id": "151341",
@@ -248723,20 +247499,19 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "731398415928f9f22a7e41632ddcfb8035cff189ec6be69e81aa473fe3111cae"
    },
-   "action": "correct",
-   "corrected_value": "-11119000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=151341",
    "source_sha256": "1eecb6aeccf0333bd8cdf67ea98ee23a4f484dc772b4eed2ccbf12e517b36386",
-   "source_location": "DRE consolidada, 2024-04-01 a 2024-06-30: lucro de R$ 11064 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -11119 mil, igual à parte dos controladores na DMPL do acumulado menos a do acumulado anterior (R$ -12454 mil, documento 147887). Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2024-04-01 a 2024-06-30: lucro de R$ 11064 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ -11064 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2025-08-14",
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_151341_181bc502945fc1f820",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_151341_181bc502945fc1f820",
    "match": {
     "company_id": "BR_CVM_021180",
     "document_id": "151341",
@@ -248752,15 +247527,14 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "181bc502945fc1f820d2572cfbf26ee436634e7370c9fb90139a446fdb3ec05e"
    },
-   "action": "correct",
-   "corrected_value": "22183000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=151341",
    "source_sha256": "1eecb6aeccf0333bd8cdf67ea98ee23a4f484dc772b4eed2ccbf12e517b36386",
-   "source_location": "DRE consolidada, 2024-04-01 a 2024-06-30: lucro de R$ 11064 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ -11119 mil, igual à parte dos controladores na DMPL do acumulado menos a do acumulado anterior (R$ -12454 mil, documento 147887). Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2024-04-01 a 2024-06-30: lucro de R$ 11064 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ -11064 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2025-08-14",
    "review_date": "2026-12-25"
   },
@@ -250302,7 +249076,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_140873_dd89dc6941044a2ee3",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_140873_dd89dc6941044a2ee3",
    "match": {
     "company_id": "BR_CVM_021393",
     "document_id": "140873",
@@ -250318,20 +249092,19 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "dd89dc6941044a2ee3ab104e0fa2bc84d0f7790298bcc54761f5891f5bd442fd"
    },
-   "action": "correct",
-   "corrected_value": "12243000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "12231000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=140873",
    "source_sha256": "5082a00a99a2779e2d61e5bfc6c70393d4c6b321468bd54843b71be90b627719",
-   "source_location": "DRE consolidada, 2023-04-01 a 2023-06-30: lucro de R$ 12243 mil, 3.11.01 de R$ 12231 mil e 3.11.02 de R$ 12 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ 12243 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2023-04-01 a 2023-06-30: lucro de R$ 12243 mil, 3.11.01 de R$ 12231 mil e 3.11.02 de R$ 12 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 23250 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2024-08-13",
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_140873_b9b52878490d7dcba6",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_140873_b9b52878490d7dcba6",
    "match": {
     "company_id": "BR_CVM_021393",
     "document_id": "140873",
@@ -250347,15 +249120,14 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "b9b52878490d7dcba65dafb5c68f2fc312efed9f4275f0a327fef7241fcf1cc6"
    },
-   "action": "correct",
-   "corrected_value": "0",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "12000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=140873",
    "source_sha256": "5082a00a99a2779e2d61e5bfc6c70393d4c6b321468bd54843b71be90b627719",
-   "source_location": "DRE consolidada, 2023-04-01 a 2023-06-30: lucro de R$ 12243 mil, 3.11.01 de R$ 12231 mil e 3.11.02 de R$ 12 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ 12243 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2023-04-01 a 2023-06-30: lucro de R$ 12243 mil, 3.11.01 de R$ 12231 mil e 3.11.02 de R$ 12 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 23250 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2024-08-13",
    "review_date": "2026-12-25"
   },
@@ -251520,7 +250292,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_30504_eedebd708e304d8aa6",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_30504_eedebd708e304d8aa6",
    "match": {
     "company_id": "BR_CVM_021636",
     "document_id": "30504",
@@ -251537,7 +250309,7 @@
     "canonical_id": "eedebd708e304d8aa60c4a3a486f88209deeaee5b22fe840a23246b8083507f3"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-1689000",
@@ -251548,7 +250320,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_30504_455135304879a8341d",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_30504_455135304879a8341d",
    "match": {
     "company_id": "BR_CVM_021636",
     "document_id": "30504",
@@ -251565,7 +250337,7 @@
     "canonical_id": "455135304879a8341df228117843b598c92deb6bf89bc297087ba667acdc3e85"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -252446,7 +251218,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_107410_1d679afb3995aaeed2",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_107410_1d679afb3995aaeed2",
    "match": {
     "company_id": "BR_CVM_022020",
     "document_id": "107410",
@@ -252463,7 +251235,7 @@
     "canonical_id": "1d679afb3995aaeed24e4ae8363ac1080940def036d517b00f1182d9add1e797"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "93129000",
@@ -252474,7 +251246,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_107410_669b20217c18cfba6e",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_107410_669b20217c18cfba6e",
    "match": {
     "company_id": "BR_CVM_022020",
     "document_id": "107410",
@@ -252491,7 +251263,7 @@
     "canonical_id": "669b20217c18cfba6ee0cdc5693cae9c7f5da8ede67c7db4b01556a20a28b7f9"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -252560,7 +251332,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_119168_2328870a9a22533870",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_119168_2328870a9a22533870",
    "match": {
     "company_id": "BR_CVM_022020",
     "document_id": "119168",
@@ -252577,7 +251349,7 @@
     "canonical_id": "2328870a9a22533870016f5ade9490ed8d936b3298790a34f42d75376d7a45d0"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "93129000",
@@ -252588,7 +251360,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_119168_f5cbb7cb07dca14c8e",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_119168_f5cbb7cb07dca14c8e",
    "match": {
     "company_id": "BR_CVM_022020",
     "document_id": "119168",
@@ -252605,7 +251377,7 @@
     "canonical_id": "f5cbb7cb07dca14c8e8bd850237eb5813887766aa5b9b987dfbcf1892819e258"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -253834,7 +252606,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_12892_d0dc4bf778814ef0eb",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_12892_d0dc4bf778814ef0eb",
    "match": {
     "company_id": "BR_CVM_022284",
     "document_id": "12892",
@@ -253851,7 +252623,7 @@
     "canonical_id": "d0dc4bf778814ef0ebb67514d3eef03ab66efa7e9eef98e8a6eaaa03ebc039d3"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-2408000",
@@ -253862,7 +252634,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_12892_8003037e970259095e",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_12892_8003037e970259095e",
    "match": {
     "company_id": "BR_CVM_022284",
     "document_id": "12892",
@@ -253879,7 +252651,7 @@
     "canonical_id": "8003037e970259095e344e296cf4713744e875d36c25d84c9cad9006d94ac9b1"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-178000",
@@ -254238,7 +253010,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_31405_6d3428e5d9686ad75e",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_31405_6d3428e5d9686ad75e",
    "match": {
     "company_id": "BR_CVM_022519",
     "document_id": "31405",
@@ -254255,7 +253027,7 @@
     "canonical_id": "6d3428e5d9686ad75e632f8de3a5af99574b9dd7993063d70f7b11c3531c2031"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "3231000",
@@ -254266,7 +253038,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_31405_18cb83a2aefdd7057f",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_31405_18cb83a2aefdd7057f",
    "match": {
     "company_id": "BR_CVM_022519",
     "document_id": "31405",
@@ -254283,7 +253055,7 @@
     "canonical_id": "18cb83a2aefdd7057febcf2f2b116795e7f0ee0219e4b8b99ed26fc44348dcaa"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -254526,7 +253298,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_40023_9d1f8d4cc83fb20502",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_40023_9d1f8d4cc83fb20502",
    "match": {
     "company_id": "BR_CVM_022519",
     "document_id": "40023",
@@ -254543,7 +253315,7 @@
     "canonical_id": "9d1f8d4cc83fb2050229a6f442ee67b69a9badd3ef347d215e756edf5a5092fb"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "3231000",
@@ -254554,7 +253326,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_40023_d482e7c3e569d2cc83",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_40023_d482e7c3e569d2cc83",
    "match": {
     "company_id": "BR_CVM_022519",
     "document_id": "40023",
@@ -254571,7 +253343,7 @@
     "canonical_id": "d482e7c3e569d2cc83dafa88688ba9e09947f9929dd6fbf72462236daf8f6ab5"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -254640,7 +253412,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_40023_a0e219c837f10a6f10",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_40023_a0e219c837f10a6f10",
    "match": {
     "company_id": "BR_CVM_022519",
     "document_id": "40023",
@@ -254657,7 +253429,7 @@
     "canonical_id": "a0e219c837f10a6f108b2bc60983e188ff4fff3cabaf83309646b1e35958fb86"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "10359000",
@@ -254668,7 +253440,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_40023_b6794ddb353b3e67ed",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_40023_b6794ddb353b3e67ed",
    "match": {
     "company_id": "BR_CVM_022519",
     "document_id": "40023",
@@ -254685,7 +253457,7 @@
     "canonical_id": "b6794ddb353b3e67ed51bc2965dd232d1208f0824a81056b1c76afae0b99bbb4"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -255102,7 +253874,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_49357_d88d0a1db3abb717f7",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_49357_d88d0a1db3abb717f7",
    "match": {
     "company_id": "BR_CVM_022519",
     "document_id": "49357",
@@ -255119,7 +253891,7 @@
     "canonical_id": "d88d0a1db3abb717f70157e6dc00d8842972ba4911e01f74eec6cf2998abe636"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "10359000",
@@ -255130,7 +253902,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_49357_9d817630779a9d40c7",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_49357_9d817630779a9d40c7",
    "match": {
     "company_id": "BR_CVM_022519",
     "document_id": "49357",
@@ -255147,7 +253919,7 @@
     "canonical_id": "9d817630779a9d40c7bf75039f98c577bc10ddeaa9beaa358842b0d2c6dc5725"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -256376,7 +255148,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_42250_aa8bfa8ffac7122590",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_42250_aa8bfa8ffac7122590",
    "match": {
     "company_id": "BR_CVM_022772",
     "document_id": "42250",
@@ -256393,7 +255165,7 @@
     "canonical_id": "aa8bfa8ffac71225903d504116fba9017a6ee362b63ff03ef7ef0ab6fa4a7bd9"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "29863000",
@@ -256404,7 +255176,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_42250_5af055348baf31ebe1",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_42250_5af055348baf31ebe1",
    "match": {
     "company_id": "BR_CVM_022772",
     "document_id": "42250",
@@ -256421,7 +255193,7 @@
     "canonical_id": "5af055348baf31ebe182466cb9cff4d30e832341070ac52c3ad2711b93fd23bc"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -256780,7 +255552,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_31972_c6a728d93e4c6200c9",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_31972_c6a728d93e4c6200c9",
    "match": {
     "company_id": "BR_CVM_023221",
     "document_id": "31972",
@@ -256797,18 +255569,18 @@
     "canonical_id": "c6a728d93e4c6200c9097bc40628752e0ba739b300e1fed7c3099167dd684ccd"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "17750000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=31972",
    "source_sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
-   "source_location": "DRE consolidada, 2012-04-01 a 2012-06-30: lucro de R$ 17750 mil, 3.11.01 de R$ 17750 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ 17819 mil, que desmente a divisão; no acumulado, a DMPL mostra o mesmo erro. O número certo não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2012-04-01 a 2012-06-30: lucro de R$ 17750 mil, 3.11.01 de R$ 17750 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 18112 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2013-10-23",
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_31972_4066f9684d6b75741a",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_31972_4066f9684d6b75741a",
    "match": {
     "company_id": "BR_CVM_023221",
     "document_id": "31972",
@@ -256825,13 +255597,13 @@
     "canonical_id": "4066f9684d6b75741a302c8b351a962bcfa00659f318dbd2b8bc2205ce712b66"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=31972",
    "source_sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
-   "source_location": "DRE consolidada, 2012-04-01 a 2012-06-30: lucro de R$ 17750 mil, 3.11.01 de R$ 17750 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ 17819 mil, que desmente a divisão; no acumulado, a DMPL mostra o mesmo erro. O número certo não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2012-04-01 a 2012-06-30: lucro de R$ 17750 mil, 3.11.01 de R$ 17750 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 18112 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2013-10-23",
    "review_date": "2026-12-25"
   },
@@ -258634,7 +257406,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_142779_99c833fcd276c0257b",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_142779_99c833fcd276c0257b",
    "match": {
     "company_id": "BR_CVM_024783",
     "document_id": "142779",
@@ -258651,7 +257423,7 @@
     "canonical_id": "99c833fcd276c0257bb54a9eea3e4e8642d5126c746d35798a811e38aa4b9b0b"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "7023992000",
@@ -258662,7 +257434,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_142779_c75fcd7197bd577f27",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_142779_c75fcd7197bd577f27",
    "match": {
     "company_id": "BR_CVM_024783",
     "document_id": "142779",
@@ -258679,7 +257451,7 @@
     "canonical_id": "c75fcd7197bd577f2785d6378f2ae5f65377cd839658bac5d6d381083aa9a247"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
@@ -260169,7 +258941,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_153261_5e276973a08b4874f1",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_153261_5e276973a08b4874f1",
    "match": {
     "company_id": "BR_CVM_025186",
     "document_id": "153261",
@@ -260185,15 +258957,42 @@
     "exercise_order": "ÚLTIMO",
     "canonical_id": "5e276973a08b4874f1ffef4e4eac9fb35c0f78ef2450721fd29779a4bcb55cb0"
    },
-   "action": "correct",
-   "corrected_value": "850546000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153261",
    "source_sha256": "1eecb6aeccf0333bd8cdf67ea98ee23a4f484dc772b4eed2ccbf12e517b36386",
-   "source_location": "DRE consolidada, 2025-07-01 a 2025-09-30: lucro de R$ 846573 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ -3973 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ 850546 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2025-07-01 a 2025-09-30: lucro de R$ 846573 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ -3973 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 842243 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
+   "evidence_available_date": "2025-11-14",
+   "review_date": "2026-12-25"
+  },
+  {
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_153261_f035f9c0d6b550d7e1",
+   "match": {
+    "company_id": "BR_CVM_025186",
+    "document_id": "153261",
+    "filing_version": 1,
+    "statement_type": "DRE",
+    "account_code": "3.11.02",
+    "consolidated": true,
+    "start_date": "2025-07-01",
+    "end_date": "2025-09-30",
+    "currency": "REAL",
+    "scale": "MIL",
+    "equity_column": null,
+    "exercise_order": "ÚLTIMO",
+    "canonical_id": "f035f9c0d6b550d7e1ffb0dd532d8cfbd72c82e20fb1833663a9234ee0456833"
+   },
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
+   "review_status": "approved",
+   "expected_normalized_value": "-3973000",
+   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153261",
+   "source_sha256": "1eecb6aeccf0333bd8cdf67ea98ee23a4f484dc772b4eed2ccbf12e517b36386",
+   "source_location": "DRE consolidada, 2025-07-01 a 2025-09-30: lucro de R$ 846573 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ -3973 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 842243 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2025-11-14",
    "review_date": "2026-12-25"
   },
@@ -261097,7 +259896,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_122178_b14f1cc9038398771a",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_122178_b14f1cc9038398771a",
    "match": {
     "company_id": "BR_CVM_025550",
     "document_id": "122178",
@@ -261114,7 +259913,7 @@
     "canonical_id": "b14f1cc9038398771ae9e97dcbe72d9bc8d83ce805874e64aa4069ef6bec7012"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "-3196000",
@@ -261125,7 +259924,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_QUARTER_CONTRADICTED_122178_ca9ffb1b9fb5233f4e",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_122178_ca9ffb1b9fb5233f4e",
    "match": {
     "company_id": "BR_CVM_025550",
     "document_id": "122178",
@@ -261142,7 +259941,7 @@
     "canonical_id": "ca9ffb1b9fb5233f4e78b97d8f8fc756669a843558cf3c4c5362b6accc157459"
    },
    "action": "restrict",
-   "reason": "quarter_profit_split_contradicted_by_individual_statement",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
    "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "1847000",
@@ -261617,7 +260416,7 @@
    "review_date": "2026-12-25"
   },
   {
-   "rule_id": "OWNERS_FROM_EQUITY_STATEMENT_123640_8315a702e90fdb7a9d",
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_123640_8315a702e90fdb7a9d",
    "match": {
     "company_id": "BR_CVM_025704",
     "document_id": "123640",
@@ -261633,15 +260432,42 @@
     "exercise_order": "ÚLTIMO",
     "canonical_id": "8315a702e90fdb7a9d2fa50ea7b6624008e0e134aa705d32d4cc685c022f0dd2"
    },
-   "action": "correct",
-   "corrected_value": "87721000",
-   "reason": "profit_split_from_statement_of_changes_in_equity",
-   "category": "documentary_attribution_review",
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
    "review_status": "approved",
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=123640",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
-   "source_location": "DRE consolidada, 2022-07-01 a 2022-09-30: lucro de R$ 87721 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: lucro da demonstração individual do trimestre, R$ 87721 mil; no acumulado do mesmo documento, a DMPL e a individual provam a mesma troca. Regra divisao_do_lucro_20261225",
+   "source_location": "DRE consolidada, 2022-07-01 a 2022-09-30: lucro de R$ 87721 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 81265 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
+   "evidence_available_date": "2023-02-22",
+   "review_date": "2026-12-25"
+  },
+  {
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_123640_770e13bc4011901f86",
+   "match": {
+    "company_id": "BR_CVM_025704",
+    "document_id": "123640",
+    "filing_version": 3,
+    "statement_type": "DRE",
+    "account_code": "3.11.02",
+    "consolidated": true,
+    "start_date": "2022-07-01",
+    "end_date": "2022-09-30",
+    "currency": "REAL",
+    "scale": "MIL",
+    "equity_column": null,
+    "exercise_order": "ÚLTIMO",
+    "canonical_id": "770e13bc4011901f86fbf50d5104fdea651accac3a8ae40d743249756edb5162"
+   },
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
+   "review_status": "approved",
+   "expected_normalized_value": "0",
+   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=123640",
+   "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
+   "source_location": "DRE consolidada, 2022-07-01 a 2022-09-30: lucro de R$ 87721 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 81265 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2023-02-22",
    "review_date": "2026-12-25"
   },
@@ -261758,6 +260584,62 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=107423",
    "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
    "source_location": "DRE consolidada, 2021-01-01 a 2021-06-30: lucro de R$ 8885 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: DMPL consolidada, 5.05.01: controladores R$ 8617 mil e minoritários R$ 268 mil, que somam o total; lucro da demonstração individual de R$ 8617 mil. Regra divisao_do_lucro_20261225",
+   "evidence_available_date": "2021-08-10",
+   "review_date": "2026-12-25"
+  },
+  {
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_107423_8a5fa0bea3a6ec2a18",
+   "match": {
+    "company_id": "BR_CVM_025763",
+    "document_id": "107423",
+    "filing_version": 1,
+    "statement_type": "DRE",
+    "account_code": "3.11.01",
+    "consolidated": true,
+    "start_date": "2021-04-01",
+    "end_date": "2021-06-30",
+    "currency": "REAL",
+    "scale": "MIL",
+    "equity_column": null,
+    "exercise_order": "ÚLTIMO",
+    "canonical_id": "8a5fa0bea3a6ec2a18c801a159fc0b470d816ed4e7808ce011564f2368144972"
+   },
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
+   "review_status": "approved",
+   "expected_normalized_value": "0",
+   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=107423",
+   "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
+   "source_location": "DRE consolidada, 2021-04-01 a 2021-06-30: lucro de R$ -3785 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 1224 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
+   "evidence_available_date": "2021-08-10",
+   "review_date": "2026-12-25"
+  },
+  {
+   "rule_id": "OWNERS_SPLIT_CONTRADICTED_107423_91049a0289e77d829d",
+   "match": {
+    "company_id": "BR_CVM_025763",
+    "document_id": "107423",
+    "filing_version": 1,
+    "statement_type": "DRE",
+    "account_code": "3.11.02",
+    "consolidated": true,
+    "start_date": "2021-04-01",
+    "end_date": "2021-06-30",
+    "currency": "REAL",
+    "scale": "MIL",
+    "equity_column": null,
+    "exercise_order": "ÚLTIMO",
+    "canonical_id": "91049a0289e77d829d8073233278732f4a302b6fad63502bb6ee1c81153a9ca5"
+   },
+   "action": "restrict",
+   "reason": "profit_split_contradicted_by_the_document_without_proof_of_the_right_one",
+   "category": "documentary_contradiction",
+   "review_status": "approved",
+   "expected_normalized_value": "0",
+   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=107423",
+   "source_sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
+   "source_location": "DRE consolidada, 2021-04-01 a 2021-06-30: lucro de R$ -3785 mil, 3.11.01 de R$ 0 mil e 3.11.02 de R$ 0 mil. Prova, no mesmo documento: o total do trimestre não é o acumulado menos o acumulado anterior (R$ 1224 mil), e a divisão dele não se prova. Fica vazio. Regra divisao_do_lucro_20261225",
    "evidence_available_date": "2021-08-10",
    "review_date": "2026-12-25"
   },
