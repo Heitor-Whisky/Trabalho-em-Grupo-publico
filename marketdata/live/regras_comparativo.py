@@ -29,9 +29,9 @@ READ = "leitura_inteira.json"
 KINDS = {"zero_comparativo": zero_comparativo, "comparativo_copiado": comparativo_copiado}
 
 
-def vintage_rows(root: Path, folder: Path, target: Path, statements: list, lots: int = LOTS) -> list:
-    """As linhas liberadas de uma safra, um parquet por arquivo dela e lote de companhias, só com as colunas e as demonstrações das regras. O tratamento é por
-    companhia, e o corte em lotes não muda a linha."""
+def vintage_rows(root: Path, folder: Path, target: Path, statements: list, lots: int = LOTS, columns=COLUMNS, only=None) -> list:
+    """As linhas liberadas de uma safra, um parquet por arquivo dela e lote de companhias, só com as colunas e as demonstrações das regras (e as linhas de ``only``, uma
+    expressão). O tratamento é por companhia, e o corte em lotes não muda a linha."""
     root = Path(root)
     targets = sorted(set(pl.read_parquet(root / ingest.SELECTION)["company_id"].to_list()))
     found, paths = vintage.archives(folder), []
@@ -44,10 +44,12 @@ def vintage_rows(root: Path, folder: Path, target: Path, statements: list, lots:
             if frame is None:
                 continue
             frame = frame.filter(pl.col("statement_type").is_in(statements) & ~pl.col("document_id").cast(pl.String).is_in(list(ingest.CURATED_OUT)))
+            if only is not None:
+                frame = frame.filter(only)
             if frame.height:
                 target.mkdir(parents=True, exist_ok=True)
                 paths.append(target / f"{Path(folder).name}_{kind}_{year}_{lot}.parquet")
-                atomic_write_parquet(paths[-1], frame.select(COLUMNS))
+                atomic_write_parquet(paths[-1], frame.select(columns))
     return paths
 
 
@@ -61,6 +63,20 @@ def ready_rows(folder: Path) -> list:
     if {p.name: pl.scan_parquet(p).select(pl.len()).collect().item() for p in paths} != rows:
         raise SystemExit(f"{folder}: os arquivos não são os do recibo {READ}")
     return paths
+
+
+def fresh_rows(root: Path, vintages: list, out: Path, statements: list, columns=COLUMNS, only=None) -> list:
+    """Os parquets das linhas das safras em ``out``/safra, com o recibo da leitura inteira. No lugar de uma safra vale a pasta safra/ de uma saída anterior."""
+    fresh = []
+    for folder in map(Path, vintages):
+        # sem o manifesto da safra, é a pasta safra/ de uma saída anterior: linhas já tratadas
+        fresh += vintage_rows(root, folder, out / "safra", statements, columns=columns, only=only) if (folder / "manifest.json").exists() else ready_rows(folder)
+    if vintages and not fresh:
+        raise SystemExit("as safras dadas não trazem linha das companhias selecionadas")
+    if own := [p for p in fresh if p.parent == out / "safra"]:
+        rows = {p.name: pl.scan_parquet(p).select(pl.len()).collect().item() for p in own}
+        (out / "safra" / READ).write_text(json.dumps({"safras": [Path(v).name for v in vintages], "lotes": LOTS, "arquivos": rows}, ensure_ascii=False, indent=1), encoding="utf8")
+    return fresh
 
 
 def _bucket(path: Path, statements: list, bucket: int, buckets: int) -> pl.DataFrame:
@@ -164,15 +180,7 @@ def run(root: Path, vintages: list, out: Path, buckets: int = BUCKETS) -> dict:
     if len(released) != RELEASED_FILES:
         raise SystemExit(f"accounting_released: {len(released)} arquivos, esperados {RELEASED_FILES}")
     statements = sorted({s for module in KINDS.values() for s in (module.settings(root) or {"statements": []})["statements"]})
-    fresh = []
-    for folder in map(Path, vintages):
-        # sem o manifesto da safra, é a pasta safra/ de uma saída anterior: linhas já tratadas
-        fresh += vintage_rows(root, folder, out / "safra", statements) if (folder / "manifest.json").exists() else ready_rows(folder)
-    if vintages and not fresh:
-        raise SystemExit("as safras dadas não trazem linha das companhias selecionadas")
-    if own := [p for p in fresh if p.parent == out / "safra"]:
-        rows = {p.name: pl.scan_parquet(p).select(pl.len()).collect().item() for p in own}
-        (out / "safra" / READ).write_text(json.dumps({"safras": [Path(v).name for v in vintages], "lotes": LOTS, "arquivos": rows}, ensure_ascii=False, indent=1), encoding="utf8")
+    fresh = fresh_rows(root, vintages, out, statements)
     summary = generate(root, released, fresh, out, buckets, separate=True)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     return summary
