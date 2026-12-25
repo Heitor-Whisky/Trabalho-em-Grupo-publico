@@ -785,6 +785,25 @@ def test_a_proof_date_that_does_not_find_its_rules_stops(rules, entry):
         vintage.with_evidence_dates(rules, [entry])
 
 
+VALUES = ENTRY | {"para": "2013-11-26", "valores": {"r1": "-933000"}}
+
+
+def test_an_entry_with_values_puts_them_in_the_place_of_the_scale_factor_of_its_rows_only():
+    rules = [scale_rule(factor="1000", corrected_scale="MIL"), scale_rule("r2", factor="1000")]
+    for rule in rules:
+        rule.pop("corrected_value", None)
+    out = vintage.with_evidence_dates(rules, [VALUES])
+    assert out[0]["corrected_value"] == "-933000" and "factor" not in out[0] and out[0]["corrected_scale"] == "MIL" and out[0]["reason"] == "nova"
+    assert out[0]["evidence_available_date"] == "2013-11-26" and out[1] is rules[1] and rules[0]["factor"] == "1000"
+
+
+@pytest.mark.parametrize("factor, entry", [({"factor": "1000"}, VALUES | {"valores": {"r1": "1", "outra": "2"}}), ({"factor": "1000"}, VALUES | {"valores": {}}),
+                                           ({"factor": "1000"}, VALUES | {"para": "2014-01-01"}), ({}, VALUES)])
+def test_an_entry_with_values_stops_without_a_scale_rule_for_each_row(factor, entry):
+    with pytest.raises(ValueError, match="datas_de_prova"):
+        vintage.with_evidence_dates([scale_rule(**factor)], [entry])
+
+
 def test_a_full_preparation_dates_the_rule_from_the_first_proof_after_giving_back_the_v17_controls(tmp_path, monkeypatch):
     controls, documents, tables, inputs = dates_setup(tmp_path, monkeypatch)
     before = controls.read_bytes()
@@ -830,8 +849,10 @@ def test_the_proof_dates_of_the_repository_name_their_document_and_release_rule(
     entries = vintage.evidence_dates(root)
     assert [(e["document_id"], e["filing_version"], e["de"], e["para"]) for e in entries] == [
         ("6707", 1, "2013-11-26", "2011-06-15"), ("6725", 2, "2013-11-26", "2011-06-15"),
-        ("114676", 1, "2023-05-09", "2022-05-10"), ("115809", 2, "2023-05-09", "2022-05-27")]
-    marks = {mark for name in ("data_prova_escala_20261224", "sinal_trocado_20261224")
+        ("114676", 1, "2023-05-09", "2022-05-10"), ("115809", 2, "2023-05-09", "2022-05-27"),
+        ("104648", 1, "2021-05-20", "2021-05-20"), ("107954", 1, "2021-08-16", "2021-08-16"), ("115264", 1, "2022-05-16", "2022-05-16")]
+    assert [e["document_id"] for e in entries if "valores" in e] == ["104648", "107954", "115264"]
+    marks = {mark for name in ("data_prova_escala_20261224", "sinal_trocado_20261224", "divisao_do_lucro_20261225")
              for rule in [json.loads((root / f"versionado/live/regras_release/{name}.json").read_text("utf8"))]
              if vintage.EVIDENCE_DATES.as_posix() in rule["documentos"] for mark in rule["marcas"]}
     assert {e["prefixo"] for e in entries} <= marks

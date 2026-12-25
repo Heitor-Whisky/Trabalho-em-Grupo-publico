@@ -36,6 +36,10 @@ def perto(a, b, folga=FOLGA):
     return a is not None and b is not None and abs(a - b) <= folga
 
 
+def texto(valor):
+    return format(valor, "f")
+
+
 def motivo_do_acumulado(r):
     """Por que a janela que a DMPL traz é corrigida ("mutação do patrimônio") ou fica como está."""
     minoritarios = r["dmpl_minoritarios"] or Decimal(0)
@@ -117,11 +121,11 @@ def regras(ocupadas=frozenset()):
             if motivo == VAZIA:
                 acao = {"action": "restrict", "reason": "quarter_profit_split_contradicted_by_individual_statement", "category": "documentary_contradiction"}
             else:
-                acao = {"action": "correct", "corrected_value": f"{novo:.0f}", "reason": "profit_split_from_statement_of_changes_in_equity", "category": "documentary_attribution_review"}
+                acao = {"action": "correct", "corrected_value": texto(novo), "reason": "profit_split_from_statement_of_changes_in_equity", "category": "documentary_attribution_review"}
             match = {k: r[k] for k in ("company_id", "document_id")} | {"filing_version": int(r["filing_version"]), "statement_type": "DRE", "account_code": conta, "consolidated": True}
             match |= {k: r[k] for k in ("start_date", "end_date", "currency", "scale")} | {"equity_column": None, "exercise_order": r["exercise_order"], "canonical_id": linha}
             saida.append({"rule_id": f"{PREFIXO_VAZIO if motivo == VAZIA else PREFIXO}{r['document_id']}_{linha[:18]}", "match": match, **acao, "review_status": "approved",
-                          "expected_normalized_value": f"{publicado:.0f}", "source_url": RAD.format(r["document_id"]), "source_sha256": r["source_sha256"], "source_location": onde,
+                          "expected_normalized_value": texto(publicado), "source_url": RAD.format(r["document_id"]), "source_sha256": r["source_sha256"], "source_location": onde,
                           "evidence_available_date": r["filing_date"], "review_date": "2026-12-25"})
     return saida
 

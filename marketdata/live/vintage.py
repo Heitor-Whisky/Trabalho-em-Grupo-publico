@@ -36,16 +36,25 @@ def evidence_dates(root: Path) -> list:
 def with_evidence_dates(rules: list, entries: list) -> list:
     """``rules`` with evidence_available_date, reason and source_location of each entry in the rules it names (document, version and rule id prefix), as the
     v17 did for two documents of the same company: a second rule on the same row would be a conflict. Every named rule must have the date the entry
-    replaces, and the new date must be earlier; an entry that names no rule stops."""
+    replaces, and the new date must be earlier; an entry that names no rule stops. An entry with "valores" ({canonical_id: value in reais}) reaches only the
+    rules of those rows, all of them, and puts the value in the place of the scale factor: the catalog's rule scaled a number the document itself
+    contradicts, so the date may stay the same."""
     out = list(rules)
     for entry in entries:
-        key = (str(entry["document_id"]), int(entry["filing_version"]))
-        found = [i for i, r in enumerate(out) if r["rule_id"].startswith(entry["prefixo"]) and rule_document(r) == key]
-        if not found or {out[i]["evidence_available_date"] for i in found} != {entry["de"]} or not entry["para"] < entry["de"]:
+        key, values = (str(entry["document_id"]), int(entry["filing_version"])), entry.get("valores")
+        found = [i for i, r in enumerate(out) if r["rule_id"].startswith(entry["prefixo"]) and rule_document(r) == key
+                 and (values is None or r["match"]["canonical_id"] in values)]
+        in_time = entry["para"] < entry["de"] if values is None else entry["para"] <= entry["de"]
+        if not found or {out[i]["evidence_available_date"] for i in found} != {entry["de"]} or not in_time:
             raise ValueError(f"{EVIDENCE_DATES}: {entry['document_id']} v{entry['filing_version']}: {len(found)} regras {entry['prefixo']} no catálogo, que "
                              f"precisam ter a data {entry['de']}, e a data nova tem de ser anterior")
+        if values is not None and (sorted(out[i]["match"]["canonical_id"] for i in found) != sorted(values) or not all("factor" in out[i] for i in found)):
+            raise ValueError(f"{EVIDENCE_DATES}: {entry['document_id']} v{entry['filing_version']}: cada linha de valores precisa de uma regra de escala no catálogo")
         for i in found:
-            out[i] = out[i] | {"evidence_available_date": entry["para"], "reason": entry["reason"], "source_location": entry["source_location"]}
+            rule = out[i] | {"evidence_available_date": entry["para"], "reason": entry["reason"], "source_location": entry["source_location"]}
+            if values is not None:
+                rule = {k: v for k, v in rule.items() if k != "factor"} | {"corrected_value": values[rule["match"]["canonical_id"]]}
+            out[i] = rule
     return out
 
 
