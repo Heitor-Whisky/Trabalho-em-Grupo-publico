@@ -65,6 +65,7 @@ A versão 1 do RAD (`versionado/live/versao1.json`) não tem arquivo: os documen
 ## Data da prova de escala (24/12/2026)
 
 - `data_prova_escala_20261224.json`: a data nova das regras `V12-SCALE-6725-` (DFP 2010 da IGB, 006815, versões 1 e 2) em `versionado/live/datas_de_prova.json`: 15/06/2011, a entrega do primeiro documento que prova a escala, no lugar de 26/11/2013 (cartão de 24/12/2026, "Sim, desde a primeira prova"). O catálogo da v17 não muda. Só cobre a célula cuja linhagem traz a marca, e as derivadas dela.
+- `data_tardia_herdada_20261224.json`: a data que a conta derivada passa a herdar do componente entregue depois do demonstrativo (PR 202, `versionado/audits/conhecido_depois_20261224`). Tem `so_data`: nunca cobre célula cujo valor mudou.
 
 ## Divisão do lucro (25/12/2026)
 

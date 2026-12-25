@@ -33,6 +33,7 @@ core_internal_gap_variables, for example) follow it (summary_changes).
   A cell without any mark takes those of the changed cells its own formula reads, along the chain (inherited_marks), as far as the rule names the variable.
 - ``causas`` (optional, with ``marcas``): gap causes (gap_diagnostics) the rule produces; a gap-lock row of a covered name with one of these causes follows the rule
   even without a date (the per-cause count).
+- ``so_data`` (optional, true, with ``marcas``): the rule moves only when a value is known, so it never covers a cell whose value changed.
 
 Every change outside the companies with a new input must match a rule, or the release stops listing every one that did not; the receipt counts, per rule, the rewritten cells, the changed
 columns and the gaps it explains. The same rule must cover every company: a rule file names no company.
@@ -52,9 +53,10 @@ from marketdata.services.profit_identity import ROUTE_NAMES
 from marketdata.utils.paths import localizar
 
 GAP_FAILURES = ("available_value_lost", "became_internal_without_reclassification", "internal_count_increased_for_cause")  # what a rule may do to the gaps of a variable it covers
-MARKS, CAUSES = "marcas", "causas"
+MARKS, CAUSES, DATE_ONLY = "marcas", "causas", "so_data"
 FIELDS = ("id", "data", "descricao", "decisao", "documentos", "variaveis", "colunas")
 COMPANION = ("gap", "gap_cause", "gap_operand", "route_class")
+HYPOTHESIS_COMPANION = ("dda_scope", "source", "intangible", "extended_items", "outside", "concession_works")  # what the delivery says of the variable's own cell (panel_release)
 SUMMARY = {"core_internal_gap_variables": ("core_internal_gap_count",),
            "variables_known_later": ("last_component_available_from", "has_values_known_after_cutoff", "knowledge_date_after_next_observation"),
            "variables_mixed_scope": ("has_mixed_scope_rolling_values",)}
@@ -95,6 +97,8 @@ def load(paths, root: Path) -> list:
                 raise RuleError(f"{path}: {field} tem de ser uma lista de textos")
         if CAUSES in rule and MARKS not in rule:
             raise RuleError(f"{path}: causas só valem numa regra com marcas")
+        if DATE_ONLY in rule and (rule[DATE_ONLY] is not True or MARKS not in rule):
+            raise RuleError(f"{path}: {DATE_ONLY} só aceita true, numa regra com marcas")
         absent = [d for d in rule["documentos"] if not localizar(Path(root) / d, root).exists()]
         if absent:
             raise RuleError(f"{path}: documentos ausentes do projeto: {absent}")
@@ -130,6 +134,14 @@ def base_name(name: str) -> str:
     """The column a companion column describes (``revenue_ttm__gap`` -> ``revenue_ttm``); any other name as it is."""
     head, _, tail = name.rpartition("__")
     return head if head and tail in COMPANION else name
+
+
+def cell_name(column: str) -> str:
+    """The lineage variable whose cell a panel column shows or describes: base_name's, and the variable of a column that says how its value was made
+    (``ebitda_ttm__dda_scope`` -> ``ebitda_ttm``), where the marks are."""
+    name = base_name(column)
+    head, _, tail = name.rpartition("__")
+    return head if head and tail in HYPOTHESIS_COMPANION else name
 
 
 def derived_spec(name: str, rule: dict, field: str):
@@ -397,14 +409,14 @@ def attach_columns(changes: pl.DataFrame, rules: list, old: pl.DataFrame, new: p
         """Rows of ``column`` that changed and whose lineage cell carries the marks of ``rule_id``."""
         if marks is None:
             return changed_rows(column).clear()
-        mine = marks.filter((pl.col("variable") == base_name(column)) & pl.col("_marcas").list.contains(rule_id)).select("company_id", "reference_date")
+        mine = marks.filter((pl.col("variable") == cell_name(column)) & pl.col("_marcas").list.contains(rule_id)).select("company_id", "reference_date")
         return changed_rows(column).join(mine, on=key, how="semi")
 
     def marked_cells(column, rule_id):
         """Dates of the lineage cells of ``column`` that carry the marks of ``rule_id``, in the panel or not (a source twelve months before the first row of a company)."""
         if marks is None:
             return pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String})
-        return marks.filter((pl.col("variable") == base_name(column)) & pl.col("_marcas").list.contains(rule_id)).select("company_id", "reference_date").unique()
+        return marks.filter((pl.col("variable") == cell_name(column)) & pl.col("_marcas").list.contains(rule_id)).select("company_id", "reference_date").unique()
 
     names = changes["coluna"].unique().to_list()
     series = series_rules(cells, rules) if cells is not None and "_marcas" in cells.columns else None

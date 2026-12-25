@@ -105,7 +105,8 @@
   "dda_estimated_ttm_restated",
   "dda_estimated_quarter_restated",
   "capex_extended_ttm_restated",
-  "net_debt_identified_restated"
+  "net_debt_identified_restated",
+  "lease_liabilities_identified_restated"
  ],
  "derivadas": {
   "net_debt_ebitda": {
