@@ -48,26 +48,41 @@ def folga(dif):
     return max(Decimal(1500), min(FOLGA, abs(dif) / 10))
 
 
-def testemunhas(quadros, dre):
-    """O lucro da janela nos outros quadros do mesmo documento: [(quadro, valor)]."""
-    achadas = []
+def da_individual(linhas, caso, quadros, dre):
+    """(lucro da demonstração individual, parte dos não controladores) do mesmo documento e da mesma janela, ou None: o lucro da individual é a parte dos controladores. A parte
+    dos não controladores vem do valor adicionado (7.08.04.04) ou, quando ele a deixa em branco, da 3.11.02."""
+    lucro = next((Decimal(r["analytic_value"]) for r in janela(linhas, caso | {"consolidado": "False"}) if r["statement_type"] == "DRE" and r["account_code"] == "3.11"), None)
+    if caso["consolidado"] != "True" or lucro is None:
+        return None
+    fora = next((Decimal(r["analytic_value"]) for r in quadros if r["statement_type"] == "DVA" and r["account_code"] == "7.08.04.04"), Decimal(0)) or dre.get("3.11.02", Decimal(0))
+    return lucro, fora
+
+
+def abre_antes(r):
+    """A linha do fluxo de caixa traz o lucro antes dos impostos. A ressalva que vale só para outro ano, como "(2010 antes do imposto)" na coluna de 2011, não conta."""
+    return re.search("antes", re.sub(r"\((\d{4}) [^)]*\)", lambda m: m[0] if m[1] == r["end_date"][:4] else "", r["account_name"]), re.I)
+
+
+def testemunhas(quadros, dre, individual=None):
+    """O lucro da janela nos outros quadros do mesmo documento: [(quadro, valor)]. Sem não controladores, a individual só repete a 3.11.01 e não é outra prova."""
+    achadas = [("demonstração individual e parte dos não controladores", sum(individual))] if individual and individual[1] else []
     for r in quadros:
         valor, conta = Decimal(r["analytic_value"]), r["account_code"]
         if r["statement_type"] == "DMPL" and conta == "5.05.01" and r["equity_column"] in ("Patrimônio Líquido Consolidado", "Patrimônio Líquido"):
             achadas.append((f"mutação do patrimônio ({r['equity_column']}, 5.05.01)", valor))
         elif r["statement_type"] == "DVA" and conta == "7.08.04":
             achadas.append(("valor adicionado (7.08.04)", valor))
-        elif r["statement_type"].startswith("DFC") and re.search(r"lucro|preju|result", r["account_name"], re.I) and not re.search(r"antes", r["account_name"], re.I):
+        elif r["statement_type"].startswith("DFC") and re.search(r"lucro|preju|result", r["account_name"], re.I) and not abre_antes(r):
             achadas.append((f"fluxo de caixa ({conta}, {r['account_name']})", valor))
     if {"3.11.01", "3.11.02"} <= set(dre) and dre["3.11.01"] + dre["3.11.02"] != 0:
         achadas.append(("soma dos sócios (3.11.01 e 3.11.02)", dre["3.11.01"] + dre["3.11.02"]))
     return achadas
 
 
-def provar_lucro(caso, quadros, dre):
+def provar_lucro(caso, quadros, dre, individual):
     """(lucro certo, texto): o valor que ao menos dois outros quadros do documento repetem."""
     alvo, dif = Decimal(caso["lucro_certo"]), Decimal(caso["lucro_certo"]) - dre["3.11"]
-    batem = [(nome, v) for nome, v in testemunhas(quadros, dre) if abs(v - alvo) <= folga(dif)]
+    batem = [(nome, v) for nome, v in testemunhas(quadros, dre, individual) if abs(v - alvo) <= folga(dif)]
     if len({nome.split(" (")[0] for nome, _ in batem}) < 2:
         para(caso, f"só {len(batem)} quadro traz o lucro de {alvo}")
     if not any(v == alvo for _, v in batem):
@@ -117,7 +132,7 @@ def primeira_errada(caso, viz, dre, alvo):
 
 def fluxo_antes(quadros, valor, limite):
     """A linha do fluxo de caixa que abre pelo lucro antes dos impostos, quando traz ``valor``."""
-    return next((r for r in quadros if r["statement_type"].startswith("DFC") and re.search("antes", r["account_name"], re.I) and abs(Decimal(r["analytic_value"]) - valor) <= limite), None)
+    return next((r for r in quadros if r["statement_type"].startswith("DFC") and abre_antes(r) and abs(Decimal(r["analytic_value"]) - valor) <= limite), None)
 
 
 def pelo_documento_inteiro(caso, viz, dre, alvo):
@@ -150,7 +165,8 @@ def corrigir_lucro(caso, linhas, vizinhos):
     quadros = janela(linhas, caso)
     dre = {r["account_code"]: Decimal(r["analytic_value"]) for r in quadros if r["statement_type"] == "DRE"}
     entregue = quadros[0]["filing_date"]
-    alvo, prova = provar_lucro(caso, quadros, dre)
+    individual = da_individual(linhas, caso, quadros, dre)
+    alvo, prova = provar_lucro(caso, quadros, dre, individual)
     dif, forma = alvo - dre["3.11"], caso["forma"]
     abre = f"o lucro (3.11) é {mil(dre['3.11'])} na demonstração do resultado e {mil(alvo)} nos outros quadros do mesmo documento: {prova}"
     saida = []
@@ -209,14 +225,18 @@ def corrigir_lucro(caso, linhas, vizinhos):
     else:
         para(caso, f"forma {forma!r}")
     saida += [(c, "correct", v, abre, entregue) for c, v in muda.items()]
-    # A divisão entre os sócios que acompanha o lucro errado, ou que veio zerada: a certa vem da mutação do patrimônio, que tem uma coluna para cada parte.
+    # A divisão entre os sócios que acompanha o lucro errado, ou que veio zerada: a certa vem da mutação do patrimônio, que tem uma coluna para cada parte. As versões
+    # substituídas estão nas tabelas sem a mutação: nelas a parte dos controladores é o lucro da individual, e a dos não controladores, a do valor adicionado.
     if forma != "lucro_de_outro_periodo" and {"3.11.01", "3.11.02"} <= set(dre) and abs(dre["3.11.01"] + dre["3.11.02"] - alvo) > folga(dif):
         partes = {r["equity_column"]: Decimal(r["analytic_value"]) for r in quadros if r["statement_type"] == "DMPL" and r["account_code"] == "5.05.01"}
+        fonte = "da mutação do patrimônio (5.05.01)"
+        if not partes and individual:
+            partes, fonte = {"Patrimônio Líquido": individual[0], "Participação dos Não Controladores": individual[1]}, "do lucro da demonstração individual e do valor adicionado (7.08.04.04)"
         partes = {"3.11.01": partes.get("Patrimônio Líquido"), "3.11.02": partes.get("Participação dos Não Controladores")}
         provada = None not in partes.values() and abs(sum(partes.values()) - alvo) <= folga(dif)
         for c, v in partes.items():
             if provada and v != dre[c]:
-                saida.append((c, "correct", v, abre + ". A parte dos sócios vem da mutação do patrimônio (5.05.01)", entregue))
+                saida.append((c, "correct", v, abre + f". A parte dos sócios vem {fonte}", entregue))
             elif not provada:
                 saida.append((c, "restrict", None, abre + ". A divisão entre os sócios não soma o lucro certo, e o documento não prova a certa", entregue))
     # O EBIT que nenhum documento confirma fica como publicado (cartão de 24/12/2026, "Manter o publicado"); ``ebit`` diz quais são, ou o documento que o confirma.
