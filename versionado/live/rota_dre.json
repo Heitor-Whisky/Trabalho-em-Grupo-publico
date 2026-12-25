@@ -23,5 +23,10 @@
   "S"
  ],
  "tolerance_units": 4000,
- "tolerance_relative": 0.005
+ "tolerance_relative": 0.005,
+ "agreement": {
+  "version": "rota_dre_acordo_20261225",
+  "tolerance_units": 4000,
+  "tolerance_relative": 0.001
+ }
 }

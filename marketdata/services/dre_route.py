@@ -29,6 +29,8 @@ The rule, equal for every company, applied after the accepted quarters and befor
 - ``followers`` (``{follower: leader}``: net income of the owners follows total net income, and the round-7 copies of revenue and EBIT
   follow revenue and EBIT) are always on the leader's route; without a
   valid value on it, or when the leader is NA, they are NA with the cause ``dre_follower_without_value_on_leader_route``;
+- a cell a person left empty after reading its documents (or whose proven value is not known yet at the cutoff) stays empty and does not restrict:
+  the routes it would take are the ones the reading contradicted (003182 in 2013-09 and 2014-03, found on 25/12/2026);
 - with the optional key ``agreement`` ({version, tolerance_units, tolerance_relative}), two cells the rules above empty keep their number, marked
   ``dre_single_route_kept_by_agreement``, because the routes give the same number and mixing them mixes nothing:
   a follower without a valid value on the leader's route takes its own on another route where the leader's candidate equals the leader's
@@ -56,6 +58,7 @@ EXCEPTION = 'dre_single_route_exception_accumulated_route_by_rule'
 # accumulated route by rule: it does not restrict the other accounts, and its followers go with it to S
 EXCEPTION_SUM = 'dre_single_route_exception_quarter_sum_by_next_document'
 KEPT = 'dre_single_route_kept_by_agreement'
+PERSON_EMPTY = {'accepted_quarters_presentation_break_route_contradicted_by_documents', 'accepted_quarters_presentation_break_proof_filed_after_cutoff'}
 DEFAULT = {'accounts': ['revenue_ttm', 'ebit_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'net_income_total_ttm'],
            'companions': ['discontinued_profit_ttm'], 'followers': {'net_income_owners_ttm': 'net_income_total_ttm', 'round7__revenue_ttm': 'revenue_ttm', 'round7__ebit_ttm': 'ebit_ttm'},
            'identity': ['net_income_total_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'discontinued_profit_ttm'],
@@ -197,6 +200,7 @@ def apply(company, end, group, settings, contract_version):
     options = {n: _candidates(r, end) for n, r in rows.items()}
     # a value from none of the four routes (a value a person proved) stays and does not restrict
     fixed = {n for n, r in rows.items() if r.get('value') is not None and current[n] is None}
+    fixed |= {n for n, r in rows.items() if r.get('value') is None and PERSON_EMPTY & set(r.get('reasons') or [])}
     # a value the presentation-break rule or the conflict rule put on the accumulated route stays there, marked, and does not restrict either
     by_rule = {n for n, r in rows.items() if r.get('value') is not None and r.get('formula') in profit_identity.ACCUMULATED_FORMULAS}
     for name in sorted(by_rule):

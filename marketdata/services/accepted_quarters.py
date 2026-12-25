@@ -640,7 +640,7 @@ def accept_key(company, end, group, part, settings):
         original_parts = list(parts)
         if not all(v.is_finite() for v in values):
             continue
-        blockers, proven = [], None
+        blockers, proven, kept_by_person = [], None, False
         for field in ['company_id', 'consolidated', 'comparability_policy_sha256']:
             vals = {p.get(field) for p in [target, *parts]}
             if len(vals) != 1 or None in vals:
@@ -659,6 +659,7 @@ def accept_key(company, end, group, part, settings):
             if override or any((rule['quarter'], p.get('company_id'), bool(p.get('consolidated')), str(p.get('reference_date'))[:10]) in breaks for p in parts):
                 # a person read the documents of this TTM (step 5a, 30/11/2026): the sum stands, neither route does, or the value the documents give
                 if override.get('action') == 'keep_sum':
+                    kept_by_person = True
                     target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | {PRESENTATION_BREAK, OVERRIDE_SUM})
                 else:
                     blockers.append(PRESENTATION_BREAK)
@@ -740,6 +741,11 @@ def accept_key(company, end, group, part, settings):
                 'accepted_quarter_not_available_at_final_cutoff',
                 'existing_ttm_scope_or_conflict_requires_resolution'}]
             blockers = [b for b in blockers if b not in alerts]
+        if proven is not None or kept_by_person:
+            # the person read the documents of this very cell: the conflict the engine found is what the reading decided (25/12/2026: the conflict rule
+            # took 004448 in 2026-03 back from the sum, and 022179 in 2014-09 lost the proven value)
+            decided = [b for b in blockers if b == 'existing_ttm_scope_or_conflict_requires_resolution']
+            blockers, alerts = [b for b in blockers if b not in decided], alerts + decided
         total = sum(values)
         candidate = {'method': 'sum_four_accepted_observation_quarters', 'version': settings['version'],
                      'window_start': start, 'window_end': end, 'cutoff': cutoff, 'value_decimal': str(total),
@@ -771,7 +777,7 @@ def accept_key(company, end, group, part, settings):
             candidate['presentation_break_route'] = {'value_decimal': str(accumulated['value']), 'formula': accumulated.get('formula'),
                                                      'origins': accumulated.get('origins')}
         conflict_route, conflict_quarter_sum = None, None
-        if settings.get('route_conflict_accumulated') and target['value'] is None and proven is None and accumulated is None:
+        if settings.get('route_conflict_accumulated') and target['value'] is None and proven is None and not kept_by_person and accumulated is None:
             selection = _ttm_selection(original_calc, end)
             if selection and selection.get('comparison') == 'conflict':
                 a, q = selection.get('accumulated_route') or {}, selection.get('quarter_sum_route') or {}

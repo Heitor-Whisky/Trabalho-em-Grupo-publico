@@ -261,3 +261,20 @@ def test_profit_lines_that_do_not_close_together_do_not_stay_and_quarter_sums_al
 def test_a_malformed_agreement_is_refused():
     with pytest.raises(ValueError):
         dr.validate({**RULE, 'agreement': {'version': 'x'}})
+
+
+def test_a_cell_a_person_left_empty_stays_empty_and_does_not_restrict():
+    # 003182 in 2013-09 and 2014-03 (25/12/2026): the rule gave back the quarter sum the reading of the documents had refused
+    revenue = _row('revenue_ttm', None, None, {'Q': 1000})
+    revenue['reasons'] = ['accepted_quarters_presentation_break_route_contradicted_by_documents']
+    group = _line(revenue_ttm=revenue, ebit_ttm=_row('ebit_ttm', 210, 'A', {'A': 210}))
+    dr.apply('C', END, group, RULE, 'v')
+    assert group['revenue_ttm']['value'] is None and group['ebit_ttm']['value'] == 210 and group['net_income_total_ttm']['value'] == 100
+
+
+def test_the_sum_a_person_kept_is_not_moved():
+    revenue = _row('revenue_ttm', 1000, 'S', {'A': 1010})
+    revenue['calculation_warnings'] = ['accepted_quarters_presentation_break_sum_proven_by_documents']
+    group = _line(revenue_ttm=revenue, ebit_ttm=_row('ebit_ttm', 210, 'A', {'A': 210}))
+    dr.apply('C', END, group, RULE, 'v')
+    assert group['revenue_ttm']['value'] == 1000 and group['ebit_ttm']['value'] == 210

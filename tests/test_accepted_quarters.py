@@ -1053,3 +1053,13 @@ def test_a_quarter_without_a_delivery_date_restricts_the_cell_and_does_not_stop_
         r['result_available_from'] = None
     rows[0].update(knowledge_date=None, result_available_from='2023-03-01')
     assert last(apply_contract(pl.DataFrame(rows, infer_schema_length=None), c)[0])['value'] is None
+
+
+@pytest.mark.parametrize('override, value',[({'action':'keep_sum'},60),({'action':'proven_value'},71.5),({'action':'empty'},None)])
+def test_the_reading_of_a_person_decides_over_the_conflict_between_the_routes(override, value):
+    # 25/12/2026: 004448 in 2026-03 (keep_sum) went to the accumulated route, and 022179 in 2014-09 (proven_value) was not taken
+    rows,c=_conflict_fixture('accepted_observation_quarters')
+    entry=_proven() if override['action']=='proven_value' else {'company_id':'C','consolidated':True,'reference_date':'2023-09-30','proof':'p',**override}
+    quarter=c['accepted_quarters']['flows'][0]['quarter']
+    c['accepted_quarters']['presentation_break_guard']={'version':'t','rule':'t','quarters':[quarter],'breaks':[],'overrides':[entry]}
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==value

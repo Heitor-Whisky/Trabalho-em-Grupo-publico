@@ -77,8 +77,8 @@ def _calculation(row):
 
 def current_route(row, end):
     """R, A, Q or S: the route the value of ``row`` came from; None for any other (a value a person proved, a break route)."""
-    from marketdata.services.accepted_quarters import PROVEN_ROUTE, _ttm_selection
-    if row.get('formula') == PROVEN_ROUTE:
+    from marketdata.services.accepted_quarters import OVERRIDE_SUM, PROVEN_ROUTE, _ttm_selection
+    if row.get('formula') == PROVEN_ROUTE or (row.get('formula') == ROUTE_NAMES['S'] and OVERRIDE_SUM in (row.get('calculation_warnings') or [])):
         return None  # the cell keeps the engine's selection underneath, but its value is the one a person read in the documents
     if row.get('formula') == ROUTE_NAMES['S']:
         return 'S'
