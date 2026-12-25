@@ -214,3 +214,50 @@ def test_an_account_that_changes_route_keeps_its_own_late_date(own, expected, kn
     tax = group['income_tax_ttm']
     assert tax['value'] == -45.0 and tax['formula'] == pi.ROUTE_NAMES['Q']
     assert tax['result_available_from'] == expected and tax['result_known_at_observation_cutoff'] is known
+
+
+AGREE = {**RULE, 'agreement': {'version': 'teste', 'tolerance_units': 0, 'tolerance_relative': 0.001}}
+
+
+def test_the_owners_keep_their_route_when_the_total_is_the_same_on_it():
+    def group(total_by_a):
+        return _line(net_income_total_ttm=_row('net_income_total_ttm', 95, 'Q', {'Q': 95, 'A': total_by_a}),
+                     profit_before_tax_ttm=_row('profit_before_tax_ttm', 140, 'Q', {'Q': 140, 'A': 150}),
+                     income_tax_ttm=_row('income_tax_ttm', -45, 'Q', {'Q': -45, 'A': -50}),
+                     net_income_owners_ttm=_row('net_income_owners_ttm', 90, 'A', {'A': 90}))
+    same = group(95)
+    assert dr.apply('C', END, same, AGREE, 'v') == []
+    owners = same['net_income_owners_ttm']
+    assert owners['value'] == 90 and dr.KEPT in owners['calculation_warnings'] and owners['component_documents'] == ['doc_A']
+    for rows, rule in ((group(100), AGREE), (group(95), RULE)):  # the totals differ, or the rule is off
+        dr.apply('C', END, rows, rule, 'v')
+        assert rows['net_income_owners_ttm']['reasons'] == [dr.CAUSE_FOLLOWER]
+
+
+def test_without_a_common_route_only_the_accounts_whose_two_routes_agree_stay():
+    group = _line(revenue_ttm=_row('revenue_ttm', 1000, 'Q', {'Q': 1000}), ebit_ttm=_row('ebit_ttm', 210, 'A', {'A': 210}),
+                  profit_before_tax_ttm=_row('profit_before_tax_ttm', 150, 'A', {'Q': 150, 'A': 150}),
+                  income_tax_ttm=_row('income_tax_ttm', -50, 'A', {'Q': -45, 'A': -50}),
+                  net_income_total_ttm=_row('net_income_total_ttm', 100, 'A', {'Q': 100, 'A': 100}))
+    dr.apply('C', END, group, AGREE, 'v')
+    assert group['profit_before_tax_ttm']['value'] == 150 and group['net_income_total_ttm']['value'] == 100
+    assert group['net_income_owners_ttm']['value'] == 90
+    for name in ('revenue_ttm', 'ebit_ttm', 'income_tax_ttm'):
+        assert group[name]['value'] is None and group[name]['reasons'] == [dr.CAUSE_NO_ROUTE]
+
+
+def test_profit_lines_that_do_not_close_together_do_not_stay_and_quarter_sums_alone_are_not_two_calculations():
+    group = _line(revenue_ttm=_row('revenue_ttm', 1000, 'Q', {'Q': 1000}), ebit_ttm=_row('ebit_ttm', 210, 'A', {'A': 210}),
+                  profit_before_tax_ttm=_row('profit_before_tax_ttm', 150, 'A', {'Q': 150, 'A': 150}),
+                  income_tax_ttm=_row('income_tax_ttm', 90000, 'A', {'Q': 90000, 'A': 90000}),
+                  net_income_total_ttm=_row('net_income_total_ttm', 100, 'A', {'Q': 100, 'A': 100}))
+    dr.apply('C', END, group, AGREE, 'v')
+    assert all(group[n]['value'] is None for n in ACCOUNTS)
+    sums = _line(revenue_ttm=_row('revenue_ttm', 1000, 'Q', {'R': 1000, 'Q': 1000}), ebit_ttm=_row('ebit_ttm', 210, 'A', {'A': 210}))
+    dr.apply('C', END, sums, AGREE, 'v')
+    assert sums['revenue_ttm']['value'] is None
+
+
+def test_a_malformed_agreement_is_refused():
+    with pytest.raises(ValueError):
+        dr.validate({**RULE, 'agreement': {'version': 'x'}})
