@@ -1,5 +1,6 @@
 """Rule releases: the rule file, the rewrite gate with rules, and the check that holds every other company to the rules' columns and variables."""
 import json
+from pathlib import Path
 
 import polars as pl
 import pytest
@@ -517,3 +518,37 @@ def test_the_rule_files_of_the_fifth_run_load_with_marks_first():
              "rota_dre_20261208", "veiculo_20261208_marcas", "versao_substituida_20261209"]
     loaded = rules.load([f"versionado/live/regras_release/{n}.json" for n in names], Path(__file__).resolve().parents[1])
     assert [r["id"] for r in loaded][-1] == "ebitda_divulgado_20261208" and all(rules.marked(r) for r in loaded[:-1])
+
+
+def test_the_marks_of_a_company_whose_lists_are_all_empty_do_not_stop_the_batch(tmp_path):
+    # rehearsal of 25/12/2026: nine integration partitions hold calculation_warnings as List(Null), and the first file of a batch gave its types to the others
+    key = {"reference_date": ["2020-12-31"], "variable": ["ebit_ttm"]}
+    pl.DataFrame({"company_id": ["A"], **key, "reasons": [["x"]], "calculation_warnings": [[]]}).write_parquet(tmp_path / "A.parquet")
+    pl.DataFrame({"company_id": ["B"], **key, "reasons": [[]], "calculation_warnings": [["marca_da_regra"]], "formula": ["f"]}).write_parquet(tmp_path / "B.parquet")
+    assert pl.read_parquet_schema(tmp_path / "A.parquet")["calculation_warnings"] == pl.List(pl.Null)
+    cells = pl.DataFrame({"company_id": ["A", "B"], "reference_date": ["2020-12-31"] * 2, "variable": ["ebit_ttm"] * 2})
+    read = lambda order: dict(update._read_marks_source(tmp_path, order, cells).select("company_id", "_texto").iter_rows())
+    texts = read(["A", "B"])
+    assert "marca_da_regra" in texts["B"] and "f" in texts["B"].split() and "marca" not in texts["A"]  # B's formula too, a column A does not have
+    assert texts == read(["B", "A"])
+    assert update._read_marks_source(tmp_path, ["C"], cells) is None
+
+
+@pytest.mark.parametrize("name", ["caixa_pela_dfc_20261223", "divida_outras_obrigacoes_20261223", "divida_pela_nota_20261224", "divida_pelas_filhas_20261223",
+                                  "linha_documento_recente_20261224"])
+def test_the_leverage_ratio_follows_the_net_debt_a_debt_or_cash_rule_changed(name):
+    # rehearsal of 25/12/2026: the ratio is worked out after the balance and does not carry the rule's mark, only the net debt does (6,603 cells stopped the assembly)
+    root = Path(__file__).resolve().parents[1]
+    (rule,) = rules.load([f"versionado/live/regras_release/{name}.json"], root)
+    ratios = {"net_debt_ebitda": "identified", **{f"net_debt_ebitda{e}_{kind}": kind for e in ("", "_estimated") for kind in ("identified", "with_leases", "without_leases")}}
+    cell = lambda company, variable, marks: {"company_id": company, "reference_date": "2020-12-31", "variable": variable, "_marcas": marks}
+    typed = {"_marcas": pl.List(pl.String)}
+    frame = pl.DataFrame([cell(c, v, []) for c in "ABC" for v in ratios] + [cell("A", "roic", [])], schema_overrides=typed)
+    for kind in ("identified", "with_leases", "without_leases"):
+        sources = pl.DataFrame([cell("A", f"net_debt_{kind}", [rule["id"]]), cell("B", f"net_debt_{kind}", [])], schema_overrides=typed)
+        covered = rules.attach_cells(frame, [rule], sources).filter(pl.col("regra").is_not_null())
+        # not the ratios that read another net debt, nor B, whose net debt changed without the mark, nor C
+        assert sorted(covered.select("company_id", "variable").rows()) == sorted(("A", v) for v, read in ratios.items() if read == kind)
+    own = rules.attach_cells(pl.DataFrame([cell("C", "net_debt_ebitda", [rule["id"]])]), [rule], sources)
+    assert own["regra"].to_list() == [rule["id"]]  # the ratio that does carry the mark is still covered
+    assert rule["colunas_derivadas"] == rule["derivadas"]

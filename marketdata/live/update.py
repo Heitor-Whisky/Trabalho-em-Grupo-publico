@@ -1275,15 +1275,18 @@ def _read_marks_source(source: Path, companies: list, cells: pl.DataFrame, wante
     files = [f for f in files if f.exists()]
     if not files:
         return None
-    schema = pl.read_parquet_schema(files[0])
-    if not set(key) <= set(schema):
-        return None
-    columns = [c for c in (wanted if wanted is not None else schema) if c in schema and c not in key]
-    if not columns:
-        return None
-    frame = (pl.scan_parquet(files).select(*key, *columns).filter(pl.col("company_id").is_in(companies))
-             .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect())
-    return _as_text(frame.join(cells, on=key, how="semi"))
+    texts = []
+    for file in files:
+        # one file at a time, each with its own schema: a company whose lists are all empty writes them as List(Null), and a scan of several files
+        # takes the types of the first one (rehearsal of 25/12/2026: BR_CVM_000140 first in its batch stopped the assembly)
+        schema = pl.read_parquet_schema(file)
+        columns = [c for c in (wanted if wanted is not None else schema) if c in schema and c not in key]
+        if not set(key) <= set(schema) or not columns:
+            continue
+        frame = (pl.scan_parquet(file).select(*key, *columns).filter(pl.col("company_id").is_in(companies))
+                 .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect())
+        texts.append(_as_text(frame.join(cells, on=key, how="semi")))
+    return pl.concat(texts) if texts else None
 
 
 def _cell_marks(cells: pl.DataFrame, rules: list, new_path: Path, old: pl.DataFrame, extra: list) -> pl.DataFrame:

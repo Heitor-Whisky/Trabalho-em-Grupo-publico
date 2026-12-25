@@ -69,3 +69,7 @@ A versão 1 do RAD (`versionado/live/versao1.json`) não tem arquivo: os documen
 ## Divisão do lucro (25/12/2026)
 
 - `divisao_do_lucro_20261225.json`: a divisão do lucro entre controladores e minoritários pela mutação do patrimônio do mesmo documento (cartão de 25/12/2026, "Usar a mutação do patrimônio"), com a prova em [divisao_do_lucro](../../audits/divisao_do_lucro_20261225/LEIA_ME.md). As marcas `V12-SCALE-` são as da Schlosser, em que o valor entra pela regra de escala do catálogo.
+
+## Dívida líquida sobre EBITDA nas regras de dívida e caixa (25/12/2026)
+
+- `caixa_pela_dfc_20261223.json`, `divida_outras_obrigacoes_20261223.json`, `divida_pela_nota_20261224.json`, `divida_pelas_filhas_20261223.json` e `linha_documento_recente_20261224.json`: cada razão `net_debt_ebitda*` passa a ser derivada da dívida líquida que ela lê: a identificada (também a `net_debt_ebitda`, cópia dela), a com arrendamento ou a sem arrendamento, e o mesmo nas de EBITDA estimado (na última regra, também do EBITDA da razão). A razão é calculada depois do balanço e não leva a marca da regra, só a dívida líquida leva; no ensaio de 25/12/2026, 6.603 células nessa situação pararam a montagem. A razão só é aceita quando a fonte dela mudou na mesma companhia e data com a marca da regra. Nenhum valor muda.
