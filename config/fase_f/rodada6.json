@@ -194,7 +194,8 @@
    "versionado/live/regras_release/controladores_com_o_total_20261224.json",
    "versionado/live/regras_release/trimestre_isolado_20261225.json",
    "versionado/live/regras_release/total_da_individual_20261225.json",
-   "versionado/live/regras_release/divisao_do_lucro_complemento_20261225.json"
+   "versionado/live/regras_release/divisao_do_lucro_complemento_20261225.json",
+   "versionado/live/regras_release/depreciacao_zerada_20261225.json"
   ],
   "regras_release_faltando": [],
   "regras_sem_release": {"versao1.json": "a versão 1 entra como documento novo (chave de documento que a rodada5 não tem): a publicação a aceita pela companhia, como uma safra"}

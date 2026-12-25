@@ -34,7 +34,7 @@ CAPITALIZACAO_PRE_V15_3 = ROOT / "versionado/audits/capitalizacao_base_inteira_2
 OK, PENDENTE, FORA, A_MAO = "ok", "pendente", "fora", "a_mao"
 NAO_LIDOS = {"v17_rodada_motor": "a rodada não lê a pasta da rodada da v17 no motor (conferido em 24/12/2026): pode ter saído do disco"}
 # arquivos de versionado/live que não são regra de contrato nem do motor (registros, provas, catálogos)
-NAO_REGRA = {"causas_controles_estresse.json", "curadoria_decisoes.json", "dicionario_rodada6.json", "politica_controles_provas.json", "versoes_base.json", "versoes_fora.json"}
+NAO_REGRA = {"causas_controles_estresse.json", "curadoria_decisoes.json", "dicionario_rodada6.json", "politica_controles_provas.json", "reescritas_lidas.json", "versoes_base.json", "versoes_fora.json"}
 
 
 def _item(estado: str, o_que: str, **extra) -> dict:
