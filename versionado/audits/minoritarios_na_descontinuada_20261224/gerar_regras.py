@@ -50,7 +50,7 @@ def ler_janela(quadros):
     igual = perto(individual, dre["3.11"])
     divisao = [dre.get("3.11.01"), dre.get("3.11.02")]
     # Quando o publicado já soma as duas partes, a 3.10 é mesmo de operação descontinuada, ainda que uma conta dentro dela fale dos minoritários.
-    if not igual and all(divisao) and perto(sum(divisao), dre["3.11"]) and (perto(individual, divisao[0]) or all(map(perto, mutacao, (dre["3.11"], *divisao)))):
+    if not igual and all(divisao) and perto(sum(divisao), dre["3.11"]) and perto(individual, divisao[0]):
         return None, "o_publicado_ja_soma_as_duas_partes"
     nomes = {c: quadros["True", "DRE", c, ""]["account_name"] for c in dre if c.startswith("3.10.")}
     chamadas = [c for c in nomes if NOME.search(nomes[c]) and dre[c]]

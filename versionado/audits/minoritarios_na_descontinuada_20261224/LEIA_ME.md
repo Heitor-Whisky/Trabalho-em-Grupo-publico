@@ -21,21 +21,21 @@ Quando outro quadro repete a 3.11 publicada, isso não a defende: ela é a parte
 Três freios:
 
 - **Total sem prova.** Sem o item 3, quando a individual traz outro lucro ou quando dois outros quadros concordam num terceiro valor, a 3.10, a 3.11 e a 3.11.02 ficam vazias, com causa. A 3.11.01 recebe a parte dos controladores quando ela é o lucro da individual; senão, também fica vazia.
-- **Operação descontinuada de verdade.** Quando a parte dos controladores e a dos minoritários já somam a 3.11 e a individual ou a mutação do patrimônio confirma as duas, nada muda. É o caso da Alpargatas (2020 a 2022), da Dexxos em 2010 (16214) e da Casas Bahia (03/2013). A divisão entre os sócios, sozinha, também não basta sem a individual: Marfrig (06/2012) e Dexxos nos trimestres de 2010.
+- **Operação descontinuada de verdade.** Quando a parte dos controladores e a dos minoritários já somam a 3.11 e a individual confirma a dos controladores, nada muda. É o caso da Alpargatas (2020 a 2022) e da Casas Bahia (03/2013). A divisão entre os sócios, sozinha, também não basta sem a individual: Marfrig (06/2012) e Dexxos nos trimestres de 2010.
 - **Arredondamento.** Parcela de até R$ 2 mil não conta.
 
 ## O tamanho do erro
 
-`buscar.py` aplica o critério a todas as linhas liberadas, com todas as versões. Na v17 ele acha 617 janelas, 291 delas em documentos com diferença de 1% ou mais (seis já corrigidas pelas regras de erros de conta). O documento entra quando alguma janela dele difere 1% ou mais do publicado, e então entram todas as janelas dele, para que o trimestre e o acumulado fiquem na mesma base. As janelas dos outros documentos ficam como publicadas; quase todas são da Refinaria de Manguinhos, da Eucatex e da Cambuci, com diferença de milhares de reais.
+`buscar.py` aplica o critério a todas as linhas liberadas, com todas as versões. Na v17 ele acha 618 janelas, 292 delas em documentos com diferença de 1% ou mais (seis já corrigidas pelas regras de erros de conta). O documento entra quando alguma janela dele difere 1% ou mais do publicado, e então entram todas as janelas dele, para que o trimestre e o acumulado fiquem na mesma base. As janelas dos outros documentos ficam como publicadas; quase todas são da Refinaria de Manguinhos, da Eucatex e da Cambuci, com diferença de milhares de reais.
 
 ## O resultado
 
-São 285 janelas em 111 documentos: 278 corrigidas e 7 vazias (1.062 regras `NCI_IN_DISCONTINUED_`).
+São 286 janelas em 111 documentos: 278 corrigidas e 8 vazias (1.066 regras `NCI_IN_DISCONTINUED_`).
 
 | Companhia | Janelas |
 | --- | ---: |
 | Cambuci (002100) | 59 |
-| Dexxos (016632) | 51 |
+| Dexxos (016632) | 52 |
 | Helbor (020877) | 49 |
 | Equatorial (020010) | 39 |
 | Rumo, antiga ALL (017450) | 30 |
@@ -55,9 +55,9 @@ Ficam vazias:
 - **Equatorial, 2009, na DFP 2010 (5913, 6178, 21893 e 21904).** O valor adicionado e o fluxo de caixa trazem 291.789. A soma das duas partes dá 299.201, porque a 3.10 tem também 7.412 de outra parcela. Nas duas últimas versões, a parte dos controladores (222.600) é a da individual e fica.
 - **Equatorial, 2010, na DFP 2011 v1 (14391).** Cada quadro traz um lucro. A versão 2 (21894) prova 286.098 e vale desde a entrega dela.
 - **Equatorial, terceiro trimestre de 2010, no ITR 09/2011 v1 (12197).** A coluna inteira está com o sinal invertido. A versão 2 (12311) está certa.
-- **Dexxos, 2010, na DFP 2011 v1 (16211).** A individual traz −26.364, e os quadros não concordam. Na versão 2 (16214) a mutação do patrimônio mostra que o publicado já soma as duas partes.
+- **Dexxos, 2010, na DFP 2011 (16211 e 16214).** O publicado, −24.696, é a parte dos controladores, e o valor adicionado traz o total de −19.356, o mesmo da DFP 2010 (6250). A mutação do patrimônio troca as duas colunas, e a individual traz −26.364. O total de 2010 fica pela DFP 2010.
 
-Em alguns documentos um quadro isolado traz outro número, sem segunda testemunha: a mutação do patrimônio da Padtec em 09/2010 (minoritários de −1.846, contra −2.882) e o valor adicionado da BHG em 2011 e 2012. Vale a 3.09, que é o resultado antes da divisão entre os sócios.
+Em alguns documentos um quadro isolado traz outro número, sem segunda testemunha: a mutação do patrimônio da Padtec em 09/2010 (minoritários de −1.846, contra −2.882) e a da Refinaria de Manguinhos em 2012 (8.753 e 8.877, contra −776 e −651) e o valor adicionado da BHG em 2011 e 2012. Vale a 3.09, que é o resultado antes da divisão entre os sócios.
 
 ## O que fica de fora
 
