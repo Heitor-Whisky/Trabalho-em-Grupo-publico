@@ -4,7 +4,8 @@ Uso: python versionado/audits/lucro_dos_controladores_20261224/gerar_regras.py [
 
 O mecanismo está em LEIA_ME.md. ``linhas.csv`` traz, das tabelas liberadas que o motor lê, o lucro total e as duas partes dele (3.11, 3.11.01 e 3.11.02 do consolidado), o
 lucro da demonstração individual e a participação dos minoritários no balanço (2.03.09) de cada documento em que alguma janela tem 3.11.01 zerada e 3.11.02 não. O script
-aplica o critério a todas as janelas, sem lista à mão: a que tem a prova é corrigida, e a que o lucro individual desmente sem dar a prova fica vazia, com causa. ``ja_tratadas.csv`` traz as linhas que uma regra do catálogo da v17 já alcança: uma segunda regra seria conflito.
+aplica o critério a todas as janelas, sem lista à mão: a que tem a prova é corrigida, e a que o lucro individual desmente sem dar a prova fica vazia, com causa. ``ja_tratadas.csv`` traz as linhas que uma regra do catálogo da v17 já alcança: uma segunda regra seria conflito. ``pela_mutacao.csv`` traz as que ficariam vazias
+aqui e que a mutação do patrimônio do mesmo documento prova: a correção delas é a de versionado/audits/divisao_do_lucro_20261225.
 Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
 """
 import csv
@@ -31,7 +32,7 @@ def ler(nome):
         return list(csv.DictReader(f))
 
 
-def classificar(linhas, tratadas):
+def classificar(linhas, tratadas, pela_mutacao=frozenset()):
     """[(motivo, {conta: linha}, lucro individual)] de cada janela com 3.11.01 zerada e o lucro inteiro em 3.11.02. ``provada`` é corrigida; ``desmentida`` fica vazia: a
     parte dos controladores não é zero, porque a demonstração individual, que é a deles, traz lucro ou prejuízo, mas o documento não prova o número."""
     documento = lambda r: (r["document_id"], r["filing_version"])
@@ -58,6 +59,8 @@ def classificar(linhas, tratadas):
             motivo = "o catálogo da v17 já tem regra na linha"
         elif sem_minoritarios and deles is not None and abs(deles - total) <= FOLGA:
             motivo = "provada"
+        elif any(r["canonical_id"] in pela_mutacao for r in contas.values()):
+            motivo = "a mutação do patrimônio prova a divisão"
         elif deles:
             motivo = "desmentida"
         else:
@@ -66,9 +69,13 @@ def classificar(linhas, tratadas):
     return saida
 
 
+def janelas():
+    return classificar(ler("linhas.csv"), *({r["canonical_id"] for r in ler(nome)} for nome in ("ja_tratadas.csv", "pela_mutacao.csv")))
+
+
 def regras():
     saida = []
-    for motivo, contas, individual in classificar(ler("linhas.csv"), {r["canonical_id"] for r in ler("ja_tratadas.csv")}):
+    for motivo, contas, individual in janelas():
         if motivo not in ("provada", "desmentida"):
             continue
         total = Decimal(contas[TOTAL]["analytic_value"])
@@ -92,7 +99,7 @@ def main(gravar):
     novas = regras()
     catalogo = json.loads(REGRAS.read_text(encoding="utf8"))
     antigas = [r for r in catalogo["rules"] if not r["rule_id"].startswith(PREFIXOS)]
-    comuns = {r["match"]["canonical_id"] for r in antigas} & {r["canonical_id"] for m, contas, _ in classificar(ler("linhas.csv"), {r["canonical_id"] for r in ler("ja_tratadas.csv")}) if m in ("provada", "desmentida") for r in contas.values() if r["account_code"] != TOTAL}
+    comuns = {r["match"]["canonical_id"] for r in antigas} & {r["canonical_id"] for m, contas, _ in janelas() if m in ("provada", "desmentida") for r in contas.values() if r["account_code"] != TOTAL}
     if comuns:
         raise SystemExit(f"outra regra curada já alcança {len(comuns)} linhas destas janelas: {sorted(comuns)[:3]}")
     if gravar:
@@ -100,7 +107,7 @@ def main(gravar):
     elif [r for r in catalogo["rules"] if r["rule_id"].startswith(PREFIXOS)] != novas:
         raise SystemExit("regras_curadas.json não tem as regras que este script gera")
     print(len(novas), "regras em", len({r["match"]["document_id"] for r in novas}), "documentos de", len({r["match"]["company_id"] for r in novas}), "companhias")
-    print(dict(Counter(m for m, _, _ in classificar(ler("linhas.csv"), {r["canonical_id"] for r in ler("ja_tratadas.csv")}))))
+    print(dict(Counter(m for m, _, _ in janelas())))
 
 
 if __name__ == "__main__":

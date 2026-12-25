@@ -62,3 +62,7 @@ def caso(minoritarios="0", individual="100000", segunda="100000"):
 ])
 def test_so_a_janela_com_as_tres_provas_e_corrigida(gerador, linhas, tratadas, motivo):
     assert [m for m, _, _ in gerador.classificar(linhas, tratadas)] == [motivo]
+
+
+def test_a_janela_que_a_mutacao_do_patrimonio_prova_nao_fica_vazia_aqui(gerador):
+    assert [m for m, _, _ in gerador.classificar(caso(individual="103000"), set(), {"3.11.01True"})] == ["a mutação do patrimônio prova a divisão"]

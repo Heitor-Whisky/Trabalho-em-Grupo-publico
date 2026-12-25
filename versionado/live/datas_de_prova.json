@@ -1,8 +1,8 @@
 {
- "version": "datas-de-prova-20261224b",
- "decisao": "pesquisador, 24/12/2026 19:05 UTC, cartão \"Corrigir a escala da DFP 2010 da IGB já desde junho de 2011?\", opção \"Sim, desde a primeira prova\": a correção de escala vale desde o primeiro documento que a prova, regra igual para todas as companhias. O catálogo da v17 não muda; a data nova entra no preparo (marketdata/live/vintage.py, with_evidence_dates). pesquisador, 24/12/2026 22:28 UTC, cartão \"Corrigir lucro que a companhia publicou com sinal trocado?\", opção \"Corrigir só o resultado\": o lucro do fluxo de caixa do mesmo documento vale na mesma data (BrasilAgro, ITR 03/2022).",
+ "version": "datas-de-prova-20261225",
+ "decisao": "pesquisador, 24/12/2026 19:05 UTC, cartão \"Corrigir a escala da DFP 2010 da IGB já desde junho de 2011?\", opção \"Sim, desde a primeira prova\": a correção de escala vale desde o primeiro documento que a prova, regra igual para todas as companhias. O catálogo da v17 não muda; a data nova entra no preparo (marketdata/live/vintage.py, with_evidence_dates). pesquisador, 24/12/2026 22:28 UTC, cartão \"Corrigir lucro que a companhia publicou com sinal trocado?\", opção \"Corrigir só o resultado\": o lucro do fluxo de caixa do mesmo documento vale na mesma data (BrasilAgro, ITR 03/2022). pesquisador, 25/12/2026 00:08 UTC, cartão \"Usar a mutação do patrimônio\": a divisão do lucro segue a DMPL do mesmo documento (Schlosser, três ITR de 2021 e 2022, em que a regra de escala do catálogo ocupa as linhas; por isso a correção entra aqui, em \"valores\").",
  "alcance": "Contagem de 24/12/2026 no catálogo da v17: das 100.572 regras de escala, em 54 documentos e em todas as demonstrações, só as das duas versões da DFP 2010 da IGB têm prova posterior à entrega do documento (versionado/audits/conhecido_depois_20261224/regras_escala_prova_posterior.csv). Das 101 regras do catálogo com valor corrigido, 14 têm prova posterior à entrega: seis são destas duas versões do ITR da BrasilAgro, e as outras oito, cópias de correção da versão seguinte para a anterior, ficam como estão (versionado/audits/sinal_trocado_20261224/LEIA_ME.md).",
- "nota": "source_url e source_sha256 das regras continuam os do catálogo da v17 (a republicação de 26/11/2013); a prova que dá a data nova é a de source_location.",
+ "nota": "source_url e source_sha256 das regras continuam os do catálogo da v17 (a republicação de 26/11/2013); a prova que dá a data nova é a de source_location. \"valores\" traz, por linha (canonical_id), o valor em reais que entra no lugar do fator de escala da regra do catálogo; a data pode ser a mesma.",
  "documentos": [
   {
    "company_id": "BR_CVM_006815",
@@ -43,6 +43,50 @@
    "para": "2022-05-27",
    "reason": "expense_sign_proven_by_cash_flow_of_same_document",
    "source_location": "O fluxo de caixa consolidado do próprio documento, entregue em 27/05/2022, abre com \"Lucro líquido do período\" (6.01.01.01) de R$ 488.989 mil na janela de 01/07/2021 a 31/03/2022, que é 3.07 (615.392) menos 126.403: a conta 3.08 está com o sinal trocado, e o lucro de 741.795 mil não é o do documento. O lucro individual do mesmo documento também é 488.989 mil. O catálogo da v17 usava como prova o comparativo do ITR 126049, de 09/05/2023, com os mesmos valores."
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "document_id": "104648",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-104648-",
+   "de": "2021-05-20",
+   "para": "2021-05-20",
+   "valores": {
+    "18a82f30d1460d2afaa6098b3ec679740b2a984ee0b7fe7ce2f0d0dbe76b453d": "0",
+    "35d16e000367bedee5caa8cb03c5bfbb6638c2e6e9c918e8ff00179b70a9566d": "0",
+    "ac8441e91d7fa51c11441d5ed0ca3babad9e9e7e8a11008887f0f7dac8072ab0": "-240000",
+    "efe3de09c835e76372b3e9058d33a8ae3061c17ef4b42dfdd6197d5a34079473": "-933000"
+   },
+   "reason": "profit_split_from_statement_of_changes_in_equity",
+   "source_location": "A DMPL consolidada do próprio documento (5.05.01, 01/01 a 31/03/2021) põe o prejuízo de R$ 240 mil inteiro nos controladores, com zero nos minoritários, e o lucro da demonstração individual é igual ao total nas duas janelas (−240 e, no 1T20, −933); o balanço não tem minoritários (2.03.09 zero). A DRE traz o prejuízo em 3.11.02 e zero em 3.11.01. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava por mil o que a DRE trazia trocado."
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "document_id": "107954",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-107954-",
+   "de": "2021-08-16",
+   "para": "2021-08-16",
+   "valores": {
+    "d70e55f97b716a17f113b6c02f0a471764ec9e74a2b05754adcce8cae145aafe": "-114000",
+    "fb97e3e6f431ecb2036ccf6007ef28cca2c28b46dd1fc288884407aed2cd36cb": "0"
+   },
+   "reason": "profit_split_from_statement_of_changes_in_equity",
+   "source_location": "A DMPL consolidada do próprio documento (5.05.01, 01/01 a 30/06/2020) põe o prejuízo de R$ 114 mil inteiro nos controladores, com zero nos minoritários; o lucro da demonstração individual é o mesmo, e o balanço não tem minoritários (2.03.09 zero). A DRE traz o prejuízo em 3.11.02 e zero em 3.11.01. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava por mil o que a DRE trazia trocado."
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "document_id": "115264",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-115264-",
+   "de": "2022-05-16",
+   "para": "2022-05-16",
+   "valores": {
+    "5183d1cad50466f69534d3715b451b30ddb814d052e858176b3ba288f02df166": "0",
+    "6f879e2795ebd5dba2cd1bc3b049c0827109ef82d9570fce20d2601b3873d1e1": "-240000"
+   },
+   "reason": "profit_split_from_statement_of_changes_in_equity",
+   "source_location": "A DMPL consolidada do próprio documento (5.05.01, 01/01 a 31/03/2021) põe o prejuízo de R$ 240 mil inteiro nos controladores, com zero nos minoritários; o lucro da demonstração individual é o mesmo, e o balanço não tem minoritários (2.03.09 zero). A DRE traz o prejuízo em 3.11.02 e zero em 3.11.01. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava por mil o que a DRE trazia trocado."
   }
  ]
 }
