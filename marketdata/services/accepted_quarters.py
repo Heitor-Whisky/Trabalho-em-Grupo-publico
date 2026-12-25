@@ -921,10 +921,14 @@ def accept_key(company, end, group, part, settings):
         if 'route_conflict_next_document' in candidate:
             # what decided the cell, whatever the verdict (review of PR 91, M4: a later branch may still take the accumulated route)
             candidate['route_conflict_next_document']['took_quarter_sum'] = candidate.get('decision') == NEXT_DOCUMENT_DECISION
+        # the source of an EBITDA cell stays at the root, where the recipes and the panel read it: below it, the disclosed value of last resort
+        # would be taken for a calculated one and erased by the empty D&A
+        last_resort = original_calc.get('ebitda_last_resort')
         if original_calc.get('method') == 'accepted_quarters_route_selection':
             original_calc = original_calc['original_route']
         target['calculation_json'] = json.dumps({'method': 'accepted_quarters_route_selection',
-            'original_route': original_calc, 'accepted_quarters_candidate': candidate}, ensure_ascii=False)
+            'original_route': original_calc, 'accepted_quarters_candidate': candidate}
+            | ({'ebitda_last_resort': last_resort} if isinstance(last_resort, dict) else {}), ensure_ascii=False)
     if settings.get('dre_single_route'):
         # researcher's decisions of 08/12/2026: one route for the whole income statement, which contains the rule of the four profit TTMs
         from marketdata.services import dre_route
