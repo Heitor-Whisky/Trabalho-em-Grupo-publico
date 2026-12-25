@@ -43,4 +43,19 @@ O PR 219 acrescenta 139 regras em 19 documentos e muda a data da prova da Brasil
 
 O arquivo de controles vai de 1.317.635 para 1.325.556 linhas.
 
-Os recibos (`prova_b1.json`, `prova_b1_205.json`) e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`); `prova_b1.json`, aqui, é o recibo mais novo, o do PR 219, que `conferir_fase_f.py` lê para fechar o B1.
+## Com a soma das partes e o lucro dos controladores (24/12/2026, noite)
+
+O PR seguinte acrescenta 744 regras (54 `SIGN_FLIP_` e 690 `OWNERS_`). A prova rodou inteira sobre o head 9db7e6f0 do PR 219 com as duas correções.
+
+| Item | Esperado | Achado |
+|---|---|---|
+| Documentos refeitos | 212 (210 das regras curadas e 2 da IGB) | 212 |
+| Documentos com regra na rodada | 210 | 210 |
+| Regras na rodada | 7.986 | 7.986 |
+| Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
+| Fora da rodada | 162005 v1, 162016 v1, 162632 v1, 162684 v1 e 162721 v1 | os mesmos (65 regras) |
+| Só o aviso diferente | 110237 v1 | 110237 v1, a mesma linha |
+
+Os dois documentos da BrasilAgro, que antes entravam só pela data da prova, agora têm regra. O arquivo de controles vai de 1.317.635 para 1.325.796 linhas.
+
+Os recibos (`prova_b1.json`, `prova_b1_205.json`) e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`); `prova_b1.json`, aqui, é o recibo mais novo, que `conferir_fase_f.py` lê para fechar o B1.
