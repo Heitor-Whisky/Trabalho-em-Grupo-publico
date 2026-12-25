@@ -141,6 +141,11 @@ def corrigir(caso, linhas, anteriores, confirmacoes, curadas, desmentidas=frozen
     if "3.05" in diferenca and (acumulado["3.05"]["canonical_id"] in curadas or abs(publicado["3.05"] - diferenca["3.05"] - publicado["3.11"] + certo) <= FOLGA
                                 or outra and outra["ebit"] and abs(Decimal(outra["ebit"]) - diferenca["3.05"]) <= FOLGA):
         novo = {"3.05": diferenca["3.05"]} | novo
+    if outra and outra["mesmo_erro"]:  # a diferença mistura uma reclassificação do trimestre anterior; a coluna publicada erra o mesmo valor do EBIT ao lucro, e a 3.08 e a 3.10 dela ficam
+        novo = {c: publicado[c] - publicado["3.11"] + certo for c in ("3.05", "3.07", "3.09")}
+        if abs(novo["3.07"] + publicado["3.08"] - novo["3.09"]) > FOLGA or abs(novo["3.09"] + publicado["3.10"] - certo) > FOLGA:
+            para(caso, "a coluna não fecha com o mesmo erro em todas as linhas")
+        abre += ". O erro é o mesmo do resultado operacional ao lucro"
     partes = {c: diferenca.get(c) for c in SOCIOS if c in publicado}
     if partes and abs(sum(publicado[c] for c in partes) - certo) <= FOLGA and any(publicado[c] for c in partes):
         partes = {}

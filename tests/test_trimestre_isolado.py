@@ -110,3 +110,10 @@ def test_a_divisao_vem_do_documento_que_prova_o_trimestre(gerador):
 def test_a_sondotecnica_corrige_os_dois_trimestres_que_erram_em_sentido_oposto(gerador):
     lucro = {r["match"]["document_id"]: r["corrected_value"] for r in gerador.regras() if r["match"]["account_code"] == "3.11" and r["match"]["company_id"] == "BR_CVM_010880"}
     assert lucro.items() >= {"68105": "2310000", "77347": "2310000", "69996": "-2640000", "79219": "-2640000"}.items()
+
+
+def test_o_mesmo_erro_sai_de_todas_as_linhas_da_coluna(gerador):
+    """Iguatemi e JPSP 2T11: 25.004 mil a mais do EBIT ao lucro; a descontinuada do trimestre fica como publicada."""
+    for documento, certos in {"20715": (198515, 145834, 73040, 72437), "20712": (153187, 98254, 32281, 31678)}.items():
+        regras = {r["match"]["account_code"]: r.get("corrected_value") for r in gerador.regras() if r["match"]["document_id"] == documento}
+        assert [regras[c] for c in ("3.05", "3.07", "3.09", "3.11")] == [f"{v}000" for v in certos] and "3.10" not in regras

@@ -20,7 +20,7 @@ A correção vale desde a entrega do próprio documento, quando a segunda prova 
 
 ## O que entra
 
-São 101 trimestres, em 99 documentos de 61 companhias, e 494 regras `ISOLATED_QUARTER_`. Em 94 o lucro é corrigido. Em sete ele fica vazio. Em cinco só a parte dos controladores tem prova: Springer 2T15 (50045 e 59335), Aliperti 2T16 (58645 e 67937) e Sultepa 3T10 (12671). Na Boa Safra, 3T22 (132165), o publicado é 101.421, a diferença dá 81.265 e o ITR do próprio período traz 87.721: nenhum quadro repete o publicado, e nada mais confirma os outros dois. Com ele, os doze meses reapresentados de 03/2023 dariam 188.872, contra 168.716 pela diferença. Na Nordon, 3T25 (162698), o publicado é −86, o acumulado certo (−10.201) menos o semestre reapresentado em 08/2026 (−8.050) dá −2.151, e nada mais confirma. Exemplos, em R$ mil:
+São 101 trimestres, em 99 documentos de 61 companhias, e 492 regras `ISOLATED_QUARTER_`. Em 94 o lucro é corrigido. Em sete ele fica vazio. Em cinco só a parte dos controladores tem prova: Springer 2T15 (50045 e 59335), Aliperti 2T16 (58645 e 67937) e Sultepa 3T10 (12671). Na Boa Safra, 3T22 (132165), o publicado é 101.421, a diferença dá 81.265 e o ITR do próprio período traz 87.721: nenhum quadro repete o publicado, e nada mais confirma os outros dois. Com ele, os doze meses reapresentados de 03/2023 dariam 188.872, contra 168.716 pela diferença. Na Nordon, 3T25 (162698), o publicado é −86, o acumulado certo (−10.201) menos o semestre reapresentado em 08/2026 (−8.050) dá −2.151, e nada mais confirma. Exemplos, em R$ mil:
 
 | Companhia, trimestre e documento | Publicado | Certo | O que confirma |
 | --- | ---: | ---: | --- |
@@ -35,7 +35,7 @@ São 101 trimestres, em 99 documentos de 61 companhias, e 494 regras `ISOLATED_Q
 | Alupar, 2T22 (129910) | 331.475 | 367.931 | soma dos sócios e o ITR 06/2022 |
 | Melhoramentos, 3T24 (153375) | 6.685 | −8.090 | soma dos sócios e o ITR 09/2024 |
 
-`casos.csv` diz o trimestre e o documento do acumulado anterior; `linhas.csv` traz as linhas das tabelas que o motor lê; `anteriores.csv`, o acumulado anterior nos dados abertos, já com a regra curada dele, quando há; `confirmacoes.csv`, o mesmo trimestre em outra demonstração, com a divisão e o resultado operacional dela onde a regra os usa (na Iguatemi (008672) e na JPSP (012262), o resultado operacional vem somado ao que a companhia reclassificou no semestre entre os dois documentos, 1.225 mil); `minoritarios.csv`, a mutação do patrimônio e o balanço dos documentos em que a prova usa a parte dos não controladores.
+`casos.csv` diz o trimestre e o documento do acumulado anterior; `linhas.csv` traz as linhas das tabelas que o motor lê; `anteriores.csv`, o acumulado anterior nos dados abertos, já com a regra curada dele, quando há; `confirmacoes.csv`, o mesmo trimestre em outra demonstração, com a divisão e o resultado operacional dela onde a regra os usa; `minoritarios.csv`, a mutação do patrimônio e o balanço dos documentos em que a prova usa a parte dos não controladores.
 
 ## A segunda busca (25/12/2026)
 
@@ -67,6 +67,8 @@ A individual repete o erro do consolidado, ou só prova a parte dos controladore
 | Whirlpool (014346), 86877 | 2T19 | 173.308 | 187.704 | 96211, 14/08/2020 |
 | Alphaville (025275), 96111 | 2T20 | −88.703 | −116.312 | 107735, 12/08/2021 |
 | Boa Safra (025704), 150778 | 2T25 | 21.633 | 24.808 | 160912, 14/08/2026 |
+
+Na Iguatemi e na JPSP a diferença não serve para as outras contas: o semestre separa 1.225 mil de operação descontinuada, 622 do primeiro trimestre e 603 do segundo, e o primeiro trimestre reapresentado não os separa. O documento publica os 603 do trimestre. O erro é o mesmo do resultado operacional ao lucro, 25.004 mil, que é o que o lucro do primeiro trimestre mudou na reapresentação (de 925.983 para 950.987, na Iguatemi). Tirando esse valor da coluna, ela fecha (`mesmo_erro` em `confirmacoes.csv`).
 
 ### O erro oposto no trimestre vizinho
 
