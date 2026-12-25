@@ -253,7 +253,7 @@ BR_CVM_019100,2012-07,mensal,1343467628.5,linha_base,arredondamento,"FRE 19983, 
 BR_CVM_019100,2012-08,mensal,1262059610.62,linha_base,arredondamento,"FRE 19983, entregue em 2012-07-31",2012-07-31,a mesma quantidade; a diferença é o arredondamento de milhares
 BR_CVM_019100,2012-09,mensal,1250692003.04,linha_base,arredondamento,"FRE 21295, entregue em 2012-09-14",2012-09-14,a mesma quantidade; a diferença é o arredondamento de milhares
 BR_CVM_019305,2016-12,dezembro_formacao,198834150.0,linha_base,arredondamento,"DFP 63295, entregue em 2017-03-17",2017-03-17,a mesma quantidade; a diferença é o arredondamento de milhares
-BR_CVM_019569,2015-03,mensal,,registro,base_vazia,"DFP 45596, entregue em 2015-03-30",2015-03-30,"a base deixa a linha sem valor, e o registro tem o valor com documento"
+BR_CVM_019569,2015-03,mensal,40447164084.04,estrutura,estrutura,"ATA 460478, entregue em 2015-03-31",2015-03-31,"a quantidade da base já é a do documento; falta a fração da ON (1/35 da PN), que a regra da companhia em estruturais.json aplica"
 BR_CVM_019569,2015-04,mensal,39309264327.2,estrutura,estrutura,"FRE 45884, entregue em 2015-04-08",2015-04-08,"a quantidade da base já é a do documento; falta a fração da ON (1/35 da PN), que a regra da companhia em estruturais.json aplica"
 BR_CVM_019569,2015-05,mensal,40292144669.85,estrutura,estrutura,"FRE 48375, entregue em 2015-05-29",2015-05-29,"a quantidade da base já é a do documento; falta a fração da ON (1/35 da PN), que a regra da companhia em estruturais.json aplica"
 BR_CVM_019569,2015-06,mensal,38119782569.55,estrutura,estrutura,"FRE 48857, entregue em 2015-06-29",2015-06-29,"a quantidade da base já é a do documento; falta a fração da ON (1/35 da PN), que a regra da companhia em estruturais.json aplica"

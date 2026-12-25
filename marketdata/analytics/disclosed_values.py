@@ -64,8 +64,6 @@ class DisclosedValues:
         for suffix,start in [('quarter',quarter_start(end)),('ttm',(date.fromisoformat(quarter_end(end,-4))+timedelta(days=1)).isoformat())]:
             for measure in sorted({r['measure'] for r in self.catalog['records']}):
                 name=measure+'_'+suffix
-                if name in existing and existing[name].value is not None:
-                    raise ValueError('External disclosure must not overwrite an existing analytical value')
                 rows=[r for r in self.catalog['records'] if r['company_id']==obs['company_id']
                       and r['document_key']==obs['document_key'] and r['filing_version']==obs['filing_version']
                       and r['filing_date']==obs['filing_date'] and r['consolidated']==engine.consolidated
@@ -73,6 +71,9 @@ class DisclosedValues:
                       and engine.cutoff and r['available_date']<=engine.cutoff]
                 if not rows:
                     continue
+                # only where this catalog has a record to write: the last resort of the dictionary may have filled the same name from its own catalog
+                if name in existing and existing[name].value is not None:
+                    raise ValueError('External disclosure must not overwrite an existing analytical value')
                 reasons=set()
                 if any(r['status']!='validated' for r in rows):reasons.add('external_disclosure_not_validated')
                 if any(start<b<=end for b in engine.breaks):reasons.add('external_accounting_break_crossed')
