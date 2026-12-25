@@ -41,7 +41,7 @@ def test_as_regras_gravadas_sao_as_que_saem_das_linhas(gerador):
 def test_o_valor_provado_passa_pelos_controles_do_motor(gerador, tratadas):
     """Corrigir só o lucro abriria uma divergência com as contas acima dele, e o motor esvaziaria o valor certo."""
     linhas = gerador.ler("linhas.csv")
-    casos = [(c, "3.11", Decimal(c["lucro_certo"])) for c in gerador.ler("casos_lucro.csv") if c["forma"]]
+    casos = [(c, "3.11", Decimal(c["lucro_certo"])) for c in gerador.ler("casos_lucro.csv") if c["forma"] not in ("", "lucro_de_outro_periodo")]
     casos += [(c, "3.01", None) for c in gerador.ler("casos_receita.csv")] + [(c, "6.01", None) for c in gerador.ler("casos_caixa.csv")]
     certos = {r["match"]["canonical_id"]: Decimal(r["corrected_value"]) for r in gerador.regras() if r["action"] == "correct"}
     for caso, conta, valor in casos:
@@ -81,3 +81,16 @@ def test_sem_a_prova_o_gerador_para(gerador):
     caixa = gerador.ler("casos_caixa.csv")[0]
     with pytest.raises(SystemExit, match="não fecha a variação"):
         gerador.corrigir_caixa(caixa, [r | {"analytic_value": "0"} if r["account_code"] == "6.02" else r for r in linhas])
+
+
+def test_o_lucro_de_outro_periodo_fica_vazio(gerador):
+    linhas, vizinhos, lidas = gerador.ler("linhas.csv"), gerador.ler("vizinhos.csv"), gerador.ler("repeticoes.csv")
+    casos = [c for c in gerador.ler("casos_lucro.csv") if c["forma"] == "lucro_de_outro_periodo"]
+    assert {c["documento"] for c in casos} == {"8744", "50964"}
+    for caso in casos:
+        mudancas = gerador.corrigir_lucro(caso, linhas, vizinhos)[2]
+        assert {a for _, a, *_ in mudancas} == {"restrict"} and {"3.05", "3.11"} <= {c for c, *_ in mudancas}
+        with pytest.raises(SystemExit, match="repete o de outra janela"):
+            gerador.conferir_repeticoes([caso | {"forma": "conta_sem_prova"}], linhas, vizinhos, lidas)
+    with pytest.raises(SystemExit, match="repete o de outra janela"):
+        gerador.conferir_repeticoes(gerador.ler("casos_lucro.csv"), linhas, vizinhos, [])

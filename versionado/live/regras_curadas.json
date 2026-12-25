@@ -207714,7 +207714,7 @@
    "expected_normalized_value": "-990757",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50964",
    "source_sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
-   "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
+   "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2011-01-01 a 2011-06-30 no documento 50961. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
    "evidence_available_date": "2015-10-16",
    "review_date": "2026-12-24"
   },
@@ -207742,7 +207742,7 @@
    "expected_normalized_value": "-1550718",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50964",
    "source_sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
-   "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. O documento não diz qual conta acima do lucro está errada, e a 3.07 fica vazia. Regra erros_de_conta_20261224",
+   "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2011-01-01 a 2011-06-30 no documento 50961. A 3.07 fica vazia. Regra erros_de_conta_20261224",
    "evidence_available_date": "2015-10-16",
    "review_date": "2026-12-24"
   },
@@ -207770,7 +207770,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50964",
    "source_sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
-   "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. O documento não diz qual conta acima do lucro está errada, e a 3.08 fica vazia. Regra erros_de_conta_20261224",
+   "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2011-01-01 a 2011-06-30 no documento 50961. A 3.08 fica vazia. Regra erros_de_conta_20261224",
    "evidence_available_date": "2015-10-16",
    "review_date": "2026-12-24"
   },
@@ -207798,7 +207798,7 @@
    "expected_normalized_value": "-1550718",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50964",
    "source_sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
-   "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. O documento não diz qual conta acima do lucro está errada, e a 3.09 fica vazia. Regra erros_de_conta_20261224",
+   "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2011-01-01 a 2011-06-30 no documento 50961. A 3.09 fica vazia. Regra erros_de_conta_20261224",
    "evidence_available_date": "2015-10-16",
    "review_date": "2026-12-24"
   },
@@ -207826,7 +207826,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50964",
    "source_sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
-   "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. O documento não diz qual conta acima do lucro está errada, e a 3.10 fica vazia. Regra erros_de_conta_20261224",
+   "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2011-01-01 a 2011-06-30 no documento 50961. A 3.10 fica vazia. Regra erros_de_conta_20261224",
    "evidence_available_date": "2015-10-16",
    "review_date": "2026-12-24"
   },
@@ -207847,15 +207847,14 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "65cbd5db86486c9865a753bbdf472fd7f139ef8817dee3c735d6070039af8740"
    },
-   "action": "correct",
-   "corrected_value": "-5616266",
+   "action": "restrict",
    "review_status": "approved",
    "reason": "income_contradicted_by_same_document",
    "category": "documentary_statement_review",
    "expected_normalized_value": "-1550718",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50964",
    "source_sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
-   "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. Regra erros_de_conta_20261224",
+   "source_location": "DRE, 2012-01-01 a 2012-06-30: o lucro (3.11) é R$ -1551 mil na demonstração do resultado e R$ -5616 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Resultado do Exercicio), R$ -5616 mil; valor adicionado (7.08.04), R$ -5616 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2011-01-01 a 2011-06-30 no documento 50961. A 3.11 fica vazia. Regra erros_de_conta_20261224",
    "evidence_available_date": "2015-10-16",
    "review_date": "2026-12-24"
   },
@@ -222023,7 +222022,7 @@
    "expected_normalized_value": "-2429000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=8744",
    "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
+   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2010-01-01 a 2010-12-31 no documento 16150. Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio. Regra erros_de_conta_20261224",
    "evidence_available_date": "2011-05-30",
    "review_date": "2026-12-24"
   },
@@ -222051,7 +222050,7 @@
    "expected_normalized_value": "-2351000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=8744",
    "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. O documento não diz qual conta acima do lucro está errada, e a 3.07 fica vazia. Regra erros_de_conta_20261224",
+   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2010-01-01 a 2010-12-31 no documento 16150. A 3.07 fica vazia. Regra erros_de_conta_20261224",
    "evidence_available_date": "2011-05-30",
    "review_date": "2026-12-24"
   },
@@ -222079,7 +222078,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=8744",
    "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. O documento não diz qual conta acima do lucro está errada, e a 3.08 fica vazia. Regra erros_de_conta_20261224",
+   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2010-01-01 a 2010-12-31 no documento 16150. A 3.08 fica vazia. Regra erros_de_conta_20261224",
    "evidence_available_date": "2011-05-30",
    "review_date": "2026-12-24"
   },
@@ -222107,7 +222106,7 @@
    "expected_normalized_value": "-2351000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=8744",
    "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. O documento não diz qual conta acima do lucro está errada, e a 3.09 fica vazia. Regra erros_de_conta_20261224",
+   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2010-01-01 a 2010-12-31 no documento 16150. A 3.09 fica vazia. Regra erros_de_conta_20261224",
    "evidence_available_date": "2011-05-30",
    "review_date": "2026-12-24"
   },
@@ -222135,7 +222134,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=8744",
    "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. O documento não diz qual conta acima do lucro está errada, e a 3.10 fica vazia. Regra erros_de_conta_20261224",
+   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2010-01-01 a 2010-12-31 no documento 16150. A 3.10 fica vazia. Regra erros_de_conta_20261224",
    "evidence_available_date": "2011-05-30",
    "review_date": "2026-12-24"
   },
@@ -222156,15 +222155,14 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "fd9d423460d59bfcd53f6be5b86d33ca3506bbbd1a0460e50017ae4df8e2adab"
    },
-   "action": "correct",
-   "corrected_value": "-42555000",
+   "action": "restrict",
    "review_status": "approved",
    "reason": "income_contradicted_by_same_document",
    "category": "documentary_statement_review",
    "expected_normalized_value": "-2351000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=8744",
    "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. Regra erros_de_conta_20261224",
+   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2010-01-01 a 2010-12-31 no documento 16150. A 3.11 fica vazia. Regra erros_de_conta_20261224",
    "evidence_available_date": "2011-05-30",
    "review_date": "2026-12-24"
   },
@@ -222185,15 +222183,14 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "7fa8108980e545453ef5c02ea11ed51354936424802f6c3ace7315ecdc77f351"
    },
-   "action": "correct",
-   "corrected_value": "-42555000",
+   "action": "restrict",
    "review_status": "approved",
    "reason": "income_contradicted_by_same_document",
    "category": "documentary_statement_review",
    "expected_normalized_value": "-2351000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=8744",
    "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. A parte dos sócios vem da mutação do patrimônio (5.05.01). Regra erros_de_conta_20261224",
+   "source_location": "DRE, 2010-01-01 a 2010-03-31: o lucro (3.11) é R$ -2351 mil na demonstração do resultado e R$ -42555 mil nos outros quadros do mesmo documento: mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -42555 mil; mutação do patrimônio (Patrimônio Líquido Consolidado, 5.05.01), R$ -42555 mil; valor adicionado (7.08.04), R$ -42555 mil. Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de 2010-01-01 a 2010-12-31 no documento 16150. A 3.11.01 fica vazia. Regra erros_de_conta_20261224",
    "evidence_available_date": "2011-05-30",
    "review_date": "2026-12-24"
   },

@@ -4,7 +4,7 @@ Uso: python versionado/audits/erros_de_conta_20261224/gerar_regras.py [--gravar]
 
 O mecanismo e o critério estão em LEIA_ME.md. ``casos_lucro.csv``, ``casos_receita.csv`` e ``casos_caixa.csv`` dizem o documento, a janela e a forma da correção; ``linhas.csv``
 traz as linhas das tabelas que o motor lê (``canonical_id`` e sha256 da fonte), e ``vizinhos.csv``, a demonstração do resultado de outro documento da mesma companhia para
-a mesma janela. O script confere cada prova e para na primeira que falta. Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
+a mesma janela. ``repeticoes.csv`` traz os lucros provados que são também o de outra janela, já lidos. O script confere cada prova e para na primeira que falta. Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
 """
 import csv
 import json
@@ -21,6 +21,7 @@ VERSAO = "erros_de_conta_20261224"
 SELETORES = ("company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency", "scale", "equity_column",
              "exercise_order", "canonical_id")
 RESULTADO = ("3.05", "3.07", "3.09", "3.11")  # os totais, do EBIT ao lucro; 3.08 e 3.10 são parcelas
+SEM_CONTA = ("conta_sem_prova", "antes_dos_impostos", "lucro_de_outro_periodo")  # formas em que o documento não prova o EBIT
 RAD = "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={}"
 FOLGA = Decimal(5000)  # reais: os quadros arredondam em milhares, cada um por si
 
@@ -178,11 +179,19 @@ def corrigir_lucro(caso, linhas, vizinhos):
             abre += f". O fluxo de caixa ({fluxo['account_code']}, {fluxo['account_name']}) confirma o lucro antes dos impostos (3.07) publicado"
         for c in ("3.08", "3.09", "3.10") if fluxo else ("3.07", "3.08", "3.09", "3.10"):
             saida.append((c, "restrict", None, abre + f". O documento não diz qual conta acima do lucro está errada, e a {c} fica vazia", entregue))
+    elif forma == "lucro_de_outro_periodo":
+        outra = next((r for r in ler("repeticoes.csv") if r["leitura"] == "outro_periodo" and all(r[k] == caso[k] for k in ("documento", "consolidado", "inicio", "fim"))), None)
+        if not outra:
+            para(caso, "falta a leitura em repeticoes.csv")
+        muda = {}
+        abre += f". Nenhum dos dois é o desta janela: o dos outros quadros é o lucro de {outra['outro_inicio']} a {outra['outro_fim']} no documento {outra['outro_documento']}"
+        for c in ("3.07", "3.08", "3.09", "3.10", "3.11", *(c for c in ("3.11.01", "3.11.02") if dre.get(c))):
+            saida.append((c, "restrict", None, abre + f". A {c} fica vazia", entregue))
     else:
         para(caso, f"forma {forma!r}")
     saida += [(c, "correct", v, abre, entregue) for c, v in muda.items()]
     # A divisão entre os sócios que acompanha o lucro errado, ou que veio zerada: a certa vem da mutação do patrimônio, que tem uma coluna para cada parte.
-    if {"3.11.01", "3.11.02"} <= set(dre) and abs(dre["3.11.01"] + dre["3.11.02"] - alvo) > folga(dif):
+    if forma != "lucro_de_outro_periodo" and {"3.11.01", "3.11.02"} <= set(dre) and abs(dre["3.11.01"] + dre["3.11.02"] - alvo) > folga(dif):
         partes = {r["equity_column"]: Decimal(r["analytic_value"]) for r in quadros if r["statement_type"] == "DMPL" and r["account_code"] == "5.05.01"}
         partes = {"3.11.01": partes.get("Patrimônio Líquido"), "3.11.02": partes.get("Participação dos Não Controladores")}
         provada = None not in partes.values() and abs(sum(partes.values()) - alvo) <= folga(dif)
@@ -193,14 +202,14 @@ def corrigir_lucro(caso, linhas, vizinhos):
                 saida.append((c, "restrict", None, abre + ". A divisão entre os sócios não soma o lucro certo, e o documento não prova a certa", entregue))
     # O EBIT publicado só fica quando outro documento com o lucro certo o repete, ou quando o fluxo de caixa confirma o lucro antes dos impostos.
     if caso["ebit"] == "sem_prova":
-        if forma not in ("conta_sem_prova", "antes_dos_impostos") or caso["vizinho_posterior"] or (forma == "conta_sem_prova" and fluxo):
+        if forma not in SEM_CONTA or caso["vizinho_posterior"] or (forma == "conta_sem_prova" and fluxo):
             para(caso, "o EBIT tem prova")
         saida.append(("3.05", "restrict", None, abre + ". Nenhum documento confirma o resultado antes do financeiro e dos tributos (3.05), que fica vazio", entregue))
     elif caso["ebit"]:
         viz = vizinho(caso, "ebit", vizinhos)
         if abs(Decimal(viz["3.11"]) - alvo) > folga(dif) or abs(Decimal(viz["3.05"]) - dre["3.05"]) > 1500:
             para(caso, "o documento não confirma o EBIT")
-    elif forma in ("conta_sem_prova", "antes_dos_impostos") and not caso["vizinho_posterior"] and not (forma == "conta_sem_prova" and fluxo):
+    elif forma in SEM_CONTA and not caso["vizinho_posterior"] and not (forma == "conta_sem_prova" and fluxo):
         para(caso, "falta dizer o que prova o EBIT")
     # O EBIT e as contas acima dele, quando só um documento posterior mostra a linha certa: vale desde a entrega dele.
     if caso["vizinho_posterior"]:
@@ -210,6 +219,22 @@ def corrigir_lucro(caso, linhas, vizinhos):
                 texto = abre + f". A primeira conta errada é a {caso['conta']}: o documento {viz['documento']}, de {viz['entregue']}, traz a {c} com {mil(Decimal(viz[c]))}"
                 saida.append((c, "correct", v, texto, max(entregue, viz["entregue"])))
     return quadros, "DRE", saida
+
+
+def conferir_repeticoes(casos, linhas, vizinhos, lidas):
+    """O valor que os outros quadros repetem também pode ser de outro período: para quando ele é o lucro de outra janela da companhia e a repetição não foi lida."""
+    chave = ("documento", "consolidado", "inicio", "fim")
+    leitura = {(*(r[k] for k in chave), r["outro_inicio"], r["outro_fim"]): r["leitura"] for r in lidas}
+    lucros = {(r["company_id"][-6:], r["start_date"], r["end_date"], Decimal(r["analytic_value"])) for r in linhas if r["statement_type"] == "DRE" and r["account_code"] == "3.11" and r["analytic_value"]}
+    lucros |= {(r["companhia"], r["inicio"], r["fim"], Decimal(r["3.11"])) for r in vizinhos}
+    lucros |= {(r["companhia"], r["outro_inicio"], r["outro_fim"], Decimal(r["outro_lucro"])) for r in lidas}
+    for caso in casos:
+        alvo = Decimal(caso["lucro_certo"])
+        repete = {leitura.get((*(caso[k] for k in chave), i, f)) for c, i, f, v in lucros
+                  if c == caso["companhia"] and (i, f) != (caso["inicio"], caso["fim"]) and abs(v - alvo) <= min(1000, abs(alvo) / 1000)}
+        if None in repete or (caso["forma"] == "lucro_de_outro_periodo") != ("outro_periodo" in repete or any(
+                r["leitura"] == "outro_periodo" and all(r[k] == caso[k] for k in chave) for r in lidas)):
+            para(caso, "o lucro provado repete o de outra janela, e repeticoes.csv não diz que ele é o certo")
 
 
 def corrigir_receita(caso, linhas):
@@ -240,6 +265,7 @@ def corrigir_caixa(caso, linhas):
 
 def regras():
     linhas, vizinhos, saida = ler("linhas.csv"), ler("vizinhos.csv"), []
+    conferir_repeticoes([c for c in ler("casos_lucro.csv") if c["forma"]], linhas, vizinhos, ler("repeticoes.csv"))
     casos = [("lucro", c, corrigir_lucro(c, linhas, vizinhos)) for c in ler("casos_lucro.csv") if c["forma"]]
     casos += [("receita", c, corrigir_receita(c, linhas)) for c in ler("casos_receita.csv")]
     casos += [("caixa", c, corrigir_caixa(c, linhas)) for c in ler("casos_caixa.csv")]

@@ -1,0 +1,17 @@
+companhia,nome,documento,consolidado,inicio,fim,lucro_certo,outro_documento,outro_consolidado,outro_inicio,outro_fim,outro_lucro,leitura,nota
+003174,CIA DOCAS DE IMBITUBA,8744,True,2010-01-01,2010-03-31,-42555000,16150,False,2010-01-01,2010-12-31,-42556000,outro_periodo,"Docas de Imbituba: é o lucro individual do ano de 2010. No trimestre o individual é R$ -40.060 mil, e nenhum documento traz o consolidado"
+009083,NORDON INDUSTRIAS METALURGICAS S.A.,162698,False,2025-01-01,2025-09-30,-10201000,41919,False,2014-01-01,2014-09-30,-10200000,certo,"Nordon: coincidência com os nove meses de 2014, a R$ 1 mil"
+010596,SERGEN SERVS GERAIS DE ENG SA,50964,False,2012-01-01,2012-06-30,-5616266,50961,False,2011-01-01,2011-06-30,-5616266000,outro_periodo,Sergen: é o lucro do primeiro trimestre. Os nove meses menos o terceiro trimestre (50959) dão cerca de R$ -6.496 mil
+010596,SERGEN SERVS GERAIS DE ENG SA,50964,False,2012-01-01,2012-06-30,-5616266,50961,False,2011-04-01,2011-06-30,-5616266000,outro_periodo,Sergen: é o lucro do primeiro trimestre. Os nove meses menos o terceiro trimestre (50959) dão cerca de R$ -6.496 mil
+010596,SERGEN SERVS GERAIS DE ENG SA,50964,False,2012-01-01,2012-06-30,-5616266,42996,False,2012-01-01,2012-03-31,-5616266000,outro_periodo,Sergen: é o lucro do primeiro trimestre. Os nove meses menos o terceiro trimestre (50959) dão cerca de R$ -6.496 mil
+010596,SERGEN SERVS GERAIS DE ENG SA,50964,False,2012-01-01,2012-06-30,-5616266,50961,False,2012-04-01,2012-06-30,-5616266000,outro_periodo,Sergen: é o lucro do primeiro trimestre. Os nove meses menos o terceiro trimestre (50959) dão cerca de R$ -6.496 mil
+010960,SPRINGER S.A.,96316,False,2020-01-01,2020-06-30,-12484000,96316,False,2020-04-01,2020-06-30,-12484000,certo,"Springer: o trimestre isolado do mesmo documento repete o acumulado, e a coluna errada é a do trimestre"
+012823,ALIPERTI S.A.,130505,True,2023-01-01,2023-06-30,8288000,130505,True,2022-04-01,2022-06-30,8288000,certo,Aliperti: a coluna errada é a do segundo trimestre de 2022
+013854,CEMEPE INVESTIMENTOS S.A.,114754,False,2022-01-01,2022-03-31,-69000,26754,False,2013-01-01,2013-03-31,-69000,certo,"Cemepe: valor de R$ 69 mil, coincidência"
+013854,CEMEPE INVESTIMENTOS S.A.,114754,False,2022-01-01,2022-03-31,-69000,136649,False,2024-01-01,2024-03-31,-69000,certo,"Cemepe: valor de R$ 69 mil, coincidência"
+013854,CEMEPE INVESTIMENTOS S.A.,121935,False,2022-01-01,2022-09-30,-148000,60821,False,2016-01-01,2016-09-30,-148000,certo,"Cemepe: valor de R$ 148 mil, coincidência"
+013854,CEMEPE INVESTIMENTOS S.A.,126618,False,2022-01-01,2022-03-31,-69000,26754,False,2013-01-01,2013-03-31,-69000,certo,"Cemepe: valor de R$ 69 mil, coincidência"
+013854,CEMEPE INVESTIMENTOS S.A.,126618,False,2022-01-01,2022-03-31,-69000,136649,False,2024-01-01,2024-03-31,-69000,certo,"Cemepe: valor de R$ 69 mil, coincidência"
+016616,CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG,142800,False,2024-01-01,2024-09-30,359728000,142800,False,2023-07-01,2023-09-30,359728000,certo,CEG: o documento trocou as colunas; o número dos nove meses está na coluna do trimestre de 2023
+022179,AFLUENTE TRANSMISSÃO DE ENERGIA ELÉTRICA S/A,42296,False,2014-01-01,2014-09-30,12242000,42296,False,2014-07-01,2014-09-30,12242000,certo,Afluente: o documento trocou a coluna do trimestre com a dos nove meses
+024252,SMILES FIDELIDADE S.A.,95060,True,2020-01-01,2020-06-30,55902000,95060,True,2019-04-01,2019-06-30,55902000,certo,Smiles: o documento trocou as colunas; o número do semestre está na coluna do trimestre de 2019
