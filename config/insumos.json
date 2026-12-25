@@ -30,6 +30,12 @@
  "executar_limitado_v10d": "versionado/audits/v10d_20261001/executar_limitado.py",
  "cotahist_vista_v11": "data/research/cotahist_vista_v11_20261004/anos",
  "cotahist_b3_cotacoes": "versionado/research/cotahist_b3_20261002/cotacoes.parquet",
+ "leituras_divida_pela_nota": "versionado/audits/divida_pela_nota_20261224/leituras.csv",
+ "contas_lidas_e_mantidas": {
+  "lucro": "versionado/audits/erros_de_conta_20261224/lidos_e_mantidos.csv",
+  "casos_de_lucro": "versionado/audits/erros_de_conta_20261224/casos_lucro.csv",
+  "trimestre_isolado": "versionado/audits/trimestre_isolado_20261225/lidos_e_mantidos.csv"
+ },
  "rad_versao1": {
   "pacotes": "C:/motor_execucoes/itr_dfp_versao1_rad_20261208",
   "lista": "versionado/audits/rad_versao1_20261208/pc/lista_v1.csv",

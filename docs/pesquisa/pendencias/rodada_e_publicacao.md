@@ -44,3 +44,13 @@ a v17 acrescenta marca e cenário e corrige a documentação.
 - **Procedência da saída no Yahoo depois da extensão (revisão do PR 156, B3).** O passo `mercado_estendido` não troca o insumo `sources`. Na janela que fechou, `exit_snapshot` e `exit_chart_sha256` dos símbolos do Yahoo apontam a captura anterior, que não contém o pregão da saída: valem só até o corte. A captura certa está em `fontes_extensao.csv`, na pasta da montagem. Levá-la às colunas de saída pede mudança no motor da formação.
 - **Feito em 23/12/2026: a versão da base olha os passos próprios.** `versao.base_method` soma o método de `capitalizacao_nova`, `mercado_estendido`, `retornos_novos` e, desde 24/12/2026, `sinais_b3`, que a cópia grava em `partida.json`; o passo que a cadeia não liga herda o da anterior. O código é o que o manifest da tabela, o da montagem e o `codigo_da_rodada.json` da FF3 gravaram quando cada um foi feito; sem ele, o método é desconhecido e o X sobe. Rótulos, pastas da trava e as datas até onde o mercado vai não contam. Tabela, safra, registro e prova de linha são dado e ficam fora.
 - **Feito em 23/12/2026: a partida da base 4.1 tem teste** (`tests/test_cadeia_duas_bases.py`). Ele achou paradas que também atingiriam a rodada6_base: o recibo da trava da rodada5_base tem outro nome (`trava_anterior`), e a procedência das 116 janelas já corrigidas pela B3 é o próprio arquivo de correções, que muda a cada base.
+
+## Depois que a Base 4.0 fechar: a publicação chama as conferências do pacote (25/12/2026)
+
+`marketdata/live/release.py` está no fecho da rodada, então não mudou durante a rodada definitiva. A função `check` ainda roda `conferir_leitura.py` e `conferir_catalogo.py` da pasta de 31/10. O que muda, junto:
+
+1. `check` recebe o nome da rodada e chama, em processo próprio, `python -m marketdata.live.conferir_rodada leitura <rodada> --release <pasta> --saida <relatório>` e o mesmo com `catalogo`. As chaves do recibo (`conferir_leitura`, `conferir_catalogo`) e os nomes dos relatórios ficam.
+2. O nome da rodada chega a `_check_and_register` por `publish`, `with_market` e `with_base` (e pelos comandos de `atualizar`), porque o rótulo da base (`rodada6_base`) não é o da rodada. Rodada sem `config/conferencias/<rodada>.json` não publica.
+3. Release só de painel tem de estar em `releases_sem_base` da configuração. Hoje a publicação aceita qualquer um e não diz que os múltiplos ficaram sem conferir.
+4. `conferencias_instrumento` sai de `config/insumos.json`. Os scripts de 31/10 ficam, como registro da v17.
+5. Antes da troca, rodar no PC os dois caminhos sobre a v17 e a `rodada6_base` e comparar os relatórios: só `sem_conferencia` pode diferir. O código do fecho muda, e a versão seguinte sobe o X.

@@ -59,8 +59,8 @@ def test_curated_rules_add_to_the_catalog_and_never_replace(tmp_path, monkeypatc
     (tmp_path / "v17.json").write_text(json.dumps({"version": "v8", "rules": [{"rule_id": "A"}]}), encoding="utf8")
     assert vintage.release_catalog(tmp_path) == {"version": "v8", "rules": [{"rule_id": "A"}]}
     (tmp_path / vintage.LIVE_RULES).parent.mkdir(parents=True)
-    (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [{"rule_id": "B"}]}), encoding="utf8")
-    assert vintage.release_catalog(tmp_path) == {"version": "v8", "rules": [{"rule_id": "A"}, {"rule_id": "B"}]}
+    (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [{"rule_id": "B", "review_status": "approved"}]}), encoding="utf8")
+    assert vintage.release_catalog(tmp_path) == {"version": "v8", "rules": [{"rule_id": "A"}, {"rule_id": "B", "review_status": "approved"}]}
     (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [{"rule_id": "A"}]}), encoding="utf8")
     with pytest.raises(ValueError, match="id de outra regra"):
         vintage.release_catalog(tmp_path)
@@ -234,7 +234,7 @@ def test_a_new_selection_asks_for_the_free_disk_of_a_full_run(tmp_path, monkeypa
 # curated rules on documents the earlier run already has (brecha das PENDENCIAS, 11/12/2026: the 16 rules of the 004448 in the ITR 3T26)
 
 def curated(rule_id, canonical_id="r1", document_id="162721", version=1, **over):
-    return {"rule_id": rule_id, "match": {"document_id": document_id, "filing_version": version, "canonical_id": canonical_id}, "action": "restrict"} | over
+    return {"rule_id": rule_id, "match": {"document_id": document_id, "filing_version": version, "canonical_id": canonical_id}, "action": "restrict", "review_status": "approved"} | over
 
 
 def fake_controls(frame, catalog, basic_config, allowance, live=None):

@@ -129,7 +129,7 @@ def test_a_saida_grava_o_recibo_e_a_seguinte_o_aproveita(tmp_path, monkeypatch):
     monkeypatch.setattr(update, "RELEASED_FILES", 1)
     monkeypatch.setattr(rc, "generate", lambda root, released, fresh, out, buckets, separate: [p.name for p in fresh])
 
-    def rows(root, folder, target, statements):
+    def rows(root, folder, target, statements, **_):
         target.mkdir(parents=True)
         _frame(_zeros()).write_parquet(target / "s_dfp_2011_0.parquet")
         return [target / "s_dfp_2011_0.parquet"]
