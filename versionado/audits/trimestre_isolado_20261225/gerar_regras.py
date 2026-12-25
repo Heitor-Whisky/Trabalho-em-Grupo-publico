@@ -53,7 +53,15 @@ def com_regra(linha, curadas):
     return valor(regra.get("corrected_value", "")) if regra else valor(linha["analytic_value"])
 
 
-def provas(caso, publicado, erro, certo, confirmacoes):
+def pela_individual(caso, socios, desmentidas):
+    """O lucro da individual no trimestre, que é a parte dos controladores, mais o que a parte dos não controladores andou no acumulado; None onde falta uma parcela."""
+    individual, antes, agora = valor(caso["individual"]), *socios
+    if not individual or None in (antes, agora) or {caso["documento"], caso["anterior"]} & desmentidas:
+        return None
+    return individual + agora - antes
+
+
+def provas(caso, publicado, erro, certo, confirmacoes, individual=None):
     """O que confirma o lucro pela diferença, além da conta: ([texto], data). Vale desde a entrega se há prova já entregue; senão, desde a entrega da outra demonstração."""
     achadas, datas = [], []
     entregue = caso["entregue"]
@@ -68,10 +76,13 @@ def provas(caso, publicado, erro, certo, confirmacoes):
     if erro and abs(publicado["3.11"] - certo - erro) <= FOLGA:
         achadas.append(f"o erro, que é o mesmo do acumulado ({mil(erro)})")
         datas.append(entregue)
+    if min(datas, default="9999") > entregue and individual is not None and abs(individual - certo) <= FOLGA:  # só quando nenhuma das outras já existia na entrega
+        achadas.insert(0, f"o lucro da demonstração individual no trimestre mais a variação da parte dos não controladores no acumulado ({mil(individual)})")
+        datas.append(entregue)
     return achadas, min(datas, default=entregue)
 
 
-def corrigir(caso, linhas, anteriores, confirmacoes, curadas):
+def corrigir(caso, linhas, anteriores, confirmacoes, curadas, desmentidas=frozenset()):
     """[(linha, ação, valor, texto, data)] de um trimestre."""
     trimestre, acumulado = janela(linhas, caso, caso["inicio"]), janela(linhas, caso, caso["inicio_do_acumulado"])
     antes = [r for r in anteriores if (r["documento"], r["consolidado"], r["inicio"]) == (caso["anterior"], caso["consolidado"], caso["inicio_do_acumulado"]) and r["fim"] < caso["fim"]]
@@ -87,7 +98,8 @@ def corrigir(caso, linhas, anteriores, confirmacoes, curadas):
     publicado = {c: Decimal(r["analytic_value"]) for c, r in trimestre.items() if r["analytic_value"] != ""}
     diferenca = {c: agora[c] - ate[c] for c in trimestre if agora.get(c) is not None and ate.get(c) is not None}
     certo = diferenca["3.11"]
-    confirma, desde = provas(caso | {"entregue": entregue}, publicado, Decimal(acumulado["3.11"]["analytic_value"]) - agora["3.11"], certo, confirmacoes)
+    confirma, desde = provas(caso | {"entregue": entregue}, publicado, Decimal(acumulado["3.11"]["analytic_value"]) - agora["3.11"], certo, confirmacoes,
+                              pela_individual(caso, (ate.get("3.11.02"), agora.get("3.11.02")), desmentidas))
     if bool(confirma) == (caso["sem_prova"] == "sim") or abs(publicado["3.11"] - certo) <= FOLGA < abs(certo):
         para(caso, "nada confirma a diferença, ou o trimestre já é ela, ou casos.csv diz que falta a prova e ela existe")
     abre = (f"o lucro (3.11) do trimestre é {mil(publicado['3.11'])}, e o acumulado certo do mesmo documento ({mil(agora['3.11'])}) menos o acumulado até {antes[0]['fim']} do documento "
@@ -121,8 +133,9 @@ def corrigir(caso, linhas, anteriores, confirmacoes, curadas):
 def regras():
     linhas, anteriores, confirmacoes, saida = ler("linhas.csv"), ler("anteriores.csv"), ler("confirmacoes.csv"), []
     curadas = {r["match"]["canonical_id"]: r for r in json.loads(REGRAS.read_text(encoding="utf8"))["rules"] if not r["rule_id"].startswith(PREFIXO)}
+    desmentidas = {r["documento"] for r in ler("../erros_de_conta_20261224/individual_desmentido_com_consolidado.csv")}  # individual que os quadros do próprio documento desmentem
     for caso in ler("casos.csv"):
-        for r, acao, certo, texto, data in corrigir(caso, linhas, anteriores, confirmacoes, curadas):
+        for r, acao, certo, texto, data in corrigir(caso, linhas, anteriores, confirmacoes, curadas, desmentidas):
             regra = {"rule_id": f"{PREFIXO}{r['document_id']}_{r['canonical_id'][:18]}",
                      "match": {k: r[k] or None for k in SELETORES} | {"filing_version": int(r["filing_version"]), "consolidated": r["consolidated"] == "True"}, "action": acao}
             if acao == "correct":

@@ -359062,8 +359062,8 @@
    "expected_normalized_value": "-525773000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121881",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
-   "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: a demonstração consolidada do documento 132613, de 2023-11-14. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2023-11-14",
+   "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: o lucro da demonstração individual no trimestre mais a variação da parte dos não controladores no acumulado (R$ -534637 mil); a demonstração consolidada do documento 132613, de 2023-11-14. Regra trimestre_isolado_20261225",
+   "evidence_available_date": "2022-11-11",
    "review_date": "2026-12-25"
   },
   {
@@ -359090,8 +359090,8 @@
    "expected_normalized_value": "-525995000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121881",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
-   "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: a demonstração consolidada do documento 132613, de 2023-11-14. A diferença não prova a 3.07, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2023-11-14",
+   "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: o lucro da demonstração individual no trimestre mais a variação da parte dos não controladores no acumulado (R$ -534637 mil); a demonstração consolidada do documento 132613, de 2023-11-14. A diferença não prova a 3.07, que fica vazia. Regra trimestre_isolado_20261225",
+   "evidence_available_date": "2022-11-11",
    "review_date": "2026-12-25"
   },
   {
@@ -359118,8 +359118,8 @@
    "expected_normalized_value": "222000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121881",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
-   "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: a demonstração consolidada do documento 132613, de 2023-11-14. A diferença não prova a 3.08, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2023-11-14",
+   "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: o lucro da demonstração individual no trimestre mais a variação da parte dos não controladores no acumulado (R$ -534637 mil); a demonstração consolidada do documento 132613, de 2023-11-14. A diferença não prova a 3.08, que fica vazia. Regra trimestre_isolado_20261225",
+   "evidence_available_date": "2022-11-11",
    "review_date": "2026-12-25"
   },
   {
@@ -359146,8 +359146,8 @@
    "expected_normalized_value": "-525773000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121881",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
-   "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: a demonstração consolidada do documento 132613, de 2023-11-14. A diferença não prova a 3.09, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2023-11-14",
+   "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: o lucro da demonstração individual no trimestre mais a variação da parte dos não controladores no acumulado (R$ -534637 mil); a demonstração consolidada do documento 132613, de 2023-11-14. A diferença não prova a 3.09, que fica vazia. Regra trimestre_isolado_20261225",
+   "evidence_available_date": "2022-11-11",
    "review_date": "2026-12-25"
   },
   {
@@ -359174,8 +359174,8 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121881",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
-   "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: a demonstração consolidada do documento 132613, de 2023-11-14. A diferença não prova a 3.10, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2023-11-14",
+   "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: o lucro da demonstração individual no trimestre mais a variação da parte dos não controladores no acumulado (R$ -534637 mil); a demonstração consolidada do documento 132613, de 2023-11-14. A diferença não prova a 3.10, que fica vazia. Regra trimestre_isolado_20261225",
+   "evidence_available_date": "2022-11-11",
    "review_date": "2026-12-25"
   },
   {
@@ -359203,8 +359203,8 @@
    "expected_normalized_value": "-146378000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121881",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
-   "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: a demonstração consolidada do documento 132613, de 2023-11-14. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2023-11-14",
+   "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: o lucro da demonstração individual no trimestre mais a variação da parte dos não controladores no acumulado (R$ -534637 mil); a demonstração consolidada do documento 132613, de 2023-11-14. Regra trimestre_isolado_20261225",
+   "evidence_available_date": "2022-11-11",
    "review_date": "2026-12-25"
   },
   {

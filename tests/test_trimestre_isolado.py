@@ -68,10 +68,19 @@ def test_sem_a_segunda_prova_o_gerador_para(gerador, curadas):
         gerador.corrigir(caso, linhas, anteriores, [], outras)
 
 
+def test_a_individual_mais_os_nao_controladores_prova_na_entrega(gerador, curadas):
+    """Cobrasma 3T22: −520.000 da individual e −14.637 dos não controladores dão os −534.637 da diferença; com a individual desmentida, a data volta à da outra demonstração."""
+    caso = next(c for c in gerador.ler("casos.csv") if c["documento"] == "121881")
+    outras = {k: r for k, r in curadas.items() if not r["rule_id"].startswith(gerador.PREFIXO)}
+    dados = gerador.ler("linhas.csv"), gerador.ler("anteriores.csv"), gerador.ler("confirmacoes.csv"), outras
+    assert {x[4] for x in gerador.corrigir(caso, *dados)} == {"2022-11-11"}
+    assert {x[4] for x in gerador.corrigir(caso, *dados, {"120018"})} == {"2023-11-14"}
+
+
 def test_a_unica_prova_posterior_da_a_data(gerador):
     adiadas = {(r["match"]["document_id"], r["evidence_available_date"]) for r in gerador.regras()
                if r["evidence_available_date"] > next(x["filing_date"] for x in gerador.ler("linhas.csv") if x["document_id"] == r["match"]["document_id"])}
-    assert adiadas == {("121881", "2023-11-14"), ("130505", "2024-08-13"), ("121935", "2023-11-03")}
+    assert adiadas == {("130505", "2024-08-13"), ("121935", "2023-11-03")}
 
 
 def test_sem_segunda_prova_o_trimestre_fica_vazio(gerador):

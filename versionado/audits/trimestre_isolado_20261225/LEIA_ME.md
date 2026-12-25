@@ -9,12 +9,12 @@ Em `erros_de_conta_20261224` o lucro acumulado foi corrigido quando os outros qu
 Igual para todas as companhias, nos documentos em que o lucro acumulado, ou o do trimestre anterior, foi corrigido:
 
 1. O lucro certo do trimestre é o acumulado certo do documento menos o acumulado até o trimestre anterior, do documento mais novo já entregue na data, com as correções dele. Se um documento posterior reapresentou o acumulado anterior, vale o reapresentado.
-2. Só vale com uma segunda prova: a soma dos sócios do próprio trimestre, o mesmo trimestre em outra demonstração da companhia (outro documento, ou a individual do consolidado) ou o erro do trimestre igual ao do acumulado. Sem ela, o publicado não é a diferença, e nada confirma a diferença: o trimestre fica vazio, com causa (`sem_prova` em `casos.csv`).
+2. Só vale com uma segunda prova: a soma dos sócios do próprio trimestre, o mesmo trimestre em outra demonstração da companhia (outro documento, ou a individual do consolidado) ou o erro do trimestre igual ao do acumulado. Se nenhuma delas já existia na entrega, vale também o lucro da individual no trimestre, que é a parte dos controladores, mais o que a parte dos não controladores andou entre os dois acumulados corrigidos, desde que os quadros do próprio documento não desmintam a individual dele nem a do anterior ([lista](../erros_de_conta_20261224/individual_desmentido_com_consolidado.csv)). Sem nenhuma, o publicado não é a diferença, e nada confirma a diferença: o trimestre fica vazio, com causa (`sem_prova` em `casos.csv`).
 3. As contas 3.07 a 3.10 seguem a mesma diferença, se a conta fecha até o lucro. Se não fecha, ou se a do acumulado está vazia, ficam vazias, com causa.
 4. O resultado operacional (3.05) segue a diferença só onde o do acumulado já foi corrigido. Nos outros casos fica como publicado (decisão de 25/12/2026).
 5. A divisão entre os sócios fica, se já soma o lucro certo. Se a parte dos controladores é o lucro da individual do trimestre, ela fica, e só a dos minoritários muda. Nos outros casos a divisão vem da diferença, e fica vazia se a diferença não fecha ou se a individual a desmente.
 
-A correção vale desde a entrega do próprio documento, quando a segunda prova já existia. Se a única é de documento posterior, vale desde a entrega dele, como manda a regra da data da prova (21/12/2026). São três trimestres: Cobrasma 3T22 (121881, desde 14/11/2023), Aliperti 2T23 (130505, desde 13/08/2024) e Cemepe 3T22 (121935, desde 03/11/2023). Até lá fica o publicado, e o motor compara os dois caminhos dos doze meses. Na Cobrasma eles diferem só 0,35% e podem passar na folga do motor.
+A correção vale desde a entrega do próprio documento, quando a segunda prova já existia. Se a única é de documento posterior, vale desde a entrega dele, como manda a regra da data da prova (21/12/2026). São dois trimestres: Aliperti 2T23 (130505, desde 13/08/2024) e Cemepe 3T22 (121935, desde 03/11/2023). Até lá fica o publicado, e o motor compara os dois caminhos dos doze meses.
 
 ## O que entra
 
@@ -26,7 +26,7 @@ São 33 trimestres, em 33 documentos de 24 companhias, e 167 regras `ISOLATED_QU
 | BR Malls, 3T23 (132432) | 76.130 | 36.963 | soma dos sócios e o comparativo do 143280 |
 | BRF, 3T24 (152872) | 1.502.128 | 1.136.541 | soma dos sócios e o ITR 09/2024 |
 | IGB, 3T21 (113393 e 123568) | −16.162 | −17.488 | a individual |
-| Cobrasma, 3T22 (121881) | −525.773 | −534.637 | o comparativo do 132613 |
+| Cobrasma, 3T22 (121881) | −525.773 | −534.637 | a individual (−520.000) mais os não controladores (−58.149 em nove meses, −43.512 no semestre), e depois o comparativo do 132613 |
 | Aliperti, 3T23 (132669) | −4.465 | −2.586 | a individual do próprio documento |
 | Melhoramentos, 3T24 (153375) | 6.685 | −8.090 | soma dos sócios e o ITR 09/2024 |
 
