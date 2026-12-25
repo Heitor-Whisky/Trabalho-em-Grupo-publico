@@ -1,0 +1,101 @@
+# Despesa com sinal trocado na demonstração do resultado (24/12/2026)
+
+## O mecanismo
+
+No formulário da CVM, as despesas entram com sinal negativo, e o lucro é a soma das linhas. Quando a companhia digita uma despesa positiva, o formulário a soma, e o lucro sai maior pelo dobro dela. O balanço e o fluxo de caixa são quadros à parte e continuam certos. O fluxo de caixa começa pelo lucro: é a prova, dentro do mesmo documento e na mesma data, de qual é o número certo.
+
+## A decisão
+
+O pesquisador escolheu em 24/12/2026 (cartão "Corrigir lucro que a companhia publicou com sinal trocado?") **corrigir só o resultado**, com o lucro que o fluxo de caixa do mesmo documento traz. Sem essa prova, a versão inteira sairia. A regra é igual para todas as companhias.
+
+## O que a regra faz
+
+`gerar_regras.py` lê `casos.csv` e `linhas.csv` e escreve as regras `SIGN_FLIP_` em `versionado/live/regras_curadas.json`. Para cada caso, ele:
+
+1. exige que a conta esteja positiva no documento;
+2. põe a conta e as filhas dela no sinal certo, e leva a diferença aos totais que a somam (lucro bruto, EBIT, lucro antes dos impostos e lucro);
+3. compara o resultado com o lucro que abre o fluxo de caixa do mesmo documento, ou o do documento original quando a conta é a de um comparativo sem prova nele, e para se a diferença passar de R$ 5 mil.
+
+O valor publicado continua guardado. A correção vale desde a entrega do documento e alcança o painel e a base.
+
+| Companhia | Documento | Conta trocada | Lucro publicado (R$ mil) | Lucro corrigido | Fluxo de caixa do documento |
+| --- | --- | --- | ---: | ---: | --- |
+| Equatorial Pará | DFP 2025 v1, 155695 | 3.02 Custo | 19.245.764 | 1.552.654 | lucro, 1.552.654 |
+| São Carlos | DFP 2024 v1, 145381 | 3.06.02 Despesas financeiras | 292.762 | −32.922 | lucro, −32.922 |
+| Multiplan | ITR 03/2023 v1 e v2, 125500 e 126564 | 3.02 Custo | 355.880 | 207.238 | antes dos impostos, 243.049 |
+| Biomm | DFP 2024 v1, 145888 | 3.04.05 Outras despesas | −59.254 | −77.238 | lucro, −77.238 |
+| BrasilAgro | ITR 09/2021 v1, 109445, consolidado | 3.01.04 Provisão de produtos agrícolas | 125.401 | 107.871 | lucro, 107.871 |
+| BrasilAgro | o mesmo, individual | 3.01.03 Provisão de produtos agrícolas | 129.551 | 107.871 | lucro, 107.871 |
+| Padtec | DFP 2021, 112549 | 3.04.05 Outras despesas | 50.949 | 25.547 | antes dos impostos, com a operação descontinuada, 34.314 (corrigido: 34.311) |
+| Padtec | comparativo de 2021 na DFP 2022, 124469 | a mesma | 50.949 | 25.547 | o da DFP 2021 |
+| Guararapes | comparativo do 1S24 no ITR 06/2025, 150689 | 3.06.02 Despesas financeiras | 590.454 | −59.978 | o do ITR 06/2024: antes dos impostos, 28.945 |
+| Bioma | ITR 06/2026, 160857 | 3.06.02 Despesas financeiras | 21.803 | −6.173 | lucro, −6.170 |
+| Tenda | ITR 09/2026, 162016 | 3.04.05 Outras despesas | 624.602 | 404.632 | antes dos impostos, 451.771 |
+| Ybyrá | ITR 03/2025 v1, v2 e v3: 147962, 148153 e 151873 | 3.04.02 Despesas gerais | 290 | −290 | lucro, −291 |
+| Trevisa | comparativo de 2021 na DFP 2022, 124562 | 3.04.05 Outras despesas | 27.574 | 14.388 | lucro, 14.388 |
+| Blau | comparativo de 2024 na DFP 2025 v1 e v2, 155446 e 157378 | 3.04.04 Outras receitas, com saldo de despesa | 245.894 | 213.524 | antes dos impostos, 291.889 |
+| Mahle Metal Leve | comparativo de 9M18 no ITR 09/2019, 89630 | 3.04.03 Perdas de ativos | 235.382 | 225.184 | antes dos impostos, 297.179 |
+
+Na BrasilAgro de 09/2021 a conta é uma dedução da receita, então a receita também muda: de 532.691 para 515.161 no consolidado.
+
+Quando a companhia corrigiu depois, a versão nova traz os mesmos números em todas as contas (Equatorial Pará, São Carlos, Multiplan, Biomm e BrasilAgro).
+
+Um efeito a mais: com o total certo, a parte dos controladores e a dos não controladores voltam a fechar com ele. Hoje elas ficam vazias em São Carlos, Multiplan, Guararapes, Bioma, Tenda, Trevisa e Blau, porque os controles viam a divergência.
+
+Na Mahle acontece o contrário. A companhia dividiu entre os sócios o lucro errado (230.225 e 5.157), e a divisão não fecha mais com o total certo. Ela fica vazia, com causa, nesse comparativo. O ITR original de 09/2018 traz a divisão certa (223.811 e 1.373).
+
+## O que o catálogo da v17 já corrigia
+
+- **Guararapes 06/2024 (140549) e Arteris 06/2022 (119804):** corrigidas desde a entrega, pelo anexo do mesmo documento. Nada muda.
+- **BrasilAgro 03/2022 (115809 v2 e 114676 v1):** corrigida, mas só desde 09/05/2023, quando o comparativo do ano seguinte veio certo. O fluxo de caixa do próprio documento já trazia 488.989. A data passa para a da entrega em `versionado/live/datas_de_prova.json`. Na rodada5, a formação 06/2022 usa o lucro de doze meses de R$ 869,7 milhões; o certo é R$ 616,9 milhões.
+
+Uma regra nova nessas linhas seria a segunda na mesma célula, e os controles a deixariam vazia por conflito.
+
+Outras oito correções do catálogo também têm prova posterior à entrega. São cópias da correção da versão seguinte para a anterior (documentos 124171 e 109850), e a prova está no anexo da versão seguinte. Ficam como estão.
+
+## A demonstração que fica vazia
+
+**Ybyrá, ITR 09/2025 (153389).** A demonstração dos nove meses repete a do trimestre (prejuízo de R$ 32.340), e a do trimestre repete a do trimestre anterior. O fluxo de caixa do mesmo documento abre com R$ −290.538, o mesmo do ITR 06/2025. Nenhuma conta trocada explica a diferença, e não há prova de qual é o número certo de cada linha. As duas janelas ficam vazias, com causa (`contraditas.csv`, regras `DFC_CONTRADICTS_`), junto com a divisão entre os sócios, que está zerada: sem o total, o motor leria esse zero. É o que já se fez com a demonstração que a DVA desmente. Sem isso, a correção do primeiro trimestre abriria a conta de doze meses de 09/2025 com R$ −47.925, que é errado.
+
+## Como foi procurado, e o que foi recusado
+
+- **Versões substituídas:** `versionado/audits/auditoria_base40_20261224/procurar_sinal_trocado.py` compara 634 documentos com a versão que sobrou.
+- **Todos os documentos dos dados abertos:** `procurar_nos_dados_abertos.py` olhou as 430 companhias da seleção, de 2010 a 2026, no período do próprio documento e no comparativo do ano anterior: 68.730 janelas com fluxo de caixa e 47.255 com a atribuição do lucro. São candidatas as janelas em que a diferença é o dobro de uma linha da demonstração. Foram 65, todas lidas em `candidatos_lidos.csv`. A coluna do comparativo entrou a pedido da revisão independente, que achou por ela a Trevisa, a Blau e a Mahle:
+
+| Leitura | Do documento | Do comparativo |
+| --- | ---: | ---: |
+| Regra nova (Padtec, Bioma, Tenda e Ybyrá; nos comparativos, Padtec, Guararapes, Trevisa, Blau e Mahle) | 4 | 5 |
+| Já corrigida na v17 | 2 | 0 |
+| Data da prova corrigida (BrasilAgro) | 1 | 0 |
+| Sem prova no fluxo de caixa: fica como publicada | 6 | 2 |
+| Coincidência: a conta está negativa, ou é receita | 14 | 13 |
+| Demonstração individual de companhia que consolida: a base não a lê | 12 | 6 |
+
+## O que fica de fora
+
+- **As seis sem prova no fluxo de caixa.** Allpark 3T26, Bioma 3T23, Bardella 2T24, Rossi 2T25 e 3T25 (só no trimestre isolado, que o fluxo de caixa não traz) e Viver 2024 (o imposto, que vem depois do lucro com que o fluxo dela começa). Nelas, a soma da parte dos controladores e dos não controladores aponta o mesmo erro. Aceitar essa segunda prova é decisão do pesquisador. Na Rossi 2T25 o erro é espelhado: a equivalência entrou negativa e era positiva. Na Bardella e na Rossi 2T25, o ITR do ano seguinte já traz a conta corrigida. Das seis, só a Viver aparece na base da rodada5, na formação 06/2025: R$ 2,8 milhões num prejuízo de R$ 40,5 milhões.
+- **Kepler Weber, comparativo de 9M25 no ITR 09/2026 (162281).** Tem o mesmo erro (3.04.05 com 23.820, e lucro de 139.372 contra 91.518 no original), mas a correção deixa R$ 214 mil de diferença para o fluxo de caixa, acima da folga de R$ 5 mil. Fica como publicado.
+- **Mahle, o terceiro trimestre isolado de 2018 no mesmo ITR 09/2019.** Traz a conta positiva (1.247), sem fluxo de caixa que a prove. O ITR original está certo.
+- **Versão que não está nos dados abertos.** A busca não a lê. A versão 1 da DFP 2025 da Blau (155446) foi vista nas tabelas da v17, porque a versão 2 tinha o erro.
+- **Erro sem rastro:** se a companhia nunca corrigiu, e o fluxo de caixa começa por um número que também não bate com o dobro de uma linha, a busca não o vê.
+
+## O que muda no motor
+
+Em 24/12/2026, na nuvem, o motor rodou com e sem as regras nas doze companhias, nas duas visões (a Ybyrá, antes de entrarem as versões 1 e 2 do ITR 03/2025 e a do ITR 09/2025).
+
+| Visão | Células | Mudam |
+| --- | ---: | ---: |
+| Da época | 114.240 | 568 |
+| Reapresentada | 121.920 | 504 |
+
+São 201 células que ganham valor e 25 que o perdem, todas em `motor_perdidas.csv`, com a causa: 18 razões que não se calculam com lucro negativo (Padtec, São Carlos e Guararapes), 6 da Mahle (a parte dos controladores, dividida sobre o lucro errado, e um `roic_proxy`) e 1 da BrasilAgro, que estava errada. A revisão independente refez pelos dados abertos os 112 valores novos de doze meses, e todos batem.
+
+**Uma célula fica errada até a correção seguinte:** BrasilAgro 03/2022, `net_income_owners_ttm`, com 806.635 em vez de 616.872. A companhia lançou o lucro dos controladores na linha dos minoritários; é o bloqueio B12 de `config/fase_f/rodada6.json`.
+
+## Conferir
+
+```
+python versionado/audits/sinal_trocado_20261224/gerar_regras.py
+```
+
+Sem `--gravar`, só confere que as regras do arquivo são as que saem das linhas. `tests/test_sinal_trocado.py` faz o mesmo e passa as linhas corrigidas pelas somas da demonstração. As linhas vêm das tabelas liberadas da v17; as da Tenda, da safra de 07/12/2026, e as dos ITR 03/2025 v3, 06/2025 e 09/2025 da Ybyrá, dos dados abertos, com o mesmo tratamento do preparo (na Bioma, as 2.174 linhas têm o mesmo identificador nas duas fontes).
