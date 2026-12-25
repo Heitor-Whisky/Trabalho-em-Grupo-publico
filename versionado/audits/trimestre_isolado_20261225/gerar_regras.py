@@ -4,7 +4,7 @@ Uso: python versionado/audits/trimestre_isolado_20261225/gerar_regras.py [--grav
 
 O mecanismo está em LEIA_ME.md. ``casos.csv`` diz o trimestre e o documento do acumulado anterior; ``linhas.csv`` traz o trimestre e o acumulado do documento, das tabelas que o motor
 lê; ``anteriores.csv``, o acumulado anterior, já com as regras curadas dele; ``confirmacoes.csv``, o mesmo trimestre em outra demonstração da companhia. A conta entre o lucro antes dos
-impostos e o lucro só fica quando fecha; sem prova, fica vazia. O resultado operacional segue a diferença só onde o do acumulado já foi corrigido. Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
+impostos e o lucro só fica quando fecha; sem prova, fica vazia. O resultado operacional segue a diferença só onde o do acumulado já foi corrigido ou onde o erro dele é o mesmo do lucro. Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
 """
 import csv
 import json
@@ -110,7 +110,8 @@ def corrigir(caso, linhas, anteriores, confirmacoes, curadas, desmentidas=frozen
     novo = {c: diferenca.get(c) for c in PARCELAS if c in publicado}
     if None in novo.values() or abs(novo["3.07"] + novo["3.08"] - novo["3.09"]) > FOLGA or abs(novo["3.09"] + novo["3.10"] - certo) > FOLGA:
         novo = dict.fromkeys(novo)
-    if "3.05" in diferenca and acumulado["3.05"]["canonical_id"] in curadas:  # o EBIT só segue a diferença quando o do acumulado já foi corrigido
+    # O EBIT só segue a diferença quando o do acumulado já foi corrigido ou quando o erro dele é o mesmo do lucro, já provado: aí o erro está acima dele.
+    if "3.05" in diferenca and (acumulado["3.05"]["canonical_id"] in curadas or abs(publicado["3.05"] - diferenca["3.05"] - publicado["3.11"] + certo) <= FOLGA):
         novo = {"3.05": diferenca["3.05"]} | novo
     partes = {c: diferenca.get(c) for c in SOCIOS if c in publicado}
     if partes and abs(sum(publicado[c] for c in partes) - certo) <= FOLGA and any(publicado[c] for c in partes):

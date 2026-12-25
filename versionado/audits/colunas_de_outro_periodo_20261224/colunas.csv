@@ -78,3 +78,21 @@ companhia,nome,documento,consolidado,inicio,fim,parcelas,lucro_provado,defeito,c
 025070,PLANO & PLANO DESENVOLVIMENTO IMOBILIÁRIO S.A.,98415,False,2019-07-01,2019-09-30,+98415:2019-01-01:2019-09-30,,os números de outra coluna do mesmo documento,,
 025070,PLANO & PLANO DESENVOLVIMENTO IMOBILIÁRIO S.A.,98415,False,2020-01-01,2020-09-30,+98415:2020-07-01:2020-09-30,,os números de outra coluna do mesmo documento,,
 025070,PLANO & PLANO DESENVOLVIMENTO IMOBILIÁRIO S.A.,98415,False,2020-07-01,2020-09-30,+98415:2019-07-01:2019-09-30,,os números de outra coluna do mesmo documento,,
+001520,BARDELLA S.A. INDUSTRIAS MECANICAS EM RECUPERAÇÃO JUDICIAL,91746,False,2019-07-01,2019-09-30,+91746:2019-01-01:2019-09-30 -89890:2019-01-01:2019-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,
+004693,CONSERVAS ODERICH S.A.,132274,True,2023-07-01,2023-09-30,+132274:2023-01-01:2023-09-30 -130131:2023-01-01:2023-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,
+004693,CONSERVAS ODERICH S.A.,143042,True,2023-07-01,2023-09-30,+143042:2023-01-01:2023-09-30 -141008:2023-01-01:2023-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,
+004693,CONSERVAS ODERICH S.A.,143042,True,2024-07-01,2024-09-30,+143042:2024-01-01:2024-09-30 -141008:2024-01-01:2024-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,
+004693,CONSERVAS ODERICH S.A.,153021,True,2024-07-01,2024-09-30,+153021:2024-01-01:2024-09-30 -150638:2024-01-01:2024-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,
+010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,12789,True,2011-07-01,2011-09-30,+12789:2011-01-01:2011-09-30 -11126:2011-01-01:2011-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,
+010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,22703,True,2011-07-01,2011-09-30,+22703:2011-01-01:2011-09-30 -20661:2011-01-01:2011-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,
+010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,28009,True,2011-07-01,2011-09-30,+28009:2011-01-01:2011-09-30 -28007:2011-01-01:2011-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,
+010880,SONDOTECNICA ENGENHARIA SOLOS S.A.,28030,True,2011-07-01,2011-09-30,+28030:2011-01-01:2011-09-30 -28029:2011-01-01:2011-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,
+015458,EMBPAR PARTICIPAÇÕES S/A,122064,True,2022-07-01,2022-09-30,+122064:2022-01-01:2022-09-30 -119923:2022-01-01:2022-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,
+015458,EMBPAR PARTICIPAÇÕES S/A,132696,True,2022-07-01,2022-09-30,+132696:2022-01-01:2022-09-30 -130495:2022-01-01:2022-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,
+015458,EMBPAR PARTICIPAÇÕES S/A,132696,True,2023-07-01,2023-09-30,,-7000,"os nove meses menos o segundo trimestre, e não menos o semestre",,os nove meses menos o semestre dos mesmos documentos dão
+015458,EMBPAR PARTICIPAÇÕES S/A,132696,False,2023-07-01,2023-09-30,,-7000,"os nove meses menos o segundo trimestre, e não menos o semestre",,os nove meses menos o semestre dos mesmos documentos dão
+015458,EMBPAR PARTICIPAÇÕES S/A,142932,True,2023-07-01,2023-09-30,,-7000,"os nove meses menos o segundo trimestre, e não menos o semestre",,os nove meses menos o semestre dos mesmos documentos dão
+015458,EMBPAR PARTICIPAÇÕES S/A,142932,False,2023-07-01,2023-09-30,,-7000,"os nove meses menos o segundo trimestre, e não menos o semestre",,os nove meses menos o semestre dos mesmos documentos dão
+017914,MASSA FALIDA DA MMX MINERACAO E METALICOS S.A.,79346,False,2018-07-01,2018-09-30,+79346:2018-01-01:2018-09-30 -77336:2018-01-01:2018-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,
+017914,MASSA FALIDA DA MMX MINERACAO E METALICOS S.A.,89665,False,2018-07-01,2018-09-30,+89665:2018-01-01:2018-09-30 -86662:2018-01-01:2018-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,
+019658,POMIFRUTAS S/A EM RECUPERACAO JUDICIAL,79490,True,2018-07-01,2018-09-30,+79490:2018-01-01:2018-09-30 -77809:2018-01-01:2018-06-30,,"os nove meses menos o segundo trimestre, e não menos o semestre",,

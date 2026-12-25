@@ -80,7 +80,7 @@ def test_a_individual_mais_os_nao_controladores_prova_na_entrega(gerador, curada
 def test_a_unica_prova_posterior_da_a_data(gerador):
     adiadas = {(r["match"]["document_id"], r["evidence_available_date"]) for r in gerador.regras()
                if r["evidence_available_date"] > next(x["filing_date"] for x in gerador.ler("linhas.csv") if x["document_id"] == r["match"]["document_id"])}
-    assert adiadas == {("130505", "2024-08-13"), ("121935", "2023-11-03")}
+    assert adiadas == {("130505", "2024-08-13"), ("121935", "2023-11-03"), ("20256", "2013-08-12")}
 
 
 def test_sem_segunda_prova_o_trimestre_fica_vazio(gerador):

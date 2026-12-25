@@ -6,19 +6,19 @@ Em `erros_de_conta_20261224` o lucro acumulado foi corrigido quando os outros qu
 
 ## A regra
 
-Igual para todas as companhias, nos documentos em que o lucro acumulado, ou o do trimestre anterior, foi corrigido:
+Igual para todas as companhias. Entram os documentos em que o lucro acumulado, ou o do trimestre anterior, foi corrigido, e, desde a segunda busca (25/12/2026), qualquer documento em que o trimestre difere 1% ou mais da diferença entre os acumulados:
 
 1. O lucro certo do trimestre é o acumulado certo do documento menos o acumulado até o trimestre anterior, do documento mais novo já entregue na data, com as correções dele. Se um documento posterior reapresentou o acumulado anterior, vale o reapresentado.
-2. Só vale com uma segunda prova: a soma dos sócios do próprio trimestre, o mesmo trimestre em outra demonstração da companhia (outro documento, ou a individual do consolidado) ou o erro do trimestre igual ao do acumulado. Se nenhuma delas já existia na entrega, vale também o lucro da individual no trimestre, que é a parte dos controladores, mais o que a parte dos não controladores andou entre os dois acumulados corrigidos, desde que os quadros do próprio documento não desmintam a individual dele nem a do anterior ([lista](../erros_de_conta_20261224/individual_desmentido_com_consolidado.csv)). Sem nenhuma, o publicado não é a diferença, e nada confirma a diferença: o trimestre fica vazio, com causa (`sem_prova` em `casos.csv`).
+2. Só vale com uma segunda prova: a soma dos sócios do próprio trimestre, o mesmo trimestre em outra demonstração da companhia (outro documento, ou a individual do consolidado) ou o erro do trimestre igual ao do acumulado. Se nenhuma delas já existia na entrega, vale também o lucro da individual no trimestre, que é a parte dos controladores, mais o que a parte dos não controladores andou entre os dois acumulados corrigidos, desde que os quadros do próprio documento não desmintam a individual dele nem a do anterior ([lista](../erros_de_conta_20261224/individual_desmentido_com_consolidado.csv)). Sem nenhuma, o publicado não é a diferença, e nada confirma a diferença: o trimestre fica vazio, com causa (`sem_prova` em `casos.csv`). Isso vale onde um dos acumulados foi corrigido. Onde nenhum foi, a divergência pode ser reapresentação do acumulado anterior, e o trimestre sem segunda prova fica como publicado (`lidos_e_mantidos.csv`).
 3. As contas 3.07 a 3.10 seguem a mesma diferença, se a conta fecha até o lucro. Se não fecha, ou se a do acumulado está vazia, ficam vazias, com causa.
-4. O resultado operacional (3.05) segue a diferença só onde o do acumulado já foi corrigido. Nos outros casos fica como publicado (decisão de 25/12/2026).
+4. O resultado operacional (3.05) segue a diferença onde o do acumulado já foi corrigido ou onde o erro dele é o mesmo do lucro, que já está provado. Nos outros casos fica como publicado (decisão de 25/12/2026).
 5. A divisão entre os sócios fica, se já soma o lucro certo. Se a parte dos controladores é o lucro da individual do trimestre, ela fica, e só a dos minoritários muda. Nos outros casos a divisão vem da diferença, e fica vazia se a diferença não fecha ou se a individual a desmente.
 
-A correção vale desde a entrega do próprio documento, quando a segunda prova já existia. Se a única é de documento posterior, vale desde a entrega dele, como manda a regra da data da prova (21/12/2026). São dois trimestres: Aliperti 2T23 (130505, desde 13/08/2024) e Cemepe 3T22 (121935, desde 03/11/2023). Até lá fica o publicado, e o motor compara os dois caminhos dos doze meses.
+A correção vale desde a entrega do próprio documento, quando a segunda prova já existia. Se a única é de documento posterior, vale desde a entrega dele, como manda a regra da data da prova (21/12/2026). São três trimestres: Aliperti 2T23 (130505, desde 13/08/2024), Cemepe 3T22 (121935, desde 03/11/2023) e Renova 2T12 (20256, desde 12/08/2013). Até lá fica o publicado, e o motor compara os dois caminhos dos doze meses.
 
 ## O que entra
 
-São 33 trimestres, em 33 documentos de 24 companhias, e 167 regras `ISOLATED_QUARTER_`. Em 31 o lucro é corrigido. Em dois ele fica vazio. Na Boa Safra, 3T22 (132165), o publicado é 101.421, a diferença dá 81.265 e o ITR do próprio período traz 87.721: nenhum quadro repete o publicado, e nada mais confirma os outros dois. Com ele, os doze meses reapresentados de 03/2023 dariam 188.872, contra 168.716 pela diferença. Na Nordon, 3T25 (162698), o publicado é −86, o acumulado certo (−10.201) menos o semestre reapresentado em 08/2026 (−8.050) dá −2.151, e nada mais confirma. Exemplos, em R$ mil:
+São 91 trimestres, em 89 documentos de 54 companhias, e 432 regras `ISOLATED_QUARTER_`. Em 89 o lucro é corrigido. Em dois ele fica vazio. Na Boa Safra, 3T22 (132165), o publicado é 101.421, a diferença dá 81.265 e o ITR do próprio período traz 87.721: nenhum quadro repete o publicado, e nada mais confirma os outros dois. Com ele, os doze meses reapresentados de 03/2023 dariam 188.872, contra 168.716 pela diferença. Na Nordon, 3T25 (162698), o publicado é −86, o acumulado certo (−10.201) menos o semestre reapresentado em 08/2026 (−8.050) dá −2.151, e nada mais confirma. Exemplos, em R$ mil:
 
 | Companhia, trimestre e documento | Publicado | Certo | O que confirma |
 | --- | ---: | ---: | --- |
@@ -28,9 +28,26 @@ São 33 trimestres, em 33 documentos de 24 companhias, e 167 regras `ISOLATED_QU
 | IGB, 3T21 (113393 e 123568) | −16.162 | −17.488 | a individual |
 | Cobrasma, 3T22 (121881) | −525.773 | −534.637 | a individual (−520.000) mais os não controladores (−58.149 em nove meses, −43.512 no semestre), e depois o comparativo do 132613 |
 | Aliperti, 3T23 (132669) | −4.465 | −2.586 | a individual do próprio documento |
+| Monteiro Aranha, 2T23 (130433 e 141196) | 1.032.177 | 541.839 | soma dos sócios e a individual |
+| JHSF, 3T21 (109423 e 121836) | 186.088 | 213.756 | soma dos sócios |
+| Alupar, 2T22 (129910) | 331.475 | 367.931 | soma dos sócios e o ITR 06/2022 |
 | Melhoramentos, 3T24 (153375) | 6.685 | −8.090 | soma dos sócios e o ITR 09/2024 |
 
 `casos.csv` diz o trimestre e o documento do acumulado anterior; `linhas.csv` traz as linhas das tabelas que o motor lê; `anteriores.csv`, o acumulado anterior nos dados abertos, já com a regra curada dele, quando há; `confirmacoes.csv`, o mesmo trimestre em outra demonstração.
+
+## A segunda busca (25/12/2026)
+
+A primeira só olhava documentos com o acumulado corrigido. O motor mostrou um caso fora dela, a Embpar (015458), e a busca passou a todos os ITR: os dos dados abertos (12/2010 a 09/2026) e as versões substituídas das tabelas da v17, se foram o documento mais novo em algum fim de trimestre. Ela compara o segundo e o terceiro trimestre consolidados com o acumulado do documento menos o acumulado anterior mais novo já entregue. O que difere 1% ou mais:
+
+| Leitura | Trimestres |
+| --- | ---: |
+| A coluna inteira é os nove meses menos o segundo trimestre, e não menos o semestre: vai para [colunas de outro período](../colunas_de_outro_periodo_20261224/LEIA_ME.md) | 13 |
+| O lucro tem a segunda prova: entra aqui | 58 |
+| A individual repete o publicado: o acumulado anterior é que mudou, ou a individual não ajuda | 224 |
+| Trimestre todo em branco: é da correção da divisão do lucro | 61 |
+| Nada mais confirma nenhum dos dois | 64 |
+
+Os três últimos grupos ficam como publicados e estão em `lidos_e_mantidos.csv`. Os trimestres que já tinham regra não entram na conta.
 
 ## O que fica de fora
 
