@@ -53,3 +53,13 @@ def test_a_soma_do_caixa_da_cesp_nao_muda_e_vale_desde_a_entrega(gerador):
 def test_a_prova_que_so_existe_num_documento_posterior_da_a_data(gerador):
     datas = {(r["match"]["document_id"], r["evidence_available_date"]) for r in gerador.regras() if r["match"]["document_id"] in ("48489", "147771", "121881")}
     assert datas == {("48489", "2015-08-14"), ("147771", "2025-08-15"), ("121881", "2023-11-14")}
+
+
+def test_o_publicado_que_fecha_com_os_acumulados_nao_tem_o_sinal_corrigido(catalogo):
+    """019615, 2T10: as partes publicadas são o semestre menos o primeiro trimestre, e a individual não serve de prova nessa companhia."""
+    assert not [r for r in catalogo if r["match"].get("document_id") == "16155" and r["match"].get("start_date") == "2010-04-01" and r["match"].get("account_code") in ("3.11.01", "3.11.02")]
+
+
+def test_a_receita_bruta_menos_a_liquida_nao_vira_receita(catalogo):
+    """009989, 2T13: o semestre está em receita bruta e o primeiro trimestre, em líquida. A diferença não é receita, e o trimestre fica como publicado."""
+    assert not [r for r in catalogo if r["match"].get("company_id") == "BR_CVM_009989" and r["match"].get("start_date") == "2013-04-01" and r["match"].get("account_code") in ("3.01", "3.02")]
