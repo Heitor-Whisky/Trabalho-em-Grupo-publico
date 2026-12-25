@@ -106,3 +106,35 @@ def test_a_safra_e_tratada_como_no_preparo_sem_o_documento_retirado(tmp_path, mo
     (tmp_path / "cheia/a").write_text("x")
     with pytest.raises(SystemExit, match="pasta nova"):
         rc.run(ROOT, [], tmp_path / "cheia")
+
+
+def test_a_pasta_ja_tratada_so_vale_com_o_recibo_da_leitura_inteira(tmp_path):
+    _frame(OWN).write_parquet(tmp_path / "safra_x_dfp_2011_0.parquet")
+    with pytest.raises(SystemExit, match="sem leitura_inteira.json"):
+        rc.ready_rows(tmp_path)
+    receipt = tmp_path / rc.READ
+    receipt.write_text(json.dumps({"arquivos": {"safra_x_dfp_2011_0.parquet": len(OWN)}}))
+    assert [p.name for p in rc.ready_rows(tmp_path)] == ["safra_x_dfp_2011_0.parquet"]
+    receipt.write_text(json.dumps({"arquivos": {"safra_x_dfp_2011_0.parquet": len(OWN), "safra_x_dfp_2011_1.parquet": 3}}))
+    with pytest.raises(SystemExit, match="não são os do recibo"):
+        rc.ready_rows(tmp_path)
+
+
+def test_a_saida_grava_o_recibo_e_a_seguinte_o_aproveita(tmp_path, monkeypatch):
+    from marketdata.live import update
+
+    old = tmp_path / "v17.parquet"
+    _frame(OWN).write_parquet(old)
+    monkeypatch.setattr(update, "released_paths", lambda root: [old])
+    monkeypatch.setattr(update, "RELEASED_FILES", 1)
+    monkeypatch.setattr(rc, "generate", lambda root, released, fresh, out, buckets, separate: [p.name for p in fresh])
+
+    def rows(root, folder, target, statements):
+        target.mkdir(parents=True)
+        _frame(_zeros()).write_parquet(target / "s_dfp_2011_0.parquet")
+        return [target / "s_dfp_2011_0.parquet"]
+
+    monkeypatch.setattr(rc, "vintage_rows", rows)
+    (tmp_path / "s").mkdir()
+    (tmp_path / "s/manifest.json").write_text("{}")
+    assert rc.run(ROOT, [tmp_path / "s"], tmp_path / "um") == rc.run(ROOT, [tmp_path / "um/safra"], tmp_path / "dois") == ["s_dfp_2011_0.parquet"]
