@@ -14,13 +14,13 @@ Igual para todas as companhias. Entram os documentos em que o lucro acumulado, o
 4. O resultado operacional (3.05) segue a diferença onde o do acumulado já foi corrigido, onde o erro dele é o mesmo do lucro, que já está provado, ou onde a outra demonstração traz o mesmo número. Nos outros casos fica como publicado (decisão de 25/12/2026).
 5. A divisão entre os sócios fica, se já soma o lucro certo. Se a parte dos controladores é o lucro da individual do trimestre, ela fica, e só a dos minoritários muda. Se a individual repete o erro e o trimestre é provado por outro documento, a divisão é a desse documento. Nos outros casos a divisão vem da diferença, e fica vazia se a diferença não fecha ou se a individual a desmente.
 
-A correção vale desde a entrega do próprio documento, quando a segunda prova já existia. Se a única é de documento posterior, vale desde a entrega dele, como manda a regra da data da prova (21/12/2026). É assim na Aliperti 2T23 (130505, desde 13/08/2024), na Cemepe 3T22 (121935, desde 03/11/2023), na Renova 2T12 (20256, desde 12/08/2013), na Sondotécnica 2T17 (68105, desde 14/11/2017) e em cinco dos oito trimestres abaixo, que só um ITR do ano seguinte prova. Até lá fica o publicado, e o motor compara os dois caminhos dos doze meses.
+A correção vale desde a entrega do próprio documento, quando a segunda prova já existia. Se a única é de documento posterior, vale desde a entrega dele, como manda a regra da data da prova (21/12/2026). É assim na Aliperti 2T23 (130505, desde 13/08/2024), na Cemepe 3T22 (121935, desde 03/11/2023), na Renova 2T12 (20256, desde 12/08/2013), na Sondotécnica 2T17 (68105, desde 14/11/2017) e em cinco dos oito trimestres abaixo, que só um ITR do ano seguinte prova. Até lá fica o publicado, e o motor compara os dois caminhos dos doze meses. A conta tirada de um acumulado que outra regra corrige também não vale antes da prova dessa regra: o resultado operacional da BR Malls no 3T23 (132432) vale desde 14/11/2024, e o da Cobrasma no 3T22 (121881), desde 14/11/2023.
 
 6. Se a parte dos não controladores de um dos acumulados não tem confirmação, a diferença não prova o lucro, e a individual do próprio documento desmente o publicado: os controladores recebem o lucro da individual, e o total, as contas 3.07 a 3.10 e a parte dos não controladores ficam vazios, com causa (`só os controladores` em `casos.csv`).
 
 ## O que entra
 
-São 102 trimestres, em 99 documentos de 61 companhias, e 497 regras `ISOLATED_QUARTER_`. Em 95 o lucro é corrigido. Em sete ele fica vazio. Em cinco só a parte dos controladores tem prova: Springer 2T15 (50045 e 59335), Aliperti 2T16 (58645 e 67937) e Sultepa 3T10 (12671). Na Boa Safra, 3T22 (132165), o publicado é 101.421, a diferença dá 81.265 e o ITR do próprio período traz 87.721: nenhum quadro repete o publicado, e nada mais confirma os outros dois. Com ele, os doze meses reapresentados de 03/2023 dariam 188.872, contra 168.716 pela diferença. Na Nordon, 3T25 (162698), o publicado é −86, o acumulado certo (−10.201) menos o semestre reapresentado em 08/2026 (−8.050) dá −2.151, e nada mais confirma. Exemplos, em R$ mil:
+São 100 trimestres, em 97 documentos de 60 companhias, e 486 regras `ISOLATED_QUARTER_`. O 3T13 da Lix (33098 e 42685) saiu daqui em 25/12/2026: a leitura dos [minoritários no resultado operacional](../minoritarios_no_operacional_20261225/LEIA_ME.md) corrigiu os acumulados dele e também o trimestre. Em 93 o lucro é corrigido. Em sete ele fica vazio. Em cinco só a parte dos controladores tem prova: Springer 2T15 (50045 e 59335), Aliperti 2T16 (58645 e 67937) e Sultepa 3T10 (12671). Na Boa Safra, 3T22 (132165), o publicado é 101.421, a diferença dá 81.265 e o ITR do próprio período traz 87.721: nenhum quadro repete o publicado, e nada mais confirma os outros dois. Com ele, os doze meses reapresentados de 03/2023 dariam 188.872, contra 168.716 pela diferença. Na Nordon, 3T25 (162698), o publicado é −86, o acumulado certo (−10.201) menos o semestre reapresentado em 08/2026 (−8.050) dá −2.151, e nada mais confirma. Exemplos, em R$ mil:
 
 | Companhia, trimestre e documento | Publicado | Certo | O que confirma |
 | --- | ---: | ---: | --- |
@@ -48,9 +48,9 @@ A primeira só olhava documentos com o acumulado corrigido. O motor mostrou um c
 | O lucro tem a segunda prova: entra aqui | 54 |
 | Só a parte dos controladores tem prova: entra aqui | 5 |
 | A individual repete o erro, mas outro documento prova o trimestre: entra aqui | 10 |
-| A individual repete o publicado: o acumulado anterior é que mudou, ou a individual não ajuda | 214 |
+| A individual repete o publicado: o acumulado anterior é que mudou, ou a individual não ajuda | 212 |
 | Trimestre todo em branco: é da correção da divisão do lucro | 61 |
-| Nada mais confirma nenhum dos dois | 63 |
+| Nada mais confirma nenhum dos dois | 57 |
 
 Os três últimos grupos ficam como publicados e estão em `lidos_e_mantidos.csv`. Os trimestres que já tinham regra não entram na conta.
 
@@ -77,7 +77,7 @@ Na Sondotécnica (010880) o 3T17 publicado (−3.099) e o 2T17 (2.769) erram os 
 
 ## O que fica de fora
 
-- **Nexpe (021180), 3T24 (142761):** publica −7.550, e o documento do ano seguinte (153212), com a mesma janela, vai a −7.741. No 142761 a parte dos não controladores dos nove meses está em branco (a mutação dá 43), e a prova pela individual não fecha. Fica como publicado.
+- **Nexpe (021180), 3T24 (142761):** publica −7.550, e o documento do ano seguinte (153212), com a mesma janela, vai a −7.741. No 142761 a parte dos não controladores dos nove meses está em branco (a mutação dá 43), e a prova pela individual não fecha por aqui. A leitura de [janelas fora do catálogo](../janelas_fora_do_catalogo_20261225/LEIA_ME.md) usou a mutação e o semestre já corrigido: −7.741, com −7 dos minoritários. As outras cinco linhas da Nexpe, de 2023, e as duas da CELGPAR (021393), 3T16, estão em [colunas de outro período](../colunas_de_outro_periodo_20261224/LEIA_ME.md).
 
 - **BHG (020907), 3T12 (22454):** o acumulado e o trimestre estão corrigidos pela regra dos minoritários (−9.286 e −1.052 mil). O semestre (20521) e o primeiro trimestre (17264) publicam como total o lucro da individual (−7.524 e −2.549). O semestre fica vazio, pela regra do [lucro total que é o da individual](../total_da_individual_20261225/LEIA_ME.md).
 - **Trimestre todo em branco (Cobrasma 2T15 e 3T15, Tecblu 3T16):** é da correção da divisão do lucro, que trata o trimestre zerado.

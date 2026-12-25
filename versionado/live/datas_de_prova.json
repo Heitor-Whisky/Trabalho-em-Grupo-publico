@@ -101,6 +101,150 @@
   },
   {
    "company_id": "BR_CVM_003549",
+   "document_id": "126470",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-126470-",
+   "de": "2023-05-12",
+   "para": "2023-05-12",
+   "valores": {
+    "1219422f3d7cff096b5bc2b4b4a6943e77f534e0be24575bce79be812d7d1894": "-21000"
+   },
+   "reason": "owners_profit_confirmed_by_individual_statement",
+   "source_location": "DRE consolidada, lucro dos controladores (3.11.01): 2022-01-01 a 2022-03-31, R$ -21 mil. O documento traz zero nas duas partes do lucro, e o lucro da demonstração individual, que é a parte dos controladores, é igual ao total. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava o zero por mil. Prova em versionado/audits/janelas_fora_do_catalogo_20261225"
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "document_id": "130461",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-130461-",
+   "de": "2023-08-15",
+   "para": "2023-08-15",
+   "valores": {
+    "ca0a3df60901293e4d19491ab1bbd0018b553e04ab4445fde4054f391c537909": "-34000"
+   },
+   "reason": "owners_profit_confirmed_by_individual_statement",
+   "source_location": "DRE consolidada, lucro dos controladores (3.11.01): 2022-01-01 a 2022-06-30, R$ -34 mil. O documento traz zero nas duas partes do lucro, e o lucro da demonstração individual, que é a parte dos controladores, é igual ao total. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava o zero por mil. Prova em versionado/audits/janelas_fora_do_catalogo_20261225"
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "document_id": "137390",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-137390-",
+   "de": "2024-05-15",
+   "para": "2024-05-15",
+   "valores": {
+    "337fb1e55f57d8287cf0fe59cd6053729d531380bec7386458236a2e665a57c7": "-17000"
+   },
+   "reason": "owners_profit_confirmed_by_individual_statement",
+   "source_location": "DRE consolidada, lucro dos controladores (3.11.01): 2023-01-01 a 2023-03-31, R$ -17 mil. O documento traz zero nas duas partes do lucro, e o lucro da demonstração individual, que é a parte dos controladores, é igual ao total. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava o zero por mil. Prova em versionado/audits/janelas_fora_do_catalogo_20261225"
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "document_id": "141233",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-141233-",
+   "de": "2024-08-15",
+   "para": "2024-08-15",
+   "valores": {
+    "9fd053c6a1f0f2dd3e28980c8c5749222cf14a0c1928851c56092c126f2d2d1a": "-40000"
+   },
+   "reason": "owners_profit_confirmed_by_individual_statement",
+   "source_location": "DRE consolidada, lucro dos controladores (3.11.01): 2023-01-01 a 2023-06-30, R$ -40 mil. O documento traz zero nas duas partes do lucro, e o lucro da demonstração individual, que é a parte dos controladores, é igual ao total. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava o zero por mil. Prova em versionado/audits/janelas_fora_do_catalogo_20261225"
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "document_id": "147569",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-147569-",
+   "de": "2025-05-14",
+   "para": "2025-05-14",
+   "valores": {
+    "061d02df539265a7686704588140fc61122decd3feb727d09839da3e6079f686": "30078000"
+   },
+   "reason": "owners_profit_confirmed_by_individual_statement",
+   "source_location": "DRE consolidada, lucro dos controladores (3.11.01): 2024-01-01 a 2024-03-31, R$ 30078 mil. O documento traz zero nas duas partes do lucro, e o lucro da demonstração individual, que é a parte dos controladores, é igual ao total. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava o zero por mil. Prova em versionado/audits/janelas_fora_do_catalogo_20261225"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "document_id": "147895",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-147895-",
+   "de": "2025-05-15",
+   "para": "2025-05-15",
+   "valores": {
+    "3f6f5d98cc10f948479d0175487974e0655cdfb4a628de9872f5782c6107a872": "249735000"
+   },
+   "reason": "owners_profit_confirmed_by_individual_statement",
+   "source_location": "DRE consolidada, lucro dos controladores (3.11.01): 2024-01-01 a 2024-03-31, R$ 249735 mil. O documento traz zero nas duas partes do lucro, e o lucro da demonstração individual, que é a parte dos controladores, é igual ao total. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava o zero por mil. Prova em versionado/audits/janelas_fora_do_catalogo_20261225"
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "document_id": "150900",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-150900-",
+   "de": "2025-08-12",
+   "para": "2025-08-12",
+   "valores": {
+    "f167fb3f9c4edcf3dfd785b9096ce4786a6389cf16903f7ae932cf0cd188da67": "29915000"
+   },
+   "reason": "owners_profit_confirmed_by_individual_statement",
+   "source_location": "DRE consolidada, lucro dos controladores (3.11.01): 2024-01-01 a 2024-06-30, R$ 29915 mil. O documento traz zero nas duas partes do lucro, e o lucro da demonstração individual, que é a parte dos controladores, é igual ao total. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava o zero por mil. Prova em versionado/audits/janelas_fora_do_catalogo_20261225"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "document_id": "153388",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-153388-",
+   "de": "2025-11-14",
+   "para": "2025-11-14",
+   "valores": {
+    "7af4ccd672cbb571a0034056bc37419368a3553637d5219abcbac95809cc27db": "303439000",
+    "203119d7dbf0959e85bb12b7ddb6961db2eaff0164045856f9654b856771de5b": "99840000"
+   },
+   "reason": "owners_profit_confirmed_by_individual_statement",
+   "source_location": "DRE consolidada, lucro dos controladores (3.11.01): 2024-01-01 a 2024-09-30, R$ 303439 mil; 2024-07-01 a 2024-09-30, R$ 99840 mil. O documento traz zero nas duas partes do lucro, e o lucro da demonstração individual, que é a parte dos controladores, é igual ao total. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava o zero por mil. Prova em versionado/audits/janelas_fora_do_catalogo_20261225"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "document_id": "157228",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-157228-",
+   "de": "2026-05-12",
+   "para": "2026-05-12",
+   "valores": {
+    "c46f62f28659782ce106bc91dbfcff2ddeb0b48bd276897def5a9fad61363003": "-69043000"
+   },
+   "reason": "owners_profit_confirmed_by_individual_statement",
+   "source_location": "DRE consolidada, lucro dos controladores (3.11.01): 2025-01-01 a 2025-03-31, R$ -69043 mil. O documento traz zero nas duas partes do lucro, e o lucro da demonstração individual, que é a parte dos controladores, é igual ao total. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava o zero por mil. Prova em versionado/audits/janelas_fora_do_catalogo_20261225"
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "document_id": "157546",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-157546-",
+   "de": "2026-05-15",
+   "para": "2026-05-15",
+   "valores": {
+    "d1537707b254f2c9d7931ff445fd852cf5ebac612677840c0ebbce5b297a62be": "-53000"
+   },
+   "reason": "owners_profit_confirmed_by_individual_statement",
+   "source_location": "DRE consolidada, lucro dos controladores (3.11.01): 2025-01-01 a 2025-03-31, R$ -53 mil. O documento traz zero nas duas partes do lucro, e o lucro da demonstração individual, que é a parte dos controladores, é igual ao total. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava o zero por mil. Prova em versionado/audits/janelas_fora_do_catalogo_20261225"
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "document_id": "160578",
+   "filing_version": 1,
+   "prefixo": "V12-SCALE-160578-",
+   "de": "2026-08-13",
+   "para": "2026-08-13",
+   "valores": {
+    "65da0183741fcee245db47da63da29eb996a38a70b6a43a977f3287163986bb7": "-170000"
+   },
+   "reason": "owners_profit_confirmed_by_individual_statement",
+   "source_location": "DRE consolidada, lucro dos controladores (3.11.01): 2025-01-01 a 2025-06-30, R$ -170 mil. O documento traz zero nas duas partes do lucro, e o lucro da demonstração individual, que é a parte dos controladores, é igual ao total. A escala declarada (UNIDADE) está errada, e os números são milhares: a regra de escala do catálogo só multiplicava o zero por mil. Prova em versionado/audits/janelas_fora_do_catalogo_20261225"
+  },
+  {
+   "company_id": "BR_CVM_003549",
    "document_id": "98645",
    "filing_version": 1,
    "prefixo": "V12-SCALE-98645-",
