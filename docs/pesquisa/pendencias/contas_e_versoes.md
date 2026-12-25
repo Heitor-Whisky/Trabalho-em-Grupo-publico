@@ -60,6 +60,7 @@ A base principal não tem coluna de capex; o efeito é no painel. Código em `ma
 
 A regra e os casos estão em [erros_de_conta_20261224](../../../versionado/audits/erros_de_conta_20261224/LEIA_ME.md). Faltam:
 
+- **A individual de quem também publica o consolidado:** 96 janelas em 87 documentos em que o valor adicionado e a mutação desmentem o lucro ([lista](../../../versionado/audits/erros_de_conta_20261224/individual_desmentido_com_consolidado.csv)). Não foram lidas caso a caso. Não alimentam a base, e o documento inteiro fica fora das provas da divisão entre os sócios. Ler e decidir na próxima versão.
 - **PRIO Forte (027740), 03/2024:** dois quadros do ITR 142299 trazem o lucro de 263.751, e o ITR 03/2025 publica 274.144. Ler no RAD antes de corrigir.
 - **Direcional (021350), ITR 06/2012 (20112):** o segundo trimestre isolado de 2012 traz lucro de 134.279, maior que o do semestre (97.618); a individual traz 48.351. O de 2011 tem o mesmo problema.
 - **Schlosser (003549), ITR 09/2020 (98645):** o trimestre comparativo traz os nove meses (receita de 547 e lucro de −4.002 mil; o certo, no 89570, é 83 e −1.857). A regra de escala do catálogo já ocupa cada linha.

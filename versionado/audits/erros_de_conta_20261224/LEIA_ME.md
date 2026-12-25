@@ -95,6 +95,7 @@ Outros limites:
 - **Coluna inteira de outro período.** Em oito janelas (Afluente 09/2014, CEG 09/2024, Auren 03/2021, Tecblu 09/2016, Smiles 06/2020, Vivara 06/2025 e Correa Ribeiro 09/2015, em dois documentos), a coluna errada alcança também a receita e o EBIT. Elas são corrigidas inteiras em [colunas de outro período](../colunas_de_outro_periodo_20261224/LEIA_ME.md).
 - **O trimestre isolado** não tem fluxo de caixa nem valor adicionado, e quase nunca dois quadros que provem o lucro. A busca só olhou o acumulado.
 - **Kepler Weber, comparativo de 9M25 no ITR 09/2026 (162281).** O sinal trocado o recusou por R$ 214 mil de diferença no fluxo de caixa. Aqui ele entra, porque a mutação do patrimônio e o valor adicionado trazem o mesmo lucro do documento original (91.518).
+- **A individual de quem também publica o consolidado** não é corrigida, porque a base usa o consolidado. Em 96 janelas, de 87 documentos e 62 companhias, o valor adicionado e a mutação da individual concordam entre si e diferem 1% ou mais da demonstração do resultado (`individual_desmentido_com_consolidado.csv`). Elas não foram lidas caso a caso: são suspeitas, não erro provado. A individual desses documentos não serve de prova da divisão entre os sócios, no documento inteiro e não só na janela da lista, porque o trimestre do mesmo ITR costuma ter o mesmo erro. Na Valid 121442, a individual traz 77.132 nos nove meses, e os outros dois quadros, −307.
 - **Erro repetido em todos os quadros** não aparece nesta busca.
 
 ## Os arquivos
