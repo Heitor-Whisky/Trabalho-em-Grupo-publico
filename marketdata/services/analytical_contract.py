@@ -282,10 +282,12 @@ def _recipes_for_key(key, group, changed, contract, complete_series, original_te
                 calculated = group.get(name.replace('_estimated', ''))
                 same = calculated is not None and calculated['value'] is not None and calculated['value'] == float(value)
                 source = ((_last_resort_record(calculated) or {}).get('source') or LAST_RESORT_CALCULATED) if same else LAST_RESORT_ESTIMATED
+            elif operation == 'alias':
+                source = (_last_resort_record(components[0]) or {}).get('source') or LAST_RESORT_CALCULATED
             elif source in (None, LAST_RESORT_DISCLOSED):
                 source = LAST_RESORT_CALCULATED
             lineage = json.loads(result['calculation_json'])
-            lineage[LAST_RESORT] = {**last_resort, 'source': source, 'engine_source': last_resort.get('source')}
+            lineage[LAST_RESORT] = {**last_resort, 'source': source, 'engine_source': last_resort.get('engine_source', last_resort.get('source'))}
             result['calculation_json'] = json.dumps(lineage, ensure_ascii=False)
         for field in ['hypotheses_json', 'pending_checks', 'calculation_warnings', 'conflict_search_scope', 'notes_review_scope']:
             if field.endswith('_json'):
@@ -602,7 +604,8 @@ def validate_contract(frame, contract):
     """Fail closed on changed values, stale aliases or contradictory components.
 
     An EBITDA of last resort (``ebitda_last_resort.source`` = divulgado) is not a sum of components: the engine left the D&A empty because it
-    could not choose it. Its identity accepts that empty component, and only that: with every component filled the sum is still required. The
+    could not choose it. Its identity accepts an empty component
+    (the EBIT too, where there was none to compare), and only that: with every component filled the sum is still required. The
     estimated column takes the disclosed value ahead of its own D&A estimate, which stays filled, so there the cell must equal the calculated
     column's, itself disclosed."""
     if DISCLOSED not in frame.columns:
