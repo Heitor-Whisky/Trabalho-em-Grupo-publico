@@ -75,3 +75,24 @@ def test_a_individual_decide(gerador, individual, esperado):
 def test_sem_o_erro_nada_muda(gerador, troca, motivo):
     contas = {("True", "3.11"): 100, ("True", "3.11.01"): 100, ("True", "3.11.02"): 0, ("True", "7.08.04"): 100, ("True", "7.08.04.03"): 80, ("True", "7.08.04.04"): 20, ("False", "3.11"): 80} | troca
     assert gerador.ler_janela({k: {"analytic_value": str(v * 1_000_000)} for k, v in contas.items()}) == (None, motivo)
+
+
+@pytest.mark.parametrize("individual,anterior,esperado", [
+    (3879, 19524, (True, 2848)),  # Moura Dubeux 3T16: 23.403 - 19.524 = 3.879
+    (3879, 15000, (False, 2848)),  # a diferença não confirma: fica vazio
+    (3879, None, (False, 2848)),
+    (6727, 19524, None),  # a individual é igual ao total: nada muda
+])
+def test_o_trimestre_isolado_segue_a_individual_quando_a_diferenca_a_confirma(gerador, individual, anterior, esperado):
+    quadros = {k: {"analytic_value": str(v * 1000)} for k, v in {("True", "3.11"): 6727, ("True", "3.11.01"): 6727, ("True", "3.11.02"): 0, ("False", "3.11"): individual}.items()}
+    lida, _ = gerador.ler_trimestre(quadros, {"dono": Decimal(23403000)}, None if anterior is None else Decimal(anterior * 1000))
+    assert (lida and (lida["provada"], int(lida["parcela"] / 1000))) == esperado
+
+
+def test_o_acumulado_anterior_vem_do_ultimo_documento_ja_entregue(gerador):
+    def linha(documento, entregue, conta, valor):
+        return {"company_id": "A", "document_id": documento, "filing_version": "1", "filing_date": entregue, "start_date": "2016-01-01", "end_date": "2016-06-30", "account_code": conta, "analytic_value": valor}
+    linhas = [linha("1", "2016-08-10", "7.08.04", "100"), linha("1", "2016-08-10", "7.08.04.04", "20"), linha("2", "2016-10-01", "7.08.04", "100"), linha("2", "2016-10-01", "7.08.04.04", "30"),
+              linha("3", "2017-08-10", "7.08.04", "100")]
+    assert gerador.dono_anterior(linhas, "A", "2016-01-01", gerador.vespera("2016-07-01"), "2016-11-14") == (70, "2")
+    assert gerador.dono_anterior(linhas, "A", "2016-01-01", "2016-06-30", "2016-01-01") == (None, None)

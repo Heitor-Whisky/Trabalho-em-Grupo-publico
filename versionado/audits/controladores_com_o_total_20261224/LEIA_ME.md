@@ -15,9 +15,11 @@ A maior parte dos casos já tem prova na mutação do patrimônio e é tratada p
 
 A regra vale desde a entrega do próprio documento.
 
+**O trimestre isolado** não tem valor adicionado, porque ele só existe no acumulado do ano. Quando o acumulado do documento tem o erro e o trimestre também repete o total, o lucro individual do trimestre decide, e a prova é a diferença: a parte dos controladores no valor adicionado do acumulado, menos a do acumulado anterior, no último documento já entregue. Se ela dá o lucro individual, o trimestre recebe esse número. Se não dá, fica vazio. Se a individual é igual ao total, nada muda. É o critério que a divisão pela mutação do patrimônio já usa.
+
 ## O que muda
 
-São 31 janelas em 25 documentos de dez companhias, com 62 regras `OWNERS_REPEAT_TOTAL_`: 23 corrigidas e oito vazias. Valores em milhares de reais.
+São 31 janelas do acumulado em 25 documentos de dez companhias, 23 corrigidas e oito vazias, e seis trimestres isolados, todos corrigidos. Ao todo, 74 regras `OWNERS_REPEAT_TOTAL_`. Valores em milhares de reais.
 
 | Companhia | Janelas corrigidas | Exemplo: total, controladores, minoritários |
 | --- | ---: | --- |
@@ -39,15 +41,28 @@ Uma janela da Cobrasma e as de outras quatro companhias ficam vazias, porque a i
 | Anhanguera, 03/2010 (7995) | 44.977 | 44.042 | 45.912 |
 | Baumer, 2018 (81732) | 2.753 | 4.384 | 5.666 |
 
-## O que fica de fora
+Em duas das oito, um documento posterior traz a mesma divisão do valor adicionado: a DFP 2019 da Baumer (4.384 e −1.631) e o ITR 03/2017 da Prumo (7.970 e 14.856). Elas ficam vazias mesmo assim. A correção só valeria desde a entrega desses documentos, e até lá a linha voltaria a mostrar o número errado.
 
-O valor adicionado só existe no acumulado do ano. O trimestre isolado do mesmo ITR pode ter o mesmo erro, mas nada no documento o prova.
+Os trimestres isolados:
+
+| Documento | Trimestre | Total | Controladores | Minoritários |
+| --- | --- | ---: | ---: | ---: |
+| Amil (10646 e 12519) | 2T10 | 24.908 | 24.674 | 234 |
+| Technos (30540) | 2T13 | 3.231 | 3.051 | 180 |
+| Technos (32448) | 3T13 | 7.049 | 6.997 | 52 |
+| Anima (49477) | 2T14 | 27.830 | 29.818 | −1.988 |
+| Moura Dubeux (89976) | 3T16 | 6.727 | 3.879 | 2.848 |
+
+## O que fica como está
+
+- **Profarma, 2T14:** a individual do trimestre é igual ao total (2.141).
+- **Cobrasma:** as tabelas da v17 não trazem o trimestre isolado consolidado desses documentos. No 59161 ele vem zerado, também na individual.
 
 ## Conferir
 
 ```
 python versionado/audits/controladores_com_o_total_20261224/gerar_regras.py
-python versionado/audits/controladores_com_o_total_20261224/gerar_regras.py --buscar "PASTA/accounting_released/*.parquet" --saida achadas.csv
+python versionado/audits/controladores_com_o_total_20261224/gerar_regras.py --buscar "PASTA/accounting_released/*.parquet" --saida achadas
 ```
 
-O primeiro confere que `versionado/live/regras_curadas.json` tem as regras que saem de `linhas.csv`; com `--gravar`, escreve. O segundo procura o caso em todas as versões de todos os documentos e deixa de fora a linha que já tem outra regra. `tests/test_controladores_com_o_total.py` passa as linhas pelos controles do motor.
+O primeiro confere que `versionado/live/regras_curadas.json` tem as regras que saem de `linhas.csv` e de `acumulados_anteriores.csv`; com `--gravar`, escreve. O segundo procura o caso em todas as versões de todos os documentos e deixa de fora a linha que já tem outra regra. `tests/test_controladores_com_o_total.py` passa as linhas pelos controles do motor.
