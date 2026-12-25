@@ -14,7 +14,7 @@ Pesquisador, cartão de 25/12/2026, 22:29 UTC: **"Preencher quando os dois batem
 
 A célula leva a marca `dre_single_route_kept_by_agreement`.
 
-4. **Divisão do lucro misturada (revisão do PR 247).** O acordo compara o lucro total, e o total pode estar certo enquanto a divisão entre os sócios não está. O lucro dos controladores não volta quando o cálculo junta duas janelas de tipos diferentes: uma em que a divisão foi corrigida e outra em que a parte publicada dos controladores é o lucro inteiro, mas a individual do mesmo documento traz outro número. A lista das janelas sai de `gerar_divisao.py` para `divisao.csv` (1.746 janelas de 59 companhias que têm os dois tipos), e a chave `owner_split` a leva ao motor. Quando o catálogo mudar, a lista se refaz com `--ler` e `--gravar`.
+4. **Divisão do lucro misturada (revisão do PR 247).** O acordo compara o lucro total, e o total pode estar certo enquanto a divisão entre os sócios não está. O lucro dos controladores não volta quando o cálculo junta duas janelas de tipos diferentes: uma em que a divisão foi corrigida e outra em que a parte publicada dos controladores é o lucro inteiro, mas a individual do mesmo documento traz outro número. A lista das janelas sai de `gerar_divisao.py` para `divisao.csv` (1.741 janelas de 58 companhias que têm os dois tipos, com o catálogo de 24.777 regras), e a chave `owner_split` a leva ao motor. Quando o catálogo mudar, a lista se refaz com `--ler` e `--gravar`.
 
 O critério tira cinco das 312 células que o acordo devolvia (R$ mil): Renova (021636) em 09/2013 na data, −25.081, e em 03/2013 na reapresentada, −12.282; Technos (022519) em 06 e 09/2013 na data; Riosulense (013439) em 03/2026 na reapresentada.
 
