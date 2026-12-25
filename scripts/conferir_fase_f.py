@@ -356,11 +356,14 @@ def cadastro(no_pc: bool) -> dict:
         return _item(FORA, titulo, causa="a geração ativa só existe no PC: rode com --pc")
     from marketdata.live import ingest
 
+    import polars as pl
+
+    selecao = set(pl.read_parquet(ROOT / ingest.SELECTION)["company_id"].to_list())
     try:
-        resolvidas = sum(bool(c.get("internal_company_id")) for c in ingest.load_reference(ROOT, set())["Empresas"])
+        achadas = {c.get("internal_company_id") for c in ingest.load_reference(ROOT, selecao)["Empresas"] if c.get("selected")}
     except (ValueError, OSError) as erro:
         return _item(PENDENTE, titulo, causa=str(erro))
-    return _item(OK if resolvidas else PENDENTE, titulo, companhias_resolvidas=resolvidas)
+    return _item(OK if selecao <= achadas else PENDENTE, titulo, companhias_da_selecao=len(selecao), sem_cadastro=sorted(selecao - achadas)[:10])
 
 
 def disco(minimo: float) -> dict:
