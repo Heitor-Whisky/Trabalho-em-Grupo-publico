@@ -1,7 +1,7 @@
 {
  "id": "trimestre_isolado_20261225",
  "data": "2026-12-25",
- "descricao": "Trimestre isolado cujo lucro não é a diferença entre o acumulado certo do documento e o do trimestre anterior. As regras curadas ISOLATED_QUARTER_ põem a diferença quando outra demonstração da companhia, a soma dos sócios ou o tamanho do erro a confirma, e deixam vazia, com causa, a conta que ela não prova, desde a entrega do próprio documento. Os padrões são largos porque só cobrem a célula cuja linhagem traz a marca.",
+ "descricao": "Trimestre isolado cujo lucro não é a diferença entre o acumulado certo do documento e o do trimestre anterior. As regras curadas ISOLATED_QUARTER_ põem a diferença quando outra demonstração da companhia, a soma dos sócios ou o tamanho do erro a confirma, e deixam vazia, com causa, a conta que ela não prova, desde a entrega do próprio documento, ou da outra demonstração quando só ela confirma e é posterior. Sem confirmação, o trimestre fica vazio. Os padrões são largos porque só cobrem a célula cuja linhagem traz a marca.",
  "decisao": "pesquisador, cartões de 24/12/2026 23:19 UTC, \"Corrigir lucro, receita e caixa\", e de 25/12/2026 00:08 UTC, \"Usar o número certo da companhia\"",
  "documentos": [
   "versionado/live/regras_curadas.json"

@@ -75,6 +75,17 @@ def provar_lucro(caso, quadros, dre):
     return alvo, "; ".join(f"{nome}, {mil(v)}" for nome, v in batem)
 
 
+def conferir_semestre_velho(caso, publicado, anteriores):
+    """Os outros quadros podem trazer o acumulado do trimestre anterior, sem atualizar: para quando é ele, e a demonstração do resultado publicada fecha com ele mais o trimestre."""
+    alvo = Decimal(caso["lucro_certo"])
+    limite = folga(alvo - publicado)
+    for r in anteriores:
+        if all(r[k] == caso[k] for k in ("documento", "consolidado", "inicio", "fim")):
+            antes = Decimal(r["lucro_anterior"])
+            if abs(antes - alvo) <= limite and abs(antes + Decimal(r["lucro_do_trimestre"]) - publicado) <= limite:
+                para(caso, f"os outros quadros trazem o lucro até {r['anterior_fim']}, e a demonstração do resultado fecha com ele: vale a publicada")
+
+
 def vizinho(caso, coluna, vizinhos):
     achado = [r for r in vizinhos if r["documento"] == caso[coluna] and all(r[k] == caso[k] for k in ("companhia", "consolidado", "inicio", "fim"))]
     if len(achado) != 1:
@@ -265,6 +276,9 @@ def corrigir_caixa(caso, linhas):
 def regras():
     linhas, vizinhos, saida = ler("linhas.csv"), ler("vizinhos.csv"), []
     conferir_repeticoes([c for c in ler("casos_lucro.csv") if c["forma"]], linhas, vizinhos, ler("repeticoes.csv"))
+    for c in ler("casos_lucro.csv"):
+        if c["forma"]:
+            conferir_semestre_velho(c, Decimal(c["lucro_publicado"]), ler("acumulado_anterior.csv"))
     casos = [("lucro", c, corrigir_lucro(c, linhas, vizinhos)) for c in ler("casos_lucro.csv") if c["forma"]]
     casos += [("receita", c, corrigir_receita(c, linhas)) for c in ler("casos_receita.csv")]
     casos += [("caixa", c, corrigir_caixa(c, linhas)) for c in ler("casos_caixa.csv")]

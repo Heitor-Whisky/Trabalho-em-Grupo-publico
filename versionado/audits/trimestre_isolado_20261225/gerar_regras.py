@@ -54,17 +54,21 @@ def com_regra(linha, curadas):
 
 
 def provas(caso, publicado, erro, certo, confirmacoes):
-    """O que confirma o lucro pela diferença, além da conta: [texto]."""
-    achadas = []
+    """O que confirma o lucro pela diferença, além da conta: ([texto], data). Vale desde a entrega se há prova já entregue; senão, desde a entrega da outra demonstração."""
+    achadas, datas = [], []
+    entregue = caso["entregue"]
     if set(SOCIOS) <= set(publicado) and publicado["3.11.01"] + publicado["3.11.02"] != 0 and abs(publicado["3.11.01"] + publicado["3.11.02"] - certo) <= FOLGA:
         achadas.append("a soma dos sócios (3.11.01 e 3.11.02) do próprio trimestre")
+        datas.append(entregue)
     for r in confirmacoes:
         if all(r[k] == caso[k] for k in ("documento", "consolidado", "inicio", "fim")) and abs(Decimal(r["lucro"]) - certo) <= FOLGA:
             achadas.append(f"a demonstração {'consolidada' if r['outro_consolidado'] == 'True' else 'individual'} do documento {r['outro_documento']}, de {r['outro_entregue']}")
+            datas.append(max(entregue, r["outro_entregue"]))
             break
     if erro and abs(publicado["3.11"] - certo - erro) <= FOLGA:
         achadas.append(f"o erro, que é o mesmo do acumulado ({mil(erro)})")
-    return achadas
+        datas.append(entregue)
+    return achadas, min(datas, default=entregue)
 
 
 def corrigir(caso, linhas, anteriores, confirmacoes, curadas):
@@ -83,11 +87,14 @@ def corrigir(caso, linhas, anteriores, confirmacoes, curadas):
     publicado = {c: Decimal(r["analytic_value"]) for c, r in trimestre.items() if r["analytic_value"] != ""}
     diferenca = {c: agora[c] - ate[c] for c in trimestre if agora.get(c) is not None and ate.get(c) is not None}
     certo = diferenca["3.11"]
-    confirma = provas(caso, publicado, Decimal(acumulado["3.11"]["analytic_value"]) - agora["3.11"], certo, confirmacoes)
-    if not confirma or abs(publicado["3.11"] - certo) <= FOLGA < abs(certo):
-        para(caso, "nada confirma a diferença, ou o trimestre já é ela")
+    confirma, desde = provas(caso | {"entregue": entregue}, publicado, Decimal(acumulado["3.11"]["analytic_value"]) - agora["3.11"], certo, confirmacoes)
+    if bool(confirma) == (caso["sem_prova"] == "sim") or abs(publicado["3.11"] - certo) <= FOLGA < abs(certo):
+        para(caso, "nada confirma a diferença, ou o trimestre já é ela, ou casos.csv diz que falta a prova e ela existe")
     abre = (f"o lucro (3.11) do trimestre é {mil(publicado['3.11'])}, e o acumulado certo do mesmo documento ({mil(agora['3.11'])}) menos o acumulado até {antes[0]['fim']} do documento "
-            f"{caso['anterior']}, de {antes[0]['entregue']} ({mil(ate['3.11'])}), dá {mil(certo)}. Confirmam: {'; '.join(confirma)}")
+            f"{caso['anterior']}, de {antes[0]['entregue']} ({mil(ate['3.11'])}), dá {mil(certo)}")
+    if not confirma:  # o publicado não é a diferença, e nada mais a confirma: nenhum dos dois vale
+        return [(trimestre[c], "restrict", None, f"{abre}. Nada mais confirma a diferença, e a {c} fica vazia", entregue) for c in ("3.11", *PARCELAS, *SOCIOS) if c in publicado]
+    abre += f". Confirmam: {'; '.join(confirma)}"
     novo = {c: diferenca.get(c) for c in PARCELAS if c in publicado}
     if None in novo.values() or abs(novo["3.07"] + novo["3.08"] - novo["3.09"]) > FOLGA or abs(novo["3.09"] + novo["3.10"] - certo) > FOLGA:
         novo = dict.fromkeys(novo)
@@ -105,9 +112,9 @@ def corrigir(caso, linhas, anteriores, confirmacoes, curadas):
     saida = []
     for conta, v in ({"3.11": certo} | novo | partes).items():
         if v is None:
-            saida.append((trimestre[conta], "restrict", None, f"{abre}. A diferença não prova a {conta}, que fica vazia", entregue))
+            saida.append((trimestre[conta], "restrict", None, f"{abre}. A diferença não prova a {conta}, que fica vazia", desde))
         elif abs(v - publicado[conta]) > (0 if conta == "3.11" else 1500):
-            saida.append((trimestre[conta], "correct", v, abre, entregue))
+            saida.append((trimestre[conta], "correct", v, abre, desde))
     return saida
 
 

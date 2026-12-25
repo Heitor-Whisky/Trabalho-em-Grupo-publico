@@ -94,3 +94,11 @@ def test_o_lucro_de_outro_periodo_fica_vazio(gerador):
             gerador.conferir_repeticoes([caso | {"forma": "conta_sem_prova"}], linhas, vizinhos, lidas)
     with pytest.raises(SystemExit, match="repete o de outra janela"):
         gerador.conferir_repeticoes(gerador.ler("casos_lucro.csv"), linhas, vizinhos, [])
+
+
+def test_o_acumulado_do_trimestre_anterior_nao_e_prova(gerador):
+    """CCX 09/2011: os outros quadros ficaram no semestre, e a demonstração do resultado fecha com ele mais o trimestre."""
+    caso, anteriores = next(c for c in gerador.ler("casos_lucro.csv") if c["documento"] == "12721"), gerador.ler("acumulado_anterior.csv")
+    assert not caso["forma"] and not [r for r in gerador.regras() if r["match"]["document_id"] == "12721"]
+    with pytest.raises(SystemExit, match="vale a publicada"):
+        gerador.conferir_semestre_velho(caso, Decimal(caso["lucro_publicado"]), anteriores)

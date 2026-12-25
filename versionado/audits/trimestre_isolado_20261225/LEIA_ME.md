@@ -8,17 +8,17 @@ Em `erros_de_conta_20261224` o lucro acumulado foi corrigido quando os outros qu
 
 Igual para todas as companhias, nos documentos em que o lucro acumulado, ou o do trimestre anterior, foi corrigido:
 
-1. O lucro certo do trimestre é o acumulado certo do documento menos o acumulado até o trimestre anterior, de documento já entregue, com as correções dele.
-2. Só vale com uma segunda prova: a soma dos sócios do próprio trimestre, o mesmo trimestre em outra demonstração da companhia (outro documento, ou a individual do consolidado) ou o erro do trimestre igual ao do acumulado.
+1. O lucro certo do trimestre é o acumulado certo do documento menos o acumulado até o trimestre anterior, do documento mais novo já entregue na data, com as correções dele. Se um documento posterior reapresentou o acumulado anterior, vale o reapresentado.
+2. Só vale com uma segunda prova: a soma dos sócios do próprio trimestre, o mesmo trimestre em outra demonstração da companhia (outro documento, ou a individual do consolidado) ou o erro do trimestre igual ao do acumulado. Sem ela, o publicado não é a diferença, e nada confirma a diferença: o trimestre fica vazio, com causa (`sem_prova` em `casos.csv`).
 3. As contas 3.07 a 3.10 seguem a mesma diferença, se a conta fecha até o lucro. Se não fecha, ou se a do acumulado está vazia, ficam vazias, com causa.
 4. O resultado operacional (3.05) segue a diferença só onde o do acumulado já foi corrigido. Nos outros casos fica como publicado (decisão de 25/12/2026).
 5. A divisão entre os sócios fica, se já soma o lucro certo. Se a parte dos controladores é o lucro da individual do trimestre, ela fica, e só a dos minoritários muda. Nos outros casos a divisão vem da diferença, e fica vazia se a diferença não fecha ou se a individual a desmente.
 
-A correção vale desde a entrega do próprio documento, que é quando as duas parcelas da conta já existiam. A outra demonstração só confirma, e pode ser posterior.
+A correção vale desde a entrega do próprio documento, quando a segunda prova já existia. Se a única é de documento posterior, vale desde a entrega dele, como manda a regra da data da prova (21/12/2026). São três trimestres: Cobrasma 3T22 (121881, desde 14/11/2023), Aliperti 2T23 (130505, desde 13/08/2024) e Cemepe 3T22 (121935, desde 03/11/2023). Até lá fica o publicado, e o motor compara os dois caminhos dos doze meses. Na Cobrasma eles diferem só 0,35% e podem passar na folga do motor.
 
 ## O que entra
 
-São 32 trimestres, em 32 documentos de 25 companhias, e 158 regras `ISOLATED_QUARTER_`. Exemplos, em R$ mil:
+São 31 trimestres, em 31 documentos de 24 companhias, e 153 regras `ISOLATED_QUARTER_`. Em 30 o lucro é corrigido. No outro, Nordon 3T25 (162698), ele fica vazio: o publicado é −86, o acumulado certo (−10.201) menos o semestre reapresentado em 08/2026 (−8.050) dá −2.151, e nada mais confirma. Exemplos, em R$ mil:
 
 | Companhia, trimestre e documento | Publicado | Certo | O que confirma |
 | --- | ---: | ---: | --- |

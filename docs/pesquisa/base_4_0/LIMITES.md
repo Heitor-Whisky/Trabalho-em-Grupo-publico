@@ -18,7 +18,7 @@ O que a base não sabe, não corrige ou só marca. São os limites já conhecido
 - **Risco sacado vazio não é zero.** Muitas companhias só abriram a conta com a regra contábil de 2024. A série não se compara no tempo sem cuidado ([medição](../../../versionado/audits/risco_sacado_20261223/LEIA_ME.md)).
 - **Caixa e dívida que só a nota mostra.** A correção vale onde a nota foi lida. Nas demais, vale a conta do balanço ([medição](../../../versionado/audits/caixa_divida_20261223/LEIA_ME.md)).
 - **"Ausente no painel" não é "inexistente na CVM".** O painel começa em 03/2011.
-- **EBIT sem confirmação em 44 janelas de 28 companhias.** O lucro do documento foi corrigido ou esvaziado, mas nada confirma nem desmente o EBIT, que ficou como publicado ([lista](../../../versionado/audits/erros_de_conta_20261224/casos_lucro.csv), coluna `ebit`).
+- **EBIT sem confirmação em 43 janelas de 27 companhias.** O lucro do documento foi corrigido ou esvaziado, mas nada confirma nem desmente o EBIT, que ficou como publicado ([lista](../../../versionado/audits/erros_de_conta_20261224/casos_lucro.csv), coluna `ebit`).
 
 ## Valor de mercado
 

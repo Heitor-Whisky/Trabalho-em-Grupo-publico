@@ -232736,147 +232736,6 @@
    "review_date": "2026-12-24"
   },
   {
-   "rule_id": "STATEMENT_PROOF_12721_04d3002cd0ea46fd49",
-   "match": {
-    "company_id": "BR_CVM_020184",
-    "document_id": "12721",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.07",
-    "consolidated": false,
-    "start_date": "2011-01-01",
-    "end_date": "2011-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "04d3002cd0ea46fd49d21182e6447faafc73e563a9632c465883a61c4d581b2f"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-33000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12721",
-   "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2011-01-01 a 2011-09-30: o lucro (3.11) é R$ -33 mil na demonstração do resultado e R$ -17 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Líquido (Prejuízo) do Período), R$ -17 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -17 mil; valor adicionado (7.08.04), R$ -17 mil. O documento não diz qual conta acima do lucro está errada, e a 3.07 fica vazia. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2011-11-11",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_12721_1e72134d5f0f769f78",
-   "match": {
-    "company_id": "BR_CVM_020184",
-    "document_id": "12721",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.08",
-    "consolidated": false,
-    "start_date": "2011-01-01",
-    "end_date": "2011-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "1e72134d5f0f769f7813ecaa9cc54b214aab5890ed5c6c10ed028ae82566df04"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "0",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12721",
-   "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2011-01-01 a 2011-09-30: o lucro (3.11) é R$ -33 mil na demonstração do resultado e R$ -17 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Líquido (Prejuízo) do Período), R$ -17 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -17 mil; valor adicionado (7.08.04), R$ -17 mil. O documento não diz qual conta acima do lucro está errada, e a 3.08 fica vazia. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2011-11-11",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_12721_68d3122e26af38deb1",
-   "match": {
-    "company_id": "BR_CVM_020184",
-    "document_id": "12721",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.09",
-    "consolidated": false,
-    "start_date": "2011-01-01",
-    "end_date": "2011-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "68d3122e26af38deb168e61a56a1ebbd276b1db66215d332e5f6f6ac3663d8fd"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-33000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12721",
-   "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2011-01-01 a 2011-09-30: o lucro (3.11) é R$ -33 mil na demonstração do resultado e R$ -17 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Líquido (Prejuízo) do Período), R$ -17 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -17 mil; valor adicionado (7.08.04), R$ -17 mil. O documento não diz qual conta acima do lucro está errada, e a 3.09 fica vazia. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2011-11-11",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_12721_ac772e91f065db2ea7",
-   "match": {
-    "company_id": "BR_CVM_020184",
-    "document_id": "12721",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.10",
-    "consolidated": false,
-    "start_date": "2011-01-01",
-    "end_date": "2011-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "ac772e91f065db2ea73ccf23b6345c775f8601f685ca698ac0e86002f8f0581f"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "0",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12721",
-   "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2011-01-01 a 2011-09-30: o lucro (3.11) é R$ -33 mil na demonstração do resultado e R$ -17 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Líquido (Prejuízo) do Período), R$ -17 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -17 mil; valor adicionado (7.08.04), R$ -17 mil. O documento não diz qual conta acima do lucro está errada, e a 3.10 fica vazia. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2011-11-11",
-   "review_date": "2026-12-24"
-  },
-  {
-   "rule_id": "STATEMENT_PROOF_12721_b5b5e3f2695aeb0e9b",
-   "match": {
-    "company_id": "BR_CVM_020184",
-    "document_id": "12721",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11",
-    "consolidated": false,
-    "start_date": "2011-01-01",
-    "end_date": "2011-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "b5b5e3f2695aeb0e9b8724edef9a18ca157906940e6666f9d862a16ea30c4a51"
-   },
-   "action": "correct",
-   "corrected_value": "-17000",
-   "review_status": "approved",
-   "reason": "income_contradicted_by_same_document",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-33000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12721",
-   "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2011-01-01 a 2011-09-30: o lucro (3.11) é R$ -33 mil na demonstração do resultado e R$ -17 mil nos outros quadros do mesmo documento: fluxo de caixa (6.01.01.01, Lucro Líquido (Prejuízo) do Período), R$ -17 mil; mutação do patrimônio (Patrimônio Líquido, 5.05.01), R$ -17 mil; valor adicionado (7.08.04), R$ -17 mil. Regra erros_de_conta_20261224",
-   "evidence_available_date": "2011-11-11",
-   "review_date": "2026-12-24"
-  },
-  {
    "rule_id": "STATEMENT_PROOF_121554_05cdc441088a41887f",
    "match": {
     "company_id": "BR_CVM_020362",
@@ -310066,7 +309925,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=130505",
    "source_sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
    "source_location": "DRE, 2023-04-01 a 2023-06-30: o lucro (3.11) do trimestre é R$ 14517 mil, e o acumulado certo do mesmo documento (R$ 8288 mil) menos o acumulado até 2023-03-31 do documento 126937, de 2023-05-16 (R$ -4795 mil), dá R$ 13083 mil. Confirmam: a demonstração consolidada do documento 140923, de 2024-08-13. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2023-08-15",
+   "evidence_available_date": "2024-08-13",
    "review_date": "2026-12-25"
   },
   {
@@ -310094,7 +309953,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=130505",
    "source_sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
    "source_location": "DRE, 2023-04-01 a 2023-06-30: o lucro (3.11) do trimestre é R$ 14517 mil, e o acumulado certo do mesmo documento (R$ 8288 mil) menos o acumulado até 2023-03-31 do documento 126937, de 2023-05-16 (R$ -4795 mil), dá R$ 13083 mil. Confirmam: a demonstração consolidada do documento 140923, de 2024-08-13. A diferença não prova a 3.07, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2023-08-15",
+   "evidence_available_date": "2024-08-13",
    "review_date": "2026-12-25"
   },
   {
@@ -310122,7 +309981,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=130505",
    "source_sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
    "source_location": "DRE, 2023-04-01 a 2023-06-30: o lucro (3.11) do trimestre é R$ 14517 mil, e o acumulado certo do mesmo documento (R$ 8288 mil) menos o acumulado até 2023-03-31 do documento 126937, de 2023-05-16 (R$ -4795 mil), dá R$ 13083 mil. Confirmam: a demonstração consolidada do documento 140923, de 2024-08-13. A diferença não prova a 3.08, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2023-08-15",
+   "evidence_available_date": "2024-08-13",
    "review_date": "2026-12-25"
   },
   {
@@ -310150,7 +310009,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=130505",
    "source_sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
    "source_location": "DRE, 2023-04-01 a 2023-06-30: o lucro (3.11) do trimestre é R$ 14517 mil, e o acumulado certo do mesmo documento (R$ 8288 mil) menos o acumulado até 2023-03-31 do documento 126937, de 2023-05-16 (R$ -4795 mil), dá R$ 13083 mil. Confirmam: a demonstração consolidada do documento 140923, de 2024-08-13. A diferença não prova a 3.09, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2023-08-15",
+   "evidence_available_date": "2024-08-13",
    "review_date": "2026-12-25"
   },
   {
@@ -310178,7 +310037,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=130505",
    "source_sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
    "source_location": "DRE, 2023-04-01 a 2023-06-30: o lucro (3.11) do trimestre é R$ 14517 mil, e o acumulado certo do mesmo documento (R$ 8288 mil) menos o acumulado até 2023-03-31 do documento 126937, de 2023-05-16 (R$ -4795 mil), dá R$ 13083 mil. Confirmam: a demonstração consolidada do documento 140923, de 2024-08-13. A diferença não prova a 3.10, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2023-08-15",
+   "evidence_available_date": "2024-08-13",
    "review_date": "2026-12-25"
   },
   {
@@ -310206,7 +310065,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=130505",
    "source_sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
    "source_location": "DRE, 2023-04-01 a 2023-06-30: o lucro (3.11) do trimestre é R$ 14517 mil, e o acumulado certo do mesmo documento (R$ 8288 mil) menos o acumulado até 2023-03-31 do documento 126937, de 2023-05-16 (R$ -4795 mil), dá R$ 13083 mil. Confirmam: a demonstração consolidada do documento 140923, de 2024-08-13. A diferença não prova a 3.11.01, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2023-08-15",
+   "evidence_available_date": "2024-08-13",
    "review_date": "2026-12-25"
   },
   {
@@ -310234,7 +310093,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=130505",
    "source_sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
    "source_location": "DRE, 2023-04-01 a 2023-06-30: o lucro (3.11) do trimestre é R$ 14517 mil, e o acumulado certo do mesmo documento (R$ 8288 mil) menos o acumulado até 2023-03-31 do documento 126937, de 2023-05-16 (R$ -4795 mil), dá R$ 13083 mil. Confirmam: a demonstração consolidada do documento 140923, de 2024-08-13. A diferença não prova a 3.11.02, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2023-08-15",
+   "evidence_available_date": "2024-08-13",
    "review_date": "2026-12-25"
   },
   {
@@ -310907,15 +310766,14 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "f8413d2c7161d5215b51c38e62eff85f5e0c0dd5e31451357e5190abb7ec7e88"
    },
-   "action": "correct",
-   "corrected_value": "-6281000",
+   "action": "restrict",
    "review_status": "approved",
    "reason": "isolated_quarter_contradicts_accumulated",
    "category": "documentary_statement_review",
    "expected_normalized_value": "-86000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162698",
    "source_sha256": "0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500",
-   "source_location": "DRE, 2025-07-01 a 2025-09-30: o lucro (3.11) do trimestre é R$ -86 mil, e o acumulado certo do mesmo documento (R$ -10201 mil) menos o acumulado até 2025-06-30 do documento 151290, de 2025-08-14 (R$ -3920 mil), dá R$ -6281 mil. Confirmam: o erro, que é o mesmo do acumulado (R$ 6195 mil). Regra trimestre_isolado_20261225",
+   "source_location": "DRE, 2025-07-01 a 2025-09-30: o lucro (3.11) do trimestre é R$ -86 mil, e o acumulado certo do mesmo documento (R$ -10201 mil) menos o acumulado até 2025-06-30 do documento 160606, de 2026-08-13 (R$ -8050 mil), dá R$ -2151 mil. Nada mais confirma a diferença, e a 3.11 fica vazia. Regra trimestre_isolado_20261225",
    "evidence_available_date": "2026-11-16",
    "review_date": "2026-12-25"
   },
@@ -310943,7 +310801,7 @@
    "expected_normalized_value": "-86000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162698",
    "source_sha256": "0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500",
-   "source_location": "DRE, 2025-07-01 a 2025-09-30: o lucro (3.11) do trimestre é R$ -86 mil, e o acumulado certo do mesmo documento (R$ -10201 mil) menos o acumulado até 2025-06-30 do documento 151290, de 2025-08-14 (R$ -3920 mil), dá R$ -6281 mil. Confirmam: o erro, que é o mesmo do acumulado (R$ 6195 mil). A diferença não prova a 3.07, que fica vazia. Regra trimestre_isolado_20261225",
+   "source_location": "DRE, 2025-07-01 a 2025-09-30: o lucro (3.11) do trimestre é R$ -86 mil, e o acumulado certo do mesmo documento (R$ -10201 mil) menos o acumulado até 2025-06-30 do documento 160606, de 2026-08-13 (R$ -8050 mil), dá R$ -2151 mil. Nada mais confirma a diferença, e a 3.07 fica vazia. Regra trimestre_isolado_20261225",
    "evidence_available_date": "2026-11-16",
    "review_date": "2026-12-25"
   },
@@ -310971,7 +310829,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162698",
    "source_sha256": "0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500",
-   "source_location": "DRE, 2025-07-01 a 2025-09-30: o lucro (3.11) do trimestre é R$ -86 mil, e o acumulado certo do mesmo documento (R$ -10201 mil) menos o acumulado até 2025-06-30 do documento 151290, de 2025-08-14 (R$ -3920 mil), dá R$ -6281 mil. Confirmam: o erro, que é o mesmo do acumulado (R$ 6195 mil). A diferença não prova a 3.08, que fica vazia. Regra trimestre_isolado_20261225",
+   "source_location": "DRE, 2025-07-01 a 2025-09-30: o lucro (3.11) do trimestre é R$ -86 mil, e o acumulado certo do mesmo documento (R$ -10201 mil) menos o acumulado até 2025-06-30 do documento 160606, de 2026-08-13 (R$ -8050 mil), dá R$ -2151 mil. Nada mais confirma a diferença, e a 3.08 fica vazia. Regra trimestre_isolado_20261225",
    "evidence_available_date": "2026-11-16",
    "review_date": "2026-12-25"
   },
@@ -310999,7 +310857,7 @@
    "expected_normalized_value": "-86000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162698",
    "source_sha256": "0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500",
-   "source_location": "DRE, 2025-07-01 a 2025-09-30: o lucro (3.11) do trimestre é R$ -86 mil, e o acumulado certo do mesmo documento (R$ -10201 mil) menos o acumulado até 2025-06-30 do documento 151290, de 2025-08-14 (R$ -3920 mil), dá R$ -6281 mil. Confirmam: o erro, que é o mesmo do acumulado (R$ 6195 mil). A diferença não prova a 3.09, que fica vazia. Regra trimestre_isolado_20261225",
+   "source_location": "DRE, 2025-07-01 a 2025-09-30: o lucro (3.11) do trimestre é R$ -86 mil, e o acumulado certo do mesmo documento (R$ -10201 mil) menos o acumulado até 2025-06-30 do documento 160606, de 2026-08-13 (R$ -8050 mil), dá R$ -2151 mil. Nada mais confirma a diferença, e a 3.09 fica vazia. Regra trimestre_isolado_20261225",
    "evidence_available_date": "2026-11-16",
    "review_date": "2026-12-25"
   },
@@ -311027,7 +310885,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162698",
    "source_sha256": "0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500",
-   "source_location": "DRE, 2025-07-01 a 2025-09-30: o lucro (3.11) do trimestre é R$ -86 mil, e o acumulado certo do mesmo documento (R$ -10201 mil) menos o acumulado até 2025-06-30 do documento 151290, de 2025-08-14 (R$ -3920 mil), dá R$ -6281 mil. Confirmam: o erro, que é o mesmo do acumulado (R$ 6195 mil). A diferença não prova a 3.10, que fica vazia. Regra trimestre_isolado_20261225",
+   "source_location": "DRE, 2025-07-01 a 2025-09-30: o lucro (3.11) do trimestre é R$ -86 mil, e o acumulado certo do mesmo documento (R$ -10201 mil) menos o acumulado até 2025-06-30 do documento 160606, de 2026-08-13 (R$ -8050 mil), dá R$ -2151 mil. Nada mais confirma a diferença, e a 3.10 fica vazia. Regra trimestre_isolado_20261225",
    "evidence_available_date": "2026-11-16",
    "review_date": "2026-12-25"
   },
@@ -311145,147 +311003,6 @@
    "source_sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
    "source_location": "DRE, 2014-07-01 a 2014-09-30: o lucro (3.11) do trimestre é R$ -350 mil, e o acumulado certo do mesmo documento (R$ 2736 mil) menos o acumulado até 2014-06-30 do documento 49852, de 2015-08-13 (R$ 3369 mil), dá R$ -633 mil. Confirmam: a demonstração individual do documento 42298, de 2014-11-12; o erro, que é o mesmo do acumulado (R$ 283 mil). Regra trimestre_isolado_20261225",
    "evidence_available_date": "2015-11-12",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "ISOLATED_QUARTER_12721_f7346c7fd89a171d0e",
-   "match": {
-    "company_id": "BR_CVM_020184",
-    "document_id": "12721",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.11",
-    "consolidated": false,
-    "start_date": "2011-07-01",
-    "end_date": "2011-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "f7346c7fd89a171d0e81c5c46d0c7347d12da1a6cffece1a6133b3cb68611e35"
-   },
-   "action": "correct",
-   "corrected_value": "0",
-   "review_status": "approved",
-   "reason": "isolated_quarter_contradicts_accumulated",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-16000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12721",
-   "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2011-07-01 a 2011-09-30: o lucro (3.11) do trimestre é R$ -16 mil, e o acumulado certo do mesmo documento (R$ -17 mil) menos o acumulado até 2011-06-30 do documento 11362, de 2011-08-22 (R$ -17 mil), dá R$ 0 mil. Confirmam: o erro, que é o mesmo do acumulado (R$ -16 mil). Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2011-11-11",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "ISOLATED_QUARTER_12721_b7dbc703e70b3895e3",
-   "match": {
-    "company_id": "BR_CVM_020184",
-    "document_id": "12721",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.07",
-    "consolidated": false,
-    "start_date": "2011-07-01",
-    "end_date": "2011-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "b7dbc703e70b3895e3760ee90d55f095d29af17515450c39d7741ff0b3dd7b8b"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "isolated_quarter_contradicts_accumulated",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-16000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12721",
-   "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2011-07-01 a 2011-09-30: o lucro (3.11) do trimestre é R$ -16 mil, e o acumulado certo do mesmo documento (R$ -17 mil) menos o acumulado até 2011-06-30 do documento 11362, de 2011-08-22 (R$ -17 mil), dá R$ 0 mil. Confirmam: o erro, que é o mesmo do acumulado (R$ -16 mil). A diferença não prova a 3.07, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2011-11-11",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "ISOLATED_QUARTER_12721_3e8762ee81636d7fa7",
-   "match": {
-    "company_id": "BR_CVM_020184",
-    "document_id": "12721",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.08",
-    "consolidated": false,
-    "start_date": "2011-07-01",
-    "end_date": "2011-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "3e8762ee81636d7fa768b83693414ca7892cdf1f7254f1d4828ed18ee04daa05"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "isolated_quarter_contradicts_accumulated",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "0",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12721",
-   "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2011-07-01 a 2011-09-30: o lucro (3.11) do trimestre é R$ -16 mil, e o acumulado certo do mesmo documento (R$ -17 mil) menos o acumulado até 2011-06-30 do documento 11362, de 2011-08-22 (R$ -17 mil), dá R$ 0 mil. Confirmam: o erro, que é o mesmo do acumulado (R$ -16 mil). A diferença não prova a 3.08, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2011-11-11",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "ISOLATED_QUARTER_12721_33d77e75e594c83a7f",
-   "match": {
-    "company_id": "BR_CVM_020184",
-    "document_id": "12721",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.09",
-    "consolidated": false,
-    "start_date": "2011-07-01",
-    "end_date": "2011-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "33d77e75e594c83a7ff81391ba44b82649c86fd2cd3f36714e3cf4f5e47d6fea"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "isolated_quarter_contradicts_accumulated",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "-16000",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12721",
-   "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2011-07-01 a 2011-09-30: o lucro (3.11) do trimestre é R$ -16 mil, e o acumulado certo do mesmo documento (R$ -17 mil) menos o acumulado até 2011-06-30 do documento 11362, de 2011-08-22 (R$ -17 mil), dá R$ 0 mil. Confirmam: o erro, que é o mesmo do acumulado (R$ -16 mil). A diferença não prova a 3.09, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2011-11-11",
-   "review_date": "2026-12-25"
-  },
-  {
-   "rule_id": "ISOLATED_QUARTER_12721_87938fa19e0def4a39",
-   "match": {
-    "company_id": "BR_CVM_020184",
-    "document_id": "12721",
-    "filing_version": 1,
-    "statement_type": "DRE",
-    "account_code": "3.10",
-    "consolidated": false,
-    "start_date": "2011-07-01",
-    "end_date": "2011-09-30",
-    "currency": "REAL",
-    "scale": "MIL",
-    "equity_column": null,
-    "exercise_order": "ÚLTIMO",
-    "canonical_id": "87938fa19e0def4a3935bd2952b1c51e7728a74cc471eecd03991098690772b1"
-   },
-   "action": "restrict",
-   "review_status": "approved",
-   "reason": "isolated_quarter_contradicts_accumulated",
-   "category": "documentary_statement_review",
-   "expected_normalized_value": "0",
-   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12721",
-   "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DRE, 2011-07-01 a 2011-09-30: o lucro (3.11) do trimestre é R$ -16 mil, e o acumulado certo do mesmo documento (R$ -17 mil) menos o acumulado até 2011-06-30 do documento 11362, de 2011-08-22 (R$ -17 mil), dá R$ 0 mil. Confirmam: o erro, que é o mesmo do acumulado (R$ -16 mil). A diferença não prova a 3.10, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2011-11-11",
    "review_date": "2026-12-25"
   },
   {
@@ -312850,7 +312567,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121881",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
    "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: a demonstração consolidada do documento 132613, de 2023-11-14. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2022-11-11",
+   "evidence_available_date": "2023-11-14",
    "review_date": "2026-12-25"
   },
   {
@@ -312878,7 +312595,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121881",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
    "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: a demonstração consolidada do documento 132613, de 2023-11-14. A diferença não prova a 3.07, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2022-11-11",
+   "evidence_available_date": "2023-11-14",
    "review_date": "2026-12-25"
   },
   {
@@ -312906,7 +312623,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121881",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
    "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: a demonstração consolidada do documento 132613, de 2023-11-14. A diferença não prova a 3.08, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2022-11-11",
+   "evidence_available_date": "2023-11-14",
    "review_date": "2026-12-25"
   },
   {
@@ -312934,7 +312651,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121881",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
    "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: a demonstração consolidada do documento 132613, de 2023-11-14. A diferença não prova a 3.09, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2022-11-11",
+   "evidence_available_date": "2023-11-14",
    "review_date": "2026-12-25"
   },
   {
@@ -312962,7 +312679,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121881",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
    "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: a demonstração consolidada do documento 132613, de 2023-11-14. A diferença não prova a 3.10, que fica vazia. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2022-11-11",
+   "evidence_available_date": "2023-11-14",
    "review_date": "2026-12-25"
   },
   {
@@ -312991,7 +312708,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121881",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
    "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -525773 mil, e o acumulado certo do mesmo documento (R$ -2260832 mil) menos o acumulado até 2022-06-30 do documento 120018, de 2022-08-15 (R$ -1726195 mil), dá R$ -534637 mil. Confirmam: a demonstração consolidada do documento 132613, de 2023-11-14. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2022-11-11",
+   "evidence_available_date": "2023-11-14",
    "review_date": "2026-12-25"
   },
   {
@@ -313107,7 +312824,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121935",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
    "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -28 mil, e o acumulado certo do mesmo documento (R$ -148 mil) menos o acumulado até 2022-06-30 do documento 119507, de 2022-08-11 (R$ -134 mil), dá R$ -14 mil. Confirmam: a demonstração individual do documento 131767, de 2023-11-03. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2022-11-11",
+   "evidence_available_date": "2023-11-03",
    "review_date": "2026-12-25"
   },
   {
@@ -313136,7 +312853,7 @@
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121935",
    "source_sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
    "source_location": "DRE, 2022-07-01 a 2022-09-30: o lucro (3.11) do trimestre é R$ -28 mil, e o acumulado certo do mesmo documento (R$ -148 mil) menos o acumulado até 2022-06-30 do documento 119507, de 2022-08-11 (R$ -134 mil), dá R$ -14 mil. Confirmam: a demonstração individual do documento 131767, de 2023-11-03. Regra trimestre_isolado_20261225",
-   "evidence_available_date": "2022-11-11",
+   "evidence_available_date": "2023-11-03",
    "review_date": "2026-12-25"
   },
   {

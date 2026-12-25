@@ -68,7 +68,7 @@ companhia,nome,documento,consolidado,inicio,fim,entregue,coluna,lucro_publicado,
 020028,VALID SOLUÇÕES S.A.,121442,True,2022-01-01,2022-09-30,2022-11-08,do próprio período,78103000,664000,conta_sem_prova,,,,sem_prova,
 020028,VALID SOLUÇÕES S.A.,124198,True,2022-01-01,2022-12-31,2023-03-15,do próprio período,36503000,15503000,parcela_na_descontinuada,3.10.01.01,,,,
 020150,AFLUENTE G&T DE ENERGIA ELÉTRICA S/A,51655,False,2014-01-01,2014-09-30,2015-11-12,comparativo do ano anterior,3019000,2736000,documento_anterior,3.02,42298,,,
-020184,CCX CARVÃO DA COLÔMBIA S.A. - EM LIQUIDAÇÃO,12721,False,2011-01-01,2011-09-30,2011-11-11,do próprio período,-33000,-17000,conta_sem_prova,,,,sem_prova,
+020184,CCX CARVÃO DA COLÔMBIA S.A. - EM LIQUIDAÇÃO,12721,False,2011-01-01,2011-09-30,2011-11-11,do próprio período,-33000,-17000,,,,,,"os outros quadros trazem o lucro do semestre, sem atualizar; a demonstração do resultado fecha com ele mais o trimestre, e o ITR 09/2012 a repete"
 020362,POSITIVO TECNOLOGIA S.A.,121554,True,2021-01-01,2021-09-30,2022-11-09,comparativo do ano anterior,266387000,161042000,documento_anterior,3.07,109692,,,
 020494,IGUATEMI EMPRESA DE SHOPPING CENTERS S.A,131864,True,2023-01-01,2023-09-30,2023-11-07,do próprio período,211777000,211797000,,,,,,"diferença menor que 1% do lucro, e o documento não diz qual conta está errada: fica como publicada"
 020494,IGUATEMI EMPRESA DE SHOPPING CENTERS S.A,142565,True,2023-01-01,2023-09-30,2024-11-05,comparativo do ano anterior,211777000,211797000,,,,,,"diferença menor que 1% do lucro, e o documento não diz qual conta está errada: fica como publicada"

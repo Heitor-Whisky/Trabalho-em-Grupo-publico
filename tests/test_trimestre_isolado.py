@@ -44,6 +44,9 @@ def test_o_trimestre_e_a_diferenca_dos_acumulados_depois_dos_controles(gerador, 
     antes = {(r["documento"], r["consolidado"], r["inicio"]): Decimal(r["valor"]) for r in gerador.ler("anteriores.csv") if r["conta"] == "3.11" and r["valor"]}
     casos = gerador.ler("casos.csv")
     for c in casos:
+        if c["sem_prova"]:
+            assert lucro[c["documento"], c["consolidado"], c["inicio"], c["fim"]]["quality_status"] == "documentary_restriction", c
+            continue
         trimestre, acumulado = (lucro[c["documento"], c["consolidado"], inicio, c["fim"]] for inicio in (c["inicio"], c["inicio_do_acumulado"]))
         assert trimestre["quality_status"] == acumulado["quality_status"] == "available", c
         assert Decimal(str(trimestre["analytic_value"])) + antes[c["anterior"], c["consolidado"], c["inicio_do_acumulado"]] == Decimal(str(acumulado["analytic_value"])), c
@@ -63,3 +66,16 @@ def test_sem_a_segunda_prova_o_gerador_para(gerador, curadas):
     assert gerador.corrigir(caso, linhas, anteriores, gerador.ler("confirmacoes.csv"), outras)
     with pytest.raises(SystemExit, match="nada confirma"):
         gerador.corrigir(caso, linhas, anteriores, [], outras)
+
+
+def test_a_unica_prova_posterior_da_a_data(gerador):
+    adiadas = {(r["match"]["document_id"], r["evidence_available_date"]) for r in gerador.regras()
+               if r["evidence_available_date"] > next(x["filing_date"] for x in gerador.ler("linhas.csv") if x["document_id"] == r["match"]["document_id"])}
+    assert adiadas == {("121881", "2023-11-14"), ("130505", "2024-08-13"), ("121935", "2023-11-03")}
+
+
+def test_sem_segunda_prova_o_trimestre_fica_vazio(gerador):
+    """Nordon 3T25: o semestre foi reapresentado antes do documento, e nada confirma a diferença."""
+    nordon = [r for r in gerador.regras() if r["match"]["document_id"] == "162698"]
+    assert {r["match"]["account_code"] for r in nordon} == {"3.07", "3.08", "3.09", "3.10", "3.11"} and {r["action"] for r in nordon} == {"restrict"}
+    assert "160606" in nordon[0]["source_location"]
