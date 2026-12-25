@@ -56,6 +56,21 @@ O `montar` junta as duas leituras de cada exercício pela regra das divergência
 
 Com a coleta e a amostra versionadas da 6a, a medição do pacote refaz `medicao/` de 06/12/2026 (`tests/test_ebitda_coleta.py`): os arquivos sem pesos saem iguais, e o resumo ponderado muda só no último dígito entre o numpy do Windows e o do Linux.
 
+### A lista do EBITDA divulgado a ler
+
+Quando nem o fluxo de caixa nem o valor adicionado dão uma depreciação aceita, o EBITDA fica vazio, e a companhia pode tê-lo divulgado no release. A lista diz que documentos abrir, e se refaz a cada painel novo:
+
+```
+python -m marketdata.live.ebitda_coleta.lista --painel <painel.parquet> --base <base_principal.parquet> --documentos <documentos.parquet> \
+    --ipe <pasta dos ipe_cia_aberta_AAAA.zip> --saida <pasta nova>
+```
+
+- **Insumos.** O painel é o da visão da época (`painel_fundamentos.parquet`), e a base é a do mesmo painel: as linhas dela vêm primeiro. `documentos.parquet` sai de `versionado/audits/auditoria_base40_20261224/extrair_cvm.py`, e os zips do IPE, dos dados abertos da CVM. Baixe os dois de novo a cada safra, senão os releases novos faltam. O programa para, sem gravar, quando falta uma coluna ou o IPE de um ano do painel, ou quando uma linha do painel se repete.
+- **Saída.** `documentos_dezembro.csv` (o exercício, que o contrato da 6a cobre), `documentos_trimestres.csv` (falta decidir a regra de leitura do trimestre) e `resumo.json`, com as contagens, o sha256 do painel e as leituras descontadas.
+- **O que já foi lido sai sozinho da lista de dezembro**, mesmo quando a leitura não achou valor. Conta toda coleta em `versionado/audits/ebitda_*/coleta_final/coleta.csv`: guarde nesse caminho a coleta que o `montar` grava, senão os mesmos documentos voltam.
+
+As regras de escolha são as de [24/12/2026](../../versionado/audits/ebitda_6b_20261224/LEIA_ME.md). Com os insumos daquele dia, as duas listas saem iguais byte a byte às versionadas.
+
 ### EBITDA divulgado como coluna e como último recurso
 
 A chave `disclosed_ebitda_last_resort` do dicionário põe em código a decisão do pesquisador de 28/11/2026: o divulgado sem ajuste é valor de último recurso, com a origem marcada. A D9 foi revista em 08/12/2026, e o pesquisador escolheu que o divulgado entre no próprio `ebitda_ttm`, com a ordem calculado, divulgado, estimado. A chave usa o mesmo catálogo do juiz e faz três coisas:
