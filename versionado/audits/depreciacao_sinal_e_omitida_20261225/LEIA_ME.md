@@ -18,7 +18,11 @@ Dois defeitos sobraram da [depreciação zerada](../depreciacao_zerada_20261225/
 1. O mesmo valor do fluxo de caixa (R$ 100 mil ou mais) está entre os insumos do quadro (7.02): a companhia lançou a depreciação como custo. A conta recebe o valor desde a entrega do documento, e os insumos não mudam, porque o motor não os lê.
 2. Outro documento traz a depreciação da mesma janela, igual à do fluxo de caixa: vale ela, desde a entrega da prova.
 3. O quadro inteiro vem em branco: o zero é falta de preenchimento, e a conta fica vazia.
-4. A depreciação está dentro de um custo maior: a conta de insumos menos a depreciação do fluxo de caixa dá o mesmo número em outra janela acumulada do mesmo ano, e entre as duas só a depreciação cresceu. Vale a do fluxo de caixa, desde a entrega do segundo documento do par.
+4. A depreciação está dentro de um custo maior, e uma de duas contas mostra isso:
+   - a conta de insumos menos a depreciação do fluxo de caixa é igual ao custo de venda que a companhia mostra à parte (3.02.xx da demonstração do resultado ou 7.02.xx.xx do valor adicionado), no mesmo ano, no próprio documento ou em outro já entregue;
+   - ou essa diferença é a mesma em outra janela acumulada do mesmo ano, e entre as duas só a depreciação cresceu.
+
+   Vale a do fluxo de caixa, desde a entrega. Se o par só é entregue depois, a conta fica vazia, para o zero não entrar nos doze meses da visão da época.
 5. Sem nenhuma dessas provas, mas a até um ano de uma janela em que a depreciação está nos insumos: a conta fica vazia. O zero dela, somado às vizinhas corrigidas, daria doze meses errados.
 
 Fora desses casos, fica o publicado. Só o fluxo de caixa não basta: a depreciação pode estar dentro do custo, e o quadro não se desmente.
@@ -28,13 +32,15 @@ Fora desses casos, fica o publicado. Só o fluxo de caixa não basta: a deprecia
 | | Corrigem | Esvaziam | Documentos | Companhias |
 | --- | ---: | ---: | ---: | ---: |
 | Sinal trocado | 135 (89 no consolidado) | 59 (18) | 118 | 29 |
-| Omitida | 94 (44) | 96 (15) | 93 | 15 |
+| Omitida | 94 (43) | 96 (16) | 93 | 15 |
 
 São 384 regras, em 208 documentos. O maior caso de sinal é a Technos (022519), nas DFPs. O de omissão no consolidado é a São Carlos (013781): em 2016, os 43.701 mil de depreciação estão na 7.02.01.
 
-Os casos 4 e 5 só alcançam a São Carlos. No consolidado, a 7.02.01 menos a depreciação dá 17.168 mil no semestre e nos nove meses de 2010, 119.557 nos de 2012, e 44.548 no trimestre, no semestre e nos nove meses de 2013. Os 17.168 são o custo dos imóveis vendidos que a DFP de 2010 mostra à parte, na 7.02.04.01. Os semestres de 2015, 2016 e 2017, e o primeiro trimestre de 2010 na individual, não têm par e ficam vazios. Os doze meses de 06/2012, que sairiam 12.658, passam a 26.179, e os de 09/2012, de 6.426 a 26.726.
+Os casos 4 e 5 só alcançam a São Carlos. No consolidado, a 7.02.01 menos a depreciação dá 17.168 mil no semestre e nos nove meses de 2010, 119.557 nos de 2012, e 44.548 no trimestre, no semestre e nos nove meses de 2013. Os semestres de 2015, 2016 e 2017 do consolidado não têm prova e ficam vazios. Os doze meses de 06/2012, que sairiam 12.658, passam a 26.179, e os de 09/2012, de 6.426 a 26.726.
 
-Um limite: o semestre de 2012 (20113, de 06/08/2012) só tem a prova em 05/11/2012, com os nove meses. Entre as duas datas, a visão da época fica com o zero publicado. É o mesmo no 1T13 (27249), de maio a agosto de 2013.
+O resto do custo é, em geral, o dos imóveis vendidos. Os 17.168 estão na 7.02.04.01 da DFP 2010 (5645), entregue antes do ITR do semestre. Os 44.548 estão na 3.02.01 da demonstração do resultado do próprio 1T13 (27249). Na individual, a mesma prova corrige o 1T10 (7390) e o semestre de 2015 do 58622; o 49523 é anterior a ela.
+
+O semestre de 2012 do 20113, de 06/08/2012, só tem a prova em 05/11/2012, com os nove meses, e fica vazio nas duas demonstrações. A visão reapresentada usa o 30230 e não perde nada. No consolidado do semestre de 2015, a própria companhia separa a depreciação no comparativo do 60467, de 08/11/2016, depois da entrega dos dois documentos dessa janela.
 
 ## O que fica de fora
 
@@ -46,4 +52,4 @@ São 154 janelas com o zero publicado e nenhuma prova além do fluxo de caixa, 2
 python versionado/audits/depreciacao_sinal_e_omitida_20261225/gerar_regras.py
 ```
 
-Sem argumento, confere. Com `--gravar`, escreve. `linhas.csv` traz as contas do valor adicionado, e `provas.csv`, as linhas que dizem quanto é a depreciação. `buscar.py` faz os dois a partir das tabelas liberadas e dos dados abertos.
+Sem argumento, confere. Com `--gravar`, escreve. `linhas.csv` traz as contas do valor adicionado, e `provas.csv`, as linhas que dizem quanto é a depreciação, e `restos.csv`, os custos mostrados à parte. `buscar.py` faz os três a partir das tabelas liberadas e dos dados abertos.

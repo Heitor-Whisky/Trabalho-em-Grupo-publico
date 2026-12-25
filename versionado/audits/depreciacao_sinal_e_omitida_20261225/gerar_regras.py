@@ -1,6 +1,6 @@
 """Gera as regras da depreciação (7.04.01) que a demonstração do valor adicionado traz positiva, ou zerada junto com o total das retenções.
 
-O mecanismo e o critério estão em LEIA_ME.md. ``linhas.csv`` traz as contas do valor adicionado e ``provas.csv``, as linhas da mesma janela que dizem quanto é a depreciação; buscar.py faz os dois.
+O mecanismo e o critério estão em LEIA_ME.md. ``linhas.csv`` traz as contas do valor adicionado e ``provas.csv``, as linhas da mesma janela que dizem quanto é a depreciação; ``restos.csv``, os custos mostrados à parte; buscar.py faz os três.
 Sem argumento, confere que regras_curadas.json tem as regras que este script gera; com ``--gravar``, grava."""
 import csv
 import json
@@ -20,6 +20,7 @@ SELETORES = ("company_id", "document_id", "filing_version", "statement_type", "a
 NOME = re.compile(r"depre|amo[rs]ti|exaust|mais.valia", re.IGNORECASE)
 FOLGA, CORTE = Decimal(2000), Decimal("0.01")  # as mesmas da depreciação zerada
 MINIMO_DO_CUSTO = Decimal(100_000)  # abaixo disso, um custo igual à depreciação pode ser coincidência
+CUSTO_DE_VENDA = re.compile(r"custo.*vend", re.IGNORECASE)
 PERTO_NO_TEMPO = timedelta(days=370)  # a janela vizinha de uma corrigida termina a até um ano dela
 
 
@@ -74,8 +75,23 @@ def do_custo(janela, provas):
     return (proprias[0][1], custos) if proprias and custos else None
 
 
+def corrigir_pelo_resto(linha, dose, restos):
+    """A depreciação dentro de um custo maior: a conta de insumos menos a depreciação é o custo de venda que a companhia mostra à parte, no mesmo ano, em documento já entregue."""
+    servem = [p for p in restos if CUSTO_DE_VENDA.search(p["nome"]) and re.match(r"3\.02\.|7\.02\.\d\d\.\d\d", p["conta"]) and p["entregue"] <= linha["filing_date"]]
+    if not servem:
+        return None
+    # Primeiro o próprio documento e a mesma demonstração.
+    p = min(servem, key=lambda p: (p["documento"] != linha["document_id"], p["consolidado"].lower() != linha["consolidated"].lower(), p["entregue"], p["documento"], p["conta"]))
+    quadro = "o valor adicionado" if p["quadro"] == "DVA" else "a demonstração do resultado"
+    return "correct", -dose[0], (f"o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz {mil(dose[0])}, que estão dentro dos insumos: a {p['insumos']} menos a depreciação dá "
+                                 f"{mil(abs(Decimal(p['valor'])))}, que são o custo que {quadro} {'consolidado' if p['consolidado'].lower() == 'true' else 'individual'} do documento {p['documento']}, de {p['entregue']}, "
+                                 f"mostra à parte na {p['conta']} ({p['nome']}), de {p['ini']} a {p['fim']}: a depreciação foi lançada como custo"), linha["filing_date"]
+
+
 def corrigir_pelo_ano(chave, doses, linhas):
-    """A depreciação dentro de um custo maior: a conta de insumos menos a depreciação dá o mesmo número em outra janela acumulada do mesmo ano, e só a depreciação cresceu."""
+    """A depreciação dentro de um custo maior: a conta de insumos menos a depreciação dá o mesmo número em outra janela acumulada do mesmo ano, e só a depreciação cresceu.
+
+    Se o par só é entregue depois, a conta fica vazia desde a entrega: o zero, somado às janelas vizinhas, daria doze meses errados na visão da época."""
     if chave not in doses:
         return None
     valor, custos = doses[chave]
@@ -88,6 +104,9 @@ def corrigir_pelo_ano(chave, doses, linhas):
     if not pares:
         return None
     data, outra, conta, resto = min(pares)
+    if data > linha["filing_date"]:
+        return "restrict", None, (f"o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, e o fluxo de caixa traz {mil(valor)}, que estão dentro dos insumos ({conta}). "
+                                  f"A prova só chega em {data}, com o documento {outra[0]}: a conta fica vazia"), linha["filing_date"]
     return "correct", -valor, (f"o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz {mil(valor)}, que estão dentro dos insumos: a {conta} menos a depreciação dá "
                                f"{mil(resto)} aqui e também de {outra[2]} a {outra[3]}, no documento {outra[0]}. O que cresce de uma janela para a outra é a depreciação, lançada como custo"), data
 
@@ -113,16 +132,32 @@ def corrigir_omitida(janela, provas):
     return None
 
 
-def regras(ocupadas):
-    janelas, provas, saida = defaultdict(dict), defaultdict(list), []
+def ler_janelas():
+    """({janela: {conta: linha}}, {canonical_id da 7.04.01: provas})"""
+    janelas, provas = defaultdict(dict), defaultdict(list)
     for r in ler("linhas.csv"):
         janelas[r["document_id"], r["consolidated"], r["start_date"], r["end_date"]][r["account_code"]] = r
     for p in ler("provas.csv"):
         provas[p["canonical_id"]].append(p)
-    omitidas = {j: q for j, q in janelas.items() if Decimal(q["7.04.01"]["analytic_value"]) == 0}
-    linhas = {j: q["7.04.01"] for j, q in omitidas.items()}
-    doses = {j: d for j, q in omitidas.items() if (d := do_custo(q, provas[linhas[j]["canonical_id"]]))}
-    feitas = {j: f for j, q in omitidas.items() if (f := corrigir_omitida(q, provas[linhas[j]["canonical_id"]]) or corrigir_pelo_ano(j, doses, linhas))}
+    return janelas, provas
+
+
+def omitidas():
+    """({janela: linha da 7.04.01}, {janela: provas}, {janela: do_custo}) das que vêm zeradas."""
+    janelas, provas = ler_janelas()
+    linhas = {j: q["7.04.01"] for j, q in janelas.items() if Decimal(q["7.04.01"]["analytic_value"]) == 0}
+    das_janelas = {j: provas[r["canonical_id"]] for j, r in linhas.items()}
+    return linhas, das_janelas, {j: d for j in linhas if (d := do_custo(janelas[j], das_janelas[j]))}
+
+
+def regras(ocupadas):
+    saida = []
+    janelas, provas = ler_janelas()
+    linhas, das_janelas, doses = omitidas()
+    restos = defaultdict(list)
+    for p in ler("restos.csv"):
+        restos[p["canonical_id"]].append(p)
+    feitas = {j: f for j, r in linhas.items() if (f := corrigir_omitida(janelas[j], das_janelas[j]) or corrigir_pelo_resto(r, doses.get(j), restos[r["canonical_id"]]) or corrigir_pelo_ano(j, doses, linhas))}
     como_custo = [(linhas[j]["company_id"], j[1], date.fromisoformat(j[3])) for j, f in feitas.items()
                   if f[2].endswith("como custo") or j in doses and any(abs(custo - doses[j][0]) <= FOLGA / 2 for custo in doses[j][1].values())]
     for j in [j for j in doses if j not in feitas]:

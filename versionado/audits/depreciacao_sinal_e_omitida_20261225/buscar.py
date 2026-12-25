@@ -12,7 +12,7 @@ import zipfile
 
 import polars as pl
 
-from gerar_regras import AQUI, NOME, SELETORES
+from gerar_regras import AQUI, FOLGA, NOME, SELETORES, omitidas
 
 c = pl.col
 JANELA = ["document_id", "consolidated", "start_date", "end_date"]
@@ -35,6 +35,30 @@ def custos(pasta, documentos):
                         "document_id", pl.lit(achado[1] == "con").alias("consolidated"), c("DT_INI_EXERC").alias("start_date"), c("DT_FIM_EXERC").alias("end_date"), c("CD_CONTA").alias("account_code"),
                         c("DS_CONTA").alias("account_name"), (c("VL_CONTA").cast(pl.Decimal(38, 10)) * pl.when(c("ESCALA_MOEDA").str.starts_with("MIL")).then(1000).otherwise(1)).alias("analytic_value")))
     return pl.concat(partes)
+
+
+def restos(pasta):
+    """Lê linhas.csv e provas.csv já escritos. Os custos mostrados à parte (3.02.xx da demonstração do resultado, 7.02.xx do valor adicionado), da mesma companhia e com o mesmo começo de período,
+    iguais à conta de insumos menos a depreciação."""
+    linhas, _, doses = omitidas()
+    casos = pl.DataFrame([{"canonical_id": linhas[j]["canonical_id"], "empresa": linhas[j]["company_id"][-6:], "ini": j[2], "ate": j[3], "insumos": conta, "resto": custo - valor}
+                          for j, (valor, contas) in doses.items() for conta, custo in contas.items() if custo - valor > FOLGA], schema_overrides={"resto": pl.Decimal(38, 10)})
+    partes = []
+    for caminho in sorted(Path(pasta).glob("*_cia_aberta_*.zip")):
+        with zipfile.ZipFile(caminho) as z:
+            def tabela(nome):
+                return pl.read_csv(z.read(nome), separator=";", encoding="latin-1", quote_char=None, infer_schema=False, truncate_ragged_lines=True).with_columns(c("CD_CVM").str.zfill(6)).filter(
+                    c("CD_CVM").is_in(casos["empresa"].unique().to_list()))
+            indice = next(n for n in z.namelist() if re.fullmatch(r"(itr|dfp)_cia_aberta_\d{4}\.csv", n))
+            chave = tabela(indice).select("CD_CVM", "DT_REFER", "VERSAO", c("ID_DOC").alias("documento"), c("DT_RECEB").alias("entregue")).unique()
+            for nome in z.namelist():
+                if achado := re.search(r"_(DVA|DRE)_(con|ind)_\d{4}\.csv", nome):
+                    t = tabela(nome).filter(c("CD_CONTA").str.contains(r"^(3|7)\.02\.\d\d(\.\d\d)?$")).join(chave, on=["CD_CVM", "DT_REFER", "VERSAO"])
+                    partes.append(t.select(c("CD_CVM").alias("empresa"), "documento", "entregue", pl.lit(achado[2] == "con").alias("consolidado"), pl.lit(achado[1]).alias("quadro"), c("CD_CONTA").alias("conta"),
+                                           c("DS_CONTA").alias("nome"), c("DT_INI_EXERC").alias("ini"), c("DT_FIM_EXERC").alias("fim"),
+                                           (c("VL_CONTA").cast(pl.Decimal(38, 10)) * pl.when(c("ESCALA_MOEDA").str.starts_with("MIL")).then(1000).otherwise(1)).alias("valor")))
+    iguais = casos.join(pl.concat(partes), on=["empresa", "ini"]).filter((c("fim") >= c("ate")) & ((c("valor").abs() - c("resto")).abs() <= FOLGA / 2))
+    escrever("restos.csv", iguais.select("canonical_id", "insumos", *PROVA[1:7], "ini", "fim", "valor").unique().sort("canonical_id", "insumos", "entregue", "documento", "consolidado", "conta"), "valor")
 
 
 def main(depreciacao, controles, pasta):
@@ -61,6 +85,7 @@ def main(depreciacao, controles, pasta):
     quadro = dva.filter(c("account_code").is_in(["7.03", "7.04", "7.04.01", "7.05"])).join(alvo.select(JANELA), on=JANELA, how="semi")
     escrever("linhas.csv", quadro.select(COLUNAS).sort("document_id", "consolidated", "start_date", "end_date", "account_code"), "analytic_value")
     escrever("provas.csv", provas.select(PROVA).sort(PROVA), "valor")
+    restos(pasta)
 
 
 def escrever(nome, tabela, valor):

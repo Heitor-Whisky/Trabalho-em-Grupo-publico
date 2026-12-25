@@ -585914,8 +585914,8 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=10793",
    "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DVA, 2010-01-01 a 2010-06-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 1886 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 17168 mil aqui e também de 2010-01-01 a 2010-09-30, no documento 12426. O que cresce de uma janela para a outra é a depreciação, lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
-   "evidence_available_date": "2011-11-08",
+   "source_location": "DVA, 2010-01-01 a 2010-06-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 1886 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 17168 mil, que são o custo que o valor adicionado individual do documento 5645, de 2011-03-26, mostra à parte na 7.02.04.01 (Custo dos imoveis vendidos), de 2010-01-01 a 2010-12-31: a depreciação foi lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
+   "evidence_available_date": "2011-08-11",
    "review_date": "2026-12-25"
   },
   {
@@ -585972,8 +585972,8 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=10793",
    "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DVA, 2010-01-01 a 2010-06-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 9950 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 17168 mil aqui e também de 2010-01-01 a 2010-09-30, no documento 12426. O que cresce de uma janela para a outra é a depreciação, lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
-   "evidence_available_date": "2011-11-08",
+   "source_location": "DVA, 2010-01-01 a 2010-06-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 9950 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 17168 mil, que são o custo que o valor adicionado consolidado do documento 5645, de 2011-03-26, mostra à parte na 7.02.04.01 (Custo dos Imoveis vendidos), de 2010-01-01 a 2010-12-31: a depreciação foi lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
+   "evidence_available_date": "2011-08-11",
    "review_date": "2026-12-25"
   },
   {
@@ -586716,7 +586716,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12426",
    "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DVA, 2010-01-01 a 2010-09-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 2718 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 17168 mil aqui e também de 2010-01-01 a 2010-06-30, no documento 10793. O que cresce de uma janela para a outra é a depreciação, lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
+   "source_location": "DVA, 2010-01-01 a 2010-09-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 2718 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 17168 mil, que são o custo que o valor adicionado individual do documento 5645, de 2011-03-26, mostra à parte na 7.02.04.01 (Custo dos imoveis vendidos), de 2010-01-01 a 2010-12-31: a depreciação foi lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
    "evidence_available_date": "2011-11-08",
    "review_date": "2026-12-25"
   },
@@ -586774,7 +586774,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=12426",
    "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DVA, 2010-01-01 a 2010-09-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 15228 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 17168 mil aqui e também de 2010-01-01 a 2010-06-30, no documento 10793. O que cresce de uma janela para a outra é a depreciação, lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
+   "source_location": "DVA, 2010-01-01 a 2010-09-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 15228 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 17168 mil, que são o custo que o valor adicionado consolidado do documento 5645, de 2011-03-26, mostra à parte na 7.02.04.01 (Custo dos Imoveis vendidos), de 2010-01-01 a 2010-12-31: a depreciação foi lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
    "evidence_available_date": "2011-11-08",
    "review_date": "2026-12-25"
   },
@@ -589945,16 +589945,15 @@
     "exercise_order": "ÚLTIMO",
     "canonical_id": "012f9ec5058d7a927d3a9af8869698c87a40f40b002dde6b7dae48ee8e5c082d"
    },
-   "action": "correct",
-   "corrected_value": "-2070000",
+   "action": "restrict",
    "review_status": "approved",
    "reason": "depreciation_omitted_from_value_added",
    "category": "documentary_statement_review",
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=20113",
    "source_sha256": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842",
-   "source_location": "DVA, 2012-01-01 a 2012-06-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 2070 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 12185 mil aqui e também de 2012-01-01 a 2012-09-30, no documento 22097. O que cresce de uma janela para a outra é a depreciação, lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
-   "evidence_available_date": "2012-11-05",
+   "source_location": "DVA, 2012-01-01 a 2012-06-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, e o fluxo de caixa traz R$ 2070 mil, que estão dentro dos insumos (7.02.01). A prova só chega em 2012-11-05, com o documento 22097: a conta fica vazia. Regra depreciacao_sinal_e_omitida_20261225",
+   "evidence_available_date": "2012-08-06",
    "review_date": "2026-12-25"
   },
   {
@@ -590003,16 +590002,15 @@
     "exercise_order": "ÚLTIMO",
     "canonical_id": "e1def16bc288c227e1d8de62d898bc273701f27fc2478036a7e26e3f4163e94d"
    },
-   "action": "correct",
-   "corrected_value": "-13425000",
+   "action": "restrict",
    "review_status": "approved",
    "reason": "depreciation_omitted_from_value_added",
    "category": "documentary_statement_review",
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=20113",
    "source_sha256": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842",
-   "source_location": "DVA, 2012-01-01 a 2012-06-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 13425 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 119557 mil aqui e também de 2012-01-01 a 2012-09-30, no documento 22097. O que cresce de uma janela para a outra é a depreciação, lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
-   "evidence_available_date": "2012-11-05",
+   "source_location": "DVA, 2012-01-01 a 2012-06-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, e o fluxo de caixa traz R$ 13425 mil, que estão dentro dos insumos (7.02.01). A prova só chega em 2012-11-05, com o documento 22097: a conta fica vazia. Regra depreciacao_sinal_e_omitida_20261225",
+   "evidence_available_date": "2012-08-06",
    "review_date": "2026-12-25"
   },
   {
@@ -590839,8 +590837,8 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=27249",
    "source_sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
-   "source_location": "DVA, 2013-01-01 a 2013-03-31: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 815 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 44548 mil aqui e também de 2013-01-01 a 2013-06-30, no documento 30230. O que cresce de uma janela para a outra é a depreciação, lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
-   "evidence_available_date": "2013-08-06",
+   "source_location": "DVA, 2013-01-01 a 2013-03-31: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 815 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 44548 mil, que são o custo que a demonstração do resultado individual do documento 27249, de 2013-05-13, mostra à parte na 3.02.01 (Custo de Imóveis Vendidos), de 2013-01-01 a 2013-03-31: a depreciação foi lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
+   "evidence_available_date": "2013-05-13",
    "review_date": "2026-12-25"
   },
   {
@@ -590897,8 +590895,8 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=27249",
    "source_sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
-   "source_location": "DVA, 2013-01-01 a 2013-03-31: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 7107 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 44548 mil aqui e também de 2013-01-01 a 2013-06-30, no documento 30230. O que cresce de uma janela para a outra é a depreciação, lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
-   "evidence_available_date": "2013-08-06",
+   "source_location": "DVA, 2013-01-01 a 2013-03-31: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 7107 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 44548 mil, que são o custo que a demonstração do resultado consolidado do documento 27249, de 2013-05-13, mostra à parte na 3.02.01 (Custo de Imóveis Vendidos), de 2013-01-01 a 2013-03-31: a depreciação foi lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
+   "evidence_available_date": "2013-05-13",
    "review_date": "2026-12-25"
   },
   {
@@ -591935,7 +591933,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=37474",
    "source_sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
-   "source_location": "DVA, 2013-01-01 a 2013-03-31: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 815 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 44548 mil aqui e também de 2013-01-01 a 2013-06-30, no documento 30230. O que cresce de uma janela para a outra é a depreciação, lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
+   "source_location": "DVA, 2013-01-01 a 2013-03-31: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 815 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 44548 mil, que são o custo que a demonstração do resultado individual do documento 37474, de 2014-05-13, mostra à parte na 3.02.01 (Custo de Imóveis Vendidos), de 2013-01-01 a 2013-03-31: a depreciação foi lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
    "evidence_available_date": "2014-05-13",
    "review_date": "2026-12-25"
   },
@@ -591993,7 +591991,7 @@
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=37474",
    "source_sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
-   "source_location": "DVA, 2013-01-01 a 2013-03-31: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 7107 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 44548 mil aqui e também de 2013-01-01 a 2013-06-30, no documento 30230. O que cresce de uma janela para a outra é a depreciação, lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
+   "source_location": "DVA, 2013-01-01 a 2013-03-31: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 7107 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 44548 mil, que são o custo que a demonstração do resultado consolidado do documento 37474, de 2014-05-13, mostra à parte na 3.02.01 (Custo de Imóveis Vendidos), de 2013-01-01 a 2013-03-31: a depreciação foi lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
    "evidence_available_date": "2014-05-13",
    "review_date": "2026-12-25"
   },
@@ -593890,14 +593888,15 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "b4ed686f197b1a3f4acadfabad7274a03b716cf33521255e5f0e950c1fe9195b"
    },
-   "action": "restrict",
+   "action": "correct",
+   "corrected_value": "-4017000",
    "review_status": "approved",
    "reason": "depreciation_omitted_from_value_added",
    "category": "documentary_statement_review",
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=58622",
    "source_sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
-   "source_location": "DVA, 2015-01-01 a 2015-06-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, o fluxo de caixa traz R$ 4017 mil, e nas janelas vizinhas a companhia lança a depreciação como custo. Nada prova quanto dela está nos insumos desta janela: a conta fica vazia. Regra depreciacao_sinal_e_omitida_20261225",
+   "source_location": "DVA, 2015-01-01 a 2015-06-30: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 4017 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 19774 mil, que são o custo que o valor adicionado individual do documento 53952, de 2016-03-09, mostra à parte na 7.02.04.01 (Custo dos imoveis vendidos), de 2015-01-01 a 2015-12-31: a depreciação foi lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
    "evidence_available_date": "2016-08-09",
    "review_date": "2026-12-25"
   },
@@ -594775,14 +594774,15 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "c0ae263e754f0642f9606f112d64843ad2b6c08f219adfa3a6ac57496e6fc04b"
    },
-   "action": "restrict",
+   "action": "correct",
+   "corrected_value": "-999000",
    "review_status": "approved",
    "reason": "depreciation_omitted_from_value_added",
    "category": "documentary_statement_review",
    "expected_normalized_value": "0",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=7390",
    "source_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
-   "source_location": "DVA, 2010-01-01 a 2010-03-31: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, o fluxo de caixa traz R$ 999 mil, e nas janelas vizinhas a companhia lança a depreciação como custo. Nada prova quanto dela está nos insumos desta janela: a conta fica vazia. Regra depreciacao_sinal_e_omitida_20261225",
+   "source_location": "DVA, 2010-01-01 a 2010-03-31: o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz R$ 999 mil, que estão dentro dos insumos: a 7.02.01 menos a depreciação dá R$ 3002 mil, que são o custo que a demonstração do resultado individual do documento 7390, de 2011-05-09, mostra à parte na 3.02.01 (Custo de Imóveis Vendidos), de 2010-01-01 a 2010-03-31: a depreciação foi lançada como custo. Regra depreciacao_sinal_e_omitida_20261225",
    "evidence_available_date": "2011-05-09",
    "review_date": "2026-12-25"
   },

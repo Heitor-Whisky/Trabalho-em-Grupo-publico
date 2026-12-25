@@ -229,9 +229,18 @@ def test_depreciacao_dentro_de_um_custo_maior(geradores, catalogo):
     semestre, nove = ("1", "True", "2012-01-01", "2012-06-30"), ("2", "True", "2012-01-01", "2012-09-30")
     linhas = {semestre: {"company_id": "A", "filing_date": "2012-08-01"}, nove: {"company_id": "A", "filing_date": "2012-11-01"}}
     doses = {semestre: (Decimal(13 * m), {"7.02.01": Decimal(132 * m)}), nove: (Decimal(20 * m), {"7.02.01": Decimal(139 * m)})}
-    assert corrigir(semestre, doses, linhas)[::3] == ("correct", "2012-11-01") and corrigir(nove, doses, linhas)[1] == -20 * m
+    assert corrigir(semestre, doses, linhas)[::3] == ("restrict", "2012-08-01") and corrigir(nove, doses, linhas)[1] == -20 * m
     assert corrigir(semestre, doses | {nove: (Decimal(20 * m), {"7.02.01": Decimal(150 * m)})}, linhas) is None  # o resto do custo também mudou
     assert corrigir(semestre, doses | {nove: (Decimal(13 * m), {"7.02.01": Decimal(132 * m)})}, linhas) is None  # a depreciação não cresceu: não prova nada
-    # São Carlos: 2012 com prova, e o semestre de 2015 sem par.
+    resto = {"insumos": "7.02.01", "documento": "9", "entregue": "2012-08-01", "consolidado": "True", "quadro": "DRE", "conta": "3.02.01", "nome": "Custo de Imóveis Vendidos", "ini": "", "fim": "",
+             "valor": "-119000000"}
+    pelo_resto = geradores["depreciacao"].corrigir_pelo_resto
+    linha = linhas[semestre] | {"document_id": "1", "consolidated": "True"}
+    assert pelo_resto(linha, doses[semestre], [resto])[1::2] == (-13 * m, "2012-08-01")
+    assert pelo_resto(linha, doses[semestre], [resto | {"entregue": "2012-11-01"}]) is None
+    assert pelo_resto(linha, doses[semestre], [resto | {"nome": "Materiais, Energia e Outros"}]) is None
+    # São Carlos: o semestre de 2012 só tem prova na reapresentação, o 1T13 a tem no próprio documento, e o semestre de 2015 do consolidado não tem.
+    assert certo(catalogo, "DVA_DEPRECIATION_OMITTED_20113_", "2012-06-30") == {"7.04.01": None}
+    assert certo(catalogo, "DVA_DEPRECIATION_OMITTED_27249_cf6976d2", "2013-03-31") == {"7.04.01": -7107}
     assert certo(catalogo, "DVA_DEPRECIATION_OMITTED_22097_", "2012-09-30")["7.04.01"] is not None
     assert certo(catalogo, "DVA_DEPRECIATION_OMITTED_49523_", "2015-06-30") == {"7.04.01": None}
