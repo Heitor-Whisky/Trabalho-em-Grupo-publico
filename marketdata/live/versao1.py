@@ -319,10 +319,10 @@ def cloned_rules(rules: list, new: pl.DataFrame, stored_version: pl.DataFrame) -
     return out
 
 
-def _own_evidence_date(rule: dict, target: str, filed: dict, values: dict) -> Optional[str]:
+def _own_evidence_date(rule: dict, target: str, consolidated: bool, filed: dict, values: dict) -> Optional[str]:
     """The date the evidence of a copied metadata rule was public in the version it is copied to, or None when it stays the rule's own. Only for the evidence E2 of
     docs/DOCUMENTARY_METADATA.md, which is the document's own revenue against the nine months of an earlier ITR: when the rule is dated by the filing of its own document (the
-    stored version) and the first version carries the same revenue in the same line (``values``: document -> revenue of the shared lines, in reais), it proved the same on its own
+    stored version) and the first version carries the same revenue in the same line (``values``: document and scope -> revenue of the shared lines, in reais), it proved the same on its own
     filing, or on the ITR's if later."""
     try:
         evidence = json.loads(rule["source"]["locator"])
@@ -331,7 +331,7 @@ def _own_evidence_date(rule: dict, target: str, filed: dict, values: dict) -> Op
         return None
     source = rule["match"]["document_key"].split("|")[-1]
     dates = [filed.get(target), filed.get(nine_months.split("|")[-1])]
-    if rule["evidence_available_date"] != filed.get(source) or None in dates or revenue not in values.get(target, ()):
+    if rule["evidence_available_date"] != filed.get(source) or None in dates or revenue not in values.get((target, consolidated), ()):
         return None
     return max(dates)
 
@@ -349,14 +349,14 @@ def cloned_metadata(rules: list, new: pl.DataFrame, stored_version: pl.DataFrame
     shared = list(_same_lines(new, source).iter_rows(named=True))
     for row in shared:
         if row["statement_type"] == "DRE" and row["account_code"] == "3.01":
-            values.setdefault(row["document_id"], set()).add(row["value_original_canonical"] * {"MIL": 1000, "MILHAO": 1000000}.get(row["scale"], 1))
+            values.setdefault((row["document_id"], row["consolidated"]), set()).add(row["value_original_canonical"] * {"MIL": 1000, "MILHAO": 1000000}.get(row["scale"], 1))
     for row in shared:
         for rule in by_canonical[row["_from_canonical"]]:
             key = rule["match"]["document_key"].split("|")
             match = rule["match"] | {"canonical_id": row["canonical_id"], "filing_version": int(row["filing_version"]),
                                      "document_key": "|".join(key[:3] + [str(row["filing_version"]), row["document_id"]])}
             copy_ = _clone(rule, match, f"V1RAD{row['document_id']}")
-            if since := _own_evidence_date(rule, row["document_id"], filed or {}, values):
+            if since := _own_evidence_date(rule, row["document_id"], row["consolidated"], filed or {}, values):
                 copy_["evidence_available_date"] = since
                 copy_["reason"] += " A prova é a receita do próprio documento contra a dos nove meses, e a versão 1 já a trazia: vale desde a entrega dela."
             out.append(copy_)

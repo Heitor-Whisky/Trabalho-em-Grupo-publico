@@ -53,6 +53,7 @@ def rodadas(tmp_path, monkeypatch):
 
 def test_as_regras_vem_dos_arquivos_da_publicacao_e_a_familia_fica_com_a_mais_recente():
     regras = at.carregar_regras(ROOT, NOVAS)
+    assert "data_tardia_herdada_20261224" not in {r["id"] for r in regras + at.carregar_regras(ROOT, ["versionado/live/regras_release/data_tardia_herdada_20261224.json"])}  # só move data
     ids = [r["id"] for r in regras]
     assert [r["id"] for r in regras if r["nova"]] == [Path(n).stem for n in NOVAS] and not any(i.startswith("veiculo_20261208") for i in ids)
     assert ids.index("primeiro_trimestre") < ids.index("acumulado_contraditado_20261209") < ids.index("rota_dre_20261208") < ids.index("conflito_rotas_20261208")

@@ -33,7 +33,8 @@ core_internal_gap_variables, for example) follow it (summary_changes).
   A cell without any mark takes those of the changed cells its own formula reads, along the chain (inherited_marks), as far as the rule names the variable.
 - ``causas`` (optional, with ``marcas``): gap causes (gap_diagnostics) the rule produces; a gap-lock row of a covered name with one of these causes follows the rule
   even without a date (the per-cause count).
-- ``so_data`` (optional, true, with ``marcas``): the rule moves only when a value is known, so it never covers a cell whose value changed.
+- ``so_data`` (optional, true, with ``marcas``): the rule moves only when a value is known, so it covers a cell only when nothing
+  but its date changed, and never another date of the series.
 
 Every change outside the companies with a new input must match a rule, or the release stops listing every one that did not; the receipt counts, per rule, the rewritten cells, the changed
 columns and the gaps it explains. The same rule must cover every company: a rule file names no company.
@@ -339,10 +340,14 @@ GAP_COMPANION = ("gap", "gap_cause", "gap_operand", "route_class")  # companions
 def series_rules(cells: Optional[pl.DataFrame], rules: list) -> pl.DataFrame:
     """(company_id, variable, _regra_serie): the first rule that covers some changed cell of the company and variable (attach_cells over ``cells``, update.rewrite_gate's
     sources_out with ``_marcas``). A gap class or cause is a property of the series: a rule that creates or empties a value at its edge moves the class of every gap of it
-    (leading, trailing, internal, never), and a gap next to it may change cause (R5e, 12/12/2026)."""
+    (leading, trailing, internal, never), and a gap next to it may change cause (R5e, 12/12/2026).
+    A cell that only changed its reasons speaks for itself alone, and so does a rule that only moves dates (DATE_ONLY): neither moves another date of the series."""
     schema = {"company_id": pl.String, "variable": pl.String, "_regra_serie": pl.String}
     if cells is None or not cells.height:
         return pl.DataFrame(schema=schema)
+    if "campo_unico" in cells.columns:
+        cells = cells.filter(pl.col("campo_unico").ne_missing("reasons"))
+    rules = [r for r in rules if not r.get(DATE_ONLY)]
     key = [c for c in ("company_id", "reference_date", "variable", "_marcas") if c in cells.columns]
     moved = cells.filter("mudou_valor") if "mudou_valor" in cells.columns else cells
     covered = attach_cells(cells.select(key).unique(), rules, moved).filter(pl.col("regra").is_not_null())

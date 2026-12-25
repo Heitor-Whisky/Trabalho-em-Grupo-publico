@@ -55,13 +55,13 @@ SAIDA = {"lado": pl.String, "company_id": pl.String, "reference_date": pl.String
 
 
 def carregar_regras(root: Path, novas=()) -> list:
-    """As regras com marcas, na ordem em que são tentadas: as de ``novas`` (caminhos), depois as outras de REGRAS, só a mais recente de cada família
+    """As regras com marcas, na ordem em que são tentadas: as de ``novas`` (caminhos), depois as outras de REGRAS, sem as que só movem a data (rules.DATE_ONLY: aqui toda célula mudou de valor ou de estado), só a mais recente de cada família
     (veiculo_20261208_marcas e veiculo_20261213b são uma), na ordem de ORDEM. O primeiro trimestre sai do acumulado contraditado como causa própria, antes dele."""
     familia = lambda rid: re.sub(r"_\d{8}.*", "", rid)
-    pedidas = rule_files.load(novas, root)
+    pedidas = [r for r in rule_files.load(novas, root) if not r.get(rule_files.DATE_ONLY)]
     if sem := [r["id"] for r in pedidas if not rule_files.marked(r)]:
         raise rule_files.RuleError(f"regra sem marcas não atribui célula: {sem}")
-    todas = rule_files.load(sorted(p.relative_to(root) for p in (Path(root) / REGRAS).glob("*.json")), root)
+    todas = [r for r in rule_files.load(sorted(p.relative_to(root) for p in (Path(root) / REGRAS).glob("*.json")), root) if not r.get(rule_files.DATE_ONLY)]
     antigas = {}
     for r in sorted(todas, key=lambda r: r["id"]):
         marcas = r.get("marcas") or MARCAS_A_MAIS.get(r["id"])
