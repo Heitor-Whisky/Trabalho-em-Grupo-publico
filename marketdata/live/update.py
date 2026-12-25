@@ -1241,22 +1241,26 @@ def _changed_cells(old: pl.DataFrame, new: pl.DataFrame, variables: list) -> pl.
 
 def _first_version_cells(wrong: pl.DataFrame, first_versions: list, old_path: Path, new_path: Path) -> set:
     """Rewritten cells (``wrong``) a first version of the RAD that entered explains, as (company_id, reference_date, variable): the cell reads it now and did not before
-    (component_documents, by its document_key or its number alone); or its calculation weighs it now and did not before (calculation_json: a comparison between versions, such as
-    the one that leaves the accounting basis unproven after a restatement the earlier run could not see); or the cell reads one of these by its own formula (rules.read_from)."""
+    (component_documents, by its document_key or its number alone); or its calculation weighs it now and did not before (calculation_json) and the check of the accounting basis,
+    which compares the versions, fails now and did not before (rules.UNPROVEN_BASIS in the reasons: a cited version alone decides nothing, since the check lists every difference
+    between versions, also when it passes); or the cell reads one of these by its own formula (rules.read_from)."""
     from marketdata.live import rules as rule_files
 
     key = ["company_id", "reference_date", "variable"]
     ids = sorted({*first_versions, *(k.rsplit("|", 1)[-1] for k in first_versions)})
     cites = lambda column: pl.col(column).fill_null(pl.lit([], dtype=pl.List(pl.String))).list.eval(pl.element().is_in(ids)).list.any()
     roots = set(wrong.filter(cites("component_documents@novo") & ~cites("component_documents")).select(key).rows())
-    cells = wrong.select(key).filter(pl.col("company_id").is_in(sorted({k.split("|", 1)[0] for k in first_versions})))
-    if cells.height:
+    lineage = _formulas([old_path, new_path], wrong.select(key))
+    unproven = [set(frame.filter(pl.col("_avisos").list.eval(pl.element().is_in(sorted(rule_files.UNPROVEN_BASIS))).list.any()).select(key).rows()) for frame in lineage]
+    failed = wrong.select(key).filter(pl.Series([cell in unproven[1] and cell not in unproven[0] for cell in wrong.select(key).iter_rows()], dtype=pl.Boolean),
+                                      pl.col("company_id").is_in(sorted({k.split("|", 1)[0] for k in first_versions})))
+    if failed.height:
         weighed, whole = [], "(?:" + "|".join(re.escape(k) for k in sorted(first_versions)) + r")(?:\D|$)"  # number 72 is not number 725
         for path in (old_path, new_path):
-            text = _read_marks_source(path, cells["company_id"].unique().to_list(), cells, ("calculation_json",))
+            text = _read_marks_source(path, failed["company_id"].unique().to_list(), failed, ("calculation_json",))
             weighed.append(set() if text is None else set(text.filter(pl.col("_texto").str.contains(whole)).select(key).rows()))
         roots |= weighed[1] - weighed[0]
-    return rule_files.read_from(roots, wrong, _formulas([old_path, new_path], wrong.select(key))) if roots else roots
+    return rule_files.read_from(roots, wrong, lineage) if roots else roots
 
 
 def read_rewrites(root: Path) -> list:

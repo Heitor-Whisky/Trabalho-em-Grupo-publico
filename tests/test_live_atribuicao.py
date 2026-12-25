@@ -162,11 +162,13 @@ def test_o_documento_novo_a_versao_1_e_o_que_saiu(rodadas):
 
 def test_a_versao_1_que_o_calculo_pesa_explica_a_celula_sem_outra_causa(rodadas):
     pesa = lambda chave: json.dumps({"accounting_basis": {"revisions": [{"old_document": chave}]}})
-    antes = [_celula(v, "1") for v in ("ebit_quarter", "cfo_quarter", "assets")] + [_celula("ebit_margin", "3", formula="ratio(ebit_quarter,revenue_quarter)")]
-    depois = [_celula("ebit_quarter", None, calculation_json=pesa(V1)), _celula("cfo_quarter", None, calculation_json=pesa(V1 + "7")),
+    antes = [_celula(v, "1") for v in ("ebit_quarter", "cfo_quarter", "assets", "cash")] + [_celula("ebit_margin", "3", formula="ratio(ebit_quarter,revenue_quarter)")]
+    sem_prova = {"reasons": ["accounting_basis_unproven_after_restatement"]}
+    depois = [_celula("ebit_quarter", None, calculation_json=pesa(V1), **sem_prova), _celula("cfo_quarter", None, calculation_json=pesa(V1 + "7"), **sem_prova),
+              _celula("cash", "2", calculation_json=pesa(V1)),  # a base continua provada: a versão citada não explica
               _celula("assets", None, calculation_json=pesa(V1), reasons=[aq.SUPERSEDED]), _celula("ebit_margin", None, formula="ratio(ebit_quarter,revenue_quarter)")]
     _, celulas = rodadas(antes, depois, docs_depois=(V1, V2))
-    assert {v: c["causa"] for (v, _), c in celulas.items()} == {"ebit_quarter": at.VERSAO1, "ebit_margin": at.VERSAO1, "cfo_quarter": None, "assets": "versao_substituida_20261209"}
+    assert {v: c["causa"] for (v, _), c in celulas.items()} == {"ebit_quarter": at.VERSAO1, "ebit_margin": at.VERSAO1, "cfo_quarter": None, "cash": None, "assets": "versao_substituida_20261209"}
 
 
 def test_o_motivo_que_so_ficou_na_integracao_conta(rodadas):

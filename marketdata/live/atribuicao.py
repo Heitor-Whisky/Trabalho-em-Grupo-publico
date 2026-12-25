@@ -13,7 +13,7 @@ As causas vêm de quatro fontes:
 - **variável nova**: a variável que a rodada anterior não tinha em companhia nenhuma tem por causa a regra que a declara pelo nome, também na célula vazia;
 - **documento**: a célula nova cita documento que a rodada anterior não tinha (ou que o corte dela não alcançava), ou a antiga citava um que saiu. A
   versão anterior de um documento que a rodada anterior só tinha reapresentado é a versão 1 do RAD (``VERSAO1``). Ela também explica a célula sem outra
-  causa cujo cálculo passou a pesá-la (``calculation_json``), sem ser a linha lida: é o caso da base contábil sem prova depois da reapresentação;
+  causa cujo cálculo passou a pesá-la (``calculation_json``) e cuja base contábil deixou de ter prova por isso (``rules.UNPROVEN_BASIS`` nos motivos);
 - **derivada**: a célula sem causa própria que lê outra célula mudada herda a causa dela, seguindo a fórmula: na mesma data (receitas), doze meses antes
   (``cross_row_panel_ratio``) ou nos quatro trimestres aceitos; a cópia (``explicit_alias_``) lê a célula que repete. A R5 dava a causa mais comum da data; aqui a fonte tem de ser lida pela célula.
 
@@ -211,7 +211,7 @@ def atribuir(celulas: list, regras: list, entrou: Optional[dict] = None, saiu: f
         antes, depois = c["_documentos"]
         documento = {entrou[d] for d in depois - antes if d in entrou} | ({RETIRADO} if (antes - depois) & saiu else set())
         so_um_lado = c["tipo"] in ("so_nova", "so_anterior")
-        if not achadas and not documento and c.get("_pesados"):
+        if not achadas and not documento and c.get("_pesados") and rule_files.UNPROVEN_BASIS & (set(c["avisos_depois"]) - set(c["avisos_antes"])):
             documento = {VERSAO1}
         c["causas"] = sorted({*achadas, *documento}, key=lambda x: (not (so_um_lado and x in documento), ordem[x]))
         c.update(causa=c["causas"][0] if c["causas"] else None, derivada=False, fonte=None, marcas=sorted(apareceu), marcas_nas_duas=sorted(c["_depois"] & c["_antes"]),

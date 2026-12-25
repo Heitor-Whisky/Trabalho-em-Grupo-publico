@@ -173,7 +173,7 @@ Uma célula reescrita passa pelo `pit_no_rewrite` por um de cinco caminhos, nest
 
 1. **versão retirada** (`reescritas_versoes_fora`), acima;
 2. **regra** (`reescritas_por_regra`): a célula traz a marca da regra ou lê, pela própria fórmula, uma célula que a traz. A herança segue a fórmula até o fim (média, razão, soma dos trimestres aceitos, cópia, lucro dos controladores a partir do total) e só alcança variável que a regra declara;
-3. **versão 1 do RAD** (`reescritas_versao1`): a célula passou a ler uma versão 1 que entrou, ou o cálculo dela passou a pesá-la, ou ela lê pela fórmula uma dessas. A versão 1 que entrou só na lista reapresentada conta: o motor a conhece nas duas visões, e ela pode deixar sem prova a base contábil de um trimestre;
+3. **versão 1 do RAD** (`reescritas_versao1`): a célula passou a ler uma versão 1 que entrou, ou o cálculo dela passou a pesá-la e a conferência da base contábil deixou de ter prova (o motivo aparece na rodada nova e não na anterior), ou ela lê pela fórmula uma dessas. Citar a versão, sem o motivo, não basta. A versão 1 que entrou só na lista reapresentada conta: o motor a conhece nas duas visões, e ela pode deixar sem prova a base contábil de um trimestre;
 4. **lida** (`reescritas_lidas`): está em `versionado/live/reescritas_lidas.json`, com exatamente os dois valores com que foi lida. É o que sobra quando a causa não deixa rastro na célula; cada entrada aponta a leitura que a explica;
 5. o que não passa por nenhum para a publicação.
 

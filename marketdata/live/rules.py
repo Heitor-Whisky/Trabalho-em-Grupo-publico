@@ -140,6 +140,8 @@ def derived_spec(name: str, rule: dict, field: str):
 ACCEPTED = ROUTE_NAMES["S"]  # a twelve-month cell worked out from the four accepted quarters
 CROSS_ROW = re.compile(r"(\w+)\(t\)/\1\(t-(\d+)q\)-1")  # panel_growth.cross_row_for_key
 COPY = re.compile(r"explicit_alias_(\w+)")  # a cell that repeats another of the same date: net_debt_ebitda is net_debt_ebitda_identified
+# the check of the accounting basis failed and emptied the value (analytics/accounting_basis)
+UNPROVEN_BASIS = {"accounting_basis_unproven_after_restatement", "accounting_basis_context_insufficient", "incompatible_comparative_accounting_basis"}
 # the owners' profit is the total profit of the same window, or was emptied because its split no longer adds up to that total (services/accounting_controls)
 OWNERS_SIGNS = {"owners_equal_total_no_nci_proven", "accounting_reconciliation_divergence"}
 
