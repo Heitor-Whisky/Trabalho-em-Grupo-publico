@@ -1,0 +1,190 @@
+familia,company_id,documento,versao,consolidado,inicio,fim,resultado,motivo
+BLANK_QUARTER,BR_CVM_011207,11054,1,False,2011-04-01,2011-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+BLANK_QUARTER,BR_CVM_011207,12833,1,False,2011-07-01,2011-09-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+BLANK_QUARTER,BR_CVM_011398,58792,1,False,2016-04-01,2016-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011398,58792,1,True,2016-04-01,2016-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011398,60758,1,False,2016-07-01,2016-09-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011398,60758,1,True,2016-07-01,2016-09-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011762,49704,2,False,2014-04-01,2014-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+BLANK_QUARTER,BR_CVM_011762,49704,2,False,2015-04-01,2015-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011762,49704,2,True,2014-04-01,2014-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+BLANK_QUARTER,BR_CVM_011762,49704,2,True,2015-04-01,2015-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,31173,1,False,2012-04-01,2012-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+BLANK_QUARTER,BR_CVM_011975,31173,1,False,2013-04-01,2013-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,31173,1,True,2012-04-01,2012-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+BLANK_QUARTER,BR_CVM_011975,31173,1,True,2013-04-01,2013-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,40549,1,False,2013-04-01,2013-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,40549,1,False,2014-04-01,2014-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,40549,1,True,2013-04-01,2013-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,40549,1,True,2014-04-01,2014-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,42483,1,False,2014-07-01,2014-09-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,42483,1,True,2014-07-01,2014-09-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,50005,2,False,2014-04-01,2014-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,50005,2,False,2015-04-01,2015-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,50005,2,True,2014-04-01,2014-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,50005,2,True,2015-04-01,2015-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,98670,1,False,2019-07-01,2019-09-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,98670,1,False,2020-07-01,2020-09-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,98670,1,True,2019-07-01,2019-09-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_011975,98670,1,True,2020-07-01,2020-09-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_014451,89569,1,False,2019-07-01,2019-09-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_014451,89569,1,True,2019-07-01,2019-09-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_019305,40537,1,False,2013-04-01,2013-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+BLANK_QUARTER,BR_CVM_019305,40537,1,False,2014-04-01,2014-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_019305,40537,1,True,2013-04-01,2013-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+BLANK_QUARTER,BR_CVM_019305,40537,1,True,2014-04-01,2014-06-30,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_020036,24165,1,False,2012-10-01,2012-12-31,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_020036,24165,1,True,2012-10-01,2012-12-31,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_020036,34372,1,False,2012-10-01,2012-12-31,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_020036,34372,1,False,2013-10-01,2013-12-31,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_020036,34372,1,True,2012-10-01,2012-12-31,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+BLANK_QUARTER,BR_CVM_020036,34372,1,True,2013-10-01,2013-12-31,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
+ISOLATED_QUARTER,BR_CVM_000701,89335,1,True,2018-07-01,2018-09-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
+ISOLATED_QUARTER,BR_CVM_004448,162721,1,True,2025-07-01,2025-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Nenhum outro quadro confirma o trimestre.
+ISOLATED_QUARTER,BR_CVM_004820,10743,1,True,2011-04-01,2011-06-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
+ISOLATED_QUARTER,BR_CVM_004820,20440,1,True,2011-04-01,2011-06-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
+ISOLATED_QUARTER,BR_CVM_007595,11098,1,True,2010-04-01,2010-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+ISOLATED_QUARTER,BR_CVM_007595,11098,1,True,2011-04-01,2011-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+ISOLATED_QUARTER,BR_CVM_008672,20715,1,True,2011-04-01,2011-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+ISOLATED_QUARTER,BR_CVM_008818,140860,1,False,2023-04-01,2023-06-30,corrigida aqui,leitura do documento
+ISOLATED_QUARTER,BR_CVM_009040,67905,1,True,2017-04-01,2017-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+ISOLATED_QUARTER,BR_CVM_012190,162498,1,True,2025-07-01,2025-09-30,espera a próxima atualização,"O documento ainda não está nas tabelas da rodada. Certo: EBIT 47.156, antes do imposto 30.930, imposto -10.295 e lucro 20.635."
+ISOLATED_QUARTER,BR_CVM_012190,67900,2,True,2016-04-01,2016-06-30,fica como publicado,"A Bombril reapresentou 2016: os três trimestres reapresentados (-23.795, -26.847 e -31.876) somam os nove meses."
+ISOLATED_QUARTER,BR_CVM_012262,20712,1,True,2011-04-01,2011-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+ISOLATED_QUARTER,BR_CVM_012823,130505,1,True,2022-04-01,2022-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+ISOLATED_QUARTER,BR_CVM_014451,142992,1,True,2024-07-01,2024-09-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
+ISOLATED_QUARTER,BR_CVM_014451,153152,1,True,2024-07-01,2024-09-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
+ISOLATED_QUARTER,BR_CVM_014460,30741,1,True,2013-04-01,2013-06-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
+ISOLATED_QUARTER,BR_CVM_014605,59102,1,False,2015-04-01,2015-06-30,corrigida aqui,leitura do documento
+ISOLATED_QUARTER,BR_CVM_015423,153376,1,True,2024-07-01,2024-09-30,corrigida aqui,partes em zero
+ISOLATED_QUARTER,BR_CVM_015539,40744,1,True,2014-04-01,2014-06-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
+ISOLATED_QUARTER,BR_CVM_015539,49870,1,True,2014-04-01,2014-06-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
+ISOLATED_QUARTER,BR_CVM_018597,153284,1,False,2024-07-01,2024-09-30,corrigida aqui,leitura do documento
+ISOLATED_QUARTER,BR_CVM_018724,10951,1,True,2011-04-01,2011-06-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
+ISOLATED_QUARTER,BR_CVM_019330,121648,1,True,2021-07-01,2021-09-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+ISOLATED_QUARTER,BR_CVM_019658,119705,1,True,2021-04-01,2021-06-30,corrigida aqui,leitura do documento
+ISOLATED_QUARTER,BR_CVM_019658,122024,1,True,2021-07-01,2021-09-30,corrigida aqui,leitura do documento
+ISOLATED_QUARTER,BR_CVM_020028,121442,1,True,2021-07-01,2021-09-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+ISOLATED_QUARTER,BR_CVM_020524,141053,2,True,2024-04-01,2024-06-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
+ISOLATED_QUARTER,BR_CVM_020524,150851,1,True,2024-04-01,2024-06-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
+ISOLATED_QUARTER,BR_CVM_020605,130459,1,True,2023-04-01,2023-06-30,corrigida aqui,leitura do documento
+ISOLATED_QUARTER,BR_CVM_020605,132651,1,True,2023-07-01,2023-09-30,corrigida aqui,leitura do documento
+ISOLATED_QUARTER,BR_CVM_020630,120007,1,True,2022-04-01,2022-06-30,corrigida aqui,leitura do documento
+ISOLATED_QUARTER,BR_CVM_020648,69907,1,False,2016-07-01,2016-09-30,corrigida aqui,leitura do documento
+ISOLATED_QUARTER,BR_CVM_020907,12628,1,True,2010-07-01,2010-09-30,corrigida aqui,leitura do documento
+ISOLATED_QUARTER,BR_CVM_021180,142761,1,True,2023-07-01,2023-09-30,fica como publicado,Lida em 24 e 25/12: nada mais confirma nenhum dos dois
+ISOLATED_QUARTER,BR_CVM_024805,160188,1,True,2025-04-01,2025-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+ISOLATED_QUARTER,BR_CVM_025895,152708,1,True,2025-07-01,2025-09-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
+ISOLATED_QUARTER,BR_CVM_025895,162357,1,True,2025-07-01,2025-09-30,espera a próxima atualização,"O documento ainda não está nas tabelas da rodada. Certo: antes do imposto -901, lucro -2.490 e minoritários 98."
+ISOLATED_QUARTER,BR_CVM_026034,162349,1,True,2025-07-01,2025-09-30,espera a próxima atualização,"O documento ainda não está nas tabelas da rodada. Certo: financeiro 19.462, antes do imposto 73.444, lucro 65.614, todo dos controladores."
+ISOLATED_QUARTER,BR_CVM_026077,151186,1,True,2024-04-01,2024-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+ISOLATED_QUARTER,BR_CVM_026077,151186,1,True,2025-04-01,2025-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+ISOLATED_QUARTER,BR_CVM_026077,160719,1,True,2026-04-01,2026-06-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
+OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_007870,152527,1,True,2025-01-01,2025-09-30,fica como publicado,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_011223,163164,1,True,2026-04-01,2026-06-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Certo no 2T26: controladores 59.535 e minoritários -5; no 2T25: -37.035 e -10.
+OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_019100,148148,2,True,2024-01-01,2024-03-31,corrigida aqui,partes em zero
+OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_020028,121442,1,True,2022-07-01,2022-09-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_020036,115809,2,True,2022-01-01,2022-03-31,fica como publicado,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_020036,126049,1,True,2022-01-01,2022-03-31,corrigida aqui,partes em zero
+OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_027693,143189,1,True,2023-07-01,2023-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Certo: controladores 32.579 e minoritários -74.
+OWNERS_FROM_EQUITY_STATEMENT,BR_CVM_009539,154788,1,True,2025-07-01,2025-12-31,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+OWNERS_FROM_EQUITY_STATEMENT,BR_CVM_023426,130096,1,True,2022-01-01,2022-06-30,já tratada,datas_de_prova.json já dá o valor certo (PR 226).
+OWNERS_IN_NCI_LINE,BR_CVM_003549,104648,1,True,2020-01-01,2020-03-31,já tratada,datas_de_prova.json já dá o valor certo.
+OWNERS_IN_NCI_LINE,BR_CVM_003549,104648,1,True,2021-01-01,2021-03-31,já tratada,datas_de_prova.json já dá o valor certo.
+OWNERS_IN_NCI_LINE,BR_CVM_003549,107954,1,True,2020-01-01,2020-06-30,já tratada,datas_de_prova.json já dá o valor certo.
+OWNERS_IN_NCI_LINE,BR_CVM_003549,115264,1,True,2021-01-01,2021-03-31,já tratada,datas_de_prova.json já dá o valor certo.
+OWNERS_IN_NCI_LINE,BR_CVM_020036,115809,2,True,2021-07-01,2022-03-31,fica como publicado,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_002429,129380,1,True,2022-04-01,2022-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_002429,140080,1,True,2023-04-01,2023-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_002437,142618,1,True,2024-07-01,2024-09-30,corrigida aqui,diferença de acumulados
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_002577,131724,1,True,2022-07-01,2022-09-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_003174,41290,1,True,2013-01-01,2013-03-31,corrigida aqui,leitura do documento
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_003174,45938,1,True,2013-01-01,2013-03-31,corrigida aqui,leitura do documento
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_003204,110053,1,True,2020-07-01,2020-09-30,corrigida aqui,diferença de acumulados
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_004669,160179,1,True,2025-04-01,2025-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_005380,149048,3,True,2024-01-01,2024-03-31,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_007595,130361,1,True,2023-01-01,2023-06-30,corrigida aqui,sinal dos minoritários
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_007595,141033,1,True,2023-01-01,2023-06-30,corrigida aqui,sinal dos minoritários
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_008893,137582,1,True,2023-01-01,2023-03-31,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_010960,72800,2,True,2017-04-01,2017-06-30,corrigida aqui,leitura do documento
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_011223,163164,1,True,2025-04-01,2025-06-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Certo no 2T26: controladores 59.535 e minoritários -5; no 2T25: -37.035 e -10.
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_012653,152627,1,True,2025-07-01,2025-09-30,corrigida aqui,diferença de acumulados
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_012653,160160,1,True,2026-04-01,2026-06-30,corrigida aqui,diferença de acumulados
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_012653,161867,1,True,2025-07-01,2025-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Certo no 3T25: controladores 348.574 e minoritários 129.310; no 3T26: 241.068 e 152.054.
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_012653,161867,1,True,2026-07-01,2026-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Certo no 3T25: controladores 348.574 e minoritários 129.310; no 3T26: 241.068 e 152.054.
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_013773,108093,3,True,2021-04-01,2021-06-30,corrigida aqui,leitura do documento
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_013773,119308,1,True,2021-04-01,2021-06-30,corrigida aqui,leitura do documento
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_019305,147816,1,True,2024-01-01,2024-03-31,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_019569,129242,1,True,2022-04-01,2022-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_019569,141187,1,True,2023-04-01,2023-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_019879,141101,1,True,2023-04-01,2023-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_020036,121605,2,True,2021-07-01,2021-09-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_020036,126049,1,True,2021-07-01,2022-03-31,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_020036,131859,1,True,2022-07-01,2022-09-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_020516,132055,1,True,2022-07-01,2022-09-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_020605,137375,1,True,2024-01-01,2024-03-31,corrigida aqui,leitura do documento
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_020907,12628,1,True,2011-07-01,2011-09-30,corrigida aqui,leitura do documento
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_020966,145423,1,True,2023-01-01,2023-03-31,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_020990,141205,1,True,2023-04-01,2023-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_021237,10976,1,True,2010-04-01,2010-06-30,corrigida aqui,sinal dos minoritários
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_022055,141649,4,True,2023-01-01,2023-03-31,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_022055,147889,1,True,2024-01-01,2024-03-31,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_022608,129780,1,True,2022-01-01,2022-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_022691,130453,1,True,2022-04-01,2022-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_022691,141123,1,True,2023-04-01,2023-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_023426,147895,1,True,2024-01-01,2024-03-31,corrigida aqui,"partes em zero, por datas_de_prova.json (a regra de escala da v17 já ocupa a linha)"
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_023426,153388,1,True,2024-01-01,2024-09-30,corrigida aqui,"partes em zero, por datas_de_prova.json (a regra de escala da v17 já ocupa a linha)"
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_023426,153388,1,True,2024-07-01,2024-09-30,corrigida aqui,"partes em zero, por datas_de_prova.json (a regra de escala da v17 já ocupa a linha)"
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_023426,157228,1,True,2025-01-01,2025-03-31,corrigida aqui,"partes em zero, por datas_de_prova.json (a regra de escala da v17 já ocupa a linha)"
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_024716,129729,1,True,2022-04-01,2022-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_024716,140729,2,True,2023-04-01,2023-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_024716,150880,2,True,2024-01-01,2024-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_024716,150880,2,True,2024-04-01,2024-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_024716,152976,1,True,2024-01-01,2024-09-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025119,140891,1,True,2024-04-01,2024-06-30,corrigida aqui,diferença de acumulados
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025160,155363,1,True,2025-07-01,2025-09-30,corrigida aqui,diferença de acumulados
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025160,162660,1,True,2025-07-01,2025-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Certo: controladores -92.593 e minoritários -12.456.
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025453,159769,1,True,2026-04-01,2026-06-30,corrigida aqui,diferença de acumulados
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025496,132124,2,True,2022-07-01,2022-09-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025496,142991,1,True,2023-07-01,2023-09-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025496,152969,1,True,2024-07-01,2024-09-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025690,119460,1,True,2022-04-01,2022-06-30,corrigida aqui,diferença de acumulados
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_025690,130047,1,True,2022-04-01,2022-06-30,corrigida aqui,diferença de acumulados
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_026000,140784,1,True,2023-04-01,2023-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_026000,150888,1,True,2024-04-01,2024-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_026000,160375,1,True,2025-04-01,2025-06-30,corrigida aqui,partes em zero
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_026085,141130,1,True,2024-04-01,2024-06-30,corrigida aqui,diferença de acumulados
+OWNERS_REPEAT_TOTAL,BR_CVM_026093,107868,1,True,2020-01-01,2020-06-30,fica como publicado,"A mutação, o balanço e o fluxo de caixa confirmam a parte dos controladores; o valor adicionado a pôs na linha errada."
+OWNERS_REPEAT_TOTAL,BR_CVM_026093,107868,1,True,2020-04-01,2020-06-30,fica como publicado,"A mutação, o balanço e o fluxo de caixa confirmam a parte dos controladores; o valor adicionado a pôs na linha errada."
+OWNERS_SPLIT_CONTRADICTED,BR_CVM_009989,143288,1,True,2024-07-01,2024-09-30,corrigida aqui,sinal dos minoritários
+OWNERS_SPLIT_CONTRADICTED,BR_CVM_021180,142761,1,True,2024-07-01,2024-09-30,fica como publicado,Lida em 24 e 25/12: nada mais confirma nenhum dos dois
+OWNERS_ZERO_CONTRADICTED,BR_CVM_002453,109865,1,True,2020-01-01,2020-09-30,já tratada,O catálogo da v17 já corrige.
+OWNERS_ZERO_CONTRADICTED,BR_CVM_002453,109865,1,True,2020-07-01,2020-09-30,já tratada,O catálogo da v17 já corrige.
+OWNERS_ZERO_CONTRADICTED,BR_CVM_002453,109865,1,True,2021-01-01,2021-09-30,já tratada,O catálogo da v17 já corrige.
+OWNERS_ZERO_CONTRADICTED,BR_CVM_002453,109865,1,True,2021-07-01,2021-09-30,já tratada,O catálogo da v17 já corrige.
+SIGN_FLIP,BR_CVM_004669,140549,1,True,2024-01-01,2024-06-30,já tratada,O catálogo da v17 já corrige.
+STATEMENT_PROOF,BR_CVM_004448,155957,1,True,2025-01-01,2025-12-31,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+STATEMENT_PROOF,BR_CVM_004448,160871,1,True,2025-01-01,2025-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+STATEMENT_PROOF,BR_CVM_011215,60601,1,False,2016-01-01,2016-09-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+STATEMENT_PROOF,BR_CVM_012190,65799,2,True,2016-01-01,2016-03-31,fica como publicado,"Lida em 24 e 25/12: a companhia reapresentou 2016, e só a demonstração do resultado foi atualizada: o ITR 06/2017 (semestre menos o segundo trimestre) repete o publicado"
+STATEMENT_PROOF,BR_CVM_016705,151384,1,True,2024-01-01,2024-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+STATEMENT_PROOF,BR_CVM_019623,145811,1,True,2023-01-01,2023-12-31,fica como publicado,Lida em 24 e 25/12: as duas parcelas dos não controladores (8.017 e 28.229) soma
+STATEMENT_PROOF,BR_CVM_019658,119705,1,True,2021-01-01,2021-06-30,corrigida aqui,leitura do documento
+STATEMENT_PROOF,BR_CVM_019771,119804,1,True,2022-01-01,2022-06-30,já tratada,O catálogo da v17 já corrige.
+STATEMENT_PROOF,BR_CVM_020028,121442,1,True,2021-01-01,2021-09-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+STATEMENT_PROOF,BR_CVM_020036,115809,2,True,2021-07-01,2022-03-31,fica como publicado,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+STATEMENT_PROOF,BR_CVM_020435,15223,1,True,2010-01-01,2010-12-31,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+STATEMENT_PROOF,BR_CVM_020435,25191,1,True,2011-01-01,2011-12-31,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+STATEMENT_PROOF,BR_CVM_020435,25191,1,True,2012-01-01,2012-12-31,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+STATEMENT_PROOF,BR_CVM_020435,5495,1,True,2009-01-01,2009-12-31,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+STATEMENT_PROOF,BR_CVM_020605,130459,1,True,2023-01-01,2023-06-30,corrigida aqui,leitura do documento
+STATEMENT_PROOF,BR_CVM_020630,120007,1,True,2022-01-01,2022-06-30,corrigida aqui,leitura do documento
+STATEMENT_PROOF,BR_CVM_020907,12628,1,True,2010-01-01,2010-09-30,corrigida aqui,leitura do documento
+STATEMENT_PROOF,BR_CVM_021180,142761,1,True,2023-01-01,2023-09-30,fica como publicado,"Lida em 24 e 25/12: só a parte dos não controladores difere, e o fluxo de caixa "
+STATEMENT_PROOF,BR_CVM_021636,5680,4,True,2009-01-01,2009-12-31,corrigida aqui,leitura do documento
+STATEMENT_PROOF,BR_CVM_024805,160188,1,True,2025-01-01,2025-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+STATEMENT_PROOF,BR_CVM_025003,156903,1,True,2025-01-01,2025-03-31,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+STATEMENT_PROOF,BR_CVM_026077,151186,1,True,2024-01-01,2024-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+STATEMENT_PROOF,BR_CVM_026077,151186,1,True,2025-01-01,2025-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
+STATEMENT_PROOF,BR_CVM_027740,142299,1,True,2024-01-01,2024-03-31,fica como publicado,Lida em 24 e 25/12: o documento seguinte traz um terceiro valor (274.144): a ler no RAD
+STATEMENT_PROOF,BR_CVM_027740,147791,1,True,2024-01-01,2024-03-31,fica como publicado,Lida em 24 e 25/12: o documento seguinte traz um terceiro valor (274.144): a ler no RAD
