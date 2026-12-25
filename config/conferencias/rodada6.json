@@ -1,0 +1,90 @@
+{
+ "descricao": "O que as três conferências da rodada6 leem e em que datas (marketdata/live/conferir_rodada.py; docs/operacao/ORGANIZACAO.md). Uma rodada nova ganha o seu arquivo, com o nome dela.",
+ "inicial": {
+  "fase_f": "config/fase_f/rodada6.json",
+  "versao_ff3": "2.25",
+  "primeiro_ano_da_safra": 2020,
+  "documentos": [
+   "versionado/insumos/motor/documents_v16.parquet",
+   "versionado/insumos/motor/documents_v16_reapresentado.parquet"
+  ],
+  "capitalizacao_sem_documento": "versionado/audits/capitalizacao_base_inteira_20261208",
+  "insumos_nao_lidos": {
+   "v17_rodada_motor": "a rodada não lê a pasta da rodada da v17 no motor (conferido em 24/12/2026): pode ter saído do disco"
+  },
+  "nao_sao_regra": [
+   "causas_controles_estresse.json",
+   "curadoria_decisoes.json",
+   "dicionario_rodada6.json",
+   "politica_controles_provas.json",
+   "reescritas_lidas.json",
+   "versoes_base.json",
+   "versoes_fora.json"
+  ]
+ },
+ "leitura": {
+  "release": "rodada6_base",
+  "datas": [
+   "2012-06-30",
+   "2014-12-31",
+   "2016-06-30",
+   "2018-12-31",
+   "2019-11-12",
+   "2020-06-30",
+   "2021-05-12",
+   "2022-12-31",
+   "2024-06-30",
+   "2026-03-31"
+  ],
+  "data_das_razoes": "2023-12-31",
+  "data_dos_tickers": "2026-06-30",
+  "universo": "versionado/research/round19/universo_v16.parquet",
+  "pregoes": "data/research/cotahist_vista_v11_20261004/anos/*.parquet",
+  "fca": "data/raw/cvm/fca",
+  "omissoes_conhecidas": [
+   {
+    "company_id": "BR_CVM_019100",
+    "ticker": "ATMP3",
+    "causa": "errata da v17: as janelas de símbolos não têm o ATMP3 da Atma, negociado em BDI 07 e 08 de 2020-03-24 a 2025-06-04 (PENDENCIAS_PROXIMA_VERSAO.md)"
+   },
+   {
+    "company_id": "BR_CVM_014460",
+    "ticker": "CYRE4",
+    "causa": "errata da v17: as janelas de símbolos não têm o CYRE4, a PN que a Cyrela negocia desde 2026-01-02 (PENDENCIAS_PROXIMA_VERSAO.md)"
+   }
+  ]
+ },
+ "catalogo": {
+  "release": "rodada6_base",
+  "datas": [
+   "2013-12-31",
+   "2017-06-30",
+   "2020-12-31",
+   "2024-12-31",
+   "2026-03-31"
+  ],
+  "formacoes": [
+   "2013-12-31",
+   "2018-06-30",
+   "2021-12-31",
+   "2024-06-30",
+   "2026-06-30"
+  ],
+  "crescimento": [
+   "2023-12-31",
+   "2024-12-31"
+  ],
+  "amostra": [
+   "PETR4",
+   "VALE3",
+   "WEGE3",
+   "MGLU3",
+   "ABEV3",
+   "SBSP3"
+  ],
+  "data_da_amostra": "2024-12-31",
+  "releases_sem_base": [
+   "rodada6"
+  ]
+ }
+}
