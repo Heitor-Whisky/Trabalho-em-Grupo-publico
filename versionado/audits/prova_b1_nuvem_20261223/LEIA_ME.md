@@ -87,6 +87,20 @@ A prova rodou uma vez para a união do master, do PR 231 (head aafd23e4) e do PR
 
 Das 13.639 regras do catálogo do PR 231, 102 ficam fora: as de nove documentos da safra e as da 125703. As outras 13.537 estão todas no recibo da união. O arquivo de controles vai de 1.317.635 para 1.358.073 linhas. Só o aviso muda em 19 documentos.
 
-O recibo é `prova_b1_uniao_17348.json`, na pasta do projeto (`auditoria_base40_20261224`). Ele não substitui o `prova_b1.json` daqui, porque conta regras que ainda não estão no master: o recibo daqui troca quando a última entrega entrar.
+O recibo é `prova_b1_uniao_17348.json`, na pasta do projeto (`auditoria_base40_20261224`).
 
-Os recibos (`prova_b1.json`, `prova_b1_205.json`) e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`); `prova_b1.json`, aqui, é o do PR 221, que `conferir_fase_f.py` lê para fechar o B1.
+## A prova final, com a divisão do lucro e a depreciação zerada (25/12/2026)
+
+Rodada com o código e o catálogo do PR 239 (75d34414), que já contém os PRs 231 e 238.
+
+| Item | Esperado | Achado |
+|---|---|---|
+| Documentos refeitos | 1.585 (1.568 das regras curadas e 17 das datas de prova) | 1.585 |
+| Documentos com regra na rodada | 1.568 | 1.568 |
+| Regras na rodada | 18.023 | 18.023 |
+| Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
+| Fora da rodada | 31 documentos da safra (152 regras) e o 125703 (uma) | os mesmos |
+
+O arquivo de controles vai de 1.317.635 para 1.372.426 linhas. Só o aviso muda em 21 documentos. A rodada6_1 não foi medida, porque esta prova não monta a safra.
+
+`prova_b1.json`, aqui, é o recibo desta prova, e `conferir_fase_f.py` o lê para fechar o B1. Se uma regra mudar depois dela, a prova se repete. Os recibos anteriores e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`).

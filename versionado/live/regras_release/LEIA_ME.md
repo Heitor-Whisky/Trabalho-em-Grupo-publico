@@ -75,3 +75,7 @@ A versão 1 do RAD (`versionado/live/versao1.json`) não tem arquivo: os documen
 ## Dívida líquida sobre EBITDA nas regras de dívida e caixa (25/12/2026)
 
 - `caixa_pela_dfc_20261223.json`, `divida_outras_obrigacoes_20261223.json`, `divida_pela_nota_20261224.json`, `divida_pelas_filhas_20261223.json` e `linha_documento_recente_20261224.json`: cada razão `net_debt_ebitda*` passa a ser derivada da dívida líquida que ela lê: a identificada (também a `net_debt_ebitda`, cópia dela), a com arrendamento ou a sem arrendamento, e o mesmo nas de EBITDA estimado (na última regra, também do EBITDA da razão). A razão é calculada depois do balanço e não leva a marca da regra, só a dívida líquida leva; no ensaio de 25/12/2026, 6.603 células nessa situação pararam a montagem. A razão só é aceita quando a fonte dela mudou na mesma companhia e data com a marca da regra. Nenhum valor muda.
+
+## Depreciação zerada no valor adicionado (25/12/2026)
+
+- `depreciacao_zerada_20261225.json`: as regras curadas `DVA_DEPRECIATION_ZEROED_` ([prova](../../audits/depreciacao_zerada_20261225/LEIA_ME.md)). Mesma forma da regra do trimestre isolado: os padrões são largos, e a marca na linhagem diz a célula.
