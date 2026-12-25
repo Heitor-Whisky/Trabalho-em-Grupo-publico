@@ -78,7 +78,8 @@ def test_a_divisao_entre_os_socios_soma_o_lucro(gerador, tratadas):
             colunas.setdefault((r["document_id"], r["consolidated"], r["start_date"], r["end_date"]), {})[r["account_code"]] = Decimal(str(r["analytic_value"]))
     completas = {k: v for k, v in colunas.items() if len(v) == 3 and (v["3.11.01"] or v["3.11.02"])}
     fora = {k[0] for k, v in completas.items() if abs(v["3.11.01"] + v["3.11.02"] - v["3.11"]) > 5000}
-    assert len(completas) > 10 and fora <= {"160188"}  # o ITR da própria Vivara traz R$ 1 milhão de diferença no trimestre
+    assert len(completas) > 10 and not fora
+    assert mudadas["160188", "2025-04-01", "3.11"] == mudadas["160188", "2025-04-01", "3.11.01"] == "151089119"  # o ITR da própria Vivara traz R$ 1 milhão a mais no lucro total
 
 
 def test_a_conta_que_o_documento_desmente_nao_volta_a_mostrar_o_publicado(gerador):

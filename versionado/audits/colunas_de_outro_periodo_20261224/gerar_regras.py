@@ -4,7 +4,7 @@ Uso: python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py 
 
 O mecanismo está em LEIA_ME.md. ``colunas.csv`` diz a coluna errada e as ``parcelas`` que dão os números certos: outra coluna, ou a soma e a diferença de colunas da mesma companhia
 (``+documento:início:fim``, ``-documento:início:fim``). ``linhas.csv`` traz a coluna errada, das tabelas que o motor lê, e ``fontes.csv``, as parcelas. A conta que as parcelas não
-trazem fica vazia, e a coluna sem parcelas fica vazia inteira. ``lucro_provado`` e ``controladores`` são os da mutação do patrimônio do próprio documento. ``defeito`` diz o que está errado quando não são os números de outro período. Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
+trazem fica vazia, e a coluna sem parcelas fica vazia inteira. ``lucro_provado`` e ``controladores`` são os da mutação do patrimônio do próprio documento, ou os do quadro que ``prova_do_lucro`` diz. ``defeito`` diz o que está errado quando não são os números de outro período. Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
 """
 import csv
 import json
@@ -86,7 +86,7 @@ def corrigir(caso, linhas, fontes):
         conta, publicado = r["account_code"], Decimal(r["analytic_value"] or 0)
         quando = max(entregue, data)
         if provado is not None and (conta in ("3.11", "3.11.01") or conta == "3.11.02" and (minoritarios or dono != provado)):  # os outros quadros do próprio documento já desmentem o lucro
-            certo, texto, quando = {"3.11": provado, "3.11.01": dono, "3.11.02": provado - dono}[conta], f"{abre}. O lucro certo é o que a mutação do patrimônio do mesmo documento traz", entregue
+            certo, texto, quando = {"3.11": provado, "3.11.01": dono, "3.11.02": provado - dono}[conta], f"{abre}. O lucro certo é o que {caso['prova_do_lucro'] or 'a mutação do patrimônio do mesmo documento traz'}", entregue
         elif provado is not None and data > entregue and conta in ENTRE_EBIT_E_LUCRO:
             certo, texto, quando = None, f"{abre}. O próprio documento já desmente a conta, e o número certo só vem depois ({prova}). Ela fica vazia desde a entrega", entregue
         elif difere and conta in ("3.08", "3.09"):
