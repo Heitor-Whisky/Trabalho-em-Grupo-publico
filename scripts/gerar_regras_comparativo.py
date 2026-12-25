@@ -2,6 +2,7 @@
 
 Uso, com MARKETDATA_ROOT na pasta do projeto, pelo conferir (uma por vez, teto 4 GB):
     python -m marketdata conferir --esperar --teto 4 scripts/gerar_regras_comparativo.py <pasta de saída nova> <pasta da safra> [<outra safra> ...]
+No lugar da safra vale a pasta safra/ de uma saída anterior, com as linhas já tratadas.
 """
 import sys
 
