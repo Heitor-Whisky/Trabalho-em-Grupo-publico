@@ -53,6 +53,7 @@ def rodadas(tmp_path, monkeypatch):
 
 def test_as_regras_vem_dos_arquivos_da_publicacao_e_a_familia_fica_com_a_mais_recente():
     regras = at.carregar_regras(ROOT, NOVAS)
+    assert "data_tardia_herdada_20261224" not in {r["id"] for r in regras + at.carregar_regras(ROOT, ["versionado/live/regras_release/data_tardia_herdada_20261224.json"])}  # só move data
     ids = [r["id"] for r in regras]
     assert [r["id"] for r in regras if r["nova"]] == [Path(n).stem for n in NOVAS] and not any(i.startswith("veiculo_20261208") for i in ids)
     assert ids.index("primeiro_trimestre") < ids.index("acumulado_contraditado_20261209") < ids.index("rota_dre_20261208") < ids.index("conflito_rotas_20261208")
@@ -124,6 +125,20 @@ def test_a_cadeia_de_receitas_e_a_soma_dos_aceitos_seguem_a_fonte(rodadas):
     assert causas["ebit_margin_ttm"] == ("primeiro_trimestre", True, "ebit_ttm@2020-06-30")
     assert causas["tax_rate_proxy"] == ("primeiro_trimestre", True, "ebit_ttm@2020-06-30")  # a fórmula em código usa a tabela derivadas das regras
     assert causas["roa_ttm"][0] is None  # a receita diz o que lê: o EBIT que a tabela larga daria não vale
+
+
+def test_a_depreciacao_escolhida_herda_a_causa_das_candidatas_que_compara(rodadas):
+    codigo = lambda f: {"formula": f, "calculation_route": f}
+    dva = [_celula("dda_dva_quarter", "2", data="2020-03-31"), _celula("dda_dva_quarter", "2"), _celula("dda_dva_ttm", "8")]
+    monta = lambda dfc, q, t, f, g, **m: [*dva, _celula("dda_dfc_candidate_quarter", dfc, data="2020-03-31", **m), _celula("dda_income_quarter", q, data="2020-03-31", **codigo(f)),
+                                          _celula("dda_estimated_ttm", t, **codigo(g)), _celula("dda_estimated_quarter", q, data="2021-06-30", **codigo(g))]
+    # a DFC somava a mesma linha duas vezes: 4 contra 2 da DVA; corrigida, a divergência acaba e a conta passa a ter valor
+    _, celulas = rodadas(monta("4", None, None, "known_DVA_DFC_scope_divergence", "estimated_DDA_known_DVA_DFC_disagreement"),
+                         monta("2", "2", "8", "DVA_result_DDA_primary_with_statement_scope_checks", "estimated_DDA_selected_single_source", calculation_route=aq.CONFLICT_ROUTE))
+    causas = {(v, d): (c["causa"], c["derivada"], c["fonte"]) for (v, d), c in celulas.items()}
+    assert causas["dda_income_quarter", "2020-03-31"] == ("conflito_rotas_20261208", True, "dda_dfc_candidate_quarter@2020-03-31")
+    assert causas["dda_estimated_ttm", "2020-06-30"][:2] == ("conflito_rotas_20261208", True)  # o trimestre anterior da janela segurava os doze meses
+    assert causas["dda_estimated_quarter", "2021-06-30"][0] is None  # nada do que ela compara mudou
 
 
 def test_a_copia_herda_a_causa_da_celula_que_repete(rodadas):

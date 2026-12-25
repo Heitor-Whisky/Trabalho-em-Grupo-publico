@@ -38,7 +38,8 @@ Passos, cada um com causa no recibo para o que fica de fora:
    lista PIT; a lista reapresentada recebe todas. As contas candidatas recebem todas, como na v16.
 5. ``cloned_rules`` e ``cloned_metadata``: a regra curada (de controle ou de metadados) da versão guardada vale para a versão nova quando a linha é a
    mesma (demonstração, escopo, conta, janela, ordem, moeda e escala) e o valor bruto é o mesmo: é o mesmo erro da fonte. A cópia aponta a regra de
-   origem (``cloned_from``). Linha com outro valor não recebe a regra e passa pelos controles como qualquer linha. As regras de controle copiadas
+   origem (``cloned_from``). A regra de metadados cuja prova é a receita do próprio documento vale, na cópia, desde a entrega da versão nova
+   (``_own_evidence_date``). Linha com outro valor não recebe a regra e passa pelos controles como qualquer linha. As regras de controle copiadas
    ficam em ``COPIED``, ao lado dos controles da rodada, e as safras seguintes as somam ao catálogo (vintage.release_catalog); as de metadados vão numa
    cópia do catálogo de metadados nas entradas, que as configurações passam a ler.
 
@@ -318,21 +319,47 @@ def cloned_rules(rules: list, new: pl.DataFrame, stored_version: pl.DataFrame) -
     return out
 
 
-def cloned_metadata(rules: list, new: pl.DataFrame, stored_version: pl.DataFrame) -> list:
-    """Metadata rules (documentary_metadata.SELECTORS, by canonical_id) of the stored versions copied to the new versions' rows with the same line and raw value."""
+def _own_evidence_date(rule: dict, target: str, consolidated: bool, filed: dict, values: dict) -> Optional[str]:
+    """The date the evidence of a copied metadata rule was public in the version it is copied to, or None when it stays the rule's own. Only for the evidence E2 of
+    docs/DOCUMENTARY_METADATA.md, which is the document's own revenue against the nine months of an earlier ITR: when the rule is dated by the filing of its own document (the
+    stored version) and the first version carries the same revenue in the same line (``values``: document and scope -> revenue of the shared lines, in reais), it proved the same on its own
+    filing, or on the ITR's if later."""
+    try:
+        evidence = json.loads(rule["source"]["locator"])
+        nine_months, revenue = evidence["nine_months_document"], Decimal(evidence["revenue_window"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    source = rule["match"]["document_key"].split("|")[-1]
+    dates = [filed.get(target), filed.get(nine_months.split("|")[-1])]
+    if rule["evidence_available_date"] != filed.get(source) or None in dates or revenue not in values.get((target, consolidated), ()):
+        return None
+    return max(dates)
+
+
+def cloned_metadata(rules: list, new: pl.DataFrame, stored_version: pl.DataFrame, filed: Optional[dict] = None) -> list:
+    """Metadata rules (documentary_metadata.SELECTORS, by canonical_id) of the stored versions copied to the new versions' rows with the same line and raw value. ``filed``
+    ({document_id: filing date}): a copy whose evidence is the document itself is dated by its own filing (_own_evidence_date)."""
     by_canonical = {}
     for rule in rules:
         by_canonical.setdefault(rule["match"]["canonical_id"], []).append(rule)
     source = stored_version.filter(pl.col("canonical_id").is_in(sorted(by_canonical)))
     if source.is_empty() or new.is_empty():
         return []
-    out = []
-    for row in _same_lines(new, source).iter_rows(named=True):
+    out, values = [], {}
+    shared = list(_same_lines(new, source).iter_rows(named=True))
+    for row in shared:
+        if row["statement_type"] == "DRE" and row["account_code"] == "3.01":
+            values.setdefault((row["document_id"], row["consolidated"]), set()).add(row["value_original_canonical"] * {"MIL": 1000, "MILHAO": 1000000}.get(row["scale"], 1))
+    for row in shared:
         for rule in by_canonical[row["_from_canonical"]]:
             key = rule["match"]["document_key"].split("|")
             match = rule["match"] | {"canonical_id": row["canonical_id"], "filing_version": int(row["filing_version"]),
                                      "document_key": "|".join(key[:3] + [str(row["filing_version"]), row["document_id"]])}
-            out.append(_clone(rule, match, f"V1RAD{row['document_id']}"))
+            copy_ = _clone(rule, match, f"V1RAD{row['document_id']}")
+            if since := _own_evidence_date(rule, row["document_id"], row["consolidated"], filed or {}, values):
+                copy_["evidence_available_date"] = since
+                copy_["reason"] += " A prova é a receita do próprio documento contra a dos nove meses, e a versão 1 já a trazia: vale desde a entrega dela."
+            out.append(copy_)
     return out
 
 
@@ -492,7 +519,8 @@ def build(root: Path, runs: dict, controls: Path, allowance: dict, inputs: Path,
     metadata_copies = []
     if metadata_path:
         metadata = json.loads(Path(metadata_path).read_text("utf8"))
-        metadata_copies = cloned_metadata([r for r in metadata["rules"] if r["match"]["document_key"].split("|")[-1] in set(surviving_ids)], new, stored_version)
+        filed = {d: str(day)[:10] for d, day in restated.select("document_id", "filing_date").iter_rows()} | {d: by_id[d]["filing_date"] for d in built}
+        metadata_copies = cloned_metadata([r for r in metadata["rules"] if r["match"]["document_key"].split("|")[-1] in set(surviving_ids)], new, stored_version, filed)
         if metadata_copies:
             target = inputs / METADATA_COPY
             copied = metadata | {"version": f"{metadata['version']}+{rule['versao']}", "rules": metadata["rules"] + metadata_copies}

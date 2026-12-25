@@ -1,5 +1,6 @@
 """Rule releases: the rule file, the rewrite gate with rules, and the check that holds every other company to the rules' columns and variables."""
 import json
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 import polars as pl
@@ -211,7 +212,7 @@ def test_the_rewrite_gate_holds_a_derived_variable_to_its_source_and_counts_a_le
     # B's margin changed with no source changed: no rule explains it
     assert gate["reescritas"] == 1 and gate["exemplos"][0][0] == "B" and gate["reescritas_por_regra"] == {"ebitda_dfc": 2} and gate["reescritas_versoes_fora"] == 1
     assert pl.read_parquet(tmp_path / "allowed.parquet").filter(pl.col("company_id") == "S")["regra"].to_list() == [update.VERSIONS_OUT]
-    assert sorted(pl.read_parquet(tmp_path / "fontes.parquet").rows()) == [("A", "2026-03-31", "ebitda_margin", True), ("A", "2026-03-31", "revenue_ttm", True),
+    assert sorted(pl.read_parquet(tmp_path / "fontes.parquet").drop("campo_unico").rows()) == [("A", "2026-03-31", "ebitda_margin", True), ("A", "2026-03-31", "revenue_ttm", True),
                                                                             ("B", "2026-03-31", "ebitda_margin", True)]
 
 
@@ -631,3 +632,89 @@ def test_a_cell_takes_the_marks_of_what_its_formula_reads_along_the_chain(tmp_pa
     assert marks["A", "asset_turnover"] == ["ebitda_dfc"] and marks["B", "asset_turnover"] == [] and marks["A", "stray"] == []
     restated = update.marked_changes(tmp_path / "old.parquet", tmp_path / "new.parquet", loaded, suffix="_restated")
     assert "asset_turnover_restated" in restated["variable"].to_list() and set(restated["company_id"]) == {"A"}
+
+
+def test_empty_cells_whose_reasons_changed_and_the_scope_of_a_disclosed_value_follow_the_marks(tmp_path):
+    key = {"company_id": ["A", "B"], "reference_date": ["2011-06-30", "2013-12-31"], "variable": ["cfo_ttm", "ebitda_ttm"]}
+    old = pl.DataFrame({**key, "value": [None, 5.0], "result_available_from": [None, None], "reasons": [["missing"], []], "component_documents": [[], []]},
+                       schema_overrides={"value": pl.Float64, "result_available_from": pl.String, "reasons": pl.List(pl.String), "component_documents": pl.List(pl.String)})
+    old.write_parquet(tmp_path / "old.parquet")
+    old.with_columns(pl.Series("reasons", [["missing", "twelve_month_flow_of_vehicle_company"], ["divulgado_sem_par"]])).write_parquet(tmp_path / "new.parquet")
+    loaded = rules.load([_rule(tmp_path, "veiculo.json", id="veiculo", variaveis=["cfo_ttm"], colunas=["cfo_ttm"], marcas=["twelve_month_flow_of_vehicle_company"]),
+                         _rule(tmp_path, "juiz.json", id="juiz", variaveis=["ebitda_ttm"], colunas=["ebitda_ttm", "ebitda_ttm__dda_scope"], marcas=["divulgado_sem_par"])], tmp_path)
+    cells = update.marked_changes(tmp_path / "old.parquet", tmp_path / "new.parquet", loaded)
+    assert sorted(zip(cells["company_id"], cells["mudou_valor"], cells["_marcas"].to_list())) == [("A", False, ["veiculo"]), ("B", False, ["juiz"])]
+    panel = pl.DataFrame({"company_id": ["A", "B"], "reference_date": ["2011-06-30", "2013-12-31"], "cfo_ttm__gap_cause": ["source_document_absent", None], "ebitda_ttm__dda_scope": [None, None]},
+                         schema_overrides={"ebitda_ttm__dda_scope": pl.String})
+    new = panel.with_columns(pl.Series("cfo_ttm__gap_cause", ["documentary_restriction_reviewed", None]), pl.Series("ebitda_ttm__dda_scope", [None, "divulgado_sem_par"]))
+    changes = pl.DataFrame({"coluna": ["cfo_ttm__gap_cause", "ebitda_ttm__dda_scope"], "company_id": ["A", "B"], "linhas": [1, 1]}, schema_overrides={"linhas": pl.UInt32})
+    assert rules.attach_columns(changes, loaded, panel, new, ["company_id", "reference_date"], cells=cells)["regra"].to_list() == ["veiculo", "juiz"]
+    assert [rules.cell_name(c) for c in ("ebitda_ttm__source", "cfo_ttm_yoy__gap_operand", "revenue_ttm_yoy__prior_restated")] == ["ebitda_ttm", "cfo_ttm_yoy", "revenue_ttm_yoy__prior_restated"]
+
+
+def test_a_rule_that_only_moves_dates_never_covers_a_changed_value(tmp_path):
+    key = {"company_id": ["A", "B"], "reference_date": ["2018-06-30"] * 2, "variable": ["equity_controlling"] * 2}
+    old = pl.DataFrame({**key, "value": [1.0, 1.0], "result_available_from": ["2018-07-24"] * 2, "component_documents": [["1"], ["1"]], "hypotheses_json": ["[]"] * 2})
+    old.write_parquet(tmp_path / "old.parquet")
+    late = '[{"hypothesis": "operand_surviving_version_filed_after_cutoff"}]'
+    old.with_columns(pl.Series("value", [1.0, 2.0]), pl.lit("2019-09-16").alias("result_available_from"), pl.lit(late).alias("hypotheses_json")).write_parquet(tmp_path / "new.parquet")
+    root = Path(__file__).resolve().parents[1]
+    loaded = rules.load(["versionado/live/regras_release/data_tardia_herdada_20261224.json"], root)
+    cells = update.marked_changes(tmp_path / "old.parquet", tmp_path / "new.parquet", loaded)
+    assert cells.select("company_id", "mudou_valor", "_marcas").rows() == [("A", False, ["data_tardia_herdada_20261224"])]
+    pl.DataFrame({"filing_date": ["2026-11-24"]}).write_parquet(tmp_path / "docs.parquet")
+    gate = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", rules=loaded)
+    assert not gate["ok"] and gate["reescritas"] == 1
+    # the variable enters the list of what was known later: the row is covered by the cell's own mark in A, and not in B, whose value changed too
+    update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", rules=loaded, sources_out=tmp_path / "fontes.parquet")
+    lists = {"variables_known_later": pl.List(pl.String)}
+    panel = pl.DataFrame({"company_id": ["A", "B"], "reference_date": ["2018-06-30"] * 2, "variables_known_later": [[], []]}, schema_overrides=lists)
+    new = panel.with_columns(pl.Series("variables_known_later", [["equity_controlling"]] * 2))
+    out = rules.summary_changes(panel, new, loaded, ["company_id", "reference_date"], pl.read_parquet(tmp_path / "fontes.parquet"))
+    assert out.select("company_id", "regra").rows() == [("A", rules.SUMMARY_RULE), ("B", None)]
+    with pytest.raises(rules.RuleError, match="so_data"):
+        rules.load([_rule(tmp_path, "x.json", id="x", so_data=True)], tmp_path)
+
+
+def test_a_marked_rule_of_the_sixth_run_that_names_a_variable_names_its_restated_column():
+    from marketdata.services.panel_release import RESTATED_VARS
+
+    root = Path(__file__).resolve().parents[1]
+    names = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))
+    names = next(v for v in _walk(names, "regras_release_novas"))
+    for rule in rules.load(names, root):
+        if rules.marked(rule):
+            both = {**dict.fromkeys(rule["colunas"]), **rule.get("colunas_derivadas", {})}
+            assert not [v for v in RESTATED_VARS if v in both and not any(fnmatchcase(v + "_restated", p) for p in both)], rule["id"]
+
+
+def _walk(node, name):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key == name:
+                yield value
+            yield from _walk(value, name)
+
+
+@pytest.mark.parametrize("before, after, file, column, day, rule", [
+    ({}, {"result_available_from": "2019-09-16", "hypotheses_json": "late"}, "data", "cfo_ttm__route_class", "2018-06-30", "data"),
+    ({}, {"result_available_from": "2019-09-16", "hypotheses_json": "late"}, "data", "cfo_ttm__gap_cause", "2013-12-31", None),  # another date of the series
+    ({"hypotheses_json": "late"}, {"hypotheses_json": "late", "calculation_route": "r2"}, "data", "cfo_ttm__route_class", "2018-06-30", None),  # the date is the same
+    ({"hypotheses_json": "late"}, {"hypotheses_json": "late", "calculation_route": "r2", "result_available_from": "2019-09-16"}, "data", "cfo_ttm__route_class", "2018-06-30", None),
+    ({"value": None, "reasons": ["x"], "hypotheses_json": "late"}, {"value": None, "reasons": ["y"], "hypotheses_json": "late"}, "data", "cfo_ttm__gap_cause", "2018-06-30", None),
+    ({"value": None, "reasons": ["x"]}, {"value": None, "reasons": ["x", "vehicle"]}, "veiculo", "cfo_ttm__gap_cause", "2018-06-30", "veiculo"),
+    ({"value": None, "reasons": ["x"]}, {"value": None, "reasons": ["x", "vehicle"]}, "veiculo", "cfo_ttm__gap_cause", "2013-12-31", None)])
+def test_a_date_or_a_reason_that_moved_alone_answers_for_its_own_cell_only(tmp_path, before, after, file, column, day, rule):
+    schema = {"value": pl.Float64, "reasons": pl.List(pl.String), "component_documents": pl.List(pl.String)}
+    base = {"company_id": "A", "reference_date": "2018-06-30", "variable": "cfo_ttm", "value": 1.0, "result_available_from": "2018-07-24", "calculation_route": "r1", "reasons": [],
+            "component_documents": [], "hypotheses_json": "[]"}
+    for name, change in (("old", before), ("new", after)):
+        pl.DataFrame([base | change], schema_overrides=schema).write_parquet(tmp_path / f"{name}.parquet")
+    loaded = {"data": lambda: rules.load([_rule(tmp_path, "data.json", id="data", variaveis=["*"], colunas=["*"], marcas=["late"], so_data=True)], tmp_path),
+              "veiculo": lambda: rules.load([_rule(tmp_path, "v.json", id="veiculo", variaveis=["cfo_ttm"], colunas=["cfo_ttm"], marcas=["vehicle"])], tmp_path)}[file]()
+    cells = update.marked_changes(tmp_path / "old.parquet", tmp_path / "new.parquet", loaded)
+    days = ["2013-12-31", "2018-06-30"]
+    panel = pl.DataFrame({"company_id": ["A", "A"], "reference_date": days, column: ["a", "a"]})
+    new = panel.with_columns(pl.Series(column, ["b" if d == day else "a" for d in days]))
+    changes = pl.DataFrame({"coluna": [column], "company_id": ["A"], "linhas": [1]}, schema_overrides={"linhas": pl.UInt32})
+    assert rules.attach_columns(changes, loaded, panel, new, ["company_id", "reference_date"], cells=cells)["regra"].to_list() == [rule]

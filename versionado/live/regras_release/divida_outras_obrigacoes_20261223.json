@@ -67,7 +67,10 @@
   "invested_capital_research_average_restated",
   "roic_restated",
   "roic_proxy_restated",
-  "roic_research_restated"
+  "roic_research_restated",
+  "financial_debt_identified_restated",
+  "net_debt_identified_restated",
+  "net_debt_without_leases_restated"
  ],
  "derivadas": {
   "net_debt_ebitda": {
