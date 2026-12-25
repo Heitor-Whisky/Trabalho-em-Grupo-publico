@@ -665,6 +665,13 @@ def test_a_rule_that_only_moves_dates_never_covers_a_changed_value(tmp_path):
     pl.DataFrame({"filing_date": ["2026-11-24"]}).write_parquet(tmp_path / "docs.parquet")
     gate = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", rules=loaded)
     assert not gate["ok"] and gate["reescritas"] == 1
+    # the variable enters the list of what was known later: the row is covered by the cell's own mark in A, and not in B, whose value changed too
+    update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", rules=loaded, sources_out=tmp_path / "fontes.parquet")
+    lists = {"variables_known_later": pl.List(pl.String)}
+    panel = pl.DataFrame({"company_id": ["A", "B"], "reference_date": ["2018-06-30"] * 2, "variables_known_later": [[], []]}, schema_overrides=lists)
+    new = panel.with_columns(pl.Series("variables_known_later", [["equity_controlling"]] * 2))
+    out = rules.summary_changes(panel, new, loaded, ["company_id", "reference_date"], pl.read_parquet(tmp_path / "fontes.parquet"))
+    assert out.select("company_id", "regra").rows() == [("A", rules.SUMMARY_RULE), ("B", None)]
     with pytest.raises(rules.RuleError, match="so_data"):
         rules.load([_rule(tmp_path, "x.json", id="x", so_data=True)], tmp_path)
 

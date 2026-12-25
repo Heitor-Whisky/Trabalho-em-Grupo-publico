@@ -494,7 +494,8 @@ def summary_changes(old: pl.DataFrame, new: pl.DataFrame, rules: list, key: list
         exploded = frame.select(*key, pl.col(column).alias("variable")).explode("variable").drop_nulls("variable").unique()
         if not exploded.height:
             return frame.select(*key).with_columns(pl.lit(False).alias("_ok"))
-        found = cells.join(exploded, on=["company_id", "reference_date", "variable"], how="semi").select("company_id", "reference_date", "variable").with_columns(pl.lit(True).alias("_mudou"))
+        own = ["company_id", "reference_date", "variable", *(["_marcas"] if "_marcas" in cells.columns else [])]  # a cell whose date alone moved is in no source: its own marks
+        found = cells.join(exploded, on=["company_id", "reference_date", "variable"], how="semi").select(own).with_columns(pl.lit(True).alias("_mudou"))
         marked = attach_cells(exploded.join(found, on=["company_id", "reference_date", "variable"], how="left").with_columns(pl.col("_mudou").fill_null(False)),
                               rules, cells.filter("mudou_valor"))
         derived = lambda n: any(derived_spec(n, r, "variaveis") for r in rules)
