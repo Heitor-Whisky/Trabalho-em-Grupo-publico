@@ -1,0 +1,56 @@
+# Divisão do lucro: o complemento (25/12/2026)
+
+## O mecanismo
+
+O lucro consolidado (3.11) se divide entre os controladores (3.11.01) e os minoritários (3.11.02), os outros sócios das subsidiárias. O lucro da demonstração individual é a parte dos controladores, porque a controladora traz as subsidiárias por equivalência patrimonial.
+
+A [primeira entrega](../divisao_do_lucro_20261225/LEIA_ME.md) corrigiu a divisão pela mutação do patrimônio (DMPL). Ela partiu dos dados abertos da CVM, que só guardam a última versão de cada documento, e deixou janelas erradas ao lado das corrigidas. Os doze meses somam três janelas: com duas certas e uma errada, uma célula vazia pode ganhar um número errado. Este complemento lê todas as versões de todos os documentos, nas tabelas liberadas da v17.
+
+## As decisões
+
+- **"Usar, com a confirmação exata"** (pesquisador, cartão de 25/12/2026, 02:25 UTC): os controladores recebem o lucro individual quando o resto do lucro é igual a outro número do mesmo documento. Serve a outra linha da própria DRE, a parte dos minoritários na DMPL ou a variação do patrimônio dos minoritários no balanço.
+- **"Usar a mutação do patrimônio"** (25/12, 00:08 UTC) e **"Passar para os controladores"** (24/12, 23:24 UTC): os mesmos critérios das entregas anteriores, agora em todas as versões.
+
+As regras são iguais para todas as companhias. O lucro total nunca muda.
+
+## O que a regra faz
+
+`gerar_regras.py` aplica os critérios às janelas de `janelas.csv` e para se uma não atende a nenhum.
+
+| Critério | Janelas | Documentos | Companhias | O que acontece |
+| --- | ---: | ---: | ---: | --- |
+| A mesma janela provada em outro documento, com os mesmos quatro números publicados | 73 | 57 | 35 | Vale o lucro individual, desde a entrega do mais recente dos dois |
+| Lucro partido sem minoritários: o individual é igual ao total, e nenhum documento da companhia traz minoritários no patrimônio até 370 dias antes ou depois (008397) | 69 | 37 | 14 | Tudo é dos controladores |
+| A mutação do patrimônio do documento, em versão que faltava | 58 | 47 | 21 | Vale o lucro individual |
+| Trimestre isolado: a DMPL do acumulado menos a do acumulado anterior dá o lucro individual (021180, 3T25; 020605, 2T24) | 45 | 44 | 26 | Vale o lucro individual |
+| O resto do lucro é o valor que a DRE dá aos minoritários (Klabin, 2022) | 43 | 34 | 19 | Vale o lucro individual |
+| Trimestre isolado todo zerado, com o acumulado mudando | 43 | 25 | 6 | As três linhas ficam vazias, com causa |
+| Linhas trocadas (021342, 1T23 e 1T24) | 31 | 19 | 10 | Vale o lucro individual |
+| Trimestre isolado de um acumulado corrigido | 25 | 19 | 8 | Vale o lucro individual |
+| O resto do lucro é a variação dos minoritários no balanço | 16 | 16 | 10 | Vale o lucro individual |
+| O resto do lucro é a parte dos minoritários na DMPL | 2 | 2 | 1 | Vale o lucro individual |
+
+São 696 regras: 567 `OWNERS_CONFIRMED_BY_DOCUMENT_` e 129 `PROFIT_BLANK_QUARTER_`, em 278 documentos de 101 companhias. A confirmação exata admite R$ 1 mil, a última casa do milhar. As contas que juntam três números arredondados admitem R$ 4 mil.
+
+**A mesma janela em outro documento.** O comparativo de um ITR quase nunca traz a DMPL do ano anterior. Quando outro documento da companhia publica a mesma janela com os mesmos quatro números (total, as duas partes e o individual) e nele a divisão se prova, o erro é o mesmo e a correção também. A prova é dos dois documentos, e a regra vale desde a entrega do mais recente. Em 39 das 73 janelas essa data é posterior à entrega do documento corrigido: até lá, fica o número publicado. Se a DMPL do próprio documento repete a DRE, a regra não se aplica.
+
+**O trimestre todo zerado.** Schlosser (003549), Cobrasma (004448), 004774, IGB (006815), CCX (020184) e 022128 deixaram em branco o trimestre isolado, e a CVM guarda zero. O acumulado do mesmo documento mostra que houve lucro ou prejuízo. Zero ali não é resultado: as três linhas ficam vazias, e o motor usa os acumulados. Não há número novo.
+
+## O que fica de fora
+
+- **Diferença verdadeira entre o individual e o consolidado.** Cerca de 700 janelas em que o individual está longe da parte publicada e nada no documento confirma a divisão. Ficam como publicadas: lucro não realizado entre companhias do grupo, ativo diferido e reapresentação fazem os dois diferirem de fato.
+- **Inepar (007595) e outras com minoritários de verdade.** O branco no balanço ou na DMPL não prova zero.
+- **As duas partes zeradas com o total preenchido, sem prova.** O motor já as resolve ou esvazia.
+- **024392, 03 e 09/2023.** Não é erro da divisão. O 1T23 saiu com −342.578 no ITR de 15/05/2023 e com −238.541 na reapresentação de 21/05/2024 (R$ mil), e o ano de 2022 também foi reapresentado.
+
+## Conferir
+
+```
+python versionado/audits/divisao_do_lucro_complemento_20261225/gerar_regras.py
+```
+
+Sem `--gravar`, só confere que as regras do arquivo são as que saem das janelas. `tests/test_divisao_do_lucro_complemento.py` faz o mesmo e testa cada critério.
+
+- **Controles do motor** (`AccountingControls`), com e sem as 696 regras, nas linhas do lucro, da DMPL e dos minoritários dos 278 documentos: todas as regras são aceitas, nenhuma linha tem duas, e 341 linhas que o controle da soma deixava vazias voltam com o valor publicado, porque a soma fecha. Nenhuma outra célula muda.
+- **Contra outros documentos.** Onde outro documento da companhia publica a mesma janela com o mesmo total e outra divisão, ao menos um traz o valor da regra em todos os casos (64 janelas).
+- Os documentos que só chegam com a safra (entregues depois de 24/09/2026) não estão nas tabelas da v17 e entram à parte.
