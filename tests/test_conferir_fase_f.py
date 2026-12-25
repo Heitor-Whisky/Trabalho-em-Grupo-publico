@@ -1,4 +1,4 @@
-"""A conferência da fase F (scripts/conferir_fase_f.py) roda no contêiner sem dados do PC e acompanha as regras de versionado/live."""
+"""A conferência inicial da rodada (marketdata/live/conferir_inicial.py, e scripts/conferir_fase_f.py, que a chama para a rodada6) roda no contêiner sem dados do PC e acompanha as regras de versionado/live."""
 import importlib.util
 import json
 import re
@@ -9,6 +9,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _modulo():
+    from marketdata.live import conferir_inicial
+
+    return conferir_inicial
+
+
+def _par():
+    from marketdata.live.conferir_rodada import parametros
+
+    return parametros("rodada6", "inicial")
+
+
+def _script():
     spec = importlib.util.spec_from_file_location("conferir_fase_f", ROOT / "scripts/conferir_fase_f.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -32,7 +44,7 @@ def test_a_configuracao_da_fase_f_le_e_cita_arquivos_que_existem():
 
 def test_a_conferencia_roda_sem_o_pc_e_da_um_estado_a_cada_item():
     mod = _modulo()
-    rel = mod.conferir(no_pc=False, sha=False)
+    rel = mod.conferir(_par(), no_pc=False, sha=False)
     assert set(rel["resumo"].values()) <= {mod.OK, mod.PENDENTE, mod.FORA, mod.A_MAO}
     assert rel["itens"]["disco"]["estado"] == mod.FORA
     # todo caminho relativo do registro fora de data/ existe no checkout
@@ -42,8 +54,9 @@ def test_a_conferencia_roda_sem_o_pc_e_da_um_estado_a_cada_item():
 
 def test_toda_regra_de_versionado_live_aparece_na_conferencia_das_releases():
     mod = _modulo()
-    item = mod.regras_vivas()
-    vistos = {l["arquivo"] for l in item["linhas"]} | mod.NAO_REGRA
+    par = _par()
+    item = mod.regras_vivas(par, mod.configuracao(par))
+    vistos = {l["arquivo"] for l in item["linhas"]} | set(par["nao_sao_regra"])
     assert {p.name for p in (ROOT / "versionado/live").glob("*.json")} <= vistos
 
 
@@ -53,15 +66,15 @@ def test_o_b1_fecha_pela_prova_do_pc_e_nao_pela_existencia_de_regra_antiga(tmp_p
     cfg = json.loads((ROOT / "config/fase_f/rodada6.json").read_text("utf8"))
     b1 = next(b for b in cfg["portao"]["bloqueios"] if b["id"] == "B1")
     monkeypatch.setattr(mod, "ROOT", tmp_path)
-    assert mod.prova_b1()["ok"] is False
+    assert mod.prova_b1(cfg)["ok"] is False
     saida = tmp_path / b1["prova"]
     saida.parent.mkdir(parents=True)
     contagem = {"documentos_na_rodada": 1568, "regras_na_rodada": 18023,
                 "documentos_de_regra_fora_da_rodada": {"125703 v1": 1, "161641 v1": 2, "161867 v1": 4, "162005 v1": 4, "162007 v1": 2, "162016 v1": 8, "162085 v1": 3, "162250 v1": 2, "162281 v1": 11, "162293 v1": 1, "162311 v1": 4, "162317 v1": 2, "162324 v1": 2, "162334 v1": 2, "162336 v1": 1, "162430 v1": 4, "162463 v1": 4, "162496 v1": 2, "162505 v1": 4, "162550 v1": 1, "162560 v1": 2, "162571 v1": 1, "162572 v1": 2, "162590 v1": 2, "162632 v1": 6, "162660 v1": 2, "162661 v1": 5, "162684 v1": 31, "162698 v1": 10, "162721 v1": 16, "162730 v1": 10, "162798 v2": 2}}
     saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia": 1}, "controles": {"regras_na_rodada": contagem}, "regras_nao_aplicadas": []}), encoding="utf8")
-    assert mod.prova_b1()["ok"] is True
+    assert mod.prova_b1(cfg)["ok"] is True
     saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia_pela_marca": 1}, "controles": {"regras_na_rodada": contagem}}), encoding="utf8")
-    assert mod.prova_b1()["ok"] is False
+    assert mod.prova_b1(cfg)["ok"] is False
 
 
 def test_o_esperado_no_preparo_e_a_prova_b1_sem_as_versoes_fora():
@@ -86,7 +99,7 @@ def test_b3_so_fecha_com_a_cadeia_da_rodada6_ligando_as_decisoes_do_roteiro(tmp_
     (tmp_path / "marketdata/cadeia_base").mkdir(parents=True)
     (tmp_path / "marketdata/cadeia_base/decisoes.py").write_text("debt_without_leases fca_situation", "utf8")
     esperado = {"debt_without_leases": True, "fca_situation": True}
-    cfg = {"f4_base": {"cadeia": "cadeia.json", "campos_que_mudam": {"decisoes_da_base": esperado}}}
+    cfg = {"rotulos": {"rodada": "rodada6"}, "f4_base": {"cadeia": "cadeia.json", "campos_que_mudam": {"decisoes_da_base": esperado}}}
     assert mod.cadeia_base_opcoes(cfg)["estado"] == mod.PENDENTE  # ainda não escrita
     (tmp_path / "cadeia.json").write_text(json.dumps({"decisoes_da_base": {"debt_without_leases": True}}), "utf8")
     assert mod.cadeia_base_opcoes(cfg)["estado"] == mod.PENDENTE
@@ -172,21 +185,34 @@ def test_campo_por_preencher_ou_coleta_diferente_deixa_pendente(tmp_path, monkey
 
 
 def test_a_saida_e_1_com_item_pendente(monkeypatch, capsys):
-    mod = _modulo()
+    from marketdata.live import conferir_rodada
+
+    mod, script = _modulo(), _script()
     for estado, saida in ((mod.PENDENTE, 1), (mod.A_MAO, 0)):
         monkeypatch.setattr(mod, "conferir", lambda *a: {"resumo": {"x": estado}})
-        assert mod.main([]) == saida
+        assert script.main([]) == saida == conferir_rodada.main(["inicial", "rodada6"])
+
+
+def test_lista_vazia_de_insumos_ou_de_regras_deixa_pendente(tmp_path, monkeypatch):
+    """Um registro ou uma pasta de regras vazios não têm o que faltar: sem este teste, passariam em branco."""
+    mod, par = _modulo(), _par()
+    cfg = mod.configuracao(par)
+    monkeypatch.setattr(mod, "ROOT", tmp_path)
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config/insumos.json").write_text("{}", "utf8")
+    assert mod.insumos_registrados(par, no_pc=False, sha=False)["estado"] == mod.PENDENTE
+    assert mod.regras_vivas(par, cfg)["estado"] == mod.PENDENTE
 
 
 def test_o_plano_b_so_tira_o_mercado_novo_e_passa_na_mesma_conferencia():
     """Sem licença da B3 e do Yahoo a base para em 25/11/2026: a cadeia do plano B é a da rodada6 sem o mercado estendido, com nomes próprios."""
     mod = _modulo()
-    cfg = mod.configuracao(ROOT / "config/fase_f/rodada6_ate_20261125.json")
+    cfg = mod.configuracao(_par(), ROOT / "config/fase_f/rodada6_ate_20261125.json")
     assert mod.cadeia_base_opcoes(cfg)["estado"] == mod.OK and mod.mercado_da_rodada(cfg, no_pc=False)["estado"] == mod.OK
     plena, parada = (json.loads((ROOT / f"config/cadeia_base/{n}.json").read_text("utf8")) for n in ("rodada6_base", "rodada6_base_ate_20261125"))
     assert {k for k in {*plena, *parada} if plena.get(k) != parada.get(k)} == {"descricao", "recibos", "base_nova", "rotulos_da_trava", "mercado_estendido", "retornos_novos"}
     assert {k for k in plena["retornos_novos"] if plena["retornos_novos"][k] != parada["retornos_novos"][k]} == {"series_b3"}
-    assert mod.configuracao() == json.loads((ROOT / "config/fase_f/rodada6.json").read_text("utf8"))
+    assert mod.configuracao(_par()) == json.loads((ROOT / "config/fase_f/rodada6.json").read_text("utf8"))
 
 
 def test_o_plano_b_com_o_mercado_estendido_ligado_fica_pendente():
