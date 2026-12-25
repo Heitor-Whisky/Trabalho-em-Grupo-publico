@@ -333,6 +333,23 @@ Em temporada, o incremental economiza pouco: 15%. Entre temporadas, recalcular 1
 
 O preparo de uma safra pede o piso do incremental, ou o da rodada completa quando a seleção muda. As partições das companhias reaproveitadas são hard links para a rodada anterior: não ocupam espaço novo e sobrevivem quando ela é apagada. Os arquivos consolidados, cerca de 12 GB, são sempre reescritos. Numa safra que move o corte, o reapresentado é reescrito inteiro: a safra de 02/11/2026 escreveu 22 GB próprios e dividiu só 5 GB com a rodada anterior. A rodada anterior só precisa ficar enquanto for a base da próxima: as partições continuam, e cada rodada guarda seus arquivos de rodada. Antes de apagar staging, peça autorização e confira que a pasta não tem junction.
 
+## Baixar documentos do RAD
+
+O RAD é o sistema da CVM que guarda cada documento entregue, também as versões substituídas, que os dados abertos não trazem. Este é o coletor único; os scripts de download em `versionado/audits` ficam como registro das entregas.
+
+```powershell
+python -m marketdata fontes rad --lista <lista.csv> --saida C:/motor_execucoes/<pasta>
+```
+
+- **Lista:** um CSV com o número sequencial do documento numa coluna `id_rad`, `doc_id`, `document_id`, `documento`, `sequencia` ou `sequence`; as outras colunas são ignoradas. Serve também um arquivo só com os números. Um protocolo do IPE não é um número sequencial e não entra aqui.
+- **Saída:** `<número>.zip`, o pacote como veio, e `registro.csv`, com uma linha por pedido (situação, causa, sha256, hora).
+- **Retomar:** rode o mesmo comando. O que está na pasta com o sha256 do registro não é pedido de novo; um arquivo que sumiu ou mudou é.
+- **Recusa:** o coletor para na primeira e não insiste. Não contorne: o RAD pode recusar a nuvem, e aí a lista roda no computador do pesquisador, com a autorização dele.
+- **Documento que não vem:** o RAD às vezes responde uma frase no lugar do arquivo, e a mesma frase pode ser defeito passageiro; um número que não existe leva à página de login. O documento é pedido uma vez por execução e fecha na terceira resposta assim, com a causa. Falha do site não conta. Para pedir de novo um fechado, use outra pasta.
+- **Código de saída:** 0, nada falta pedir (os fechados sem documento são listados); 1, rode de novo; 2, a lista ou a pasta não serve; 3, parou por recusa, por três respostas ruins seguidas, por menos de 8 GB livres ou por já haver outro coletor rodando.
+
+O coletor não confere se o pacote é da companhia, do tipo e da data esperados: isso cabe a quem lê o documento.
+
 ## Mercado e base viva
 
 O mercado (preços, eventos, juros e fatores) é renovado em safras datadas, separadas da safra da CVM. O Bloco 8 do [plano](../pesquisa/PLANO_ATUALIZACAO.md) é a primeira vez; o registro está em `versionado/audits/bloco8_20261126/LEIA_ME.md`.
