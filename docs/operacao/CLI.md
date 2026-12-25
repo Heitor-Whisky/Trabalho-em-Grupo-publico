@@ -276,8 +276,11 @@ Guarda uma safra datada do NEFIN ou do CDI, com sha256. Uma safra existente nunc
 
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
-| `<fonte>` | sim |  | cvm: os ZIPs de DFP e ITR deste ano e dos seis anteriores, o cadastro e o FCA, numa safra datada em data/raw/safras; b3: o COTAHIST do ano e os eventos B3 dos emissores das séries da formação v17; yahoo: o gráfico diário dos símbolos do Yahoo da formação v17 Opções: `nefin`, `cdi`, `cvm`, `b3`, `yahoo`. |
+| `<fonte>` | sim |  | cotahist: a safra do COTAHIST a partir dos ZIPs baixados no navegador (--zips); cvm: os ZIPs de DFP e ITR deste ano e dos seis anteriores, o cadastro e o FCA, numa safra datada em data/raw/safras; b3: o COTAHIST do ano e os eventos B3 dos emissores das séries da formação v17; yahoo: o gráfico diário dos símbolos do Yahoo da formação v17 Opções: `nefin`, `cdi`, `cvm`, `cotahist`, `b3`, `yahoo`. |
 | `--fim` | não |  | em yahoo, o último pregão pedido (AAAA-MM-DD); padrão, o último pregão da safra mais recente do COTAHIST |
+| `--zips` | não |  | em cotahist, a pasta com os COTAHIST_A<ano>.ZIP baixados no navegador |
+| `--licenca` | não |  | em b3 e yahoo, o documento que autoriza a coleta automatizada; sem ele o comando para |
+| `--aceitar-faltas` | não |  | em yahoo, publica a safra mesmo com pedidos que falharam ou sem o último pregão, com a lista no manifesto |
 
 ### `atualizar`
 

@@ -119,9 +119,12 @@ def update_arguments(parser):
 
 
 def source_arguments(parser):
-    parser.add_argument("fonte", choices=("nefin", "cdi", "cvm", "b3", "yahoo"), help="cvm: os ZIPs de DFP e ITR deste ano e dos seis anteriores, o cadastro e o FCA, numa safra datada em data/raw/safras; "
+    parser.add_argument("fonte", choices=("nefin", "cdi", "cvm", "cotahist", "b3", "yahoo"), help="cotahist: a safra do COTAHIST a partir dos ZIPs baixados no navegador (--zips); cvm: os ZIPs de DFP e ITR deste ano e dos seis anteriores, o cadastro e o FCA, numa safra datada em data/raw/safras; "
                         "b3: o COTAHIST do ano e os eventos B3 dos emissores das séries da formação v17; yahoo: o gráfico diário dos símbolos do Yahoo da formação v17")
     parser.add_argument("--fim", type=date.fromisoformat, help="em yahoo, o último pregão pedido (AAAA-MM-DD); padrão, o último pregão da safra mais recente do COTAHIST")
+    parser.add_argument("--zips", type=Path, help="em cotahist, a pasta com os COTAHIST_A<ano>.ZIP baixados no navegador")
+    parser.add_argument("--licenca", help="em b3 e yahoo, o documento que autoriza a coleta automatizada; sem ele o comando para")
+    parser.add_argument("--aceitar-faltas", action="store_true", help="em yahoo, publica a safra mesmo com pedidos que falharam ou sem o último pregão, com a lista no manifesto")
 
 
 def _check(args) -> None:
