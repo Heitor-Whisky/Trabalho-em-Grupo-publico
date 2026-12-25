@@ -47,3 +47,7 @@ Estes documentos declaram a escala errada: os números são milhares, e o formul
 ## Como refazer
 
 `python versionado/audits/schlosser_trimestres_20261225/gerar_valores.py` confere que o arquivo tem as 229 linhas, em 13 documentos. Com `--gravar`, regrava.
+
+## A divisão entre os sócios nos comparativos
+
+No comparativo de julho a setembro e dos nove meses de 2023 (143037) e de 2024 (152848), 3.11.01 e 3.11.02 vêm zeradas, com lucro no total. A política `owners_total_without_nci` só passa o total aos controladores com a conta 2.03.09 zerada no balanço do mesmo documento e da mesma data. O ITR traz o balanço do próprio trimestre e o de dezembro, não o de setembro do ano anterior, e por isso as oito linhas ficam vazias, como em qualquer companhia. No documento do próprio período, com o balanço presente, a divisão sai com valor.
