@@ -1,12 +1,12 @@
 {
- "descricao": "FF3 2.25 (regras decididas em 07/12/2026), critério contemporâneo, pela cadeia do pacote. A declaração (insumos_v2_25.csv) é a lista arquivo a arquivo, com sha256, do que a rodada definitiva de 15/12/2026 leu; as pastas do RAD ficam numa linha de pasta, porque o e02 confere a coleta pelo conferencia_coleta.json. A declaração larga da primeira rodada (insumos_v2_25_largo.csv) fica como histórico: com ela, um arquivo apagado de uma pasta declarada passou sem aviso (COTAHIST 2010 e 2023, 15/12/2026). 'conferir' compara com a 2.24 (as diferenças são as das regras novas, cada linha com causa).",
+ "descricao": "FF3 2.25 (regras decididas em 07/12/2026), critério contemporâneo, pela cadeia do pacote. A declaração (insumos_v2_25.csv) é a lista arquivo a arquivo, com sha256, do que a rodada de 15/12/2026 leu, com os 11.982 balanços do RAD declarados em 23/12/2026, e é a que a rodada final de 24/12/2026 (commit 5cef5375) usou; as pastas do RAD ficam numa linha de pasta, porque o e02 confere a coleta pelo conferencia_coleta.json. A declaração larga da primeira rodada (insumos_v2_25_largo.csv) fica como histórico: com ela, um arquivo apagado de uma pasta declarada passou sem aviso (COTAHIST 2010 e 2023, 15/12/2026). 'conferir' compara com a 2.24 (as diferenças são as das regras novas, cada linha com causa).",
  "raiz": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA",
  "ff3": "Trabalho Fama 3 Fatores",
  "versao": "Trabalho Fama 3 Fatores/ff3_v2_25",
  "insumos": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130",
  "restaurados": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4",
  "projeto": "Trabalho em Grupo",
- "saida": "C:/motor_execucoes/ff3_pacote_v2_25",
+ "saida": "C:/motor_execucoes/ff3_pacote_v2_25_final4",
  "criterio": "contemporanea",
  "versao_rotulos": {
   "rotulo": "2.25",

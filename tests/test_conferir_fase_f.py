@@ -49,7 +49,7 @@ def test_o_b1_fecha_pela_prova_do_pc_e_nao_pela_existencia_de_regra_antiga(tmp_p
     assert mod.prova_b1()["ok"] is False
     saida = tmp_path / b1["prova"]
     saida.parent.mkdir(parents=True)
-    contagem = {"documentos_na_rodada": 78, "regras_na_rodada": 7252, "documentos_de_regra_fora_da_rodada": {"162016 v1": 8, "162684 v1": 31, "162721 v1": 16}}
+    contagem = {"documentos_na_rodada": 210, "regras_na_rodada": 7986, "documentos_de_regra_fora_da_rodada": {"162005 v1": 4, "162016 v1": 8, "162632 v1": 6, "162684 v1": 31, "162721 v1": 16}}
     saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia": 1}, "controles": {"regras_na_rodada": contagem}, "regras_nao_aplicadas": []}), encoding="utf8")
     assert mod.prova_b1()["ok"] is True
     saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia_pela_marca": 1}, "controles": {"regras_na_rodada": contagem}}), encoding="utf8")
@@ -91,6 +91,10 @@ def test_o_dicionario_da_rodada_e_o_de_origem_mais_as_chaves_do_roteiro(tmp_path
     lido.write_text(json.dumps(origem | {"version": "x", "capex_concession_works": {"enabled": True}}), encoding="utf8")
     assert mod.dicionario(cfg, no_pc=True)["estado"] == mod.OK
     velho = ROOT / "versionado/audits/ebitda_dfc_20261128/current_dictionary_20261128.json"
+    # o caminho de antes de 13/12/2026, em data/, é achado em versionado/, onde o arquivo está hoje
+    (configs / "current_config_v17.json").write_text(json.dumps({"dictionary": str(ROOT / "data" / velho.relative_to(ROOT / "versionado"))}), encoding="utf8")
+    assert mod.dicionario(cfg, no_pc=True)["estado"] == mod.PENDENTE
+    (configs / "current_config_v17.json").write_text(json.dumps({"dictionary": str(lido)}), encoding="utf8")
     lido.write_text(velho.read_text("utf8"), encoding="utf8")
     item = mod.dicionario(cfg, no_pc=True)
     assert item["estado"] == mod.PENDENTE and "dda_dfc_alternatives" in item["diferentes_da_rodada_anterior"]
@@ -176,3 +180,22 @@ def test_a_variante_so_b3_esta_desligada_e_so_troca_a_montagem():
     assert mod.mercado_da_rodada(cfg, no_pc=False)["estado"] == mod.OK
     a, b = (json.loads((ROOT / f"config/mercado/{n}.json").read_text("utf8")) for n in ("rodada6", "rodada6_so_b3"))
     assert {k for k in {*a, *b} if a.get(k) != b.get(k)} == {"yahoo", "precos_da_b3"} and a["yahoo"]
+
+
+def test_o_cadastro_vazio_deixa_a_conferencia_pendente(monkeypatch):
+    from marketdata.live import ingest
+
+    mod = _modulo()
+    assert mod.cadastro(no_pc=False)["estado"] == mod.FORA
+
+    def sem_arquivo(root, targets):
+        raise ValueError("Identificadores_CVM linha 2: companhia não resolvida")
+
+    monkeypatch.setattr(ingest, "load_reference", sem_arquivo)
+    item = mod.cadastro(no_pc=True)
+    assert item["estado"] == mod.PENDENTE and "não resolvida" in item["causa"]
+    monkeypatch.setattr(ingest, "load_reference", lambda root, targets: {"Empresas": [{"internal_company_id": c, "selected": True} for c in targets]})
+    assert mod.cadastro(no_pc=True)["estado"] == mod.OK
+    monkeypatch.setattr(ingest, "load_reference", lambda root, targets: {"Empresas": [{"internal_company_id": c, "selected": True} for c in sorted(targets)[1:]]})
+    item = mod.cadastro(no_pc=True)
+    assert item["estado"] == mod.PENDENTE and len(item["sem_cadastro"]) == 1

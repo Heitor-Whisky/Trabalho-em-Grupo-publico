@@ -30,7 +30,9 @@ def test_a_demonstracao_corrigida_fecha_em_todas_as_somas(gerador):
     for r in gerador.ler("linhas.csv"):
         if r["statement_type"] == "DRE" and not r["account_code"].startswith("3.11."):
             janelas[tuple(r[k] for k in ("document_id", "consolidated", "start_date", "end_date"))][r["account_code"]] = novo.get(r["canonical_id"], Decimal(r["analytic_value"]))
-    for chave, v in janelas.items():
+    inteiras = {chave: v for chave, v in janelas.items() if "3.11" in v}  # as outras trazem uma conta só, do acumulado que confirma a soma das partes
+    assert len(inteiras) >= len(gerador.ler("casos.csv"))
+    for chave, v in inteiras.items():
         for total, partes in {"3.03": ("3.01", "3.02"), "3.05": ("3.03", "3.04"), "3.07": ("3.05", "3.06"), "3.09": ("3.07", "3.08"), "3.11": ("3.09", "3.10")}.items():
             assert v.get(total, 0) == sum(v.get(p, 0) for p in partes), (chave, total)
         for conta in v:
@@ -48,6 +50,26 @@ def test_sem_a_prova_o_gerador_para(gerador):
         gerador.provar(caso, linhas, tudo | {"3.11": Decimal("292762000")})
     with pytest.raises(SystemExit, match="não está positiva"):
         gerador.corrigida(dre, "3.02")
+
+
+def test_a_soma_das_partes_so_prova_com_a_conta_confirmada_em_outro_numero(gerador):
+    linhas = gerador.ler("linhas.csv")
+    caso = next(c for c in gerador.ler("casos.csv") if c["documento"] == "160968")
+    dre = [r for r in gerador.janela(linhas, caso["documento"], caso["consolidado"], caso["inicio"], caso["fim"]) if r["statement_type"] == "DRE"]
+    tudo = gerador.corrigida(dre, caso["conta"], espelhado=True)[1]
+    assert tudo["3.11"] == Decimal("-28940000") and "R$ 6662 mil" in gerador.provar_pelas_partes(caso, linhas, tudo)[0]
+    with pytest.raises(SystemExit, match="as partes do lucro somam"):
+        gerador.provar_pelas_partes(caso, linhas, tudo | {"3.11": Decimal("-42264000")})
+    with pytest.raises(SystemExit, match="o acumulado do ano"):
+        gerador.provar_pelas_partes(caso, linhas, tudo | {"3.04.06": Decimal("-6662000")})
+    anual = next(c for c in gerador.ler("casos.csv") if c["documento"] == "146202")
+    dfp = gerador.corrigida([r for r in gerador.janela(linhas, "146202", "True", anual["inicio"], anual["fim"]) if r["statement_type"] == "DRE"], anual["conta"], espelhado=True)[1]
+    assert gerador.provar_pelas_partes(anual, linhas, dfp)[1] == "2025-04-04"  # os quadros são do próprio documento, não da DFP seguinte
+    with pytest.raises(SystemExit, match="os outros quadros"):
+        gerador.provar_pelas_partes(anual, [r for r in linhas if r["account_code"] != "7.08.04"], dfp)
+    fluxo = dre[0] | {"statement_type": "DFC_MI", "account_code": "6.01.01.01", "analytic_value": "1000000"}
+    with pytest.raises(SystemExit, match="o fluxo de caixa desmente"):
+        gerador.provar_pelas_partes(caso, [*linhas, fluxo], tudo)
 
 
 def test_a_demonstracao_desmentida_so_fica_vazia_se_o_fluxo_de_caixa_a_desmente(gerador, monkeypatch):

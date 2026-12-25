@@ -231,25 +231,34 @@ def accounting_controls(frame: pl.DataFrame, catalog: dict, basic_config: dict, 
     documentary = {r["rule_id"] for r in catalog.get("rules", []) if r.get("action", "correct") in DOCUMENTARY_ACTIONS}
     if live.get("reconciliation_before_documentary_rules") and documentary and accounts.height:
         rest = catalog | {"rules": [r for r in catalog["rules"] if r["rule_id"] not in documentary]}
-        accounts = judged_before_rules(accounts, AccountingControls(rest, policy).transform(frame)["accounts"], documentary)
+        before = AccountingControls(rest, policy).transform(frame)["accounts"]
+        own = before if not rest["rules"] else AccountingControls(catalog | {"rules": []}, policy).transform(frame)["accounts"]
+        accounts = judged_before_rules(accounts, before, own)
     return accounts
 
 
-def judged_before_rules(after: pl.DataFrame, before: pl.DataFrame, documentary: set) -> pl.DataFrame:
-    """``after`` with the restrictions of the equations judged without the documentary rules (``before``). At each date of a row's timeline that no
-    documentary rule reaches, a reconciliation restriction of ``before`` at that date that ``after`` lacks is added, with the warning JUDGED_BEFORE_RULES.
-    Without a documentary rule active in a group both judgements are the same, so only the groups the rules reach can change."""
-    earlier = dict(before.select("canonical_id", "treatment_timeline").iter_rows())
+def judged_before_rules(after: pl.DataFrame, before: pl.DataFrame, own: pl.DataFrame) -> pl.DataFrame:
+    """``after`` with the restrictions of the equations judged without the rules that empty a row (``before``). At each date of a row's timeline that no
+    approved rule reaches, a reconciliation restriction that ``after`` lacks is added, with the warning JUDGED_BEFORE_RULES, when the same equation fails
+    both in ``before`` and with the document's own values, without any rule (``own``). ``before`` alone is not enough: it holds the corrected values next to the
+    wrong ones that a rule empties, and an equation can fail only because of that mixture (24/12/2026, 024783, DFP 2021: 3.11 corrected and 3.09 emptied).
+    Without an emptying rule active in a group ``after`` and ``before`` are the same, so only the groups those rules reach can change."""
+    earlier, original = (dict(x.select("canonical_id", "treatment_timeline").iter_rows()) for x in (before, own))
+    failed = "accounting_reconciliation_divergence"
     changed = {}
     for canonical_id, text in after.select("canonical_id", "treatment_timeline").iter_rows():
-        steps, judged, moved = json.loads(text), json.loads(earlier[canonical_id]), False
+        steps, moved = json.loads(text), False
+        judgements = [json.loads(x[canonical_id]) for x in (earlier, original)]
         for step in steps:
-            if set(step.get("applied_rule_ids") or []) & documentary:
+            if step.get("applied_rule_ids") or step["quality_status"] == failed:
                 continue
-            prior = [x for x in judged if x["available_date"] <= step["available_date"]]
-            if prior and prior[-1]["quality_status"] == "accounting_reconciliation_divergence" and step["quality_status"] != "accounting_reconciliation_divergence":
-                step.update(analytic_value=None, quality_status="accounting_reconciliation_divergence",
-                            control_restrictions=step["control_restrictions"] + [n for n in prior[-1]["control_restrictions"] if n not in step["control_restrictions"]],
+            prior = [[x for x in judged if x["available_date"] <= step["available_date"]][-1:] for judged in judgements]
+            if not all(x and x[0]["quality_status"] == failed for x in prior):
+                continue
+            broken = [n for n in prior[0][0]["control_restrictions"] if n in prior[1][0]["control_restrictions"]]
+            if broken:
+                step.update(analytic_value=None, quality_status=failed,
+                            control_restrictions=step["control_restrictions"] + [n for n in broken if n not in step["control_restrictions"]],
                             control_warnings=step["control_warnings"] + [JUDGED_BEFORE_RULES])
                 moved = True
         if moved:
