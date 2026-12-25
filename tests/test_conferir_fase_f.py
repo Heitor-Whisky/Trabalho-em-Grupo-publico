@@ -1,6 +1,7 @@
 """A conferência da fase F (scripts/conferir_fase_f.py) roda no contêiner sem dados do PC e acompanha as regras de versionado/live."""
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +20,11 @@ def test_a_configuracao_da_fase_f_le_e_cita_arquivos_que_existem():
     assert (ROOT / cfg["f4_base"]["cadeia_modelo"]).exists()
     for path in cfg["f3_motor"]["regras_release_novas"]:
         assert (ROOT / path).exists(), path
+    # regra de release nova que não está na lista deixa as células dela sem causa na publicação: fora da lista só ficam as da rodada5 e a que a 20261213b substituiu
+    todas = {p.name for p in (ROOT / "versionado/live/regras_release").glob("*.json")}
+    antigas = {nome for nome in todas if re.search(r"_(\d{8})", nome)[1] < "20261213"} | {"veiculo_20261213.json"}
+    listadas = {Path(p).name for p in cfg["f3_motor"]["regras_release_novas"]}
+    assert todas - antigas - listadas == set()
     ids = [b["id"] for b in cfg["portao"]["bloqueios"]]
     assert len(ids) == len(set(ids))
 
