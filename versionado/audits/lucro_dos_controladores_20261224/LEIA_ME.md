@@ -16,7 +16,7 @@ O pesquisador escolheu em 24/12/2026, 23:24 UTC (cartão "Corrigir o lucro que a
 
 | Situação | Janelas | Documentos | Companhias | O que acontece |
 | --- | ---: | ---: | ---: | --- |
-| 2.03.09 zerada em todas as datas do balanço, 3.11.02 igual ao total e lucro individual igual ao total (folga de R$ 2 mil) | 279 | 93 | 21 | O total passa a 3.11.01, e 3.11.02 vira zero (`OWNERS_IN_NCI_LINE_`) |
+| 2.03.09 zerada em todas as datas do balanço, 3.11.02 igual ao total e lucro individual igual ao total (folga de R$ 2 mil) | 281 | 94 | 21 | O total passa a 3.11.01, e 3.11.02 vira zero (`OWNERS_IN_NCI_LINE_`) |
 | 3.11.02 igual ao total, sem uma das outras provas, e lucro individual diferente de zero | 46 | 23 | 13 | As duas linhas ficam vazias, com causa (`OWNERS_ZERO_CONTRADICTED_`) |
 | Lucro individual zero (Tereos, 03/2013) | 1 | 1 | 1 | Nada: a DMPL e a DVA do documento também dão zero aos controladores. A DFP 03/2014 reapresentou o número |
 | Prova da DMPL do mesmo documento (`pela_mutacao.csv`) | 6 | 5 | 3 | Corrigidas em [divisao_do_lucro](../divisao_do_lucro_20261225/LEIA_ME.md) |
@@ -29,6 +29,8 @@ O cartão falava em 68 documentos de 17 companhias, contados nos dados abertos, 
 **Por que 46 janelas ficam vazias.** O lucro da demonstração individual é o dos controladores, porque ela traz as subsidiárias por equivalência. Se ele não é zero, o zero publicado em 3.11.01 está errado. Mas com minoritários no balanço (Eucatex, GPS, Panatlântica, João Fortes), ou com lucro individual diferente do total (Imbituba, Americanas), o documento não prova quanto é de cada um. Vale a regra do projeto: valor sem prova fica vazio, com causa.
 
 O valor publicado continua guardado. A regra vale desde a entrega do documento. O lucro total não muda, e a base não traz o lucro dos controladores.
+
+**O total pode ter sido corrigido por outra regra.** No ITR do 2T24 da 025534 (140597), o comparativo de 2023 traz um total errado (53.290 e 63.429, em R$ mil), e a correção pelas outras demonstrações o leva a 66.621 e 72.167, que são o que está em 3.11.02. Até o total ser corrigido, os controles deixavam a divisão vazia; depois, o zero dos controladores passava (achado na leitura do motor de 25/12/2026). Por isso o script decide a divisão sobre o total certo, e a regra vale desde a mais tardia das duas provas.
 
 ## O que fica de fora
 

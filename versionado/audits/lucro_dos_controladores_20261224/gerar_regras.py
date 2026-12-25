@@ -32,7 +32,13 @@ def ler(nome):
         return list(csv.DictReader(f))
 
 
-def classificar(linhas, tratadas, pela_mutacao=frozenset()):
+def totais_corrigidos():
+    """{canonical_id: (lucro total certo, data da prova)} das linhas 3.11 que outra regra curada corrige: a divisão se decide sobre o total certo."""
+    return {r["match"]["canonical_id"]: (Decimal(r["corrected_value"]), r["evidence_available_date"]) for r in json.loads(REGRAS.read_text(encoding="utf8"))["rules"]
+            if r["action"] == "correct" and r["match"].get("account_code") == TOTAL}
+
+
+def classificar(linhas, tratadas, pela_mutacao=frozenset(), totais={}):
     """[(motivo, {conta: linha}, lucro individual)] de cada janela com 3.11.01 zerada e o lucro inteiro em 3.11.02. ``provada`` é corrigida; ``desmentida`` fica vazia: a
     parte dos controladores não é zero, porque a demonstração individual, que é a deles, traz lucro ou prejuízo, mas o documento não prova o número."""
     documento = lambda r: (r["document_id"], r["filing_version"])
@@ -51,7 +57,7 @@ def classificar(linhas, tratadas, pela_mutacao=frozenset()):
     for chave, contas in sorted(consolidado.items()):
         if set(contas) != {TOTAL, CONTROLADORES, MINORITARIOS} or valor(contas[CONTROLADORES]) != 0 or valor(contas[MINORITARIOS]) == 0:
             continue
-        total, deles = valor(contas[TOTAL]), individual.get(chave)
+        total, deles = totais.get(contas[TOTAL]["canonical_id"], (valor(contas[TOTAL]),))[0], individual.get(chave)
         sem_minoritarios = bool(balanco.get(chave[:2])) and not any(balanco[chave[:2]])
         if valor(contas[MINORITARIOS]) != total:
             motivo = "3.11.02 não é o total"  # os controles já veem a divergência e deixam vazio
@@ -70,15 +76,15 @@ def classificar(linhas, tratadas, pela_mutacao=frozenset()):
 
 
 def janelas():
-    return classificar(ler("linhas.csv"), *({r["canonical_id"] for r in ler(nome)} for nome in ("ja_tratadas.csv", "pela_mutacao.csv")))
+    return classificar(ler("linhas.csv"), *({r["canonical_id"] for r in ler(nome)} for nome in ("ja_tratadas.csv", "pela_mutacao.csv")), totais_corrigidos())
 
 
 def regras():
-    saida = []
+    saida, totais = [], totais_corrigidos()
     for motivo, contas, individual in janelas():
         if motivo not in ("provada", "desmentida"):
             continue
-        total = Decimal(contas[TOTAL]["analytic_value"])
+        total, prova = totais.get(contas[TOTAL]["canonical_id"], (Decimal(contas[TOTAL]["analytic_value"]), ""))
         for conta, novo in ((CONTROLADORES, total), (MINORITARIOS, Decimal(0))):
             r = contas[conta]
             match = {k: r[k] or None for k in SELETORES} | {"filing_version": int(r["filing_version"]), "consolidated": True}
@@ -91,7 +97,7 @@ def regras():
                 onde += f" A demonstração individual do mesmo documento traz R$ {individual / 1000:.0f} mil, então a parte dos controladores não é zero; o documento não prova a divisão. Fica vazio."
             saida.append({"rule_id": f"{PREFIXO if motivo == 'provada' else PREFIXO_VAZIO}{r['document_id']}_{r['canonical_id'][:18]}", "match": match, **acao, "review_status": "approved",
                           "expected_normalized_value": f"{Decimal(r['analytic_value']):.0f}", "source_url": RAD.format(r["document_id"]), "source_sha256": r["source_sha256"],
-                          "source_location": f"{onde} Regra {VERSAO}", "evidence_available_date": r["filing_date"], "review_date": "2026-12-24"})
+                          "source_location": f"{onde} Regra {VERSAO}", "evidence_available_date": max(r["filing_date"], prova), "review_date": "2026-12-24"})
     return saida
 
 
