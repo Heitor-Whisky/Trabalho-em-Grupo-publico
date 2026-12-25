@@ -49,8 +49,11 @@ def em_reais(r, conta):
 
 def provada(r):
     """Outro documento traz a mesma janela (ou o acumulado e o trimestre seguinte, cuja diferença é a janela) com o mesmo total e o mesmo individual, e a divisão certa. Não vale onde
-    a mutação do patrimônio do próprio documento confirma a parte publicada: são duas demonstrações contra a individual."""
-    if perto(r["controladores"], r["individual"], SOMA) or not (r["controladores"] or r["minoritarios"]):
+    a mutação do patrimônio do próprio documento confirma a parte publicada: são duas demonstrações contra a individual. Partes em branco (zero nas duas, com lucro no total) entram,
+    salvo se o balanço do próprio documento mostra que não há minoritários: aí o motor já resolve."""
+    if perto(r["controladores"], r["individual"], SOMA):
+        return False
+    if not (r["controladores"] or r["minoritarios"]) and r["balanco_fim"] == 0:  # o motor já passa o total aos controladores (owners_total_without_nci)
         return False
     if r["dmpl_controladores"] and perto(r["dmpl_controladores"], r["controladores"], FOLGA):
         return False

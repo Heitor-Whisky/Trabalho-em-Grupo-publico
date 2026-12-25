@@ -48,10 +48,11 @@ Schlosser (003549), Cobrasma (004448), IGB (006815), CCX (020184), CEG (016616) 
 
 Às vezes o documento não prova a divisão, mas outro da mesma companhia publica a mesma janela, com o mesmo lucro total e o mesmo lucro individual, e dá aos controladores o lucro individual. O total é um só, e a divisão certa também: a do documento que concorda com a demonstração individual. Marfrig (020788) no 1S12: o ITR 20429 dá −217.987 aos controladores, e o 20480, do mesmo dia, 49.927 (R$ mil). Quando falta a mesma janela, serve o acumulado menos o trimestre seguinte de um só documento.
 
-`gerar_outro_documento.py` confere as 76 janelas de `outro_documento.csv` (56 documentos, 31 companhias) e gera as regras `OWNERS_PROVEN_BY_OTHER_DOCUMENT_`: 149, em 55 documentos. A 56ª é a da 023426 (130096), que já tem a regra de escala do catálogo: o valor entra em `datas_de_prova.json`, no campo `valores`. Junta dois cartões: "Usar, com a confirmação exata" (25/12/2026) e "Corrigir, com a data da prova" (21/12/2026).
+`gerar_outro_documento.py` confere as 241 janelas de `outro_documento.csv` (192 documentos, 91 companhias) e gera as regras `OWNERS_PROVEN_BY_OTHER_DOCUMENT_`: 380, em 191 documentos. O 192º é o da 023426 (130096), que já tem a regra de escala do catálogo: o valor entra em `datas_de_prova.json`, no campo `valores`. Junta dois cartões: "Usar, com a confirmação exata" (25/12/2026) e "Corrigir, com a data da prova" (21/12/2026).
 
+- **As duas partes em branco.** Em 165 das 241 janelas, a companhia deixou 3.11.01 e 3.11.02 em zero, com lucro no total. Acontece sobretudo no comparativo do ITR do ano seguinte (134 janelas): o trimestre publicado trazia a divisão, e o comparativo a perdeu, o que esvaziava os doze meses dos controladores. A prova é a mesma: o outro documento, com o mesmo total e o mesmo individual, dá a divisão. Quando o balanço do próprio documento mostra que não há minoritários, o motor já passa o total aos controladores (`owners_total_without_nci`), e a janela não entra na lista.
 - **Data.** Vale a da primeira prova, ou a da entrega do documento corrigido, se for depois.
-- **Minoritários.** Recebem o resto do lucro. Se o próprio documento o desmente (resto zero com minoritários no patrimônio, ou outro valor na mutação), a linha fica vazia, com causa: 42 janelas. Os controladores ficam.
+- **Minoritários.** Recebem o resto do lucro. Se o próprio documento o desmente (resto zero com minoritários no patrimônio, ou outro valor na mutação), a linha fica vazia, com causa: 91 janelas. Os controladores ficam.
 - **Quando a mutação do próprio documento confirma o publicado,** são duas demonstrações contra a individual, e a janela fica como está: 003174 (49073, 1T15), 023485 (41266, 1S13) e 009040 (11127, 1S10).
 - **BHG (020907), 1T12,** fica fora: o lucro total está em dúvida.
 
@@ -60,7 +61,8 @@ Schlosser (003549), Cobrasma (004448), IGB (006815), CCX (020184), CEG (016616) 
 - **Diferença verdadeira entre o individual e o consolidado.** Cerca de 700 janelas em que o individual está longe da parte publicada e nada no documento confirma a divisão. Ficam como publicadas: lucro não realizado entre companhias do grupo, ativo diferido e reapresentação fazem os dois diferirem de fato.
 - **Inepar (007595) e outras com minoritários de verdade.** O branco no balanço ou na DMPL não prova zero.
 - **Valid (020028), 3T22, ITR 121442.** A divisão publicada está certa, e errado é o total. O total (38.717) e a individual (39.392) desse ITR omitem a operação descontinuada. As partes publicadas somam 21.403 (22.078 e −675), e o ITR de 09/2023 traz esses números e a individual de 22.078 (R$ mil). A regra do trimestre isolado, das contas que o próprio documento desmente, corrige o total.
-- **As duas partes zeradas com o total preenchido, sem prova.** O motor já as resolve ou esvazia.
+- **As duas partes zeradas com o total preenchido, sem prova.** Ficam vazias, com causa: nenhum outro documento traz a mesma janela com o mesmo total e o mesmo individual, ou a individual também está em branco (002577, ITR 119665; 025780, 1T21). Na 023426 (ITR 153388) as linhas já têm a regra de escala do catálogo da v17.
+- **O comparativo com outro total.** 020990, 003204 e 023574 reapresentaram o trimestre: a divisão publicada antes não serve para o total novo.
 - **024392, 03 e 09/2023.** Não é erro da divisão. O 1T23 saiu com −342.578 no ITR de 15/05/2023 e com −238.541 na reapresentação de 21/05/2024 (R$ mil), e o ano de 2022 também foi reapresentado.
 
 ## Conferir

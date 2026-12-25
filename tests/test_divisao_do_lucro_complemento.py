@@ -158,6 +158,9 @@ JANELA = {"escala_do_catalogo": "", "modo": "janela", "total": 100000, "controla
     ({"prova_total": 120000, "prova_minoritarios": 30000}, False),
     ({"prova_controladores": 40000, "prova_minoritarios": 60000}, False),
     ({"dmpl_controladores": 40000, "dmpl_minoritarios": 60000}, False),
+    ({"controladores": 0, "minoritarios": 0}, True),  # partes em branco
+    ({"controladores": 0, "minoritarios": 0, "balanco_fim": 0}, False),  # sem minoritários no balanço, o motor já resolve
+    ({"controladores": 0, "minoritarios": 0, "prova_total": 120000, "prova_minoritarios": 30000}, False),
     ({"modo": "diferenca", "prova_total": 150000, "prova_controladores": 130000, "prova_minoritarios": 20000, "prova_individual": 130000,
       "trimestre_total": 50000, "trimestre_controladores": 40000, "trimestre_minoritarios": 10000, "trimestre_individual": 40000}, True),
 ])
