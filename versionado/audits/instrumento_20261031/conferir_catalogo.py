@@ -42,9 +42,23 @@ def gap(a, b):
     return both.height, float(((both["a"] - both["b"]).abs() / (1 + both["b"].abs())).max())
 
 
+DISCLOSED = "ebitda_disclosed_ttm"  # o EBITDA que a companhia imprimiu; os releases de antes da Base 4.0 não o usam em ebitda_ttm
+
+
+def has_disclosed(f):
+    return DISCLOSED in f._panel().collect_schema().names()
+
+
+def from_disclosed(c):
+    """Linha em que ebitda_ttm é o número impresso pela companhia, porque não há D&A da DRE para somar: não é soma, e se confere contra o próprio número impresso."""
+    none = pl.Series([False] * c.height, dtype=pl.Boolean)
+    return none if DISCLOSED not in c.columns else (c["dda_income_ttm"].is_null() & (c["ebitda_ttm"] == c[DISCLOSED]).fill_null(False))
+
+
 def ebitda_pair(c):
     """(EBITDA aproximado, ebitda_ttm + dda_dva_ttm − dda_income_ttm): iguais quando as duas somas estão certas, qualquer que seja a diferença entre as D&A. Sem a D&A da DRE, a diferença conta zero
-    (ebitda_everywhere acusa essa linha se os dois EBITDA diferirem)."""
+    (ebitda_everywhere acusa essa linha se os dois EBITDA diferirem). A linha do EBITDA impresso pela companhia fica fora (from_disclosed)."""
+    c = c.filter(~from_disclosed(c))
     return c["ebitda_approx_ttm"], c["ebitda_ttm"] + (c["dda_dva_ttm"] - c["dda_income_ttm"]).fill_null(0)
 
 
@@ -52,6 +66,7 @@ def identities(f):
     out = {}
     wanted = ["ebitda_approx_ttm", "ebitda_ttm", "net_margin_ttm", "asset_turnover_ttm", "equity_multiplier", "roe_total_ttm", "debt_assets", "net_debt_assets", "eligible_cash", "assets", "fcf_margin", "cfo_margin", "capex_revenue",
               "accruals_assets", "roa_ttm", "cfo_assets_ttm", "revenue_ttm", "dupont_tax_burden", "dupont_discontinued_effect", "dupont_interest_burden", "ebit_margin_ttm", "effective_tax_rate", "dda_dva_ttm", "dda_income_ttm"]
+    wanted += [DISCLOSED] if has_disclosed(f) else []
     for day in DATES:
         c = f.cross_section(wanted, reference=day).data
         checks = {"ebitda": ebitda_pair(c), "dupont": (c["net_margin_ttm"] * c["asset_turnover_ttm"] * c["equity_multiplier"], c["roe_total_ttm"]),
@@ -73,13 +88,17 @@ def growth(f):
 
 
 def ebitda_everywhere(f):
-    """Every panel row with both EBITDA: how many differ, and whether each difference is the gap between the two D&A, dda_dva_ttm against dda_income_ttm (ebitda_ttm = ebit_ttm + dda_income_ttm)."""
-    rows = f._panel().select("company_id", "reference_date", "ebit_ttm", "dda_dva_ttm", "dda_income_ttm", "ebitda_ttm").collect()
+    """Every panel row with both EBITDA: how many differ, and whether each difference is the gap between the two D&A, dda_dva_ttm against dda_income_ttm (ebitda_ttm = ebit_ttm + dda_income_ttm).
+    The rows whose EBITDA is the one the company printed (from_disclosed) are listed apart, with the distance to EBIT plus the DVA D&A."""
+    rows = f._panel().select("company_id", "reference_date", "ebit_ttm", "dda_dva_ttm", "dda_income_ttm", "ebitda_ttm", *([DISCLOSED] if has_disclosed(f) else [])).collect()
     both = rows.filter(pl.all_horizontal(pl.col(c).is_not_null() for c in ("ebit_ttm", "dda_dva_ttm", "ebitda_ttm")))
     diff = both.with_columns((pl.col("ebit_ttm") + pl.col("dda_dva_ttm") - pl.col("ebitda_ttm")).alias("d"), (pl.col("dda_dva_ttm") - pl.col("dda_income_ttm")).alias("dda"))
     differ = diff.filter(pl.col("d").abs() > 0.5)  # values in reais, rounded to the thousand
+    printed = differ.filter(from_disclosed(differ))
+    differ = differ.filter(~from_disclosed(differ))
     unexplained = differ.filter((pl.col("d") - pl.col("dda")).abs().fill_null(float("inf")) > 0.5)
-    return {"linhas_com_os_dois": both.height, "diferem": differ.select("company_id", "reference_date", "d").to_dicts(), "sem_ser_pela_dda": unexplained.height}
+    return {"linhas_com_os_dois": both.height, "diferem": differ.select("company_id", "reference_date", "d").to_dicts(), "sem_ser_pela_dda": unexplained.height} | (
+        {"divulgado_pela_companhia": printed.select("company_id", "reference_date", "d").to_dicts()} if printed.height else {})
 
 
 def multiples(f):
