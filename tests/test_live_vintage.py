@@ -308,6 +308,54 @@ def test_a_document_that_differs_only_in_a_warning_the_engine_does_not_read_is_d
             vintage.refreshed_controls(old_with(step), {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
 
 
+def with_steps(*extras):
+    """fake_controls with one more step per item of ``extras`` in every history, each one the first step with the item merged into it."""
+    def controls(frame, catalog, basic_config, allowance, live=None):
+        out = fake_controls(frame, catalog, basic_config, allowance, live)
+        steps = [json.loads(x) for x in out["treatment_timeline"]]
+        later = [[s[0] | {"available_date": f"2026-12-0{n}"} | extra for n, extra in enumerate(extras, 1)] for s in steps]
+        return out.with_columns(pl.Series("treatment_timeline", [json.dumps(s + more) for s, more in zip(steps, later)]))
+    return controls
+
+
+def test_a_step_that_only_repeats_the_one_before_does_not_stop_the_proof(monkeypatch):
+    """BrasilAgro, ITR 03/2022 v2 (24/12/2026): the control done again writes a step at the date of the rule in the rows it does not change, and v17 does not."""
+    rule, old = curated("N"), controls_with([])
+    monkeypatch.setattr(ingest, "accounting_controls", with_steps({}))
+    one, two = ["2026-11-16"], ["2026-11-16", "2026-12-01"]
+    fewer = old.filter(pl.col("canonical_id") != "r2")  # the row the file lacks is touched only by the repeated step
+    for file, before in ((old, one), (fewer, None)):
+        listed = [{"canonical_id": "r1", "antes": one, "refeito": two}, {"canonical_id": "r2", "antes": before, "refeito": two}]
+        out, receipt = vintage.refreshed_controls(file, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+        assert receipt["162721 v1"]["estado"] == "refeito" and receipt["162721 v1"]["passo_repetido"] == listed and rule_ids(out, "r1") == {"N"}
+        written = out.filter(pl.col("canonical_id") == "r1")["treatment_timeline"][0]
+        assert [step["available_date"] for step in json.loads(written)] == ["2026-11-16", "2026-12-01"]  # the file keeps the history the control wrote
+
+
+def test_the_receipt_lists_only_the_rows_whose_two_histories_differ(monkeypatch):
+    rule, one, two = curated("N"), ["2026-11-16"], ["2026-11-16", "2026-12-01"]
+    repeated = with_steps({})(document_rows(), {"rules": []}, {}, {}).select(FILE_COLUMNS)
+    monkeypatch.setattr(ingest, "accounting_controls", fake_controls)  # only the file has the step
+    out, receipt = vintage.refreshed_controls(repeated, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+    assert receipt["162721 v1"]["passo_repetido"] == [{"canonical_id": name, "antes": two, "refeito": one} for name in ("r1", "r2")]
+    monkeypatch.setattr(ingest, "accounting_controls", with_steps({}))  # both sides have it
+    out, receipt = vintage.refreshed_controls(repeated, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+    assert receipt["162721 v1"]["estado"] == "refeito" and "passo_repetido" not in receipt["162721 v1"]
+    mixed = pl.concat([repeated.filter(pl.col("canonical_id") == "r1"), controls_with([]).filter(pl.col("canonical_id") == "r2")])  # r1 in both, r2 only done again
+    out, receipt = vintage.refreshed_controls(mixed, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+    assert receipt["162721 v1"]["passo_repetido"] == [{"canonical_id": "r2", "antes": one, "refeito": two}]
+
+
+@pytest.mark.parametrize("extras", [({"analytic_value": "9"},), ({"control_restrictions": ["x"]},), ({"quality_status": "x"},), ({"analytical_scale": "MIL"},),
+                                    ({"applied_rule_ids": ["R"]},), ({"control_warnings": sorted(vintage.ENGINE_WARNINGS)},), ({"analytic_value": "9"}, {})])
+def test_a_step_that_changes_something_or_goes_back_to_an_older_state_stops_the_proof(monkeypatch, extras):
+    monkeypatch.setattr(ingest, "accounting_controls", with_steps(*extras))
+    rule, old = curated("N"), controls_with([])
+    for file in (old, old.filter(pl.col("canonical_id") != "r2")):
+        with pytest.raises(RuntimeError, match="não devolvem"):
+            vintage.refreshed_controls(file, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+
+
 def test_the_engine_reads_no_other_control_warning():
     """ENGINE_WARNINGS holds every warning the package looks for; a new reader has to enter there. The three files left out write or compare the warnings."""
     writers = {"accounting_controls.py", "ingest.py", "vintage.py"}
@@ -781,6 +829,9 @@ def test_the_proof_dates_of_the_repository_name_their_document_and_release_rule(
     root = vintage.Path(__file__).resolve().parents[1]
     entries = vintage.evidence_dates(root)
     assert [(e["document_id"], e["filing_version"], e["de"], e["para"]) for e in entries] == [
-        ("6707", 1, "2013-11-26", "2011-06-15"), ("6725", 2, "2013-11-26", "2011-06-15")]
-    rule = json.loads((root / "versionado/live/regras_release/data_prova_escala_20261224.json").read_text("utf8"))
-    assert rule["marcas"] == sorted({e["prefixo"] for e in entries}) and rule["documentos"] == [vintage.EVIDENCE_DATES.as_posix()]
+        ("6707", 1, "2013-11-26", "2011-06-15"), ("6725", 2, "2013-11-26", "2011-06-15"),
+        ("114676", 1, "2023-05-09", "2022-05-10"), ("115809", 2, "2023-05-09", "2022-05-27")]
+    marks = {mark for name in ("data_prova_escala_20261224", "sinal_trocado_20261224")
+             for rule in [json.loads((root / f"versionado/live/regras_release/{name}.json").read_text("utf8"))]
+             if vintage.EVIDENCE_DATES.as_posix() in rule["documentos"] for mark in rule["marcas"]}
+    assert {e["prefixo"] for e in entries} <= marks
