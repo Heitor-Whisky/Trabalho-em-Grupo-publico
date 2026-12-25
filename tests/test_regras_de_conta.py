@@ -134,8 +134,18 @@ def test_a_janela_ja_lida_e_mantida_fica_fora_das_propostas():
     assert not achados["regras"] and not achados["ja_lidas"] and "posterior à leitura" in achados["a_ler"][0]["leitura"]
 
 
+def test_a_janela_que_ficou_a_ler_no_rad_nao_conta_como_mantida():
+    """PRIO Forte (027740), 1T24, documentos 142299 e 147791: três lucros diferentes, e ninguém decidiu ainda."""
+    lidas = rc.already_read(ROOT)
+    certo = {"DVA 7.08.04": 263751, TOTAL: 263751, DELES: 263751}
+    for documento, lucro in (("142299", 273234), ("147791", 274144)):
+        achados = _busca(_documento(documento, "2024-10-22", PRIMEIRO, _dre(lucro, lucro, 0) | certo), lidas=lidas)
+        assert not achados["regras"] and not achados["ja_lidas"] and "sem decisão" in achados["a_ler"][0]["leitura"] and "a ler no RAD" in achados["a_ler"][0]["leitura"]
+
+
 def test_as_listas_de_janelas_lidas_do_repositorio():
     lidas = rc.already_read(ROOT)
+    assert not [k for k, (_, motivo, _) in lidas.items() if motivo == "em_branco"]
     assert lidas["145811", "2023-01-01", "2023-12-31"][0] == ("lucro", "trimestre_isolado") and lidas["30741", "2013-04-01", "2013-06-30"][0] == ("trimestre_isolado",)
 
 

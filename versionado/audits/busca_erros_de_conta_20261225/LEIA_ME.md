@@ -27,7 +27,7 @@ A comparação tem duas passadas. Na primeira, tudo é procurado do zero. Na seg
 
 ## O que sobra com o catálogo inteiro
 
-Medido com as regras curadas e com as da v17 que o repositório guarda (`pr_contra_controles.csv`, da conferência de 09/12/2026). A busca ainda propõe 314 regras em 136 janelas (`alem_do_catalogo.csv`), manda 82 janelas para a leitura e deixa de fora 79 já lidas e mantidas. **Nenhuma das 136 foi lida.** São propostas, e não erros provados.
+Medido com as regras curadas e com as da v17 que o repositório guarda (`pr_contra_controles.csv`, da conferência de 09/12/2026). A busca ainda propõe 314 regras em 136 janelas (`alem_do_catalogo.csv`), manda 84 janelas para a leitura e deixa de fora 77 já lidas e mantidas. **Nenhuma das 136 foi lida.** São propostas, e não erros provados.
 
 | Família | Janelas | O que propõe |
 |---|---:|---|

@@ -199,7 +199,9 @@ class Companhia:
         tipos, motivo, dia = self.lidas.get((j.documento, j.inicio, j.fim), ((), "", ""))
         if achado.tipo in tipos:
             novo = next((o for o in reversed(self.outras(j)) if o.entregue > dia), None)
-            if novo:
+            if "a ler" in motivo:  # quem leu não decidiu: ficou à espera de outro documento
+                achado.leitura = f"olhada em {dia} e sem decisão: {motivo}"
+            elif novo:
                 achado.leitura = f"lida em {dia} e mantida ({motivo}); o documento {novo.documento}, de {novo.entregue}, é posterior à leitura e traz a mesma janela"
             else:
                 achado.mantida = f"lida em {dia} e mantida: {motivo}"

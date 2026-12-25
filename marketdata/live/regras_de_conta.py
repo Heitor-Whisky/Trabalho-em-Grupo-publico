@@ -6,7 +6,7 @@ marketdata/live/regras_comparativo.py (as linhas liberadas da v17 mais as de cad
 Nada aqui escreve em regras_curadas.json. A pasta de saída traz, para ler antes:
 - ``regras_propostas.json``: as regras com a prova completa, no formato do catálogo, só para linhas que ainda não têm regra;
 - ``a_ler.csv``: as janelas em que a conta não fecha, mas a máquina não separa o erro da coincidência ou da reapresentação, com o motivo;
-- ``ja_lidas.csv``: janelas acusadas que alguém já leu e deixou como publicadas (``LIDAS``), com o motivo. Se um documento posterior à leitura traz a mesma janela, ela volta para ``a_ler.csv``;
+- ``ja_lidas.csv``: janelas acusadas que alguém já leu e deixou como publicadas (``LIDAS``), com o motivo. Se o motivo diz que falta ler um documento, ou se um documento posterior à leitura traz a mesma janela, ela volta para ``a_ler.csv``;
 - ``colunas_a_ler.csv``: colunas da DRE com os números de outro período (marketdata/live/coluna_de_outro_periodo.py, que só acusa);
 - ``notas_vencidas.csv``: contas que só somam à dívida ou ao caixa com a nota lida, em balanço posterior à última leitura (marketdata/live/notas_vencidas.py);
 - ``resumo.json``.
@@ -79,7 +79,7 @@ def already_read(root: Path) -> dict:
     for name, types, column, day in LIDAS:
         with open(Path(root) / paths[name], encoding="utf8", newline="") as f:
             for r in csv.DictReader(f):
-                if r[column]:
+                if r[column] and r[column] != "em_branco":  # em branco: ficou para o critério do trimestre em branco, ninguém a manteve
                     start = date.fromisoformat(r["inicio"])
                     end = r.get("fim") or (date(start.year + (start.month + 2) // 12, (start.month + 2) % 12 + 1, 1) - timedelta(1)).isoformat()
                     out[r["documento"], r["inicio"], end] = (types, r[column], day)
