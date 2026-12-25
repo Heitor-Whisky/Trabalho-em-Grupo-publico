@@ -24,9 +24,10 @@ import polars as pl
 
 from marketdata.analytics.balance_evidence import CASH, CASH_FLOW, FINAL_BALANCE, NOTE, NOTE_PARENTS, _outermost, _plain, cash_from_cash_flow, enabled, from_cash_flow
 from marketdata.analytics.knowledge_quarters import Cell
+from marketdata.utils.insumos import insumo
 
 DICTIONARY = Path("versionado/live/dicionario_rodada6.json")
-READINGS = Path("versionado/audits/divida_pela_nota_20261224/leituras.csv")
+READINGS = Path(insumo("leituras_divida_pela_nota"))
 CASH_LINE, CURRENT = "1.01.01", "ÚLTIMO"
 DOCUMENT = ["company_id", "document_id", "filing_version", "consolidated", "end_date"]
 SCHEMA = {"chave": pl.String, "company_id": pl.String, "document_id": pl.String, "filing_version": pl.Int64, "consolidated": pl.Boolean, "end_date": pl.String, "filing_date": pl.String,

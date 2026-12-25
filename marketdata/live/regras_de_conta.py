@@ -27,6 +27,7 @@ import polars as pl
 
 from marketdata.live import coluna_de_outro_periodo, erros_de_conta, notas_vencidas, regras_comparativo, vintage
 from marketdata.live.zero_comparativo import RAD, SELECTORS
+from marketdata.utils.insumos import insumo
 
 VERSION = "regras_de_conta_20261225"
 COLUMNS = [*SELECTORS, "canonical_id", "filing_date", "account_name", "analytic_value", "source_sha256"]
@@ -34,9 +35,9 @@ STATEMENTS = ["DRE", "DVA", "DFC_MI", "DFC_MD", "DMPL", "BPP", "BPA"]
 BUCKETS = 64
 TYPES = {reason: tipo for tipo, (_, reason, *_) in erros_de_conta.TIPOS.items()}  # a regra já catalogada vale como o achado do mesmo tipo
 PROPOSED = "proposed"
-LIDAS = (("versionado/audits/erros_de_conta_20261224/lidos_e_mantidos.csv", ("lucro", "trimestre_isolado"), "motivo", "2026-12-24"),
-         ("versionado/audits/erros_de_conta_20261224/casos_lucro.csv", ("lucro", "trimestre_isolado"), "motivo_fora", "2026-12-24"),
-         ("versionado/audits/trimestre_isolado_20261225/lidos_e_mantidos.csv", ("trimestre_isolado",), "motivo", "2026-12-25"))  # (lista, tipos que ela decidiu, coluna do motivo, dia da leitura)
+LIDAS = (("lucro", ("lucro", "trimestre_isolado"), "motivo", "2026-12-24"),
+         ("casos_de_lucro", ("lucro", "trimestre_isolado"), "motivo_fora", "2026-12-24"),
+         ("trimestre_isolado", ("trimestre_isolado",), "motivo", "2026-12-25"))  # (lista de contas_lidas_e_mantidas em config/insumos.json, tipos que ela decidiu, coluna do motivo, dia da leitura)
 REPORT = ("tipo", "company_id", "document_id", "filing_version", "consolidado", "inicio", "fim", "ordem", "entregue", "contas", "leitura", "texto")
 
 
@@ -74,9 +75,9 @@ def exact(value) -> str:
 
 def already_read(root: Path) -> dict:
     """{(documento, início, fim): (tipos, motivo, dia)} das janelas lidas e mantidas (``LIDAS``). A lista dos trimestres não traz o fim."""
-    out = {}
-    for path, types, column, day in LIDAS:
-        with open(Path(root) / path, encoding="utf8", newline="") as f:
+    paths, out = insumo("contas_lidas_e_mantidas"), {}
+    for name, types, column, day in LIDAS:
+        with open(Path(root) / paths[name], encoding="utf8", newline="") as f:
             for r in csv.DictReader(f):
                 if r[column]:
                     start = date.fromisoformat(r["inicio"])
