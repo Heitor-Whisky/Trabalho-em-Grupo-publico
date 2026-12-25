@@ -372,7 +372,7 @@ documento,entregue,consolidado,inicio,fim,conta,nome,valor
 150756,2025-08-07,True,2025-01-01,2025-06-30,3.08.01,Corrente,-76881130.00
 150756,2025-08-07,True,2025-01-01,2025-06-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
 150756,2025-08-07,True,2025-01-01,2025-06-30,3.04.06.01,Resultado de equivalência patrimonial,0.00
-150756,2025-08-07,True,2025-01-01,2025-06-30,3.99.01.01,ON,1.13
+150756,2025-08-07,True,2025-01-01,2025-06-30,3.99.01.01,ON,1.1321
 150756,2025-08-07,True,2025-01-01,2025-06-30,3.04,Despesas/Receitas Operacionais,-635846174.00
 150756,2025-08-07,True,2025-01-01,2025-06-30,3.03,Resultado Bruto,915886456.00
 150756,2025-08-07,True,2025-01-01,2025-06-30,3.99.01,Lucro Básico por Ação,0.00
@@ -390,7 +390,7 @@ documento,entregue,consolidado,inicio,fim,conta,nome,valor
 150756,2025-08-07,True,2025-01-01,2025-06-30,3.04.06,Resultado de Equivalência Patrimonial,0.00
 150756,2025-08-07,True,2025-01-01,2025-06-30,3.11.01,Atribuído a Sócios da Empresa Controladora,266127185.00
 150756,2025-08-07,True,2025-01-01,2025-06-30,3.04.04.01,Outras receitas operacionais,4078575.00
-150756,2025-08-07,True,2025-01-01,2025-06-30,3.99.02.01,ON,1.13
+150756,2025-08-07,True,2025-01-01,2025-06-30,3.99.02.01,ON,1.13172
 150756,2025-08-07,True,2025-01-01,2025-06-30,3.99.02,Lucro Diluído por Ação,0.00
 150756,2025-08-07,True,2025-01-01,2025-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-382215372.00
 150756,2025-08-07,True,2025-01-01,2025-06-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
@@ -419,7 +419,7 @@ documento,entregue,consolidado,inicio,fim,conta,nome,valor
 150756,2025-08-07,True,2025-04-01,2025-06-30,3.06.02.01,Despesas financeiras,-45662889.00
 150756,2025-08-07,True,2025-04-01,2025-06-30,3.11.02,Atribuído a Sócios Não Controladores,0.00
 150756,2025-08-07,True,2025-04-01,2025-06-30,3.04.01,Despesas com Vendas,-278707092.00
-150756,2025-08-07,True,2025-04-01,2025-06-30,3.99.02.01,ON,0.64
+150756,2025-08-07,True,2025-04-01,2025-06-30,3.99.02.01,ON,0.64249
 150756,2025-08-07,True,2025-04-01,2025-06-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,189618662.00
 150756,2025-08-07,True,2025-04-01,2025-06-30,3.04.06,Resultado de Equivalência Patrimonial,0.00
 150756,2025-08-07,True,2025-04-01,2025-06-30,3.04.02,Despesas Gerais e Administrativas,-76344285.00
@@ -434,7 +434,7 @@ documento,entregue,consolidado,inicio,fim,conta,nome,valor
 150756,2025-08-07,True,2025-04-01,2025-06-30,3.99.01,Lucro Básico por Ação,0.00
 150756,2025-08-07,True,2025-04-01,2025-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,156210326.00
 150756,2025-08-07,True,2025-04-01,2025-06-30,3.04.04,Outras Receitas Operacionais,1360192.00
-150756,2025-08-07,True,2025-04-01,2025-06-30,3.99.01.01,ON,0.64
+150756,2025-08-07,True,2025-04-01,2025-06-30,3.99.01.01,ON,0.6427
 107753,2021-08-13,True,2021-04-01,2021-06-30,3.04.02,Despesas Gerais e Administrativas,-83800000.00
 107753,2021-08-13,True,2021-04-01,2021-06-30,3.04.06,Resultado de Equivalência Patrimonial,-2668000.00
 107753,2021-08-13,True,2021-04-01,2021-06-30,3.06.01,Receitas Financeiras,139899000.00
