@@ -30,14 +30,18 @@ core_internal_gap_variables, for example) follow it (summary_changes).
   (integration_recipe_changes). A rule with marks covers a cell only when its name matches and one of the marks is in that lineage, and it is tried before the rules
   without marks: several rules decided on the same day change the same names (``*_ttm``), and the receipt must count each cell under the rule that changed it, not the
   first whose pattern matches. A derived cell of a rule with marks needs a source cell carrying the same marks; a panel column follows its lineage cell, row by row.
+  A cell without any mark takes those of the changed cells its own formula reads, along the chain (inherited_marks), as far as the rule names the variable.
 - ``causas`` (optional, with ``marcas``): gap causes (gap_diagnostics) the rule produces; a gap-lock row of a covered name with one of these causes follows the rule
   even without a date (the per-cause count).
+- ``so_data`` (optional, true, with ``marcas``): the rule moves only when a value is known, so it covers a cell only when nothing
+  but its date changed, and never another date of the series.
 
 Every change outside the companies with a new input must match a rule, or the release stops listing every one that did not; the receipt counts, per rule, the rewritten cells, the changed
 columns and the gaps it explains. The same rule must cover every company: a rule file names no company.
 """
 import hashlib
 import json
+import re
 from datetime import date
 from fnmatch import fnmatchcase
 from pathlib import Path
@@ -45,12 +49,15 @@ from typing import Optional
 
 import polars as pl
 
+from marketdata.analytics.knowledge_quarters import quarter_end
+from marketdata.services.profit_identity import ROUTE_NAMES
 from marketdata.utils.paths import localizar
 
 GAP_FAILURES = ("available_value_lost", "became_internal_without_reclassification", "internal_count_increased_for_cause")  # what a rule may do to the gaps of a variable it covers
-MARKS, CAUSES = "marcas", "causas"
+MARKS, CAUSES, DATE_ONLY = "marcas", "causas", "so_data"
 FIELDS = ("id", "data", "descricao", "decisao", "documentos", "variaveis", "colunas")
 COMPANION = ("gap", "gap_cause", "gap_operand", "route_class")
+HYPOTHESIS_COMPANION = ("dda_scope", "source", "intangible", "extended_items", "outside", "concession_works")  # what the delivery says of the variable's own cell (panel_release)
 SUMMARY = {"core_internal_gap_variables": ("core_internal_gap_count",),
            "variables_known_later": ("last_component_available_from", "has_values_known_after_cutoff", "knowledge_date_after_next_observation"),
            "variables_mixed_scope": ("has_mixed_scope_rolling_values",)}
@@ -91,6 +98,8 @@ def load(paths, root: Path) -> list:
                 raise RuleError(f"{path}: {field} tem de ser uma lista de textos")
         if CAUSES in rule and MARKS not in rule:
             raise RuleError(f"{path}: causas só valem numa regra com marcas")
+        if DATE_ONLY in rule and (rule[DATE_ONLY] is not True or MARKS not in rule):
+            raise RuleError(f"{path}: {DATE_ONLY} só aceita true, numa regra com marcas")
         absent = [d for d in rule["documentos"] if not localizar(Path(root) / d, root).exists()]
         if absent:
             raise RuleError(f"{path}: documentos ausentes do projeto: {absent}")
@@ -128,9 +137,105 @@ def base_name(name: str) -> str:
     return head if head and tail in COMPANION else name
 
 
+def cell_name(column: str) -> str:
+    """The lineage variable whose cell a panel column shows or describes: base_name's, and the variable of a column that says how its value was made
+    (``ebitda_ttm__dda_scope`` -> ``ebitda_ttm``), where the marks are."""
+    name = base_name(column)
+    head, _, tail = name.rpartition("__")
+    return head if head and tail in HYPOTHESIS_COMPANION else name
+
+
 def derived_spec(name: str, rule: dict, field: str):
     """The sources of ``name`` when a derived pattern of ``rule`` matches it, or None."""
     return next((spec for pattern, spec in rule.get(DERIVED[field], {}).items() if fnmatchcase(name, pattern)), None)
+
+
+ACCEPTED = ROUTE_NAMES["S"]  # a twelve-month cell worked out from the four accepted quarters
+CROSS_ROW = re.compile(r"(\w+)\(t\)/\1\(t-(\d+)q\)-1")  # panel_growth.cross_row_for_key
+COPY = re.compile(r"explicit_alias_(\w+)")  # a cell that repeats another of the same date: net_debt_ebitda is net_debt_ebitda_identified
+# the check of the accounting basis failed and emptied the value (analytics/accounting_basis)
+UNPROVEN_BASIS = {"accounting_basis_unproven_after_restatement", "accounting_basis_context_insufficient", "incompatible_comparative_accounting_basis"}
+# the owners' profit is the total profit of the same window, or was emptied because its split no longer adds up to that total (services/accounting_controls)
+OWNERS_SIGNS = {"owners_equal_total_no_nci_proven", "accounting_reconciliation_divergence"}
+
+
+DDA = re.compile(r"dda_(income|estimated)_(quarter|ttm)")  # the D&A chosen between the value-added statement and the cash flow (analytics/estimated_ebitda)
+
+
+def _dda_read(day: str, name: str) -> set:
+    """What a chosen D&A compares, whether it ends with a value or empty for a known disagreement: both candidates of the window and, in twelve months, those of the four quarters
+    (a disagreement in one of them holds the year). The formula there is a code that names none."""
+    kind, window = DDA.fullmatch(name).groups()
+    names = ["dda_dva", "dda_dfc_candidate", *(["dda_income"] if kind == "estimated" else [])]
+    quarters = [quarter_end(day, -i) for i in range(4)] if window == "ttm" else [day]
+    return {(day, f"{n}_{window}") for n in names} | {(q, f"{n}_quarter") for q in quarters for n in names}
+
+
+def cells_read(day: str, name: str, lineage: list) -> Optional[set]:
+    """The (reference_date, variable) a cell reads, itself left out, from ``lineage``, (formula, route, reasons and warnings) of the cell in each run, or None when no formula names what
+    it reads (a code such as net_debt_over_positive_EBITDA_TTM)."""
+    read, written = set(), False
+    for formula, route, notes in lineage:
+        if name.startswith("net_income_owners_") and OWNERS_SIGNS & set(notes or []):
+            written = True
+            read.add((day, name.replace("_owners_", "_total_", 1)))
+        if DDA.fullmatch(name):
+            written = True
+            read |= _dda_read(day, name)
+        if ACCEPTED in (route, formula):
+            written = True
+            read |= {(quarter_end(day, -i), name.removesuffix("_ttm") + "_quarter") for i in range(4)}
+        elif formula and (cross := CROSS_ROW.fullmatch(formula)):
+            written = True
+            read |= {(day, cross[1]), (quarter_end(day, -int(cross[2])), cross[1])}
+        elif formula and (copy := COPY.fullmatch(formula)):
+            written = True
+            read.add((day, copy[1]))
+        elif formula and re.search(r"[(/+]", formula):
+            written = True
+            read |= {(day, n) for n in re.findall(r"\w+", formula)}
+    return read - {(day, name)} if written else None
+
+
+def _reached(known: dict, changed: set, lineage: list, carried: set, allowed) -> dict:
+    """{cell: causes} of the ``changed`` cells outside ``carried`` that read, by their own formula (cells_read), a cell of ``known`` ({cell: causes}), followed to the end of the
+    chain. ``allowed(variable, causes)`` keeps the causes that may reach a variable."""
+    told = {}
+    for frame in lineage:
+        for *cell, formula, route, notes in frame.select("company_id", "reference_date", "variable", "formula", "calculation_route", "_avisos").iter_rows():
+            if tuple(cell) in changed and tuple(cell) not in carried:
+                told.setdefault(tuple(cell), []).append((formula, route, notes))
+    waiting = {cell: {(cell[0], *source) for source in cells_read(cell[1], cell[2], lines) or ()} & changed for cell, lines in told.items()}
+    known, reached = dict(known), {}
+    while True:
+        new = {cell: found for cell, sources in waiting.items() if cell not in reached and (found := allowed(cell[2], {r for s in sources for r in known.get(s, ())}))}
+        if not new:
+            return reached
+        reached |= new
+        known |= new
+
+
+def inherited_marks(marks: pl.DataFrame, moved: pl.DataFrame, lineage: list, rules: list) -> pl.DataFrame:
+    """``marks`` (lineage_marks) plus the cells that carry none but read, by their own formula, a cell a rule with marks changed: an average, a ratio or a sum of quarters is
+    worked out after the rule and does not carry its mark. The chain is followed to the end. ``moved``: the cells whose value changed (company_id, reference_date, variable);
+    ``lineage``: frames with their formula, calculation_route and ``_avisos`` (reasons and warnings), one per run. A rule reaches only the variables it names."""
+    key = ["company_id", "reference_date", "variable"]
+    mine = [r for r in rules if marked(r)]
+    if not marks.height or not mine:
+        return marks
+    changed = set(moved.select(key).rows())
+    known = {tuple(row[:3]): set(row[3]) for row in marks.select(*key, "_marcas").iter_rows() if tuple(row[:3]) in changed}
+    names = {n: {r["id"] for r in mine if derived_spec(n, r, "variaveis") or any(fnmatchcase(n, p) for p in r["variaveis"])} for n in moved["variable"].unique().to_list()}
+    reached = _reached(known, changed, lineage, set(marks.select(key).rows()), lambda name, found: found & names[name])
+    if not reached:
+        return marks
+    return pl.concat([marks, pl.DataFrame([(*cell, sorted(found)) for cell, found in sorted(reached.items())], schema=marks.schema, orient="row")])
+
+
+def read_from(roots: set, changed: pl.DataFrame, lineage: list) -> set:
+    """``roots`` plus the ``changed`` cells that read one of them by their own formula, followed to the end (tuples of company_id, reference_date, variable)."""
+    cells = set(changed.select("company_id", "reference_date", "variable").rows())
+    return roots | set(_reached({r: {True} for r in roots}, cells, lineage, roots, lambda name, found: found))
 
 
 def rule_of(name: Optional[str], rules: list, field: str, marks=None) -> Optional[str]:
@@ -235,10 +340,14 @@ GAP_COMPANION = ("gap", "gap_cause", "gap_operand", "route_class")  # companions
 def series_rules(cells: Optional[pl.DataFrame], rules: list) -> pl.DataFrame:
     """(company_id, variable, _regra_serie): the first rule that covers some changed cell of the company and variable (attach_cells over ``cells``, update.rewrite_gate's
     sources_out with ``_marcas``). A gap class or cause is a property of the series: a rule that creates or empties a value at its edge moves the class of every gap of it
-    (leading, trailing, internal, never), and a gap next to it may change cause (R5e, 12/12/2026)."""
+    (leading, trailing, internal, never), and a gap next to it may change cause (R5e, 12/12/2026).
+    A cell that only changed its reasons speaks for itself alone, and so does a rule that only moves dates (DATE_ONLY): neither moves another date of the series."""
     schema = {"company_id": pl.String, "variable": pl.String, "_regra_serie": pl.String}
     if cells is None or not cells.height:
         return pl.DataFrame(schema=schema)
+    if "campo_unico" in cells.columns:
+        cells = cells.filter(pl.col("campo_unico").ne_missing("reasons"))
+    rules = [r for r in rules if not r.get(DATE_ONLY)]
     key = [c for c in ("company_id", "reference_date", "variable", "_marcas") if c in cells.columns]
     moved = cells.filter("mudou_valor") if "mudou_valor" in cells.columns else cells
     covered = attach_cells(cells.select(key).unique(), rules, moved).filter(pl.col("regra").is_not_null())
@@ -305,14 +414,14 @@ def attach_columns(changes: pl.DataFrame, rules: list, old: pl.DataFrame, new: p
         """Rows of ``column`` that changed and whose lineage cell carries the marks of ``rule_id``."""
         if marks is None:
             return changed_rows(column).clear()
-        mine = marks.filter((pl.col("variable") == base_name(column)) & pl.col("_marcas").list.contains(rule_id)).select("company_id", "reference_date")
+        mine = marks.filter((pl.col("variable") == cell_name(column)) & pl.col("_marcas").list.contains(rule_id)).select("company_id", "reference_date")
         return changed_rows(column).join(mine, on=key, how="semi")
 
     def marked_cells(column, rule_id):
         """Dates of the lineage cells of ``column`` that carry the marks of ``rule_id``, in the panel or not (a source twelve months before the first row of a company)."""
         if marks is None:
             return pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String})
-        return marks.filter((pl.col("variable") == base_name(column)) & pl.col("_marcas").list.contains(rule_id)).select("company_id", "reference_date").unique()
+        return marks.filter((pl.col("variable") == cell_name(column)) & pl.col("_marcas").list.contains(rule_id)).select("company_id", "reference_date").unique()
 
     names = changes["coluna"].unique().to_list()
     series = series_rules(cells, rules) if cells is not None and "_marcas" in cells.columns else None
@@ -385,7 +494,8 @@ def summary_changes(old: pl.DataFrame, new: pl.DataFrame, rules: list, key: list
         exploded = frame.select(*key, pl.col(column).alias("variable")).explode("variable").drop_nulls("variable").unique()
         if not exploded.height:
             return frame.select(*key).with_columns(pl.lit(False).alias("_ok"))
-        found = cells.join(exploded, on=["company_id", "reference_date", "variable"], how="semi").select("company_id", "reference_date", "variable").with_columns(pl.lit(True).alias("_mudou"))
+        own = ["company_id", "reference_date", "variable", *(["_marcas"] if "_marcas" in cells.columns else [])]  # a cell whose date alone moved is in no source: its own marks
+        found = cells.join(exploded, on=["company_id", "reference_date", "variable"], how="semi").select(own).with_columns(pl.lit(True).alias("_mudou"))
         marked = attach_cells(exploded.join(found, on=["company_id", "reference_date", "variable"], how="left").with_columns(pl.col("_mudou").fill_null(False)),
                               rules, cells.filter("mudou_valor"))
         derived = lambda n: any(derived_spec(n, r, "variaveis") for r in rules)

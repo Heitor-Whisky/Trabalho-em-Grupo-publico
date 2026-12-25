@@ -105,8 +105,97 @@
   "dda_estimated_ttm_restated",
   "dda_estimated_quarter_restated",
   "capex_extended_ttm_restated",
-  "net_debt_identified_restated"
+  "net_debt_identified_restated",
+  "lease_liabilities_identified_restated"
  ],
+ "derivadas": {
+  "net_debt_ebitda": {
+   "fontes": [
+    "net_debt_identified",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_identified": {
+   "fontes": [
+    "net_debt_identified",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_with_leases": {
+   "fontes": [
+    "net_debt_with_leases",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_without_leases": {
+   "fontes": [
+    "net_debt_without_leases",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_identified": {
+   "fontes": [
+    "net_debt_identified",
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_with_leases": {
+   "fontes": [
+    "net_debt_with_leases",
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_without_leases": {
+   "fontes": [
+    "net_debt_without_leases",
+    "ebitda_estimated_ttm"
+   ]
+  }
+ },
+ "colunas_derivadas": {
+  "net_debt_ebitda": {
+   "fontes": [
+    "net_debt_identified",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_identified": {
+   "fontes": [
+    "net_debt_identified",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_with_leases": {
+   "fontes": [
+    "net_debt_with_leases",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_without_leases": {
+   "fontes": [
+    "net_debt_without_leases",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_identified": {
+   "fontes": [
+    "net_debt_identified",
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_with_leases": {
+   "fontes": [
+    "net_debt_with_leases",
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_without_leases": {
+   "fontes": [
+    "net_debt_without_leases",
+    "ebitda_estimated_ttm"
+   ]
+  }
+ },
  "marcas": [
   "linha_do_documento_mais_recente_20261224",
   "linha_so_no_acumulado_20261224",

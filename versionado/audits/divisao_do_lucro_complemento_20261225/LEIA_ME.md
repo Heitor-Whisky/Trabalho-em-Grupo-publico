@@ -75,5 +75,5 @@ python versionado/audits/divisao_do_lucro_complemento_20261225/gerar_outro_docum
 
 Sem `--gravar`, só conferem que as regras do arquivo são as que saem das listas. `tests/test_divisao_do_lucro_complemento.py` faz o mesmo e testa cada critério.
 
-- **Controles do motor** (`AccountingControls`), com e sem as 3.529 regras, nas linhas do lucro, da DMPL e dos minoritários desses documentos, e na DRE inteira dos trimestres em branco: todas as regras são aceitas, nenhuma linha tem duas, e 382 linhas que o controle da soma deixava vazias voltam com o valor publicado, porque a soma fecha. Nenhuma outra célula muda.
+- **Controles do motor** (`AccountingControls`), com e sem as 3.909 regras, nas linhas do lucro, da DMPL e dos minoritários desses documentos, e na DRE inteira dos trimestres em branco: todas as regras são aceitas, nenhuma linha tem duas, e 654 linhas que o controle da soma deixava vazias voltam com o valor publicado, porque a soma fecha. Nenhuma outra célula muda.
 - **Contra outros documentos.** Onde outro documento da companhia publica a mesma janela com o mesmo total e outra divisão, ao menos um traz o valor da regra em todos os casos (70 janelas).

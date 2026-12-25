@@ -7,6 +7,7 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
+import polars as pl
 import pytest
 
 from marketdata.analytics.advanced_indicators import unavailable
@@ -215,3 +216,103 @@ def test_restated_view_last_resort_takes_the_newest_release_unless_older_than_th
     reason = 'disclosed_EBITDA_older_than_statements_read_in_restated_view'
     assert full['ebitda_disclosed_quarter'].value is None and reason in full['ebitda_disclosed_quarter'].reasons
     assert full['ebitda_quarter'].value is None and full['ebitda_quarter'].calculation['ebitda_last_resort']['source'] is None
+
+
+def test_the_old_catalog_only_refuses_a_cell_it_would_write(tmp_path):
+    """Rehearsal of 25/12/2026: the last resort fills ebitda_disclosed_ttm and the older catalog (disclosed_values, only Suzano) runs after it on every
+    observation. Without a record for the observation it has nothing to say; with one, it still refuses to overwrite."""
+    from test_comparability_policy import disclosure
+    engine, d = engine_and_dictionary(tmp_path)
+    d['disclosed_ebitda_last_resort'] = POLICY
+    cells = ResearchIndicators(engine, d).calculate('2023-09-30')
+    assert cells['ebitda_disclosed_ttm'].value == 777
+    catalog = disclosure(tmp_path)
+    old = catalog['records'][0]
+    obs = engine.observation
+    old.update(company_id='BR_CVM_999999')
+    assert DisclosedValues(catalog).for_observation(engine, cells) == {}
+    old.update(company_id=obs['company_id'], document_key=obs['document_key'], filing_version=obs['filing_version'], filing_date=obs['filing_date'],
+               available_date=obs['filing_date'], consolidated=engine.consolidated)
+    with pytest.raises(ValueError, match='must not overwrite'):
+        DisclosedValues(catalog).for_observation(engine, cells)
+
+
+def _contrato_inteiro(tmp_path, group, nome='integracao', sufixo='ttm'):
+    """O contrato da v17 pelo caminho da rodada (apply_contract_to_parquet), só com as receitas e as identidades de EBITDA."""
+    from marketdata.services.analytical_contract import apply_contract, apply_contract_to_parquet
+    full = json.loads((Path(__file__).parents[1] / f'versionado/audits/v17_20261030/dependency_contract_{nome}_v17.json').read_text('utf8'))
+    names = [f'ebitda_{sufixo}', f'ebitda_estimated_{sufixo}'] + (['ebitda', 'ebitda_margin'] if sufixo == 'ttm' else [])
+    contract = {'schema_version': 1, 'version': 't'} | {k: [r for r in full[k] if r['variable'] in names] for k in ('recipes', 'identities')}
+    assert {r['variable'] for r in contract['identities']} == set(names) - {'ebitda_margin'}
+    rows = [r | {'variable': r['variable'].replace('_ttm', '_' + sufixo)} for r in group.values()]
+    frame = pl.DataFrame(rows, infer_schema_length=None)
+    whole, _ = apply_contract(frame, contract)
+    apply_contract_to_parquet(frame, contract, tmp_path / 'saida.parquet')
+    out = pl.read_parquet(tmp_path / 'saida.parquet')
+    assert out.columns == whole.columns and not [c for c in out.columns if c.startswith('__')]
+    return dict(out.select('variable', 'value').iter_rows())
+
+
+@pytest.mark.parametrize('nome', ['integracao', 'reintegracao'])
+@pytest.mark.parametrize('sufixo', ['ttm', 'quarter'])
+def test_a_identidade_aceita_o_divulgado_com_a_parcela_vazia(tmp_path, nome, sufixo):
+    # 025089 em 31/12/2024: a D&A ficou vazia porque o juiz não escolheu; a estimada segue preenchida, e o estimado também leva o divulgado
+    out = _contrato_inteiro(tmp_path, _group(777.0, 777.0, None, 'divulgado', 'divulgado'), nome, sufixo)
+    assert out[f'ebitda_{sufixo}'] == out[f'ebitda_estimated_{sufixo}'] == 777.0
+
+
+def _identidades(ebitda, estimated, dda, source, estimated_source):
+    from marketdata.services.analytical_contract import validate_contract
+    identities = [{'variable': 'ebitda_ttm', 'components': ['ebit_ttm', 'dda_income_ttm']},
+                  {'variable': 'ebitda_estimated_ttm', 'components': ['ebit_ttm', 'dda_estimated_ttm']}]
+    return validate_contract(pl.DataFrame(list(_group(ebitda, estimated, dda, source, estimated_source).values()), infer_schema_length=None), {'identities': identities})
+
+
+def test_a_identidade_continua_obrigatoria_fora_do_ultimo_recurso():
+    assert _identidades(120.0, 130.0, 20.0, 'calculado', 'estimado')
+    assert _identidades(777.0, 777.0, None, 'divulgado', 'divulgado')
+    for caso in [(777.0, 777.0, 20.0, 'divulgado', 'divulgado'),    # as duas parcelas preenchidas: a conta vale mesmo com a marca
+                 (777.0, 130.0, None, 'calculado', 'estimado'),     # parcela vazia sem a marca
+                 (777.0, 130.0, None, None, 'estimado')]:
+        with pytest.raises(ValueError, match='identity violated: ebitda_ttm'): _identidades(*caso)
+    for caso in [(777.0, 778.0, None, 'divulgado', 'divulgado'),    # o estimado marcado tem de ser o divulgado da coluna calculada
+                 (120.0, 777.0, 20.0, 'calculado', 'divulgado'),    # e a calculada tem de ser ela mesma divulgada
+                 (777.0, 777.0, None, 'divulgado', 'estimado')]:
+        with pytest.raises(ValueError, match='identity violated: ebitda_estimated_ttm'): _identidades(*caso)
+
+
+def test_a_coluna_ebitda_leva_a_origem_da_celula_que_ela_copia():
+    # ebitda é cópia de ebitda_ttm; no piloto do ensaio (025089, 31/12/2024) o valor saía certo e a origem dizia calculado
+    for ebitda, dda, source, final in [(777.0, None, 'divulgado', 'divulgado'), (120.0, 20.0, 'calculado', 'calculado'), (777.0, 20.0, 'divulgado', 'calculado')]:
+        group = _group(ebitda, ebitda, dda, source, source)
+        group['ebitda'] = _contract_row('ebitda', ebitda, {'ebitda_last_resort': {'source': source}})
+        for _ in range(2):  # integração e reintegração: a origem que o motor deu não se perde na segunda passada
+            _integrate(group)
+            record = json.loads(group['ebitda']['calculation_json'])['ebitda_last_resort']
+            assert (record['source'], record['engine_source']) == (final, source)
+
+
+@pytest.mark.parametrize('ebitda,dda,source,esperado', [(777.0, None, 'divulgado', (777.0, 'divulgado')), (120.0, 20.0, 'calculado', (120.0, 'calculado')),
+                                                       (None, None, None, (None, None))])
+def test_a_reintegracao_com_os_quatro_trimestres_mantem_a_origem_e_o_divulgado(ebitda, dda, source, esperado):
+    # a reintegração compara o EBITDA de doze meses com a soma dos quatro trimestres e guarda a rota do motor um nível abaixo; sem a marca na
+    # raiz, a receita tomava o divulgado por calculado e o apagava com a D&A vazia
+    from marketdata.services.analytical_contract import apply_contract
+    full = json.loads((Path(__file__).parents[1] / 'versionado/audits/v17_20261030/dependency_contract_reintegracao_v17.json').read_text('utf8'))
+    names = ['ebitda_ttm', 'ebitda_estimated_ttm', 'ebitda', 'ebitda_margin']
+    contract = {k: v for k, v in full.items() if k != 'cross_row_ratios'} | {
+        'recipes': [r for r in full['recipes'] if r['variable'] in names], 'identities': [r for r in full['identities'] if r['variable'] in names],
+        'accepted_quarters': full['accepted_quarters'] | {'flows': [f for f in full['accepted_quarters']['flows'] if f['ttm'] == 'ebitda_ttm']}}
+    rows = []
+    for end, known in [('2023-03-31', '2023-05-10'), ('2023-06-30', '2023-08-10'), ('2023-09-30', '2023-11-10'), ('2023-12-31', '2024-03-20')]:
+        group = _group(ebitda, ebitda, dda, source, source)
+        group['ebitda_quarter'] = _contract_row('ebitda_quarter', 194.0, {'ebitda_last_resort': {'source': 'divulgado'}})
+        rows += [r | {'reference_date': end, 'knowledge_date': known, 'unit': 'BRL', 'canonical_components': ['c'], 'component_documents': ['d'],
+                      'hypotheses_json': '[]', 'pending_checks': [], 'calculation_warnings': [], 'status': 'available', 'evidence_class': 'reported',
+                      'hypothesis_dependent': False} for r in group.values()]
+    out, _ = apply_contract(pl.DataFrame(rows, infer_schema_length=None), contract)
+    cell = out.filter((pl.col('reference_date') == '2023-12-31') & (pl.col('variable') == 'ebitda_ttm')).row(0, named=True)
+    lineage = json.loads(cell['calculation_json'])
+    assert (cell['value'], lineage['ebitda_last_resort']['source']) == esperado
+    if source == 'divulgado':  # a célula passou mesmo pela comparação com os quatro trimestres
+        assert lineage['accepted_quarters_candidate']['decision'] == 'existing_valid_route_preserved'

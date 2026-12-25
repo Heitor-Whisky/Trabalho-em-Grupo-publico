@@ -67,8 +67,85 @@
   "invested_capital_research_average_restated",
   "roic_restated",
   "roic_proxy_restated",
-  "roic_research_restated"
+  "roic_research_restated",
+  "financial_debt_identified_restated",
+  "net_debt_identified_restated",
+  "net_debt_without_leases_restated"
  ],
+ "derivadas": {
+  "net_debt_ebitda": {
+   "fontes": [
+    "net_debt_identified"
+   ]
+  },
+  "net_debt_ebitda_identified": {
+   "fontes": [
+    "net_debt_identified"
+   ]
+  },
+  "net_debt_ebitda_with_leases": {
+   "fontes": [
+    "net_debt_with_leases"
+   ]
+  },
+  "net_debt_ebitda_without_leases": {
+   "fontes": [
+    "net_debt_without_leases"
+   ]
+  },
+  "net_debt_ebitda_estimated_identified": {
+   "fontes": [
+    "net_debt_identified"
+   ]
+  },
+  "net_debt_ebitda_estimated_with_leases": {
+   "fontes": [
+    "net_debt_with_leases"
+   ]
+  },
+  "net_debt_ebitda_estimated_without_leases": {
+   "fontes": [
+    "net_debt_without_leases"
+   ]
+  }
+ },
+ "colunas_derivadas": {
+  "net_debt_ebitda": {
+   "fontes": [
+    "net_debt_identified"
+   ]
+  },
+  "net_debt_ebitda_identified": {
+   "fontes": [
+    "net_debt_identified"
+   ]
+  },
+  "net_debt_ebitda_with_leases": {
+   "fontes": [
+    "net_debt_with_leases"
+   ]
+  },
+  "net_debt_ebitda_without_leases": {
+   "fontes": [
+    "net_debt_without_leases"
+   ]
+  },
+  "net_debt_ebitda_estimated_identified": {
+   "fontes": [
+    "net_debt_identified"
+   ]
+  },
+  "net_debt_ebitda_estimated_with_leases": {
+   "fontes": [
+    "net_debt_with_leases"
+   ]
+  },
+  "net_debt_ebitda_estimated_without_leases": {
+   "fontes": [
+    "net_debt_without_leases"
+   ]
+  }
+ },
  "marcas": [
   "divida_outras_obrigacoes_20261223"
  ]

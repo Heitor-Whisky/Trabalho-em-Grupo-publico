@@ -1,7 +1,7 @@
 {
  "id": "lucro_dos_controladores_20261224",
  "data": "2026-12-24",
- "descricao": "Lucro dos controladores lançado na linha dos minoritários: em 97 documentos, 3.11.01 vem zerada e o lucro inteiro está em 3.11.02, sem minoritários no balanço e com o mesmo lucro na demonstração individual. As regras curadas OWNERS_IN_NCI_LINE_ passam o lucro à linha certa. Em outros 27 documentos a demonstração individual desmente o zero, mas a divisão não tem prova: as regras OWNERS_ZERO_CONTRADICTED_ deixam as duas linhas vazias, com causa. O lucro total não muda. Os padrões são largos porque só cobrem a célula cuja linhagem traz a marca.",
+ "descricao": "Lucro dos controladores lançado na linha dos minoritários: em 94 documentos, 3.11.01 vem zerada e o lucro inteiro está em 3.11.02, sem minoritários no balanço e com o mesmo lucro na demonstração individual. As regras curadas OWNERS_IN_NCI_LINE_ passam o lucro à linha certa. Em outros 23 documentos a demonstração individual desmente o zero, mas a divisão não tem prova: as regras OWNERS_ZERO_CONTRADICTED_ deixam as duas linhas vazias, com causa. O lucro total não muda. Os padrões são largos porque só cobrem a célula cuja linhagem traz a marca.",
  "decisao": "pesquisador, cartão de 24/12/2026 23:24 UTC: \"Passar para os controladores\"",
  "documentos": [
   "versionado/live/regras_curadas.json"

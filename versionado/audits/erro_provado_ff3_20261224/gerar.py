@@ -1,11 +1,11 @@
-"""O desfecho das linhas em que o registro do erro provado e a FF3 2.25 (rodada definitiva, e8307ebf) dão valores diferentes, pela regra do pesquisador de 24/12/2026 ("O documento
+"""O desfecho das linhas em que o registro do erro provado e a FF3 2.25 (rodada final4, código 5cef5375) dão valores diferentes, pela regra do pesquisador de 24/12/2026 ("O documento
 mais novo na data"). Lê a tabela da rodada e o registro, acha a divergência com o próprio passo 1 da capitalização e escreve o desfecho de cada linha lida em
 versionado/live/capitalizacao/erro_provado_contra_base.csv. Só as linhas de documentos_da_base.csv (os documentos que a rodada leu em cada uma) foram lidas; uma divergência fora dela vai a
 nao_lidas.csv, e segue parando a base inteira.
 
 A causa sai das datas e das quantidades; os casos que elas não decidem estão em LEITURAS, um a um.
 
-Uso, na raiz do repositório: python versionado/audits/erro_provado_ff3_20261224/gerar.py <linhas_e04_final3.csv.gz>, depois de montar_documentos.py
+Uso, na raiz do repositório: python versionado/audits/erro_provado_ff3_20261224/gerar.py <linhas_e04_final4.csv.gz>, depois de montar_documentos.py
 """
 import sys
 from pathlib import Path

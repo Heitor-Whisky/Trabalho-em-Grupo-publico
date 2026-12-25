@@ -71,6 +71,26 @@ def test_a_cell_is_known_from_its_latest_document_and_equity_children_follow_equ
     assert missing.len() == 0 and dict(zip(known["variable"], known["known_from"]))["equity_total"] == "2026-09-01"
 
 
+def test_the_document_where_a_company_printed_its_ebitda_is_dated_by_the_catalog_of_the_run(tmp_path):
+    from types import SimpleNamespace
+
+    run = SimpleNamespace(config=lambda name: tmp_path / f"{name}.json")
+    (tmp_path / "current_config_v17.json").write_text("{}", encoding="utf8")
+    assert release.disclosed_documents(run) == {}
+    records = [{"document_key": "A|IPE|1", "filing_date": "2025-02-21"}, {"document_key": "A|IPE|1", "filing_date": "2025-02-21"}]
+    (tmp_path / "catalogo.json").write_text(json.dumps({"records": records}), encoding="utf8")
+    (tmp_path / "current_config_v17.json").write_text(json.dumps({"disclosed_ebitda_judge": str(tmp_path / "catalogo.json")}), encoding="utf8")
+    pl.DataFrame({"company_id": ["A"], "reference_date": ["2024-12-31"], "variable": ["ebitda_ttm"], "value": [1.0], "knowledge_date": ["2025-02-20"],
+                  "result_available_from": ["2025-02-20"], "component_documents": [["A|IPE|1"]]}).write_parquet(tmp_path / "linhagem.parquet")
+    pl.DataFrame({"document_key": ["d1"], "filing_date": ["2026-08-10"]}).write_parquet(tmp_path / "docs.parquet")
+    known, _, missing = tables.known_later(tmp_path / "linhagem.parquet", tmp_path / "docs.parquet", extra=release.disclosed_documents(run))
+    assert missing.len() == 0 and known["known_from"].to_list() == ["2025-02-21"]
+    records[1]["filing_date"] = "2025-02-22"
+    (tmp_path / "catalogo.json").write_text(json.dumps({"records": records}), encoding="utf8")
+    with pytest.raises(release.PublishError, match="duas datas"):
+        release.disclosed_documents(run)
+
+
 def accounts(rows):
     columns = ["company_id", "document_id", "document_key", "document_type", "reference_date", "statement_type", "consolidated", "currency", "scale", "account_code", "start_date", "end_date",
                "exercise_order", "equity_column", "quality_status", "analytic_value"]
@@ -465,7 +485,10 @@ def test_the_first_versions_are_those_of_the_preparation_that_the_previous_relea
     keys = lambda *k: pl.DataFrame({"document_key": list(k)})
     keys("S|ITR|2021-09-30|2|51", "S|ITR|2021-09-30|1|50", "S|ITR|2021-06-30|1|40", "S|ITR|2026-09-30|1|90").write_parquet(tmp_path / "agora.parquet")
     keys("S|ITR|2021-09-30|2|51", "S|ITR|2021-06-30|1|40").write_parquet(tmp_path / "antes.parquet")
+    keys("S|DFP|2020-12-31|1|60", "S|DFP|2019-12-31|1|61", "S|DFP|2020-12-31|2|62").write_parquet(tmp_path / "reapresentada.parquet")
     monkeypatch.setattr(release, "pit_documents", lambda r: str(tmp_path / "agora.parquet"))
+    monkeypatch.setattr(release, "restated_documents", lambda r: str(tmp_path / "reapresentada.parquet"))
     assert release.first_versions(run, tmp_path / "antes.parquet") == []  # a run prepared without --versao1
-    (tmp_path / "r9/preparo.json").write_text(json.dumps({"por_versao": {"50": {}, "40": {}, "77": {}}}), encoding="utf8")
-    assert release.first_versions(run, tmp_path / "antes.parquet") == ["S|ITR|2021-09-30|1|50"]
+    (tmp_path / "r9/preparo.json").write_text(json.dumps({"por_versao": {"50": {}, "40": {}, "77": {}, "60": {}, "61": {"causa": "ja_na_rodada"}}}), encoding="utf8")
+    # the DFP of 2020 entered only the restated list; the one of 2019 was already in the earlier run
+    assert release.first_versions(run, tmp_path / "antes.parquet") == ["S|DFP|2020-12-31|1|60", "S|ITR|2021-09-30|1|50"]
