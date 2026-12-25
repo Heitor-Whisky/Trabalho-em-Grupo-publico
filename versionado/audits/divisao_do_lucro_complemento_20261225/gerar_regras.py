@@ -67,8 +67,12 @@ def motivo(r):
     if qual or not r["outro_documento"]:
         return qual
     iguais = all(perto(r[k], r["outro_" + k], 1) for k in ("total", "controladores", "minoritarios", "individual"))
-    a_dmpl_repete_a_dre = bool(r["dmpl_controladores"]) and perto(r["dmpl_controladores"], r["controladores"]) and not perto(r["dmpl_controladores"], r["individual"])
-    return REPETIDA if iguais and not a_dmpl_repete_a_dre else ""
+    return REPETIDA if iguais and not a_dmpl_repete_a_dre(r) else ""
+
+
+def a_dmpl_repete_a_dre(r):
+    """A DMPL do documento, ou a de outro da companhia na mesma janela, traz a parte dos controladores publicada: duas demonstrações contra a individual."""
+    return r["dmpl_repete_a_dre_em_outro_documento"] == "sim" or bool(r["dmpl_controladores"]) and perto(r["dmpl_controladores"], r["controladores"])
 
 
 def motivo_do_documento(r):
@@ -94,7 +98,7 @@ def motivo_do_documento(r):
             return TRIMESTRE
         if provado and not zeradas and not perto(deles, individual, SOMA) and r["anterior_dmpl_controladores"] is not None and perto(do - r["anterior_dmpl_controladores"], individual, SOMA):
             return DIFERENCA
-    if perto(deles, individual, SOMA):
+    if perto(deles, individual, SOMA) or a_dmpl_repete_a_dre(r):
         return ""
     if perto(total, individual):
         return PARTIDO if not zeradas and not nos_saldos else ""
