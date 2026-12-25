@@ -21348,6 +21348,12 @@
   "tolerance": "2000",
   "notes": [
    {
+    "company_id": "BR_CVM_000701",
+    "start": "2016-01-01",
+    "end": "2016-12-31",
+    "source": "notas_caixa.csv: DFP 2016-12-31 v1 63642"
+   },
+   {
     "company_id": "BR_CVM_002100",
     "start": "2020-01-01",
     "end": "2026-09-30",
@@ -21516,6 +21522,12 @@
     "source": "notas_caixa.csv: DFP 2011-12-31 v1 14979 a ITR 2012-03-31 v1 16655"
    },
    {
+    "company_id": "BR_CVM_020150",
+    "start": "2011-01-01",
+    "end": "2011-12-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 14617"
+   },
+   {
     "company_id": "BR_CVM_020575",
     "start": "2011-01-01",
     "end": "2021-03-31",
@@ -21580,6 +21592,12 @@
     "start": "2013-01-01",
     "end": "2019-12-31",
     "source": "notas_caixa.csv: ITR 2013-06-30 v2 30567 a DFP 2019-12-31 v2 91807"
+   },
+   {
+    "company_id": "BR_CVM_022179",
+    "start": "2011-01-01",
+    "end": "2011-12-31",
+    "source": "notas_caixa.csv: DFP 2011-12-31 v1 14618"
    },
    {
     "company_id": "BR_CVM_022381",
