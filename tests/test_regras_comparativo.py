@@ -50,6 +50,18 @@ def test_o_documento_da_safra_ganha_a_regra_que_so_a_v17_nao_dava(tmp_path):
     assert {r["match"]["document_id"] for r in rules} == {"9000"}
 
 
+def test_em_processos_separados_o_resultado_e_o_mesmo(tmp_path):
+    """run() troca de processo para devolver a memória; os arquivos saem iguais aos de um processo só."""
+    old, new = tmp_path / "v17.parquet", tmp_path / "safra.parquet"
+    _frame(OWN).write_parquet(old)
+    _frame(_zeros()).write_parquet(new)
+    for separate in (False, True):
+        rc.generate(ROOT, [old], [new], tmp_path / str(separate), buckets=3, separate=separate)
+    names = sorted(p.name for p in (tmp_path / "False").iterdir())
+    assert len(names) >= 4 and names == sorted(p.name for p in (tmp_path / "True").iterdir())
+    assert all((tmp_path / "False" / n).read_bytes() == (tmp_path / "True" / n).read_bytes() for n in names)
+
+
 def test_o_documento_da_v17_desmentido_pela_safra_tambem_ganha_a_regra(tmp_path):
     """O balanço posterior que mostra a cópia pode ser de uma das duas fontes: a leitura é uma só."""
     whole = _003174()

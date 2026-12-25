@@ -11,6 +11,8 @@ Nada aqui escreve em regras_curadas.json: a pasta de saída traz as linhas, as r
 Pela memória, as linhas passam por lotes de companhias; a regra só compara linhas da mesma companhia, e o corte não muda o resultado.
 """
 import json
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import polars as pl
@@ -19,6 +21,7 @@ from marketdata.live import comparativo_copiado, ingest, vintage, zero_comparati
 from marketdata.utils.files import atomic_write_parquet
 
 BUCKETS = 64  # 16 passaram de 4 GB na E9n
+BUCKETS_PER_PROCESS = 8  # o polars não devolve toda a memória de um lote: num processo só, o teto de 4 GB veio no lote 42 (ensaio de 25/12/2026)
 LOTS = 8  # um arquivo anual de ITR inteiro passou de 4 GB no tratamento (ensaio de 25/12/2026); por lote de companhias, não
 COLUMNS = list(zero_comparativo.COLUMNS)
 KINDS = {"zero_comparativo": zero_comparativo, "comparativo_copiado": comparativo_copiado}
@@ -63,7 +66,36 @@ def divergent(old: pl.DataFrame, new: pl.DataFrame) -> pl.DataFrame:
     return j.filter(pl.any_horizontal(pl.col(c).ne_missing(pl.col(c + "_safra")) for c in keep))
 
 
-def generate(root: Path, released: list, fresh: list, out: Path, buckets: int = BUCKETS) -> dict:
+def _bucket_hits(root: Path, released: list, fresh: list, statements: list, bucket: int, buckets: int) -> dict:
+    """As linhas de um lote de companhias que as regras alcançam, com as divergentes e os ids que vêm da v17."""
+    old, new = (_joined(paths, statements, bucket, buckets) for paths in (released, fresh))
+    both = [f for f in (old, new) if f is not None]
+    result = {"lidas": 0, "divergentes": divergent(old, new) if len(both) == 2 else None, "achadas": {}, "da_v17": set()}
+    if not both:
+        return result
+    rows = pl.concat(both, how="vertical_relaxed").unique("canonical_id", keep="first", maintain_order=True)
+    result["lidas"] = rows.height
+    for name, module in KINDS.items():
+        rule = module.settings(root)
+        mine = rows.filter(pl.col("statement_type").is_in(rule["statements"]))
+        hits = (module.contradicted if name == "zero_comparativo" else module.copied)(mine, rule)
+        if hits.height:
+            result["achadas"][name] = hits
+            if old is not None:
+                result["da_v17"] |= set(hits.join(old.select("canonical_id"), on="canonical_id", how="semi")["canonical_id"].to_list())
+    return result
+
+
+def _results(tasks: list, separate: bool):
+    """O resultado de cada lote, em ordem; ``separate`` troca de processo a cada BUCKETS_PER_PROCESS lotes, para devolver a memória."""
+    if not separate:
+        yield from (_bucket_hits(*t) for t in tasks)
+        return
+    with ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn"), max_tasks_per_child=BUCKETS_PER_PROCESS) as pool:
+        yield from pool.map(_bucket_hits, *zip(*tasks))
+
+
+def generate(root: Path, released: list, fresh: list, out: Path, buckets: int = BUCKETS, separate: bool = False) -> dict:
     """Lê as linhas da v17 (``released``) e as das safras (``fresh``) e grava em ``out``, por regra, <regra>_linhas.csv e <regra>_regras_propostas.json; mais
     linhas_divergentes.csv e resumo.json."""
     root, out = Path(root), Path(out)
@@ -78,23 +110,15 @@ def generate(root: Path, released: list, fresh: list, out: Path, buckets: int = 
             raise SystemExit(f"{path}: faltam {missing}")
     statements = sorted({s for rule in settings.values() for s in rule["statements"]})
     found, clashes, read, old_ids = {name: [] for name in KINDS}, [], 0, set()
-    for bucket in range(buckets):
-        old, new = (_joined(paths, statements, bucket, buckets) for paths in (released, fresh))
-        both = [f for f in (old, new) if f is not None]
-        if not both:
-            continue
-        if len(both) == 2:
-            clashes.append(divergent(old, new))
-        rows = pl.concat(both, how="vertical_relaxed").unique("canonical_id", keep="first", maintain_order=True)
-        read += rows.height
-        for name, module in KINDS.items():
-            mine = rows.filter(pl.col("statement_type").is_in(settings[name]["statements"]))
-            hits = (module.contradicted if name == "zero_comparativo" else module.copied)(mine, settings[name])
-            if hits.height:
-                found[name].append(hits)
-                if old is not None:
-                    old_ids |= set(hits.join(old.select("canonical_id"), on="canonical_id", how="semi")["canonical_id"].to_list())
-        print(f"lote {bucket + 1}/{buckets}: {rows.height} linhas", flush=True)
+    tasks = [(root, released, fresh, statements, bucket, buckets) for bucket in range(buckets)]
+    for bucket, part in enumerate(_results(tasks, separate)):
+        read += part["lidas"]
+        old_ids |= part["da_v17"]
+        if part["divergentes"] is not None:
+            clashes.append(part["divergentes"])
+        for name, hits in part["achadas"].items():
+            found[name].append(hits)
+        print(f"lote {bucket + 1}/{buckets}: {part['lidas']} linhas", flush=True)
     clash = pl.concat(clashes) if clashes else pl.DataFrame({"canonical_id": []}, schema={"canonical_id": pl.String})
     clash.write_csv(out / "linhas_divergentes.csv")
     ruled = {r["match"].get("canonical_id") for r in vintage.release_catalog(root)["rules"]}
@@ -126,9 +150,12 @@ def run(root: Path, vintages: list, out: Path, buckets: int = BUCKETS) -> dict:
     if len(released) != RELEASED_FILES:
         raise SystemExit(f"accounting_released: {len(released)} arquivos, esperados {RELEASED_FILES}")
     statements = sorted({s for module in KINDS.values() for s in (module.settings(root) or {"statements": []})["statements"]})
-    fresh = [p for folder in vintages for p in vintage_rows(root, Path(folder), out / "safra", statements)]
+    fresh = []
+    for folder in map(Path, vintages):
+        ready = [] if (folder / "manifest.json").exists() else sorted(folder.glob("*.parquet"))  # a pasta safra/ de uma saída anterior: linhas já tratadas
+        fresh += ready or vintage_rows(root, folder, out / "safra", statements)
     if vintages and not fresh:
         raise SystemExit("as safras dadas não trazem linha das companhias selecionadas")
-    summary = generate(root, released, fresh, out, buckets)
+    summary = generate(root, released, fresh, out, buckets, separate=True)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     return summary
