@@ -4,7 +4,7 @@ Uso: python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py 
 
 O mecanismo está em LEIA_ME.md. ``colunas.csv`` diz a coluna errada e as ``parcelas`` que dão os números certos: outra coluna, ou a soma e a diferença de colunas da mesma companhia
 (``+documento:início:fim``, ``-documento:início:fim``). ``linhas.csv`` traz a coluna errada, das tabelas que o motor lê, e ``fontes.csv``, as parcelas. A conta que as parcelas não
-trazem fica vazia, e a coluna sem parcelas fica vazia inteira. ``defeito`` diz o que está errado quando não são os números de outro período. Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
+trazem fica vazia, e a coluna sem parcelas fica vazia inteira. ``lucro_provado`` e ``controladores`` são os da mutação do patrimônio do próprio documento. ``defeito`` diz o que está errado quando não são os números de outro período. Sem ``--gravar`` só confere que as regras de regras_curadas.json são as que ele gera.
 """
 import csv
 import json
@@ -58,6 +58,13 @@ def certos(caso, fontes):
     return valor, " ".join(textos).removeprefix("mais "), max(datas)
 
 
+def divisoes(caso, fontes):
+    """A parte dos minoritários (3.11.02) em cada parcela."""
+    for parcela in caso["parcelas"].split():
+        documento, inicio, fim = parcela[1:].split(":")
+        yield next((Decimal(r["valor"]) for r in fontes if (r["documento"], r["consolidado"], r["inicio"], r["fim"], r["conta"]) == (documento, caso["consolidado"], inicio, fim, "3.11.02")), Decimal(0))
+
+
 def corrigir(caso, linhas, fontes):
     """[(linha, ação, valor, texto, data)] de uma coluna."""
     coluna = [r for r in linhas if (r["document_id"], r["consolidated"], r["start_date"], r["end_date"]) == (caso["documento"], caso["consolidado"], caso["inicio"], caso["fim"])]
@@ -70,18 +77,24 @@ def corrigir(caso, linhas, fontes):
         para(caso, "a coluna certa não traz o lucro que os outros quadros do documento provam")
     difere = provado is not None and valor and valor["3.11"][1] != provado
     abre = f"A coluna traz {caso['defeito'] or 'os números de outro período'}"
+    minoritarios = Decimal(next((r["analytic_value"] or 0 for r in coluna if r["account_code"] == "3.11.02"), 0))
+    dono = Decimal(caso["controladores"]) if caso["controladores"] else provado
+    # A divisão entre os sócios só se tira por soma e diferença quando todas as parcelas a trazem.
+    sem_divisao = len(caso["parcelas"].split()) > 1 and len({bool(p) for p in divisoes(caso, fontes)}) > 1
     for r in coluna:
         conta, publicado = r["account_code"], Decimal(r["analytic_value"] or 0)
         quando = max(entregue, data)
-        if provado is not None and conta in ("3.11", "3.11.01"):  # o lucro já é desmentido pelos outros quadros do próprio documento
-            certo, texto, quando = provado, f"{abre}. O lucro certo é o que a mutação do patrimônio do mesmo documento traz", entregue
+        if provado is not None and (conta in ("3.11", "3.11.01") or conta == "3.11.02" and (minoritarios or dono != provado)):  # os outros quadros do próprio documento já desmentem o lucro
+            certo, texto, quando = {"3.11": provado, "3.11.01": dono, "3.11.02": provado - dono}[conta], f"{abre}. O lucro certo é o que a mutação do patrimônio do mesmo documento traz", entregue
         elif difere and conta in ("3.08", "3.09"):
             certo, texto, quando = None, f"{abre}. O documento do próprio período ({prova}) traz outro lucro, e o imposto fica vazio", entregue
+        elif sem_divisao and conta in ("3.11.01", "3.11.02"):
+            certo, texto, quando = None, f"{abre}. As parcelas ({prova}) não trazem todas a divisão entre os sócios, que fica vazia", entregue
         elif conta in valor and (TOTAL.fullmatch(conta) or nome(valor[conta][0]) == nome(r["account_name"])):
             certo, texto = valor[conta][1], f"{abre}. Os números certos vêm de {prova}"
         else:
             certo, texto, quando = None, f"{abre}, e nenhum documento da companhia prova o número certo desta conta", entregue
-        if r["analytic_value"] == "" or certo == publicado or (certo is None and publicado == 0):
+        if r["analytic_value"] == "" or certo == publicado or (certo is None and publicado == 0 and not (sem_divisao and conta in ("3.11.01", "3.11.02"))):
             continue
         saida.append((r, "restrict" if certo is None else "correct", certo, texto, quando))
     return saida

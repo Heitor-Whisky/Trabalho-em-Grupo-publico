@@ -28,11 +28,15 @@ O comando sai com erro quando uma coluna desmentida ainda não foi lida.
 
 ## A correção
 
-`colunas.csv` traz as 45 colunas que a correção alcança e as parcelas que dão os números certos. Além das que o controle acusou, entram duas companhias achadas na leitura:
+`colunas.csv` traz as 52 colunas que a correção alcança e as parcelas que dão os números certos. Além das que o controle acusou, entram duas companhias achadas na leitura:
 
 - **Bardella, terceiro trimestre de 2023 e de 2024:** o trimestre isolado não é a diferença entre os nove meses e o semestre. O lucro do terceiro trimestre de 2024, por exemplo, vai de 3.655 para −9.694 mil reais. O erro se repete nos comparativos do ano seguinte.
 - **Ybyrá, segundo trimestre e semestre de 2024:** a perda tem um algarismo a mais (−216.042 reais, quando o semestre menos o primeiro trimestre dá −16.042). Os nove meses seguintes, −34.388, confirmam. O ITR 03/2024 é o que dá o primeiro trimestre.
+- **Rede Energia, segundo trimestre de 2014:** a coluna repete o semestre, nas três versões do ITR 06/2014. O certo é o semestre menos o primeiro trimestre (ITR 03/2014 v2, 42819): receita de 1.391.487 e lucro de 1.130.602 mil. No comparativo do ITR 06/2015 (50074), a receita está certa, mas o lucro (1.077.412) não fecha com o semestre e o primeiro trimestre que a companhia publicou em 2015. Lá vale a mesma conta, com esses dois documentos.
+- **Veste, terceiro trimestre e nove meses de 2011, individual (22515):** as duas colunas trazem o consolidado. Os números certos são os do ITR 09/2011 (12837).
+
+A soma e a diferença só dizem o que as colunas publicadas dizem. No segundo trimestre de 2010 do Café Solúvel, o lucro é o semestre menos o primeiro trimestre das demonstrações do resultado. O valor adicionado e a mutação do patrimônio trazem outros números, mas não concordam entre si, e por isso não provam nenhum outro lucro. A divisão entre os sócios fica vazia sempre que uma das parcelas não a traz.
 
 Entram ainda as colunas que a revisão do PR 221 nomeou: Correa Ribeiro 09/2015 é a soma do semestre com o terceiro trimestre; na Sergen 09/2012 nenhum documento prova o resto da coluna, e só o lucro fica. Em Docas de Imbituba 03/2010 e no semestre de 2012 da Sergen o lucro também fica vazio: os outros quadros trazem o de outro período.
 
-`python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py --gravar` escreve as regras `WRONG_PERIOD_`: 790 em 30 documentos. As linhas que `erros_de_conta_20261224` já trata em Docas e na Sergen ficam com a regra de lá.
+`python versionado/audits/colunas_de_outro_periodo_20261224/gerar_regras.py --gravar` escreve as regras `WRONG_PERIOD_`: 1.028 em 36 documentos. As linhas que `erros_de_conta_20261224` já trata em Docas e na Sergen ficam com a regra de lá.

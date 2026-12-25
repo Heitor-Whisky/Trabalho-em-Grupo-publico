@@ -64,3 +64,18 @@ def test_sem_a_prova_o_gerador_para(gerador):
         gerador.corrigir(ceg, linhas, [r | {"valor": "0"} if r["conta"] == "3.09" else r for r in fontes])
     with pytest.raises(SystemExit, match="outros quadros"):
         gerador.corrigir(ceg | {"lucro_provado": "1"}, linhas, fontes)
+
+
+def test_a_divisao_entre_os_socios_soma_o_lucro(gerador, tratadas):
+    """Na Auren os minoritários levam a maior parte do lucro; no Café Solúvel o semestre não traz a divisão, e ela fica vazia."""
+    mudadas = {(r["match"]["document_id"], r["match"]["start_date"], r["match"]["account_code"]): r.get("corrected_value") for r in gerador.regras() if r["match"]["account_code"].startswith("3.11")}
+    assert [mudadas["110699", "2021-01-01", c] for c in ("3.11", "3.11.01", "3.11.02")] == ["101083000", "33101000", "67982000"]
+    assert mudadas["10985", "2010-04-01", "3.11.01"] is mudadas["10985", "2010-04-01", "3.11.02"] is None
+    mexidas = {k[:2] for k in mudadas}
+    colunas = {}
+    for r in tratadas.values():
+        if r["account_code"] in ("3.11", "3.11.01", "3.11.02") and r["quality_status"] == "available" and (r["document_id"], r["start_date"]) in mexidas:
+            colunas.setdefault((r["document_id"], r["consolidated"], r["start_date"], r["end_date"]), {})[r["account_code"]] = Decimal(str(r["analytic_value"]))
+    completas = {k: v for k, v in colunas.items() if len(v) == 3 and (v["3.11.01"] or v["3.11.02"])}
+    fora = {k[0] for k, v in completas.items() if abs(v["3.11.01"] + v["3.11.02"] - v["3.11"]) > 5000}
+    assert len(completas) > 10 and fora <= {"160188"}  # o ITR da própria Vivara traz R$ 1 milhão de diferença no trimestre
