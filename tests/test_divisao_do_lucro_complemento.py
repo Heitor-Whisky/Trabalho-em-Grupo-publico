@@ -54,7 +54,7 @@ def test_as_duas_partes_corrigidas_somam_o_total_e_o_total_nunca_muda_de_valor(g
 def test_a_janela_provada_em_outro_documento_aponta_uma_janela_corrigida_para_o_mesmo_valor(gerador, todas):
     """O outro documento tem uma regra que lhe dá o mesmo lucro dos controladores, e a data é a da entrega do mais recente dos dois."""
     corrigidas = {tuple(r["match"][k] for k in ("company_id", "document_id", "start_date", "end_date")): r for r in todas
-                  if r["rule_id"].startswith("OWNERS_") and r["match"]["account_code"] == "3.11.01" and r.get("action") == "correct"}
+                  if r["rule_id"].startswith(("OWNERS_", "NCI_IN_OPERATING_RESULT_", "TOTAL_NOT_OWNERS_SUM_")) and r["match"]["account_code"] == "3.11.01" and r.get("action") == "correct"}
     daqui = {r["match"]["canonical_id"]: r for r in todas if r["rule_id"].startswith(gerador.PREFIXO)}
     repetidas = [r for m, r in gerador.classificar(gerador.ler()) if m == gerador.REPETIDA]
     assert repetidas
