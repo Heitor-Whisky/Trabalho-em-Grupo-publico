@@ -65,7 +65,7 @@ def buscar(zips, liberadas):
         com_nome = c("account_code").str.starts_with("3.04.") & c("account_name").str.contains("(?i)" + NOME.pattern) & (c("analytic_value") != 0)
         candidatas.append(t.with_columns(com_nome.alias("com_nome")))
     t = pl.concat(candidatas)
-    t = t.filter(c("company_id").is_in(t.filter("com_nome")["company_id"].unique().to_list()) & ((c("analytic_value") != 0) | ~c("account_code").str.starts_with("3.04.")))
+    t = t.filter(c("company_id").is_in(t.filter("com_nome")["company_id"].unique().to_list()) & ((c("analytic_value") != 0) | ~c("account_code").str.starts_with("3.04.") | c("account_name").str.contains("(?i)" + NOME.pattern)))
     return com_id(t.unique([*JANELA, "statement_type", "account_code", "equity_column"]))
 
 

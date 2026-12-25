@@ -16,10 +16,16 @@ Decisão do pesquisador (cartão de 25/12/2026, 17:05 UTC): **"Tirar, com prova"
 4. **Se dois quadros concordam entre si contra a conta,** vale o número deles. Se os quadros se contradizem, o lucro total e o resultado antes dos impostos ficam vazios, com causa, e o EBIT fica como publicado.
 5. **Trimestre isolado.** O documento não traz os outros quadros para ele. Vale a parte do acumulado menos a do acumulado anterior.
 6. **Corte.** O documento entra quando alguma janela dele muda 1% ou mais do lucro.
+7. **Janelas vizinhas.** Se só uma parte das janelas da companhia fosse corrigida, o trimestre deixaria de fechar com o acumulado, e os doze meses somariam números diferentes. Por isso a janela que termina a até um ano de uma corrigida, e que publica como total o lucro da individual, também é lida. A parte dos minoritários vem da primeira prova que ficar pronta:
+   - o valor adicionado do próprio documento traz a parte e o total, a mutação está em branco, e nas vizinhas corrigidas o valor adicionado tem o sinal certo;
+   - outro documento traz a mesma janela, com o mesmo lucro publicado, e nele a parte está provada;
+   - a conta entre os acumulados e o trimestre isolado dá a parte e também o lucro publicado.
+
+   Nos três casos a regra vale desde a entrega que completa a prova. Se a conta com o nome, o valor adicionado e a mutação trazem zero, a parte é zero e fica o publicado. Sem prova, o lucro total e o resultado antes dos impostos ficam vazios, com causa.
 
 ## O que entra
 
-São 2.319 regras `NCI_IN_OPERATING_RESULT_`, em 415 janelas de 147 documentos de nove companhias: Hotéis Othon (006700), Inepar (007595), Lix da Cunha (004774), BHG (020907), Nadir Figueiredo (009040), Tecnisa (020435), PDG (020478), Minerva (020931) e Direcional (021350). Em 408 janelas o lucro total é corrigido, e em sete fica vazio.
+São 2.438 regras `NCI_IN_OPERATING_RESULT_`, em 437 janelas de 155 documentos de nove companhias: Hotéis Othon (006700), Inepar (007595), Lix da Cunha (004774), BHG (020907), Nadir Figueiredo (009040), Tecnisa (020435), PDG (020478), Minerva (020931) e Direcional (021350). Em 430 janelas o lucro total é corrigido, e em sete fica vazio.
 
 Exemplos, em R$ mil:
 
@@ -28,19 +34,47 @@ Exemplos, em R$ mil:
 | Tecnisa, 2010 (5495) | 213.029 | 241.110 | 200.048 | 228.129 | valor adicionado e mutação |
 | Nadir, 2010 (11918) | 31.182 | 31.845 | 17.797 | 18.460 | valor adicionado e a DFP seguinte |
 
-Nas 415 janelas a soma do quadro foi refeita com a conta dos minoritários dentro das despesas operacionais, e fecha.
+Nas janelas que têm a conta com o nome, a soma do quadro foi refeita com ela dentro das despesas operacionais, e fecha.
+
+### As janelas vizinhas
+
+Vinte janelas entram pela regra 7, todas com prova, e mais duas da Lix (nove meses e terceiro trimestre de 2014, 42685) passam do corte porque o documento delas entrou. Nenhuma precisou ficar vazia. Em R$ mil:
+
+| Companhia e janela | Documentos | Publicado | Parte dos minoritários | Certo | Prova |
+| --- | --- | ---: | ---: | ---: | --- |
+| Othon, 1T15 | 47068 e 56390 | 1.575 | −532 | 1.043 | valor adicionado |
+| Othon, 1T16 | 56390 e 65448 | −3.327 | −758 | −4.085 | valor adicionado |
+| Othon, 1T17 | 65448 e 74329 | −1.024 | −704 | −1.728 | valor adicionado |
+| Othon, 1T18 | 74329 e 83427 | −15.747 | −397 | −16.144 | valor adicionado |
+| Othon, 1T19 | 83427 | −3.098 | −477 | −3.575 | valor adicionado |
+| Lix, 3T12 | 33098 | 87 | −5 | 82 | o 22659 |
+| Lix, nove meses de 2013 | 33098 e 42685 | −4.272 | −392 | −4.664 | valor adicionado |
+| Lix, 3T13 | 33098 e 42685 | 2.072 | −98 | 1.679 | acumulados |
+| BHG, 1T12 | 26990 | −2.549 | −367 | −2.916 | o 17264 |
+| Nadir, 1T12 | 27543 | 5.091 | 151 | 5.242 | valor adicionado |
+| Inepar, 3T17 | 79301 | −55.570 | −795 | −56.365 | o 73575 |
+| Inepar, nove meses de 2018 | 90047 | −103.094 | −3.914 | −107.008 | o 79301 |
+| Inepar, 3T18 | 79301 e 90047 | 6.099 | −1.157 | 4.942 | acumulados |
+
+- **Othon.** De 2015 a 2018, o semestre menos o segundo trimestre dá a mesma parte, com diferença de até R$ 2 mil.
+- **Lix, 3T13.** O publicado não é nem o lucro da individual (1.779). A leitura do [trimestre isolado](../trimestre_isolado_20261225/LEIA_ME.md) o levava a 1.777, que são os nove meses menos o semestre sem a parte dos minoritários. Agora o total é 1.679, e os 1.777 são dos controladores. O EBIT fica como publicado, porque os acumulados não o confirmam.
+- **BHG, 1T12.** O valor adicionado da BHG traz a parte com o sinal trocado nessa época, e por isso não serve de prova. No balanço, os minoritários caem os mesmos 367 no trimestre.
+- **Inepar, nove meses de 2018.** O valor adicionado (−111.950 e −2.757) é uma cópia do semestre, e não desmente. O 79301 traz os 3.914 numa conta 3.04.04.02, e a mutação dos dois documentos traz a mesma parte.
+- **BHG, 1T14 (37170 e 47137): fica o publicado.** A parte é zero na conta com o nome, no valor adicionado e na mutação. O balanço confirma: os minoritários vão de 5.432 a 5.439, e o 47137 mostra que os 7 são movimento de capital.
 
 Ficam vazios: Hotéis Othon em 2022 (124797 e 135324) e no segundo trimestre e semestre de 2024 (142838 e 151448), em que cada quadro traz um valor para os minoritários; e a PDG em 2009 (6307), em que o valor adicionado e a mutação trazem outro lucro.
 
 ## Leituras anteriores que mudam
 
 - As 90 regras `TOTAL_IS_OWNERS_SHARE_` da [BHG](../total_da_individual_20261225/LEIA_ME.md) deixavam o total vazio por falta desta prova. Saem do catálogo, e o total passa a ter valor. Os controladores não mudam.
-- Regras `OWNERS_PROVEN_BY_OTHER_DOCUMENT_` e `OWNERS_CONFIRMED_BY_DOCUMENT_` saem das mesmas janelas, porque a divisão agora vem daqui.
+- Regras `OWNERS_PROVEN_BY_OTHER_DOCUMENT_` e `OWNERS_CONFIRMED_BY_DOCUMENT_`, e as `ISOLATED_QUARTER_` da Lix no 3T13, saem das mesmas janelas, porque a divisão agora vem daqui.
 - [lidos_e_mantidos.csv](../erros_de_conta_20261224/lidos_e_mantidos.csv) mantinha 16 destas janelas, da Inepar e da BHG, como diferença só na parte dos minoritários. As linhas da conta 3.04.xx não tinham sido lidas. O documento seguinte repete o publicado porque repete o erro.
 
 ## O que fica de fora
 
-- **Abaixo de 1%:** dez janelas com a conta, e mais sete em que ela é de até R$ 2 mil. São da RNI (020451), da Eternit (005762) e, duas delas, da Lix.
+- **Hotéis Othon, 162570 (09/2025 e 09/2026):** tem o mesmo erro (−349 nos nove meses de 2025) e é da safra, fora das tabelas liberadas que estas buscas leem. Registrado em [pendências](../../../docs/pesquisa/pendencias/contas_e_versoes.md), para a próxima atualização.
+
+- **Abaixo de 1%:** 13 janelas com a conta, e mais duas em que ela é de até R$ 2 mil. São da RNI (020451) e da Eternit (005762).
 - **Publicado mantido, depois de ler.** Sultepa (013030), Nadir nos nove meses de 2013, Brasil Pharma (022500), Dotz (025836), Dexxos (016632), CEB (014451), CBD (014826), Odontoprev (020125), CPFL Transmissão (003204), JHSF (020605), Baumer (001562), Mundial (005312), Sinqia (022799) e Prumo (021482). O total publicado é a soma dos sócios, e a mutação é que está com as colunas trocadas ou em branco.
 - **Lupatech (020060), 2017 a 2019:** os quadros não dizem qual dos números está certo. Em aberto.
 - **Versões substituídas.** Os dados abertos guardam só a última versão, e as tabelas liberadas das antigas não trazem as contas 3.04.xx. Há cerca de dez da Lix, 16 da Inepar, oito da Othon e quatro da Nadir, além de versões das outras cinco. O site da CVM recusou o pedido feito da nuvem em 25/12/2026. Ler os pacotes pelo computador antes de aplicar a regra a elas. Até lá, a visão da época fica com o publicado enquanto a versão antiga valia.

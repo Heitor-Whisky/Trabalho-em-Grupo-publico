@@ -24,7 +24,7 @@ São 93 regras `TOTAL_NOT_OWNERS_SUM_`, em 12 documentos de cinco companhias (R$
 | IMC (023574) | 1º semestre de 2023 | −32.777 | −22.192 |
 | IMC | 2º trimestre de 2023 | 29.098 | 35.068 |
 | Simpar (025003) | 1º trimestre de 2025 | −565 | 11.521 |
-| Economatica (026077) | 1º semestre de 2025 | −10.478 | −10.849 |
+| Economatica, antes TC S.A. (026077) | 1º semestre de 2025 | −10.478 | −10.849 |
 | Economatica | 2º trimestre de 2025 | 232 | −89 |
 | Economatica | 1º semestre de 2024 | −35.572 | −37.521 |
 | Economatica | 2º trimestre de 2024 | −24.026 | −25.044 |

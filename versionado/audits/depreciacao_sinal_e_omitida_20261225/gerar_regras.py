@@ -5,6 +5,7 @@ Sem argumento, confere que regras_curadas.json tem as regras que este script ger
 import csv
 import json
 from collections import defaultdict
+from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 import re
@@ -19,6 +20,7 @@ SELETORES = ("company_id", "document_id", "filing_version", "statement_type", "a
 NOME = re.compile(r"depre|amo[rs]ti|exaust|mais.valia", re.IGNORECASE)
 FOLGA, CORTE = Decimal(2000), Decimal("0.01")  # as mesmas da depreciação zerada
 MINIMO_DO_CUSTO = Decimal(100_000)  # abaixo disso, um custo igual à depreciação pode ser coincidência
+PERTO_NO_TEMPO = timedelta(days=370)  # a janela vizinha de uma corrigida termina a até um ano dela
 
 
 def ler(nome):
@@ -64,6 +66,32 @@ def corrigir_sinal(linha, provas):
     return "restrict", None, f"{abre}. Nenhuma linha entregue até a data do documento confirma esse valor: a conta fica vazia"
 
 
+def do_custo(janela, provas):
+    """(depreciação do fluxo de caixa, {conta de insumos: valor}) da janela; None sem um dos dois."""
+    documento = janela["7.04.01"]["document_id"]
+    proprias = [f for f in do_fluxo([p for p in provas if p["documento"] == documento]) if f[1] >= MINIMO_DO_CUSTO]
+    custos = {p["conta"]: abs(Decimal(p["valor"])) for p in provas if p["quadro"] == "DVA" and p["conta"].startswith("7.02")}
+    return (proprias[0][1], custos) if proprias and custos else None
+
+
+def corrigir_pelo_ano(chave, doses, linhas):
+    """A depreciação dentro de um custo maior: a conta de insumos menos a depreciação dá o mesmo número em outra janela acumulada do mesmo ano, e só a depreciação cresceu."""
+    if chave not in doses:
+        return None
+    valor, custos = doses[chave]
+    linha, pares = linhas[chave], []
+    for outra, (dela, dos_custos) in doses.items():
+        mesmo_ano = outra[1:3] == chave[1:3] and outra[3] != chave[3] and linhas[outra]["company_id"] == linha["company_id"]
+        if mesmo_ano and abs(dela - valor) >= MINIMO_DO_CUSTO:
+            pares += [(max(linha["filing_date"], linhas[outra]["filing_date"]), outra, conta, custos[conta] - valor) for conta in sorted(set(custos) & set(dos_custos))
+                      if custos[conta] - valor > FOLGA and abs((custos[conta] - valor) - (dos_custos[conta] - dela)) <= FOLGA / 2]
+    if not pares:
+        return None
+    data, outra, conta, resto = min(pares)
+    return "correct", -valor, (f"o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, mas o fluxo de caixa traz {mil(valor)}, que estão dentro dos insumos: a {conta} menos a depreciação dá "
+                               f"{mil(resto)} aqui e também de {outra[2]} a {outra[3]}, no documento {outra[0]}. O que cresce de uma janela para a outra é a depreciação, lançada como custo"), data
+
+
 def corrigir_omitida(janela, provas):
     """O total das retenções e a depreciação são zero, e o fluxo de caixa do mesmo documento traz depreciação. None quando nada diz que ela devia estar aqui."""
     linha = janela["7.04.01"]
@@ -72,13 +100,13 @@ def corrigir_omitida(janela, provas):
     abre = "o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados"
     outras = sorted((p for p in provas if p["quadro"] == "DVA" and p["conta"] == "7.04.01"), key=lambda p: p["entregue"])
     custos = sorted((p for p in provas if p["quadro"] == "DVA" and p["conta"].startswith("7.02")), key=lambda p: p["conta"])
-    for _, valor, texto in proprias:
-        for p in outras:
-            if igual(Decimal(p["valor"]), valor):
-                return "correct", Decimal(p["valor"]), f"{abre}, mas {texto}, e {descrever(p)}", max(entrega, p["entregue"])
+    for _, valor, texto in proprias:  # primeiro o próprio documento, que prova desde a entrega
         for p in custos:
             if valor >= MINIMO_DO_CUSTO and abs(abs(Decimal(p["valor"])) - valor) <= FOLGA / 2:
                 return "correct", -valor, f"{abre}, mas {texto}, e esse mesmo valor está entre os insumos do valor adicionado, na {p['conta']} ({p['nome']}): a depreciação foi lançada como custo", entrega
+        for p in outras:
+            if igual(Decimal(p["valor"]), valor):
+                return "correct", Decimal(p["valor"]), f"{abre}, mas {texto}, e {descrever(p)}", max(entrega, p["entregue"])
     em_branco = all(Decimal(janela[c]["analytic_value"] or 0) == 0 for c in ("7.03", "7.05") if c in janela)
     if em_branco and proprias:
         return "restrict", None, f"o quadro inteiro do valor adicionado vem em branco, mas {proprias[0][2]}. O zero da depreciação (7.04.01) é falta de preenchimento: a conta fica vazia", entrega
@@ -91,14 +119,24 @@ def regras(ocupadas):
         janelas[r["document_id"], r["consolidated"], r["start_date"], r["end_date"]][r["account_code"]] = r
     for p in ler("provas.csv"):
         provas[p["canonical_id"]].append(p)
-    for janela in janelas.values():
+    omitidas = {j: q for j, q in janelas.items() if Decimal(q["7.04.01"]["analytic_value"]) == 0}
+    linhas = {j: q["7.04.01"] for j, q in omitidas.items()}
+    doses = {j: d for j, q in omitidas.items() if (d := do_custo(q, provas[linhas[j]["canonical_id"]]))}
+    feitas = {j: f for j, q in omitidas.items() if (f := corrigir_omitida(q, provas[linhas[j]["canonical_id"]]) or corrigir_pelo_ano(j, doses, linhas))}
+    como_custo = [(linhas[j]["company_id"], j[1], date.fromisoformat(j[3])) for j, f in feitas.items()
+                  if f[2].endswith("como custo") or j in doses and any(abs(custo - doses[j][0]) <= FOLGA / 2 for custo in doses[j][1].values())]
+    for j in [j for j in doses if j not in feitas]:
+        if any((linhas[j]["company_id"], j[1]) == c[:2] and abs(date.fromisoformat(j[3]) - c[2]) <= PERTO_NO_TEMPO for c in como_custo):
+            feitas[j] = ("restrict", None, f"o total das retenções (7.04) e a depreciação (7.04.01) vêm zerados, o fluxo de caixa traz {mil(doses[j][0])}, e nas janelas vizinhas a companhia lança a depreciação "
+                         "como custo. Nada prova quanto dela está nos insumos desta janela: a conta fica vazia", linhas[j]["filing_date"])
+    for chave, janela in janelas.items():
         r = janela["7.04.01"]
         if r["canonical_id"] in ocupadas:
             continue
         if Decimal(r["analytic_value"]) > 0:
             prefixo, razao, feita = SINAL, "depreciation_sign_contradicted", (*corrigir_sinal(r, provas[r["canonical_id"]]), r["filing_date"])
         else:
-            prefixo, razao, feita = OMITIDA, "depreciation_omitted_from_value_added", corrigir_omitida(janela, provas[r["canonical_id"]])
+            prefixo, razao, feita = OMITIDA, "depreciation_omitted_from_value_added", feitas.get(chave)
         if not feita:
             continue
         acao, certo, texto, data = feita

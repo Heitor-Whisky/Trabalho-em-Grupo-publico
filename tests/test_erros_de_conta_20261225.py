@@ -159,3 +159,79 @@ def test_o_consolidado_corrigido_pelo_catalogo_confirma_a_individual(geradores):
     corrigidas = {janela["True", "DRE", c, ""]["canonical_id"]: Decimal(60_000_000) for c in ("3.11", "3.11.01")}
     assert geradores["individual"].ler(janela, {})[0] is None
     assert geradores["individual"].ler(janela, corrigidas)[0] == 60_000_000
+
+
+def test_janelas_vizinhas_das_corrigidas(geradores, catalogo):
+    """A janela que publica só a parte dos controladores, ao lado de uma corrigida, também recebe a parte, com prova."""
+    # Hotéis Othon, 1T15: a mutação está em branco, e o valor adicionado traz −532; o semestre menos o segundo trimestre dá o mesmo.
+    assert certo(catalogo, "NCI_IN_OPERATING_RESULT_47068_", "2015-03-31") == {"3.05": 6272, "3.07": 3349, "3.09": 1043, "3.11": 1043, "3.11.02": -532}
+    # BHG, 1T12 no comparativo: o valor adicionado dela erra o sinal, e a prova é o documento que traz a mesma janela.
+    assert certo(catalogo, "NCI_IN_OPERATING_RESULT_26990_", "2012-03-31")["3.11"] == -2916
+    # BHG, 1T14: a conta com o nome, o valor adicionado e a mutação trazem zero. Fica o publicado.
+    assert certo(catalogo, "NCI_IN_OPERATING_RESULT_37170_", "2014-03-31") == {}
+    # Inepar, nove meses de 2018: o 79301 traz a mesma janela, com a conta de 3.914. O valor adicionado dos dois é o do semestre.
+    assert certo(catalogo, "NCI_IN_OPERATING_RESULT_90047_", "2018-09-30", "2018-01-01")["3.11"] == -107008
+    # Lix, 3T13: nem o publicado (2.072) nem a individual (1.779) é o lucro total, que é −4.664 menos −6.343. O EBIT fica.
+    assert certo(catalogo, "NCI_IN_OPERATING_RESULT_33098_", "2013-09-30", "2013-07-01") == {"3.07": 1679, "3.09": 1679, "3.11": 1679, "3.11.01": 1777, "3.11.02": -98}
+
+
+def test_trimestre_e_acumulados_corrigidos_fecham(geradores):
+    """Com os dois acumulados e o trimestre lidos nas vizinhas, a parte do trimestre é a diferença."""
+    gerador = geradores["minoritarios"]
+    lidas, _ = gerador.ler_todas(gerador.janelas())
+    acrescentadas = {j: v for j, v in lidas.items() if "total_adicionado" in v}
+    assert len(acrescentadas) == 20 and all(v["provas"] and v["parte"] is not None for v in acrescentadas.values())
+    por_janela = {}
+    for j, v in lidas.items():
+        por_janela.setdefault((v["companhia"], *j[1:]), []).append(v)
+    for ano in range(2015, 2020):
+        semestre, primeiro, segundo = (por_janela["BR_CVM_006700", i, f][0]["parte"] for i, f in ((f"{ano}-01-01", f"{ano}-06-30"), (f"{ano}-01-01", f"{ano}-03-31"), (f"{ano}-04-01", f"{ano}-06-30")))
+        assert abs(semestre - primeiro - segundo) <= gerador.FOLGA
+
+
+def vizinha(**troca):
+    contas = {("False", "DRE", "3.11", ""): 80, ("True", "DRE", "3.11", ""): 80, ("True", "DRE", "3.05", ""): 100, ("True", "DVA", "7.08.04", ""): 80, ("True", "DVA", "7.08.05.01", ""): 20}
+    janela = quadros(contas | {tuple(k.split("|")): v for k, v in troca.pop("contas", {}).items()}, NOMES)
+    janela["True", "DRE", "3.11", ""] |= {"company_id": "A", "filing_date": "2020-05-01"}
+    return janela
+
+
+def corrigida(parte=20, adicionado=20):
+    m = 1_000_000
+    return {"companhia": "A", "parte": Decimal(parte * m), "adicionado": Decimal(adicionado * m), "publicado": Decimal(300 * m), "data": "2020-08-01", "contas": ["3.04.05.01"], "linha": Decimal(parte * m),
+            "dre": {"3.05": Decimal(400 * m)}}
+
+
+@pytest.mark.parametrize("contas,semestre,saida", [
+    ({}, corrigida(), (20_000_000, "2020-08-01")),  # o valor adicionado, desde que a vizinha mostrou o sinal
+    ({}, corrigida(20, -20), (None, "2020-05-01")),  # na vizinha o sinal dele está trocado: sem prova, vazio
+    ({"True|DMPL|5.05.01|Participação dos Não Controladores": 5}, corrigida(), (None, "2020-05-01")),  # a mutação não está em branco e desmente
+    ({"True|DVA|7.08.05.01|": 0, "True|DMPL|5.05.01|Participação dos Não Controladores": 0, "True|DRE|3.04.05.01|": 0}, corrigida(), "a_parte_e_zero_ou_ate_2_mil"),
+    ({"True|DRE|3.10|": 20, "True|DRE|3.11.02|": 20}, corrigida(), "x"),  # a parte está nas descontinuadas
+])
+def test_vizinha_precisa_de_prova(geradores, contas, semestre, saida):
+    janela, outra = ("2", "2020-01-01", "2020-03-31"), ("1", "2020-01-01", "2020-06-30")
+    lidas, fora = {outra: semestre}, {janela: "x"}
+    geradores["minoritarios"].ler_vizinhas({janela: vizinha(contas=contas)}, lidas, fora, isoladas=False)
+    assert (fora[janela] if janela in fora else (lidas[janela]["parte"], lidas[janela]["data"])) == saida
+
+
+def test_vizinha_de_longe_fica_como_publicada(geradores):
+    janela = ("2", "2020-01-01", "2020-03-31")
+    lidas, fora = {("1", "2022-01-01", "2022-06-30"): corrigida()}, {janela: "x"}
+    geradores["minoritarios"].ler_vizinhas({janela: vizinha()}, lidas, fora, isoladas=False)
+    assert fora == {janela: "x"}
+
+
+def test_depreciacao_dentro_de_um_custo_maior(geradores, catalogo):
+    corrigir = geradores["depreciacao"].corrigir_pelo_ano
+    m = 1_000_000
+    semestre, nove = ("1", "True", "2012-01-01", "2012-06-30"), ("2", "True", "2012-01-01", "2012-09-30")
+    linhas = {semestre: {"company_id": "A", "filing_date": "2012-08-01"}, nove: {"company_id": "A", "filing_date": "2012-11-01"}}
+    doses = {semestre: (Decimal(13 * m), {"7.02.01": Decimal(132 * m)}), nove: (Decimal(20 * m), {"7.02.01": Decimal(139 * m)})}
+    assert corrigir(semestre, doses, linhas)[::3] == ("correct", "2012-11-01") and corrigir(nove, doses, linhas)[1] == -20 * m
+    assert corrigir(semestre, doses | {nove: (Decimal(20 * m), {"7.02.01": Decimal(150 * m)})}, linhas) is None  # o resto do custo também mudou
+    assert corrigir(semestre, doses | {nove: (Decimal(13 * m), {"7.02.01": Decimal(132 * m)})}, linhas) is None  # a depreciação não cresceu: não prova nada
+    # São Carlos: 2012 com prova, e o semestre de 2015 sem par.
+    assert certo(catalogo, "DVA_DEPRECIATION_OMITTED_22097_", "2012-09-30")["7.04.01"] is not None
+    assert certo(catalogo, "DVA_DEPRECIATION_OMITTED_49523_", "2015-06-30") == {"7.04.01": None}
