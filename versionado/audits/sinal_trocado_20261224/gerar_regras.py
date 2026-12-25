@@ -24,6 +24,7 @@ VERSAO = "sinal_trocado_20261224"
 SELETORES = ("company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency", "scale", "equity_column",
              "exercise_order", "canonical_id")
 TOTAIS = {"3.03": 2, "3.05": 4, "3.07": 6, "3.09": 8, "3.11": 10}  # o total soma as contas de primeiro nível até esse número
+QUADROS = {"4.01": "resultado abrangente", "5.05.01": "mutações do patrimônio", "7.08.04": "DVA"}  # onde o lucro consolidado se repete
 RAD = "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={}"
 FOLGA = 5000  # reais: a DRE soma linhas arredondadas em milhares, e o fluxo de caixa arredonda uma vez só
 
@@ -37,11 +38,11 @@ def janela(linhas, documento, escopo, inicio, fim):
     return [r for r in linhas if (r["document_id"], r["consolidated"], r["start_date"], r["end_date"]) == (documento, escopo, inicio, fim)]
 
 
-def corrigida(dre, conta):
-    """{conta: valor certo}, só das contas que mudam."""
+def corrigida(dre, conta, espelhado=False):
+    """{conta: valor certo}, só das contas que mudam. ``espelhado``: a conta pode estar negativa, e a certa ser positiva."""
     valor = {r["account_code"]: Decimal(r["analytic_value"]) for r in dre}
     x, nivel = valor[conta], int(conta.split(".")[1])
-    if x <= 0:
+    if x <= 0 and not espelhado:
         raise SystemExit(f"{conta}: a conta não está positiva")
     novo = {c: -v for c, v in valor.items() if c == conta or c.startswith(conta + ".")}
     pai = conta.rpartition(".")[0]
@@ -66,12 +67,50 @@ def provar(caso, linhas, tudo):
     return texto, fluxo[0]["filing_date"]
 
 
+def provar_pelas_partes(caso, linhas, tudo):
+    """A segunda prova (cartão de 24/12/2026 23:02 UTC, "Aceitar a soma das partes"): a parte dos controladores mais a dos não controladores, no mesmo documento, dá o
+    lucro corrigido. A soma pode bater por coincidência, então outro número da companhia tem de confirmar: no trimestre, a conta no acumulado do ano menos o do documento
+    ``confirma``; na demonstração anual, o lucro na DVA, no resultado abrangente e nas mutações do patrimônio do mesmo documento. E o fluxo de caixa da mesma janela, se
+    houver, não pode desmentir. A data é a do documento mais novo entre os que a prova usa."""
+    documento, escopo, inicio, fim, conta = (caso[k] for k in ("documento", "consolidado", "inicio", "fim", "conta"))
+    aqui = janela(linhas, documento, escopo, inicio, fim)
+    partes = [r for r in aqui if r["statement_type"] == "DRE" and r["account_code"] in ("3.11.01", "3.11.02")]
+    soma = sum(Decimal(r["analytic_value"]) for r in partes)
+    if not partes or abs(soma - tudo["3.11"]) > FOLGA:
+        raise SystemExit(f"{documento}: as partes do lucro somam {soma}, e a correção dá {tudo['3.11']}")
+
+    def linha(doc, de, ate):
+        achado = [r for r in janela(linhas, doc, escopo, de, ate) if r["statement_type"] == "DRE" and r["account_code"] == conta]
+        if len(achado) != 1:
+            raise SystemExit(f"{doc}: falta a conta {conta} de {de} a {ate}")
+        return achado[0]
+
+    janeiro, entregue = f"{inicio[:4]}-01-01", partes[0]["filing_date"]
+    if inicio == janeiro:
+        quadros = {r["account_code"]: Decimal(r["analytic_value"]) for r in aqui if r["account_code"] in QUADROS}
+        if set(quadros) != set(QUADROS) or any(abs(v - tudo["3.11"]) > FOLGA for v in quadros.values()):
+            raise SystemExit(f"{documento}: os outros quadros trazem {quadros}, e a correção dá {tudo['3.11']}")
+        confirma = "o mesmo lucro está em " + ", ".join(f"{QUADROS[c]} ({c})" for c in sorted(quadros))
+    else:
+        antes = linha(caso["confirma"], janeiro, str(date.fromisoformat(inicio) - timedelta(days=1)))
+        outro, entregue = Decimal(linha(documento, janeiro, fim)["analytic_value"]) - Decimal(antes["analytic_value"]), max(entregue, antes["filing_date"])
+        if abs(outro - tudo[conta]) > FOLGA:
+            raise SystemExit(f"{documento}: o acumulado do ano menos o do documento {caso['confirma']} dá {outro}, e a correção dá {tudo[conta]}")
+        confirma = f"o acumulado do ano menos o do documento {caso['confirma']} dá R$ {outro / 1000:.0f} mil na conta"
+    fluxo = [Decimal(r["analytic_value"]) for r in aqui if r["statement_type"].startswith("DFC")]
+    if fluxo and not any(abs(f - tudo[c]) <= FOLGA for f in fluxo for c in ("3.07", "3.09", "3.11")):
+        raise SystemExit(f"{documento}: o fluxo de caixa desmente a correção: {fluxo}")
+    texto = f"a parte dos controladores mais a dos não controladores, no mesmo documento: R$ {soma / 1000:.0f} mil, contra R$ {tudo['3.11'] / 1000:.0f} mil depois da correção; {confirma}"
+    return texto, entregue
+
+
 def regras():
     linhas, saida = ler("linhas.csv"), []
     for caso in ler("casos.csv"):
         dre = [r for r in janela(linhas, caso["documento"], caso["consolidado"], caso["inicio"], caso["fim"]) if r["statement_type"] == "DRE"]
-        muda, tudo = corrigida(dre, caso["conta"])
-        prova, entregue = provar(caso, linhas, tudo)
+        partes = caso["prova_contas"] == "partes"
+        muda, tudo = corrigida(dre, caso["conta"], partes)
+        prova, entregue = (provar_pelas_partes if partes else provar)(caso, linhas, tudo)
         for r in sorted(dre, key=lambda r: r["account_code"]):
             if r["account_code"] not in muda:
                 continue
@@ -80,7 +119,7 @@ def regras():
             saida.append({"rule_id": nome, "match": match, "action": "correct", "corrected_value": f"{muda[r['account_code']]:.0f}", "review_status": "approved",
                           "reason": "expense_line_filed_with_flipped_sign", "category": "documentary_sign_review", "expected_normalized_value": f"{Decimal(r['analytic_value']):.0f}",
                           "source_url": RAD.format(r["document_id"]), "source_sha256": r["source_sha256"],
-                          "source_location": f"DRE, {caso['inicio']} a {caso['fim']}: a conta {caso['conta']} está positiva e soma onde devia descontar. Prova: {prova}. Regra {VERSAO}",
+                          "source_location": f"DRE, {caso['inicio']} a {caso['fim']}: a conta {caso['conta']} {'está com o sinal trocado' if partes else 'está positiva e soma onde devia descontar'}. Prova: {prova}. Regra {VERSAO}",
                           "evidence_available_date": max(r["filing_date"], entregue), "review_date": "2026-12-24"})
     return saida
 

@@ -285,7 +285,9 @@ def regras():
                                   "source_location": f"{quadro}, {caso['inicio']} a {caso['fim']}: {texto}. Regra {VERSAO}", "evidence_available_date": data, "review_date": "2026-12-24"})
     if len({r["match"]["canonical_id"] for r in saida}) != len(saida):
         raise SystemExit("duas regras na mesma linha")
-    return saida
+    # Onde lucro_dos_controladores_20261224 já esvazia a divisão entre os sócios, a mesma ação aqui seria uma segunda regra na linha.
+    vazias = {r["match"]["canonical_id"] for r in json.loads(REGRAS.read_text(encoding="utf8"))["rules"] if r["rule_id"].startswith("OWNERS_ZERO_CONTRADICTED_")}
+    return [r for r in saida if r["action"] != "restrict" or r["match"]["canonical_id"] not in vazias]
 
 
 def main(gravar):
