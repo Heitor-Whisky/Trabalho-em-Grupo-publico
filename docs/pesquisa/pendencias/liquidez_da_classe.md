@@ -4,7 +4,7 @@ Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). A classe sem n
 
 ## 0p. Estresse da base de 08/12/2026: o que a rodada inteira nova corrige
 
-**Situação: programado, falta rodar.** A regra está em `marketdata/live/liquidez_classe.py`, com as constantes em `liquidez_classe.json`, as linhas liberadas em `liquidez_conferida.json` (180) e as units em `composicao_units.json` (14, nenhuma pendente). O [LEIA_ME](../../../versionado/live/capitalizacao/LEIA_ME.md) da pasta explica cada passo. Ela só age na base inteira, então vale a partir da Base 4.0.
+**Situação: programado, falta rodar.** A regra está em `marketdata/live/liquidez_classe.py`, com as constantes em `liquidez_classe.json`, as linhas liberadas em `liquidez_conferida.json` (189) e as units em `composicao_units.json` (14, nenhuma pendente). O [LEIA_ME](../../../versionado/live/capitalizacao/LEIA_ME.md) da pasta explica cada passo. Ela só age na base inteira, então vale a partir da Base 4.0.
 
 O mecanismo: uma companhia pode ter ON, PN e unit, e uma delas quase não negociar. O último preço dessa classe pode ser velho e não dizer quanto ela vale hoje. Por isso a classe parada passa a valer pelo preço da classe que o mercado de fato negocia.
 
@@ -39,6 +39,12 @@ Abertos:
 - **Linhas de dezembro da triagem da P11.** Das 104 que se afastam mais de 2 vezes da mensal, 38 não têm prova de que lado está errado. A formação lê só as mensais, então as de dezembro não mudam a base. As mensais erradas estão em [capitalizacao_no_pacote.md](capitalizacao_no_pacote.md).
 - **Salvaguarda de sucessão na regra da companhia dona da série:** não programada, porque nenhum caso a pede hoje.
 - **Aviso de evento sem quantidade refeita, proposto na [parte P8](../../../versionado/audits/conferencia_20261209/pc/parte_p8/LEIA_ME.md):** quantidade igual, evento com fator de 2 ou mais depois do documento e salto de preço compatível. Nos dados de então achava só a 021440 em 2023-02. Os saltos da base nova são conferidos na auditoria da Base 4.0.
+
+### Classe somada pela estrutura: a Schulz (24/12/2026)
+
+A PN da Schulz (014664) é a "Preferencial Classe U", que a FF3 deixa fora do conjunto; a regra de estrutura `classe_a_somar` a soma à linha. Para a regra da liquidez a linha tinha uma classe só, e a ON, que quase não negocia, valia pelo último negócio isolado: em 06/2021, a R$ 112,01 contra R$ 10,18 da PN, e a companhia saía a R$ 9,6 bi contra R$ 1,9 bi no mês anterior. O pesquisador decidiu em cartão ("Aplicar, pelo preço da líquida"): a classe com negócio em menos de 9 dos 11 meses vale pelo preço da mais líquida também quando esta entra por regra de estrutura. A linha fica com uma decisão só, `estrutural:classe_a_somar+liquidez_classe`.
+
+No ensaio com a FF3 2.25 definitiva mudam 12 meses e nenhuma outra companhia: 2015-11, 2015-12 e 2016-04 direto (queda de 45% a 47%), e 2016-01 a 03, 2021-06 a 08 e 2022-09 a 11 depois de sair da trava pelos critérios a a h da conferência N ([prova](../../../versionado/audits/auditoria_programa_20261224/schulz/LEIA_ME.md)). 2026-10 fica na trava, porque os dados abertos da CVM não trazem o direito das ações depois de 2023; 2026-11 fica igual. Os dois são posteriores ao mês de cobertura da Base 4.0.
 
 ### Trava da liquidez, provas da fase E7 (13/12/2026)
 

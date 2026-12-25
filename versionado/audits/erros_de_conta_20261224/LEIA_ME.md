@@ -31,7 +31,8 @@ Corrigir só o lucro abriria uma divergência com o lucro antes dos impostos, e 
 | `parcela_na_descontinuada` | A diferença é uma parcela que entrou na 3.10 sem ser operação descontinuada: a parte dos não controladores ou a reversão dos juros sobre o capital próprio | Corrige a 3.10 e o lucro | 12 |
 | `soma_da_propria_demonstracao` | As operações continuadas (3.09) mais as descontinuadas (3.10) já dão o lucro provado | Corrige só o lucro | 1 |
 | `antes_dos_impostos` | O fluxo de caixa do documento traz o lucro antes dos impostos certo | Corrige 3.07, 3.09 e 3.11 | 12 |
-| `conta_sem_prova` | O documento prova o lucro, mas não diz qual conta acima dele está errada | Corrige o lucro. 3.07, 3.08, 3.09 e 3.10 ficam vazias, com causa. A 3.07 fica quando o fluxo de caixa a confirma | 63 |
+| `conta_sem_prova` | O documento prova o lucro, mas não diz qual conta acima dele está errada | Corrige o lucro. 3.07, 3.08, 3.09 e 3.10 ficam vazias, com causa. A 3.07 fica quando o fluxo de caixa a confirma | 61 |
+| `lucro_de_outro_periodo` | Os outros quadros repetem um valor, mas ele é o lucro de outra janela da companhia (`repeticoes.csv`) | Nenhum dos dois números vale: do EBIT ao lucro, tudo fica vazio, com causa | 2 |
 
 Quatro regras completam:
 
@@ -96,6 +97,7 @@ Outros limites:
 
 - `casos_lucro.csv`, `casos_receita.csv`, `casos_caixa.csv`: uma linha por janela, com o valor publicado, o provado e a forma da correção.
 - `lidos_e_mantidos.csv`: as janelas da segunda leitura que ficam como publicadas, com o motivo.
+- `repeticoes.csv`: os lucros provados que repetem o de outra janela da companhia, com a leitura de cada um. O gerador para numa repetição que não foi lida.
 - `linhas.csv`: as linhas das tabelas que o motor lê, copiadas da v17 (as duas versões, quando ela lê as duas) e, em 162281, 162661, 162698 e 162730, da safra de 07/12/2026.
 - `vizinhos.csv`: a demonstração do resultado de outro documento da companhia para a mesma janela, dos dados abertos da CVM.
 - `gerar_regras.py`: confere cada prova e escreve as regras `STATEMENT_PROOF_` em `versionado/live/regras_curadas.json`.
