@@ -135,7 +135,7 @@ Os CSV curados do checkout que a configuração cita (`CURADOS`, em `marketdata/
 Depois de cada `cadeia` da 2.25, rode o controle dos eventos de ações que ficaram fora do razão. Ele compara a camada com a capitalização e a lista [eventos_fora_do_razao_lidos_2_25.csv](../../versionado/insumos/ff3/eventos_fora_do_razao_lidos_2_25.csv), e a saída 1 impede a rodada de valer: cada evento que sobra é lido e entra em `eventos_data_ex` ou na lista. Ele também imprime quantos eventos não têm data de aprovação e por isso não são julgados.
 
 ```powershell
-& C:/Users/hcarr/anaconda3/envs/P314/python.exe -m marketdata.ff3.eventos_fora_do_razao C:/motor_execucoes/ff3_pacote_v2_25_final4/camada_dados/dados C:/motor_execucoes/ff3_pacote_v2_25_final4/dados versionado/insumos/ff3/eventos_fora_do_razao_lidos_2_25.csv C:/motor_execucoes/ff3_pacote_v2_25_final4/conferencia/eventos_sem_leitura.csv
+& C:/Users/hcarr/anaconda3/envs/P314/python.exe -m marketdata.ff3.eventos_fora_do_razao C:/motor_execucoes/ff3_pacote_v2_25_pr248/camada_dados/dados C:/motor_execucoes/ff3_pacote_v2_25_pr248/dados versionado/insumos/ff3/eventos_fora_do_razao_lidos_2_25.csv C:/motor_execucoes/ff3_pacote_v2_25_pr248/conferencia/eventos_sem_leitura.csv
 ```
 
 Na 2.24, o `run_all.py` inteiro (125 passos) levou cerca de 30 minutos no PC, e a cadeia é uma parte dele. Siga as [regras de memória](ORGANIZACAO.md): uma rodada por vez, nunca durante outra rodada, e a saída em `C:/motor_execucoes`.
