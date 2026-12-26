@@ -106,6 +106,24 @@ def _presentation_breaks(guard):
     return _BREAKS[key][1], _BREAKS[key][2]
 
 
+def _withdrawn_by_person(target, company, end, quarter, guard):
+    """The value withdrawn from one TTM cell, or None. An ``empty`` exception with ``withdraw`` (26/12/2026) holds also over the value the engine
+    already had: a person read that no document gives the four quarters in one presentation, and the engine's own sum mixes them (026077 in
+    2025-06). Without ``withdraw`` (the other view of an exception for one view only) a value the engine has stands."""
+    breaks, overrides = _presentation_breaks(guard)
+    if target.get('value') is None or quarter not in set(guard.get('quarters') or {b[0] for b in breaks}):
+        return None
+    override = overrides.get((company, bool(target.get('consolidated')), end)) or {}
+    if override.get('action') != 'empty' or not override.get('withdraw'):
+        return None
+    withdrawn = target['value']
+    calculation = json.loads(target.get('calculation_json') or '{}')
+    calculation['withdrawn_by_person'] = {'value_decimal': str(target.get('value_decimal') or withdrawn), 'formula': target.get('formula'), 'proof': override['proof']}
+    target.update(value=None, value_decimal=None, status='unavailable', reasons=[PRESENTATION_BREAK, OVERRIDE_EMPTY],
+                  calculation_json=json.dumps(calculation, ensure_ascii=False))
+    return withdrawn
+
+
 NEGATIVE_ACCUMULATED = 'accepted_quarters_presentation_break_negative_accumulated_route'
 OVERRIDE_EMPTY = 'accepted_quarters_presentation_break_route_contradicted_by_documents'
 OVERRIDE_SUM = 'accepted_quarters_presentation_break_sum_proven_by_documents'
@@ -629,6 +647,11 @@ def accept_key(company, end, group, part, settings):
         if withdrawn is not None:  # the dependents are recomputed even where the sum does not take the cell
             changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
                 'previous_value': withdrawn, 'value': None, 'contract_version': settings['version']})
+        if settings.get('presentation_break_guard'):
+            decided_empty = _withdrawn_by_person(target, company, end, rule['quarter'], settings['presentation_break_guard'])
+            if decided_empty is not None:
+                changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
+                    'previous_value': decided_empty, 'value': None, 'contract_version': settings['version']})
         parts = [part(d, rule['quarter']) for d in dates]
         missing = [p for p in parts if p is None or p.get('value') is None or p.get('reasons')]
         if missing:

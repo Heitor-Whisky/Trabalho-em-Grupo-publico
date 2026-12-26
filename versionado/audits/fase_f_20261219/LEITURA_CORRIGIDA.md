@@ -11,4 +11,4 @@
 
 ## O portão da montagem
 
-O `pit_no_rewrite` aceitou 52.424 células e recusou 60, de 6 companhias. São 24 raízes e 36 que as leem pela fórmula. Leitura em `versionado/live/reescritas_lidas.json`, cada par de valores com a sua conta: 026077, 010880 e 009989 passam da soma dos trimestres para o acumulado; 009989 no 2T18, 005770, 021946 e 016861 vêm de correção de documento. Nenhuma das 60 indica regra errada.
+O `pit_no_rewrite` aceitou 52.424 células e recusou 60, de 6 companhias. São 24 raízes e 36 que as leem pela fórmula. Leitura em `versionado/live/reescritas_lidas.json`, cada par de valores com a sua conta: 026077, 010880 e 009989 passam da soma dos trimestres para o acumulado; 009989 no 2T18, 005770, 021946 e 016861 vêm de correção de documento. Em 5 das 6 companhias nenhuma indica regra errada. Na 026077 a revisão achou erro: a receita de 03/2026 junta trimestres de apresentações diferentes, e nem 25.554 nem 20.383 mil estão certos. A célula passa a ficar vazia, com mais seis datas da mesma companhia (`versionado/audits/receita_026077_20261226/prova.md`), o que pede outra rodada inteira.

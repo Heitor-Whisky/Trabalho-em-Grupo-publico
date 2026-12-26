@@ -217,6 +217,19 @@ def test_a_ttm_a_person_decided_from_the_documents_follows_that_decision(action,
     assert cause in (r.get('calculation_warnings') or []) + (r['reasons'] or [])
 
 
+@pytest.mark.parametrize('withdraw, value',[(True,None),(False,60)])
+def test_an_empty_decision_that_withdraws_holds_also_over_the_value_the_engine_has(withdraw, value):
+    # 026077 in 2025-06 (26/12/2026): the engine's own sum of four quarters mixes two presentations, and the exception only read empty cells
+    rows,c=_break_fixture();rows[-3].update(value=60.,value_decimal='60',reasons=[],status='available',formula='engine')
+    entry={'company_id':'C','consolidated':True,'reference_date':'2023-09-30','action':'empty','proof':'p'}|({'withdraw':True} if withdraw else {})
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[entry]
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value']==value
+    if withdraw:
+        assert 'accepted_quarters_presentation_break_route_contradicted_by_documents' in r['reasons']
+        assert '"withdrawn_by_person"' in r['calculation_json']
+
+
 def test_an_override_without_its_proof_is_refused():
     rows,c=_break_fixture()
     c['accepted_quarters']['presentation_break_guard']['overrides']=[{'company_id':'C','consolidated':True,'reference_date':'2023-09-30','action':'keep_sum'}]
