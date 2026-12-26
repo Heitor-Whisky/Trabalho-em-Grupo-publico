@@ -91,3 +91,12 @@ Abertos:
 - **22 posições negativas de FRE:** seguem para leitura.
 - **027910, PN de 2025-06 e 2025-09:** campos trocados no documento. Fica como limitação; as linhas de 2025-10 a 2026-02 que os usam estão sem valor.
 - **Quadro com zero em tesouraria e conta diferente de zero no balanço:** 311 documentos de 87 companhias, tratados em [ff3_2_25_alertas.md](ff3_2_25_alertas.md).
+
+## Leitura da tabela da Base 4.0 (F2, 26/12/2026)
+
+Tabela de 64.715 linhas (sha256 5c526124…), comparada com a `ff3_capitalizacao_unica_20261203`. Nada parou na lista do erro provado, a cobertura de 09/2026 é de 282 companhias, as mesmas de agosto, e as 12 linhas da Schulz saíram como na prova.
+
+- **Mudanças nas formações da `rodada5_base`.** 763 linhas de 210 companhias mudam mais de 20%, 471 ganham valor e 49 perdem (45 pela regra da liquidez). Li pelos dados, sem abrir documento, as 195 sem correção do pacote que mais que dobram ou caem mais da metade: em todas em que há preço da ON nas duas tabelas (174) o preço é o mesmo, e o que muda é a quantidade. Em 169 ela vem de documento entregue depois do que a tabela antiga usava, e nenhuma usa documento posterior ao mês. Nas 23 com documento anterior ao da tabela antiga, 19 ficam a menos de 2% da série independente (`mktcap_serie_v2`); as outras são 011975 12/2020, 022055 09/2024, 025160 12/2025 e 025526 03/2021, a ler.
+- **Aumento de capital contado antes de o preço cair.** Em 016101 06/2026, 020060 09/2014, 020478 10/2022 e 11/2023 e 025160 01/2026, a quantidade sobe de 5 a 500 vezes num mês e a cotação só cai no seguinte. A conta segue a regra (ações do documento vigente vezes o preço do fim do mês), mas o valor do mês fica de 3 a 5 vezes o do seguinte. Duas são meses de formação: 016101 06/2026 e 020060 09/2014. Ler a data de crédito das ações novas antes da auditoria da base.
+- **Os outros três meses que destoam** já vinham assim: em 004782 08/2019 e 021725 05/2014 o preço oscila com a quantidade parada, e em 024112 12/2025 o preço da PN cai antes de a emissão de 01/2026 entrar.
+- **Schulz, 10 e 11/2026:** R$ 5,42 e 5,44 bilhões, por um negócio de 100 ações ordinárias a R$ 30. Ficam na trava, como previsto, e são posteriores à cobertura da base.
