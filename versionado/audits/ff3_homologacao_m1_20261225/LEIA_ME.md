@@ -104,3 +104,5 @@ L_007811_20840_ON e L_007811_22691_ON trocam 101.800.000 e 136.800.000 por 135.0
 ## Ao conferir a rodada
 
 Contra a rodada final (5cef5375), só as linhas de `valores_esperados.csv` fora da 007811 podem mudar por este lote: 24 corrigidas e 2 da 003050 (12/2023 e 01/2024) em que só some o arredondamento.
+
+**Prova feita (26/12/2026, UTC).** Rodada no computador do e02 em diante, no commit ca9f1418, comparada coluna a coluna com a rodada final: das 64.715 linhas, mudam de quantidade ou de valor exatamente as 26 da lista (29 registros), todas com o valor esperado. Outras 24 linhas mudam só colunas de conferência (conciliação com o documento vizinho e aviso de quantidade desmentida), nas mesmas companhias e em meses vizinhos. As linhas da 007811 não mudam.
