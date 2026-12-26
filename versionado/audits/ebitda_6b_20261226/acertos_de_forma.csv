@@ -1,0 +1,17 @@
+lote,company_id,exercicio,arquivo,acerto
+1,BR_CVM_003069,2024,A1,chamada de nota grafada como na leitura B; com o 1 colado o programa nao reconhece mais valia (Q2)
+14,BR_CVM_018660,2012,comparacao,codigo prova acrescentado: as provas diferem e o cvm ja sai pela divergencia
+15,BR_CVM_018660,2013,B1,periodo trazia o ano; o comparador confirmou a mesma coluna de doze meses
+15,BR_CVM_018660,2014,B1,periodo trazia o ano; o comparador confirmou a mesma coluna de doze meses
+15,BR_CVM_018660,2015,B1,periodo trazia o ano; o comparador confirmou a mesma coluna de doze meses
+15,BR_CVM_018660,2019,B1,periodo trazia o ano; o comparador confirmou a mesma coluna de doze meses
+15,BR_CVM_018660,2020,B1,periodo trazia o ano; o comparador confirmou a mesma coluna de doze meses
+15,BR_CVM_018660,2021,B1,periodo trazia o ano; o comparador confirmou a mesma coluna de doze meses
+15,BR_CVM_018660,2022,B1,periodo trazia o ano; o comparador confirmou a mesma coluna de doze meses
+15,BR_CVM_018660,2023,B1,periodo trazia o ano; o comparador confirmou a mesma coluna de doze meses
+7,BR_CVM_009512,2021,A1,K1(c): erro so na prova nas duas leituras; o valor fica como rotulo_sem_qualificador
+7,BR_CVM_009512,2022,A1,K1(c): erro so na prova nas duas leituras; o valor fica como rotulo_sem_qualificador
+7,BR_CVM_009512,2021,B1,K1(c): erro so na prova nas duas leituras; o valor fica como rotulo_sem_qualificador
+7,BR_CVM_009512,2022,B1,K1(c): erro so na prova nas duas leituras; o valor fica como rotulo_sem_qualificador
+,BR_CVM_021130,2018,,"ajustado retirado sem as leituras novas de J16e: e o resultado mais severo que elas poderiam dar, e o ajustado nao entra na base"
+,BR_CVM_025011,2022,,"K1(c): erro so de registro, sem leitura nova"
