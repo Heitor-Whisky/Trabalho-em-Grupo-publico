@@ -698698,7 +698698,7 @@
    "expected_normalized_value": "59530000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=163164",
    "source_sha256": "51af3fffef3e7027409a9278733bf7c53085cc48f07cfed6650ad23bd0147cab",
-   "source_location": "DRE, 2026-04-01 a 2026-06-30: Lido no documento, em R$ mil: o lucro total é de 59.530 e o da individual, que é a parte dos controladores, de 59.535: os minoritários ficam com -5. As partes publicadas, 59.530 e -1, não somam o total. No semestre a mesma divisão, 16.994 e -5, soma os 16.989. Regra janelas_fora_do_catalogo_20261225",
+   "source_location": "DRE, 2026-04-01 a 2026-06-30: Lido no documento, em R$ mil: o lucro da individual, que é a parte dos controladores, é de 59.535, e não os 59.530 publicados, que repetem o total. Regra janelas_fora_do_catalogo_20261225",
    "evidence_available_date": "2026-12-17",
    "review_date": "2026-12-25"
   },
@@ -698719,15 +698719,14 @@
     "exercise_order": "ÚLTIMO",
     "canonical_id": "5b3e876c17622104bc0b2ad71ae2f28fde137780d3d3ffbf1d749f5ce965876f"
    },
-   "action": "correct",
-   "corrected_value": "-5000",
+   "action": "restrict",
    "reason": "documentary_window_read",
    "category": "documentary_statement_review",
    "review_status": "approved",
    "expected_normalized_value": "-1000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=163164",
    "source_sha256": "51af3fffef3e7027409a9278733bf7c53085cc48f07cfed6650ad23bd0147cab",
-   "source_location": "DRE, 2026-04-01 a 2026-06-30: Lido no documento, em R$ mil: o lucro total é de 59.530 e o da individual, que é a parte dos controladores, de 59.535: os minoritários ficam com -5. As partes publicadas, 59.530 e -1, não somam o total. No semestre a mesma divisão, 16.994 e -5, soma os 16.989. Regra janelas_fora_do_catalogo_20261225",
+   "source_location": "DRE, 2026-04-01 a 2026-06-30: Lido no documento, em R$ mil: os -1 publicados não somam o total com os controladores; -1 é também o que dizem o resultado abrangente e o semestre menos o primeiro trimestre. O erro está no total, que carrega os -4 omitidos no primeiro trimestre: a parte fica vazia. Regra janelas_fora_do_catalogo_20261225",
    "evidence_available_date": "2026-12-17",
    "review_date": "2026-12-25"
   },
@@ -698756,7 +698755,7 @@
    "expected_normalized_value": "-37045000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=163164",
    "source_sha256": "51af3fffef3e7027409a9278733bf7c53085cc48f07cfed6650ad23bd0147cab",
-   "source_location": "DRE, 2025-04-01 a 2025-06-30: Lido no documento, em R$ mil: o prejuízo total é de 37.045 e o da individual, que é a parte dos controladores, de 37.035: os minoritários ficam com -10. As partes publicadas, -37.045 e -4, não somam o total. No semestre a mesma divisão, 78.602 e -10, soma os 78.592. Regra janelas_fora_do_catalogo_20261225",
+   "source_location": "DRE, 2025-04-01 a 2025-06-30: Lido no documento, em R$ mil: o prejuízo da individual, que é a parte dos controladores, é de 37.035, e não os 37.045 publicados, que repetem o total. Regra janelas_fora_do_catalogo_20261225",
    "evidence_available_date": "2026-12-17",
    "review_date": "2026-12-25"
   },
@@ -698777,15 +698776,14 @@
     "exercise_order": "PENÚLTIMO",
     "canonical_id": "4e0bb784a3b5b9dbe3649b0b30175f40588dd609e0ab9ae52dfde5d954ff526a"
    },
-   "action": "correct",
-   "corrected_value": "-10000",
+   "action": "restrict",
    "reason": "documentary_window_read",
    "category": "documentary_statement_review",
    "review_status": "approved",
    "expected_normalized_value": "-4000",
    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=163164",
    "source_sha256": "51af3fffef3e7027409a9278733bf7c53085cc48f07cfed6650ad23bd0147cab",
-   "source_location": "DRE, 2025-04-01 a 2025-06-30: Lido no documento, em R$ mil: o prejuízo total é de 37.045 e o da individual, que é a parte dos controladores, de 37.035: os minoritários ficam com -10. As partes publicadas, -37.045 e -4, não somam o total. No semestre a mesma divisão, 78.602 e -10, soma os 78.592. Regra janelas_fora_do_catalogo_20261225",
+   "source_location": "DRE, 2025-04-01 a 2025-06-30: Lido no documento, em R$ mil: os -4 publicados não somam o total com os controladores; -4 é também o que dizem o resultado abrangente e o semestre menos o primeiro trimestre. O erro está no total, que carrega os -6 omitidos no primeiro trimestre: a parte fica vazia. Regra janelas_fora_do_catalogo_20261225",
    "evidence_available_date": "2026-12-17",
    "review_date": "2026-12-25"
   },

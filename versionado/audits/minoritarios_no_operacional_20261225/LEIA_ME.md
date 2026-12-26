@@ -92,7 +92,7 @@ O 162570 chegou com a safra, fora das tabelas liberadas que `buscar.py` lê. As 
 | Nove meses de 2026 | 58.181 | 57.981 | 24.439 | −200 | 24.239 |
 | 3T26 | 18.369 | 18.221 | 3.068 | −148 | 2.920 |
 
-O valor adicionado confirma as duas partes acumuladas; a mutação confirma a de 2025 (−349) e traz −168 em 2026. No trimestre, vale a parte do acumulado menos a do semestre. O 3T25 repete o que o ITR 09/2025 (153135) já tinha.
+O valor adicionado confirma as duas partes acumuladas; a mutação confirma a de 2025 (−349) e traz −168 em 2026. O fluxo de caixa de 2026 também traz −200; o −168 é, com diferença de 1, a conta 3.04.06 inteira com o sinal trocado (200 de minoritários menos 31 de equivalência). No trimestre, vale a parte do acumulado menos a do semestre. O 3T25 repete o que o ITR 09/2025 (153135) já tinha.
 
 ## O que fica de fora
 

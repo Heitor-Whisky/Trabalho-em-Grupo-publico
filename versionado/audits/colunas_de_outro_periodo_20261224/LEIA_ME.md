@@ -9,12 +9,12 @@ Bloqueio B13 da fase F. A DRE do ITR tem quatro colunas: o trimestre e o acumula
 | Leitura | Colunas | O que é |
 | --- | ---: | --- |
 | `errada` | 48 | A coluna traz os números de outro período |
-| `certa` | 33 | A coluna certa, copiada pela errada |
+| `certa` | 32 | A coluna certa, copiada pela errada |
 | `escala` | 13 | Sergen: valores fora da escala |
-| `sem_prova` | 21 | Companhia que começou no meio do ano, ou sem outro documento |
+| `sem_prova` | 28 | Companhia que começou no meio do ano, ou sem outro documento |
 | `coincidencia` | 8 | Cemepe: valores de poucos milhares de reais |
 | `substituida` | 41 | A coluna, ou o par dela, está errada numa versão que nunca foi a mais nova numa data de formação |
-| `data_da_coluna` | 75 | O período escrito na coluna está errado, o número não |
+| `data_da_coluna` | 69 | O período escrito na coluna está errado, o número não |
 | `outra_correcao` | 3 | Ybyrá, corrigida pelo PR 219 |
 
 O segundo trimestre de 2014 da Rede Energia (41346) também está errado; o controle acusa o semestre, que é o par dele. A receita certa fica a menos de 2% da errada, e o controle aceita essa diferença como reapresentação.
@@ -67,11 +67,13 @@ O controle deste bloqueio também rodou sobre as 3.903 versões substituídas, j
 
 ## As 78 colunas sem prova da rodada definitiva (26/12/2026)
 
-O controle acusa o par inteiro quando duas janelas trazem os mesmos números e nenhum outro documento diz qual está certa. Lidas nos documentos, 76 das 78 não têm número errado:
+O controle acusa o par inteiro quando duas janelas trazem os mesmos números e nenhum outro documento diz qual está certa. Lidas nos documentos, 75 das 78 têm o número certo:
 
-- **O período está escrito errado, o número não (65 colunas).** Na maioria, a DFP traz o exercício inteiro com a data de início em 1º de dezembro. A versão entregue em seguida e a DFP do ano seguinte repetem os números com a data certa. O controle também acusa a coluna certa, que é o par.
-- **A companhia começou no meio do ano (9).** O acumulado é o próprio trimestre.
-- **A coluna é a certa, copiada por outra (2).** OceanPact, ano de 2025: os nove meses (1.185.930 mil) cabem no ano (1.604.142). O comparativo de 2024 é que está errado, e já tinha regra. Ybyrá, segundo trimestre de 2025.
+- **O período está escrito errado, o número não (61 colunas).** Na maioria, a DFP traz o exercício inteiro com a data de início em 1º de dezembro. A versão entregue em seguida e a DFP do ano seguinte repetem os números com a data certa. O controle também acusa a coluna certa, que é o par.
+- **A companhia começou no meio do ano (13).** O acumulado é o próprio trimestre. Entre elas estão a 023485 (41264 e 41265), cujo exercício é o trimestre de janeiro a março de 2013, e a 022128 (6167), que começou em 29/04/2010.
+- **A coluna é a certa, copiada por outra (1).** OceanPact, ano de 2025: os nove meses (1.185.930 mil) cabem no ano (1.604.142). O comparativo de 2024 é que está errado, e já tinha regra.
+
+Uma fica como publicada, sem prova: a individual da Ybyrá no segundo trimestre de 2025 (151384). O fluxo de caixa e o valor adicionado do semestre dizem cerca de −48 mil, e só o primeiro trimestre já traz −291.
 
 Duas estão erradas:
 

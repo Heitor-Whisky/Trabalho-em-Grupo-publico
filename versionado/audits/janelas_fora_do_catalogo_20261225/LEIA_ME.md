@@ -45,9 +45,9 @@ Os mesmos erros foram procurados em todos os documentos liberados. Depois da rod
 
 ## As quatro que esperavam a próxima atualização (26/12/2026)
 
-- **011223, ITR 06/2026 (163164).** As partes publicadas dos dois segundos trimestres não somam o total. A individual dá a dos controladores, e os minoritários são o resto: 59.535 e −5 em 2026, −37.035 e −10 em 2025 (R$ mil). No semestre a mesma conta fecha.
+- **011223, ITR 06/2026 (163164).** As partes publicadas dos dois segundos trimestres não somam o total. A individual dá a dos controladores: 59.535 em 2026 e −37.035 em 2025 (R$ mil). O erro está no total: o primeiro trimestre (162370) omitiu os minoritários, −4 e −6, e a diferença caiu no segundo. A parte publicada dos minoritários, −1 e −4, é a mesma do resultado abrangente, mas não fecha com o total, e fica vazia, como no 159483. O total fica como publicado: a diferença é de 0,02%.
 - **027693, ITR 09/2024 (143189), 3T23.** Controladores de 32.579 e minoritários de −74, contra 32.469 e 36 publicados. Também pela individual, que nos nove meses é igual à parte dos controladores.
-- **004448, 3T25 (162721 e 153398): fica o total publicado.** O valor adicionado dos nove meses menos o do semestre dá −1.122.084 mil, a 0,4% dos −1.117.803 publicados. A divisão entre os sócios (−1.112.401 para os controladores) não bate com a individual (−1.094.679) nem com o valor adicionado dela (−1.095.127), e nada prova a certa. A base já deixa vazia a parte dos controladores nessa data.
+- **004448, 3T25 (162721 e 153398): fica o total publicado.** O resultado abrangente do trimestre traz −1.122.083 mil, e o valor adicionado dos nove meses menos o do semestre, −1.122.084. O publicado é −1.117.803 e fica porque a diferença, de 0,4%, está abaixo do corte de 1%. A divisão entre os sócios (−1.112.401 para os controladores) não bate com a individual (−1.094.679) nem com o valor adicionado dela (−1.095.127), e nada prova a certa. A base já deixa vazia a parte dos controladores nessa data.
 - **025895, 3T25 (152708 e 162357): fica o publicado.** O trimestre (−2.535) e a diferença dos acumulados (−2.490) discordam em 45 mil. O comparativo do ano seguinte e o resultado abrangente repetem o publicado.
 - A Hotéis Othon (162570) foi para [minoritários no operacional](../minoritarios_no_operacional_20261225/LEIA_ME.md), com a janela inteira.
 
