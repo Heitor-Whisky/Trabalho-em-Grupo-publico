@@ -25,7 +25,7 @@ Decisão do pesquisador (cartão de 25/12/2026, 17:05 UTC): **"Tirar, com prova"
 
 ## O que entra
 
-São 2.438 regras `NCI_IN_OPERATING_RESULT_`, em 437 janelas de 155 documentos de nove companhias: Hotéis Othon (006700), Inepar (007595), Lix da Cunha (004774), BHG (020907), Nadir Figueiredo (009040), Tecnisa (020435), PDG (020478), Minerva (020931) e Direcional (021350). Em 430 janelas o lucro total é corrigido, e em sete fica vazio.
+São 3.034 regras `NCI_IN_OPERATING_RESULT_`, em 542 janelas de 197 documentos de dez companhias: Hotéis Othon (006700), Inepar (007595), Lix da Cunha (004774), BHG (020907), Nadir Figueiredo (009040), Tecnisa (020435), PDG (020478), Minerva (020931), Direcional (021350) e Lojas Americanas (008087). Em 528 janelas o lucro total é corrigido, e em 14 fica vazio.
 
 Exemplos, em R$ mil:
 
@@ -38,7 +38,7 @@ Nas janelas que têm a conta com o nome, a soma do quadro foi refeita com ela de
 
 ### As janelas vizinhas
 
-Vinte janelas entram pela regra 7, todas com prova, e mais duas da Lix (nove meses e terceiro trimestre de 2014, 42685) passam do corte porque o documento delas entrou. Nenhuma precisou ficar vazia. Em R$ mil:
+Vinte janelas dos dados abertos entram pela regra 7, todas com prova, e mais duas da Lix (nove meses e terceiro trimestre de 2014, 42685) passam do corte porque o documento delas entrou. Nenhuma precisou ficar vazia. Em R$ mil:
 
 | Companhia e janela | Documentos | Publicado | Parte dos minoritários | Certo | Prova |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -64,6 +64,17 @@ Vinte janelas entram pela regra 7, todas com prova, e mais duas da Lix (nove mes
 
 Ficam vazios: Hotéis Othon em 2022 (124797 e 135324) e no segundo trimestre e semestre de 2024 (142838 e 151448), em que cada quadro traz um valor para os minoritários; e a PDG em 2009 (6307), em que o valor adicionado e a mutação trazem outro lucro.
 
+## As versões substituídas
+
+Os dados abertos guardam só a última versão de cada documento. Quando a companhia reapresenta, a base usa a versão antiga até a data da nova, na visão da época. Se só a nova fosse corrigida, o ano antigo publicado se somaria ao acumulado corrigido. O site da CVM (RAD) ainda serve as versões antigas: 55 pacotes foram baixados pelo computador em 25/12/2026, com sha256 conferido, e `buscar.py` os lê com o mesmo critério.
+
+- **42 pedem correção**, em 105 janelas de oito companhias: Lix (9 documentos), Minerva (9), Inepar (9), Othon (6), PDG (3), Lojas Americanas (2), Nadir (2) e BHG (2). São 596 regras. Cada uma vale desde a entrega da própria versão, porque a prova está nela; na DFP 2010 v1 da Inepar (6161) e nos comparativos de 2018 do ITR 09/2019 (90014), a prova vem de outro documento, e vale a data em que ela se completa.
+- **O resultado é o mesmo da versão que ficou.** Nas janelas em que a versão nova não mudou o número publicado, o lucro certo é igual, com diferença de até R$ 2 mil. Na Lojas Americanas, a versão 3 da DFP 2010 (9803) publica os mesmos 324.201 e 203.003 a que a regra leva as versões 1 e 2.
+- **Sete janelas ficam vazias.** Othon, segundo trimestre e semestre de 2024 (141023 e 151350), e PDG, 2009 (5435), pelo mesmo motivo da versão que ficou. Lix, segundo trimestre e semestre de 2017 (68267), porque a conta e a mutação da versão 1 discordam; a versão 2 (68341), entregue quatro dias depois, prova os números.
+- **Já estavam certas:** BHG, DFP 2012 (24544 e 25972), Tecnisa, DFP 2013 (34899), e Minerva, DFP 2011 v2 (14698).
+- **Já corrigida:** Direcional, DFP 2010 v1 (5402), pela leitura dos [minoritários na descontinuada](../minoritarios_na_descontinuada_20261224/LEIA_ME.md).
+- **Sem efeito na base:** BHG, 1T11 v1 (7717), trocada no dia seguinte, e Lojas Americanas, 1T11 v2 (8201), trocada em 21/06/2011. Nenhum fim de trimestre cai entre a entrega e a troca. Na segunda, a parte está na conta 3.10.02.01.
+
 ## Leituras anteriores que mudam
 
 - As 90 regras `TOTAL_IS_OWNERS_SHARE_` da [BHG](../total_da_individual_20261225/LEIA_ME.md) deixavam o total vazio por falta desta prova. Saem do catálogo, e o total passa a ter valor. Os controladores não mudam.
@@ -76,8 +87,8 @@ Ficam vazios: Hotéis Othon em 2022 (124797 e 135324) e no segundo trimestre e s
 
 - **Abaixo de 1%:** 13 janelas com a conta, e mais duas em que ela é de até R$ 2 mil. São da RNI (020451) e da Eternit (005762).
 - **Publicado mantido, depois de ler.** Sultepa (013030), Nadir nos nove meses de 2013, Brasil Pharma (022500), Dotz (025836), Dexxos (016632), CEB (014451), CBD (014826), Odontoprev (020125), CPFL Transmissão (003204), JHSF (020605), Baumer (001562), Mundial (005312), Sinqia (022799) e Prumo (021482). O total publicado é a soma dos sócios, e a mutação é que está com as colunas trocadas ou em branco.
-- **Lupatech (020060), 2017 a 2019:** os quadros não dizem qual dos números está certo. Em aberto.
-- **Versões substituídas.** Os dados abertos guardam só a última versão, e as tabelas liberadas das antigas não trazem as contas 3.04.xx. Há cerca de dez da Lix, 16 da Inepar, oito da Othon e quatro da Nadir, além de versões das outras cinco. O site da CVM recusou o pedido feito da nuvem em 25/12/2026. Ler os pacotes pelo computador antes de aplicar a regra a elas. Até lá, a visão da época fica com o publicado enquanto a versão antiga valia.
+- **Lupatech (020060), 2017 a 2019:** os quadros não dizem qual dos números está certo, e as notas das três DFP (72566, 81939 e 91689), lidas no pacote do RAD, não repetem a divisão do lucro. Fica o publicado.
+- **Versões substituídas que não pedem correção:** ver a seção acima.
 
 ## Como refazer
 
@@ -85,4 +96,4 @@ Ficam vazios: Hotéis Othon em 2022 (124797 e 135324) e no segundo trimestre e s
 python versionado/audits/minoritarios_no_operacional_20261225/gerar_regras.py
 ```
 
-Sem argumento, confere que `regras_curadas.json` tem as regras que o script gera. Com `--gravar`, escreve. As quatro leituras de 25/12/2026 se gravam nesta ordem: esta, [total contra os sócios](../total_contra_socios_20261225/LEIA_ME.md), [depreciação](../depreciacao_sinal_e_omitida_20261225/LEIA_ME.md) e [individual](../lucro_da_individual_20261225/LEIA_ME.md). `buscar.py` tira `linhas.csv` dos dados abertos.
+Sem argumento, confere que `regras_curadas.json` tem as regras que o script gera. Com `--gravar`, escreve. As quatro leituras de 25/12/2026 se gravam nesta ordem: esta, [total contra os sócios](../total_contra_socios_20261225/LEIA_ME.md), [depreciação](../depreciacao_sinal_e_omitida_20261225/LEIA_ME.md) e [individual](../lucro_da_individual_20261225/LEIA_ME.md). `buscar.py` tira `linhas.csv` dos dados abertos e dos pacotes do RAD.

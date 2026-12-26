@@ -1,7 +1,7 @@
 """Baixa do RAD, um por vez e devagar, os PDFs de uma lista da coleta 6b. Não abre nem executa nada.
 
 Uso: python -I baixar.py <lista.csv> <pasta de saída> <registro.csv>
-Para na primeira recusa (HTTP 403 ou 429, página de bloqueio, resposta que não é PDF nem ZIP com marca de bloqueio) e não tenta de novo:
+Para na primeira recusa (HTTP 403 ou 429, página de bloqueio, resposta que não é PDF, ZIP nem Word antigo (.doc) com marca de bloqueio) e não tenta de novo:
 nesse caso o resto da lista vai ao PC. Pode ser retomado: o que já está "ok" no registro não é pedido outra vez.
 """
 import csv, hashlib, sys, time, urllib.error, urllib.request
@@ -14,7 +14,7 @@ BLOQUEIO = ('captcha', 'robot', 'robô', 'acesso negado', 'access denied', 'bloq
 PAUSA, TETO_TOTAL, TETO_ARQ = 4, 6_000_000_000, 80_000_000
 COLS = ['protocolo', 'arquivo', 'bytes', 'sha256', 'assinatura', 'baixado_em', 'status', 'link']
 velhos = list(csv.DictReader(open(REG, encoding='utf-8'))) if REG.exists() else []
-feitos = {r['link'] for r in velhos if r['status'] in ('ok', 'truncado', 'sem_arquivo')}
+feitos = {r['link'] for r in velhos if r['status'] in ('ok', 'truncado')}
 total = sum(int(r['bytes'] or 0) for r in velhos if r['status'] == 'ok')
 novo = not REG.exists(); falhas = 0
 with open(REG, 'a', encoding='utf-8', newline='') as h:
@@ -42,7 +42,7 @@ with open(REG, 'a', encoding='utf-8', newline='') as h:
             grava(l, 'erro: ' + str(e)[:80]); falhas += 1
             if falhas >= 3: sys.exit('PAREI: três falhas seguidas')
             time.sleep(30); continue
-        ass = 'pdf' if b[:5] == b'%PDF-' else 'zip' if b[:2] == b'PK' else 'html' if b.lstrip()[:1] == b'<' else 'outra'
+        ass = 'pdf' if b[:5] == b'%PDF-' else 'zip' if b[:2] == b'PK' else 'doc' if b[:8] == bytes.fromhex('d0cf11e0a1b11ae1') else 'html' if b.lstrip()[:1] == b'<' else 'outra'
         if ass in ('html', 'outra'):
             t = b[:20000].decode('utf-8', 'replace').lower(); marca = [k for k in BLOQUEIO if k in t]
             grava(l, 'bloqueio' if marca else 'sem_arquivo', b, '', ass)
