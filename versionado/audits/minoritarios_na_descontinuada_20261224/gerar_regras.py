@@ -15,8 +15,12 @@ REGRAS = AQUI.parents[1] / "live" / "regras_curadas.json"
 PREFIXO = "NCI_IN_DISCONTINUED_"
 RAD = "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={}"
 VERSAO = AQUI.name
+# Uma linha só aceita uma regra. Nestas janelas a divisão entre os sócios partia do total publicado, sem a parte dos minoritários, ou ficava vazia por falta desta prova: a regra antiga sai da janela inteira.
+SUBSTITUI = ("OWNERS_FROM_EQUITY_STATEMENT_", "OWNERS_CONFIRMED_BY_DOCUMENT_", "OWNERS_ZERO_CONTRADICTED_", "OWNERS_PROVEN_BY_OTHER_DOCUMENT_")
+REFEITAS = {("78753", "2018-01-01", "2018-09-30"), ("78753", "2018-07-01", "2018-09-30"), ("89460", "2018-01-01", "2018-09-30"), ("89460", "2018-07-01", "2018-09-30"),
+            ("94248", "2020-01-01", "2020-03-31"), ("108323", "2020-01-01", "2020-03-31"), ("81044", "2018-01-01", "2018-06-30"), ("140884", "2023-01-01", "2023-03-31")}
 SELETORES = ("company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency", "scale", "equity_column", "exercise_order", "canonical_id")
-NOME = re.compile(r"n[ãa]o controladores|minorit[áa]rios|participantes em scps", re.I)
+NOME = re.compile(r"n[ãa]o controladores|minorit[áa]ri[oa]s?|participantes em scps", re.I)
 DIVISAO = "a divisão entre os sócios, que repete a parcela com o mesmo sinal"
 FOLGA = Decimal(2000)  # arredondamento de duas parcelas em milhares
 
@@ -112,9 +116,13 @@ def regras(ocupadas):
     return saida, fora
 
 
+def sai(r):
+    return r["rule_id"].startswith(SUBSTITUI) and r["match"]["consolidated"] and tuple(r["match"].get(k) for k in ("document_id", "start_date", "end_date")) in REFEITAS
+
+
 def main(gravar):
     catalogo = json.loads(REGRAS.read_text(encoding="utf8"))
-    outras = [r for r in catalogo["rules"] if not r["rule_id"].startswith(PREFIXO)]
+    outras = [r for r in catalogo["rules"] if not r["rule_id"].startswith(PREFIXO) and not sai(r)]
     novas, fora = regras({r["match"]["canonical_id"] for r in outras})
     if gravar:
         REGRAS.write_text(json.dumps(catalogo | {"rules": outras + novas}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")

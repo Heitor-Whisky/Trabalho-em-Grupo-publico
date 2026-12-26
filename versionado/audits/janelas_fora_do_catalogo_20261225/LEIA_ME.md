@@ -1,0 +1,72 @@
+# Janelas fora do catálogo (25/12/2026)
+
+A busca de erros de conta que entra no pacote (PR 244) propôs 189 janelas que o catálogo da época não tinha. Todas foram cruzadas com o catálogo da v17, com as regras curadas e com o PR 242, e as que sobraram foram lidas nos documentos. O resultado de cada uma está em `janelas_lidas.csv`:
+
+| Resultado | Janelas |
+|---|---:|
+| Corrigida aqui | 80 |
+| Já tratada (v17, regras curadas ou PR 242) | 77 |
+| Fica como publicado, com o motivo | 28 |
+| Espera a próxima atualização (documento de novembro de 2026 ou fora das tabelas) | 4 |
+
+A lista da busca mudou depois da revisão do PR 244. As listas novas têm 220 janelas diferentes por ler, e 139 não estavam nas 189. O resultado delas está em `janelas_lidas_lista_nova.csv`: 15 corrigidas aqui, 55 já tratadas, 62 ficam como publicado e 7 esperam a próxima atualização.
+
+Os mesmos erros foram procurados em todos os documentos liberados. Depois da rodada definitiva entraram as leituras da lista da próxima rodada (seção própria, abaixo). Ao todo são **1.402 regras em 602 documentos** (`linhas.csv`) e 12 valores em 11 documentos em que a regra de escala da v17 já ocupa a linha (`escala_valores.json`).
+
+## Os critérios, iguais para todas as companhias
+
+1. **Partes em zero (822 linhas, mais as 12 de escala).** A demonstração consolidada traz o lucro total e zero nas duas partes, a dos controladores (3.11.01) e a dos minoritários (3.11.02). É um campo não preenchido, quase sempre na coluna comparativa. O lucro da demonstração individual é, por construção, a parte dos controladores. Quando ele é igual ao total, os minoritários têm mesmo zero e o lucro é todo dos controladores. Folga de R$ 1 mil, e nenhuma quando o total é menor que R$ 1 milhão. Hoje o motor esvazia a parte dos controladores em quase todas: só a resolve quando o balanço do mesmo documento, na mesma data, mostra minoritários zero, e a coluna comparativa não tem esse balanço. A mutação do patrimônio do mesmo documento manda: se ela dá outro valor aos controladores, a linha só é corrigida quando outro documento publica a mesma janela com o valor proposto (saem 027707, 1T24, e 022675, 1S24). Não conta a mutação que só repete o lucro de outra janela (025682, nove meses de 2020, traz o do semestre).
+2. **Diferença de acumulados (24 linhas).** As partes estão em zero, mas há minoritários. O acumulado até o fim do trimestre menos o acumulado anterior dá a parte de cada um, e a dos controladores repete o lucro da individual.
+3. **Sinal dos minoritários (41 linhas).** O total menos o lucro da individual é igual à parte dos minoritários com o sinal contrário. Só a partir de R$ 3 mil, porque abaixo disso pode ser arredondamento, e nunca quando a mutação do próprio documento repete o sinal publicado (017973, 2010). Também não vale quando as partes publicadas são o acumulado menos o acumulado anterior: sai a 019615, 2T10 (38.026 = 84.924 menos 46.898; −26 = −56 mais 30), em que a individual difere dos controladores em todas as janelas do ano.
+4. **Leitura do documento (515 linhas).** A coluna `prova` diz de onde vem cada número. O que o documento não prova fica vazio.
+
+## Casos lidos
+
+- **JHSF (020605).** O 1T24 publicado tem despesa de vendas R$ 1.250 mil menor que a do 1T25. A mutação e o fluxo de caixa do próprio documento já traziam o lucro certo (141.967, e não 143.217). O 2T24 herda a diferença: 168.768. A regra que dava 6.023 aos minoritários no 2T24 (complemento da divisão do lucro) partia do total errado e sai: a linha publicada, 7.273, está certa.
+- **Pomifrutas (019658), 2021.** O semestre tem o custo do primeiro trimestre com o sinal trocado (+20, e não -8.420), e o erro passa ao terceiro trimestre, calculado por diferença.
+- **Fica Empreendimentos (020630), 2022.** O semestre do ITR 06/2022 não tem o custo. O ITR 06/2023 o traz.
+- **BHG (020907).** Até 2012 a parte dos minoritários saiu com o sinal trocado. Nos nove meses de 2010 o lucro publicado é o resultado antes do imposto: o total fica vazio e a parte dos controladores fica, provada pela individual.
+- **Contas de cima com data posterior.** Quando só um documento seguinte prova a conta (JHSF e Fica), a regra vale desde a entrega dele, e até lá o publicado continua.
+
+- **Eucatex (005770), 2020 a 2025.** A conta 3.10 traz a "Participação minoritária". O mecanismo é o de `minoritarios_na_descontinuada_20261224`, que deixou estas janelas de fora porque a diferença é pequena (até R$ 13 mil). Aqui elas entram porque as partes não somam o total publicado e o motor esvazia a divisão. O lucro total passa a ser o de 3.09, e a variação dos minoritários no balanço confirma a parte deles. São 28 janelas: as onze em que a conta não fecha e as 17 vizinhas que fecham com o total errado, para que os trimestres e os anos fiquem na mesma base. De 2020 a 2022, menos o semestre de 2022, a 3.10 tem o sinal contrário ao da parte dos minoritários: ela sai de 3.09 menos o lucro da individual. No 1T21, 1T22, 1T24 e 1T25 as regras daqui trocam as da divisão do lucro, que partiam do total publicado. No 1T22 a mutação traz 74.764 aos controladores, mas os dois documentos e a individual trazem 85.373. Antes de 2020 o valor adicionado repete o total publicado, e as janelas ficam como estão.
+- **Colunas do trimestre.** A Sergen (010596) repetiu o acumulado no 2T13 e no 3T13. O semestre publicado omite R$ 37 mil de custo: o resultado operacional do segundo trimestre sai R$ 37 mil melhor, o do terceiro R$ 37 mil pior, e o dos nove meses está certo. Em 003204, 3T11, e 016861, 2T11, o acumulado menos o anterior dá outro trimestre, e o documento do ano seguinte publica exatamente esse. Em 022330, 1T12, a coluna inteira saiu com o sinal trocado.
+- **009539, exercício de julho de 2021 a junho de 2022.** O primeiro trimestre, e o comparativo de 2020 no mesmo documento (110137), têm o mesmo defeito. O de 2021 tem R$ 767 mil de operação descontinuada que o semestre desmente, e a parte dos minoritários com o sinal trocado. No terceiro trimestre, a individual (14.917) e a divisão dos sócios saem da diferença entre os nove meses e o semestre: 13.845 e 4.496.
+- **Manguinhos (009989), 2009 a 2011.** Os 161 e 195 na linha dos minoritários, em 2009 e 2010, são o saldo deles no balanço, e não lucro; em 2011 a linha traz 86 e a mutação, -265. A linha fica vazia nos três anos. A parte dos controladores é a da individual.
+
+## As leituras da lista da próxima rodada (depois da definitiva)
+
+- **Receita do trimestre que não é a diferença dos acumulados.** O resultado bruto igual à diferença não basta como prova: a companhia pode ter mudado a receita de bruta para líquida entre um documento e outro. A correção pede uma segunda prova. Na Afluente (022179), ela está no valor adicionado do próprio documento. No 2T14, o que sobra (12.563 menos 11.432) é a perda de 1.131 na desativação de bens; no 3T14, a receita líquida publicada (8.419) passa da bruta do trimestre (6.719), e um quadro do ITR seguinte traz 5.754.
+- **Cosern (018139), receita bruta nos trimestres de 2010 e 2011.** Os trimestres trazem as deduções dentro do custo, na conta 3.02.01, e o ano traz a receita líquida. O catálogo da v17 já tratava assim o ITR 09/2011 (12251); aqui entram os ITR 03 e 06/2011 (7817 e 10390), pela mesma conta.
+- **Cobrasma (004448), 1T25.** O semestre publicado depois (151454) dá 98 mil de receita e −9.166 mil de resultado operacional ao primeiro trimestre, contra 11.405 e 2.132 publicados: havia receita financeira na receita. Vale desde 15/08/2025. O resultado financeiro certo não está em nenhum documento e fica vazio. No 9M22 (121881), o resultado operacional de −14.503 vale desde a entrega do 132613.
+- **Springer (010960), 1T15.** A receita publicada (28.409) é maior que a do semestre inteiro (23.002), e o lucro também não fecha com o semestre. O trimestre fica vazio desde 14/08/2015, menos a parte dos controladores (−6.658), que fecha com a individual: −8.983 no semestre e −2.325 no segundo trimestre. A subtração daria receita de 12.503, mas, ao contrário da Cobrasma, nada a confirma, e no lucro ela não fecha: −2.962, contra os −6.658 dos controladores.
+- **Minoritários na conta 3.10** em Helbor 1T11 e 1T10 (8308; o 1T10 vale desde 11/08/2011, pela diferença entre o semestre e o segundo trimestre do 10821) e Sinqia 2T19 (86685): o critério geral pede a parcela com nome ou outro quadro, e a leitura achou a prova no documento vizinho.
+- **CESP (002577), caixa de 12/2021.** O balanço da DFP 2021 traz caixa de 202 mil e aplicações de 505.780. O fluxo de caixa do próprio documento fecha em 428.231, e a DFP seguinte publica 428.231 e 77.751 para a mesma data: a soma é a mesma, 505.982. O caixa vale desde a entrega do próprio documento.
+- **Documentos de novembro de 2026** (012190, 026034, 012653, 025160 e 006700): as linhas já estão na safra. No 162498 (012190), o comparativo do 3T25 repetia o trimestre errado do ITR do próprio período.
+
+## O que fica aberto
+
+- **Hotéis Othon (006700), ITR 09/2026 (162570):** os minoritários estão dentro do resultado operacional (−349 mil nos nove meses de 2025). Só a parte dos controladores entra aqui.
+- **Mesma receita desencontrada em outras companhias.** A lista [receita_a_ler.csv](receita_a_ler.csv) traz 419 colunas de 110 companhias (166 consolidadas, de 53) em que o resultado bruto fecha com a diferença dos acumulados e a receita não. Mais da metade das consolidadas (89) é comparativa, e várias são reclassificação legítima: a 023310 tem a mesma distância em todo segundo trimestre de 2014 a 2017, e a 022616 e a 024392 mudam entre receita bruta e líquida. Só corrigir com segunda prova, como a coluna do ano seguinte ou a nota.
+- **Refinaria de Manguinhos (009989), 2013.** Os ITR 06 e 09/2013 trazem a receita bruta na conta 3.01 (141.803 no semestre; o valor adicionado diz 139.323), e o primeiro trimestre (53.585) e o ano (115.915) trazem a líquida. Nenhuma diferença entre eles é receita de verdade: por isso o 2T13 fica como publicado, 51.080. Os trimestres líquidos, 35.458 e 13.834, estão em `versionado/audits/receita_apresentacao_20261129/prova_extremos.md`; a nota 20 dos ITR 34246 e 41005, lida no RAD em 25/12/2026, os confirma. Com eles, os seis meses líquidos são 89.043 e os nove, 102.877. Trocar a receita bruta pela líquida nesses documentos muda também o custo (3.02) e a versão reapresentada em 2017, e fica para a próxima versão.
+
+- **25 janelas de trimestre isolado** diferem do acumulado menos o acumulado anterior, e nada além disso diz qual dos dois números vale. A lista está em `janelas_lidas_lista_nova.csv`. A maior é a da TIM (024929), 3T19: 744.774 publicados, contra 871.016.
+- **003549, 2T20 (107954):** a coluna consolidada está em branco, com zeros, e a regra de escala da v17 já ocupa as linhas.
+- **009539, julho a setembro de 2020 no documento original (98906):** o total é de 19.147, e o valor adicionado, de 18.633.
+- **Manguinhos, trimestres de 2010 e 2011 (10421, 19557, 11894, 21450, 12993 e 22960):** as provas se contradizem em parte.
+- **012572, 2023 e 2024:** o total é igual à individual e as partes publicadas são outras (nove meses de 2024: total de -11.951, controladores -10.442, minoritários -1.509).
+- **001520, 2T25:** o lucro do trimestre, -8.514, não fecha com o semestre, -11.879.
+
+- **50 janelas com partes em zero e lucro da individual diferente do total** (Riosulense, Padtec, Conservas Oderich e outras) ficam como estão: falta prova da divisão.
+- **PRIO Forte (027740), 1T24:** três documentos, dois totais (273.234 e 274.144). Lida no RAD: a demonstração do resultado fecha em 273.234, e os quadros que trazem 263.751 copiam a individual. Fica o publicado.
+- **Fora das tabelas da rodada:** as quatro janelas marcadas "espera a próxima atualização", com o valor certo já anotado quando há prova.
+
+## Como conferir
+
+`python versionado/audits/janelas_fora_do_catalogo_20261225/gerar_regras.py` refaz cada valor dos critérios 1 a 3 a partir de `linhas.csv` e confere o catálogo; `--gravar` grava. Passadas pelos controles do motor com a DRE dos documentos, as linhas corrigidas chegam ao valor certo ou vazio, e nenhuma conta vizinha perde valor. O catálogo da v17 inteiro não está na nuvem: a prova B1 confirma que nenhuma linha tem duas regras.
+
+## Para entrar no repositório
+
+Um gerador lê o que os outros gravaram. Quando um deles muda, rodar com `--gravar`, nesta ordem: `colunas_de_outro_periodo_20261224`, `minoritarios_na_descontinuada_20261224`, `lucro_da_individual_20261225`, esta pasta e `trimestre_isolado_20261225`. Faltam, para uma rodada:
+
+1. Escrever o arquivo de `versionado/live/regras_release/` com as marcas `WINDOW_READ_20261225_` e as onze de escala, e pôr os onze documentos na lista de `tests/test_live_vintage.py`.
+2. Prova B1, motor antes e depois, e revisão independente.

@@ -103,4 +103,17 @@ Rodada com o código e o catálogo do PR 239 (75d34414), que já contém os PRs 
 
 O arquivo de controles vai de 1.317.635 para 1.372.426 linhas. Só o aviso muda em 21 documentos. A rodada6_1 não foi medida, porque esta prova não monta a safra.
 
-`prova_b1.json`, aqui, é o recibo desta prova, e `conferir_fase_f.py` o lê para fechar o B1. Se uma regra mudar depois dela, a prova se repete. Os recibos anteriores e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`).
+O recibo desta prova é `prova_b1_final_18176.json`, na pasta do projeto (`auditoria_base40_20261224`). Se uma regra mudar depois dela, a prova se repete. Os recibos anteriores e os sha256 das tabelas copiadas estão na pasta do projeto (`fase_f_20261219/prova_b1_nuvem_20261223`).
+
+## O catálogo único da rodada corrigida (25/12/2026, noite)
+
+Rodada com o master do PR 247 (981e99a3) e o catálogo que soma as versões substituídas do RAD: 24.777 regras em 2.592 documentos. A anterior, com 24.187 regras em 2.553 documentos, deu 2.539 refeitos.
+
+| Item | Esperado | Achado |
+|---|---|---|
+| Documentos refeitos | | 2.578 |
+| Documentos com regra na rodada | 2.554 | 2.554 |
+| Regras na rodada | 24.593 | 24.593 |
+| Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
+
+As outras 184 regras são de 37 documentos que chegam com a safra (183) e do 125703 (uma). A prova levou 11 minutos e chegou a 11,8 GB de memória. `prova_b1.json`, aqui, é o recibo dela, e `conferir_fase_f.py` o lê para fechar o B1.

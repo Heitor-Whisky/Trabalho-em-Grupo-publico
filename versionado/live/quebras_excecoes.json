@@ -1,6 +1,6 @@
 {
- "versao": "quebras_excecoes_20261205",
- "data": "2026-12-05",
+ "versao": "quebras_excecoes_20261225",
+ "data": "2026-12-25",
  "decisao": "Regra do pesquisador de 29/11/2026 (5a): TTM somado que cruza uma quebra usa a rota do acumulado, marcado, ou fica vazio; aqui, as células cujos documentos foram lidos; proven_value aceito pelo pesquisador em 30/11/2026 (valor montado dos documentos entregues até o corte, marcado); 05/12/2026: células da 011207 e da 022012 lidas nos documentos, e nota explicativa conhecida no corte vale como prova da ponte de reclassificação (decisão do pesquisador)",
  "excecoes": [
   {
@@ -259,6 +259,23 @@
     "nota 26 da DFP 2012 (receita do segmento Serviços Industriais)"
    ],
    "known_at": "2013-11-06"
+  },
+  {
+   "company_id": "BR_CVM_009989",
+   "consolidated": true,
+   "reference_date": "2014-03-31",
+   "action": "proven_value",
+   "motivo": "o ITR 06/2013 traz a receita bruta e os outros documentos, a líquida; o anual de 2013 (115.915) mais o 1T14 (21.456) menos o 1T13 (53.585), todos líquidos, dá 83.786",
+   "proof": "versionado/audits/receita_apresentacao_20261129/prova_extremos.md",
+   "value": 83786000,
+   "documents": [
+    "41628",
+    "43792"
+   ],
+   "accounts": [
+    "3.01"
+   ],
+   "known_at": "2015-02-04"
   }
  ]
 }
