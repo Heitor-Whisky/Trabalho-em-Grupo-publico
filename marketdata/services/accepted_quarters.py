@@ -768,6 +768,11 @@ def accept_key(company, end, group, part, settings):
             # the person read the documents of this very cell: the conflict the engine found is what the reading decided (25/12/2026: the conflict rule
             # took 004448 in 2026-03 back from the sum, and 022179 in 2014-09 lost the proven value)
             decided = [b for b in blockers if b == 'existing_ttm_scope_or_conflict_requires_resolution']
+            if proven is not None and SUPERSEDED in blockers and not any(
+                    key.rsplit('|', 1)[-1] in proven['documents'] and filed <= str(cutoff)[:10] for key, filed in later.items()):
+                # the value comes from the documents of the exception, all in force at the cutoff, and not from the quarters: a superseded document
+                # among theirs says nothing of it (26/12/2026: 024392 in 2024, whose fourth quarter of 2023 is from the first DFP, stayed empty)
+                decided.append(SUPERSEDED)
             blockers, alerts = [b for b in blockers if b not in decided], alerts + decided
         total = sum(values)
         candidate = {'method': 'sum_four_accepted_observation_quarters', 'version': settings['version'],

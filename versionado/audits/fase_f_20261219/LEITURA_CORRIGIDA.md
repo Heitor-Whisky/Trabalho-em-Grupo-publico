@@ -12,3 +12,11 @@
 ## O portão da montagem
 
 O `pit_no_rewrite` aceitou 52.424 células e recusou 60, de 6 companhias. São 24 raízes e 36 que as leem pela fórmula. Leitura em `versionado/live/reescritas_lidas.json`, cada par de valores com a sua conta: 026077, 010880 e 009989 passam da soma dos trimestres para o acumulado; 009989 no 2T18, 005770, 021946 e 016861 vêm de correção de documento. Em 5 das 6 companhias nenhuma indica regra errada. Na 026077 a revisão achou erro: a receita de 03/2026 junta trimestres de apresentações diferentes, e nem 25.554 nem 20.383 mil estão certos. A célula passa a ficar vazia, com mais seis datas da mesma companhia (`versionado/audits/receita_026077_20261226/prova.md`), o que pede outra rodada inteira.
+
+## Valor provado que não entrou: 024392 em 2024
+
+A receita de doze meses da 024392 (Hapvida) em 03, 06 e 09/2024, na visão da data, tem valor provado nos documentos (28.190.677, 28.003.916 e 28.702.187 mil) e saiu vazia do motor. O quarto trimestre de 2023 vem da primeira DFP (135370), trocada pela segunda (137197) em 13/05/2024, e a trava da versão substituída barrava a célula inteira. O valor provado não usa os trimestres: sai da segunda DFP e dos ITRs em vigor na data. Agora a trava só o barra se um dos documentos dele tiver sido substituído até a data da célula.
+
+Conferido no motor só com a 024392, com a lista de versões substituídas dela: antes as três datas ficam vazias; depois recebem os valores provados, e nenhuma outra data da receita muda.
+
+Os outros valores esperados foram conferidos no painel do ensaio e bateram, nas duas visões. A exceção é a 010960 em 03/2016, que fica vazia porque as duas contas discordam (o certo é 43.779 mil).

@@ -342,6 +342,17 @@ def test_a_quarter_read_from_a_document_superseded_by_the_cutoff_blocks_the_sum_
     assert last(out)['value'] is None
 
 
+@pytest.mark.parametrize('superseded, value', [({'2022-12-31': '2023-03-09'}, 71.5), ({'2022-12-31': '2023-03-09', 'C|ITR|2023-06-30|1|d9': '2023-10-31'}, None),
+                                               ({'2022-12-31': '2023-03-09', 'C|ITR|2023-06-30|1|d9': '2023-11-02'}, 71.5)])
+def test_a_proven_value_does_not_depend_on_the_quarters_only_on_its_own_documents(superseded, value):
+    # 024392 in 2024-03 (26/12/2026): the fourth quarter of 2023 is from the first DFP, replaced before the cutoff; the proven value reads the second one
+    rows, c = _break_fixture(date='2022-12-31'); rows[-3]['calculation_json'] = json.dumps(_trail_shape('75'))
+    c['accepted_quarters']['presentation_break_guard']['overrides'] = [_proven()]
+    c['accepted_quarters']['superseded_version_guard'] = {'version': 'g', 'superseded': superseded}
+    r = last(apply_contract(pl.DataFrame(rows), c)[0])
+    assert r['value'] == value and (value is not None or SUPERSEDED in r['reasons'])
+
+
 def test_the_superseded_guard_does_not_touch_a_line_with_a_valid_route_and_a_malformed_one_is_refused():
     rows, c = fixture()
     rows[-3].update(value=65, value_decimal='65', reasons=[])

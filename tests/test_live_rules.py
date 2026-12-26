@@ -722,9 +722,6 @@ def test_a_date_or_a_reason_that_moved_alone_answers_for_its_own_cell_only(tmp_p
 
 def test_the_followers_of_the_agreement_rule_are_covered_through_their_leader():
     # 010472 in 2016-06 (26/12/2026): total net income kept by the agreement carries the mark, and the owners' net income, already on that route, does not
-    import json
-    from pathlib import Path
-
     rule = json.loads((Path(__file__).resolve().parents[1] / "versionado/live/regras_release/rota_dre_acordo_20261225.json").read_text("utf8"))
     rows = [("C", "2016-06-30", "net_income_total_ttm", [rule["id"]]), ("C", "2016-06-30", "net_income_owners_ttm", []), ("C", "2016-06-30", "round7__ebit_ttm", []),
             ("C", "2016-09-30", "net_income_owners_ttm", [rule["id"]]), ("D", "2016-06-30", "net_income_owners_ttm", [])]
