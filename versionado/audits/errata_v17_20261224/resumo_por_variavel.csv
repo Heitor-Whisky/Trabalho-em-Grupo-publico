@@ -1,168 +1,190 @@
-onde,variavel,linhas,companhias,depende da rodada nova,"medido, a confirmar na rodada nova",o certo é ficar sem valor,provado,diferenca_mediana,medida_da_diferenca
-base,beta_capm,933,98,0,933,0,0,0.0932,na unidade da variável
-base,debt_assets_pct,903,55,4,897,0,2,4.0564,na unidade da variável
-base,mom_12_1,658,176,0,658,0,0,0.0207,na unidade da variável
-base,cash,526,46,0,526,0,0,516.2217,% do valor da v17
-base,market_value,317,120,9,99,0,209,20.3751,% do valor da v17
-base,return_future_pct,246,133,2,213,5,26,1.1236,na unidade da variável
-base,janela_com_alerta,64,25,0,0,0,64,,% do valor da v17
-base,reference_date,12,11,12,0,0,0,,% do valor da v17
-base,cfo_ttm,5,5,0,1,4,0,25.2951,% do valor da v17
-base,asset_turnover,2,2,0,2,0,0,103.6246,% do valor da v17
-base,cfo_assets_pct,2,2,0,2,0,0,24.7687,na unidade da variável
-base,restituicao_capital_na_janela,2,2,0,0,0,2,,% do valor da v17
-base,roa_pct,2,2,0,2,0,0,16.9297,na unidade da variável
-base,assets,1,1,0,1,0,0,7.8365,% do valor da v17
-base,bdi58_na_janela,1,1,0,0,0,1,,% do valor da v17
-base,equity_total,1,1,0,1,0,0,0.9074,% do valor da v17
-base,net_income_total_ttm,1,1,0,1,0,0,203.8488,% do valor da v17
-base,revenue_ttm,1,1,0,1,0,0,142.7314,% do valor da v17
-base,situacao_especial_na_janela,1,1,0,0,0,1,,% do valor da v17
-base e painel,net_income_total_ttm,209,75,0,192,17,0,6.3517,% do valor da v17
-base e painel,revenue_ttm,125,61,0,34,69,22,9.8802,% do valor da v17
-base e painel,cfo_ttm,36,22,0,9,27,0,6.1947,% do valor da v17
-base e painel,asset_turnover_ttm,24,15,0,7,17,0,6.8688,% do valor da v17
-base e painel,assets_average,24,15,0,7,17,0,6.4273,% do valor da v17
-base e painel,roa_ttm,24,15,0,7,17,0,6.8688,% do valor da v17
-base e painel,assets_prior_year_at_current_cutoff,6,5,0,6,0,0,8.6103,% do valor da v17
-base e painel,cfo_assets_ttm,5,5,0,5,0,0,3.1234,% do valor da v17
-base e painel,financial_debt_identified,1,1,0,0,0,1,,% do valor da v17
-"painel, na data",invested_capital_prior_year,110,74,0,106,1,3,1.8868,% do valor da v17
-"painel, na data",invested_capital_average,107,72,0,102,4,1,0.7042,% do valor da v17
-"painel, na data",dda_dfc_candidate_ttm,51,18,0,28,22,1,20.1481,% do valor da v17
-"painel, na data",revenue_ttm,51,24,1,0,24,26,76.2634,% do valor da v17
-"painel, na data",net_income_total_ttm,40,19,2,8,22,8,11.2099,% do valor da v17
-"painel, na data",roe_total_ttm,31,21,0,10,21,0,2.2059,% do valor da v17
-"painel, na data",asset_turnover_ttm,28,18,0,5,23,0,1.8982,% do valor da v17
-"painel, na data",roa_ttm,28,18,0,5,23,0,1.8982,% do valor da v17
-"painel, na data",assets_average,27,17,0,5,22,0,1.8628,% do valor da v17
-"painel, na data",dda_dfc_candidate_quarter,26,17,0,16,10,0,32.3962,% do valor da v17
-"painel, na data",ebitda_estimated_ttm,20,7,0,11,2,7,28.2133,% do valor da v17
-"painel, na data",equity_controlling_prior_year_at_current_cutoff,20,18,0,12,1,7,3.6069,% do valor da v17
-"painel, na data",ebitda,18,6,0,10,1,7,28.2133,% do valor da v17
-"painel, na data",ebitda_ttm,18,6,0,10,1,7,28.2133,% do valor da v17
-"painel, na data",ebitda_estimated_quarter,17,11,0,13,1,3,56.7236,% do valor da v17
-"painel, na data",ebitda_quarter,16,10,0,13,0,3,56.7236,% do valor da v17
-"painel, na data",income_tax_ttm,15,7,0,7,1,7,54.7347,% do valor da v17
-"painel, na data",dda_estimated_quarter,14,9,0,13,1,0,,% do valor da v17
-"painel, na data",equity_controlling_average,14,14,0,10,1,3,1.5888,% do valor da v17
-"painel, na data",equity_noncontrolling_gate_prior_year_at_current_cutoff,14,13,0,6,1,7,12.6258,% do valor da v17
-"painel, na data",dda_income_quarter,13,8,0,13,0,0,,% do valor da v17
-"painel, na data",ebitda_margin_estimated,13,5,0,11,2,0,,% do valor da v17
-"painel, na data",net_debt_ebitda_estimated_identified,13,5,0,11,2,0,,% do valor da v17
-"painel, na data",net_debt_ebitda_estimated_with_leases,13,5,0,11,2,0,,% do valor da v17
-"painel, na data",net_debt_ebitda_estimated_without_leases,13,5,0,11,2,0,,% do valor da v17
-"painel, na data",dda_estimated_ttm,12,4,0,11,1,0,,% do valor da v17
-"painel, na data",equity_total_prior_year_at_current_cutoff,12,11,0,11,1,0,3.7256,% do valor da v17
-"painel, na data",dda_income_ttm,11,4,0,10,1,0,,% do valor da v17
-"painel, na data",ebitda_margin,11,4,0,10,1,0,,% do valor da v17
-"painel, na data",invested_capital_research_average,11,11,0,9,1,1,1.8979,% do valor da v17
-"painel, na data",net_debt_ebitda,11,4,0,10,1,0,,% do valor da v17
-"painel, na data",net_debt_ebitda_identified,11,4,0,10,1,0,,% do valor da v17
-"painel, na data",net_debt_ebitda_with_leases,11,4,0,10,1,0,,% do valor da v17
-"painel, na data",net_debt_ebitda_without_leases,11,4,0,10,1,0,,% do valor da v17
-"painel, na data",ebit_ttm_prior_year_at_current_cutoff,10,8,0,9,1,0,,% do valor da v17
-"painel, na data",equity_total_average,10,10,0,9,1,0,1.7813,% do valor da v17
-"painel, na data",net_income_total_ttm_prior_year_at_current_cutoff,10,8,0,9,1,0,,% do valor da v17
-"painel, na data",cfo_assets_ttm,9,7,0,6,3,0,4.3835,% do valor da v17
-"painel, na data",ebit_quarter_same_doc_prior_year,9,9,0,0,8,1,47.8379,% do valor da v17
-"painel, na data",net_income_total_quarter_same_doc_prior_year,9,9,0,0,8,1,43.2115,% do valor da v17
-"painel, na data",profit_before_tax_ttm,9,4,0,1,1,7,28.1258,% do valor da v17
-"painel, na data",revenue_quarter_same_doc_prior_year,9,9,0,0,8,1,62.945,% do valor da v17
-"painel, na data",ebit_ttm,8,3,0,0,1,7,28.6343,% do valor da v17
-"painel, na data",gross_debt_reported,8,6,1,0,0,7,8225.7554,% do valor da v17
-"painel, na data",equity_noncontrolling_prior_year_at_current_cutoff,7,7,0,6,1,0,12.6258,% do valor da v17
-"painel, na data",net_income_owners_ttm_prior_year_at_current_cutoff,7,5,0,6,1,0,,% do valor da v17
-"painel, na data",assets_prior_year_at_current_cutoff,6,6,0,5,1,0,3.7681,% do valor da v17
-"painel, na data",revenue_ttm_prior_year_at_current_cutoff,6,5,0,4,2,0,,% do valor da v17
-"painel, na data",roic_research,6,6,0,5,1,0,3.2413,% do valor da v17
-"painel, na data",cash,4,4,0,0,0,4,132206.8632,% do valor da v17
-"painel, na data",gross_debt_with_leases,4,3,0,0,0,4,14116.9753,% do valor da v17
-"painel, na data",gross_debt_without_leases,4,3,0,0,0,4,14116.9753,% do valor da v17
-"painel, na data",invested_capital,4,3,0,0,0,4,38.6671,% do valor da v17
-"painel, na data",invested_capital_research,4,3,0,0,0,4,38.6671,% do valor da v17
-"painel, na data",net_debt,4,3,0,0,0,4,79572.8618,% do valor da v17
-"painel, na data",net_debt_identified,4,3,0,0,0,4,79572.8618,% do valor da v17
-"painel, na data",net_debt_with_leases,4,3,0,0,0,4,79572.8618,% do valor da v17
-"painel, na data",net_debt_without_leases,4,3,0,0,0,4,79572.8618,% do valor da v17
-"painel, na data",revenue_quarter,4,3,0,0,0,4,65.9079,% do valor da v17
-"painel, na data",capex_extended_ttm,3,1,0,3,0,0,18.6991,% do valor da v17
-"painel, na data",ebit_quarter,3,2,0,0,0,3,60.3719,% do valor da v17
-"painel, na data",ebit_ytd_same_doc_prior_year,3,3,0,0,3,0,,% do valor da v17
-"painel, na data",financial_debt_identified,3,2,0,0,0,3,14116.9753,% do valor da v17
-"painel, na data",income_tax_quarter,3,2,0,0,0,3,62.766,% do valor da v17
-"painel, na data",loans_long,3,3,0,0,0,3,60.211,% do valor da v17
-"painel, na data",net_income_total_quarter,3,2,0,0,0,3,54.7541,% do valor da v17
-"painel, na data",net_income_total_ytd_same_doc_prior_year,3,3,0,0,3,0,,% do valor da v17
-"painel, na data",profit_before_tax_quarter,3,2,0,0,0,3,58.5227,% do valor da v17
-"painel, na data",revenue_ytd_same_doc_prior_year,3,3,0,0,3,0,,% do valor da v17
-"painel, na data",cfo_ttm,2,1,0,0,2,0,,% do valor da v17
-"painel, na data",cfo_ttm_yoy,2,1,0,2,0,0,,% do valor da v17
-"painel, na data",cfo_ytd_same_doc_prior_year,2,2,0,0,2,0,,% do valor da v17
-"painel, na data",debt_long,2,2,0,0,0,2,,% do valor da v17
-"painel, na data",debt_short,2,2,0,0,0,2,2334.5355,% do valor da v17
-"painel, na data",ebit_ytd_same_doc,2,2,0,0,0,2,123.9143,% do valor da v17
-"painel, na data",equity_controlling,2,1,0,0,0,2,,% do valor da v17
-"painel, na data",equity_noncontrolling_average,2,2,0,2,0,0,7.2998,% do valor da v17
-"painel, na data",equity_noncontrolling_gate,2,1,0,0,0,2,,% do valor da v17
-"painel, na data",loans_short,2,2,0,0,0,2,2334.5355,% do valor da v17
-"painel, na data",net_income_total_ytd_same_doc,2,2,0,0,0,2,118.2077,% do valor da v17
-"painel, na data",revenue_ytd_same_doc,2,2,0,0,0,2,190.5481,% do valor da v17
-"painel, na data",round7__cfo_ttm,2,1,0,0,2,0,,% do valor da v17
-"painel, na data",cfo_ttm_prior_year_at_current_cutoff,1,1,0,1,0,0,,% do valor da v17
-"painel, na data",cfo_ytd_yoy_same_doc,1,1,0,0,1,0,,% do valor da v17
-"painel, na data",dda_dva_ttm,1,1,0,0,1,0,,% do valor da v17
-"painel, na data",ebit_margin_ttm,1,1,0,0,1,0,,% do valor da v17
-"painel, na data",ebit_quarter_same_doc,1,1,0,0,0,1,54.6958,% do valor da v17
-"painel, na data",net_income_owners_ttm,1,1,0,0,1,0,,% do valor da v17
-"painel, na data",net_income_total_quarter_same_doc,1,1,0,0,0,1,54.7541,% do valor da v17
-"painel, na data",net_margin_ttm,1,1,0,0,1,0,,% do valor da v17
-"painel, na data",nopat_proxy,1,1,0,0,1,0,,% do valor da v17
-"painel, na data",nopat_research,1,1,0,0,1,0,,% do valor da v17
-"painel, na data",research_tax_rate,1,1,0,0,1,0,,% do valor da v17
-"painel, na data",revenue_quarter_same_doc,1,1,0,0,0,1,66.1643,% do valor da v17
-"painel, na data",revenue_ttm_yoy,1,1,0,1,0,0,,% do valor da v17
-"painel, na data",roic_proxy,1,1,0,1,0,0,,% do valor da v17
-"painel, na data",round7__ebit_ttm,1,1,0,0,1,0,,% do valor da v17
-"painel, na data",round7__revenue_ttm,1,1,0,0,1,0,,% do valor da v17
-"painel, na data",tax_rate_proxy,1,1,0,0,1,0,,% do valor da v17
-"painel, reapresentado",dda_dfc_candidate_quarter,358,96,0,334,24,0,50.0,% do valor da v17
-"painel, reapresentado",dda_dfc_candidate_ttm,224,76,0,183,41,0,40.1629,% do valor da v17
-"painel, reapresentado",net_debt_ebitda_estimated_with_leases,212,84,0,210,2,0,2.8225,% do valor da v17
-"painel, reapresentado",dda_estimated_ttm,180,52,0,177,3,0,,% do valor da v17
-"painel, reapresentado",dda_estimated_quarter,170,66,0,146,24,0,29.7112,% do valor da v17
-"painel, reapresentado",ebitda_estimated_quarter,170,66,0,146,24,0,37.041,% do valor da v17
-"painel, reapresentado",ebitda_margin_estimated,166,51,0,163,3,0,,% do valor da v17
-"painel, reapresentado",invested_capital_average,157,61,0,157,0,0,1.0018,% do valor da v17
-"painel, reapresentado",dda_income_quarter,151,56,0,146,5,0,,% do valor da v17
-"painel, reapresentado",ebitda_quarter,151,56,0,146,5,0,,% do valor da v17
-"painel, reapresentado",net_debt_ebitda_estimated_identified,147,46,0,145,2,0,,% do valor da v17
-"painel, reapresentado",net_debt_ebitda_estimated_without_leases,147,46,0,145,2,0,,% do valor da v17
-"painel, reapresentado",net_debt_ebitda_with_leases,121,73,0,120,1,0,2.8225,% do valor da v17
-"painel, reapresentado",gross_debt_with_leases,98,63,0,98,0,0,2.6225,% do valor da v17
-"painel, reapresentado",lease_liabilities_identified,98,63,0,98,0,0,44.9994,% do valor da v17
-"painel, reapresentado",lease_outside,98,63,0,98,0,0,50.0,% do valor da v17
-"painel, reapresentado",lease_total,98,63,0,98,0,0,44.9994,% do valor da v17
-"painel, reapresentado",invested_capital,97,62,0,97,0,0,1.6145,% do valor da v17
-"painel, reapresentado",net_debt,97,62,0,97,0,0,3.4327,% do valor da v17
-"painel, reapresentado",net_debt_with_leases,97,62,0,97,0,0,3.4327,% do valor da v17
-"painel, reapresentado",invested_capital_prior_year,96,62,0,96,0,0,1.8206,% do valor da v17
-"painel, reapresentado",dda_income_ttm,62,39,0,61,1,0,,% do valor da v17
-"painel, reapresentado",ebitda,62,39,0,61,1,0,,% do valor da v17
-"painel, reapresentado",ebitda_margin,61,38,0,60,1,0,,% do valor da v17
-"painel, reapresentado",net_debt_ebitda,59,36,0,58,1,0,,% do valor da v17
-"painel, reapresentado",net_debt_ebitda_identified,59,36,0,58,1,0,,% do valor da v17
-"painel, reapresentado",net_debt_ebitda_without_leases,59,36,0,58,1,0,,% do valor da v17
-"painel, reapresentado",ebitda_estimated_ttm,47,25,0,34,10,3,21.827,% do valor da v17
-"painel, reapresentado",ebitda_ttm,41,21,0,38,0,3,21.827,% do valor da v17
-"painel, reapresentado",capex_extended_quarter,10,6,0,10,0,0,38.7002,% do valor da v17
-"painel, reapresentado",financial_debt_identified,4,3,0,0,0,4,14116.9753,% do valor da v17
-"painel, reapresentado",net_debt_identified,4,3,0,0,0,4,79572.8618,% do valor da v17
-"painel, reapresentado",net_debt_without_leases,4,3,0,0,0,4,79572.8618,% do valor da v17
-"painel, reapresentado",capex_extended_ttm,3,2,0,3,0,0,17.106,% do valor da v17
-"painel, reapresentado",ebit_ttm,3,1,0,0,0,3,24.2916,% do valor da v17
-"painel, reapresentado",net_income_total_ttm,3,1,0,0,0,3,22.1258,% do valor da v17
-"painel, reapresentado",revenue_ttm,3,1,0,0,0,3,30.8544,% do valor da v17
-"painel, reapresentado",ebit_quarter,1,1,0,0,0,1,47.8379,% do valor da v17
-"painel, reapresentado",net_income_total_quarter,1,1,0,0,0,1,43.2115,% do valor da v17
-"painel, reapresentado",revenue_quarter,1,1,0,0,0,1,62.945,% do valor da v17
+onde,variavel,linhas,companhias,confirmado na Base 4.0,depende da rodada nova,"medido, a confirmar na rodada nova",o certo é ficar sem valor,provado,diferenca_mediana,medida_da_diferenca
+base,beta_capm,933,98,0,0,933,0,0,0.0932,na unidade da variável
+base,debt_assets_pct,903,55,0,4,897,0,2,4.0564,na unidade da variável
+base,mom_12_1,658,176,0,0,658,0,0,0.0207,na unidade da variável
+base,cash,526,46,0,0,526,0,0,516.2217,% do valor da v17
+base,market_value,317,120,0,9,99,0,209,20.3751,% do valor da v17
+base,return_future_pct,246,133,0,2,213,5,26,1.1236,na unidade da variável
+base,janela_com_alerta,64,25,0,0,0,0,64,,% do valor da v17
+base,reference_date,12,11,0,12,0,0,0,,% do valor da v17
+base,cfo_ttm,5,5,0,0,1,4,0,25.2951,% do valor da v17
+base,asset_turnover,2,2,0,0,2,0,0,103.6246,% do valor da v17
+base,cfo_assets_pct,2,2,0,0,2,0,0,24.7687,na unidade da variável
+base,restituicao_capital_na_janela,2,2,0,0,0,0,2,,% do valor da v17
+base,roa_pct,2,2,0,0,2,0,0,16.9297,na unidade da variável
+base,assets,1,1,0,0,1,0,0,7.8365,% do valor da v17
+base,bdi58_na_janela,1,1,0,0,0,0,1,,% do valor da v17
+base,equity_total,1,1,0,0,1,0,0,0.9074,% do valor da v17
+base,net_income_total_ttm,1,1,0,0,1,0,0,203.8488,% do valor da v17
+base,revenue_ttm,1,1,0,0,1,0,0,142.7314,% do valor da v17
+base,situacao_especial_na_janela,1,1,0,0,0,0,1,,% do valor da v17
+base e painel,net_income_total_ttm,339,90,321,0,0,18,0,8.8227,% do valor da v17
+base e painel,roa_ttm,260,62,243,0,0,17,0,9.3872,% do valor da v17
+base e painel,revenue_ttm,135,64,44,0,0,69,22,10.9743,% do valor da v17
+base e painel,asset_turnover_ttm,54,23,37,0,0,17,0,73.3797,% do valor da v17
+base e painel,cfo_ttm,38,23,11,0,0,27,0,8.6912,% do valor da v17
+base e painel,assets_average,24,15,7,0,0,17,0,6.4273,% do valor da v17
+base e painel,revenue_ytd_yoy_same_doc,12,7,12,0,0,0,0,38.1921,% do valor da v17
+base e painel,revenue_ytd_same_doc_prior_year,10,5,10,0,0,0,0,300.2389,% do valor da v17
+base e painel,revenue_ytd_same_doc,9,5,9,0,0,0,0,431.1917,% do valor da v17
+base e painel,cfo_assets_ttm,7,6,7,0,0,0,0,6.9913,% do valor da v17
+base e painel,assets_prior_year_at_current_cutoff,6,5,6,0,0,0,0,8.6103,% do valor da v17
+base e painel,revenue_ttm_yoy,5,5,5,0,0,0,0,1.6257,% do valor da v17
+base e painel,financial_debt_identified,1,1,0,0,0,0,1,,% do valor da v17
+"painel, na data",net_income_owners_ttm,660,114,618,0,0,42,0,9.8882,% do valor da v17
+"painel, na data",net_margin_ttm,426,84,416,0,0,10,0,8.3169,% do valor da v17
+"painel, na data",net_income_owners_quarter,397,95,365,0,0,32,0,19.3753,% do valor da v17
+"painel, na data",roe_total_ttm,366,86,338,0,0,28,0,9.4594,% do valor da v17
+"painel, na data",profit_before_tax_ttm,331,77,241,0,0,83,7,11.4238,% do valor da v17
+"painel, na data",net_income_total_ttm,282,71,243,0,0,31,8,12.1951,% do valor da v17
+"painel, na data",net_income_owners_ttm_prior_year_at_current_cutoff,264,84,243,0,0,21,0,0.6054,% do valor da v17
+"painel, na data",roa_ttm,259,68,228,0,0,31,0,13.8629,% do valor da v17
+"painel, na data",net_income_total_quarter,252,91,240,0,0,9,3,23.9404,% do valor da v17
+"painel, na data",discontinued_profit_ttm,235,45,155,0,0,80,0,100.0,% do valor da v17
+"painel, na data",ebitda_estimated_ttm,228,64,179,0,0,42,7,18.087,% do valor da v17
+"painel, na data",income_tax_ttm,192,56,102,0,0,83,7,29.5857,% do valor da v17
+"painel, na data",net_income_total_quarter_same_doc_prior_year,187,85,148,0,0,38,1,18.6737,% do valor da v17
+"painel, na data",ebitda_margin_estimated,183,59,144,0,0,39,0,13.0941,% do valor da v17
+"painel, na data",ebit_ttm,179,46,162,0,0,10,7,20.8355,% do valor da v17
+"painel, na data",net_income_total_quarter_same_doc,173,72,129,0,0,43,1,21.8355,% do valor da v17
+"painel, na data",net_income_total_ttm_prior_year_at_current_cutoff,170,68,161,0,0,9,0,2.7479,% do valor da v17
+"painel, na data",ebitda,169,46,88,0,0,74,7,19.4332,% do valor da v17
+"painel, na data",ebitda_ttm,169,46,88,0,0,74,7,19.4332,% do valor da v17
+"painel, na data",profit_before_tax_quarter,163,75,112,0,0,48,3,25.005,% do valor da v17
+"painel, na data",net_income_total_ytd_same_doc,154,71,149,0,0,3,2,18.2541,% do valor da v17
+"painel, na data",net_income_total_ytd_same_doc_prior_year,148,72,140,0,0,8,0,15.9211,% do valor da v17
+"painel, na data",research_tax_rate,145,53,101,0,0,44,0,4.0653,% do valor da v17
+"painel, na data",tax_rate_proxy,145,53,101,0,0,44,0,4.0653,% do valor da v17
+"painel, na data",nopat_proxy,143,50,96,0,0,47,0,5.591,% do valor da v17
+"painel, na data",nopat_research,142,50,96,0,0,46,0,5.591,% do valor da v17
+"painel, na data",ebitda_estimated_quarter,141,66,109,0,0,29,3,54.6095,% do valor da v17
+"painel, na data",net_debt_ebitda_estimated_identified,140,53,103,0,0,37,0,13.2762,% do valor da v17
+"painel, na data",net_debt_ebitda_estimated_without_leases,140,53,103,0,0,37,0,13.2762,% do valor da v17
+"painel, na data",dda_dva_ttm,138,35,120,0,0,18,0,35.9596,% do valor da v17
+"painel, na data",ebit_margin_ttm,137,41,131,0,0,6,0,10.7361,% do valor da v17
+"painel, na data",net_debt_ebitda_estimated_with_leases,137,52,100,0,0,37,0,14.095,% do valor da v17
+"painel, na data",net_income_total_ttm_yoy,132,55,125,0,0,7,0,6.1713,% do valor da v17
+"painel, na data",discontinued_profit_quarter,129,46,85,0,0,44,0,100.0,% do valor da v17
+"painel, na data",ebitda_margin,122,41,61,0,0,61,0,9.9972,% do valor da v17
+"painel, na data",roic_research,122,46,92,0,0,30,0,4.5663,% do valor da v17
+"painel, na data",net_income_total_ytd_yoy_same_doc,120,69,114,0,0,6,0,21.0677,% do valor da v17
+"painel, na data",net_income_total_quarter_yoy_same_doc,118,65,105,0,0,13,0,19.4299,% do valor da v17
+"painel, na data",invested_capital_prior_year,110,74,106,0,0,1,3,2.1609,% do valor da v17
+"painel, na data",invested_capital_average,107,72,102,0,0,4,1,0.893,% do valor da v17
+"painel, na data",ebitda_quarter,101,51,73,0,0,25,3,54.6095,% do valor da v17
+"painel, na data",ebit_quarter,97,43,85,0,0,9,3,53.9029,% do valor da v17
+"painel, na data",net_debt_ebitda,95,37,48,0,0,47,0,14.5515,% do valor da v17
+"painel, na data",net_debt_ebitda_identified,95,37,48,0,0,47,0,14.5515,% do valor da v17
+"painel, na data",net_debt_ebitda_without_leases,95,37,48,0,0,47,0,14.5515,% do valor da v17
+"painel, na data",ebit_quarter_same_doc_prior_year,94,53,58,0,0,35,1,35.8779,% do valor da v17
+"painel, na data",revenue_ttm,92,35,42,0,0,24,26,31.9532,% do valor da v17
+"painel, na data",net_debt_ebitda_with_leases,91,35,45,0,0,46,0,19.0623,% do valor da v17
+"painel, na data",dda_dva_quarter,88,27,73,0,0,15,0,71.6723,% do valor da v17
+"painel, na data",income_tax_quarter,88,57,40,0,0,45,3,54.0265,% do valor da v17
+"painel, na data",dda_estimated_ttm,83,25,54,0,0,29,0,254.9383,% do valor da v17
+"painel, na data",ebit_quarter_same_doc,82,37,37,0,0,44,1,41.312,% do valor da v17
+"painel, na data",asset_turnover_ttm,80,34,57,0,0,23,0,27.6921,% do valor da v17
+"painel, na data",dda_income_ttm,76,25,10,0,0,66,0,,% do valor da v17
+"painel, na data",roic_proxy,70,28,12,0,0,58,0,2.6493,% do valor da v17
+"painel, na data",revenue_quarter_same_doc_prior_year,64,31,30,0,0,33,1,48.5563,% do valor da v17
+"painel, na data",revenue_quarter_same_doc,61,27,19,0,0,41,1,55.8843,% do valor da v17
+"painel, na data",dda_estimated_quarter,60,32,35,0,0,25,0,70.0732,% do valor da v17
+"painel, na data",dda_dfc_candidate_ttm,52,19,28,0,0,23,1,20.1481,% do valor da v17
+"painel, na data",revenue_quarter,52,25,43,0,0,5,4,62.9885,% do valor da v17
+"painel, na data",ebit_quarter_yoy_same_doc,50,36,40,0,0,10,0,47.0268,% do valor da v17
+"painel, na data",ebit_ttm_prior_year_at_current_cutoff,46,33,43,0,0,3,0,1.7483,% do valor da v17
+"painel, na data",ebit_ttm_yoy,42,25,41,0,0,1,0,9.6774,% do valor da v17
+"painel, na data",ebit_ytd_same_doc_prior_year,42,36,36,0,0,6,0,36.8143,% do valor da v17
+"painel, na data",revenue_quarter_yoy_same_doc,42,24,34,0,0,8,0,77.4351,% do valor da v17
+"painel, na data",dda_income_quarter,40,28,17,0,0,23,0,75.0,% do valor da v17
+"painel, na data",ebit_ytd_yoy_same_doc,35,32,31,0,0,4,0,66.2549,% do valor da v17
+"painel, na data",assets_average,27,17,5,0,0,22,0,1.8628,% do valor da v17
+"painel, na data",dda_dfc_candidate_quarter,26,17,16,0,0,10,0,32.3962,% do valor da v17
+"painel, na data",ebit_ytd_same_doc,25,20,21,0,0,2,2,60.7821,% do valor da v17
+"painel, na data",equity_controlling_prior_year_at_current_cutoff,20,18,12,0,0,1,7,3.6069,% do valor da v17
+"painel, na data",revenue_ttm_prior_year_at_current_cutoff,15,11,12,0,0,3,0,7.9059,% do valor da v17
+"painel, na data",equity_controlling_average,14,14,10,0,0,1,3,1.5888,% do valor da v17
+"painel, na data",equity_noncontrolling_gate_prior_year_at_current_cutoff,14,13,6,0,0,1,7,12.6258,% do valor da v17
+"painel, na data",revenue_ytd_yoy_same_doc,14,12,12,0,0,2,0,81.0606,% do valor da v17
+"painel, na data",revenue_ytd_same_doc_prior_year,13,12,9,0,0,4,0,53.8557,% do valor da v17
+"painel, na data",equity_total_prior_year_at_current_cutoff,12,11,11,0,0,1,0,3.7256,% do valor da v17
+"painel, na data",invested_capital_research_average,11,11,9,0,0,1,1,1.8979,% do valor da v17
+"painel, na data",equity_total_average,10,10,9,0,0,1,0,1.7813,% do valor da v17
+"painel, na data",revenue_ytd_same_doc,9,9,7,0,0,0,2,107.1429,% do valor da v17
+"painel, na data",gross_debt_reported,8,6,0,1,0,0,7,8225.7554,% do valor da v17
+"painel, na data",cfo_assets_ttm,7,7,6,0,0,1,0,4.3835,% do valor da v17
+"painel, na data",equity_noncontrolling_prior_year_at_current_cutoff,7,7,6,0,0,1,0,12.6258,% do valor da v17
+"painel, na data",assets_prior_year_at_current_cutoff,6,6,5,0,0,1,0,3.7681,% do valor da v17
+"painel, na data",revenue_ttm_yoy,6,5,6,0,0,0,0,5.4545,% do valor da v17
+"painel, na data",cash,4,4,0,0,0,0,4,132206.8632,% do valor da v17
+"painel, na data",gross_debt_with_leases,4,3,0,0,0,0,4,14116.9753,% do valor da v17
+"painel, na data",gross_debt_without_leases,4,3,0,0,0,0,4,14116.9753,% do valor da v17
+"painel, na data",invested_capital,4,3,0,0,0,0,4,38.6671,% do valor da v17
+"painel, na data",invested_capital_research,4,3,0,0,0,0,4,38.6671,% do valor da v17
+"painel, na data",net_debt,4,3,0,0,0,0,4,79572.8618,% do valor da v17
+"painel, na data",net_debt_identified,4,3,0,0,0,0,4,79572.8618,% do valor da v17
+"painel, na data",net_debt_with_leases,4,3,0,0,0,0,4,79572.8618,% do valor da v17
+"painel, na data",net_debt_without_leases,4,3,0,0,0,0,4,79572.8618,% do valor da v17
+"painel, na data",capex_extended_ttm,3,1,3,0,0,0,0,18.6991,% do valor da v17
+"painel, na data",cfo_ttm_yoy,3,2,3,0,0,0,0,43.4719,% do valor da v17
+"painel, na data",financial_debt_identified,3,2,0,0,0,0,3,14116.9753,% do valor da v17
+"painel, na data",loans_long,3,3,0,0,0,0,3,60.211,% do valor da v17
+"painel, na data",cfo_quarter,2,1,2,0,0,0,0,91.6823,% do valor da v17
+"painel, na data",cfo_ytd_same_doc_prior_year,2,2,0,0,0,2,0,,% do valor da v17
+"painel, na data",debt_long,2,2,0,0,0,0,2,,% do valor da v17
+"painel, na data",debt_short,2,2,0,0,0,0,2,2334.5355,% do valor da v17
+"painel, na data",equity_controlling,2,1,0,0,0,0,2,,% do valor da v17
+"painel, na data",equity_noncontrolling_average,2,2,2,0,0,0,0,7.2998,% do valor da v17
+"painel, na data",equity_noncontrolling_gate,2,1,0,0,0,0,2,,% do valor da v17
+"painel, na data",loans_short,2,2,0,0,0,0,2,2334.5355,% do valor da v17
+"painel, na data",cfo_ttm_prior_year_at_current_cutoff,1,1,1,0,0,0,0,,% do valor da v17
+"painel, na data",cfo_ytd_same_doc,1,1,1,0,0,0,0,41.0768,% do valor da v17
+"painel, na data",cfo_ytd_yoy_same_doc,1,1,0,0,0,1,0,,% do valor da v17
+"painel, na data",fcf_quarter,1,1,1,0,0,0,0,81.2966,% do valor da v17
+"painel, na data",round7__ebit_ttm,1,1,1,0,0,0,0,0.6041,% do valor da v17
+"painel, na data",round7__revenue_ttm,1,1,1,0,0,0,0,1.2131,% do valor da v17
+"painel, reapresentado",net_income_owners_ttm,660,109,639,0,0,21,0,8.1723,% do valor da v17
+"painel, reapresentado",net_income_total_ttm,502,98,484,0,0,15,3,9.2808,% do valor da v17
+"painel, reapresentado",net_income_owners_quarter,378,93,349,0,0,29,0,13.2358,% do valor da v17
+"painel, reapresentado",dda_dfc_candidate_quarter,358,96,333,0,0,25,0,50.0,% do valor da v17
+"painel, reapresentado",ebitda_estimated_ttm,251,74,202,0,0,46,3,16.9567,% do valor da v17
+"painel, reapresentado",net_income_total_quarter,240,97,227,0,0,12,1,20.6462,% do valor da v17
+"painel, reapresentado",dda_dfc_candidate_ttm,224,76,183,0,0,41,0,40.1629,% do valor da v17
+"painel, reapresentado",ebit_ttm,221,54,209,0,0,9,3,17.1334,% do valor da v17
+"painel, reapresentado",net_debt_ebitda_estimated_with_leases,211,83,209,0,0,2,0,3.0283,% do valor da v17
+"painel, reapresentado",ebitda_ttm,191,61,128,0,0,60,3,16.9897,% do valor da v17
+"painel, reapresentado",dda_estimated_ttm,179,51,177,0,0,2,0,,% do valor da v17
+"painel, reapresentado",dda_estimated_quarter,170,66,147,0,0,23,0,47.3801,% do valor da v17
+"painel, reapresentado",ebitda_estimated_quarter,170,66,147,0,0,23,0,214.3046,% do valor da v17
+"painel, reapresentado",ebitda_margin_estimated,165,50,163,0,0,2,0,,% do valor da v17
+"painel, reapresentado",invested_capital_average,157,61,157,0,0,0,0,1.0735,% do valor da v17
+"painel, reapresentado",dda_income_quarter,151,56,146,0,0,5,0,,% do valor da v17
+"painel, reapresentado",ebitda_quarter,151,56,146,0,0,5,0,,% do valor da v17
+"painel, reapresentado",net_debt_ebitda_estimated_identified,146,45,145,0,0,1,0,,% do valor da v17
+"painel, reapresentado",net_debt_ebitda_estimated_without_leases,146,45,145,0,0,1,0,,% do valor da v17
+"painel, reapresentado",net_debt_ebitda_with_leases,121,73,119,0,0,2,0,3.228,% do valor da v17
+"painel, reapresentado",ebit_quarter,111,54,100,0,0,10,1,38.6449,% do valor da v17
+"painel, reapresentado",net_income_total_ttm_yoy,105,34,101,0,0,4,0,11.3488,% do valor da v17
+"painel, reapresentado",revenue_ttm,102,20,98,0,0,1,3,29.3259,% do valor da v17
+"painel, reapresentado",gross_debt_with_leases,98,63,98,0,0,0,0,2.8593,% do valor da v17
+"painel, reapresentado",lease_liabilities_identified,98,63,98,0,0,0,0,44.9994,% do valor da v17
+"painel, reapresentado",lease_outside,98,63,98,0,0,0,0,50.0,% do valor da v17
+"painel, reapresentado",lease_total,98,63,98,0,0,0,0,44.9994,% do valor da v17
+"painel, reapresentado",invested_capital,97,62,97,0,0,0,0,1.9158,% do valor da v17
+"painel, reapresentado",net_debt,97,62,97,0,0,0,0,3.5208,% do valor da v17
+"painel, reapresentado",net_debt_with_leases,97,62,97,0,0,0,0,3.5208,% do valor da v17
+"painel, reapresentado",invested_capital_prior_year,96,62,96,0,0,0,0,2.104,% do valor da v17
+"painel, reapresentado",dda_income_ttm,62,39,61,0,0,1,0,,% do valor da v17
+"painel, reapresentado",ebitda,62,39,61,0,0,1,0,,% do valor da v17
+"painel, reapresentado",ebitda_margin,61,38,60,0,0,1,0,,% do valor da v17
+"painel, reapresentado",net_debt_ebitda,59,36,58,0,0,1,0,,% do valor da v17
+"painel, reapresentado",net_debt_ebitda_identified,59,36,58,0,0,1,0,,% do valor da v17
+"painel, reapresentado",net_debt_ebitda_without_leases,59,36,58,0,0,1,0,,% do valor da v17
+"painel, reapresentado",revenue_quarter,49,17,46,0,0,2,1,67.1308,% do valor da v17
+"painel, reapresentado",ebit_ttm_yoy,46,16,46,0,0,0,0,22.6701,% do valor da v17
+"painel, reapresentado",capex_extended_quarter,10,6,10,0,0,0,0,38.7002,% do valor da v17
+"painel, reapresentado",revenue_ttm_yoy,7,4,7,0,0,0,0,2.5748,% do valor da v17
+"painel, reapresentado",financial_debt_identified,4,3,0,0,0,0,4,14116.9753,% do valor da v17
+"painel, reapresentado",net_debt_identified,4,3,0,0,0,0,4,79572.8618,% do valor da v17
+"painel, reapresentado",net_debt_without_leases,4,3,0,0,0,0,4,79572.8618,% do valor da v17
+"painel, reapresentado",capex_extended_ttm,3,2,3,0,0,0,0,17.106,% do valor da v17
