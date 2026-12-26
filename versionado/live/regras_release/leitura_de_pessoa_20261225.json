@@ -1,11 +1,12 @@
 {
  "id": "leitura_de_pessoa_20261225",
  "data": "2026-12-25",
- "descricao": "A receita de doze meses que uma pessoa leu nos documentos vale sobre o conflito entre as rotas e sobre a rota única da DRE: 003182 em 09/2013 e 03/2014 fica vazia, 004448 em 03/2026 fica com a soma, 022179 em 09/2014 e 009989 em 03/2014 ficam com o valor provado, e a 024392 em 2024 recebe o valor provado na visão da data. As exceções são as aprovadas em 30/11 e 05/12/2026; muda só o código, que não as respeitava nesses casos, e entra a da 009989.",
+ "descricao": "A receita de doze meses que uma pessoa leu nos documentos vale sobre o conflito entre as rotas e sobre a rota única da DRE: 003182 em 09/2013 e 03/2014 fica vazia, 004448 em 03/2026 fica com a soma, 022179 em 09/2014 e 009989 em 03/2014 ficam com o valor provado, e a 024392 em 2024 recebe o valor provado na visão da data. As exceções são as aprovadas em 30/11 e 05/12/2026; muda só o código, que não as respeitava nesses casos, e entra a da 009989. Em 26/12/2026 entram as da 026077 (sete datas, versionado/audits/receita_026077_20261226/prova.md), e a célula que a pessoa mandou deixar vazia fica vazia também quando o motor já tinha um valor.",
  "decisao": "Decisões do pesquisador de 30/11/2026 e 05/12/2026 (valor provado nos documentos)",
  "documentos": [
   "versionado/live/quebras_excecoes.json",
-  "versionado/audits/receita_apresentacao_20261129/prova_extremos.md"
+  "versionado/audits/receita_apresentacao_20261129/prova_extremos.md",
+  "versionado/audits/receita_026077_20261226/prova.md"
  ],
  "variaveis": [
   "revenue_ttm",

@@ -1,7 +1,7 @@
 {
  "id": "rota_dre_acordo_20261225",
  "data": "2026-12-25",
- "descricao": "Rota única da DRE: o número fica quando os dois cálculos de doze meses dão o mesmo",
+ "descricao": "Rota única da DRE: o número fica quando os dois cálculos de doze meses dão o mesmo. O lucro dos controladores e as cópias round7 da receita e do EBIT seguem a conta do líder: quando ele fica por essa regra, eles também ficam, e a marca está no cálculo do líder (26/12/2026)",
  "decisao": "pesquisador, cartão de 25/12/2026 22:29 UTC, \"Preencher quando os dois batem\"",
  "documentos": [
   "versionado/live/rota_dre.json",
@@ -244,6 +244,21 @@
    "meses": [
     0,
     12
+   ]
+  },
+  "net_income_owners_ttm": {
+   "fontes": [
+    "net_income_total_ttm"
+   ]
+  },
+  "round7__revenue_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "round7__ebit_ttm": {
+   "fontes": [
+    "ebit_ttm"
    ]
   }
  },
@@ -975,7 +990,8 @@
   "icpc09_agreement_ttm": {
    "fontes": [
     "net_income_owners_ttm",
-    "net_income_owners_icpc09_ttm"
+    "net_income_owners_icpc09_ttm",
+    "net_income_total_ttm"
    ]
   },
   "icpc09_agreement_quarter": {
@@ -1018,6 +1034,36 @@
    "meses": [
     0,
     12
+   ]
+  },
+  "net_income_owners_ttm": {
+   "fontes": [
+    "net_income_total_ttm"
+   ]
+  },
+  "net_income_owners_ttm_restated": {
+   "fontes": [
+    "net_income_total_ttm_restated"
+   ]
+  },
+  "round7__revenue_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "round7__revenue_ttm_restated": {
+   "fontes": [
+    "revenue_ttm_restated"
+   ]
+  },
+  "round7__ebit_ttm": {
+   "fontes": [
+    "ebit_ttm"
+   ]
+  },
+  "round7__ebit_ttm_restated": {
+   "fontes": [
+    "ebit_ttm_restated"
    ]
   }
  }

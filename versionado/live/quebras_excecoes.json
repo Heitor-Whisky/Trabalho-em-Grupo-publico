@@ -1,7 +1,7 @@
 {
- "versao": "quebras_excecoes_20261225",
- "data": "2026-12-25",
- "decisao": "Regra do pesquisador de 29/11/2026 (5a): TTM somado que cruza uma quebra usa a rota do acumulado, marcado, ou fica vazio; aqui, as células cujos documentos foram lidos; proven_value aceito pelo pesquisador em 30/11/2026 (valor montado dos documentos entregues até o corte, marcado); 05/12/2026: células da 011207 e da 022012 lidas nos documentos, e nota explicativa conhecida no corte vale como prova da ponte de reclassificação (decisão do pesquisador)",
+ "versao": "quebras_excecoes_20261226",
+ "data": "2026-12-26",
+ "decisao": "Regra do pesquisador de 29/11/2026 (5a): TTM somado que cruza uma quebra usa a rota do acumulado, marcado, ou fica vazio; aqui, as células cujos documentos foram lidos; proven_value aceito pelo pesquisador em 30/11/2026 (valor montado dos documentos entregues até o corte, marcado); 05/12/2026: células da 011207 e da 022012 lidas nos documentos, e nota explicativa conhecida no corte vale como prova da ponte de reclassificação (decisão do pesquisador); 26/12/2026: células da 026077, que trocou de apresentação no ITR 2T25 e de novo em 2026",
  "excecoes": [
   {
    "company_id": "BR_CVM_004448",
@@ -276,6 +276,77 @@
     "3.01"
    ],
    "known_at": "2015-02-04"
+  },
+  {
+   "company_id": "BR_CVM_026077",
+   "consolidated": true,
+   "reference_date": "2024-06-30",
+   "action": "keep_sum",
+   "motivo": "na data, os quatro trimestres e o ano estão na mesma apresentação da receita",
+   "proof": "data/audits/receita_026077_20261226/prova.md",
+   "visoes": [
+    "pit"
+   ],
+   "motivo_visoes": "Na reapresentada, parte dos trimestres ou o ano já vem na apresentação de 2025, e o resto, na anterior; sem todos na mesma, a célula fica vazia nessa visão.",
+   "outra_visao": "vazia"
+  },
+  {
+   "company_id": "BR_CVM_026077",
+   "consolidated": true,
+   "reference_date": "2024-09-30",
+   "action": "keep_sum",
+   "motivo": "na data, os quatro trimestres e o ano estão na mesma apresentação da receita",
+   "proof": "data/audits/receita_026077_20261226/prova.md",
+   "visoes": [
+    "pit"
+   ],
+   "motivo_visoes": "Na reapresentada, parte dos trimestres ou o ano já vem na apresentação de 2025, e o resto, na anterior; sem todos na mesma, a célula fica vazia nessa visão.",
+   "outra_visao": "vazia"
+  },
+  {
+   "company_id": "BR_CVM_026077",
+   "consolidated": true,
+   "reference_date": "2025-03-31",
+   "action": "keep_sum",
+   "motivo": "na data, os quatro trimestres e o ano estão na mesma apresentação da receita",
+   "proof": "data/audits/receita_026077_20261226/prova.md",
+   "visoes": [
+    "pit"
+   ],
+   "motivo_visoes": "Na reapresentada, parte dos trimestres ou o ano já vem na apresentação de 2025, e o resto, na anterior; sem todos na mesma, a célula fica vazia nessa visão.",
+   "outra_visao": "vazia"
+  },
+  {
+   "company_id": "BR_CVM_026077",
+   "consolidated": true,
+   "reference_date": "2025-06-30",
+   "action": "empty",
+   "motivo": "só o 2T25 está na apresentação nova do ITR 2T25; os outros três trimestres, na anterior",
+   "proof": "data/audits/receita_026077_20261226/prova.md"
+  },
+  {
+   "company_id": "BR_CVM_026077",
+   "consolidated": true,
+   "reference_date": "2026-03-31",
+   "action": "empty",
+   "motivo": "2025 está na apresentação da DFP de 2025, e 2026, na dos ITRs de 2026; o ano de 2025 nesta última não está em nenhum documento",
+   "proof": "data/audits/receita_026077_20261226/prova.md"
+  },
+  {
+   "company_id": "BR_CVM_026077",
+   "consolidated": true,
+   "reference_date": "2026-06-30",
+   "action": "empty",
+   "motivo": "2025 está na apresentação da DFP de 2025, e 2026, na dos ITRs de 2026; o ano de 2025 nesta última não está em nenhum documento",
+   "proof": "data/audits/receita_026077_20261226/prova.md"
+  },
+  {
+   "company_id": "BR_CVM_026077",
+   "consolidated": true,
+   "reference_date": "2026-09-30",
+   "action": "empty",
+   "motivo": "2025 está na apresentação da DFP de 2025, e 2026, na dos ITRs de 2026; o ano de 2025 nesta última não está em nenhum documento",
+   "proof": "data/audits/receita_026077_20261226/prova.md"
   }
  ]
 }

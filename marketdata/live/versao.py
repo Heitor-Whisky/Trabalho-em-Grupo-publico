@@ -129,13 +129,25 @@ def _contract_versions(preparo: dict) -> Optional[dict]:
     return {name: {k: v for k, v in entry.items() if isinstance(v, str) and k != "sha256"} for name, entry in contracts.items() if isinstance(entry, dict)}
 
 
+def _curated_rules(work: Path, preparo: Optional[dict]) -> Optional[str]:
+    """O sha256 do registro das regras curadas da rodada: o que o preparo gravou ou, na rodada que só copiou o registro da anterior (``--versao1``), o do
+    próprio registro, ao lado dos controles. A cópia é byte a byte, e os dois dão o mesmo sha256."""
+    from marketdata.live.vintage import APPLIED_RULES
+    from marketdata.utils.files import compute_file_sha256
+
+    curated = (preparo or {}).get("regras_curadas")
+    if isinstance(curated, dict) and curated.get("sha256"):
+        return curated["sha256"]
+    ledger = Path(work) / "insumos" / APPLIED_RULES
+    return compute_file_sha256(ledger) if preparo is not None and ledger.is_file() else None
+
+
 def panel_method(work: Path, root: Path, code: Optional[dict] = None) -> dict:
     """As partes do método do painel de uma rodada (pasta ``work``). ``code`` é a identidade do código vivo; por omissão, a de agora, somada à que o
     preparo gravou (as duas têm de ser a mesma para duas releases darem o mesmo digest). As regras de contrato vêm do preparo quando ele as gravou
     (regras_vivas), senão do estado de agora."""
     preparo_path = Path(work) / "preparo.json"
     preparo = json.loads(preparo_path.read_text("utf8")) if preparo_path.exists() else None
-    curated = (preparo or {}).get("regras_curadas")
     policy = (preparo or {}).get("politica_dos_controles")
     breaks = (preparo or {}).get("quebras_receita")
     now = digest(code) if code is not None else live_code()
@@ -144,7 +156,7 @@ def panel_method(work: Path, root: Path, code: Optional[dict] = None) -> dict:
         rules = digest({"conteudo": preparo.get("regras_vivas") or live_rules(root), "por_contrato": _contract_versions(preparo),
                         "registradas": preparo.get("regras_de_contrato")})
     return {"assinatura_compartilhada": shared_part(work, root),
-            "regras_curadas": curated.get("sha256") if isinstance(curated, dict) else None,
+            "regras_curadas": _curated_rules(work, preparo),
             "politica_dos_controles": digest(policy.get("depois")) if isinstance(policy, dict) else None,
             "quebras_receita": None if preparo is None else digest(bool(breaks)),
             "regras_de_contrato": rules,
