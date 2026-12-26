@@ -120,7 +120,7 @@ As outras 184 regras são de 37 documentos que chegam com a safra (183) e do 125
 
 ## As leituras para a versão seguinte (26/12/2026)
 
-Rodada com o commit cc67b38 do PR 251: 24.995 regras em 2.594 documentos.
+Rodada com o commit 96612ec do PR 251: 24.995 regras em 2.594 documentos. É a segunda: a revisão mudou o conteúdo de duas regras de um documento da safra, e o recibo guarda o sha256 do catálogo. Os números são os mesmos da primeira, no cc67b38.
 
 | Item | Esperado | Achado |
 |---|---|---|
@@ -129,4 +129,4 @@ Rodada com o commit cc67b38 do PR 251: 24.995 regras em 2.594 documentos.
 | Regras na rodada | 24.785 | 24.785 |
 | Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
 
-Ficam fora 210 regras: 209 de 39 documentos da safra e a do 125703. Contra a prova anterior entram na lista o 143189 (duas) e o 163164 (quatro), e o 162570 passa de quatro para 24. A prova levou nove minutos e chegou a 11,8 GB de memória. `prova_b1.json`, aqui, é o recibo dela, e `conferir_fase_f.py` o lê para fechar o B1.
+Ficam fora 210 regras: 209 de 39 documentos da safra e a do 125703. Contra a prova anterior entram na lista o 143189 (duas) e o 163164 (quatro), e o 162570 passa de quatro para 24. A prova levou dez minutos e chegou a 11,9 GB de memória. `prova_b1.json`, aqui, é o recibo dela, e `conferir_fase_f.py` o lê para fechar o B1.

@@ -1,6 +1,6 @@
 {
  "pasta": "/tmp/pb1cc",
- "segundos": 557.6,
+ "segundos": 605.0,
  "trocas": {
   "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v17_20261030\\account_controls_reviewed_v12.parquet": "/tmp/pb1cc/insumos/account_controls_reviewed_v12.parquet"
  },
@@ -51506,7 +51506,7 @@
   "regras_curadas": {
    "arquivo": "/tmp/pb1cc/insumos/regras_curadas_aplicadas.json",
    "regras": 24995,
-   "sha256": "31b4a22969921d6914f47b563360288e8b305aa797094311a028c44954b58c69"
+   "sha256": "04276208ff83a0f690a0965ae9e9b8a90cf561a4807138efa0d3ad76e26727ce"
   },
   "datas_de_prova": {
    "antes": [],
