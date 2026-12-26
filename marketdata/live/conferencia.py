@@ -231,15 +231,18 @@ def conferir(script: Path, argumentos: Sequence[str] = (), teto: Optional[float]
 
 # ---- funções para os scripts de conferência -------------------------------------------------------------------------------------------------
 
-def tarefa(modulo: str, funcao: str, argumentos: Optional[dict] = None, caminho: Optional[Path] = None) -> object:
+def tarefa(modulo: str, funcao: str, argumentos: Optional[dict] = None, caminho: Optional[Path] = None, cwd: Optional[Path] = None) -> object:
     """``modulo.funcao(**argumentos)`` num processo Python novo, e o resultado (JSON). A memória do processo volta ao sistema quando ele
     termina, então uma companhia não carrega o pico da anterior. ``caminho``: pasta a pôr no começo do sys.path do filho (a do script, para
-    uma função do próprio script em um módulo ao lado). Os argumentos e o resultado vão em JSON: caminhos como texto."""
+    uma função do próprio script em um módulo ao lado). Os argumentos e o resultado vão em JSON: caminhos como texto.
+    ``cwd``: a pasta de trabalho do filho, para o que se lê por caminho relativo; o código continua o de quem chama, mesmo que ela tenha outro marketdata. O motor tira dali também o sha256
+    de alguns dos seus arquivos, para a identidade: a que ele grava é a do marketdata da pasta."""
     with tempfile.TemporaryDirectory(prefix="conferir_") as pasta:
         entrada, saida = Path(pasta) / "entrada.json", Path(pasta) / "saida.json"
         entrada.write_text(json.dumps({"modulo": modulo, "funcao": funcao, "argumentos": argumentos or {}, "caminho": str(caminho) if caminho else None},
                                       ensure_ascii=False, default=str), encoding="utf-8")
-        resultado = subprocess.run([sys.executable, "-m", "marketdata.live.conferencia", "_tarefa", str(entrada), str(saida)], env=_ambiente())
+        resultado = subprocess.run([sys.executable, "-m", "marketdata.live.conferencia", "_tarefa", str(entrada), str(saida)],
+                                   cwd=str(cwd) if cwd else None, env=_ambiente({"PYTHONSAFEPATH": "1"} if cwd else None))
         if resultado.returncode != 0:
             raise RuntimeError(f"tarefa {modulo}.{funcao} falhou (código {resultado.returncode})")
         return json.loads(saida.read_text(encoding="utf-8"))["resultado"]

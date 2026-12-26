@@ -1,5 +1,6 @@
 """A prova das regras curadas e o ensaio do motor (marketdata/live/prova_regras.py), num mundo pequeno com as linhas de verdade de uma companhia
 (023140, 19 documentos de round16, que o git guarda) e o motor de verdade. O catálogo e os controles da v17 só existem no PC: aqui são feitos à mão."""
+import contextlib
 import json
 import shutil
 from pathlib import Path
@@ -63,6 +64,12 @@ def mundo(tmp_path_factory):
         (root / V17 / nome).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / V17 / nome, root / V17 / nome)
     basic = None
+    (root / "data").mkdir(exist_ok=True)
+    (root / "data/documento_citado.pdf").write_bytes(b"citado")
+    # a pasta dos dados tem o seu marketdata, de outro commit: o motor só tira o sha256 destes arquivos, e o que roda é o de quem chama
+    for nome in ("__init__", "analytics/advanced_indicators", "analytics/semantic_accounts", "analytics/research_indicators", "analytics/estimated_ebitda", "services/quarterly_research"):
+        (root / f"marketdata/{nome}.py").parent.mkdir(parents=True, exist_ok=True)
+        (root / f"marketdata/{nome}.py").write_text("raise RuntimeError('código da pasta dos dados')", encoding="utf8")
     for etapa in update.STAGES:
         for sufixo in update.VARIANTS.values():
             cfg = json.loads((ROOT / V17 / f"{etapa}_config_v17{sufixo}.json").read_text("utf8"))
@@ -76,6 +83,9 @@ def mundo(tmp_path_factory):
                 if chave == "dictionary":
                     for regra in [*catalogo.get("accounts", []), *catalogo.get("components", {}).values()]:
                         regra.pop("source_variants", None)
+                    # um documento citado por caminho relativo, como os do PC: o motor o lê a partir da pasta dos dados
+                    [*catalogo.get("accounts", []), *catalogo.get("components", {}).values()][0]["source_variants"] = [{"source": "data/documento_citado.pdf", "source_sha256": compute_file_sha256(root / "data/documento_citado.pdf"),
+                                                                   "statement": "DRE", "code": "9.99", "names": ["nenhuma"], "document_key": "nenhum"}]
                 _grava(root / texto, catalogo)
     pasta = root / "projecao"
     shutil.copytree((root / tabelas[0].relative_to(ROOT)).parent, pasta / "accounting_released")
@@ -90,7 +100,8 @@ def mundo(tmp_path_factory):
     for etapa in pr._Rodada("x", root).anchor_json("configs", "run_pit_v17.json")["stages"]:
         cfg = root / "projecao" / f"{etapa['name']}.json"
         _grava(cfg, {k: v for k, v in pr.aqui(json.loads(Path(etapa["config"]).read_text("utf8")), root).items() if k != "account_controls"})
-        contas, _ = ingest.project(pasta, etapa | {"config": str(cfg)}, root / "projetado")
+        with contextlib.chdir(root):
+            contas, _ = ingest.project(pasta, etapa | {"config": str(cfg)}, root / "projetado")
         for sufixo in update.VARIANTS.values():
             alvo = root / "data/audits/v17_20261030" / f"{etapa['name']}_candidate_accounts_v17{sufixo}.parquet"
             alvo.parent.mkdir(parents=True, exist_ok=True)
@@ -195,6 +206,7 @@ def test_o_ensaio_mostra_so_o_efeito_do_conjunto(mundo, provado, tmp_path):
     """O motor de verdade, sem e com a regra da receita: a receita do trimestre triplica nas duas visões, e o lucro, de outra regra curada, não se move."""
     root, _ = mundo
     controles = Path(provado[1]["controles"]["controles"])
+    assert Path.cwd() != root  # o código está numa pasta e os dados noutra, como numa cópia de trabalho com MARKETDATA_ROOT
     resumo = pr.ensaio(root, controles, [COMPANHIA], ["RECEITA_"], tmp_path)
     assert resumo["regras"] == 1 and resumo["veredito"] == pr.A_LER and resumo["celulas_que_mudam"] > 0
     celulas = pl.read_csv(tmp_path / "ensaio/celulas.csv", infer_schema_length=0)
@@ -208,7 +220,7 @@ def test_o_ensaio_mostra_so_o_efeito_do_conjunto(mundo, provado, tmp_path):
 
 
 def test_companhia_sem_regra_que_muda_reprova_o_ensaio(mundo, provado, tmp_path, monkeypatch):
-    def finais(modulo, funcao, pedido):
+    def finais(modulo, funcao, pedido, cwd):
         lado = Path(pedido["rodar"]).parents[1].name
         valor = {"sem": 1.0, "com": 2.0}[lado]
         alvo = tmp_path / f"{Path(pedido['rodar']).parents[2].name}_{lado}.parquet"
