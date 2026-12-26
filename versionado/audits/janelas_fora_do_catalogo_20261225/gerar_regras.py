@@ -59,7 +59,8 @@ def texto(r):
 
 
 def quadro(r):
-    return f"DRE, {r['start_date']} a {r['end_date']}" if r["start_date"] else f"Balanço, {r['end_date']}"
+    nome = {"DRE": "DRE", "DVA": "Valor adicionado"}.get(r["statement_type"])
+    return f"{nome}, {r['start_date']} a {r['end_date']}" if nome else f"Balanço, {r['end_date']}"
 
 
 def regra(r):

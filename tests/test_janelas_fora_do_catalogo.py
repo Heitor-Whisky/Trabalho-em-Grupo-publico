@@ -1,4 +1,5 @@
 """As regras das janelas que a busca de erros de conta propôs fora do catálogo (25/12/2026)."""
+import csv
 import importlib.util
 import json
 from pathlib import Path
@@ -74,3 +75,39 @@ def test_na_011223_os_controladores_vem_da_individual_e_os_minoritarios_ficam_va
     """O total do segundo trimestre carrega os minoritários omitidos no primeiro: o resto dele não prova a parte."""
     certo = {(r["match"]["start_date"], r["match"]["account_code"]): r.get("corrected_value") for r in gerador.regras() if r["match"]["document_id"] == "163164"}
     assert certo == {("2026-04-01", "3.11.01"): "59535000", ("2026-04-01", "3.11.02"): None, ("2025-04-01", "3.11.01"): "-37035000", ("2025-04-01", "3.11.02"): None}
+
+
+def test_a_janela_na_base_nova_fecha_e_guarda_o_lucro_final():
+    """A operação descontinuada muda de lugar, e o lucro final é o publicado: as contas corrigidas somam entre si e vão da continuada (3.09) à descontinuada (3.10)."""
+    janelas = {}
+    with (PASTA / "linhas.csv").open(encoding="utf8", newline="") as arquivo:
+        for r in csv.DictReader(arquivo):
+            if "base que o ano não usa mais" in r["prova"]:
+                janelas.setdefault((r["document_id"], r["start_date"], r["end_date"]), {})[r["account_code"]] = (int(r["publicado"]), int(r["certo"]))
+    assert len(janelas) == 12
+    for contas in janelas.values():
+        muda = {k: certo - publicado for k, (publicado, certo) in contas.items()}
+        assert abs(muda["3.09"] + muda["3.10"]) <= 1000 and abs(muda["3.05"] - muda.get("3.03", 0) - muda["3.04"]) <= 1000
+        assert abs(muda["3.07"] - muda["3.05"] - muda.get("3.06", 0)) <= 1000 and abs(muda["3.10"] - muda.get("3.10.01", 0) - muda.get("3.10.02", 0)) <= 1000
+
+
+def quadro(receita, bruto, ebit, continuada, descontinuada):
+    return dict(zip(("3.01", "3.03", "3.05", "3.09", "3.10", "3.11"), (receita, bruto, ebit, continuada, descontinuada, continuada + descontinuada)))
+
+
+@pytest.mark.parametrize("troca, achados", [
+    ({}, 1),
+    ({"comparativa": quadro(100, 50, 70, 60, 0)}, 0),  # o comparativo já vem na base nova
+    ({"ano": quadro(400, 200, 130, 100, 50)}, 0),  # o ano voltou à base antiga
+    ({"semestre": quadro(200, 100, 90, 70, 0)}, 0),  # o lucro final também mudou: não é troca de lugar
+])
+def test_a_busca_da_base_antiga_pede_todos_os_criterios(troca, achados):
+    spec = importlib.util.spec_from_file_location("procurar_base_antiga", PASTA / "procurar_base_antiga.py")
+    busca = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(busca)
+    q = {"semestre": quadro(200, 100, 100, 80, 0), "ano": quadro(400, 200, 180, 150, 0), "comparativa": quadro(100, 50, 20, 10, 50)} | troca
+    proprias = {("000001", True, *janela): v for janela, v in {("2020-01-01", "2020-03-31"): quadro(100, 50, 20, 10, 50), ("2020-04-01", "2020-06-30"): quadro(100, 50, 30, 20, 0),
+                ("2020-01-01", "2020-06-30"): q["semestre"], ("2020-01-01", "2020-09-30"): quadro(300, 150, 140, 110, 0), ("2020-01-01", "2020-12-31"): q["ano"],
+                ("2021-01-01", "2021-03-31"): quadro(100, 50, 40, 30, 0)}.items()}
+    achado = list(busca.casos(proprias, {("000001", True, "2020-01-01", "2020-03-31"): q["comparativa"]}))
+    assert len(achado) == achados and (not achado or achado[0][3:6] == ("3.05", "20", "70"))
