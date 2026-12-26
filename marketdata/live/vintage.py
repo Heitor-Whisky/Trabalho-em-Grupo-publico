@@ -6,13 +6,14 @@ What this module does is what preparar_v16.py and preparar_v17.py did by hand fo
 import hashlib
 import json
 import shutil
+import tempfile
 from pathlib import Path
 from typing import Optional
 
 import polars as pl
 
 from marketdata.live import download, ingest
-from marketdata.utils.files import atomic_write_parquet, compute_file_sha256
+from marketdata.utils.files import atomic_write_parquet, compute_file_sha256, replace_file
 from marketdata.utils.insumos import insumo
 
 CATALOG = Path(insumo("v17_catalogo_controles"))
@@ -298,7 +299,7 @@ def repeated_steps(existing: pl.DataFrame, again: pl.DataFrame) -> list:
 
 def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list, ledger: Optional[list], basic_config: dict, allowance: dict,
                        before_live: Optional[dict] = None, way_out: str = VINTAGE_WAY_OUT, source: str = "a safra",
-                       before_catalog: Optional[dict] = None) -> tuple:
+                       before_catalog: Optional[dict] = None, failed: Optional[list] = None) -> tuple:
     """The controls of documents of the earlier run done again with the current curated rules and control policy. ``rows`` holds the released rows of each
     document, from the vintage; ``before_live`` the live part of the policy the earlier controls were written with (ingest.LIVE_CONTROL_RULES then), None for
     the current one; ``before_catalog`` the catalog with the proof dates they were written with (EVIDENCE_DATES), None for ``catalog``.
@@ -311,7 +312,8 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
     receipt lists each one in so_aviso_diferente (pesquisador, cartão de 23/12/2026). The proof reads the histories without the steps that repeat the one
     before (without_repeated_steps): v17 wrote some documents without them (115809 v2, BrasilAgro, in 24/12/2026), and the receipt lists each row
     that differs only by them, with the dates of both sides, in passo_repetido. A document already up to date stays. A document missing
-    from the vintage, or one that does not give its rows back, stops the preparation. Returns the new frame and the receipt."""
+    from the vintage, or one that does not give its rows back, stops the preparation; with ``failed``, a list, the problems go to it instead, for the caller that goes on to the next batch and stops
+    after the last one. Returns the new frame and the receipt."""
     curated_ids = {r["rule_id"] for r in rules}
     v17 = [r for r in catalog["rules"] if r["rule_id"] not in curated_ids]
     v17_ids = {r["rule_id"] for r in v17}
@@ -366,8 +368,9 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
                          "regras": sorted(r["rule_id"] for r in rules if rule_document(r) == key)} | ({"so_aviso_diferente": notices} if notices else {})
         if repeated:
             receipt[name]["passo_repetido"] = repeated
-    if problems:
+    if problems and failed is None:
         raise RuntimeError(way_out + "; ".join(problems))
+    (failed if failed is not None else []).extend(problems)
     if not replaced:
         return old, receipt
     out = pl.concat([old.filter(~pl.col("canonical_id").is_in([i for ids, _ in replaced.values() for i in ids])), *[new for _, new in replaced.values()]]).sort("canonical_id")
@@ -381,12 +384,12 @@ RELEASED_CONTENT = ("raw_analytic_value", "analytic_value", "raw_quality_status"
                     "consolidated", "reference_date", "start_date", "end_date", "exercise_order", "equity_column", "scale", "currency")
 
 
-def released_document_rows(paths: list, keys: list) -> dict:
+def released_document_rows(paths: list, keys: list, shapes: Optional[list] = None) -> dict:
     """The released rows of each (document_id, filing_version) of ``keys`` in the released tables of v17 (accounting_released, which keep every version,
     marketdata/live/update.py RELEASED), for a full preparation. A vintage brings only the archives of its seven years, and the curated rules reach older
     documents (fase F, bloqueio B1, 19/12/2026). One row per canonical_id, as versao1.stored_rows; the same canonical_id in two tables with a different
     content (RELEASED_CONTENT, the columns all of them have) stops, as ingest.component_rows does: which copy comes first is not a rule. None for a key no
-    table has: refreshed_controls stops on it."""
+    table has: refreshed_controls stops on it. ``shapes``: empty frames of the tables, for a part of the keys to come with the columns and types of the whole."""
     keys = sorted(set(keys))
     if not keys:
         return {}
@@ -399,6 +402,7 @@ def released_document_rows(paths: list, keys: list) -> dict:
             frames.append(part)
     every = None
     if frames:
+        frames = [*(shapes or []), *frames]
         every = pl.concat(frames, how="diagonal_relaxed")
         shared = [c for c in RELEASED_CONTENT if all(c in f.columns for f in frames)]
         content = every.select("canonical_id", *[pl.col(c).cast(pl.String) for c in shared]).unique()
@@ -412,6 +416,85 @@ def released_document_rows(paths: list, keys: list) -> dict:
         part = every.filter((pl.col("document_id") == key[0]) & (pl.col("filing_version") == key[1])) if every is not None else None
         out[key] = part if part is not None and part.height else None
     return out
+
+
+ROWS_PER_BATCH = 400_000  # released rows held at a time; the 2.597 documents of 26/12/2026 together took over 4 GB
+ROWS_PER_PART = 200_000  # rows of the controls file sorted at a time
+
+
+class ReleasedRows:
+    """The released_document_rows of ``keys`` in batches of ROWS_PER_BATCH, in the order of the keys: iterating gives one dict per batch. Each document comes with the
+    rows, columns and types it has when all are read at once."""
+
+    def __init__(self, paths: list, keys: list, limit: int = ROWS_PER_BATCH):
+        keys, ids = sorted(set(keys)), sorted({d for d, _ in keys})
+        heights, self.tables, self.shapes = {}, {}, []
+        for path in paths if ids else []:
+            table = pl.scan_parquet(path).with_columns(pl.col("document_id").cast(pl.String), pl.col("filing_version").cast(pl.Int64))
+            found = table.select("document_id", "filing_version").filter(pl.col("document_id").is_in(ids)).group_by("document_id", "filing_version").len().collect()
+            if not found.height:
+                continue
+            self.shapes.append(table.head(0).collect())
+            self.tables[path] = {(d, v) for d, v, _ in found.iter_rows()}
+            for d, v, n in found.iter_rows():
+                heights[d, v] = heights.get((d, v), 0) + n
+        self.present, self.batches, size = set(keys) & set(heights), [], 0
+        for key in keys:
+            if not self.batches or size + heights.get(key, 0) > limit:
+                self.batches.append([])
+                size = 0
+            self.batches[-1].append(key)
+            size += heights.get(key, 0)
+
+    def __iter__(self):
+        for keys in self.batches:
+            yield released_document_rows([p for p, has in self.tables.items() if has & set(keys)], keys, self.shapes)
+
+    def without_row(self, rules: list) -> list:
+        """The rules that reach a document the tables have and select a row they lack in it."""
+        mine = sorted((r for r in rules if rule_document(r) in self.present), key=rule_document)
+        ids, found = [r["match"]["canonical_id"] for r in mine], set()
+        for path in self.tables if ids else []:
+            rows = pl.scan_parquet(path).select("canonical_id", pl.col("document_id").cast(pl.String), pl.col("filing_version").cast(pl.Int64))
+            found |= set(rows.filter(pl.col("canonical_id").is_in(ids)).collect().iter_rows())
+        return [r for r in mine if (r["match"]["canonical_id"], *rule_document(r)) not in found]
+
+
+def refreshed_file(controls: Path, batches, rules: list, target: Path, refresh) -> tuple:
+    """refreshed_controls over the released rows of ReleasedRows, written to ``target``: the same rows in the same order as with the whole file and every document in
+    memory. Each batch reads only its rows of ``controls`` and leaves the result on disk; the file is then sorted and written in parts. ``refresh(old, rows, failed)``
+    is refreshed_controls with everything else set. Returns the receipt and the number of rows; the problems of every batch stop it together."""
+    mine, receipt, failed, seen, written = by_document(rules), {}, [], [], []
+    with tempfile.TemporaryDirectory(prefix="controles_", dir=target.parent) as folder:
+        folder = Path(folder)
+        for rows in batches:
+            ids = {i for frame in rows.values() if frame is not None for i in frame["canonical_id"].to_list()}
+            ids |= {r["match"]["canonical_id"] for key in rows for r in mine.get(key, [])}
+            old = pl.scan_parquet(controls).filter(pl.col("canonical_id").is_in(sorted(ids))).collect()
+            new, done = refresh(old, rows, failed)
+            receipt |= done
+            if any(d["estado"] == "refeito" for d in done.values()):
+                seen += old["canonical_id"].to_list()
+                written.append(folder / f"lote_{len(written)}.parquet")
+                new.write_parquet(written[-1])
+        if failed:
+            raise RuntimeError(FULL_WAY_OUT + "; ".join(failed))
+        if not written:
+            old = pl.read_parquet(controls)
+            atomic_write_parquet(target, old)
+            return receipt, old.height
+        kept, again = pl.scan_parquet(controls).filter(~pl.col("canonical_id").is_in(seen)), pl.scan_parquet(written)
+        ids = pl.concat([kept.select("canonical_id").collect(), again.select("canonical_id").collect()])["canonical_id"].sort()
+        if ids.is_duplicated().any():
+            raise ValueError("controles: linhas repetidas")
+        edges, parts = [*ids.gather_every(ROWS_PER_PART).to_list(), None], []
+        for first, after in zip(edges, edges[1:]):
+            inside = (pl.col("canonical_id") >= first) & (pl.lit(True) if after is None else pl.col("canonical_id") < after)
+            parts.append(folder / f"parte_{len(parts):05d}.parquet")
+            pl.concat([kept.filter(inside).collect(), again.filter(inside).collect()]).sort("canonical_id").write_parquet(parts[-1])
+        pl.scan_parquet(parts).sink_parquet(folder / "inteiro.parquet", compression="zstd", row_group_size=100_000)
+        replace_file(folder / "inteiro.parquet", target)
+        return receipt, ids.len()
 
 
 def full_controls(root: Path, controls: Path, documents: list, released_paths, basic_config: dict, allowance: dict, inputs: Path) -> Optional[dict]:
@@ -441,22 +524,20 @@ def full_controls(root: Path, controls: Path, documents: list, released_paths, b
     if redated and copied:
         before_catalog = before_catalog | {"rules": before_catalog["rules"] + copied}
     stale = sorted(set(stale_documents(rules, ledger, run_documents)) | set(by_policy) | set(redated))
-    rows = released_document_rows(released_paths(), stale) if stale else {}
-    absent = [f"{d} v{v} ({r['rule_id']}, {r['match']['canonical_id']})" for (d, v), frame in sorted(rows.items()) if frame is not None
-              for r in rules if rule_document(r) == (d, v) and r["match"]["canonical_id"] not in set(frame["canonical_id"].to_list())]
+    rows = ReleasedRows(released_paths() if stale else [], stale)
+    absent = ["{} v{} ({}, {})".format(*rule_document(r), r["rule_id"], r["match"]["canonical_id"]) for r in rows.without_row(rules)]
     if absent:  # M1 of the review of PR 115: a rule whose row the released tables lack stops here, with its document, and not at the guard
         raise RuntimeError(f"preparo completo: {len(absent)} regras curadas selecionam linha que as tabelas liberadas da v17 não têm: {absent[:5]}")
     ingest.validated_rules(catalog)
-    refreshed, receipt = refreshed_controls(pl.read_parquet(controls), rows, catalog, rules, ledger, basic_config, allowance, before_live,
-                                            way_out=FULL_WAY_OUT, source="a v17 liberada", before_catalog=before_catalog)
     target = inputs / controls.name
-    atomic_write_parquet(target, refreshed)
+    receipt, height = refreshed_file(controls, rows, rules, target, lambda old, part, failed: refreshed_controls(
+        old, part, catalog, rules, ledger, basic_config, allowance, before_live, source="a v17 liberada", before_catalog=before_catalog, failed=failed))
     out = {"controles": str(target), "controles_refeitos": receipt, "regras_curadas": write_ledger(inputs, rules, allowance, dates),
            "datas_de_prova": {"antes": dates_before, "depois": dates},
            "regras_na_rodada": rules_in_run(rules, run_documents),
            "politica_dos_controles": {"antes": policy, "depois": ingest.control_policy(), "documentos_refeitos_pela_politica": [f"{d} v{v}" for d, v in by_policy],
                                       "tolerancia_sha256": allowance_digest(allowance)},
-           "linhas": {"antes": pl.scan_parquet(controls).select(pl.len()).collect().item(), "depois": refreshed.height}}
+           "linhas": {"antes": pl.scan_parquet(controls).select(pl.len()).collect().item(), "depois": height}}
     if copied:
         (inputs / FIRST_VERSION_RULES).write_bytes((controls.parent / FIRST_VERSION_RULES).read_bytes())
         out["regras_copiadas_versao1"] = len(copied)

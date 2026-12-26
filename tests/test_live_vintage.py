@@ -661,6 +661,54 @@ def test_released_rows_of_old_documents_come_from_the_released_tables(tmp_path, 
     assert vintage.released_document_rows([], [KEY]) == {KEY: None} and vintage.released_document_rows(tables(), []) == {}
 
 
+def test_released_rows_in_batches_are_the_same_as_all_at_once(tmp_path, monkeypatch):
+    """A preparo completo of 2.597 documents took over 4 GB with every released row in memory: the batches give the same rows, columns and types, one batch at a time."""
+    names, tables = ("100", "162721", "200", "300"), []
+    for n, chosen in enumerate((names[:2], names[1:3], names[3:])):
+        frame = pl.concat([document_rows().with_columns(pl.lit(d).alias("document_id"), pl.format("{}_{}", pl.lit(d), "canonical_id").alias("canonical_id")) for d in chosen])
+        frame = frame.with_columns(pl.col("filing_version").cast(pl.Int32), *([pl.lit("x").alias("so_na_primeira")] if n == 0 else []))
+        tables.append(tmp_path / f"liberadas_{n}.parquet")
+        frame.write_parquet(tables[-1])
+    keys = [("555", 1), *((d, 1) for d in names), ("100", 2)]
+    whole, rows = vintage.released_document_rows(tables, keys), vintage.ReleasedRows(tables, [*keys, keys[0]], limit=4)
+    read, sizes = vintage.released_document_rows, []
+    monkeypatch.setattr(vintage, "released_document_rows", lambda paths, asked, shapes: sizes.append(len(paths)) or read(paths, asked, shapes))
+    parts = list(rows)
+    assert [k for part in parts for k in part] == sorted(keys) and len(parts) > 1 and max(sizes) < len(tables)
+    for key, frame in (item for part in parts for item in part.items()):
+        assert (frame is None) == (whole[key] is None) and (frame is None or frame.equals(whole[key]) and frame.schema == whole[key].schema)
+    rules = [curated(i, canonical_id=c) | {"match": curated(i, canonical_id=c)["match"] | {"document_id": d}} for i, d, c in
+             (("tem", "200", "200_r1"), ("falta", "200", "r9"), ("de_outro", "300", "200_r1"), ("sem_documento", "555", "r1"))]
+    assert [r["rule_id"] for r in rows.without_row(rules)] == ["falta", "de_outro"]
+    assert list(vintage.ReleasedRows([], [])) == []
+
+
+def test_the_controls_written_in_batches_are_those_done_at_once(tmp_path, monkeypatch):
+    monkeypatch.setattr(ingest, "accounting_controls", fake_controls)
+    documents = [f"{n}" for n in range(100, 109)]
+
+    def named(frame, d):
+        return frame.with_columns(pl.format("{}_{}", "canonical_id", pl.lit(d)).alias("canonical_id"))  # r1_100, r1_101: the documents mix in the order of the file
+
+    released = pl.concat([named(document_rows(), d).with_columns(pl.lit(d).alias("document_id"), pl.lit(1, pl.Int64).alias("filing_version")) for d in documents])
+    released.write_parquet(tmp_path / "liberadas.parquet")
+    controls, target = tmp_path / "controles.parquet", tmp_path / "novos.parquet"
+    old = pl.concat([fake_controls(released, {"rules": []}, {}, {}).select(FILE_COLUMNS), treated(canonical_id="z", account_code="3.01").select(FILE_COLUMNS)]).sort("canonical_id")
+    old.write_parquet(controls)
+    rules = [curated(f"N{d}", canonical_id=f"r1_{d}") | {"match": curated("N", canonical_id=f"r1_{d}")["match"] | {"document_id": d}} for d in documents[::2]]
+    refresh = lambda old, rows, failed: vintage.refreshed_controls(old, rows, {"rules": rules}, rules, None, {}, {}, failed=failed)  # noqa: E731
+    monkeypatch.setattr(vintage, "ROWS_PER_PART", 4)
+    keys = [(d, 1) for d in documents]
+    whole, receipt = vintage.refreshed_controls(old, vintage.released_document_rows([tmp_path / "liberadas.parquet"], keys), {"rules": rules}, rules, None, {}, {})
+    batches = vintage.ReleasedRows([tmp_path / "liberadas.parquet"], keys, limit=5)
+    assert len(batches.batches) > 2
+    assert vintage.refreshed_file(controls, batches, rules, target, refresh) == (receipt, whole.height)
+    assert pl.read_parquet(target).equals(whole) and pl.read_parquet_schema(target) == whole.schema and not list(tmp_path.glob("controles_*"))
+    absent = [*keys, ("900", 1), ("050", 1)]  # the problems of every batch come together
+    with pytest.raises(RuntimeError, match="050 v1: .*; 900 v1: "):
+        vintage.refreshed_file(controls, vintage.ReleasedRows([tmp_path / "liberadas.parquet"], absent, limit=5), rules, target, refresh)
+
+
 def test_a_full_preparation_applies_the_curated_rules_to_old_documents_with_proof(tmp_path, monkeypatch):
     rule = curated("N")
     controls, documents, tables, inputs = full_setup(tmp_path, monkeypatch, [rule])

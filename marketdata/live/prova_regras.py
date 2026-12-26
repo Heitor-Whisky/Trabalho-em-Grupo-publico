@@ -13,6 +13,7 @@ Três passos, nesta ordem:
 
 Insumo que falta para com ``InsumoAusente`` e a lista do que falta. Nada aqui escreve em ``versionado/`` nem muda a v17.
 Este módulo fica fora do fecho de imports da rodada (``marketdata/utils/code_identity.py``)."""
+import contextlib
 import json
 import re
 import tempfile
@@ -302,8 +303,9 @@ def _configurar(rodada: _Rodada, visao: str, lado: str, controles: Path, companh
         etapas[etapa["name"]] = aqui(json.loads(Path(etapa["config"]).read_text("utf8")), rodada.root)
         arquivos |= {f"{etapa['name']}.{k}": etapas[etapa["name"]][k] for k in CATALOGOS_DO_MOTOR if etapas[etapa["name"]].get(k)}
     _exigir(arquivos)
-    _exigir({f"documento de {nome}: {fonte}": fonte for nome, caminho in arquivos.items() if nome.split(".")[-1] in CATALOGOS_DO_MOTOR
-             for fonte in sorted(_fontes(json.loads(Path(caminho).read_text("utf8"))))})
+    with contextlib.chdir(rodada.root):  # os documentos citados por caminho relativo estão na pasta dos dados, que pode não ser a do código (MARKETDATA_ROOT)
+        _exigir({f"documento de {nome}: {fonte}": fonte for nome, caminho in arquivos.items() if nome.split(".")[-1] in CATALOGOS_DO_MOTOR
+                 for fonte in sorted(_fontes(json.loads(Path(caminho).read_text("utf8"))))})
     fora = sorted(set(companhias) - set(pl.read_parquet(rodar["selection"])["company_id"]))
     if fora:
         raise ValueError(f"companhias fora da seleção da v17: {fora}")
@@ -369,7 +371,7 @@ def ensaio(root: Path, controles: Path, companhias: Sequence[str], prefixos: Seq
     pedidos = {(visao, lado): _configurar(rodada, visao, lado, lados[lado], companhias, saida) for visao in update.VARIANTS for lado in lados}
     partes = []
     for visao in update.VARIANTS:
-        finais = {lado: Path(conferencia.tarefa("marketdata.live.prova_regras", "_rodar", pedidos[visao, lado])) for lado in lados}
+        finais = {lado: Path(conferencia.tarefa("marketdata.live.prova_regras", "_rodar", pedidos[visao, lado], cwd=root)) for lado in lados}
         partes.append(comparar(finais["sem"], finais["com"], visao))
     celulas = pl.concat(partes)
     celulas.write_csv(saida / "celulas.csv")
