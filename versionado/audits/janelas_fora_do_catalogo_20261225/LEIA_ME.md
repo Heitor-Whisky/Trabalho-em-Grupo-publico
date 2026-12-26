@@ -11,14 +11,14 @@ A busca de erros de conta que entra no pacote (PR 244) propôs 189 janelas que o
 
 A lista da busca mudou depois da revisão do PR 244. As listas novas têm 220 janelas diferentes por ler, e 139 não estavam nas 189. O resultado delas está em `janelas_lidas_lista_nova.csv`: 15 corrigidas aqui, 55 já tratadas, 62 ficam como publicado e 7 esperam a próxima atualização.
 
-Os mesmos erros foram procurados em todos os documentos liberados. Depois da rodada definitiva entraram as leituras da lista da próxima rodada (seção própria, abaixo). Ao todo são **1.545 regras em 623 documentos** (`linhas.csv`) e 12 valores em 11 documentos em que a regra de escala da v17 já ocupa a linha (`escala_valores.json`).
+Os mesmos erros foram procurados em todos os documentos liberados. Depois da rodada definitiva entraram as leituras da lista da próxima rodada (seção própria, abaixo). Ao todo são **1.617 regras em 626 documentos** (`linhas.csv`) e 12 valores em 11 documentos em que a regra de escala da v17 já ocupa a linha (`escala_valores.json`).
 
 ## Os critérios, iguais para todas as companhias
 
 1. **Partes em zero (822 linhas, mais as 12 de escala).** A demonstração consolidada traz o lucro total e zero nas duas partes, a dos controladores (3.11.01) e a dos minoritários (3.11.02). É um campo não preenchido, quase sempre na coluna comparativa. O lucro da demonstração individual é, por construção, a parte dos controladores. Quando ele é igual ao total, os minoritários têm mesmo zero e o lucro é todo dos controladores. Folga de R$ 1 mil, e nenhuma quando o total é menor que R$ 1 milhão. Hoje o motor esvazia a parte dos controladores em quase todas: só a resolve quando o balanço do mesmo documento, na mesma data, mostra minoritários zero, e a coluna comparativa não tem esse balanço. A mutação do patrimônio do mesmo documento manda: se ela dá outro valor aos controladores, a linha só é corrigida quando outro documento publica a mesma janela com o valor proposto (saem 027707, 1T24, e 022675, 1S24). Não conta a mutação que só repete o lucro de outra janela (025682, nove meses de 2020, traz o do semestre).
 2. **Diferença de acumulados (24 linhas).** As partes estão em zero, mas há minoritários. O acumulado até o fim do trimestre menos o acumulado anterior dá a parte de cada um, e a dos controladores repete o lucro da individual.
 3. **Sinal dos minoritários (41 linhas).** O total menos o lucro da individual é igual à parte dos minoritários com o sinal contrário. Só a partir de R$ 3 mil, porque abaixo disso pode ser arredondamento, e nunca quando a mutação do próprio documento repete o sinal publicado (017973, 2010). Também não vale quando as partes publicadas são o acumulado menos o acumulado anterior: sai a 019615, 2T10 (38.026 = 84.924 menos 46.898; −26 = −56 mais 30), em que a individual difere dos controladores em todas as janelas do ano.
-4. **Leitura do documento (658 linhas).** A coluna `prova` diz de onde vem cada número. O que o documento não prova fica vazio.
+4. **Leitura do documento (730 linhas).** A coluna `prova` diz de onde vem cada número. O que o documento não prova fica vazio.
 
 ## Casos lidos
 
@@ -62,10 +62,11 @@ Todas foram lidas. Na maioria, o publicado fica: o trimestre isolado do ITR segu
 1. o lucro final é o mesmo, e a diferença está entre a operação continuada (3.09) e a descontinuada (3.10);
 2. a descontinuada dos nove meses é a do ano, ou seja, o ano ficou na base nova;
 3. o comparativo do ano seguinte repete a base antiga (quando ele já vem na nova, a conta está certa sozinha);
-4. o efeito nos doze meses passa de 1%;
-5. nenhum documento contradiz a leitura.
+4. o mesmo período do ano seguinte também está na base nova: o publicado é o acumulado seguinte menos o trimestre isolado. Senão, trocar um lado só misturaria as bases, como na 026077 (PR 252);
+5. o efeito nos doze meses passa de 1%;
+6. as outras colunas do próprio ano não contradizem a leitura.
 
-O valor é o do ITR seguinte: o acumulado menos o trimestre isolado dele. Vale desde a entrega desse ITR, porque antes dela ninguém sabia da mudança. As contas mudam até o terceiro nível (3.04.04); o detalhe abaixo fica como publicado. `procurar_base_antiga.py` passa o critério em todas as companhias dos dados abertos, também no semestre desmentido pelos nove meses, e grava `base_antiga.csv`, com oito janelas:
+O valor é o do ITR seguinte: o acumulado menos o trimestre isolado dele. Vale desde a entrega desse ITR, porque antes dela ninguém sabia da mudança. As contas mudam até o terceiro nível (3.04.04); o detalhe abaixo fica como publicado. `procurar_base_antiga.py` passa o critério em todas as companhias dos dados abertos, também no semestre desmentido pelos nove meses, e grava `base_antiga.csv`, com oito janelas (a condição 6 é de leitura):
 
 | Companhia | Janela | O que mudou de lugar | Doze meses (R$ mil) |
 |---|---|---|---|
@@ -74,11 +75,13 @@ O valor é o do ITR seguinte: o acumulado menos o trimestre isolado dele. Vale d
 | 008575 | 1T17 | operação com receita de 25.419, para a descontinuada | receita de 03/2018: 2.342.620 para 2.368.039 |
 | 020630 | 1T24 | ganho de 21, da descontinuada para o operacional | EBIT de 03/2025: −233 para −254 |
 | 020028 | 1S16 | lucro de 1.939, para a descontinuada | EBIT de 06/2017: 100.678 para 102.617 |
-| 025003 | 1S20 | fica o publicado | a receita teria de crescer 36.873 com a saída de uma operação, e o comparativo do ano seguinte, refeito em outras contas, mantém a descontinuada antiga |
-| 023574 | 1S25 | fica o publicado | o comparativo do 2T25 no ITR 06/2026 (160721) traz uma terceira separação (−4.925 no trimestre, contra −7.057 no ano) |
+| 025003 | 1S20 | fica o publicado | as colunas do próprio ano não fecham: o lucro do 1T20 mais o do 2T20 dá 46.370, contra 42.004 no semestre, e nada prova qual está certa |
+| 023574 | 1S25 | fica o publicado | o publicado está confirmado: o 1T25 reapresentado (−7.417) mais o 2T25 (16.274) dá 8.857, contra 8.858 |
 | 026158 | 1T22 | fora da base | não está entre as companhias da base |
 
-Na 022187, a receita e o custo do trimestre também diferem, em 523, com o mesmo resultado bruto. Isso não é a operação descontinuada, e nada diz qual dos dois documentos vale: ficam os publicados.
+Na 022187, a receita e o custo do trimestre também diferem, em 523, com o mesmo resultado bruto. O publicado está certo: no comparativo do ITR 06/2013 (30557), o semestre (3.138) menos o segundo trimestre (−12) dá 3.150. O errado é o ITR 20260, que traz 3.714 e 41; corrigi-lo fica para a próxima versão.
+
+Na 020028, o primeiro e o segundo trimestres de 2016 têm o mesmo defeito e também mudam. A equivalência patrimonial (3.04.06) some por inteiro na base nova: os 1.100 do primeiro e os 805 do segundo passam à descontinuada. Os doze meses de 03/2017 vão de 84.194 para 85.294. Os trimestres somam 1.905, e o semestre, 1.939: os 34 que faltam estão em outras receitas (3.04.04), e nenhum documento diz de qual trimestre são.
 
 **Lidos na mesma lista, com outro defeito:**
 
@@ -87,7 +90,7 @@ Na 022187, a receita e o custo do trimestre também diferem, em 523, com o mesmo
 
 **Lidos e mantidos, além dos citados:** na 009083 (individual, 2017 a 2025), o primeiro trimestre publica a receita sem o PIS e a Cofins, e o ano os põe no custo. O mesmo acontece no trimestre do ano seguinte, e a diferença quase se anula nos doze meses. Na 025232, em 2023, a base mudou outra vez no quarto trimestre, e o primeiro não está em nenhum documento nessa base.
 
-**Depreciação que repete a janela anterior.** No valor adicionado consolidado da DFP de 2013 da Eucatex (005770), a depreciação do ano (86.193) é a dos nove meses. O fluxo de caixa do mesmo documento traz 116.850, e a DFP seguinte também. A busca em todas as companhias, com a mesma prova dupla, achou só mais dois casos, na individual: 020060, nove meses de 2013 (7.854, e não 5.307), corrigido, e 025623, fora da base. Com a correção, os doze meses de 09/2014 da Eucatex são 122.701 (116.850 + 92.569 − 86.718). Na primeira versão da DFP (34671), a correção vale desde a segunda (34716), a que foi lida.
+**Depreciação que repete a janela anterior.** No valor adicionado consolidado da DFP de 2013 da Eucatex (005770), a depreciação do ano (86.193) é a dos nove meses. O fluxo de caixa do mesmo documento traz 116.850, e a DFP seguinte também. A busca em todas as companhias, com a mesma prova dupla, achou só mais dois casos, na individual: 020060, nove meses de 2013 (7.854, e não 5.307), corrigido, e 025623, fora da base. Na 020060 (33023), a coluna inteira do valor adicionado repete a do semestre. A depreciação vale desde a entrega, pelo fluxo de caixa do próprio documento; o resto vem do comparativo do ano seguinte (41982) e vale desde 03/11/2014. Com a correção, os doze meses de 09/2014 da Eucatex são 122.701 (116.850 + 92.569 − 86.718). Na primeira versão da DFP (34671), a correção vale desde a segunda (34716), a que foi lida.
 
 ## O que fica aberto
 

@@ -84,7 +84,7 @@ def test_a_janela_na_base_nova_fecha_e_guarda_o_lucro_final():
         for r in csv.DictReader(arquivo):
             if "base que o ano não usa mais" in r["prova"]:
                 janelas.setdefault((r["document_id"], r["start_date"], r["end_date"]), {})[r["account_code"]] = (int(r["publicado"]), int(r["certo"]))
-    assert len(janelas) == 12
+    assert len(janelas) == 18
     for contas in janelas.values():
         muda = {k: certo - publicado for k, (publicado, certo) in contas.items()}
         assert abs(muda["3.09"] + muda["3.10"]) <= 1000 and abs(muda["3.05"] - muda.get("3.03", 0) - muda["3.04"]) <= 1000
@@ -99,15 +99,17 @@ def quadro(receita, bruto, ebit, continuada, descontinuada):
     ({}, 1),
     ({"comparativa": quadro(100, 50, 70, 60, 0)}, 0),  # o comparativo já vem na base nova
     ({"ano": quadro(400, 200, 130, 100, 50)}, 0),  # o ano voltou à base antiga
+    ({"seguinte": quadro(100, 50, 20, 10, 20)}, 0),  # o ano seguinte está na base antiga
     ({"semestre": quadro(200, 100, 90, 70, 0)}, 0),  # o lucro final também mudou: não é troca de lugar
 ])
 def test_a_busca_da_base_antiga_pede_todos_os_criterios(troca, achados):
     spec = importlib.util.spec_from_file_location("procurar_base_antiga", PASTA / "procurar_base_antiga.py")
     busca = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(busca)
-    q = {"semestre": quadro(200, 100, 100, 80, 0), "ano": quadro(400, 200, 180, 150, 0), "comparativa": quadro(100, 50, 20, 10, 50)} | troca
+    q = {"semestre": quadro(200, 100, 100, 80, 0), "ano": quadro(400, 200, 180, 150, 0), "comparativa": quadro(100, 50, 20, 10, 50), "seguinte": quadro(100, 50, 40, 30, 0)} | troca
     proprias = {("000001", True, *janela): v for janela, v in {("2020-01-01", "2020-03-31"): quadro(100, 50, 20, 10, 50), ("2020-04-01", "2020-06-30"): quadro(100, 50, 30, 20, 0),
                 ("2020-01-01", "2020-06-30"): q["semestre"], ("2020-01-01", "2020-09-30"): quadro(300, 150, 140, 110, 0), ("2020-01-01", "2020-12-31"): q["ano"],
-                ("2021-01-01", "2021-03-31"): quadro(100, 50, 40, 30, 0)}.items()}
+                ("2021-01-01", "2021-03-31"): q["seguinte"], ("2021-04-01", "2021-06-30"): quadro(100, 50, 40, 30, 0),
+                ("2021-01-01", "2021-06-30"): quadro(200, 100, 80, 60, 0)}.items()}
     achado = list(busca.casos(proprias, {("000001", True, "2020-01-01", "2020-03-31"): q["comparativa"]}))
     assert len(achado) == achados and (not achado or achado[0][3:6] == ("3.05", "20", "70"))

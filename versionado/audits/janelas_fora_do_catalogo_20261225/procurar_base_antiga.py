@@ -66,6 +66,12 @@ def casos(proprias, comparativas):
             comparativo_na_antiga = abs(comparativo[DESCONTINUADA] - publicado[DESCONTINUADA]) <= 3
             if not (mesmo_lucro and mudou_de_lugar and ano_na_base_nova and comparativo_na_antiga):
                 continue
+            depois, trimestre_depois = ate(fim_seguinte, exercicio=int(ano) + 1), ate(fim_seguinte, comeco, int(ano) + 1)
+            if depois is None or trimestre_depois is None or not any(trimestre_depois.values()):
+                continue  # falta o documento que diz em que base está o mesmo período do ano seguinte
+            folga_depois = max(3.0, 0.0002 * max(abs(depois[k]) for k in (EBIT, CONTINUADA, LUCRO)))
+            if any(abs(depois[k] - trimestre_depois[k] - seguinte[k]) > folga_depois for k in (RECEITA, EBIT, DESCONTINUADA, LUCRO)):
+                continue  # o mesmo período do ano seguinte também mudou de base: trocar só este misturaria as duas
             for conta in (RECEITA, EBIT):
                 if conta == RECEITA and abs(muda[BRUTO]) <= folga:
                     continue  # receita e custo trocaram o mesmo valor: não é a operação descontinuada
