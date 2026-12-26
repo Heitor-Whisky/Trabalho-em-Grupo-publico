@@ -84,7 +84,7 @@ O valor é o do ITR seguinte: o acumulado menos o trimestre isolado dele. Vale d
 
 Na 022187, a receita e o custo do trimestre também diferem, em 523, com o mesmo resultado bruto. O publicado está certo: no comparativo do ITR 06/2013 (30557), o semestre (3.138) menos o segundo trimestre (−12) dá 3.150. O errado é o ITR 20260, que traz 3.714 e 41; corrigi-lo fica para a próxima versão.
 
-Na 020028, o primeiro e o segundo trimestres de 2016 têm o mesmo defeito e também mudam. A equivalência patrimonial (3.04.06) some por inteiro na base nova: os 1.100 do primeiro e os 805 do segundo passam à descontinuada. Os doze meses de 03/2017 vão de 84.194 para 85.294. Os trimestres somam 1.905, e o semestre, 1.939: os 34 que faltam estão em outras receitas (3.04.04), e nenhum documento diz de qual trimestre são.
+Na 020028, o primeiro e o segundo trimestres de 2016 têm o mesmo defeito e também mudam. A equivalência patrimonial (3.04.06) some por inteiro na base nova: os 1.100 do primeiro e os 805 do segundo passam à descontinuada. Os doze meses de 03/2017 vão de 84.194 para 85.294. Os trimestres somam 1.905, e o semestre, 1.939: os 34 que faltam estão em outras receitas (3.04.04), e nenhum documento diz de qual trimestre são. Por isso, na reapresentada, quando o motor soma os trimestres em vez de usar o semestre, o EBIT de doze meses sai 34 acima (menos de 0,05%): 135.199 em 06/2016, 121.708 em 09/2016 e 85.328 em 03/2017.
 
 **Efeito nos anos vizinhos (visão reapresentada, R$ mil):**
 

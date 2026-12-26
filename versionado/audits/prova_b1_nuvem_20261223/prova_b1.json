@@ -1,14 +1,14 @@
 {
- "pasta": "/tmp/pb1cc",
- "segundos": 605.0,
+ "pasta": "/tmp/pb1b3",
+ "segundos": 575.5,
  "trocas": {
-  "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v17_20261030\\account_controls_reviewed_v12.parquet": "/tmp/pb1cc/insumos/account_controls_reviewed_v12.parquet"
+  "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v17_20261030\\account_controls_reviewed_v12.parquet": "/tmp/pb1b3/insumos/account_controls_reviewed_v12.parquet"
  },
  "cortados": [
   "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v17_20261030\\account_controls_reviewed_v12.parquet"
  ],
  "controles": {
-  "controles": "/tmp/pb1cc/insumos/account_controls_reviewed_v12.parquet",
+  "controles": "/tmp/pb1b3/insumos/account_controls_reviewed_v12.parquet",
   "controles_refeitos": {
    "100057 v1": {
     "estado": "refeito",
@@ -4536,7 +4536,7 @@
     "estado": "refeito",
     "linhas": {
      "antes": 0,
-     "depois": 29
+     "depois": 32
     },
     "regras": [
      "MECHANICAL_ZERO_CONTRADICTED_114754_07ab366d95c7b02597",
@@ -4567,7 +4567,10 @@
      "STATEMENT_PROOF_114754_1777d38c9ea56ced24",
      "STATEMENT_PROOF_114754_5af3eaad0cb2f2bc27",
      "STATEMENT_PROOF_114754_a05e190a01df9e0b96",
-     "STATEMENT_PROOF_114754_ee8451f6569051ce53"
+     "STATEMENT_PROOF_114754_ee8451f6569051ce53",
+     "WINDOW_READ_20261225_114754_75402e5ac1f428ebc8",
+     "WINDOW_READ_20261225_114754_a2923357476b2eb190",
+     "WINDOW_READ_20261225_114754_bad65625d7dbc5f268"
     ]
    },
    "114792 v1": {
@@ -12931,14 +12934,17 @@
     "estado": "refeito",
     "linhas": {
      "antes": 0,
-     "depois": 5
+     "depois": 8
     },
     "regras": [
      "STATEMENT_PROOF_126618_0a21340a6020bc0b1b",
      "STATEMENT_PROOF_126618_31e7dfd04cca607abe",
      "STATEMENT_PROOF_126618_3212fa5c7be58b653b",
      "STATEMENT_PROOF_126618_b90de91b626d1bf295",
-     "STATEMENT_PROOF_126618_cd512765bb23e129f9"
+     "STATEMENT_PROOF_126618_cd512765bb23e129f9",
+     "WINDOW_READ_20261225_126618_a735c4e52794da61f9",
+     "WINDOW_READ_20261225_126618_c9657f203908664f08",
+     "WINDOW_READ_20261225_126618_ce39bf892ec63af722"
     ]
    },
    "126686 v1": {
@@ -17891,13 +17897,21 @@
     "estado": "refeito",
     "linhas": {
      "antes": 26,
-     "depois": 26
+     "depois": 350
     },
     "regras": [
      "OWNERS_FROM_EQUITY_STATEMENT_137577_864b54225c3cdfc083",
      "OWNERS_FROM_EQUITY_STATEMENT_137577_ba2caaa59b31f52448",
      "OWNERS_FROM_EQUITY_STATEMENT_137577_ca8e278059393e4167",
-     "OWNERS_FROM_EQUITY_STATEMENT_137577_d21e37a944e4a9f5c1"
+     "OWNERS_FROM_EQUITY_STATEMENT_137577_d21e37a944e4a9f5c1",
+     "WINDOW_READ_20261225_137577_39a591448dd717c5cc",
+     "WINDOW_READ_20261225_137577_3a9ddedc177e2e4d4e",
+     "WINDOW_READ_20261225_137577_3daad380e0a8a7459b",
+     "WINDOW_READ_20261225_137577_51a52118b1d2518453",
+     "WINDOW_READ_20261225_137577_67814c542e59f5c60f",
+     "WINDOW_READ_20261225_137577_6e5b1e643792edc8dc",
+     "WINDOW_READ_20261225_137577_b5cb23b7217cdbbcdb",
+     "WINDOW_READ_20261225_137577_ff84a377bae4415332"
     ]
    },
    "137582 v1": {
@@ -17995,6 +18009,21 @@
     },
     "regras": [
      "DVA_DEPRECIATION_OMITTED_13894_886b78afb22f23d693"
+    ]
+   },
+   "139077 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 34,
+     "depois": 37
+    },
+    "regras": [
+     "WINDOW_READ_20261225_139077_1a107c4f6c5200b3cf",
+     "WINDOW_READ_20261225_139077_1c0d8dbfef46e124b1",
+     "WINDOW_READ_20261225_139077_4c9ee9f5f953c76c46",
+     "WINDOW_READ_20261225_139077_7f50d3d053fab58c22",
+     "WINDOW_READ_20261225_139077_e3981132e30c5ce32c",
+     "WINDOW_READ_20261225_139077_f260001d96f66c3040"
     ]
    },
    "139091 v1": {
@@ -22614,6 +22643,21 @@
      "WINDOW_READ_20261225_147797_b0a25386fa2371fac2"
     ]
    },
+   "147806 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 32,
+     "depois": 35
+    },
+    "regras": [
+     "WINDOW_READ_20261225_147806_13be6d41e4e94660f4",
+     "WINDOW_READ_20261225_147806_75105fa042da14d0fc",
+     "WINDOW_READ_20261225_147806_86ebb96ce4644372b5",
+     "WINDOW_READ_20261225_147806_a2e69d17b8585a2dea",
+     "WINDOW_READ_20261225_147806_a5302edfdab7b4df2e",
+     "WINDOW_READ_20261225_147806_eef152f02981d5fc10"
+    ]
+   },
    "147807 v1": {
     "estado": "refeito",
     "linhas": {
@@ -22668,6 +22712,21 @@
      "TOTAL_NOT_OWNERS_SUM_147818_ab54ce58bc0fbb65e5",
      "TOTAL_NOT_OWNERS_SUM_147818_ac6bd024e1018588df",
      "TOTAL_NOT_OWNERS_SUM_147818_fc5a6d50fbd22b0307"
+    ]
+   },
+   "147824 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 34,
+     "depois": 37
+    },
+    "regras": [
+     "WINDOW_READ_20261225_147824_2edbc7c3d07d7600ae",
+     "WINDOW_READ_20261225_147824_5080a9acc384fda165",
+     "WINDOW_READ_20261225_147824_a78aca33f266daff2b",
+     "WINDOW_READ_20261225_147824_c268ed5e1be34ee21f",
+     "WINDOW_READ_20261225_147824_c7b3c71e451b25760c",
+     "WINDOW_READ_20261225_147824_e88359468422e1a904"
     ]
    },
    "147874 v1": {
@@ -24164,13 +24223,21 @@
     "estado": "refeito",
     "linhas": {
      "antes": 26,
-     "depois": 26
+     "depois": 30
     },
     "regras": [
      "OWNERS_FROM_EQUITY_STATEMENT_151661_2ae38dea37ca7a544d",
      "OWNERS_FROM_EQUITY_STATEMENT_151661_bee4d916c07c7700a0",
      "OWNERS_FROM_EQUITY_STATEMENT_151661_e7dee43ecca7b8d222",
-     "OWNERS_FROM_EQUITY_STATEMENT_151661_fea06485888403f565"
+     "OWNERS_FROM_EQUITY_STATEMENT_151661_fea06485888403f565",
+     "WINDOW_READ_20261225_151661_35791844105700c495",
+     "WINDOW_READ_20261225_151661_3f61292d9d92f5a862",
+     "WINDOW_READ_20261225_151661_4f527dc17728bf6e64",
+     "WINDOW_READ_20261225_151661_8494108f2a81e0e87e",
+     "WINDOW_READ_20261225_151661_caf00e921456f341cf",
+     "WINDOW_READ_20261225_151661_caf8a8395e1a01e1fa",
+     "WINDOW_READ_20261225_151661_dcc65067e45dbc2f85",
+     "WINDOW_READ_20261225_151661_ffd0bf9ea38f253571"
     ]
    },
    "151873 v3": {
@@ -28011,6 +28078,22 @@
      "DVA_DEPRECIATION_SIGN_17296_db82d73d17294d80cc"
     ]
    },
+   "17335 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 333
+    },
+    "regras": [
+     "WINDOW_READ_20261225_17335_24da574643aaf6e7b6",
+     "WINDOW_READ_20261225_17335_44ab84b707c78e483b",
+     "WINDOW_READ_20261225_17335_5d578ec214f6dd3e37",
+     "WINDOW_READ_20261225_17335_659a1d5667102982cb",
+     "WINDOW_READ_20261225_17335_a257a5e7f709d70bdc",
+     "WINDOW_READ_20261225_17335_ad1c70540b1f20b03a",
+     "WINDOW_READ_20261225_17335_e9f3feed93a42f368a"
+    ]
+   },
    "17487 v1": {
     "estado": "refeito",
     "linhas": {
@@ -30566,6 +30649,38 @@
      "DVA_DEPRECIATION_OMITTED_27447_7bdc6ab0a0f82864c3"
     ]
    },
+   "27453 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 106,
+     "depois": 110
+    },
+    "regras": [
+     "WINDOW_READ_20261225_27453_2b216095524af26555",
+     "WINDOW_READ_20261225_27453_785c6c2b28824c3d6c",
+     "WINDOW_READ_20261225_27453_e1a877475337452349",
+     "WINDOW_READ_20261225_27453_e98b8dc7a9874b991b",
+     "WINDOW_READ_20261225_27453_ed14bbaf4c33ec12b5",
+     "WINDOW_READ_20261225_27453_f457ac6a8e0a5b956b",
+     "WINDOW_READ_20261225_27453_f98e9a5416eda3674f"
+    ]
+   },
+   "27457 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 7
+    },
+    "regras": [
+     "WINDOW_READ_20261225_27457_11aa598a6e4244552b",
+     "WINDOW_READ_20261225_27457_3f75ccec2e75277331",
+     "WINDOW_READ_20261225_27457_73f7ce3e7fdb70b3d9",
+     "WINDOW_READ_20261225_27457_80e6b7c62344712354",
+     "WINDOW_READ_20261225_27457_9b77e806343c5307f4",
+     "WINDOW_READ_20261225_27457_b747de346e4d1d5275",
+     "WINDOW_READ_20261225_27457_c4cf0793bd84146953"
+    ]
+   },
    "27543 v1": {
     "estado": "refeito",
     "linhas": {
@@ -32209,6 +32324,46 @@
      "DVA_DEPRECIATION_ZEROED_33000_345d7e004d2db7c7ae"
     ]
    },
+   "33023 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 108,
+     "depois": 379
+    },
+    "regras": [
+     "WINDOW_READ_20261225_33023_02bd19c55e0da7a383",
+     "WINDOW_READ_20261225_33023_0d9f1ec4f6ff5abaa1",
+     "WINDOW_READ_20261225_33023_0f83bae8068b09fc65",
+     "WINDOW_READ_20261225_33023_13bc6abfc8beb31fe3",
+     "WINDOW_READ_20261225_33023_174f80e04e5ff8c7a0",
+     "WINDOW_READ_20261225_33023_176d867b93d678c4c5",
+     "WINDOW_READ_20261225_33023_3034bb921c686211ae",
+     "WINDOW_READ_20261225_33023_32e6faae904c136305",
+     "WINDOW_READ_20261225_33023_3e3a3063748c690455",
+     "WINDOW_READ_20261225_33023_3ef85dea0c6516e488",
+     "WINDOW_READ_20261225_33023_407cbf73b02552758e",
+     "WINDOW_READ_20261225_33023_48ec933d8436eabb25",
+     "WINDOW_READ_20261225_33023_54a29101480e6363dc",
+     "WINDOW_READ_20261225_33023_6148f2ff191f21d828",
+     "WINDOW_READ_20261225_33023_741a205efb35414d29",
+     "WINDOW_READ_20261225_33023_74cd67d7cc938c0e97",
+     "WINDOW_READ_20261225_33023_750a2afae4da47c8f3",
+     "WINDOW_READ_20261225_33023_7bc55c8bd390817170",
+     "WINDOW_READ_20261225_33023_84e813d8b3e3eb3933",
+     "WINDOW_READ_20261225_33023_8dbeca4be21a91d88a",
+     "WINDOW_READ_20261225_33023_9276c956bad88c8fe2",
+     "WINDOW_READ_20261225_33023_987ec766ec9c67389e",
+     "WINDOW_READ_20261225_33023_9d68a66665068414c9",
+     "WINDOW_READ_20261225_33023_a85c109f3b5d68eb05",
+     "WINDOW_READ_20261225_33023_aa059020864d6954f2",
+     "WINDOW_READ_20261225_33023_bb12e5d8158bed01ab",
+     "WINDOW_READ_20261225_33023_c3810422adf0ee866f",
+     "WINDOW_READ_20261225_33023_d05d197172e2b68f04",
+     "WINDOW_READ_20261225_33023_d565eb1c433d04d650",
+     "WINDOW_READ_20261225_33023_d6ce3470bf4f89dd8e",
+     "WINDOW_READ_20261225_33023_d7177a979fd012ae7f"
+    ]
+   },
    "33038 v1": {
     "estado": "refeito",
     "linhas": {
@@ -32394,16 +32549,27 @@
      "OWNERS_CONFIRMED_BY_DOCUMENT_34632_ff83e91da908f7aae5"
     ]
    },
+   "34671 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 106,
+     "depois": 226
+    },
+    "regras": [
+     "WINDOW_READ_20261225_34671_6d7612b470e34bddab"
+    ]
+   },
    "34716 v2": {
     "estado": "refeito",
     "linhas": {
      "antes": 0,
-     "depois": 3
+     "depois": 4
     },
     "regras": [
      "NCI_IN_DISCONTINUED_34716_1749531ad2c6a8ade7",
      "NCI_IN_DISCONTINUED_34716_c5b9b8f15ed8b180c6",
-     "NCI_IN_DISCONTINUED_34716_fb4a368bc96f23b8b8"
+     "NCI_IN_DISCONTINUED_34716_fb4a368bc96f23b8b8",
+     "WINDOW_READ_20261225_34716_1645a21fdb503e4016"
     ]
    },
    "34814 v1": {
@@ -35726,6 +35892,38 @@
      "DVA_DEPRECIATION_SIGN_46193_d112daa84a5e476feb"
     ]
    },
+   "46356 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 106,
+     "depois": 220
+    },
+    "regras": [
+     "WINDOW_READ_20261225_46356_3f050be280da6d7c29",
+     "WINDOW_READ_20261225_46356_4071ebbe8b4159c002",
+     "WINDOW_READ_20261225_46356_4e2c4be61d6c18cffc",
+     "WINDOW_READ_20261225_46356_5b0d067affd37c3f6e",
+     "WINDOW_READ_20261225_46356_688c71d9c974ffb74e",
+     "WINDOW_READ_20261225_46356_9787e0d54f3d3da802",
+     "WINDOW_READ_20261225_46356_f8fa8983dd01c76411"
+    ]
+   },
+   "46378 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 332
+    },
+    "regras": [
+     "WINDOW_READ_20261225_46378_33d191eb87a6964498",
+     "WINDOW_READ_20261225_46378_36b6a3ff2d9ebb0885",
+     "WINDOW_READ_20261225_46378_5b928debec8ac8e4bb",
+     "WINDOW_READ_20261225_46378_632dae86a5ecc0f6aa",
+     "WINDOW_READ_20261225_46378_68a5999f4907f85dc8",
+     "WINDOW_READ_20261225_46378_e320b383c796a1a3a1",
+     "WINDOW_READ_20261225_46378_e99eaf725410dc6c2b"
+    ]
+   },
    "46516 v1": {
     "estado": "refeito",
     "linhas": {
@@ -36162,6 +36360,29 @@
     "regras": [
      "DVA_DEPRECIATION_ZEROED_49388_127aa8941a46d8d7b7",
      "DVA_DEPRECIATION_ZEROED_49388_46fcbccfd22536ef42"
+    ]
+   },
+   "49415 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 399
+    },
+    "regras": [
+     "WINDOW_READ_20261225_49415_03ebe5ec2261632767",
+     "WINDOW_READ_20261225_49415_1a04d80a687eec3a19",
+     "WINDOW_READ_20261225_49415_21625cee5f152bec99",
+     "WINDOW_READ_20261225_49415_2f1eeb2f125087e951",
+     "WINDOW_READ_20261225_49415_356d06b28e8e9f688f",
+     "WINDOW_READ_20261225_49415_3859a800cc793e7516",
+     "WINDOW_READ_20261225_49415_44c889dd4c1c1335c6",
+     "WINDOW_READ_20261225_49415_5e4a46a2b0e517cd77",
+     "WINDOW_READ_20261225_49415_63e50ce5c9395534be",
+     "WINDOW_READ_20261225_49415_774b65ab43a3ee7478",
+     "WINDOW_READ_20261225_49415_a221cdff067e9015c5",
+     "WINDOW_READ_20261225_49415_a7e73fa38f31edf36f",
+     "WINDOW_READ_20261225_49415_eb38c554a3a5461daa",
+     "WINDOW_READ_20261225_49415_f6b63f4048676e1e49"
     ]
    },
    "49477 v1": {
@@ -38711,6 +38932,29 @@
      "OWNERS_REPEAT_TOTAL_56090_a95b256063a1609068"
     ]
    },
+   "56091 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 106,
+     "depois": 340
+    },
+    "regras": [
+     "WINDOW_READ_20261225_56091_0fa995040b1c0a99f3",
+     "WINDOW_READ_20261225_56091_46f7dbd02e21017a58",
+     "WINDOW_READ_20261225_56091_523eb6024b2035f0dc",
+     "WINDOW_READ_20261225_56091_577fe23dc2f918dba6",
+     "WINDOW_READ_20261225_56091_609f24ca220d8f5825",
+     "WINDOW_READ_20261225_56091_6a9b9cd54041c69d6d",
+     "WINDOW_READ_20261225_56091_702ac28023cc0b2036",
+     "WINDOW_READ_20261225_56091_76d433696abf154820",
+     "WINDOW_READ_20261225_56091_7b988ca205be3005c5",
+     "WINDOW_READ_20261225_56091_a219d695c6ca473ad4",
+     "WINDOW_READ_20261225_56091_ae533da260f30a12fb",
+     "WINDOW_READ_20261225_56091_d588ce530421235002",
+     "WINDOW_READ_20261225_56091_e5542940c292348770",
+     "WINDOW_READ_20261225_56091_eaeb3b139b9245ab52"
+    ]
+   },
    "56093 v1": {
     "estado": "refeito",
     "linhas": {
@@ -38722,6 +38966,29 @@
      "OWNERS_IN_NCI_LINE_56093_8480da958dfd1d52f8",
      "OWNERS_IN_NCI_LINE_56093_e0ddeb70a1caac9f99",
      "OWNERS_IN_NCI_LINE_56093_f89ac6067ecd6c6146"
+    ]
+   },
+   "56164 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 686
+    },
+    "regras": [
+     "WINDOW_READ_20261225_56164_0bd45a5d07ea8298b8",
+     "WINDOW_READ_20261225_56164_13f3a6b014e40bc08b",
+     "WINDOW_READ_20261225_56164_1624944a04c5e0dc6b",
+     "WINDOW_READ_20261225_56164_17c755648712513e49",
+     "WINDOW_READ_20261225_56164_2aba19c79853ad06c5",
+     "WINDOW_READ_20261225_56164_30f1d0a86d82d32a68",
+     "WINDOW_READ_20261225_56164_326d66a51c2abc0f58",
+     "WINDOW_READ_20261225_56164_6b2e3142e4dd620afd",
+     "WINDOW_READ_20261225_56164_769cdbab3930525560",
+     "WINDOW_READ_20261225_56164_76fa69497268c8fb22",
+     "WINDOW_READ_20261225_56164_a6ebd78290a740992d",
+     "WINDOW_READ_20261225_56164_d3cc1155d3d5d1d10e",
+     "WINDOW_READ_20261225_56164_e88edc3bfe8a8b0398",
+     "WINDOW_READ_20261225_56164_f61267a9e5bacccbbd"
     ]
    },
    "56188 v1": {
@@ -39212,6 +39479,44 @@
      "OWNERS_FROM_EQUITY_STATEMENT_58734_fa53a73c6ea2523afd"
     ]
    },
+   "58746 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 142,
+     "depois": 438
+    },
+    "regras": [
+     "WINDOW_READ_20261225_58746_1255da0c0706f3673e",
+     "WINDOW_READ_20261225_58746_19bdc87a811b7403f3",
+     "WINDOW_READ_20261225_58746_30f977ec52f5a193ce",
+     "WINDOW_READ_20261225_58746_3a068c48a8f2b49d3d",
+     "WINDOW_READ_20261225_58746_3ce08f1256668c71a7",
+     "WINDOW_READ_20261225_58746_469a30ba2f54cf99b7",
+     "WINDOW_READ_20261225_58746_59748705b4c4ae8d98",
+     "WINDOW_READ_20261225_58746_62d92e4227ae72bde2",
+     "WINDOW_READ_20261225_58746_647877a080ee96119c",
+     "WINDOW_READ_20261225_58746_692dde3c5948ad62fd",
+     "WINDOW_READ_20261225_58746_79636220dbe6b9adce",
+     "WINDOW_READ_20261225_58746_7c9877e27c4e4fd4f0",
+     "WINDOW_READ_20261225_58746_8216a3b1f4aac3eda9",
+     "WINDOW_READ_20261225_58746_84c2b1584ad1bc04d5",
+     "WINDOW_READ_20261225_58746_86a55d332043151fc3",
+     "WINDOW_READ_20261225_58746_8db05ffdae116acf5c",
+     "WINDOW_READ_20261225_58746_96b153de3be622ab38",
+     "WINDOW_READ_20261225_58746_b7148f582539d84b51",
+     "WINDOW_READ_20261225_58746_ba48fb30859b865b0d",
+     "WINDOW_READ_20261225_58746_bef5404047273af190",
+     "WINDOW_READ_20261225_58746_c5cc678952637e6ea1",
+     "WINDOW_READ_20261225_58746_d17aeaaac565c6ad72",
+     "WINDOW_READ_20261225_58746_dbd8363a8e43830bf4",
+     "WINDOW_READ_20261225_58746_e449cdf5b67ca98ada",
+     "WINDOW_READ_20261225_58746_eb2eca311bb32fa5c8",
+     "WINDOW_READ_20261225_58746_ec1cdcb7fb0c7c2033",
+     "WINDOW_READ_20261225_58746_eea918aacd0580ad15",
+     "WINDOW_READ_20261225_58746_f710ea23ede892e033",
+     "WINDOW_READ_20261225_58746_fa7e19f4f29e3f63dd"
+    ]
+   },
    "58802 v1": {
     "estado": "refeito",
     "linhas": {
@@ -39591,6 +39896,44 @@
      "OWNERS_PROVEN_BY_OTHER_DOCUMENT_59164_ac774a436f223eea2d",
      "OWNERS_SPLIT_CONTRADICTED_59164_2c5e5a23fc9bdde8d9",
      "OWNERS_SPLIT_CONTRADICTED_59164_f6e29e7167aaeca4a6"
+    ]
+   },
+   "59169 v2": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 816
+    },
+    "regras": [
+     "WINDOW_READ_20261225_59169_00177e1b4d56c1e3f2",
+     "WINDOW_READ_20261225_59169_068c6d5792e5b87432",
+     "WINDOW_READ_20261225_59169_08226fbf038a53eba6",
+     "WINDOW_READ_20261225_59169_17deca2b6237e79f92",
+     "WINDOW_READ_20261225_59169_26a0779daeccc01e3f",
+     "WINDOW_READ_20261225_59169_2ecce246e3b0ccab46",
+     "WINDOW_READ_20261225_59169_33d1b0716352cea7c3",
+     "WINDOW_READ_20261225_59169_3918dd7d2edbc61daf",
+     "WINDOW_READ_20261225_59169_4167d6a1b004f36da2",
+     "WINDOW_READ_20261225_59169_564f79733fe41290c7",
+     "WINDOW_READ_20261225_59169_59adc57046563bb2e3",
+     "WINDOW_READ_20261225_59169_5ad81e5255883e5f13",
+     "WINDOW_READ_20261225_59169_68a82bd07aa45bdc77",
+     "WINDOW_READ_20261225_59169_7acbc2252d5fbe87c5",
+     "WINDOW_READ_20261225_59169_7db063beacb4ef86c5",
+     "WINDOW_READ_20261225_59169_84a1ed21abfa914123",
+     "WINDOW_READ_20261225_59169_944f3c7e479d4f3fa4",
+     "WINDOW_READ_20261225_59169_97c734ce01a92dab86",
+     "WINDOW_READ_20261225_59169_a83ffec65b022ed74d",
+     "WINDOW_READ_20261225_59169_b5e3decf59f3b12d31",
+     "WINDOW_READ_20261225_59169_bb7e88d16f1e52e594",
+     "WINDOW_READ_20261225_59169_d7570b08896e10f920",
+     "WINDOW_READ_20261225_59169_d9ca3a179944c6c3e6",
+     "WINDOW_READ_20261225_59169_de0f301047055d2565",
+     "WINDOW_READ_20261225_59169_e025e459f31242799b",
+     "WINDOW_READ_20261225_59169_e1c224c5da9e6b8929",
+     "WINDOW_READ_20261225_59169_ee764faac400099072",
+     "WINDOW_READ_20261225_59169_f7d7d29f47247d6cf4",
+     "WINDOW_READ_20261225_59169_fe4ab806c5b92efdae"
     ]
    },
    "59204 v1": {
@@ -41658,6 +42001,41 @@
      "DVA_DEPRECIATION_ZEROED_64965_34e6d7cd33c4e4c86a"
     ]
    },
+   "65104 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 7
+    },
+    "regras": [
+     "WINDOW_READ_20261225_65104_057be51c15c5d57175",
+     "WINDOW_READ_20261225_65104_107c2c983bf9dde9b8",
+     "WINDOW_READ_20261225_65104_10a4fde00be4396755",
+     "WINDOW_READ_20261225_65104_283b1dafe055ea0171",
+     "WINDOW_READ_20261225_65104_4b302d54b150d164dd",
+     "WINDOW_READ_20261225_65104_536a6b6a17419d7e1b",
+     "WINDOW_READ_20261225_65104_8a14f253ebbaa4ee02"
+    ]
+   },
+   "65151 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 333
+    },
+    "regras": [
+     "WINDOW_READ_20261225_65151_0652e7c98508300965",
+     "WINDOW_READ_20261225_65151_0ac715e0ea91116f98",
+     "WINDOW_READ_20261225_65151_2cb10d374173db575e",
+     "WINDOW_READ_20261225_65151_3afb622231fdd6df5b",
+     "WINDOW_READ_20261225_65151_7ff7feb9cf9be1e146",
+     "WINDOW_READ_20261225_65151_81036e9595b25265ca",
+     "WINDOW_READ_20261225_65151_a284f15ce1130f827b",
+     "WINDOW_READ_20261225_65151_ae28b3d11c19191cda",
+     "WINDOW_READ_20261225_65151_ba74d127841ed19c42",
+     "WINDOW_READ_20261225_65151_ccabd97cd307d72e6c"
+    ]
+   },
    "65226 v2": {
     "estado": "refeito",
     "linhas": {
@@ -42050,6 +42428,30 @@
     "regras": [
      "OWNERS_FROM_EQUITY_STATEMENT_67441_b700abb09ebb4fb798",
      "OWNERS_FROM_EQUITY_STATEMENT_67441_cdf0f5c8041b1fd43e"
+    ]
+   },
+   "67560 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 15
+    },
+    "regras": [
+     "WINDOW_READ_20261225_67560_129d78eca9d5d4daac",
+     "WINDOW_READ_20261225_67560_2b6513931b0fabfd6a",
+     "WINDOW_READ_20261225_67560_44ecf3e6af0a38b2ae",
+     "WINDOW_READ_20261225_67560_477659a60f9ebb89a2",
+     "WINDOW_READ_20261225_67560_49939949664ede7821",
+     "WINDOW_READ_20261225_67560_67b699d415e676206e",
+     "WINDOW_READ_20261225_67560_69002c489bc1af264c",
+     "WINDOW_READ_20261225_67560_6d7614404d4cb93fcf",
+     "WINDOW_READ_20261225_67560_738974f0bbe20c9214",
+     "WINDOW_READ_20261225_67560_7e0d4d15facd696723",
+     "WINDOW_READ_20261225_67560_7e4a5291826d24db9b",
+     "WINDOW_READ_20261225_67560_b589e0219121f82181",
+     "WINDOW_READ_20261225_67560_d6310cdb22a15914e5",
+     "WINDOW_READ_20261225_67560_fd7c8569cb71e83863",
+     "WINDOW_READ_20261225_67560_fed4b8bf8e0ac79bba"
     ]
    },
    "67593 v1": {
@@ -43807,6 +44209,25 @@
      "OWNERS_FROM_EQUITY_STATEMENT_73745_242f6203ec34d02ced",
      "OWNERS_FROM_EQUITY_STATEMENT_73745_4a88d5d3a8ab7796a7",
      "OWNERS_FROM_EQUITY_STATEMENT_73745_e7cbc9b99683c82f03"
+    ]
+   },
+   "73746 v1": {
+    "estado": "refeito",
+    "linhas": {
+     "antes": 0,
+     "depois": 10
+    },
+    "regras": [
+     "WINDOW_READ_20261225_73746_0f0c71bc7b92520e4c",
+     "WINDOW_READ_20261225_73746_158d255e1b63b5e82e",
+     "WINDOW_READ_20261225_73746_1c9df2aae0b8c309f1",
+     "WINDOW_READ_20261225_73746_7d3a5e313bb0226406",
+     "WINDOW_READ_20261225_73746_aebc22d290be76b7ee",
+     "WINDOW_READ_20261225_73746_aff828770a28b8e187",
+     "WINDOW_READ_20261225_73746_bd87aebdba73cfccfe",
+     "WINDOW_READ_20261225_73746_ca626edd338ae71939",
+     "WINDOW_READ_20261225_73746_d6691fa0f1c3d9170d",
+     "WINDOW_READ_20261225_73746_d7368e711f718bc39d"
     ]
    },
    "73879 v1": {
@@ -51504,9 +51925,9 @@
    }
   },
   "regras_curadas": {
-   "arquivo": "/tmp/pb1cc/insumos/regras_curadas_aplicadas.json",
-   "regras": 24995,
-   "sha256": "04276208ff83a0f690a0965ae9e9b8a90cf561a4807138efa0d3ad76e26727ce"
+   "arquivo": "/tmp/pb1b3/insumos/regras_curadas_aplicadas.json",
+   "regras": 25245,
+   "sha256": "0bef23b71b8119940e1576b7941853477a69fa32d16a739deff94f7dfaa90447"
   },
   "datas_de_prova": {
    "antes": [],
@@ -52138,9 +52559,9 @@
    ]
   },
   "regras_na_rodada": {
-   "regras_curadas": 24995,
-   "regras_na_rodada": 24785,
-   "documentos_na_rodada": 2554,
+   "regras_curadas": 25245,
+   "regras_na_rodada": 25035,
+   "documentos_na_rodada": 2573,
    "documentos_de_regra_fora_da_rodada": {
     "125703 v1": 1,
     "143189 v1": 2,
@@ -52760,12 +53181,12 @@
   },
   "linhas": {
    "antes": 1317635,
-   "depois": 1377463
+   "depois": 1381784
   }
  },
  "regras_nao_aplicadas": [],
  "estados": {
-  "refeito": 2578
+  "refeito": 2597
  },
  "so_aviso_diferente": {
   "109312 v2": [
@@ -53547,6 +53968,7 @@
   "17134 v1",
   "17275 v1",
   "17296 v1",
+  "17335 v1",
   "17503 v1",
   "17599 v2",
   "17647 v1",
@@ -53607,6 +54029,7 @@
   "27249 v1",
   "27318 v1",
   "27321 v1",
+  "27457 v2",
   "27543 v1",
   "27897 v1",
   "28009 v2",
@@ -53694,6 +54117,7 @@
   "45625 v1",
   "45811 v2",
   "46193 v1",
+  "46378 v2",
   "46516 v1",
   "46632 v1",
   "46739 v1",
@@ -53704,6 +54128,7 @@
   "47519 v1",
   "48489 v1",
   "49357 v1",
+  "49415 v1",
   "49477 v1",
   "49492 v1",
   "49523 v1",
@@ -53744,6 +54169,7 @@
   "55864 v1",
   "56060 v1",
   "56090 v1",
+  "56164 v2",
   "56188 v1",
   "56267 v1",
   "56294 v1",
@@ -53765,6 +54191,7 @@
   "59047 v1",
   "59126 v1",
   "59164 v1",
+  "59169 v2",
   "59335 v1",
   "60209 v1",
   "60223 v1",
@@ -53786,6 +54213,8 @@
   "63764 v2",
   "64147 v3",
   "64482 v3",
+  "65104 v1",
+  "65151 v1",
   "65235 v1",
   "65403 v1",
   "65438 v3",
@@ -53798,6 +54227,7 @@
   "67309 v1",
   "67408 v2",
   "6741 v2",
+  "67560 v1",
   "67593 v1",
   "67653 v1",
   "67656 v1",
@@ -53828,6 +54258,7 @@
   "72862 v1",
   "73278 v2",
   "73401 v1",
+  "73746 v1",
   "7390 v1",
   "73949 v1",
   "73986 v1",

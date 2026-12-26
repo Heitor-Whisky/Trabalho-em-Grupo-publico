@@ -129,4 +129,17 @@ Rodada com o commit 96612ec do PR 251: 24.995 regras em 2.594 documentos. É a s
 | Regras na rodada | 24.785 | 24.785 |
 | Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
 
-Ficam fora 210 regras: 209 de 39 documentos da safra e a do 125703. Contra a prova anterior entram na lista o 143189 (duas) e o 163164 (quatro), e o 162570 passa de quatro para 24. A prova levou dez minutos e chegou a 11,9 GB de memória. `prova_b1.json`, aqui, é o recibo dela, e `conferir_fase_f.py` o lê para fechar o B1.
+Ficam fora 210 regras: 209 de 39 documentos da safra e a do 125703. Contra a prova anterior entram na lista o 143189 (duas) e o 163164 (quatro), e o 162570 passa de quatro para 24. A prova levou dez minutos e chegou a 11,9 GB de memória.
+
+## O segundo passo das leituras (26/12/2026)
+
+Rodada com o commit 527917d e as exceções de receita do PR 252, já com o acumulado na base antiga: 25.245 regras em 2.613 documentos.
+
+| Item | Esperado | Achado |
+|---|---|---|
+| Documentos refeitos | 2.597 | 2.597 |
+| Documentos com regra na rodada | 2.573 | 2.573 |
+| Regras na rodada | 25.035 | 25.035 |
+| Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
+
+Ficam fora as mesmas 210 regras em 40 documentos da prova anterior. A prova levou dez minutos e chegou a 11,8 GB de memória. `prova_b1.json`, aqui, é o recibo dela, e `conferir_fase_f.py` o lê para fechar o B1.
