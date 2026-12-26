@@ -6,6 +6,7 @@ What this module does is what preparar_v16.py and preparar_v17.py did by hand fo
 import hashlib
 import json
 import shutil
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Optional
 
@@ -324,8 +325,8 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
     def shaped(frame: pl.DataFrame) -> pl.DataFrame:
         return frame.select(old.columns).cast(old.schema).sort("canonical_id")
 
-    for key, frame in sorted(rows.items()):
-        name = f"{key[0]} v{key[1]}"
+    for key in sorted(rows):
+        frame, name = rows[key], f"{key[0]} v{key[1]}"  # ReleasedRows reads the rows here, a batch at a time
         if frame is None or not frame.height:
             mine = [r for r in rules if rule_document(r) == key]
             if ledger is None and before_live is None and mine and not unapplied_in(old, mine):  # a file from before the ledger: the rules are in the rows they select
@@ -381,12 +382,12 @@ RELEASED_CONTENT = ("raw_analytic_value", "analytic_value", "raw_quality_status"
                     "consolidated", "reference_date", "start_date", "end_date", "exercise_order", "equity_column", "scale", "currency")
 
 
-def released_document_rows(paths: list, keys: list) -> dict:
+def released_document_rows(paths: list, keys: list, shapes: Optional[list] = None) -> dict:
     """The released rows of each (document_id, filing_version) of ``keys`` in the released tables of v17 (accounting_released, which keep every version,
     marketdata/live/update.py RELEASED), for a full preparation. A vintage brings only the archives of its seven years, and the curated rules reach older
     documents (fase F, bloqueio B1, 19/12/2026). One row per canonical_id, as versao1.stored_rows; the same canonical_id in two tables with a different
     content (RELEASED_CONTENT, the columns all of them have) stops, as ingest.component_rows does: which copy comes first is not a rule. None for a key no
-    table has: refreshed_controls stops on it."""
+    table has: refreshed_controls stops on it. ``shapes``: empty frames of the tables, for a part of the keys to come with the columns and types of the whole."""
     keys = sorted(set(keys))
     if not keys:
         return {}
@@ -399,6 +400,7 @@ def released_document_rows(paths: list, keys: list) -> dict:
             frames.append(part)
     every = None
     if frames:
+        frames = [*(shapes or []), *frames]
         every = pl.concat(frames, how="diagonal_relaxed")
         shared = [c for c in RELEASED_CONTENT if all(c in f.columns for f in frames)]
         content = every.select("canonical_id", *[pl.col(c).cast(pl.String) for c in shared]).unique()
@@ -412,6 +414,61 @@ def released_document_rows(paths: list, keys: list) -> dict:
         part = every.filter((pl.col("document_id") == key[0]) & (pl.col("filing_version") == key[1])) if every is not None else None
         out[key] = part if part is not None and part.height else None
     return out
+
+
+ROWS_PER_BATCH = 400_000  # released rows held at a time; the 2.597 documents of 26/12/2026 together took over 4 GB
+
+
+class ReleasedRows(Mapping):
+    """released_document_rows read in batches of ROWS_PER_BATCH, in the order of the keys: refreshed_controls goes through the documents once, in that order, and only the
+    batch of the document it is on stays in memory. Each document comes with the rows, columns and types it has when all are read at once."""
+
+    def __init__(self, paths: list, keys: list, limit: int = ROWS_PER_BATCH):
+        self.keys_, ids = sorted(set(keys)), sorted({d for d, _ in keys})
+        wanted, heights, self.tables, self.shapes = set(self.keys_), {}, {}, []
+        for path in paths if ids else []:
+            table = pl.scan_parquet(path)
+            found = (table.select(pl.col("document_id").cast(pl.String), pl.col("filing_version").cast(pl.Int64)).filter(pl.col("document_id").is_in(ids))
+                     .group_by("document_id", "filing_version").len().collect())
+            if not found.height:
+                continue
+            self.shapes.append(table.with_columns(pl.col("document_id").cast(pl.String), pl.col("filing_version").cast(pl.Int64)).head(0).collect())
+            self.tables[path] = {(d, v) for d, v, _ in found.iter_rows()} & wanted
+            for d, v, n in found.iter_rows():
+                heights[d, v] = heights.get((d, v), 0) + n
+        self.batch_of, self.batches, size = {}, [], 0
+        for key in self.keys_:
+            if not self.batches or size + heights.get(key, 0) > limit:
+                self.batches.append([])
+                size = 0
+            self.batches[-1].append(key)
+            self.batch_of[key] = len(self.batches) - 1
+            size += heights.get(key, 0)
+        self.present, self.at, self.rows = wanted & set(heights), None, {}
+
+    def __getitem__(self, key: tuple) -> Optional[pl.DataFrame]:
+        batch = self.batch_of[key]
+        if self.at != batch:
+            self.rows, self.at = {}, None  # lets the earlier batch go before the next one is read
+            keys = self.batches[batch]
+            self.rows = released_document_rows([p for p, has in self.tables.items() if has & set(keys)], keys, self.shapes)
+            self.at = batch
+        return self.rows[key]
+
+    def __iter__(self):
+        return iter(self.keys_)
+
+    def __len__(self) -> int:
+        return len(self.keys_)
+
+    def without_row(self, rules: list) -> list:
+        """The rules that reach a document the tables have and select a row they lack in it."""
+        mine = sorted((r for r in rules if rule_document(r) in self.present), key=rule_document)
+        ids, found = [r["match"]["canonical_id"] for r in mine], set()
+        for path in self.tables if ids else []:
+            rows = pl.scan_parquet(path).select("canonical_id", pl.col("document_id").cast(pl.String), pl.col("filing_version").cast(pl.Int64))
+            found |= set(rows.filter(pl.col("canonical_id").is_in(ids)).collect().iter_rows())
+        return [r for r in mine if (r["match"]["canonical_id"], *rule_document(r)) not in found]
 
 
 def full_controls(root: Path, controls: Path, documents: list, released_paths, basic_config: dict, allowance: dict, inputs: Path) -> Optional[dict]:
@@ -441,9 +498,8 @@ def full_controls(root: Path, controls: Path, documents: list, released_paths, b
     if redated and copied:
         before_catalog = before_catalog | {"rules": before_catalog["rules"] + copied}
     stale = sorted(set(stale_documents(rules, ledger, run_documents)) | set(by_policy) | set(redated))
-    rows = released_document_rows(released_paths(), stale) if stale else {}
-    absent = [f"{d} v{v} ({r['rule_id']}, {r['match']['canonical_id']})" for (d, v), frame in sorted(rows.items()) if frame is not None
-              for r in rules if rule_document(r) == (d, v) and r["match"]["canonical_id"] not in set(frame["canonical_id"].to_list())]
+    rows = ReleasedRows(released_paths(), stale) if stale else {}
+    absent = ["{} v{} ({}, {})".format(*rule_document(r), r["rule_id"], r["match"]["canonical_id"]) for r in rows.without_row(rules)] if stale else []
     if absent:  # M1 of the review of PR 115: a rule whose row the released tables lack stops here, with its document, and not at the guard
         raise RuntimeError(f"preparo completo: {len(absent)} regras curadas selecionam linha que as tabelas liberadas da v17 não têm: {absent[:5]}")
     ingest.validated_rules(catalog)

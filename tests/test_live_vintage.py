@@ -661,6 +661,30 @@ def test_released_rows_of_old_documents_come_from_the_released_tables(tmp_path, 
     assert vintage.released_document_rows([], [KEY]) == {KEY: None} and vintage.released_document_rows(tables(), []) == {}
 
 
+def test_released_rows_in_batches_are_the_same_as_all_at_once(tmp_path, monkeypatch):
+    """A preparo completo of 2.597 documents took over 4 GB with every released row in memory: the batches give the same rows, columns and types, one batch at a time."""
+    names, tables = ("100", "162721", "200", "300"), []
+    for n, chosen in enumerate((names[:2], names[1:3], names[3:])):
+        frame = pl.concat([document_rows().with_columns(pl.lit(d).alias("document_id"), pl.format("{}_{}", pl.lit(d), "canonical_id").alias("canonical_id")) for d in chosen])
+        frame = frame.with_columns(pl.col("filing_version").cast(pl.Int32), *([pl.lit("x").alias("so_na_primeira")] if n == 0 else []))
+        tables.append(tmp_path / f"liberadas_{n}.parquet")
+        frame.write_parquet(tables[-1])
+    keys = [("555", 1), *((d, 1) for d in names), ("100", 2)]
+    whole, rows = vintage.released_document_rows(tables, keys), vintage.ReleasedRows(tables, [*keys, keys[0]], limit=4)
+    assert list(rows) == sorted(keys) and len(rows) == 6 and len(rows.batches) > 1
+    read, sizes = vintage.released_document_rows, []
+    monkeypatch.setattr(vintage, "released_document_rows", lambda paths, asked, shapes: sizes.append((len(paths), len(asked))) or read(paths, asked, shapes))
+    for key in rows:
+        frame = rows[key]
+        assert (frame is None) == (whole[key] is None) and (frame is None or frame.equals(whole[key]) and frame.schema == whole[key].schema)
+        assert set(rows.rows) == set(rows.batches[rows.at])  # nothing of another batch stays
+    assert len(sizes) == len(rows.batches) and max(n for n, _ in sizes) < len(tables)
+    rules = [curated(i, canonical_id=c) | {"match": curated(i, canonical_id=c)["match"] | {"document_id": d}} for i, d, c in
+             (("tem", "200", "200_r1"), ("falta", "200", "r9"), ("de_outro", "300", "200_r1"), ("sem_documento", "555", "r1"))]
+    assert [r["rule_id"] for r in rows.without_row(rules)] == ["falta", "de_outro"]
+    assert len(vintage.ReleasedRows([], [])) == 0
+
+
 def test_a_full_preparation_applies_the_curated_rules_to_old_documents_with_proof(tmp_path, monkeypatch):
     rule = curated("N")
     controls, documents, tables, inputs = full_setup(tmp_path, monkeypatch, [rule])
