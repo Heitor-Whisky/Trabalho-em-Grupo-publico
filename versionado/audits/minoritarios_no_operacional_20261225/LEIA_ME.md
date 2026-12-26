@@ -25,7 +25,7 @@ Decisão do pesquisador (cartão de 25/12/2026, 17:05 UTC): **"Tirar, com prova"
 
 ## O que entra
 
-São 3.034 regras `NCI_IN_OPERATING_RESULT_`, em 542 janelas de 197 documentos de dez companhias: Hotéis Othon (006700), Inepar (007595), Lix da Cunha (004774), BHG (020907), Nadir Figueiredo (009040), Tecnisa (020435), PDG (020478), Minerva (020931), Direcional (021350) e Lojas Americanas (008087). Em 528 janelas o lucro total é corrigido, e em 14 fica vazio.
+São 3.058 regras `NCI_IN_OPERATING_RESULT_`, em 546 janelas de 198 documentos de dez companhias: Hotéis Othon (006700), Inepar (007595), Lix da Cunha (004774), BHG (020907), Nadir Figueiredo (009040), Tecnisa (020435), PDG (020478), Minerva (020931), Direcional (021350) e Lojas Americanas (008087). Em 532 janelas o lucro total é corrigido, e em 14 fica vazio.
 
 Exemplos, em R$ mil:
 
@@ -81,9 +81,20 @@ Os dados abertos guardam só a última versão de cada documento. Quando a compa
 - Regras `OWNERS_PROVEN_BY_OTHER_DOCUMENT_` e `OWNERS_CONFIRMED_BY_DOCUMENT_`, e as `ISOLATED_QUARTER_` da Lix no 3T13, saem das mesmas janelas, porque a divisão agora vem daqui.
 - [lidos_e_mantidos.csv](../erros_de_conta_20261224/lidos_e_mantidos.csv) mantinha 16 destas janelas, da Inepar e da BHG, como diferença só na parte dos minoritários. As linhas da conta 3.04.xx não tinham sido lidas. O documento seguinte repete o publicado porque repete o erro.
 
-## O que fica de fora
+## O ITR 09/2026 da Hotéis Othon (26/12/2026)
 
-- **Hotéis Othon, 162570 (09/2025 e 09/2026):** tem o mesmo erro (−349 nos nove meses de 2025) e é da safra, fora das tabelas liberadas que estas buscas leem. Registrado em [pendências](../../../docs/pesquisa/pendencias/contas_e_versoes.md), para a próxima atualização.
+O 162570 chegou com a safra, fora das tabelas liberadas que `buscar.py` lê. As linhas dele vêm dos dados abertos da CVM, pelo mesmo critério. A conta 3.04.06.02 traz a parte dos minoritários com o sinal contrário ao do valor adicionado, e a soma do quadro fecha com ela. Em R$ mil:
+
+| Janela | EBIT publicado | EBIT certo | Lucro publicado | Parte dos minoritários | Lucro certo |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nove meses de 2025 | 57.533 | 57.184 | 29.314 | −349 | 28.965 |
+| 3T25 | 10.464 | 10.496 | 3.400 | 32 | 3.432 |
+| Nove meses de 2026 | 58.181 | 57.981 | 24.439 | −200 | 24.239 |
+| 3T26 | 18.369 | 18.221 | 3.068 | −148 | 2.920 |
+
+O valor adicionado confirma as duas partes acumuladas; a mutação confirma a de 2025 (−349) e traz −168 em 2026. No trimestre, vale a parte do acumulado menos a do semestre. O 3T25 repete o que o ITR 09/2025 (153135) já tinha.
+
+## O que fica de fora
 
 - **Abaixo de 1%:** 13 janelas com a conta, e mais duas em que ela é de até R$ 2 mil. São da RNI (020451) e da Eternit (005762).
 - **Publicado mantido, depois de ler.** Sultepa (013030), Nadir nos nove meses de 2013, Brasil Pharma (022500), Dotz (025836), Dexxos (016632), CEB (014451), CBD (014826), Odontoprev (020125), CPFL Transmissão (003204), JHSF (020605), Baumer (001562), Mundial (005312), Sinqia (022799) e Prumo (021482). O total publicado é a soma dos sócios, e a mutação é que está com as colunas trocadas ou em branco.

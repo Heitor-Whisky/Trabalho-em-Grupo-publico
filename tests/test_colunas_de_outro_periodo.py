@@ -90,3 +90,17 @@ def test_a_conta_que_o_documento_desmente_nao_volta_a_mostrar_o_publicado(gerado
               and r["match"]["account_code"] in ("3.07", "3.08", "3.09", "3.10", "3.11", "3.11.01", "3.11.02")]
     assert {r["match"]["document_id"] for r in contas} >= {"60601", "110699", "160188"}
     assert all(r["evidence_available_date"] == entregue[r["match"]["document_id"]] for r in contas)
+
+
+def test_as_colunas_trocadas_da_natura_e_a_subtracao_da_nexpe(gerador):
+    """Individuais lidas em 26/12/2026: na Natura, o 2T10 e o semestre de 2011 estavam um no lugar do outro; na Nexpe, vale o acumulado menos o anterior."""
+    certo = {(r["match"]["document_id"], r["match"]["start_date"], r["match"]["account_code"]): int(Decimal(r["corrected_value"])) for r in gerador.regras()
+             if r["action"] == "correct" and not r["match"]["consolidated"]}
+    assert [certo["10220", i, c] for i in ("2010-04-01", "2011-01-01") for c in ("3.01", "3.11")] == [1369167000, 191496000, 2680224000, 338611000]
+    assert {certo[d, "2023-04-01", "3.11"] for d in ("130043", "131995", "132695", "140638", "140647", "141269")} == {-22547000}
+    assert {certo[d, "2023-07-01", "3.11"] for d in ("132123", "142761")} == {-13834000}
+
+
+def test_os_nove_meses_da_ybyra_ficam_vazios(gerador):
+    nove = [r for r in gerador.regras() if (r["match"]["document_id"], r["match"]["consolidated"]) == ("153389", False)]
+    assert nove and all(r["action"] == "restrict" and r["match"]["start_date"] == "2025-01-01" for r in nove)

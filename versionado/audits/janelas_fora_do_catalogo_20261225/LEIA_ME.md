@@ -4,14 +4,14 @@ A busca de erros de conta que entra no pacote (PR 244) propôs 189 janelas que o
 
 | Resultado | Janelas |
 |---|---:|
-| Corrigida aqui | 80 |
+| Corrigida aqui | 83 |
 | Já tratada (v17, regras curadas ou PR 242) | 77 |
-| Fica como publicado, com o motivo | 28 |
-| Espera a próxima atualização (documento de novembro de 2026 ou fora das tabelas) | 4 |
+| Fica como publicado, com o motivo | 29 |
+| Espera a próxima atualização (documento de novembro de 2026 ou fora das tabelas) | 0 |
 
 A lista da busca mudou depois da revisão do PR 244. As listas novas têm 220 janelas diferentes por ler, e 139 não estavam nas 189. O resultado delas está em `janelas_lidas_lista_nova.csv`: 15 corrigidas aqui, 55 já tratadas, 62 ficam como publicado e 7 esperam a próxima atualização.
 
-Os mesmos erros foram procurados em todos os documentos liberados. Depois da rodada definitiva entraram as leituras da lista da próxima rodada (seção própria, abaixo). Ao todo são **1.402 regras em 602 documentos** (`linhas.csv`) e 12 valores em 11 documentos em que a regra de escala da v17 já ocupa a linha (`escala_valores.json`).
+Os mesmos erros foram procurados em todos os documentos liberados. Depois da rodada definitiva entraram as leituras da lista da próxima rodada (seção própria, abaixo). Ao todo são **1.404 regras em 603 documentos** (`linhas.csv`) e 12 valores em 11 documentos em que a regra de escala da v17 já ocupa a linha (`escala_valores.json`).
 
 ## Os critérios, iguais para todas as companhias
 
@@ -43,9 +43,16 @@ Os mesmos erros foram procurados em todos os documentos liberados. Depois da rod
 - **CESP (002577), caixa de 12/2021.** O balanço da DFP 2021 traz caixa de 202 mil e aplicações de 505.780. O fluxo de caixa do próprio documento fecha em 428.231, e a DFP seguinte publica 428.231 e 77.751 para a mesma data: a soma é a mesma, 505.982. O caixa vale desde a entrega do próprio documento.
 - **Documentos de novembro de 2026** (012190, 026034, 012653, 025160 e 006700): as linhas já estão na safra. No 162498 (012190), o comparativo do 3T25 repetia o trimestre errado do ITR do próprio período.
 
+## As quatro que esperavam a próxima atualização (26/12/2026)
+
+- **011223, ITR 06/2026 (163164).** As partes publicadas dos dois segundos trimestres não somam o total. A individual dá a dos controladores, e os minoritários são o resto: 59.535 e −5 em 2026, −37.035 e −10 em 2025 (R$ mil). No semestre a mesma conta fecha.
+- **027693, ITR 09/2024 (143189), 3T23.** Controladores de 32.579 e minoritários de −74, contra 32.469 e 36 publicados. Também pela individual, que nos nove meses é igual à parte dos controladores.
+- **004448, 3T25 (162721 e 153398): fica o total publicado.** O valor adicionado dos nove meses menos o do semestre dá −1.122.084 mil, a 0,4% dos −1.117.803 publicados. A divisão entre os sócios (−1.112.401 para os controladores) não bate com a individual (−1.094.679) nem com o valor adicionado dela (−1.095.127), e nada prova a certa. A base já deixa vazia a parte dos controladores nessa data.
+- **025895, 3T25 (152708 e 162357): fica o publicado.** O trimestre (−2.535) e a diferença dos acumulados (−2.490) discordam em 45 mil. O comparativo do ano seguinte e o resultado abrangente repetem o publicado.
+- A Hotéis Othon (162570) foi para [minoritários no operacional](../minoritarios_no_operacional_20261225/LEIA_ME.md), com a janela inteira.
+
 ## O que fica aberto
 
-- **Hotéis Othon (006700), ITR 09/2026 (162570):** os minoritários estão dentro do resultado operacional (−349 mil nos nove meses de 2025). Só a parte dos controladores entra aqui.
 - **Mesma receita desencontrada em outras companhias.** A lista [receita_a_ler.csv](receita_a_ler.csv) traz 419 colunas de 110 companhias (166 consolidadas, de 53) em que o resultado bruto fecha com a diferença dos acumulados e a receita não. Mais da metade das consolidadas (89) é comparativa, e várias são reclassificação legítima: a 023310 tem a mesma distância em todo segundo trimestre de 2014 a 2017, e a 022616 e a 024392 mudam entre receita bruta e líquida. Só corrigir com segunda prova, como a coluna do ano seguinte ou a nota.
 - **Refinaria de Manguinhos (009989), 2013.** Os ITR 06 e 09/2013 trazem a receita bruta na conta 3.01 (141.803 no semestre; o valor adicionado diz 139.323), e o primeiro trimestre (53.585) e o ano (115.915) trazem a líquida. Nenhuma diferença entre eles é receita de verdade: por isso o 2T13 fica como publicado, 51.080. Os trimestres líquidos, 35.458 e 13.834, estão em `versionado/audits/receita_apresentacao_20261129/prova_extremos.md`; a nota 20 dos ITR 34246 e 41005, lida no RAD em 25/12/2026, os confirma. Com eles, os seis meses líquidos são 89.043 e os nove, 102.877. Trocar a receita bruta pela líquida nesses documentos muda também o custo (3.02) e a versão reapresentada em 2017, e fica para a próxima versão.
 

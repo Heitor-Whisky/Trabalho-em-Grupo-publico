@@ -63,3 +63,9 @@ def test_o_publicado_que_fecha_com_os_acumulados_nao_tem_o_sinal_corrigido(catal
 def test_a_receita_bruta_menos_a_liquida_nao_vira_receita(catalogo):
     """009989, 2T13: o semestre está em receita bruta e o primeiro trimestre, em líquida. A diferença não é receita, e o trimestre fica como publicado."""
     assert not [r for r in catalogo if r["match"].get("company_id") == "BR_CVM_009989" and r["match"].get("start_date") == "2013-04-01" and r["match"].get("account_code") in ("3.01", "3.02")]
+
+
+@pytest.mark.parametrize("documento,inicio,total", [("163164", "2026-04-01", 59530000), ("163164", "2025-04-01", -37045000), ("143189", "2023-07-01", 32505000)])
+def test_as_partes_corrigidas_somam_o_lucro_publicado(gerador, documento, inicio, total):
+    partes = [int(r["corrected_value"]) for r in gerador.regras() if (r["match"]["document_id"], r["match"]["start_date"]) == (documento, inicio)]
+    assert len(partes) == 2 and sum(partes) == total
