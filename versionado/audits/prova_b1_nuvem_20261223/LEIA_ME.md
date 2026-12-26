@@ -116,4 +116,17 @@ Rodada com o master do PR 247 (981e99a3) e o catálogo que soma as versões subs
 | Regras na rodada | 24.593 | 24.593 |
 | Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
 
-As outras 184 regras são de 37 documentos que chegam com a safra (183) e do 125703 (uma). A prova levou 11 minutos e chegou a 11,8 GB de memória. `prova_b1.json`, aqui, é o recibo dela, e `conferir_fase_f.py` o lê para fechar o B1.
+As outras 184 regras são de 37 documentos que chegam com a safra (183) e do 125703 (uma). A prova levou 11 minutos e chegou a 11,8 GB de memória. O recibo dela é o `prova_b1.json` do commit b80ba911, de onde sai a rodada corrigida.
+
+## As leituras para a versão seguinte (26/12/2026)
+
+Rodada com o commit cc67b38 do PR 251: 24.995 regras em 2.594 documentos.
+
+| Item | Esperado | Achado |
+|---|---|---|
+| Documentos refeitos | 2.578 | 2.578 |
+| Documentos com regra na rodada | 2.554 | 2.554 |
+| Regras na rodada | 24.785 | 24.785 |
+| Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
+
+Ficam fora 210 regras: 209 de 39 documentos da safra e a do 125703. Contra a prova anterior entram na lista o 143189 (duas) e o 163164 (quatro), e o 162570 passa de quatro para 24. A prova levou nove minutos e chegou a 11,8 GB de memória. `prova_b1.json`, aqui, é o recibo dela, e `conferir_fase_f.py` o lê para fechar o B1.

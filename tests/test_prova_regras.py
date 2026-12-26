@@ -118,12 +118,12 @@ def provado(mundo, tmp_path_factory):
 
 
 def test_o_esperado_do_catalogo_e_o_do_recibo_da_prova_final():
-    """O recibo da prova de 25/12/2026 (24.777 regras), com o catálogo de hoje cortado às regras que ele traz: a conta própria dá os mesmos números."""
+    """O recibo da prova de 26/12/2026 (24.995 regras), com o catálogo de hoje cortado às regras que ele traz: a conta própria dá os mesmos números."""
     contas = pr.esperado(ROOT)
     recibo = json.loads((ROOT / "versionado/audits/prova_b1_nuvem_20261223/prova_b1.json").read_text("utf8"))["controles"]
     refeitos = recibo["controles_refeitos"]
     assert set(refeitos) <= set(contas["refeitos"]) and all(set(d["regras"]) <= set(contas["refeitos"][n]) for n, d in refeitos.items())
-    if contas["regras_na_rodada"]["regras_curadas"] == 24777:  # uma regra nova pede prova nova; até lá, conferir_recibo reprova o recibo antigo
+    if contas["regras_na_rodada"]["regras_curadas"] == 24995:  # uma regra nova pede prova nova; até lá, conferir_recibo reprova o recibo antigo
         assert contas["regras_na_rodada"] == recibo["regras_na_rodada"]
         assert {n: d["regras"] for n, d in refeitos.items()} == contas["refeitos"] and len(contas["refeitos"]) == 2578
         assert contas["politica"] == sorted(recibo["politica_dos_controles"]["documentos_refeitos_pela_politica"])
