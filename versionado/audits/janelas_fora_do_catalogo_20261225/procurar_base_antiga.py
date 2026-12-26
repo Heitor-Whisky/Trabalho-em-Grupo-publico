@@ -16,7 +16,7 @@ RECEITA, BRUTO, EBIT, CONTINUADA, DESCONTINUADA, LUCRO = CONTAS = ("3.01", "3.03
 # (acumulado que pode estar na base antiga, começo do trimestre seguinte, fim do trimestre seguinte)
 JANELAS = (("03-31", "04-01", "06-30"), ("06-30", "07-01", "09-30"))
 CORTE = 0.01  # do valor de doze meses
-COLUNAS = ("company_id", "consolidado", "fim", "conta", "publicado", "certo", "descontinuada_publicada", "descontinuada_do_ano", "doze_meses", "doze_meses_publicado", "doze_meses_certo")
+COLUNAS = ("company_id", "consolidado", "fim", "conta", "publicado", "certo", "descontinuada_publicada", "descontinuada_do_ano", "doze_meses", "doze_meses_publicado", "doze_meses_certo", "ano_anterior_reapresentado")
 
 
 def ler(caminho):
@@ -72,13 +72,16 @@ def casos(proprias, comparativas):
             folga_depois = max(3.0, 0.0002 * max(abs(depois[k]) for k in (EBIT, CONTINUADA, LUCRO)))
             if any(abs(depois[k] - trimestre_depois[k] - seguinte[k]) > folga_depois for k in (RECEITA, EBIT, DESCONTINUADA, LUCRO)):
                 continue  # o mesmo período do ano seguinte também mudou de base: trocar só este misturaria as duas
+            # se a DFP do ano refaz o anterior, o mesmo período dele também precisa ir à base nova, desde essa DFP
+            antes, refeito = ate("12-31", exercicio=int(ano) - 1), ate("12-31", exercicio=int(ano) - 1, de=comparativas)
+            reapresentado = bool(antes and refeito) and abs(antes.get(DESCONTINUADA, 0) - refeito.get(DESCONTINUADA, 0)) > 3
             for conta in (RECEITA, EBIT):
                 if conta == RECEITA and abs(muda[BRUTO]) <= folga:
                     continue  # receita e custo trocaram o mesmo valor: não é a operação descontinuada
                 doze = anual[conta] + seguinte[conta] - comparativo[conta]
                 if abs(muda[conta]) > max(4.0, CORTE * abs(doze)):
                     yield (f"BR_CVM_{cvm}", con, f"{ano}-{fim}", conta, *(f"{v:.0f}" for v in (publicado[conta], certo[conta], publicado[DESCONTINUADA], anual[DESCONTINUADA])),
-                           f"{int(ano) + 1}-{fim}", f"{doze:.0f}", f"{doze - muda[conta]:.0f}")
+                           f"{int(ano) + 1}-{fim}", f"{doze:.0f}", f"{doze - muda[conta]:.0f}", reapresentado)
 
 
 def main(pasta, saida=AQUI / "base_antiga.csv"):

@@ -84,7 +84,7 @@ def test_a_janela_na_base_nova_fecha_e_guarda_o_lucro_final():
         for r in csv.DictReader(arquivo):
             if "base que o ano não usa mais" in r["prova"]:
                 janelas.setdefault((r["document_id"], r["start_date"], r["end_date"]), {})[r["account_code"]] = (int(r["publicado"]), int(r["certo"]))
-    assert len(janelas) == 18
+    assert len(janelas) == 26
     for contas in janelas.values():
         muda = {k: certo - publicado for k, (publicado, certo) in contas.items()}
         assert abs(muda["3.09"] + muda["3.10"]) <= 1000 and abs(muda["3.05"] - muda.get("3.03", 0) - muda["3.04"]) <= 1000
@@ -113,3 +113,21 @@ def test_a_busca_da_base_antiga_pede_todos_os_criterios(troca, achados):
                 ("2021-01-01", "2021-06-30"): quadro(200, 100, 80, 60, 0)}.items()}
     achado = list(busca.casos(proprias, {("000001", True, "2020-01-01", "2020-03-31"): q["comparativa"]}))
     assert len(achado) == achados and (not achado or achado[0][3:6] == ("3.05", "20", "70"))
+    # a DFP do ano refaz o anterior sem a operação: o mesmo período dele também precisa ir à base nova
+    chave = ("000001", True, "2019-01-01", "2019-12-31")
+    comparativas = {("000001", True, "2020-01-01", "2020-03-31"): q["comparativa"], chave: quadro(400, 200, 100, 90, 20)}
+    for original, marca in ((quadro(400, 200, 120, 110, 0), True), (comparativas[chave], False)):
+        assert [caso[-1] for caso in busca.casos(proprias | {chave: original}, comparativas)] == [marca] * achados
+
+
+def test_o_ano_anterior_da_020028_acompanha_desde_a_dfp_que_o_reapresenta(gerador):
+    regras = [r for r in gerador.regras() if r["match"]["company_id"] == "BR_CVM_020028" and r["match"]["end_date"] in ("2015-03-31", "2015-06-30") and r["match"]["account_code"] == "3.05"]
+    assert {(r["match"]["start_date"], r["match"]["end_date"], r["corrected_value"]) for r in regras} == {
+        ("2015-01-01", "2015-03-31", "46866000"), ("2015-04-01", "2015-06-30", "47723000"), ("2015-01-01", "2015-06-30", "94589000")}
+    assert len(regras) == 10 and {r["evidence_available_date"] for r in regras} == {"2017-03-10"}
+
+
+def test_a_008575_fica_com_a_soma_dos_trimestres_e_sem_regra_de_conta(gerador):
+    excecoes = json.loads((ROOT / "versionado/live/quebras_excecoes.json").read_text("utf8"))["excecoes"]
+    assert [(e["reference_date"], e["action"], "visoes" in e) for e in excecoes if e["company_id"] == "BR_CVM_008575"] == [("2018-03-31", "keep_sum", False)]
+    assert not [r for r in gerador.regras() if r["match"]["company_id"] == "BR_CVM_008575" and "base que o ano não usa mais" in json.dumps(r, ensure_ascii=False)]

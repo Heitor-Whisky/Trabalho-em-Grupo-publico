@@ -1,6 +1,6 @@
 {
- "versao": "quebras_excecoes_20261225",
- "data": "2026-12-25",
+ "versao": "quebras_excecoes_20261226",
+ "data": "2026-12-26",
  "decisao": "Regra do pesquisador de 29/11/2026 (5a): TTM somado que cruza uma quebra usa a rota do acumulado, marcado, ou fica vazio; aqui, as células cujos documentos foram lidos; proven_value aceito pelo pesquisador em 30/11/2026 (valor montado dos documentos entregues até o corte, marcado); 05/12/2026: células da 011207 e da 022012 lidas nos documentos, e nota explicativa conhecida no corte vale como prova da ponte de reclassificação (decisão do pesquisador)",
  "excecoes": [
   {
@@ -276,6 +276,14 @@
     "3.01"
    ],
    "known_at": "2015-02-04"
+  },
+  {
+   "company_id": "BR_CVM_008575",
+   "consolidated": true,
+   "reference_date": "2018-03-31",
+   "action": "keep_sum",
+   "motivo": "uma operação passou à descontinuada no 2T17, e o ano de 2017 a exclui; o comparativo do ITR 1T18 ainda traz o 1T17 com ela (540.505, contra 515.086 no semestre menos o segundo trimestre). A soma dos quatro trimestres (2.368.039 mil) está toda na base nova; o acumulado (2.342.620) mistura as duas",
+   "proof": "versionado/audits/janelas_fora_do_catalogo_20261225/LEIA_ME.md"
   }
  ]
 }
