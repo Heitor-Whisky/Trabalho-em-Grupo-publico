@@ -1,15 +1,15 @@
-company_id,linhas,especie,diferenca_hoje_pct,protocolos_ipe,o_que_ler
-BR_CVM_003050,2022-03 e 2022-04,ON,44,950974 967146 975521 977808,Se o aumento foi homologado antes do fim de março ou de abril
-BR_CVM_021636,2025-04,ON,-80,1366734 1366754,Falta contar: a homologação é de 28/04/2025. O ato tem de escrever a quantidade (o FRE seguinte traz 619.625.846 ON)
-BR_CVM_019925,2017-06,ON,37,569646 569647 569648,Primeiro pregão ou liquidação da oferta de 29/06/2017. O ITR de 30/06/2017 (67593) ainda traz 298.228 mil ON
-BR_CVM_025640,2021-09,ON,23,904118 904119,"Primeiro pregão ou liquidação da oferta de 28/09/2021. O quadro 17.1 data a integralização em 01/10/2021, e os três ITR de 30/09 trazem 399.106.517 ON"
-BR_CVM_003190,"2025-12, a formação de 2025 e 2026-01",ON,22,1459668 1471683,Data da homologação do aumento
-BR_CVM_009989,2015-08,ON,19,476089 484728,Se as ações do aumento já tinham sido emitidas em agosto
-BR_CVM_008605,2016-10 e 2016-11,ON e PN,16,534417 538925 539704 542588,Data da homologação; o ITR de 30/09/2016 ainda traz a quantidade de antes
-BR_CVM_009415,2014-05,ON,14,422744 422749 427567,Se a integralização de 30/04/2014 já emitiu as 604.276 ON ou se elas saíram em 27/06/2014
-BR_CVM_014869,2025-07,ON e PN,11,1402116 1415147,"Provável certa: capitalização de créditos, sem homologação à parte"
-BR_CVM_021237,2012-07,ON,,345330 348159,Falta contar 22.623.796 ON da subscrição; ver a data do aviso (23/07/2012) e a da ata (entregue em 13/08/2012)
-BR_CVM_006505,2010-11,ON,,264872,"Provável certa: aumento em bens e créditos, na própria assembleia"
-BR_CVM_020010,2013-01,ON,7,363924 363927 367043,Se as 13.203.450 ON por créditos dependiam de homologação
-BR_CVM_003050,2023-10,ON,6,1140894 1156671 1169899,Data da homologação do aumento
-BR_CVM_016101,2021-05,ON,3,883370,Data da homologação do aumento
+company_id,linhas,especie,diferenca_hoje_pct,protocolos_ipe,o_que_ler,resultado,o_que_o_ato_diz
+BR_CVM_003050,2022-03 e 2022-04,ON,44,950974 967146 975521 977808,Se o aumento foi homologado antes do fim de março ou de abril,certa,"A assembleia de 07/03/2022 registra as 73.575.595 ON como totalmente subscritas e parcialmente integralizadas pela controladora no próprio ato, e a ata foi entregue no dia"
+BR_CVM_021636,2025-04,ON,-80,1366734 1366754,Falta contar: a homologação é de 28/04/2025. O ato tem de escrever a quantidade (o FRE seguinte traz 619.625.846 ON),corrigida,"Homologação de 28/04/2025, entregue no dia: 619.625.846 ON"
+BR_CVM_019925,2017-06,ON,37,569646 569647 569648,Primeiro pregão ou liquidação da oferta de 29/06/2017. O ITR de 30/06/2017 (67593) ainda traz 298.228 mil ON,corrigida,Primeiro pregão das ações novas em 03/07/2017 e liquidação em 05/07/2017: 298.228.434 ON em 06/2017
+BR_CVM_025640,2021-09,ON,23,904118 904119,"Primeiro pregão ou liquidação da oferta de 28/09/2021. O quadro 17.1 data a integralização em 01/10/2021, e os três ITR de 30/09 trazem 399.106.517 ON",certa,"Primeiro pregão das ações novas em 30/09/2021, escrito no fato relevante de 28/09/2021 (IPE 904119)"
+BR_CVM_003190,"2025-12, a formação de 2025 e 2026-01",ON,22,1459668 1471683,Data da homologação do aumento,certa,"A assembleia de 19/12/2025 só aprova o aumento, e não há homologação à parte; a linha se apoia no FRE e no balanço: o FRE de 27/12/2025 e o balanço de 31/12/2025 (capital de R$ 5.567.568 mil) já trazem o aumento. O aviso de 30/01/2026 encerra a preferência dos demais"
+BR_CVM_009989,2015-08,ON,19,476089 484728,Se as ações do aumento já tinham sido emitidas em agosto,corrigida,Subscrição só encerrada em 21/09/2015: 1.142.129.842 ON em 08 e 09/2015
+BR_CVM_008605,2016-10 e 2016-11,ON e PN,16,534417 538925 539704 542588,Data da homologação; o ITR de 30/09/2016 ainda traz a quantidade de antes,certa,"O conselho homologa em 14/10/2016, na mesma reunião em que a controladora subscreve e paga; ata entregue no dia"
+BR_CVM_009415,2014-05,ON,14,422744 422749 427567,Se a integralização de 30/04/2014 já emitiu as 604.276 ON ou se elas saíram em 27/06/2014,corrigida,"05/2014 está certa; faltava contar em 04/2014, porque a ata de 30/04/2014 aprova e homologa na mesma reunião e foi entregue no dia"
+BR_CVM_014869,2025-07,ON e PN,11,1402116 1415147,"Provável certa: capitalização de créditos, sem homologação à parte",certa,A assembleia de 17/07/2025 diz que o aumento foi integralmente subscrito e pago pela controladora na data
+BR_CVM_021237,2012-07,ON,,345330 348159,Falta contar 22.623.796 ON da subscrição; ver a data do aviso (23/07/2012) e a da ata (entregue em 13/08/2012),certa,"O aviso de 23/07/2012 diz que a homologação ainda viria; ela é de 25/07/2012, entregue em 13/08/2012, e 08/2012 já conta"
+BR_CVM_006505,2010-11,ON,,264872,"Provável certa: aumento em bens e créditos, na própria assembleia",certa,"A assembleia de 09/11/2010 registra as 47.219.987 ON como totalmente subscritas e pagas em bens e créditos, e escreve o total de 322.687.786 ON"
+BR_CVM_020010,2013-01,ON,7,363924 363927 367043,Se as 13.203.450 ON por créditos dependiam de homologação,certa,"Aumento por créditos do BNDESPAR, que subscreve tudo (aviso de 21/02/2013), sem homologação à parte; o FRE de 25/01/2013 já traz o total como integralizado em 17/01/2013. A ata da própria reunião (IPE 363921) não foi lida"
+BR_CVM_003050,2023-10,ON,6,1140894 1156671 1169899,Data da homologação do aumento,corrigida,"Homologação de 28/11/2023, entregue em 06/12/2023: 240.209.921 ON em 10 e 11/2023"
+BR_CVM_016101,2021-05,ON,3,883370,Data da homologação do aumento,certa,"A ratificação e a homologação são de 24/05/2021, e o FRE de 31/05/2021 já traz o total como integralizado; o aviso só chegou em 12/07/2021"
