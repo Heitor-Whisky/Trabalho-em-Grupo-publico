@@ -71,7 +71,7 @@ def precos_do_bloco8(novo):
     pasta = RAIZ / "capturas_20261126"
     pasta.mkdir()
     capturas = {}
-    vazio = pl.DataFrame({"date": ["2026-01-01"], "market_type_code": ["010"], "ticker": ["X"], "close_per_unit": [1.0]})
+    vazio = pl.DataFrame({"date": ["2026-01-01"], "market_type_code": ["010"], "ticker": ["X"], "close_raw": [1.0], "quote_factor": [1]})
     for n, (s, r) in enumerate(mundo.graficos(novo.filter(pl.col("date") <= mundo.CORTE), vazio).items()):
         capturas[s] = pasta / f"{n}.json"
         capturas[s].write_text(json.dumps(r))

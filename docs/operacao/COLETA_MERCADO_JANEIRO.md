@@ -9,7 +9,7 @@ A página de cotações históricas da B3 proíbe a coleta automatizada, inclusi
 | Resposta até a manhã de 05/01 | O que fazer |
 |---|---|
 | B3 e Yahoo autorizam | Caminho A, a sequência abaixo |
-| Só a B3 autoriza | Com as regras de hoje, igual a não ter nenhuma: caminho B. O calendário de pregões da formação sai dos preços do Yahoo, e a B3 só substitui a janela que já tem retorno do Yahoo. Deixar a B3 dar o retorno sozinha é mudança de regra e pede decisão do pesquisador |
+| Só a B3 autoriza | O pesquisador escolhe entre o caminho B e a variante [só B3](../../versionado/audits/so_b3_20261224/LEIA_ME.md), que segue os preços pela série da B3. Sem uma decisão, caminho B |
 | Só o Yahoo autoriza, ou ninguém | Caminho B. Sem os eventos da B3, as séries dela quebram em cada provento novo |
 
 `fontes b3` e `fontes yahoo` param se não receberem `--licenca <documento>`, e o documento fica gravado na safra. Cumpra o que a licença disser sobre ritmo e uso, mesmo que o comando faça outra coisa.

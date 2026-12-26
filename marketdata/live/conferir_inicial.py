@@ -245,7 +245,11 @@ def mercado_da_rodada(cfg: dict, no_pc: bool) -> dict:
     montagem = mercado_estendido.validate(ler(f4["mercado"]))
     declaracao, retornos = ler(cadeia["retornos_novos"]["declaracao"]), cadeia["retornos_novos"]
     dia = lambda p: p.rstrip("/").rsplit("_", 1)[-1]
-    coletas = {"cotahist": dia(montagem["cotahist"]), "eventos": dia(montagem["eventos"][-1]), "yahoo": dia(montagem["yahoo"]), "cotahist das séries": dia(series["cotahist"]),
+    precos = montagem["yahoo"]
+    if precos is None:  # variante "só B3": no lugar do Yahoo, a data é a da pasta do índice copiado, se houver
+        indice = montagem["precos_da_b3"]["indice"]
+        precos = Path(indice).parent.as_posix() if indice else montagem["cotahist"]
+    coletas = {"cotahist": dia(montagem["cotahist"]), "eventos": dia(montagem["eventos"][-1]), "yahoo": dia(precos), "cotahist das séries": dia(series["cotahist"]),
                "eventos das séries": dia(series["eventos"][-1]), "cdi": dia(str(Path(cadeia["mercado_estendido"]["outros"]["risk_free"]).parent.as_posix()))}
     testes = {
         "uma_coleta_so": len(set(coletas.values())) == 1,

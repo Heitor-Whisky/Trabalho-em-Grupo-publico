@@ -14,6 +14,10 @@ A configuração (JSON) traz exatamente:
 - ``series``: para cada série de ``signal_reference_series``, pelo fim do caminho dela, a receita {"bdi": "v1" ou "v2", "alerta": [...],
   "documentados": true ou false}, ou null na série sem papel vivo, que fica como está. Série sem entrada para a montagem.
 
+Sem licença do Yahoo (variante de 24/12/2026, desligada: só vale com decisão do pesquisador), ``yahoo`` é null e a configuração traz ``precos_da_b3``:
+{"serie": <series_b3.parquet na fórmula canônica, até o último pregão da safra>, "indice": <csv date,close,fonte> ou null}. O preço de cada papel segue, do último
+pregão congelado em diante, pela série da B3 (``b3_prices``), e o do índice, pelos fechamentos documentados.
+
 Saídas, numa pasta nova: precos.parquet, volumes_liquidez.parquet, series/<origem>.parquet, series_b3_formacao.parquet, fontes_extensao.csv (a captura
 de cada símbolo do Yahoo estendido), fila_mercado.csv (o que ler com o pesquisador: ``fila``), relatorio.json, insumos.json (as chaves de ``inputs``
 que a formação nova troca) e manifest.json (sha256 das fontes e das saídas). Nada muda nos arquivos anteriores.
@@ -33,6 +37,8 @@ from marketdata.utils.files import compute_file_sha256
 from marketdata.utils.paths import localizar
 
 KEYS = {"formacao", "corte", "cotahist", "eventos", "yahoo", "documentados", "parcelas", "formula_dia_ex", "series"}
+B3_PRICES = "precos_da_b3"  # opcional, e só com yahoo null
+INDEX = "^BVSP"
 RECIPE = {"bdi", "alerta", "documentados"}
 BDI = {"v1": market.BDI_V1, "v2": market.BDI_V2}
 FORMULAS = ("reinvest", "canonical")
@@ -40,8 +46,11 @@ QUEUE = {"tipo": pl.String, "item": pl.String, "data": pl.String, "achado": pl.S
 
 
 def validate(cfg: dict) -> dict:
-    if not isinstance(cfg, dict) or set(cfg) != KEYS:
+    if not isinstance(cfg, dict) or set(cfg) - {B3_PRICES} != KEYS:
         raise SystemExit(f"a configuração do mercado estendido pede exatamente {sorted(KEYS)}")
+    b3 = cfg.get(B3_PRICES)
+    if (cfg["yahoo"] is None) != (b3 is not None) or (b3 is not None and (not isinstance(b3, dict) or set(b3) != {"serie", "indice"} or not b3["serie"])):
+        raise SystemExit(f"ou yahoo é uma pasta, ou yahoo é null e {B3_PRICES} traz serie e indice")
     if cfg["formula_dia_ex"] not in FORMULAS:
         raise SystemExit(f"formula_dia_ex pede uma de {FORMULAS}")
     if not (isinstance(cfg["eventos"], str) or (isinstance(cfg["eventos"], list) and cfg["eventos"] and all(isinstance(e, str) for e in cfg["eventos"]))):
@@ -93,6 +102,57 @@ def pending_repeats(cash: pl.DataFrame, tail: pl.DataFrame, cut: date, end: date
         "provider_symbol", "com_date", "action", "value_per_share").to_dicts()
 
 
+def b3_prices(frozen: pl.DataFrame, bars: pl.DataFrame, cut: date, end: date, index: pl.DataFrame = None) -> tuple:
+    """(cauda, relatório) dos preços do Yahoo (``frozen``) depois de ``cut``, sem captura nova: o fechamento ajustado segue o da série da B3 do mesmo papel (``bars``,
+    na fórmula canônica) a partir do último pregão congelado, e para no primeiro pregão em que a série quebra, porque dali em diante o retorno não se conhece.
+    O nível se acerta no último dia que as duas fontes têm. No papel sem negócio no último pregão congelado esse dia é o do negócio anterior: o Yahoo repete o preço
+    e já anda no dia ex, e a B3 só traz o evento no negócio seguinte, então dias diferentes o contariam duas vezes. O símbolo com pregão na B3 entre a última
+    barra congelada e o corte contradiz o arquivo e não se estende, como em ``extend_yahoo``. ``index``: (date, close) do índice."""
+    from marketdata.utils.identifiers import b3_symbol
+
+    last = {r["provider_symbol"]: r for r in frozen.sort("provider_symbol", "date").group_by("provider_symbol", maintain_order=True).last().iter_rows(named=True)}
+    series = {s[0]: f.sort("date") for s, f in bars.filter(pl.col("date") <= end).partition_by("provider_symbol", as_dict=True).items()}
+    adjusted = {s[0]: f for s, f in frozen.filter(pl.col("adjusted_close") > 0).select("provider_symbol", "date", pl.col("adjusted_close").alias("_frozen")).partition_by(
+        "provider_symbol", as_dict=True).items()}
+    parts, report = [], {"cut": cut.isoformat(), "symbols": len(last), "extended": 0, "bars": 0, "without_capture": [], "without_overlap": [], "frozen_disagrees": [],
+                         "close_differs": [], "stopped_at_break": [], "source": "b3"}
+    for symbol, row in sorted(last.items()):
+        if symbol == INDEX:
+            if index is None:
+                report["without_capture"].append(symbol)
+                continue
+            new = index.filter((pl.col("date") > row["date"]) & (pl.col("date") <= end)).sort("date").with_columns(
+                pl.col("close").alias("adjusted_close"), pl.lit(None, pl.Int64).alias("volume"), pl.lit(row["isin"], pl.String).alias("isin"))
+        else:
+            own = series.get(b3_symbol(symbol) or "")
+            if own is None:
+                report["without_capture"].append(symbol)
+                continue
+            before = own.filter(pl.col("date") <= row["date"]).join(adjusted[symbol], on="date").sort("date").tail(1) if symbol in adjusted else own.head(0)
+            if not before.height:
+                report["without_overlap"].append({"provider_symbol": symbol, "last_frozen": row["date"].isoformat()})
+                continue
+            new = own.filter(pl.col("date") > row["date"])
+            past = new.filter(pl.col("date") <= cut).height
+            if past:
+                report["frozen_disagrees"].append({"provider_symbol": symbol, "ultima_congelada": row["date"].isoformat(), "barras_antes_do_corte": past})
+                continue
+            broken = new.filter((pl.col("adjustment_segment") != before["adjustment_segment"][0]) | pl.col("break_reason").is_not_null()).head(1)
+            if broken.height:
+                report["stopped_at_break"].append({"provider_symbol": symbol, "date": broken["date"][0].isoformat(), "break_reason": broken["break_reason"][0]})
+                new = new.filter(pl.col("date") < broken["date"][0])
+            new = new.with_columns(pl.col("adjusted_close") * (before["_frozen"][0] / before["adjusted_close"][0]))
+        if not new.height:
+            continue
+        given = {"provider_symbol": pl.lit(symbol), "adjusted_close_returned": pl.lit(False), "currency": pl.lit(row["currency"], pl.String), "timezone": pl.lit(row["timezone"], pl.String)}
+        columns = [given.get(c, pl.col(c) if c in new.columns else pl.lit(None)).cast(frozen.schema[c]).alias(c) for c in frozen.columns]
+        parts.append(new.select(columns))
+        report["extended"] += 1
+        report["bars"] += new.height
+    tail = pl.concat(parts) if parts else frozen.head(0)
+    return tail.sort("provider_symbol", "date"), report
+
+
 def queue(report: dict, cut: date) -> pl.DataFrame:
     """A fila de curadoria do mercado: cada ponto da emenda que pede leitura antes de o retorno das janelas novas valer."""
     rows = []
@@ -119,6 +179,8 @@ def queue(report: dict, cut: date) -> pl.DataFrame:
     for e in report.get("eventos_com_menos_registros", []):
         add("evento_com_menos_registros", e["ato"], cut, f"a coleta nova da B3 traz {e['depois']} registros e a anterior trazia {e['antes']}: conferir se perdeu uma parcela")
     y = report["yahoo"]
+    for d in y.get("stopped_at_break", []):
+        add("preco_b3_para_na_quebra", d["provider_symbol"], d["date"], f"{d['break_reason']}: sem o Yahoo, a janela que passa deste pregão fica sem retorno")
     for s in y["without_capture"]:
         add("yahoo_sem_captura", s, cut, "a safra não tem o símbolo: o preço para no corte")
     for d in y["without_overlap"]:
@@ -158,11 +220,29 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
     sources = {k: path_of(inputs[k]) for k in ("prices", "liquidity_volumes", "supplementary_prices")}
 
     prices = last_day(pl.read_parquet(sources["prices"]), cut, "prices")
-    sources["yahoo_fontes"] = find(Path(cfg["yahoo"]) / "fontes.csv")
-    observed = pl.read_csv(sources["yahoo_fontes"], infer_schema_length=0).filter(pl.col("status") == "observed")
-    known = set(prices["provider_symbol"])
-    captures = {s: find(p.replace("\\", "/") + "/chart.json") for s, p in observed.select("provider_symbol", "snapshot").iter_rows() if s in known}
-    tail, report["yahoo"] = market.extend_yahoo(prices, captures, cut, end)
+    captures = {}
+    if cfg["yahoo"] is None:
+        sources[B3_PRICES] = find(cfg[B3_PRICES]["serie"])
+        bars, index = pl.read_parquet(sources[B3_PRICES]), None
+        if bars["date"].max() != end:
+            raise SystemExit(f"{sources[B3_PRICES]} termina em {bars['date'].max()}, e a safra em {end}: monte as séries da B3 com a mesma safra")
+        off = ex_day_formula(bars, "canonical", B3_PRICES)
+        if off:
+            raise SystemExit(f"{sources[B3_PRICES]} tem {len(off)} dias-ex fora da fórmula canônica: {off[:3]}")
+        if cfg[B3_PRICES]["indice"]:
+            sources["indice"] = find(cfg[B3_PRICES]["indice"])
+            index = pl.read_csv(sources["indice"], schema_overrides={"date": pl.Date, "close": pl.Float64, "fonte": pl.String})
+            if index["fonte"].fill_null("").str.strip_chars().eq("").any() or index["date"].is_duplicated().any():
+                raise SystemExit("o índice pede uma linha por pregão, cada uma com a fonte")
+        tail, report["yahoo"] = b3_prices(prices, bars, cut, end, index)
+        observed = tail.select("provider_symbol").unique().with_columns(pl.when(pl.col("provider_symbol") == INDEX).then(pl.lit(cfg[B3_PRICES]["indice"])).otherwise(
+            pl.lit(cfg[B3_PRICES]["serie"])).alias("snapshot"))
+    else:
+        sources["yahoo_fontes"] = find(Path(cfg["yahoo"]) / "fontes.csv")
+        observed = pl.read_csv(sources["yahoo_fontes"], infer_schema_length=0).filter(pl.col("status") == "observed")
+        known = set(prices["provider_symbol"])
+        captures = {s: find(p.replace("\\", "/") + "/chart.json") for s, p in observed.select("provider_symbol", "snapshot").iter_rows() if s in known}
+        tail, report["yahoo"] = market.extend_yahoo(prices, captures, cut, end)
     outputs["precos.parquet"], swapped["prices"] = market.splice(prices, tail), "precos.parquet"
     outputs["fontes_extensao.csv"] = observed.filter(pl.col("provider_symbol").is_in(sorted(set(tail["provider_symbol"])))).select(
         "provider_symbol", pl.col("snapshot").str.replace_all(r"\\", "/"), *[c for c in ("chart_sha256", "isin") if c in observed.columns]).sort("provider_symbol")

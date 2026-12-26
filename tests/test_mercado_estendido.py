@@ -140,3 +140,84 @@ def test_a_configuracao_da_prova_do_bloco8_cobre_as_series_da_v17():
     expected = {n for n in old["saidas"] if n.startswith("series/")}
     assert {f"series/{n.removesuffix('/series_b3.parquet').replace('/', '__')}.parquet" for _, n, spec in plan if spec} == expected
     assert cfg["corte"] == old["corte"]
+
+
+def so_b3(root, cfg, index=True):
+    """A mesma safra sem o Yahoo: a série da B3 na fórmula canônica dá os preços, e um csv, o índice."""
+    data = root / "mercado"
+    s = series_of(quotes(CLOSES), *events()).with_columns(pl.lit("ABCD3.B3").alias("provider_symbol"))
+    s.write_parquet(data / "canonica.parquet")
+    frozen = pl.read_parquet(data / "precos.parquet")
+    frozen = pl.concat([frozen, frozen.with_columns(pl.lit("^BVSP").alias("provider_symbol"), pl.lit(100.0).alias("adjusted_close"))])
+    frozen.write_parquet(data / "precos.parquet")
+    pl.DataFrame({"date": [DAYS[9]], "close": [110.0], "fonte": ["página de estatísticas da B3"]}).write_csv(data / "indice.csv")
+    return cfg | {"yahoo": None, me.B3_PRICES: {"serie": "mercado/canonica.parquet", "indice": "mercado/indice.csv" if index else None}}
+
+
+def test_sem_o_yahoo_o_preco_segue_a_serie_da_b3_e_o_indice_o_documento(world):
+    root, cfg = world
+    frozen = pl.read_parquet(root / "mercado/precos.parquet")
+    me.build(so_b3(root, cfg), root, root / "saida")
+    new = pl.read_parquet(root / "saida/precos.parquet")
+    share, index = (new.filter(pl.col("provider_symbol") == s).sort("date") for s in ("ABCD3.SA", "^BVSP"))
+    assert share.head(frozen.height).equals(frozen) and share["date"].to_list()[frozen.height:] == DAYS[6:10]
+    b3 = pl.read_parquet(root / "mercado/canonica.parquet").sort("date")["adjusted_close"].to_list()
+    assert share["adjusted_close"][-1] / share["adjusted_close"][5] == pytest.approx(b3[9] / b3[5])
+    assert not share["adjusted_close_returned"].to_list()[-1] and index["adjusted_close"][-1] == 110.0 and index["date"][-1] == DAYS[9]
+    assert set(pl.read_csv(root / "saida/fontes_extensao.csv")["snapshot"]) == {"mercado/canonica.parquet", "mercado/indice.csv"}
+
+
+def test_sem_o_indice_ele_vai_a_fila_e_o_papel_segue(world):
+    root, cfg = world
+    me.build(so_b3(root, cfg, index=False), root, root / "saida")
+    queue = pl.read_csv(root / "saida/fila_mercado.csv", infer_schema_length=0)
+    assert queue.filter(pl.col("tipo") == "yahoo_sem_captura")["item"].to_list() == ["^BVSP"]
+
+
+def yahoo_frozen(prices):
+    n = len(prices)
+    return pl.DataFrame({"provider_symbol": ["ABCD3.SA"] * n, "date": list(prices), "adjusted_close": list(prices.values()), "volume": [1] * n, "isin": ["BR1"] * n,
+                         "currency": ["BRL"] * n, "timezone": ["x"] * n})
+
+
+def test_o_provento_entre_o_ultimo_negocio_e_o_corte_conta_uma_vez():
+    """Provento de 10% com dia ex em DAYS[2], sem negócio: o ajustado do Yahoo já anda nesse dia, e o da B3 só no negócio seguinte."""
+    frozen = yahoo_frozen({DAYS[1]: 9.0, DAYS[2]: 10.0})
+    bars = pl.DataFrame({"provider_symbol": ["ABCD3.B3"] * 2, "date": [DAYS[1], DAYS[3]], "adjusted_close": [90.0, 100.0], "volume": [9] * 2, "isin": ["BR1"] * 2,
+                         "adjustment_segment": [1, 1], "break_reason": pl.Series([None, None], dtype=pl.String)})
+    tail, _ = me.b3_prices(frozen, bars, DAYS[2], DAYS[3])
+    assert tail["adjusted_close"].to_list() == pytest.approx([10.0])
+
+
+def test_o_papel_com_pregao_na_b3_que_o_congelado_nao_tem_nao_se_estende():
+    frozen = yahoo_frozen({DAYS[1]: 5.0})
+    bars = pl.DataFrame({"provider_symbol": ["ABCD3.B3"] * 3, "date": [DAYS[1], DAYS[2], DAYS[3]], "adjusted_close": [10.0, 11.0, 12.0], "volume": [9] * 3, "isin": ["BR1"] * 3,
+                         "adjustment_segment": [1] * 3, "break_reason": pl.Series([None] * 3, dtype=pl.String)})
+    tail, report = me.b3_prices(frozen, bars, DAYS[2], DAYS[3])
+    assert not tail.height
+    assert report["frozen_disagrees"] == [{"provider_symbol": "ABCD3.SA", "ultima_congelada": DAYS[1].isoformat(), "barras_antes_do_corte": 1}]
+
+
+def test_o_preco_da_b3_para_no_pregao_em_que_a_serie_quebra():
+    frozen = yahoo_frozen({DAYS[1]: 5.0, DAYS[2]: 5.0})
+    bars = pl.DataFrame({"provider_symbol": ["ABCD3.B3"] * 4, "date": [DAYS[1], DAYS[3], DAYS[4], DAYS[5]], "adjusted_close": [10.0, 11.0, 50.0, 51.0], "volume": [9] * 4,
+                         "isin": ["BR1"] * 4, "adjustment_segment": [1, 1, 2, 2], "break_reason": [None, None, "unrecorded_cash_event", None]})
+    tail, report = me.b3_prices(frozen, bars, DAYS[2], DAYS[5])
+    assert tail["date"].to_list() == [DAYS[3]] and tail["adjusted_close"].to_list() == [5.5]  # sem negócio no corte, a B3 parte do anterior
+    assert report["stopped_at_break"] == [{"provider_symbol": "ABCD3.SA", "date": DAYS[4].isoformat(), "break_reason": "unrecorded_cash_event"}]
+
+
+@pytest.mark.parametrize("change", [{"yahoo": None}, {me.B3_PRICES: {"serie": "x", "indice": None}}, {"yahoo": None, me.B3_PRICES: {"serie": "x"}}])
+def test_ou_o_yahoo_ou_a_serie_da_b3_nunca_os_dois(world, change):
+    root, cfg = world
+    with pytest.raises(SystemExit, match="yahoo"):
+        me.build(cfg | change, root, root / "saida")
+
+
+def test_a_serie_da_b3_de_outra_safra_para(world):
+    root, cfg = world
+    cfg = so_b3(root, cfg)
+    pl.read_parquet(root / "mercado/canonica.parquet").filter(pl.col("date") < DAYS[9]).write_parquet(root / "mercado/curta.parquet")
+    cfg[me.B3_PRICES]["serie"] = "mercado/curta.parquet"
+    with pytest.raises(SystemExit, match="mesma safra"):
+        me.build(cfg, root, root / "saida")

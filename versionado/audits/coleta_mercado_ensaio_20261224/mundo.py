@@ -149,7 +149,7 @@ def bcb(cdi: pl.DataFrame, ate: date, falha_no_ano: int = None):
 def graficos(precos: pl.DataFrame, vista: pl.DataFrame) -> dict:
     """{símbolo: resposta do gráfico do Yahoo}: o histórico guardado e os pregões simulados, com o mesmo fechamento da COTAHIST simulada."""
     fechamentos = {}
-    for t, d, c in vista.filter((pl.col("date") > CORTE.isoformat()) & (pl.col("market_type_code") == "010")).select("ticker", "date", "close_per_unit").iter_rows():
+    for t, d, c in vista.filter((pl.col("date") > CORTE.isoformat()) & (pl.col("market_type_code") == "010")).select("ticker", "date", pl.col("close_raw") / pl.col("quote_factor")).iter_rows():
         fechamentos.setdefault(t, {})[date.fromisoformat(d)] = c
     out = {}
     for (simbolo,), g in precos.sort("provider_symbol", "date").partition_by("provider_symbol", as_dict=True).items():
