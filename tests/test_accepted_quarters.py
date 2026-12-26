@@ -217,6 +217,19 @@ def test_a_ttm_a_person_decided_from_the_documents_follows_that_decision(action,
     assert cause in (r.get('calculation_warnings') or []) + (r['reasons'] or [])
 
 
+@pytest.mark.parametrize('withdraw, value',[(True,None),(False,60)])
+def test_an_empty_decision_that_withdraws_holds_also_over_the_value_the_engine_has(withdraw, value):
+    # 026077 in 2025-06 (26/12/2026): the engine's own sum of four quarters mixes two presentations, and the exception only read empty cells
+    rows,c=_break_fixture();rows[-3].update(value=60.,value_decimal='60',reasons=[],status='available',formula='engine')
+    entry={'company_id':'C','consolidated':True,'reference_date':'2023-09-30','action':'empty','proof':'p'}|({'withdraw':True} if withdraw else {})
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[entry]
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value']==value
+    if withdraw:
+        assert 'accepted_quarters_presentation_break_route_contradicted_by_documents' in r['reasons']
+        assert '"withdrawn_by_person"' in r['calculation_json']
+
+
 def test_an_override_without_its_proof_is_refused():
     rows,c=_break_fixture()
     c['accepted_quarters']['presentation_break_guard']['overrides']=[{'company_id':'C','consolidated':True,'reference_date':'2023-09-30','action':'keep_sum'}]
@@ -327,6 +340,17 @@ def test_a_quarter_read_from_a_document_superseded_by_the_cutoff_blocks_the_sum_
     c['accepted_quarters']['superseded_version_guard']['superseded'] = {'2023-06-30': '2023-11-01'}  # filed on the cutoff day: known at it
     out, _ = apply_contract(pl.DataFrame(rows), c)
     assert last(out)['value'] is None
+
+
+@pytest.mark.parametrize('superseded, value', [({'2022-12-31': '2023-03-09'}, 71.5), ({'2022-12-31': '2023-03-09', 'C|ITR|2023-06-30|1|d9': '2023-10-31'}, None),
+                                               ({'2022-12-31': '2023-03-09', 'C|ITR|2023-06-30|1|d9': '2023-11-02'}, 71.5)])
+def test_a_proven_value_does_not_depend_on_the_quarters_only_on_its_own_documents(superseded, value):
+    # 024392 in 2024-03 (26/12/2026): the fourth quarter of 2023 is from the first DFP, replaced before the cutoff; the proven value reads the second one
+    rows, c = _break_fixture(date='2022-12-31'); rows[-3]['calculation_json'] = json.dumps(_trail_shape('75'))
+    c['accepted_quarters']['presentation_break_guard']['overrides'] = [_proven()]
+    c['accepted_quarters']['superseded_version_guard'] = {'version': 'g', 'superseded': superseded}
+    r = last(apply_contract(pl.DataFrame(rows), c)[0])
+    assert r['value'] == value and (value is not None or SUPERSEDED in r['reasons'])
 
 
 def test_the_superseded_guard_does_not_touch_a_line_with_a_valid_route_and_a_malformed_one_is_refused():
