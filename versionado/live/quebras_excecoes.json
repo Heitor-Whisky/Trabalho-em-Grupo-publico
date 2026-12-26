@@ -1,7 +1,7 @@
 {
  "versao": "quebras_excecoes_20261226",
  "data": "2026-12-26",
- "decisao": "Regra do pesquisador de 29/11/2026 (5a): TTM somado que cruza uma quebra usa a rota do acumulado, marcado, ou fica vazio; aqui, as células cujos documentos foram lidos; proven_value aceito pelo pesquisador em 30/11/2026 (valor montado dos documentos entregues até o corte, marcado); 05/12/2026: células da 011207 e da 022012 lidas nos documentos, e nota explicativa conhecida no corte vale como prova da ponte de reclassificação (decisão do pesquisador); 26/12/2026: células da 026077, que trocou de apresentação no ITR 2T25 e de novo em 2026",
+ "decisao": "Regra do pesquisador de 29/11/2026 (5a): TTM somado que cruza uma quebra usa a rota do acumulado, marcado, ou fica vazio; aqui, as células cujos documentos foram lidos; proven_value aceito pelo pesquisador em 30/11/2026 (valor montado dos documentos entregues até o corte, marcado); 05/12/2026: células da 011207 e da 022012 lidas nos documentos, e nota explicativa conhecida no corte vale como prova da ponte de reclassificação (decisão do pesquisador); 26/12/2026: células da 026077, que trocou de apresentação no ITR 2T25 e de novo em 2026, e a 008575 em 03/2018, com o ano numa base e o primeiro trimestre anterior em outra",
  "excecoes": [
   {
    "company_id": "BR_CVM_004448",
@@ -347,6 +347,14 @@
    "action": "empty",
    "motivo": "2025 está na apresentação da DFP de 2025, e 2026, na dos ITRs de 2026; o ano de 2025 nesta última não está em nenhum documento",
    "proof": "data/audits/receita_026077_20261226/prova.md"
+  },
+  {
+   "company_id": "BR_CVM_008575",
+   "consolidated": true,
+   "reference_date": "2018-03-31",
+   "action": "keep_sum",
+   "motivo": "uma operação passou à descontinuada no 2T17, e o ano de 2017 a exclui; o comparativo do ITR 1T18 ainda traz o 1T17 com ela (540.505, contra 515.086 no semestre menos o segundo trimestre). A soma dos quatro trimestres (2.368.039 mil) está toda na base nova; o acumulado (2.342.620) mistura as duas",
+   "proof": "versionado/audits/janelas_fora_do_catalogo_20261225/LEIA_ME.md"
   }
  ]
 }

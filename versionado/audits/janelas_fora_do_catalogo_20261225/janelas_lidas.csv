@@ -40,7 +40,7 @@ BLANK_QUARTER,BR_CVM_020036,34372,1,False,2013-10-01,2013-12-31,já tratada,O ca
 BLANK_QUARTER,BR_CVM_020036,34372,1,True,2012-10-01,2012-12-31,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
 BLANK_QUARTER,BR_CVM_020036,34372,1,True,2013-10-01,2013-12-31,já tratada,O catálogo da v17 já marca a coluna zerada como janela ausente do formulário.
 ISOLATED_QUARTER,BR_CVM_000701,89335,1,True,2018-07-01,2018-09-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
-ISOLATED_QUARTER,BR_CVM_004448,162721,1,True,2025-07-01,2025-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Nenhum outro quadro confirma o trimestre.
+ISOLATED_QUARTER,BR_CVM_004448,162721,1,True,2025-07-01,2025-09-30,fica como publicado,"O resultado abrangente do trimestre (-1.122.083) e a diferença do valor adicionado (-1.122.084) dizem outro total; a diferença para os -1.117.803 publicados é de 0,4%, abaixo do corte de 1%. A divisão entre os sócios não tem prova."
 ISOLATED_QUARTER,BR_CVM_004820,10743,1,True,2011-04-01,2011-06-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
 ISOLATED_QUARTER,BR_CVM_004820,20440,1,True,2011-04-01,2011-06-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
 ISOLATED_QUARTER,BR_CVM_007595,11098,1,True,2010-04-01,2010-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
@@ -81,12 +81,12 @@ ISOLATED_QUARTER,BR_CVM_026077,151186,1,True,2024-04-01,2024-06-30,já tratada,A
 ISOLATED_QUARTER,BR_CVM_026077,151186,1,True,2025-04-01,2025-06-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
 ISOLATED_QUARTER,BR_CVM_026077,160719,1,True,2026-04-01,2026-06-30,fica como publicado,Lida em 24 e 25/12: a individual repete o publicado
 OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_007870,152527,1,True,2025-01-01,2025-09-30,fica como publicado,O motor já resolve: o balanço do próprio documento tem minoritários zero.
-OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_011223,163164,1,True,2026-04-01,2026-06-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Certo no 2T26: controladores 59.535 e minoritários -5; no 2T25: -37.035 e -10.
+OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_011223,163164,1,True,2026-04-01,2026-06-30,corrigida aqui,"A individual é a parte dos controladores: 59.535 no 2T26 e -37.035 no 2T25. A dos minoritários fica vazia, porque o erro está no total."
 OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_019100,148148,2,True,2024-01-01,2024-03-31,corrigida aqui,partes em zero
 OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_020028,121442,1,True,2022-07-01,2022-09-30,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
 OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_020036,115809,2,True,2022-01-01,2022-03-31,fica como publicado,O motor já resolve: o balanço do próprio documento tem minoritários zero.
 OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_020036,126049,1,True,2022-01-01,2022-03-31,corrigida aqui,partes em zero
-OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_027693,143189,1,True,2023-07-01,2023-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Certo: controladores 32.579 e minoritários -74.
+OWNERS_CONFIRMED_BY_DOCUMENT,BR_CVM_027693,143189,1,True,2023-07-01,2023-09-30,corrigida aqui,"A individual é a parte dos controladores: 32.579, e os minoritários, -74."
 OWNERS_FROM_EQUITY_STATEMENT,BR_CVM_009539,154788,1,True,2025-07-01,2025-12-31,já tratada,A janela já tem regra no catálogo curado ou no PR 242; a diferença proposta era só em linhas a mais.
 OWNERS_FROM_EQUITY_STATEMENT,BR_CVM_023426,130096,1,True,2022-01-01,2022-06-30,já tratada,datas_de_prova.json já dá o valor certo (PR 226).
 OWNERS_IN_NCI_LINE,BR_CVM_003549,104648,1,True,2020-01-01,2020-03-31,já tratada,datas_de_prova.json já dá o valor certo.
@@ -107,7 +107,7 @@ OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_007595,130361,1,True,2023-01-01,2023-06-3
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_007595,141033,1,True,2023-01-01,2023-06-30,corrigida aqui,sinal dos minoritários
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_008893,137582,1,True,2023-01-01,2023-03-31,corrigida aqui,partes em zero
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_010960,72800,2,True,2017-04-01,2017-06-30,corrigida aqui,leitura do documento
-OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_011223,163164,1,True,2025-04-01,2025-06-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada. Certo no 2T26: controladores 59.535 e minoritários -5; no 2T25: -37.035 e -10.
+OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_011223,163164,1,True,2025-04-01,2025-06-30,corrigida aqui,"A individual é a parte dos controladores: 59.535 no 2T26 e -37.035 no 2T25. A dos minoritários fica vazia, porque o erro está no total."
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_012653,152627,1,True,2025-07-01,2025-09-30,corrigida aqui,diferença de acumulados
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_012653,160160,1,True,2026-04-01,2026-06-30,corrigida aqui,diferença de acumulados
 OWNERS_PROVEN_BY_OTHER_DOCUMENT,BR_CVM_012653,161867,1,True,2025-07-01,2025-09-30,corrigida aqui,As linhas de novembro de 2026 da safra permitem a regra desde já. Certo no 3T25: controladores 348.574 e minoritários 129.310; no 3T26: 241.068 e 152.054.
