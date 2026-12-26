@@ -116,4 +116,30 @@ Rodada com o master do PR 247 (981e99a3) e o catálogo que soma as versões subs
 | Regras na rodada | 24.593 | 24.593 |
 | Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
 
-As outras 184 regras são de 37 documentos que chegam com a safra (183) e do 125703 (uma). A prova levou 11 minutos e chegou a 11,8 GB de memória. `prova_b1.json`, aqui, é o recibo dela, e `conferir_fase_f.py` o lê para fechar o B1.
+As outras 184 regras são de 37 documentos que chegam com a safra (183) e do 125703 (uma). A prova levou 11 minutos e chegou a 11,8 GB de memória. O recibo dela é o `prova_b1.json` do commit b80ba911, de onde sai a rodada corrigida.
+
+## As leituras para a versão seguinte (26/12/2026)
+
+Rodada com o commit 96612ec do PR 251: 24.995 regras em 2.594 documentos. É a segunda: a revisão mudou o conteúdo de duas regras de um documento da safra, e o recibo guarda o sha256 do catálogo. Os números são os mesmos da primeira, no cc67b38.
+
+| Item | Esperado | Achado |
+|---|---|---|
+| Documentos refeitos | 2.578 | 2.578 |
+| Documentos com regra na rodada | 2.554 | 2.554 |
+| Regras na rodada | 24.785 | 24.785 |
+| Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
+
+Ficam fora 210 regras: 209 de 39 documentos da safra e a do 125703. Contra a prova anterior entram na lista o 143189 (duas) e o 163164 (quatro), e o 162570 passa de quatro para 24. A prova levou dez minutos e chegou a 11,9 GB de memória.
+
+## O segundo passo das leituras (26/12/2026)
+
+Rodada com o commit 527917d e as exceções de receita do PR 252, já com o acumulado na base antiga: 25.245 regras em 2.613 documentos.
+
+| Item | Esperado | Achado |
+|---|---|---|
+| Documentos refeitos | 2.597 | 2.597 |
+| Documentos com regra na rodada | 2.573 | 2.573 |
+| Regras na rodada | 25.035 | 25.035 |
+| Regras não aplicadas no arquivo escrito | nenhuma | nenhuma |
+
+Ficam fora as mesmas 210 regras em 40 documentos da prova anterior. A prova levou dez minutos e chegou a 11,8 GB de memória. `prova_b1.json`, aqui, é o recibo dela, e `conferir_fase_f.py` o lê para fechar o B1.

@@ -5571,3 +5571,357 @@ documento,entregue,consolidado,inicio,fim,conta,nome,valor
 68030,2017-08-14,False,2016-01-01,2016-06-30,3.99.01.01,ON,1929.00
 68030,2017-08-14,False,2016-01-01,2016-06-30,3.99.02,Lucro Diluído por Ação,0.00
 68030,2017-08-14,False,2016-01-01,2016-06-30,3.99.02.01,ON,1929.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.01,Receita de Venda de Bens e/ou Serviços,475000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-2000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.03,Resultado Bruto,473000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.04,Despesas/Receitas Operacionais,-39608000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.04.01,Despesas com Vendas,0.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.04.02,Despesas Gerais e Administrativas,-10781000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.04.02.01,Despesas Administrativas,-7637000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.04.02.02,Honorários da Diretoria,-233000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.04.02.03,Depreciações e Amortizações,-2911000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.04.04,Outras Receitas Operacionais,-562000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.04.05,Outras Despesas Operacionais,0.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.04.06,Resultado de Equivalência Patrimonial,-28265000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-39135000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.06,Resultado Financeiro,-3099000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.06.01,Receitas Financeiras,4306000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.06.02,Despesas Financeiras,-7405000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,-42234000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,0.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.08.01,Corrente,0.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.08.02,Diferido,0.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.09,Resultado Líquido das Operações Continuadas,-42234000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.11,Lucro/Prejuízo do Período,-42234000.00
+130043,2023-08-10,False,2023-01-01,2023-06-30,3.99.01.01,ON,48730.40
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.01,Receita de Venda de Bens e/ou Serviços,106000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.02,Custo dos Bens e/ou Serviços Vendidos,0.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.03,Resultado Bruto,106000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.04,Despesas/Receitas Operacionais,-19496000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.04.01,Despesas com Vendas,0.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.04.02,Despesas Gerais e Administrativas,-5494000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.04.02.01,Despesas Administrativas,-3867000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.04.02.02,Honorários da Diretoria,-117000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.04.02.03,Depreciações e Amortizações,-1510000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.04.04,Outras Receitas Operacionais,0.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.04.05,Outras Despesas Operacionais,-483000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.04.06,Resultado de Equivalência Patrimonial,-13519000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-19390000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.06,Resultado Financeiro,-297000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.06.01,Receitas Financeiras,2171000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.06.02,Despesas Financeiras,-2468000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.07,Resultado Antes dos Tributos sobre o Lucro,-19687000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,0.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.08.01,Corrente,0.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.08.02,Diferido,0.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.09,Resultado Líquido das Operações Continuadas,-19687000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.11,Lucro/Prejuízo do Período,-19687000.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.99,Lucro por Ação - (Reais / Ação),0.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.99.01,Lucro Básico por Ação,0.00
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.99.01.01,ON,-22715.42
+126672,2023-05-15,False,2023-01-01,2023-03-31,3.99.02,Lucro Diluído por Ação,0.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.01,Receita de Venda de Bens e/ou Serviços,475000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-2000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.03,Resultado Bruto,473000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.04,Despesas/Receitas Operacionais,-39608000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.04.01,Despesas com Vendas,0.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.04.02,Despesas Gerais e Administrativas,-10781000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.04.02.01,Despesas Administrativas,-7637000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.04.02.02,Honorários da Diretoria,-233000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.04.02.03,Depreciações e Amortizações,-2911000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.04.04,Outras Receitas Operacionais,-562000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.04.05,Outras Despesas Operacionais,0.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.04.06,Resultado de Equivalência Patrimonial,-28265000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-39135000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.06,Resultado Financeiro,-3099000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.06.01,Receitas Financeiras,4306000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.06.02,Despesas Financeiras,-7405000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,-42234000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,0.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.08.01,Corrente,0.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.08.02,Diferido,0.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.09,Resultado Líquido das Operações Continuadas,-42234000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.11,Lucro/Prejuízo do Período,-42234000.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.99,Lucro por Ação - (Reais / Ação),0.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.99.01,Lucro Básico por Ação,0.00
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.99.01.01,ON,48730.40
+131995,2023-11-09,False,2023-01-01,2023-06-30,3.99.02,Lucro Diluído por Ação,0.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.01,Receita de Venda de Bens e/ou Serviços,475000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-2000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.03,Resultado Bruto,473000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.04,Despesas/Receitas Operacionais,-39608000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.04.01,Despesas com Vendas,0.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.04.02,Despesas Gerais e Administrativas,-10781000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.04.02.01,Despesas Administrativas,-7637000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.04.02.02,Honorários da Diretoria,-233000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.04.02.03,Depreciações e Amortizações,-2911000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.04.04,Outras Receitas Operacionais,-562000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.04.05,Outras Despesas Operacionais,0.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.04.06,Resultado de Equivalência Patrimonial,-28265000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-39135000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.06,Resultado Financeiro,-3099000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.06.01,Receitas Financeiras,4306000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.06.02,Despesas Financeiras,-7405000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,-42234000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,0.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.08.01,Corrente,0.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.08.02,Diferido,0.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.09,Resultado Líquido das Operações Continuadas,-42234000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.11,Lucro/Prejuízo do Período,-42234000.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.99,Lucro por Ação - (Reais / Ação),0.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.99.01,Lucro Básico por Ação,0.00
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.99.01.01,ON,48730.40
+132695,2023-11-16,False,2023-01-01,2023-06-30,3.99.02,Lucro Diluído por Ação,0.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.01,Receita de Venda de Bens e/ou Serviços,475000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-2000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.03,Resultado Bruto,473000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.04,Despesas/Receitas Operacionais,-39608000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.04.01,Despesas com Vendas,0.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.04.02,Despesas Gerais e Administrativas,-10781000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.04.02.01,Despesas Administrativas,-7637000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.04.02.02,Honorários da Diretoria,-233000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.04.02.03,Depreciações e Amortizações,-2911000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.04.04,Outras Receitas Operacionais,-562000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.04.05,Outras Despesas Operacionais,0.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.04.06,Resultado de Equivalência Patrimonial,-28265000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-39135000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.06,Resultado Financeiro,-3099000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.06.01,Receitas Financeiras,4306000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.06.02,Despesas Financeiras,-7405000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,-42234000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,0.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.08.01,Corrente,0.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.08.02,Diferido,0.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.09,Resultado Líquido das Operações Continuadas,-42234000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.11,Lucro/Prejuízo do Período,-42234000.00
+140638,2024-08-08,False,2023-01-01,2023-06-30,3.99.01.01,ON,48730.40
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.01,Receita de Venda de Bens e/ou Serviços,106000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.02,Custo dos Bens e/ou Serviços Vendidos,0.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.03,Resultado Bruto,106000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.04,Despesas/Receitas Operacionais,-19496000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.04.01,Despesas com Vendas,0.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.04.02,Despesas Gerais e Administrativas,-5494000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.04.02.01,Despesas Administrativas,-3867000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.04.02.02,Honorários da Diretoria,-117000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.04.02.03,Depreciações e Amortizações,-1510000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.04.04,Outras Receitas Operacionais,0.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.04.05,Outras Despesas Operacionais,-483000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.04.06,Resultado de Equivalência Patrimonial,-13519000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-19390000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.06,Resultado Financeiro,-297000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.06.01,Receitas Financeiras,2171000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.06.02,Despesas Financeiras,-2468000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.07,Resultado Antes dos Tributos sobre o Lucro,-19687000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,0.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.08.01,Corrente,0.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.08.02,Diferido,0.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.09,Resultado Líquido das Operações Continuadas,-19687000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.11,Lucro/Prejuízo do Período,-19687000.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.99,Lucro por Ação - (Reais / Ação),0.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.99.01,Lucro Básico por Ação,0.00
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.99.01.01,ON,-22715.42
+139528,2024-07-08,False,2023-01-01,2023-03-31,3.99.02,Lucro Diluído por Ação,0.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.01,Receita de Venda de Bens e/ou Serviços,475000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-2000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.03,Resultado Bruto,473000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.04,Despesas/Receitas Operacionais,-39608000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.04.01,Despesas com Vendas,0.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.04.02,Despesas Gerais e Administrativas,-10781000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.04.02.01,Despesas Administrativas,-7637000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.04.02.02,Honorários da Diretoria,-233000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.04.02.03,Depreciações e Amortizações,-2911000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.04.04,Outras Receitas Operacionais,-562000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.04.05,Outras Despesas Operacionais,0.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.04.06,Resultado de Equivalência Patrimonial,-28265000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-39135000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.06,Resultado Financeiro,-3099000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.06.01,Receitas Financeiras,4306000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.06.02,Despesas Financeiras,-7405000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,-42234000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,0.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.08.01,Corrente,0.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.08.02,Diferido,0.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.09,Resultado Líquido das Operações Continuadas,-42234000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.11,Lucro/Prejuízo do Período,-42234000.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.99,Lucro por Ação - (Reais / Ação),0.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.99.01,Lucro Básico por Ação,0.00
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.99.01.01,ON,48730.40
+140647,2024-08-08,False,2023-01-01,2023-06-30,3.99.02,Lucro Diluído por Ação,0.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.01,Receita de Venda de Bens e/ou Serviços,475000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-2000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.03,Resultado Bruto,473000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.04,Despesas/Receitas Operacionais,-39608000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.04.01,Despesas com Vendas,0.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.04.02,Despesas Gerais e Administrativas,-10781000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.04.02.01,Despesas Administrativas,-7637000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.04.02.02,Honorários da Diretoria,-233000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.04.02.03,Depreciações e Amortizações,-2911000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.04.04,Outras Receitas Operacionais,-562000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.04.05,Outras Despesas Operacionais,0.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.04.06,Resultado de Equivalência Patrimonial,-28265000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-39135000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.06,Resultado Financeiro,-3099000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.06.01,Receitas Financeiras,4306000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.06.02,Despesas Financeiras,-7405000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,-42234000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,0.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.08.01,Corrente,0.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.08.02,Diferido,0.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.09,Resultado Líquido das Operações Continuadas,-42234000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.11,Lucro/Prejuízo do Período,-42234000.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.99,Lucro por Ação - (Reais / Ação),0.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.99.01,Lucro Básico por Ação,0.00
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.99.01.01,ON,48730.40
+141269,2024-08-16,False,2023-01-01,2023-06-30,3.99.02,Lucro Diluído por Ação,0.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.01,Receita de Venda de Bens e/ou Serviços,823000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-2000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.03,Resultado Bruto,821000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.04,Despesas/Receitas Operacionais,-51735000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.04.01,Despesas com Vendas,0.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.04.02,Despesas Gerais e Administrativas,-16095000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.04.02.01,Despesas Administrativas,-11340000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.04.02.02,Honorários da Diretoria,-350000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.04.02.03,Depreciações e Amortizações,-4405000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.04.04,Outras Receitas Operacionais,465000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.04.05,Outras Despesas Operacionais,0.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.04.06,Resultado de Equivalência Patrimonial,-36105000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-50914000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.06,Resultado Financeiro,-5154000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.06.01,Receitas Financeiras,6775000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.06.02,Despesas Financeiras,-11929000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.07,Resultado Antes dos Tributos sobre o Lucro,-56068000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,0.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.08.01,Corrente,0.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.08.02,Diferido,0.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.09,Resultado Líquido das Operações Continuadas,-56068000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.11,Lucro/Prejuízo do Período,-56068000.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.99,Lucro por Ação - (Reais / Ação),0.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.99.01,Lucro Básico por Ação,0.00
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.99.01.01,ON,64692.85
+132123,2023-11-09,False,2023-01-01,2023-09-30,3.99.02,Lucro Diluído por Ação,0.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.01,Receita de Venda de Bens e/ou Serviços,823000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-2000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.03,Resultado Bruto,821000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.04,Despesas/Receitas Operacionais,-51735000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.04.01,Despesas com Vendas,0.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.04.02,Despesas Gerais e Administrativas,-16095000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.04.02.01,Despesas Administrativas,-11340000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.04.02.02,Honorários da Diretoria,-350000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.04.02.03,Depreciações e Amortizações,-4405000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.04.04,Outras Receitas Operacionais,465000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.04.05,Outras Despesas Operacionais,0.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.04.06,Resultado de Equivalência Patrimonial,-36105000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-50914000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.06,Resultado Financeiro,-5154000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.06.01,Receitas Financeiras,6775000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.06.02,Despesas Financeiras,-11929000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.07,Resultado Antes dos Tributos sobre o Lucro,-56068000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,0.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.08.01,Corrente,0.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.08.02,Diferido,0.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.09,Resultado Líquido das Operações Continuadas,-56068000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.11,Lucro/Prejuízo do Período,-56068000.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.99,Lucro por Ação - (Reais / Ação),0.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.99.01,Lucro Básico por Ação,0.00
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.99.01.01,ON,64692.85
+142761,2024-11-07,False,2023-01-01,2023-09-30,3.99.02,Lucro Diluído por Ação,0.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.01,Receita de Venda de Bens e/ou Serviços,1369167000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-578533000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.03,Resultado Bruto,790634000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.04,Despesas/Receitas Operacionais,-504570000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.04.01,Despesas com Vendas,-331564000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.04.02,Despesas Gerais e Administrativas,-184259000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.04.02.01,Despesas Gerais e Administrativas,-180773000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.04.02.02,Remuneração dos Administradores,-3486000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.04.04,Outras Receitas Operacionais,0.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.04.05,Outras Despesas Operacionais,-132000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.04.06,Resultado de Equivalência Patrimonial,11385000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,286064000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.06,Resultado Financeiro,-11309000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.06.01,Receitas Financeiras,4261000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.06.02,Despesas Financeiras,-15570000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,274755000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-83259000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.08.01,Corrente,0.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.08.02,Diferido,0.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.09,Resultado Líquido das Operações Continuadas,191496000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.11,Lucro/Prejuízo do Período,191496000.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.99,Lucro por Ação - (Reais / Ação),0.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.99.01,Lucro Básico por Ação,0.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.99.01.01,ON,444.90
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.99.02,Lucro Diluído por Ação,0.00
+10220,2011-07-20,False,2011-01-01,2011-06-30,3.99.02.01,ON,442.80
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.01,Receita de Venda de Bens e/ou Serviços,2680224000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-1089007000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.03,Resultado Bruto,1591217000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.04,Despesas/Receitas Operacionais,-1089508000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.04.01,Despesas com Vendas,-715840000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.04.02,Despesas Gerais e Administrativas,-401396000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.04.02.01,Despesas Gerais e Administrativas,-395220000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.04.02.02,Remuneração dos Administradores,-6176000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.04.04,Outras Receitas Operacionais,11458000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.04.05,Outras Despesas Operacionais,0.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.04.06,Resultado de Equivalência Patrimonial,16270000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,501709000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.06,Resultado Financeiro,-29733000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.06.01,Receitas Financeiras,12257000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.06.02,Despesas Financeiras,-41990000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,471976000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-133365000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.08.01,Corrente,0.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.08.02,Diferido,0.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.09,Resultado Líquido das Operações Continuadas,338611000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.10,Resultado Líquido de Operações Descontinuadas,0.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.11,Lucro/Prejuízo do Período,338611000.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.99,Lucro por Ação - (Reais / Ação),0.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.99.01,Lucro Básico por Ação,0.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.99.01.01,ON,785.60
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.99.02,Lucro Diluído por Ação,0.00
+10220,2011-07-20,False,2010-04-01,2010-06-30,3.99.02.01,ON,782.90
