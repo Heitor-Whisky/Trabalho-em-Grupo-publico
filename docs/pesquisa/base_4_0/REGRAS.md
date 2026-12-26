@@ -1,8 +1,8 @@
 # Base 4.0: regras de método decididas
 
-As regras abaixo valem para todas as companhias. Todas são decisões do pesquisador, tomadas entre 28/11 e 24/12/2026. Aqui fica o resumo; o mecanismo, as datas e as provas estão no documento de cada linha. As decisões anteriores, que continuam valendo, estão em [DECISOES.md](../../conhecimento/DECISOES.md).
+As regras abaixo valem para todas as companhias. Todas são decisões do pesquisador, tomadas entre 28/11 e 25/12/2026. Aqui fica o resumo; o mecanismo, as datas e as provas estão no documento de cada linha. As decisões anteriores, que continuam valendo, estão em [DECISOES.md](../../conhecimento/DECISOES.md).
 
-**Conferido em 24/12/2026, na nuvem:** as chaves do motor e as da FF3 estão ligadas nos arquivos de configuração da rodada. O que cada regra muda na base é pendente.
+**Conferido em 24/12/2026, na nuvem:** as chaves do motor e as da FF3 estão ligadas nos arquivos de configuração da rodada. O painel de 26/12/2026 saiu com as 33 regras da rodada, e o que cada uma mudou nele está no [resumo](RESUMO_CONTRA_A_3_0.md). O que muda na base é pendente.
 
 ## Demonstrações
 
