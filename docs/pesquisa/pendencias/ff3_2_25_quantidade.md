@@ -2,7 +2,7 @@
 
 Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). Leituras e regras de quantidade da FF3 2.25, dos PRs 128 a 147; a continuação está em [ff3_2_25_alertas.md](ff3_2_25_alertas.md), e a tesouraria, em [capitalizacao_no_pacote.md](capitalizacao_no_pacote.md).
 
-**Seguem abertos em 27/12/2026:** dos aumentos contados antes da homologação ([lista](../../../versionado/audits/ff3_homologacao_m1_20261225/LEIA_ME.md)), só a 007811: 16 linhas corrigidas na curadoria, falta a rodada, e três delas (09/2012, 06 e 07/2013) ainda podem mudar com dois atos do RAD; e as marcas e limites que não mudam valor.
+**Seguem abertos em 27/12/2026:** dos aumentos contados antes da homologação ([lista](../../../versionado/audits/ff3_homologacao_m1_20261225/LEIA_ME.md)), só a 007811: 16 linhas corrigidas na curadoria, falta a rodada; e as marcas e limites que não mudam valor.
 
 ## Linhas com o aumento já homologado e a quantidade antiga (24/12/2026)
 

@@ -30,7 +30,7 @@ A regra é a que já vale, igual para todas (decisões de 08/12 e 13/12/2026): a
 | 007595 (Inepar) | 12/2010, 01/2011 e formação de 12/2010 | -16% na ON e -36% na PN |
 | 006173 | 11/2018, 12/2018 e formação de 12/2018 | -35% na PN |
 | 007811 (João Fortes) | 05 a 09/2012 | -25% |
-| 007811 (João Fortes) | 10/2012 a 07/2013 e formação de 12/2012 | +1,3% |
+| 007811 (João Fortes) | 10/2012 a 07/2013 e formação de 12/2012 | +1,3% a +2,1% |
 | 021008 (General Shopping) | 09/2015 | -22% |
 | 019305 (Biomm) | 05/2017 | -13% |
 | 020982 | 01 e 02/2017 | -5,5% na ON |
@@ -92,15 +92,15 @@ As duas atas que faltavam foram lidas em 27/12/2026 e confirmam a conta:
 Mudam 16 linhas (15 mensais e a formação de 12/2012), por três causas:
 
 - **05 a 09/2012, -25%.** Os FRE 18944 e 19621 já somavam o aumento não subscrito e deixavam fora a incorporação. Passam de 135.000.000 a 101.800.000 ON.
-- **10/2012 a 02/2013 e 05 a 07/2013, +1,3%.** Faltavam as 1.800.000 ON da incorporação. A ata de 28/09/2012 entra em `quantidades_curadas`, e os FRE 27175 e 29000, que repetem o quadro de 23/05/2012, passam a 136.800.000.
+- **10/2012 a 02/2013 e 05 a 07/2013, +1,3% a +2,1%.** Faltavam as 1.800.000 ON da incorporação. A ata de 28/09/2012 entra em `quantidades_curadas`, e os FRE 27175 e 29000, que repetem o quadro de 23/05/2012, passam a 136.800.000.
 - **Formação de 12/2012, 03 e 04/2013, +1,3%.** A DFP de 2012 (quatro versões) e o ITR de 03/2013 (duas) escrevem 135.060.000 como emitidas, que são as 136.800.000 menos as 1.740.000 em tesouraria do próprio quadro. A tesouraria saía duas vezes: a circulação passa de 133.320.000 a 135.060.000. A regra automática para esse caso não pegou, porque compara com o FRE, e o FRE estava errado.
 
 As leituras `L_007811_20840_ON` e `L_007811_22691_ON`, que trocavam 101.800.000 e 136.800.000 por 135.000.000, saem: os dois ITR estavam certos.
 
-Dois pontos dependem de atos ainda não lidos:
+Dois pontos de julgamento, fechados na revisão independente:
 
-- **09/2012.** A ata do conselho conta que a Diretoria já havia ratificado o aumento e que a Bolsa pediu a homologação pelo conselho. A reunião da Diretoria (IPE 352000, de 29/08/2012) foi entregue em 24/09/2012. Pelo item 2, vale a ata que homologa, de 05/10/2012; se o texto da Diretoria já homologar, 09/2012 passa a 136.800.000.
-- **06 e 07/2013, 0,7%.** O conselho homologou mais 970.363 ON em 13/06/2013 (IPE 384826). Com a ata lida, as duas linhas passam a 137.770.363, o número do ITR de 30/06/2013. Até lá ficam com o aviso de que o ITR seguinte traz outra quantidade.
+- **09/2012 fica em 101.800.000.** A ata do conselho conta que a Diretoria já havia ratificado o aumento (IPE 352000, entregue em 24/09/2012, não lido) e que a Bolsa pediu a homologação pelo conselho. Pelo item 2, vale a ata que homologa, entregue em 05/10/2012.
+- **06 e 07/2013, com mais 970.363 ON.** A ata de 13/06/2013 (IPE 384826) não foi lida. O índice da CVM prova a homologação e a data ("Homologação do Aumento de Capital", entregue em 13/06/2013), e a quantidade está no quadro 17.2 do FRE 37343 e no ITR de 30/06/2013 (137.770.363). O capital em reais do FRE 37343 também fecha. Uma linha em `fluxos_curados`, que cita o índice e diz que a ata não foi lida.
 
 O estatuto anexo à ata de 30/05/2012 já escreve 136.800.000 ações, com o aumento de 23/05 ainda por subscrever (a preferência só começou em 02/07/2012). Não serve de prova da data.
 
