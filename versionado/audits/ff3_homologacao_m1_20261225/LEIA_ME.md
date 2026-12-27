@@ -1,6 +1,6 @@
 # Aumentos contados antes da homologação (25/12/2026)
 
-Fecha a lista M1 da FF3 2.25. **Treze companhias têm a quantidade errada, com prova: 28 linhas, 26 mensais e 2 de formação.** Destas, 24 linhas de 12 companhias estão corrigidas na curadoria (seções "O que foi aplicado" e "Os 34 atos do RAD"); as 4 da 007811 esperam duas atas. Os 14 casos que dependiam do RAD foram lidos no mesmo dia: 9 estavam certos e 5 pediram correção.
+Fecha a lista M1 da FF3 2.25. **Treze companhias tinham a quantidade errada, com prova: 40 linhas, 37 mensais e 3 de formação.** Todas estão corrigidas na curadoria: 24 linhas de 12 companhias em 25/12/2026 (seções "O que foi aplicado" e "Os 34 atos do RAD") e 16 da 007811 em 27/12/2026, com as duas atas que faltavam (seção própria). Os 14 casos que dependiam do RAD foram lidos no mesmo dia: 9 estavam certos e 5 pediram correção.
 
 ## O mecanismo
 
@@ -18,7 +18,7 @@ A regra é a que já vale, igual para todas (decisões de 08/12 e 13/12/2026): a
 
 | Arquivo | O que traz |
 | --- | --- |
-| `valores_esperados.csv` | 33 registros (linha e espécie): quantidade de hoje, quantidade certa, por que, e o ato que faz a ação contar |
+| `valores_esperados.csv` | 45 registros (linha e espécie): quantidade de hoje, quantidade certa, por que, e o ato que faz a ação contar |
 | `esperam_o_rad.csv` | 14 casos e os 34 protocolos do IPE, o que ler em cada um, o resultado e o que o ato diz |
 
 `me_depois` fica vazio nas companhias com ON e PN, porque o valor depende do preço das duas. `variacao_pct` é a da espécie, não a da companhia. Em `esperam_o_rad.csv`, `diferenca_hoje_pct` é quanto a linha está acima da quantidade de antes, e negativo quer dizer que falta contar.
@@ -29,7 +29,8 @@ A regra é a que já vale, igual para todas (decisões de 08/12 e 13/12/2026): a
 | --- | --- | --- |
 | 007595 (Inepar) | 12/2010, 01/2011 e formação de 12/2010 | -16% na ON e -36% na PN |
 | 006173 | 11/2018, 12/2018 e formação de 12/2018 | -35% na PN |
-| 007811 | 05 a 08/2012 | -26% |
+| 007811 (João Fortes) | 05 a 09/2012 | -25% |
+| 007811 (João Fortes) | 10/2012 a 07/2013 e formação de 12/2012 | +1,3% |
 | 021008 (General Shopping) | 09/2015 | -22% |
 | 019305 (Biomm) | 05/2017 | -13% |
 | 020982 | 01 e 02/2017 | -5,5% na ON |
@@ -76,14 +77,32 @@ Pontos de julgamento nos que ficaram certos:
 
 - **021237, 07/2012:** o aviso de 23/07/2012 diz que tudo foi subscrito e pago, mas anuncia uma reunião para homologar. Pelo item 2, conta desde 13/08/2012, quando a ata foi entregue.
 - **003190, 12/2025 e formação de 2025:** a preferência dos demais acionistas ia até 21/01/2026, e a ata de 19/12/2025 só aprova o aumento, com a controladora comprometida a pagar em bens e créditos. A linha se apoia no item 4: o FRE de 27/12/2025 traz o total como integralizado. O balanço de 31/12/2025 registra o aumento de R$ 2.344.350 mil no capital.
-- **020010, 01/2013:** mesmo desenho, com créditos do BNDESPAR. A ata da reunião (IPE 363921) não estava entre os 34 e não foi lida; o que sustenta a linha são o FRE de 25/01/2013 e o aviso de 21/02/2013.
+- **020010, 01/2013:** mesmo desenho, com créditos do BNDESPAR. A ata (IPE 363921), lida em 27/12/2026, aprova as 13.203.450 ON, pagas com o crédito do BNDESPAR, e não prevê homologação; ela diz que o aumento "será integralizado", com a preferência dos demais até 19/02/2013. Os avisos de 17/01 e de 21/02/2013 dizem que o BNDESPAR subscreve tudo, e quem exerce a preferência recebe ações dele: a preferência muda o dono, não a quantidade. A linha se apoia no item 4, no FRE de 25/01/2013, e fica como está.
 - **016101, 05/2021:** o aviso só chegou em 12/07/2021, mas a homologação é de 24/05/2021 e o FRE de 31/05/2021 já a traz.
 
 Simulação nas 12 companhias, em todas as datas (5.158 combinações de linha e classe): a quantidade muda só nas linhas de `valores_esperados.csv` fora da 007811. Somem os avisos de quantidade desmentida em 003050 08 e 09/2023, 009415 04/2014 e 009989 01 a 07/2015, e aparece um em 009989 09/2015. No e02, os FRE 131696 e 132822 da 003050 deixam de ser tratados como desmentidos; a triagem não muda.
 
-## Falta: 007811, 05 a 08/2012
+## 007811 (João Fortes), 05/2012 a 07/2013
 
-L_007811_20840_ON e L_007811_22691_ON trocam 101.800.000 e 136.800.000 por 135.000.000, com o motivo de que nenhum ato explica o número. Mas a conta fecha com 1.800.000 ações da incorporação de 30/05/2012: 100.000.000 + 1.800.000 é o ITR de 06/2012; com as 35.000.000 homologadas em 28/09/2012 dá o de 09/2012; com mais 970.363 em 06/2013 dá os 137.770.363 do ITR de 06/2013. Se as atas confirmarem (IPE 339337 e 353027), a quantidade certa é 101.800.000 de 06 a 08/2012 e 136.800.000 de 09/2012 a 05/2013, e as duas leituras saem. Sem as atas, nada muda.
+As duas atas que faltavam foram lidas em 27/12/2026 e confirmam a conta:
+
+- **AGE de 30/05/2012 (IPE 339337, entregue no dia):** incorpora as ações da Incorporadora Pinheiro Pereira "com a emissão de 1.800.000" ON. Não há homologação à parte (item 3): 100.000.000 + 1.800.000 = 101.800.000 desde 05/2012, o número do ITR de 30/06/2012.
+- **Conselho de 28/09/2012 (IPE 353027, entregue em 05/10/2012):** homologa as 35.000.000 ON aprovadas em 23/05/2012 e escreve o capital de 136.800.000 ON, o número do ITR de 30/09/2012.
+
+Mudam 16 linhas (15 mensais e a formação de 12/2012), por três causas:
+
+- **05 a 09/2012, -25%.** Os FRE 18944 e 19621 já somavam o aumento não subscrito e deixavam fora a incorporação. Passam de 135.000.000 a 101.800.000 ON.
+- **10/2012 a 02/2013 e 05 a 07/2013, +1,3%.** Faltavam as 1.800.000 ON da incorporação. A ata de 28/09/2012 entra em `quantidades_curadas`, e os FRE 27175 e 29000, que repetem o quadro de 23/05/2012, passam a 136.800.000.
+- **Formação de 12/2012, 03 e 04/2013, +1,3%.** A DFP de 2012 (quatro versões) e o ITR de 03/2013 (duas) escrevem 135.060.000 como emitidas, que são as 136.800.000 menos as 1.740.000 em tesouraria do próprio quadro. A tesouraria saía duas vezes: a circulação passa de 133.320.000 a 135.060.000. A regra automática para esse caso não pegou, porque compara com o FRE, e o FRE estava errado.
+
+As leituras `L_007811_20840_ON` e `L_007811_22691_ON`, que trocavam 101.800.000 e 136.800.000 por 135.000.000, saem: os dois ITR estavam certos.
+
+Dois pontos dependem de atos ainda não lidos:
+
+- **09/2012.** A ata do conselho conta que a Diretoria já havia ratificado o aumento e que a Bolsa pediu a homologação pelo conselho. A reunião da Diretoria (IPE 352000, de 29/08/2012) foi entregue em 24/09/2012. Pelo item 2, vale a ata que homologa, de 05/10/2012; se o texto da Diretoria já homologar, 09/2012 passa a 136.800.000.
+- **06 e 07/2013, 0,7%.** O conselho homologou mais 970.363 ON em 13/06/2013 (IPE 384826). Com a ata lida, as duas linhas passam a 137.770.363, o número do ITR de 30/06/2013. Até lá ficam com o aviso de que o ITR seguinte traz outra quantidade.
+
+O estatuto anexo à ata de 30/05/2012 já escreve 136.800.000 ações, com o aumento de 23/05 ainda por subscrever (a preferência só começou em 02/07/2012). Não serve de prova da data.
 
 ## Lidas e certas
 
@@ -105,4 +124,4 @@ L_007811_20840_ON e L_007811_22691_ON trocam 101.800.000 e 136.800.000 por 135.0
 
 Contra a rodada final (5cef5375), só as linhas de `valores_esperados.csv` fora da 007811 podem mudar por este lote: 24 corrigidas e 2 da 003050 (12/2023 e 01/2024) em que só some o arredondamento.
 
-**Prova feita (26/12/2026, UTC).** Rodada no computador do e02 em diante, no commit ca9f1418, comparada coluna a coluna com a rodada final: das 64.715 linhas, mudam de quantidade ou de valor exatamente as 26 da lista (29 registros), todas com o valor esperado. Outras 24 linhas mudam só colunas de conferência (conciliação com o documento vizinho e aviso de quantidade desmentida), nas mesmas companhias e em meses vizinhos. As linhas da 007811 não mudam.
+**Prova feita (26/12/2026, UTC).** Rodada no computador do e02 em diante, no commit ca9f1418, comparada coluna a coluna com a rodada final: das 64.715 linhas, mudam de quantidade ou de valor exatamente as 26 da lista (29 registros), todas com o valor esperado. Outras 24 linhas mudam só colunas de conferência (conciliação com o documento vizinho e aviso de quantidade desmentida), nas mesmas companhias e em meses vizinhos. As linhas da 007811 não mudam nessa rodada; as 16 dela esperam a prova seguinte, contra a saída desta.
