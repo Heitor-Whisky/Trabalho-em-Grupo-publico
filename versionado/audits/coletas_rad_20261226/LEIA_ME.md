@@ -14,4 +14,4 @@ Um processo por vez, sem rodada em curso. Se o RAD recusar, parar e avisar, sem 
 - `atos_4.csv`: nenhum. Às 19:42 de Brasília o 339337 trouxe uma página HTML de 5.377 bytes com a palavra "challenge" no lugar do documento, e a coleta parou de vez, pela regra.
 - `demonstracoes_104.csv`: não começou, porque usa o mesmo tipo de endereço.
 
-Não retomar nem trocar de caminho para contornar a página. Só recomeçar depois de saber se é bloqueio ou o site fora do ar.
+O programa guardou só o tamanho e o sha256 da página, não o texto. Às 19:54 o mesmo endereço abriu como PDF no navegador do pesquisador, sinal de falha passageira do site e não de bloqueio. O `baixar.py` desta pasta é o de 25/12 e passa a guardar a página que vier no lugar do documento. Uma tentativa nova começa pelo próprio 339337: se vier outra página, parar e ler o que ela diz, sem trocar de caminho.
