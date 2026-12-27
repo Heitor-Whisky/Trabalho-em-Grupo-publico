@@ -15,3 +15,4 @@ lote,company_id,exercicio,arquivo,acerto
 7,BR_CVM_009512,2022,B1,K1(c): erro so na prova nas duas leituras; o valor fica como rotulo_sem_qualificador
 ,BR_CVM_021130,2018,,"ajustado retirado sem as leituras novas de J16e: e o resultado mais severo que elas poderiam dar, e o ajustado nao entra na base"
 ,BR_CVM_025011,2022,,"K1(c): erro so de registro, sem leitura nova"
+52,BR_CVM_019569,2014,comparacao,"K1(c): erro so de conta, sem leitura nova (codigo conta em os_dois_errados tirado)"
