@@ -11,7 +11,9 @@ Um processo por vez, sem rodada em curso. Se o RAD recusar, parar e avisar, sem 
 ## Andamento (27/12/2026)
 
 - `lista_rad.csv`: 39 de 41, no Drive em `backup_mestrado/coletas_20261226/demonstracoes`, com registro e sha256. Faltam 49226 e 83103, com o serviço da CVM indisponível nas duas vezes.
-- `atos_4.csv`: nenhum. Às 19:42 de Brasília o 339337 trouxe uma página HTML de 5.377 bytes com a palavra "challenge" no lugar do documento, e a coleta parou de vez, pela regra.
-- `demonstracoes_104.csv`: não começou, porque usa o mesmo tipo de endereço.
+- `atos_4.csv`: vieram 339337 e 353027, no Drive em `backup_mestrado/coletas_20261226/atos`. Faltam 363921 e 1358961.
+- `demonstracoes_104.csv`: a começar.
 
-O programa guardou só o tamanho e o sha256 da página, não o texto. Às 19:54 o mesmo endereço abriu como PDF no navegador do pesquisador, sinal de falha passageira do site e não de bloqueio. O `baixar.py` desta pasta é o de 25/12 e passa a guardar a página que vier no lugar do documento. Uma tentativa nova começa pelo próprio 339337: se vier outra página, parar e ler o que ela diz, sem trocar de caminho.
+**A página que veio no lugar do documento não é bloqueio.** Às 19:42 o 339337 trouxe uma página de 5.377 bytes com a palavra "challenge", e a coleta parou. O mesmo endereço trouxe o PDF depois, no navegador do pesquisador e na segunda tentativa. O 363921 trouxe uma página igual, agora guardada: é a própria página de download da CVM, em branco (título "ENET Download de Documento", sem texto), e a palavra vem do script que o Cloudflare põe em página comum. Por que o site não entregou o arquivo não se sabe.
+
+O `baixar.py` desta pasta trata só esse caso exato como falha do site: guarda a página, espera 30 segundos e segue; três falhas seguidas param. Qualquer texto de recusa, tela de verificação, 403 ou 429 continua parando de vez. O que não vier é pedido mais uma vez, no fim, rodando o programa de novo.

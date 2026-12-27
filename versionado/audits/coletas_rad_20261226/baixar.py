@@ -2,15 +2,31 @@
 
 Uso: python -I baixar.py <lista.csv> <pasta de saída> <registro.csv>
 Para na primeira recusa (HTTP 403 ou 429, página de bloqueio, resposta que não é PDF, ZIP nem Word antigo (.doc) com marca de bloqueio) e não tenta de novo:
-nesse caso o resto da lista vai ao PC. A página que veio no lugar do documento fica em paginas/, ao lado do registro. Pode ser retomado: o que já está "ok" no registro não é pedido outra vez.
+nesse caso o resto da lista vai ao PC. A página que veio no lugar do documento fica em paginas/, ao lado do registro.
+A página de download do próprio RAD, em branco (título "ENET Download de Documento", sem texto visível e sem marca de bloqueio fora do script comum do
+Cloudflare), é falha do site: registra, espera e segue; três falhas seguidas param. Rodar outra vez pede de novo só o que não veio. Pode ser retomado: o que já está "ok" no registro não é pedido outra vez.
 """
-import csv, hashlib, sys, time, urllib.error, urllib.request
+import csv, hashlib, html, re, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 LISTA, F, REG = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
 F.mkdir(parents=True, exist_ok=True)
 BLOQUEIO = ('captcha', 'robot', 'robô', 'acesso negado', 'access denied', 'bloquead', 'blocked', 'too many requests', 'challenge')
+SCRIPT_COMUM = '/cdn-cgi/challenge-platform/scripts/jsd/main.js'  # o Cloudflare o põe em página comum; não é a tela de verificação
+
+
+def marcas(b):
+    """As marcas de bloqueio da página; None quando ela é a página de download do RAD em branco."""
+    t = b[:20000].decode('utf-8', 'replace').lower()
+    achadas = [k for k in BLOQUEIO if k in t]
+    titulo = re.search(r'<title[^>]*>(.*?)</title>', t, re.S)
+    visivel = re.sub(r'<title.*?</title>|<script.*?</script>|<style.*?</style>|<!--.*?-->|<[^>]*>', ' ', t, flags=re.S)
+    em_branco = (len(b) < 20000 and titulo and titulo[1].strip() == 'enet download de documento' and not html.unescape(visivel).strip()
+                 and not [k for k in BLOQUEIO if k in t.replace(SCRIPT_COMUM, '')])
+    return None if em_branco else achadas
+
+
 PAUSA, TETO_TOTAL, TETO_ARQ = 4, 6_000_000_000, 80_000_000
 COLS = ['protocolo', 'arquivo', 'bytes', 'sha256', 'assinatura', 'baixado_em', 'status', 'link']
 velhos = list(csv.DictReader(open(REG, encoding='utf-8'))) if REG.exists() else []
@@ -45,12 +61,12 @@ with open(REG, 'a', encoding='utf-8', newline='') as h:
         ass = 'pdf' if b[:5] == b'%PDF-' else 'zip' if b[:2] == b'PK' else 'doc' if b[:8] == bytes.fromhex('d0cf11e0a1b11ae1') else 'html' if b.lstrip()[:1] == b'<' else 'outra'
         if ass in ('html', 'outra'):
             (REG.parent / 'paginas').mkdir(exist_ok=True); (REG.parent / 'paginas' / (l['protocolo'] + '_' + hashlib.sha256(b).hexdigest()[:12] + '.txt')).write_bytes(b)  # guarda a página, para ler a causa
-            t = b[:20000].decode('utf-8', 'replace').lower(); marca = [k for k in BLOQUEIO if k in t]
-            grava(l, 'bloqueio' if marca else 'sem_arquivo', b, '', ass)
+            marca = marcas(b)
+            grava(l, 'pagina_em_branco' if marca is None else 'bloqueio' if marca else 'sem_arquivo', b, '', ass)
             if marca: sys.exit('PAREI: página com marca de bloqueio: ' + ', '.join(marca))
             falhas += 1
             if falhas >= 3: sys.exit('PAREI: três respostas sem documento seguidas')
-            time.sleep(15); continue
+            time.sleep(30 if marca is None else 15); continue
         falhas = 0
         st = 'acima_do_teto' if len(b) > TETO_ARQ else 'truncado' if ass == 'pdf' and b'%%EOF' not in b[-2048:] else 'ok'
         nome = ''
