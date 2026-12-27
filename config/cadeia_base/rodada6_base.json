@@ -61,8 +61,8 @@
  "trava_anterior": "trava_aceitar_com_motivos_proprios.json",
  "correcoes_novas": "versionado/live/correcoes_valor/correcoes_notas_20261223.csv",
  "capitalizacao_nova": {
-  "tabela": "C:/motor_execucoes/capitalizacao_rodada6/capitalizacao_documental_contemporanea.parquet",
-  "log_marca": "C:/motor_execucoes/capitalizacao_rodada6/log_marca.csv"
+  "tabela": "C:/motor_execucoes/capitalizacao_rodada6_pr259/capitalizacao_documental_contemporanea.parquet",
+  "log_marca": "C:/motor_execucoes/capitalizacao_rodada6_pr259/log_marca.csv"
  },
  "mercado_estendido": {
   "pasta": "C:/motor_execucoes/mercado_rodada6",

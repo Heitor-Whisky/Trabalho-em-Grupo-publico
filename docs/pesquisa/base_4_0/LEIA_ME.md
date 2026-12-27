@@ -56,7 +56,7 @@ São dois dicionários, e nenhum se escreve à mão: o do painel saiu com a rele
 
 ```powershell
 python -m marketdata conferir --esperar scripts/documentar_base.py --nova data/live/bases/viva_20270104_rodada6 --anterior data/live/bases/viva_20261125_rodada5 --auditadas `
-    --atribuicao C:/motor_execucoes/vivo_rodada6/atribuicao_rodada5 --capitalizacao C:/motor_execucoes/capitalizacao_rodada6 `
+    --atribuicao C:/motor_execucoes/vivo_rodada6/atribuicao_rodada5 --capitalizacao C:/motor_execucoes/capitalizacao_rodada6_pr259 `
     --mercado C:/motor_execucoes/mercado_rodada6 --painel <release>/painel_fundamentos.parquet --saida C:/motor_execucoes/documentacao_rodada6
 ```
 
