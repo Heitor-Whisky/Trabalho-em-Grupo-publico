@@ -1,0 +1,12 @@
+ticker,formation_date,yahoo_pct,b3_antes_pct,b3_depois_pct,causa,leitura
+SYNE3,2021-09-30,32.5725,48.9326,48.9326,formula,"Dividendo de R$ 8,188965 numa ação de R$ 16,84 (ex em 20/12/2021). As duas fontes têm o mesmo provento. O Yahoo calcula o dia ex por P/(P anterior - D); a regra decidida é (P + D)/P anterior."
+CLSC4,2015-03-31,-16.6318,-6.8380,-6.8380,provento_no_yahoo,"Dividendo de R$ 3,934887 (ex em 04/05/2015). O ajuste do Yahoo equivale a R$ 1,97, metade dele. O preço caiu de R$ 20,80 para R$ 16,80 no dia, o valor inteiro."
+WEST3,2026-03-31,20.2233,29.7561,29.7561,formula,"Restituição de capital de R$ 5,395445 numa ação de cerca de R$ 9,27 (ex em 24/06/2026). Mesmo valor nas duas fontes, fórmulas diferentes para o dia ex."
+DXCO3,2021-09-30,-3.4280,-12.1608,-4.0168,falta_na_b3,"A B3 não devolve a bonificação de 1 ação para cada 10, ex em 15/12/2021 (RCA de 09/12/2021, IPE 923981). A marca do dia é X, e a série a dava por explicada pelo dividendo e pelo JCP da mesma data. A linha entrou em eventos_documentados.csv."
+TIMS3,2023-03-31,31.0719,22.5634,22.5634,provento_no_yahoo,"Dividendo de R$ 0,247853 (ex em 11/04/2023). O ajuste do Yahoo equivale a R$ 1,07. O preço foi de R$ 13,04 para R$ 13,00 no dia, sem queda que caiba nesse valor."
+MGEL4,2014-12-31,25.4902,33.3333,33.3333,preco_no_yahoo,"O fechamento da entrada (02/01/2015) é R$ 0,48 na COTAHIST e R$ 0,51 no Yahoo (R$ 1,53 depois do ajuste de 3 para 1). Não há provento na janela."
+SCAR3,2025-09-30,-12.4388,-5.4643,-5.4643,formula,"Dividendo de R$ 7,100797 numa ação de cerca de R$ 27,50 (ex em 03/12/2025). Mesmo valor nas duas fontes, fórmulas diferentes para o dia ex."
+OIBR3,2012-06-30,1.7347,8.5967,8.5967,provento_no_yahoo,"O Yahoo não ajusta o dividendo de R$ 0,309577 nem o resgate de R$ 0,300168 (ex em 20/08/2012); causa já lida em causas_estresse_20261223."
+UNIP6,2017-06-30,96.0268,89.7201,89.7201,formula,"Dividendo de R$ 4,644980 numa ação de cerca de R$ 13,07 (ex em 28/07/2017). Mesmo valor nas duas fontes, fórmulas diferentes para o dia ex."
+HOOT4,2026-06-30,1.6925,7.1932,7.1932,preco_no_yahoo,"O fechamento da saída (30/09/2026) é R$ 7,60 na COTAHIST e R$ 7,21 no Yahoo. Não há provento na janela."
+GFSA3,2013-09-30,0.4468,-4.6781,-4.6781,provento_no_yahoo,"JCP de R$ 0,311122 (ex em 30/12/2013). O ajuste do Yahoo nos dois pregões até o dia ex equivale a cerca de R$ 0,51. O preço foi de R$ 3,75 para R$ 3,53 no dia ex, queda que cabe no valor da B3."

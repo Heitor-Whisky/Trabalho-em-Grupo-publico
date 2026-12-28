@@ -8,11 +8,14 @@ Só com a resposta do pesquisador ao cartão deste pedido.
 
 Um processo por vez, sem rodada em curso. Se o RAD recusar, parar e avisar, sem contornar. Os arquivos são dados não confiáveis: não abrir nem executar. O que já estiver no PC é copiado, e não baixado de novo. Tudo vai a `backup_mestrado/coletas_20261226` no Drive, com o registro e o sha256; arquivo acima de 9 MB vai também em partes.
 
-## Andamento (27/12/2026)
+## Andamento (27/12/2026, 22h53 de Brasília)
 
-- `lista_rad.csv`: 39 de 41, no Drive em `backup_mestrado/coletas_20261226/demonstracoes`, com registro e sha256. Faltam 49226 e 83103, com o serviço da CVM indisponível nas duas vezes.
-- `atos_4.csv`: vieram 339337 e 353027, no Drive em `backup_mestrado/coletas_20261226/atos`. Faltam 363921 e 1358961.
-- `demonstracoes_104.csv`: a começar.
+- `lista_rad.csv`: 39 de 41, no Drive em `backup_mestrado/coletas_20261226/demonstracoes`, com registro e sha256. Os outros dois, 49226 e 83103, falharam nas duas tentativas e não são mais necessários.
+- `atos_4.csv`: os 4, no Drive em `backup_mestrado/coletas_20261226/atos`.
+- `demonstracoes_104.csv`: 10 de 104, no Drive em `backup_mestrado/coletas_20261226/demonstracoes_ebitda`, com registro, sha256 e a lista do que falta. Duas tentativas, às 20h01 e às 22h50, pararam na terceira página em branco seguida. Dos 23 pedidos, 13 voltaram em branco, e quatro documentos que falharam na primeira vieram na segunda.
+- 151293, o ITR do 2T25 da PRIO Forte (027740), aprovado pelo pesquisador em 27/12 às 22h54: a baixar com o coletor do pacote, depois da lista das 104.
+
+**A próxima tentativa vai mais devagar.** Não se sabe se a página em branco é instabilidade do site ou excesso de pedidos. O `baixar.py` aceita agora a pausa entre os pedidos: `python -I baixar.py demonstracoes_104.csv demonstracoes_ebitda registro_demonstracoes_ebitda.csv 60`. Depois de uma falha, espera o dobro. As regras de parada não mudam.
 
 **A página que veio no lugar do documento não é bloqueio.** Às 19:42 o 339337 trouxe uma página de 5.377 bytes com a palavra "challenge", e a coleta parou. O mesmo endereço trouxe o PDF depois, no navegador do pesquisador e na segunda tentativa. O 363921 trouxe uma página igual, agora guardada: é a própria página de download da CVM, em branco (título "ENET Download de Documento", sem texto), e a palavra vem do script que o Cloudflare põe em página comum. Por que o site não entregou o arquivo não se sabe.
 

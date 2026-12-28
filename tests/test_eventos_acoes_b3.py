@@ -186,3 +186,18 @@ def test_the_other_class_gets_the_event_it_missed_without_a_trade_on_the_ex_date
         s, _ = total_return(bars, cash, stock_events(stock), cash_formula="canonical")
         assert 100 * (s["adjusted_close"][1] / s["adjusted_close"][0] - 1) == pytest.approx(c["retorno_com_evento_pct"], abs=1e-3), e["provider_symbol"]
         assert abs(c["retorno_com_evento_pct"]) < 30 and (e["action"] == "BONIFICACAO" or c["retorno_sem_evento_pct"] > 300)
+
+
+def test_the_dexco_bonus_the_b3_does_not_return_is_the_one_of_the_quantity():
+    """A bonificação de 15/12/2021 veio com dividendo e JCP na mesma data: sem a linha, a marca X parece explicada pelo dinheiro, e o dia cai 9,7% em vez de 1,3%."""
+    path = ROOT / "versionado/live/eventos_documentados/eventos_documentados.csv"
+    row = pl.read_csv(path, infer_schema=False).filter((pl.col("company_id") == "BR_CVM_021091") & (pl.col("com_date") == "2021-12-14")).row(0, named=True)
+    quantity = pl.read_csv(ROOT / "versionado/insumos/ff3/eventos_data_ex_2_25.csv", infer_schema=False).filter(pl.col("company_id") == "BR_CVM_021091").row(0, named=True)
+    assert quantity["data_ex"] == "2021-12-15" and quantity["sha256"] in row["note"] and 1 + float(row["value"]) / 100 == pytest.approx(float(quantity["razao"]))
+    bars = pl.DataFrame({"provider_symbol": ["DXCO3.B3"] * 2, "company_id": ["BR_CVM_021091"] * 2, "share_type": ["ON"] * 2, "isin": ["BRDXCOACNOR8"] * 2,
+                         "date": [date(2021, 12, 14), date(2021, 12, 15)], "close": [19.47, 16.3]})
+    paid = {"company_id": "BR_CVM_021091", "typeStock": "ON", "lastDatePriorEx": "14/12/2021", "quotedPerShares": "1", "dateApproval": "09/12/2021"}
+    cash = cash_events([{**paid, "corporateAction": "DIVIDENDO", "valueCash": "0,246543"}, {**paid, "corporateAction": "JRS CAP PROPRIO", "valueCash": "1,034144"}])
+    _, stock = market.documented_records(path, bars)
+    s, _ = total_return(bars, cash, stock_events(stock), cash_formula="canonical")
+    assert s["adjusted_close"][1] / s["adjusted_close"][0] == pytest.approx((16.3 * 1.1 + 1.280687) / 19.47, abs=1e-6)
