@@ -12,8 +12,9 @@ linha (companhia, data) as colunas da demonstração escolhida no painel, na ref
 célula do painel na mesma (company_id, reference_date, coluna) mudou, e tem de ser cópia fiel (antes = painel anterior, depois = painel novo) de uma
 célula com causa (painel/celulas_painel.csv: regra, documento_novo ou ruido). A demonstração escolhida só pode mudar (linha que troca de referência,
 nova ou retirada) numa companhia com documento novo: as regras não mudam a data de entrega dos documentos. Colunas: entra só a coluna nova do painel
-que celulas_painel aceitou, na forma da formação (a mesma ou v10d_<coluna>); nenhuma sai. Os outros arquivos (retornos, candidatos, calendário, por
-data, seleção) têm de ser iguais byte a byte, salvo nas companhias com documento novo. No manifest mudam só o painel, a saída, a identidade do código
+que celulas_painel aceitou, na forma da formação (a mesma ou v10d_<coluna>); nenhuma sai. Os outros arquivos (retornos, candidatos, calendário,
+seleção) têm de ser iguais byte a byte, salvo nas companhias com documento novo. As contagens de por_data.csv não têm companhia: têm de ser, dos dois
+lados, a recontagem do painel da própria formação. No manifest mudam só o painel, a saída, a identidade do código
 (registrada) e a forma dos caminhos. Saídas em formacao/: configuracao.json, comparacao.json e celulas_<A|B>.csv.
 """
 import json
@@ -25,10 +26,12 @@ import polars as pl
 from marketdata.cadeia_base.celulas_painel import IDENTITY as CELLS_IDENTITY
 from marketdata.cadeia_base.comum import (KEY, NEW_DOCS, NO_CAUSE, NOISE, PANEL_TABLE, RULE, _text, absolute, approved, approved_preflight, assert_writable, canonical,
                                           exact_differs, guard_published, identity, key, lookup, modules, panel_sources, read_json, real, rel, sha, write_json)
+from marketdata.services.formation_panel import REASONS
 
 CONFIG_IDENTITY = ("comum", "config", "formacao")
 COMPARE_IDENTITY = ("comum", "config", "formacao")
 PREVIOUS = "demonstracoes_anteriores.parquet"
+COUNTS = "por_data.csv"
 STATEMENT_TABLES = {PANEL_TABLE: KEY, PREVIOUS: ["formation_date", "company_id", "reference_date"]}
 MANIFEST_CHANGES = {"config.inputs.panel", "config.output"}
 ACCEPTED_FORMATION = (RULE, NEW_DOCS, NOISE)
@@ -144,6 +147,14 @@ def compare(c, run: str, cells: pl.DataFrame, panel_columns: list, old_sha: str,
             out["manifesto"] = manifest_check(c, read_json(a), read_json(b), old_sha, new_sha)
             continue
         fa, fb = read(a), read(b)
+        if name == COUNTS:
+            # não tem companhia: vale se, dos dois lados, é a recontagem do painel da própria formação, que esta etapa confere célula a célula
+            recounted = {side: f.sort("formation_date").equals(recount(folder, f)) for side, f, folder in (("antiga", fa, old_dir), ("nova", fb, new_dir))}
+            ok = fa.columns == fb.columns and all(recounted.values())
+            out["por_tabela"][name] = {"igual_a_recontagem_do_painel": recounted, "ok": ok}
+            if not ok:
+                out["diferentes"].append(name)
+            continue
         if name not in STATEMENT_TABLES:
             # outra tabela só pode mudar nas linhas de companhia com documento novo
             same_cols = fa.columns == fb.columns
@@ -201,6 +212,16 @@ def compare(c, run: str, cells: pl.DataFrame, panel_columns: list, old_sha: str,
     out["ok"] = (not out["so_na_antiga"] and not out["so_na_nova"] and not out["diferentes"] and out["manifesto"]["ok"] and not loose.height
                  and all(t.get("ok", True) for t in out["por_tabela"].values()))
     return out, table
+
+
+def recount(folder: Path, counts: pl.DataFrame) -> pl.DataFrame:
+    """por_data.csv refeito do painel da formação, com as contagens de ``formation_panel.execute``, em ordem de data; coluna que ele não escreve fica nula."""
+    asked = [c for c in counts.columns if c != "formation_date"]
+    panel = read(folder / PANEL_TABLE)
+    known = {"companies": pl.len(), "returns_observed": (pl.col("return_status_3m") == "observed").sum(),
+             "instrument_carried": pl.col("instrument_carried_from").is_not_null().sum(), **{r: (pl.col("selection_reason") == r).sum() for r in REASONS}}
+    return (panel.group_by("formation_date").agg((known[c] if c in known else pl.lit(None)).cast(pl.String).alias(c) for c in asked)
+            .sort("formation_date").select(counts.columns))
 
 
 def digests(c) -> dict:

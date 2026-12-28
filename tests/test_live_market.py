@@ -135,6 +135,11 @@ def test_vista_quotes_policy(tmp_path):
     v2 = market.vista_quotes([tmp_path / "v.parquet"], ["ABCD3"], market.BDI_V1, ("58",))
     assert v1["close"].to_list() == [2.0, 4.0] and v1["bdi_alert"].to_list() == [False, False]
     assert v2["close"].to_list() == [1.0, 4.0] and v2["bdi_alert"].to_list() == [True, False]
+    # um arquivo por ano, com coluna que a receita não usa: as barras saem juntas, em ordem, e o corte de datas vale em cada arquivo
+    later = pl.DataFrame(rows).filter(pl.col("bdi_code") == "02").with_columns(pl.col("date").str.replace("2026", "2027"), pl.lit("x").alias("sobra"))
+    later.write_parquet(tmp_path / "w.parquet")
+    both = market.vista_quotes([tmp_path / "w.parquet", tmp_path / "v.parquet"], ["ABCD3"], market.BDI_V1, end=date(2027, 7, 1))
+    assert both["date"].to_list() == [date(2026, 7, 1), date(2026, 7, 2), date(2027, 7, 1)] and both["close"].to_list() == [2.0, 4.0, 2.0]
 
 
 def test_derive_configuration_keeps_bytes_and_rebases(tmp_path):
