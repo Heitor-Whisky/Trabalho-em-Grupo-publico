@@ -29,6 +29,7 @@ def main(pasta):
     antes, depois = ({r["canonical_id"]: r for r in AccountingControls({"rules": lista}, politica).transform(linhas)["accounts"].to_dicts()}
                      for lista in ([r for r in regras if not r["rule_id"].startswith(PREFIXO)], regras))
     alvo = {r["canonical_id"] for r in lidas} & set(depois)
+    vazias = {r["canonical_id"] for r in lidas if r["criterio"] == "SEM_PROVA"}
     janelas = {tuple(depois[k][c] for c in ("document_id", "start_date", "end_date")) for k in alvo}
     mudou = {k for k in depois if antes[k] != depois[k]}
     totais = zeros = 0
@@ -42,9 +43,9 @@ def main(pasta):
             zeros += 1  # o zero publicado dos minoritários volta a valer
         else:
             raise SystemExit(f"mudança não esperada: {d['document_id']} {d['account_code']}")
-    if not alvo <= mudou or any(depois[k]["quality_status"] != "available" for k in alvo):
+    if not alvo <= mudou or any((depois[k]["analytic_value"] is None) != (k in vazias) for k in alvo):
         raise SystemExit("há regra sem efeito")
-    print(f"{linhas['document_id'].n_unique()} de {len(documentos)} documentos, {linhas.height} linhas: {len(alvo)} corrigidas, {totais} totais sem o aviso, {zeros} zeros dos minoritários de volta")
+    print(f"{linhas['document_id'].n_unique()} de {len(documentos)} documentos, {linhas.height} linhas: {len(alvo - vazias)} corrigidas, {len(alvo & vazias)} vazias com causa, {totais} totais sem o aviso, {zeros} zeros dos minoritários de volta")
     print("Documentos sem linhas na pasta:", ", ".join(sorted(set(documentos) - set(linhas["document_id"]))) or "nenhum")
 
 

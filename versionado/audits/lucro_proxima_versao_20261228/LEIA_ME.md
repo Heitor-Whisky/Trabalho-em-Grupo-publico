@@ -1,6 +1,6 @@
 # Lucro dos controladores: Biomm, Springer e os ITR de setembro de 2026
 
-Leitura de 28/12/2026, para a versão seguinte à Base 4.0. São 82 regras, em 41 documentos de 41 companhias. A Base 4.0 publicada não muda.
+Leitura de 28/12/2026, para a versão seguinte à Base 4.0. São 88 regras, em 43 documentos de 42 companhias. A Base 4.0 publicada não muda.
 
 ## O mecanismo
 
@@ -10,10 +10,12 @@ A demonstração individual ajuda a resolver: a companhia reconhece ali só a su
 
 ## As regras
 
-**Partes em zero (79 janelas, 39 companhias).** O documento traz o lucro total e zero nas duas partes. Se o lucro da individual é igual ao total, o lucro é todo dos controladores. A folga é de R$ 1 mil, e nenhuma quando o total é menor que R$ 1 milhão. É o critério 1 de [janelas fora do catálogo](../janelas_fora_do_catalogo_20261225/LEIA_ME.md), igual para todas as companhias, aplicado aos ITR de 09/2026 entregues de outubro a dezembro, que aquela leitura não cobria.
+**Partes em zero (83 janelas, 41 companhias).** O documento traz o lucro total e zero nas duas partes. Se o lucro da individual é igual ao total, o lucro é todo dos controladores. A folga é de R$ 1 mil, e nenhuma quando o total é menor que R$ 1 milhão. É o critério 1 de [janelas fora do catálogo](../janelas_fora_do_catalogo_20261225/LEIA_ME.md), igual para todas as companhias, aplicado aos ITR de 09/2026 entregues de outubro a dezembro, que aquela leitura não cobria.
 
-- 71 janelas, de 36 companhias, são da coluna do ano anterior (3T25 e nove meses de 2025).
+- 75 janelas, de 38 companhias, são da coluna do ano anterior (3T25 e nove meses de 2025). A 027650 escreve em unidades, e não em milhares: a escala de cada regra vem da linha.
 - 8 janelas, de 4 companhias, são do próprio 3T26: 005207, 005312, 012572 e 012823. A 005312 está nos dois grupos.
+
+**Minoritários da 012572 no 3T26 (162640).** A parte dos controladores se prova, mas a dos minoritários tem três valores no mesmo documento: zero na demonstração do resultado, −5 mil no resultado abrangente e 260 mil na mutação do patrimônio dos nove meses. A conta 3.11.02 fica vazia, com causa, no trimestre e nos nove meses.
 
 **Biomm (019305), DFP 2024, versão 1 (145888).** A parte dos controladores saiu como −77.168 mil, que é o resultado abrangente: o prejuízo de −77.238 mais 70 de conversão de investida no exterior. O fluxo de caixa, a mutação do patrimônio e a individual trazem −77.238, e os minoritários são zero.
 
@@ -23,7 +25,7 @@ A demonstração individual ajuda a resolver: a companhia reconhece ali só a su
 
 Contagem no painel da Base 4.0 de 26/12/2026 (lucro dos controladores vazio, com o total presente):
 
-- **Partes em zero, coluna do ano anterior.** Só a visão reapresentada é afetada. Ficam preenchíveis o trimestre de 09/2025 das 36 companhias e, com ele, o de 12/2025 de 34, e os doze meses de 09/2025 (36) e de 09/2026 (34). Na visão da época, 33 das 36 já trazem no 3T25 o mesmo valor que a regra dá. As outras três (016993, 022675 e 025283) reapresentaram também o total.
+- **Partes em zero, coluna do ano anterior.** Só a visão reapresentada é afetada. Ficam preenchíveis o trimestre de 09/2025 das 38 companhias e, com ele, o de 12/2025 de 36, e os doze meses de 09/2025 (37) e de 09/2026 (36). Na visão da época, 35 das 38 já trazem no 3T25 o mesmo valor que a regra dá. As outras três (016993, 022675 e 025283) reapresentaram também o total.
 - **Partes em zero, próprio 3T26.** O trimestre e os doze meses de 09/2026 das quatro companhias estão vazios nas duas visões.
 - **Biomm, visão da época.** O 4T24 passa a −25.593 mil, e os doze meses, a −77.238 (12/2024), −71.891 (03/2025), −67.349 (06/2025) e −61.663 (09/2025).
 - **Springer, visão da época.** O 2T17 passa a −2.930 mil.
@@ -32,7 +34,7 @@ São efeitos calculados sobre o painel, e não uma rodada do motor.
 
 ## A prova
 
-[`provar.py`](provar.py) passa pelos controles do motor todas as linhas dos documentos, com e sem o lote. Nos 39 documentos de 2026 (24.086 linhas), mudam as 79 linhas corrigidas e 158 que dependiam delas: 79 totais perdem o aviso de que as partes não somavam, sem mudar de valor, e 79 zeros dos minoritários voltam a valer. Nada mais muda.
+[`provar.py`](provar.py) passa pelos controles do motor todas as linhas dos documentos, com e sem o lote. Nos 41 documentos de 2026 (25.062 linhas), mudam as 83 linhas corrigidas, as 2 que ficam vazias com causa e 164 que dependiam das primeiras: 83 totais perdem o aviso de que as partes não somavam, sem mudar de valor, e 81 zeros dos minoritários voltam a valer. Nada mais muda.
 
 O 145888 e o 68239 são versões substituídas, e os arquivos anuais da CVM só trazem a última. Falta para eles o ensaio do motor no computador, antes de mesclar:
 
@@ -49,6 +51,8 @@ Depois da tag `base-4.0`. A tag precisa do mesmo `regras_curadas.json` que gerou
 - O ITR 06/2026 da 003549 (160578), entregue em agosto, também traz as partes em zero. O segundo trimestre e o semestre de 2025 aparecem com o mesmo prejuízo, de 170 mil, e o semestre de 2026 da individual vem em zero. O período das colunas é duvidoso, e a individual não serve de prova.
 - Duas janelas do ano anterior não cumprem o critério e seguem vazias. São da 013439 (162368): o lucro da individual é de 20.275 mil no trimestre e 50.545 nos nove meses, e o total do consolidado, de 20.195 e 50.375.
 - Em 94 janelas do próprio 3T26 as partes também vêm em zero, mas o motor já preenche o trimestre. Não precisam de regra.
+- A 023426 (162077) e a 003549 (162378) também cumprem o critério no 3T25, mas o defeito delas é outro. A 023426 escreve em milhares e declara unidades (51.278, contra 51.278.000 na visão da época). Na 003549 as colunas se contradizem.
+- Springer, 3T17, versão 1 (70161): a visão da época traz −11.872 mil de total e −11.751 dos controladores, os números que o catálogo já corrigiu na versão 2 (72804) para −11.585 e −11.464. Ler a versão 1 junto do ensaio no computador.
 - A busca de erros de conta (`marketdata/live/erros_de_conta.py`) não propõe esta classe na coluna do ano anterior, salvo na 005312. Falta ver a causa.
 
 ## Refazer

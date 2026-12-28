@@ -9,7 +9,8 @@ import sys
 AQUI = Path(__file__).resolve().parent
 REGRAS = Path("versionado/live/regras_curadas.json")
 PREFIXO = "WINDOW_READ_20261228_"
-MOTIVOS = {"LEITURA": "documentary_window_read", "ZERO": "owners_profit_confirmed_by_individual_statement"}
+MOTIVOS = {"LEITURA": "documentary_window_read", "ZERO": "owners_profit_confirmed_by_individual_statement",
+           "SEM_PROVA": "minority_profit_contradicted_within_document"}
 RAD = "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={}"
 
 
@@ -17,7 +18,10 @@ def certo(r):
     """O valor certo, em reais; None quando o critério não se cumpre.
 
     LEITURA: a parte dos controladores é o lucro da individual, e a dos minoritários é o que falta para o total. ZERO: as duas partes vêm em zero e o lucro da individual é o total, com folga
-    de R$ 1 mil (nenhuma abaixo de R$ 1 milhão): o lucro é todo dos controladores. É o critério 1 de janelas_fora_do_catalogo_20261225."""
+    de R$ 1 mil (nenhuma abaixo de R$ 1 milhão): o lucro é todo dos controladores. É o critério 1 de janelas_fora_do_catalogo_20261225.
+    SEM_PROVA: o documento se contradiz e nada decide; a conta fica vazia."""
+    if r["criterio"] == "SEM_PROVA":
+        return None
     total, individual = int(r["total"]), int(r["individual"])
     if r["criterio"] == "LEITURA":
         return {"3.11.01": individual, "3.11.02": total - individual}[r["account_code"]]
@@ -30,20 +34,21 @@ def mil(valor):
 
 
 def texto(r):
-    if r["criterio"] == "LEITURA":
+    if r["criterio"] != "ZERO":
         return "Lido no documento, em R$ mil: " + r["prova"]
     return (f"a DRE consolidada traz lucro de {mil(r['total'])} e zero nas duas partes (3.11.01 e 3.11.02). O lucro da demonstração individual, que é a parte dos controladores, é de "
             f"{mil(r['individual'])}: somado ao zero dos minoritários, dá o total")
 
 
 def regra(r):
-    if certo(r) is None:
+    acao = {"action": "restrict"} if r["criterio"] == "SEM_PROVA" else {"action": "correct", "corrected_value": str(certo(r))}
+    if acao.get("corrected_value") == "None":
         raise SystemExit(f"{r['document_id']} {r['start_date']} {r['end_date']}: o critério não dá valor")
     return {"rule_id": f"{PREFIXO}{r['document_id']}_{r['canonical_id'][:18]}",
             "match": {"company_id": r["company_id"], "document_id": r["document_id"], "filing_version": int(r["filing_version"]), "statement_type": "DRE", "account_code": r["account_code"],
-                      "consolidated": True, "start_date": r["start_date"], "end_date": r["end_date"], "currency": "REAL", "scale": "MIL", "equity_column": None,
+                      "consolidated": True, "start_date": r["start_date"], "end_date": r["end_date"], "currency": "REAL", "scale": r["scale"], "equity_column": None,
                       "exercise_order": r["exercise_order"], "canonical_id": r["canonical_id"]},
-            "action": "correct", "corrected_value": str(certo(r)), "reason": MOTIVOS[r["criterio"]], "category": "documentary_statement_review", "review_status": "approved",
+            **acao, "reason": MOTIVOS[r["criterio"]], "category": "documentary_statement_review", "review_status": "approved",
             "expected_normalized_value": r["publicado"], "source_url": RAD.format(r["document_id"]), "source_sha256": r["source_sha256"],
             "source_location": f"DRE, {r['start_date']} a {r['end_date']}: {texto(r)}. Regra {AQUI.name}",
             "evidence_available_date": r["evidence_date"], "review_date": "2026-12-28"}
