@@ -23,7 +23,8 @@ São 7 células, em 6 exercícios. Nas 7 a D&A implícita é igual à de uma das
 
 ## Limites
 
-- A conta é feita com as células do painel, não com uma rodada. O painel não traz a data das linhas reapresentadas, e o descarte do divulgado mais velho que a reapresentação só se vê na rodada.
+- A conta é feita com as células do painel, não com uma rodada. O painel não traz a data das linhas reapresentadas, e o descarte do divulgado mais velho que a reapresentação só se vê na rodada. Pela revisão independente, ele não deve tirar nenhuma: as DFP lidas estão na versão 1, e o descarte só olha versão posterior.
+- Só foram medidas as células com o EBITDA vazio. Onde ele já existe, a chave não o muda, mas ainda pode preencher a coluna `ebitda_disclosed_ttm`.
 - Os PDFs não estão na nuvem: o sha256 de cada um é conferido no preparo da rodada.
 
 ```
