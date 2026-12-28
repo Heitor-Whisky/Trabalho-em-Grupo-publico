@@ -1,6 +1,6 @@
 """Baixa do RAD, um por vez e devagar, os PDFs de uma lista da coleta 6b. Não abre nem executa nada.
 
-Uso: python -I baixar.py <lista.csv> <pasta de saída> <registro.csv>
+Uso: python -I baixar.py <lista.csv> <pasta de saída> <registro.csv> [pausa em segundos entre os pedidos; sem ela, 4]
 Para na primeira recusa (HTTP 403 ou 429, página de bloqueio, resposta que não é PDF, ZIP nem Word antigo (.doc) com marca de bloqueio) e não tenta de novo:
 nesse caso o resto da lista vai ao PC. A página que veio no lugar do documento fica em paginas/, ao lado do registro.
 A página de download do próprio RAD, em branco (título "ENET Download de Documento", sem texto visível e sem marca de bloqueio fora do script comum do
@@ -27,7 +27,7 @@ def marcas(b):
     return None if em_branco else achadas
 
 
-PAUSA, TETO_TOTAL, TETO_ARQ = 4, 6_000_000_000, 80_000_000
+PAUSA, TETO_TOTAL, TETO_ARQ = max(4, int(sys.argv[4]) if len(sys.argv) > 4 else 4), 6_000_000_000, 80_000_000
 COLS = ['protocolo', 'arquivo', 'bytes', 'sha256', 'assinatura', 'baixado_em', 'status', 'link']
 velhos = list(csv.DictReader(open(REG, encoding='utf-8'))) if REG.exists() else []
 feitos = {r['link'] for r in velhos if r['status'] in ('ok', 'truncado')}
@@ -53,11 +53,11 @@ with open(REG, 'a', encoding='utf-8', newline='') as h:
             if e.code in (401, 403, 407, 429, 503): sys.exit(f'PAREI: recusa HTTP {e.code}')
             falhas += 1
             if falhas >= 3: sys.exit('PAREI: três falhas seguidas')
-            time.sleep(30); continue
+            time.sleep(max(30, 2 * PAUSA)); continue
         except OSError as e:
             grava(l, 'erro: ' + str(e)[:80]); falhas += 1
             if falhas >= 3: sys.exit('PAREI: três falhas seguidas')
-            time.sleep(30); continue
+            time.sleep(max(30, 2 * PAUSA)); continue
         ass = 'pdf' if b[:5] == b'%PDF-' else 'zip' if b[:2] == b'PK' else 'doc' if b[:8] == bytes.fromhex('d0cf11e0a1b11ae1') else 'html' if b.lstrip()[:1] == b'<' else 'outra'
         if ass in ('html', 'outra'):
             (REG.parent / 'paginas').mkdir(exist_ok=True); (REG.parent / 'paginas' / (l['protocolo'] + '_' + hashlib.sha256(b).hexdigest()[:12] + '.txt')).write_bytes(b)  # guarda a página, para ler a causa
@@ -66,7 +66,7 @@ with open(REG, 'a', encoding='utf-8', newline='') as h:
             if marca: sys.exit('PAREI: página com marca de bloqueio: ' + ', '.join(marca))
             falhas += 1
             if falhas >= 3: sys.exit('PAREI: três respostas sem documento seguidas')
-            time.sleep(30 if marca is None else 15); continue
+            time.sleep(max(30 if marca is None else 15, 2 * PAUSA)); continue
         falhas = 0
         st = 'acima_do_teto' if len(b) > TETO_ARQ else 'truncado' if ass == 'pdf' and b'%%EOF' not in b[-2048:] else 'ok'
         nome = ''
