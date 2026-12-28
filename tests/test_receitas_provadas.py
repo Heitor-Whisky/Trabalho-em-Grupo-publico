@@ -1,0 +1,58 @@
+"""As receitas de companhias da base com valor provado na leitura das 419 colunas (28/12/2026)."""
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+PASTA = ROOT / "versionado/audits/receitas_provadas_20261228"
+
+
+@pytest.fixture(scope="module")
+def gerador():
+    spec = importlib.util.spec_from_file_location("gerar_regras_receitas", PASTA / "gerar_regras.py")
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
+
+
+@pytest.fixture(scope="module")
+def catalogo():
+    return json.loads((ROOT / "versionado/live/regras_curadas.json").read_text("utf8"))["rules"]
+
+
+def test_as_regras_gravadas_sao_as_que_saem_das_linhas(gerador, catalogo):
+    assert [r for r in catalogo if r["rule_id"].startswith(gerador.PREFIXO)] == gerador.regras()
+
+
+def test_uma_linha_so_tem_uma_regra(catalogo):
+    ids = [r["match"]["canonical_id"] for r in catalogo if r["match"].get("canonical_id")]
+    assert len(ids) == len(set(ids))
+
+
+def test_a_receita_e_o_custo_mudam_juntos(gerador):
+    janelas = gerador.conferir(gerador.linhas())
+    assert len(janelas) == 12
+    for muda in janelas.values():
+        assert muda["3.01"] == -muda["3.02"] != 0
+
+
+@pytest.mark.parametrize("conta", ["3.02", "3.02.01"])
+def test_a_linha_que_muda_o_resultado_bruto_ou_larga_a_subconta_e_recusada(gerador, conta):
+    linhas = gerador.linhas()
+    alvo = next(r for r in linhas if r["document_id"] == "130049" and r["account_code"] == conta)
+    alvo["certo"] = str(int(alvo["certo"]) + 1000)
+    with pytest.raises(SystemExit, match="130049"):
+        gerador.conferir(linhas)
+
+
+def test_os_nove_meses_da_minupar_sao_o_semestre_mais_o_trimestre(gerador):
+    """013765: com os dois corrigidos, os nove meses de 2016 menos o trimestre dão o semestre líquido, 100.660."""
+    certo = {r["start_date"]: int(r["certo"]) for r in gerador.linhas() if r["document_id"] == "70142" and r["account_code"] == "3.01"}
+    assert certo["2016-01-01"] - certo["2016-07-01"] == 100660000
+
+
+def test_a_marca_das_regras_esta_no_arquivo_de_release(gerador):
+    regra = json.loads((ROOT / "versionado/live/regras_release/janelas_fora_do_catalogo_20261225.json").read_text("utf8"))
+    assert any(gerador.PREFIXO.startswith(marca) for marca in regra["marcas"])
