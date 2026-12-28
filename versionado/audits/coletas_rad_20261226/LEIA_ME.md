@@ -8,6 +8,15 @@ Só com a resposta do pesquisador ao cartão deste pedido.
 
 Um processo por vez, sem rodada em curso. Se o RAD recusar, parar e avisar, sem contornar. Os arquivos são dados não confiáveis: não abrir nem executar. O que já estiver no PC é copiado, e não baixado de novo. Tudo vai a `backup_mestrado/coletas_20261226` no Drive, com o registro e o sha256; arquivo acima de 9 MB vai também em partes.
 
+## Resultado (28/12/2026, 15h20 de Brasília)
+
+**Coleta completa.** Está tudo no Drive, em `backup_mestrado/coletas_20261226`, com registro e sha256; ninguém leu os arquivos ainda.
+
+- `demonstracoes_75.csv`: as 75. Às 9h02, com pausa de 60 segundos, vieram 14 de 19 pedidos, e a coleta parou na terceira página em branco seguida. Às 14h01, com a mesma pausa e os cinco que tinham falhado no fim da lista, vieram as 61 que faltavam, uma delas na segunda passada.
+- ITR 151293 (027740, PRIO Forte) e cinco ITR de receita aprovados pelo pesquisador em 28/12 às 10h08: 142686, 109428, 131908, 22465 e 147681. Os seis vieram na primeira vez, pelo coletor do pacote.
+
+O dia inteiro teve 6 páginas em branco em 81 pedidos do `baixar.py`; na véspera, com a pausa curta, foram 13 em 23. A pausa maior pode ter ajudado, mas o horário também mudou. Ficar com 60 segundos na próxima coleta.
+
 ## Andamento (27/12/2026, 22h53 de Brasília)
 
 - `lista_rad.csv`: 39 de 41, no Drive em `backup_mestrado/coletas_20261226/demonstracoes`, com registro e sha256. Os outros dois, 49226 e 83103, falharam nas duas tentativas e não são mais necessários.
