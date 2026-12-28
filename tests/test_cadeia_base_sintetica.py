@@ -24,17 +24,21 @@ STEPS = [("preflight", []), ("celulas-painel", []), ("configurar-formacao", []),
          ("recontar-cenarios", ["--lado", "b"]), ("recalcular-marcas", []), ("trava", []), ("copiar", [])]
 
 
-@pytest.fixture
-def world(tmp_path, monkeypatch):
+def prepare(tmp_path, monkeypatch, **options):
     """O mundo montado em tmp_path, com a raiz como pasta de trabalho, as variáveis de ambiente do CLAUDE.md e o checkout do código tido por limpo (no CI
     ele é; numa máquina com mudança local o preflight reprovaria, como deve)."""
     for k, v in {"MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1"}.items():
         monkeypatch.setenv(k, v)
     monkeypatch.setattr(comum, "local_changes", lambda c: [])
     monkeypatch.setattr(preflight, "local_changes", lambda c: [])
-    mundo.montar(tmp_path)
+    mundo.montar(tmp_path, **options)
     monkeypatch.chdir(tmp_path)
     return tmp_path
+
+
+@pytest.fixture
+def world(tmp_path, monkeypatch):
+    return prepare(tmp_path, monkeypatch)
 
 
 def run(steps, until: str = None) -> int:
@@ -87,6 +91,26 @@ def test_the_whole_chain_runs_on_a_small_world_and_copies_the_base(world):
     for step in (STEPS[2], STEPS[10], STEPS[13]):
         with pytest.raises(SystemExit, match="já foi copiada ou publicada"):
             run([step])
+
+
+def test_a_first_version_the_old_round_lacked_proves_the_rows_it_brings(tmp_path, monkeypatch):
+    """A rodada nova acha a versão 1 de três demonstrações: as linhas que entram na amostra são provadas pelo documento, citado, e sem ele a trava reprova."""
+    from marketdata.cadeia_base import trava
+
+    prepare(tmp_path, monkeypatch, versao1=True)
+    assert run(STEPS, until="trava") == 0
+    c = load(CONFIG)
+    lock = json.loads((c.O / "trava_aceitar_com_motivos_proprios.json").read_text("utf8"))
+    rows = pl.read_csv(c.O / "trava_aceitar_com_motivos_proprios/causas/linhas_amostra_provas.csv", infer_schema_length=0)
+    company, refs = mundo.LATE
+    assert lock["tudo_ok"] and rows.height and set(rows["company_id"]) == {company} and set(rows["provada"]) == {"true"}
+    assert lock["amostra_principal"]["b"]["linhas"] > lock["amostra_principal"]["a"]["linhas"]
+    docs = {r for text in rows["regras"] for r in text.split(",")}
+    assert docs and all(d.startswith(f"documento_novo:{company}|") and d.split("|")[2] in refs and d.split("|")[3] == "1" for d in docs)
+    assert lock["controle_negativo"]["documento_de_outra_companhia"] == {"linhas": rows.height, "ainda_provadas": [], "ok": True}
+    monkeypatch.setattr(trava, "document_proofs", lambda *a: None)
+    with pytest.raises(SystemExit, match="difere da"):
+        run([("trava", [])])
 
 
 def test_the_counts_per_date_are_a_recount_of_the_formation_panel(world):

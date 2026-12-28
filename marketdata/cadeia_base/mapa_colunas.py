@@ -28,8 +28,8 @@ MARKET_SOURCES = {"return_raw": ["return_yahoo_adj_3m"], "return_future_pct": ["
 # Como a trava da rodada3: colunas que o column_map liga só a si mesmas, mas que a preparação calcula de células do painel (trava da rodada5, EXTRA_SOURCES).
 EXTRA_SOURCES = {"receita_negativa": ["revenue_ttm"], "revenue_ttm_small_warning": ["revenue_ttm"], "patrimonio_negativo": ["equity_total", "equity_controlling"],
                  "salto_ativo": ["assets", "assets_prior_year_at_current_cutoff"], "entrega_atrasada": ["knowledge_date"],
-                 "primeira_versao_ausente": ["first_version_missing_alert", "filing_version"], "statement_age_days": ["reference_date"],
-                 "same_statement_as_previous_date": ["reference_date"], "revenue_current_zero": ["revenue_ytd_same_doc"]}
+                 "primeira_versao_ausente": ["first_version_missing_alert", "filing_version"], "statement_age_days": ["reference_date"], "accounting_year": ["reference_date"],
+                 "same_statement_as_previous_date": ["reference_date", "observation_document"], "revenue_current_zero": ["revenue_ytd_same_doc"]}
 GROWTH_SOURCES = ["revenue_ytd_same_doc", "revenue_ytd_same_doc_prior_year", "revenue_ytd_yoy_same_doc"]
 
 
