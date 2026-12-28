@@ -33,7 +33,7 @@ def test_uma_linha_so_tem_uma_regra(catalogo):
 
 def test_a_receita_e_o_custo_mudam_juntos(gerador):
     janelas = gerador.conferir(gerador.linhas())
-    assert len(janelas) == 30
+    assert len(janelas) == 39
     for muda in janelas.values():
         assert muda["3.01"] == -muda["3.02"] != 0
 
@@ -64,6 +64,14 @@ def test_a_minupar_fecha_na_receita_liquida_em_2017_e_2018(gerador):
             primeiro, semestre, nove = (certo[conta, f"{ano}-01-01", f"{ano}-{fim}"] for fim in ("03-31", "06-30", "09-30"))
             assert semestre - primeiro == certo[conta, f"{ano}-04-01", f"{ano}-06-30"]
             assert nove - semestre == certo[conta, f"{ano}-07-01", f"{ano}-09-30"]
+
+
+def test_as_duas_contas_dos_doze_meses_da_prio_dao_o_mesmo(gerador):
+    """022187, 06/2012: o ano de 2011 (9.937) menos o semestre de 2011 mais o de 2012 é a soma dos quatro trimestres (640, 1.630, 3.150 e o 2T12)."""
+    certo = {(r["start_date"], r["end_date"]): int(r["certo"]) for r in gerador.linhas() if r["company_id"] == "BR_CVM_022187" and r["account_code"] == "3.01"}
+    assert 9937000 - certo["2011-01-01", "2011-06-30"] + certo["2012-01-01", "2012-06-30"] == 640000 + 1630000 + 3150000 + certo["2012-04-01", "2012-06-30"] == 5408000
+    for ano in (2010, 2011):
+        assert certo[f"{ano}-01-01", f"{ano}-03-31"] + certo[f"{ano}-04-01", f"{ano}-06-30"] == certo[f"{ano}-01-01", f"{ano}-06-30"]
 
 
 def test_a_marca_das_regras_esta_no_arquivo_de_release(gerador):

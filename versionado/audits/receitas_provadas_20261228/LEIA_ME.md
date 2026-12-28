@@ -1,6 +1,6 @@
 # Receitas provadas na leitura das 419 colunas (28/12/2026)
 
-A lista [receita_a_ler.csv](../janelas_fora_do_catalogo_20261225/receita_a_ler.csv) traz 419 colunas em que o resultado bruto do trimestre é a diferença dos acumulados e a receita não. Foram lidas entre 25 e 27/12/2026. Em 307 o publicado está certo, em 13 há outro valor provado e em 99 falta documento. Das 13, dez são de companhias da base, e são elas que entram aqui, com as janelas vizinhas que têm o mesmo erro: o semestre da PRIO e, na Minupar, os nove meses de 2016 e todas as janelas de 2017 e 2018. São **65 regras em 14 documentos** (`linhas.csv`). Valem para a versão seguinte: a Base 4.0 não muda.
+A lista [receita_a_ler.csv](../janelas_fora_do_catalogo_20261225/receita_a_ler.csv) traz 419 colunas em que o resultado bruto do trimestre é a diferença dos acumulados e a receita não. Foram lidas entre 25 e 27/12/2026. Em 307 o publicado está certo, em 13 há outro valor provado e em 99 falta documento. Das 13, dez são de companhias da base, e são elas que entram aqui, com as janelas vizinhas que têm o mesmo erro: o semestre de 2012 e o começo de 2010 e 2011 da PRIO e, na Minupar, os nove meses de 2016 e todas as janelas de 2017 e 2018. São **83 regras em 17 documentos** (`linhas.csv`). Valem para a versão seguinte: a Base 4.0 não muda.
 
 ## O mecanismo
 
@@ -19,6 +19,12 @@ Na Minupar o caso é outro: os ITR de 2017 e 2018 trazem na demonstração do re
 | Companhia | Janela | Documento | Receita publicada | Receita certa | Prova |
 |---|---|---|---:|---:|---|
 | 014460 Cyrela, individual | 2T12 | 30741 | 2.365 | 664 | ITR 06/2012 (20426), com o mesmo semestre |
+| 022187 PRIO | 1T10 | 7970 | 1.840 | 1.541 | nota por segmento e valor adicionado |
+| 022187 PRIO | 1S10 | 10741 | 7.737 | 6.605 | nota 21 e valor adicionado |
+| 022187 PRIO | 2T10 | 10741 | 5.897 | 5.064 | semestre menos o 1T10 |
+| 022187 PRIO | 1T11 | 7970, 17335 | 353 | 299 | nota por segmento e valor adicionado |
+| 022187 PRIO | 1S11 | 10741, 20260 | 8.193 | 7.667 | nota 21 e valor adicionado |
+| 022187 PRIO | 2T11 | 10741, 20260 | 7.840 | 7.368 | semestre menos o 1T11 |
 | 022187 PRIO | 1S12 | 20260 | 3.714 | 3.138 | valor adicionado do próprio documento |
 | 022187 PRIO | 2T12 | 20260 | 41 | −12 | o semestre certo menos o 1T12 (17335), 3.150 |
 | 011932 Iochpe | 2T13 | 40161 | 1.574.981 | 1.512.311 | quadro de desempenho e nota 34 |
@@ -41,9 +47,9 @@ Na Minupar o caso é outro: os ITR de 2017 e 2018 trazem na demonstração do re
 | 022020 JSL, individual | 3T16 | 69699 | 739.479 | 708.842 | nota 2.6 |
 | 025003 Simpar | 2T22 | 130049 | 5.463.418 | 5.387.147 | nota 2.4 e 1T22 reapresentado (125716) |
 
-A PRIO e a Minupar de 2017 e 2018 são o período do próprio documento, e mudam a visão da época. A Minupar muda também a reapresentada; na PRIO, a reapresentada já traz −12, pelo ITR 06/2013. As outras são colunas de comparação e mudam só a visão reapresentada: o número do documento original continua certo na forma dele.
+A PRIO e a Minupar de 2017 e 2018 têm janelas do próprio período do documento, e mudam as duas visões. No 2T12 da PRIO muda só a visão da época, porque a reapresentada já traz −12, pelo ITR 06/2013. As outras são colunas de comparação e mudam só a visão reapresentada: o número do documento original continua certo na forma dele.
 
-- **PRIO.** Os doze meses do ITR 06/2012 passam a somar trimestres na mesma forma. A receita de −12 no trimestre é um estorno, e o ITR 06/2013 (30557) a repete.
+- **PRIO.** Os doze meses do ITR 06/2012 passam a somar trimestres na mesma forma. A receita de −12 no trimestre é um estorno, e o ITR 06/2013 (30557) a repete. O ensaio do motor mostrou que o mesmo erro vinha de 2010 e 2011: a demonstração do resultado do primeiro trimestre e do semestre traz a receita e o custo maiores que os da nota e do valor adicionado, e os nove meses e o ano já saem certos. Com 2012 corrigido e 2011 não, as duas contas dos doze meses de 06/2012 davam 4.882 e 5.408, e o motor esvaziava a comparação de 06/2013. Com 2011 corrigido, as duas dão 5.408: 9.937 − 7.667 + 3.138, e 640 + 1.630 + 3.150 − 12. Os doze meses de 03/2011 vão de 14.106 a 14.351, e os de 06/2011, de 16.049 a 16.655.
 - **Minupar.** Corrigir só 2016 pioraria os doze meses. Em 09/2017 eles são o ano de 2016, menos os nove meses de 2016, mais os nove meses de 2017: 196.298 − 149.489 + 142.436 = **189.245**. A Base 4.0 traz 185.625 na reapresentada, porque os dois acumulados estão brutos e quase se compensam, e 196.276 na visão da data. As duas estão erradas. O quarto trimestre de 2017 passa de 40.956 para 47.987. Nos documentos em que a nota de custos traz o total do período, ele é exatamente o custo certo (37.202 no 1T17, 112.655 nos nove meses de 2017), e o ITR 09/2019 (89667) já reapresenta 2018 com estes valores. A revisão independente do PR achou esta parte.
 - **SLC.** As subcontas que recebem o ajuste são a variação do valor justo (3.01.02) e o custo dos produtos (3.02.01). Na individual, as quatro contas certas são exatamente o semestre menos o 1T23 reapresentado.
 - **JSL.** O acumulado menos o semestre reapresentado dá R$ 1 mil a mais que a nota, por arredondamento. Vale a nota.
@@ -62,7 +68,7 @@ Este erro não aparece na lista das 419. [receita_bruta_a_ler.csv](receita_bruta
 
 ## A prova
 
-[`provar.py`](provar.py) lê os 14 documentos nos arquivos anuais da CVM e passa todas as linhas deles (28.998, de todos os quadros) pelos controles do motor, com e sem o lote. Mudam as 65 linhas corrigidas, todas para o valor certo, e nenhuma outra. As contagens de `config/fase_f/rodada6.json` ficam as da rodada publicada em 26/12/2026.
+[`provar.py`](provar.py) lê os 17 documentos nos arquivos anuais da CVM e passa todas as linhas deles (28.998, de todos os quadros) pelos controles do motor, com e sem o lote. Mudam as 65 linhas corrigidas, todas para o valor certo, e nenhuma outra. As contagens de `config/fase_f/rodada6.json` ficam as da rodada publicada em 26/12/2026.
 
 Falta, antes de mesclar: o ensaio do motor nas sete companhias, que mede o efeito nos doze meses. Ele pede as tabelas liberadas da v17:
 
