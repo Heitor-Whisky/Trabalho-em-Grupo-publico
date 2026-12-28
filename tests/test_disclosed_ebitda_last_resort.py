@@ -13,10 +13,13 @@ import pytest
 from marketdata.analytics.advanced_indicators import unavailable
 from marketdata.analytics.comparability_policy import selected_evidence
 from marketdata.analytics.disclosed_values import DisclosedValues
-from marketdata.analytics.knowledge_quarters import Cell
+from marketdata.analytics.knowledge_quarters import Cell, KnowledgeQuarters
 from marketdata.analytics.research_indicators import ResearchIndicators
+from marketdata.analytics.scope_policy import ScopePolicy
 from marketdata.analytics.semantic_accounts import SemanticKnowledgeQuarters
 from tests.test_disclosed_ebitda_judge import calculator, record, values
+from tests.test_knowledge_quarters import row
+from tests.test_scope_policy import SETTINGS, inventory
 
 POLICY = {'enabled': True, 'version': 'teste', 'accepted_proofs': ['declarado', 'conciliacao', 'rotulo_sem_qualificador']}
 
@@ -316,3 +319,19 @@ def test_a_reintegracao_com_os_quatro_trimestres_mantem_a_origem_e_o_divulgado(e
     assert (cell['value'], lineage['ebitda_last_resort']['source']) == esperado
     if source == 'divulgado':  # a célula passou mesmo pela comparação com os quatro trimestres
         assert lineage['accepted_quarters_candidate']['decision'] == 'existing_valid_route_preserved'
+
+
+def test_individual_value_enters_only_where_the_company_has_no_consolidated(tmp_path):
+    # decisão de 28/12/2026 ("Aceitar só sem controladas"): vale o regime que a política de escopo dá à célula
+    alone = row('2023-03-31', '2023-01-01', 10, '2023-05-01', consolidated=False)
+    group = row('2023-03-31', '2023-01-01', 10, '2023-05-01')
+    individual, consolidated = record(tmp_path, consolidated=False), record(tmp_path)
+    for rows, accepted, refused in (([alone], individual, consolidated), ([alone, group], consolidated, individual)):
+        documents = inventory(rows)
+        regime = KnowledgeQuarters(rows, documents, documents[0], scope_policy=ScopePolicy(SETTINGS)).consolidated
+        for entry, value in ((accepted, 105), (refused, None)):
+            a = calculator(values(), [entry])
+            a.engine.consolidated = regime
+            out = {f'{n}_{s}': unavailable('absent') for n in ('ebitda', 'ebitda_disclosed', 'dda_income') for s in ('quarter', 'ttm')}
+            a._disclosed_ebitda_last_resort(out, '2023-03-31', POLICY)
+            assert out['ebitda_quarter'].value == value

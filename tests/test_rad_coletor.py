@@ -16,7 +16,7 @@ FRASE = b"Arquivo nao disponivel."
 def pacote(texto="conteudo"):
     memoria = io.BytesIO()
     with zipfile.ZipFile(memoria, "w") as z:
-        z.writestr("FormularioDemonstracaoFinanceiraITR.xml", texto * 50)
+        z.writestr(zipfile.ZipInfo("FormularioDemonstracaoFinanceiraITR.xml"), texto * 50)  # data fixa: a do relógio muda os bytes
     return memoria.getvalue()
 
 
