@@ -1,4 +1,4 @@
-"""Compara os controles do motor com e sem as regras deste lote, em todas as linhas dos sete documentos (última versão nos ITR dos dados abertos da CVM).
+"""Compara os controles do motor com e sem as regras deste lote, em todas as linhas dos documentos do lote (última versão nos ITR dos dados abertos da CVM).
 
 Uso: ``python versionado/audits/receitas_provadas_20261228/provar.py <pasta com itr_cia_aberta_AAAA.zip>``. Falha se mudar alguma linha além das corrigidas, ou se uma corrigida não valer."""
 import csv
@@ -29,7 +29,7 @@ def linhas_dos_documentos(pasta, lidas):
     return pl.concat(partes, how="vertical_relaxed")
 
 
-ANOS = {("20260", 2012), ("30741", 2013), ("40161", 2014), ("69699", 2017), ("70142", 2017), ("130049", 2023), ("141113", 2024)}  # documento e ano do arquivo da CVM
+ANOS = {("20260", 2012), ("30741", 2013), ("40161", 2014), ("69699", 2017), ("70142", 2017), ("65789", 2017), ("68291", 2017), ("74857", 2018), ("77171", 2018), ("79226", 2018), ("83639", 2019), ("86426", 2019), ("130049", 2023), ("141113", 2024)}  # documento e ano do arquivo da CVM
 
 
 def main(pasta):

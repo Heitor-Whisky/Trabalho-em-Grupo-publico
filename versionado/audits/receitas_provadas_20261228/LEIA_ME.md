@@ -1,10 +1,12 @@
 # Receitas provadas na leitura das 419 colunas (28/12/2026)
 
-A lista [receita_a_ler.csv](../janelas_fora_do_catalogo_20261225/receita_a_ler.csv) traz 419 colunas em que o resultado bruto do trimestre é a diferença dos acumulados e a receita não. Foram lidas entre 25 e 27/12/2026. Em 307 o publicado está certo, em 13 há outro valor provado e em 99 falta documento. Das 13, dez são de companhias da base, e são elas que entram aqui, com as duas janelas acumuladas que têm o mesmo erro no mesmo documento. São **29 regras em sete documentos** (`linhas.csv`). Valem para a versão seguinte: a Base 4.0 não muda.
+A lista [receita_a_ler.csv](../janelas_fora_do_catalogo_20261225/receita_a_ler.csv) traz 419 colunas em que o resultado bruto do trimestre é a diferença dos acumulados e a receita não. Foram lidas entre 25 e 27/12/2026. Em 307 o publicado está certo, em 13 há outro valor provado e em 99 falta documento. Das 13, dez são de companhias da base, e são elas que entram aqui, com as janelas vizinhas que têm o mesmo erro: o semestre da PRIO e, na Minupar, os nove meses de 2016 e todas as janelas de 2017 e 2018. São **65 regras em 14 documentos** (`linhas.csv`). Valem para a versão seguinte: a Base 4.0 não muda.
 
 ## O mecanismo
 
 A companhia passa um valor da receita para o custo, ou o contrário: venda de sucata, crédito de imposto, reembolso, ajuste a valor de mercado. A receita e o custo mudam pelo mesmo valor, e o resultado bruto fica igual. No ano seguinte ela reapresenta a coluna de comparação na forma nova. O erro aparece quando ajusta só o acumulado e deixa o trimestre com o número antigo, ou ajusta o trimestre com o sinal trocado.
+
+Na Minupar o caso é outro: os ITR de 2017 e 2018 trazem na demonstração do resultado a receita bruta, antes de impostos e devoluções, e o custo aumentado no mesmo valor. A nota e a DFP trazem a líquida. Trimestre e acumulado fecham entre si, e por isso só 2016 apareceu na lista.
 
 ## O critério, igual para todas as companhias
 
@@ -23,16 +25,26 @@ A companhia passa um valor da receita para o custo, ou o contrário: venda de su
 | 011932 Iochpe, individual | 2T13 | 40161 | 524.536 | 504.257 | nota 34 e 1T13 reapresentado (37874) |
 | 013765 Minupar | 9M16 | 70142 | 160.140 | 149.489 | nota 22: 160.140 é a receita bruta |
 | 013765 Minupar | 3T16 | 70142 | 51.018 | 48.829 | nota 22 e semestre líquido, 100.660 |
+| 013765 Minupar | 1T17 | 65789, 74857 | 47.779 | 45.545 | nota de receita de cada documento |
+| 013765 Minupar | 1S17 | 68291, 77171 | 96.242 | 91.495 | nota de receita de cada documento |
+| 013765 Minupar | 2T17 | 68291, 77171 | 48.463 | 45.950 | semestre menos o 1T17 |
+| 013765 Minupar | 9M17 | 70142, 79226 | 149.467 | 142.436 | nota de receita de cada documento |
+| 013765 Minupar | 3T17 | 70142, 79226 | 53.225 | 50.941 | nove meses menos o semestre |
+| 013765 Minupar | 1T18 | 74857, 83639 | 49.257 | 46.635 | nota de receita de cada documento |
+| 013765 Minupar | 1S18 | 77171, 86426 | 101.347 | 95.733 | nota de receita de cada documento |
+| 013765 Minupar | 2T18 | 77171, 86426 | 52.090 | 49.098 | semestre menos o 1T18 |
+| 013765 Minupar | 9M18 | 79226 | 157.519 | 148.963 | nota de receita do documento |
+| 013765 Minupar | 3T18 | 79226 | 56.172 | 53.230 | nove meses menos o semestre |
 | 020745 SLC | 2T23 | 141113 | 2.113.902 | 2.146.482 | tabela 10 |
 | 020745 SLC, individual | 2T23 | 141113 | 1.579.014 | 1.602.970 | ajuste do semestre e do 1T23 (136701) |
 | 022020 JSL | 3T16 | 69699 | 1.734.485 | 1.677.658 | nota 2.6 |
 | 022020 JSL, individual | 3T16 | 69699 | 739.479 | 708.842 | nota 2.6 |
 | 025003 Simpar | 2T22 | 130049 | 5.463.418 | 5.387.147 | nota 2.4 e 1T22 reapresentado (125716) |
 
-Só a PRIO é o período do próprio documento, e muda as duas visões. As outras são colunas de comparação e mudam só a visão reapresentada: o número do documento original continua certo na forma dele.
+A PRIO e a Minupar de 2017 e 2018 são o período do próprio documento, e mudam a visão da época. A Minupar muda também a reapresentada; na PRIO, a reapresentada já traz −12, pelo ITR 06/2013. As outras são colunas de comparação e mudam só a visão reapresentada: o número do documento original continua certo na forma dele.
 
 - **PRIO.** Os doze meses do ITR 06/2012 passam a somar trimestres na mesma forma. A receita de −12 no trimestre é um estorno, e o ITR 06/2013 (30557) a repete.
-- **Minupar.** Corrigir só o trimestre deixaria os nove meses antes das deduções e o ano depois delas. Na Base 4.0 a receita reapresentada de doze meses de 09/2017 sai 185.625, e na visão da data, 196.276: a diferença são os 10.651 de deduções.
+- **Minupar.** Corrigir só 2016 pioraria os doze meses. Em 09/2017 eles são o ano de 2016, menos os nove meses de 2016, mais os nove meses de 2017: 196.298 − 149.489 + 142.436 = **189.245**. A Base 4.0 traz 185.625 na reapresentada, porque os dois acumulados estão brutos e quase se compensam, e 196.276 na visão da data. As duas estão erradas. O quarto trimestre de 2017 passa de 40.956 para 47.987. Nos documentos em que a nota de custos traz o total do período, ele é exatamente o custo certo (37.202 no 1T17, 112.655 nos nove meses de 2017), e o ITR 09/2019 (89667) já reapresenta 2018 com estes valores. A revisão independente do PR achou esta parte.
 - **SLC.** As subcontas que recebem o ajuste são a variação do valor justo (3.01.02) e o custo dos produtos (3.02.01). Na individual, as quatro contas certas são exatamente o semestre menos o 1T23 reapresentado.
 - **JSL.** O acumulado menos o semestre reapresentado dá R$ 1 mil a mais que a nota, por arredondamento. Vale a nota.
 - **Iochpe.** O quadro de desempenho traz custo de 1.259.692. Fica 1.259.693, que mantém o resultado bruto publicado.
@@ -44,9 +56,13 @@ Só a PRIO é o período do próprio documento, e muda as duas visões. As outra
 - **Vinte colunas da base sem prova:** Cacique, Lix, Telebras 3T13, Tronox, Neoenergia, BR Malls e PRIO Forte. O publicado fica. Na PRIO Forte (027740), 3T25, falta ler o ITR 06/2025 (151293).
 - **Três valores provados de companhias fora da base:** 018716 2T11 (11251), 015407 3T21 (109939) e 021377 2T17 (77106).
 
+## A ler: outras receitas brutas
+
+Este erro não aparece na lista das 419. [receita_bruta_a_ler.csv](receita_bruta_a_ler.csv) traz os ITR das companhias da base em que a receita é igual às vendas do valor adicionado (de 99% a 103%) e, na DFP do mesmo ano, fica abaixo delas (até 97,5%). É uma lista de suspeitas, não de erros: muitas companhias só mudaram a forma do valor adicionado, e a receita está certa. A nota de receita de cada documento decide.
+
 ## A prova
 
-[`provar.py`](provar.py) lê os sete documentos nos arquivos anuais da CVM e passa todas as linhas deles (15.852, de todos os quadros) pelos controles do motor, com e sem o lote. Mudam as 29 linhas corrigidas, todas para o valor certo, e nenhuma outra. As contagens de `config/fase_f/rodada6.json` ficam as da rodada publicada em 26/12/2026.
+[`provar.py`](provar.py) lê os 14 documentos nos arquivos anuais da CVM e passa todas as linhas deles (28.998, de todos os quadros) pelos controles do motor, com e sem o lote. Mudam as 65 linhas corrigidas, todas para o valor certo, e nenhuma outra. As contagens de `config/fase_f/rodada6.json` ficam as da rodada publicada em 26/12/2026.
 
 Falta, antes de mesclar: o ensaio do motor nas sete companhias, que mede o efeito nos doze meses. Ele pede as tabelas liberadas da v17:
 
