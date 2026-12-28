@@ -124,6 +124,11 @@ def recount_manifest(panel: pl.DataFrame) -> dict:
             **({"alternative_differs_rows": int(panel["alt_differs"].sum()),
                 "alternative_share_class": tally(panel.filter(pl.col("alt_instrument_id").is_not_null()), "alt_share_class")}
                if has(["alt_differs", "alt_instrument_id", "alt_share_class"]) else {}),
+            **({"return_corrections_applied": int(panel["return_correction_3m"].is_not_null().sum())} if has(["return_correction_3m"]) else {}),
+            **({"return_corrections_by_type": tally(panel.filter(pl.col("return_correction_type_3m").is_not_null()), "return_correction_type_3m")}
+               if has(["return_correction_type_3m"]) else {}),
+            **({"beyond_panel_reference_horizon_dates": [str(d) for d in panel.filter(pl.col("beyond_panel_reference_horizon"))["formation_date"].unique().to_list()]}
+               if has(["beyond_panel_reference_horizon"]) else {}),
             **({"market_signals.factor_status_3m": tally(panel.filter(pl.col("provider_symbol").is_not_null()), "factor_status_3m")} if has(["factor_status_3m", "provider_symbol"]) else {})}
 
 

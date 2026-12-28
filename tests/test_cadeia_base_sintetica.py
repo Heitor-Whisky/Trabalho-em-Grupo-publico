@@ -151,6 +151,20 @@ def test_the_comparison_accepts_new_rows_in_the_summaries_only_when_the_panel_ha
         assert out["manifesto"]["resumos_recontados"] == ["return_status", "rows"] and not out["manifesto"]["fora_do_esperado"]
 
 
+def test_every_summary_the_v17_formation_took_from_its_panel_is_recounted():
+    from marketdata.cadeia_base import formacao
+
+    folder = Path(__file__).resolve().parents[1] / "versionado/audits/formacao_v17_20261030/resultado"
+    recorded = formacao.flat({k: v for k, v in json.loads((folder / "manifest.json").read_text("utf8")).items() if k != "inputs"})
+    counts = formacao.recount_manifest(formacao.read(folder / "painel_formacao.parquet"))
+    assert {"return_corrections_applied", "return_corrections_by_type", "beyond_panel_reference_horizon_dates", "rows"} <= set(counts) <= set(recorded)
+    assert {k: formacao._unordered(v) for k, v in counts.items()} == {k: formacao._unordered(recorded[k]) for k in counts}
+    # uma data além do horizonte sai igual à que o motor grava, em qualquer ordem
+    panel = pl.DataFrame({"company_id": ["1", "2"], "formation_date": ["2020-06-30", "2020-03-31"], "reference_date": ["a", "b"], "return_status_3m": ["x", "x"],
+                          "instrument_carried_from": [None, None], "beyond_panel_reference_horizon": [True, True]})
+    assert formacao._unordered(formacao.recount_manifest(panel)["beyond_panel_reference_horizon_dates"]) == formacao._unordered(["2020-03-31", "2020-06-30"])
+
+
 def test_a_panel_cell_without_a_cause_in_the_release_stops_the_chain(world):
     """Uma célula do painel novo que mudou sem causa no release (mudancas_vs_<anterior>): a etapa das células reprova e nada mais anda."""
     c = load(CONFIG)
