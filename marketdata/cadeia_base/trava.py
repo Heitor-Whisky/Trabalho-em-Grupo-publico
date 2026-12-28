@@ -302,6 +302,9 @@ def reason_features(cfg: dict) -> dict:
 # motivo muda com ela. As marcas de mercado (preco_abaixo_1, volume_baixo), a maturação e as janelas de retorno ficam fora.
 STATEMENT_REASONS = {"stale_statement", "outside_reference_period", "salto_ativo", "entrega_atrasada", "patrimonio_negativo", "receita_negativa",
                      "primeira_versao_ausente", "revisao_conhecida_nao_usada", "ttm_rotas_divergentes", "ativo_anterior_individual"}
+# Com a mesma data de referência, e outra versão da demonstração, a idade e o período não mudam, e salto_ativo, revisao_conhecida_nao_usada e ttm_rotas_divergentes
+# têm o recálculo da marca (recalcular_marcas): pela demonstração, só o que ele não refaz.
+SAME_DATE_REASONS = {"entrega_atrasada", "primeira_versao_ausente", "patrimonio_negativo", "receita_negativa", "ativo_anterior_individual"}
 COMPANIONS = ("__gap", "__gap_cause", "__route_class")  # as companheiras de uma variável que a prova aceita como dela (revisão independente, item 5)
 FOREIGN = "@coluna_alheia"  # controle negativo: a célula com causa vai para uma coluna que não é origem de nenhuma regressora
 
@@ -388,7 +391,8 @@ def prove(cfg: dict, map_: dict, a: pl.DataFrame, b: pl.DataFrame, by_key: dict,
         ra, rb = set(r["exclusion_reasons"] or []), set(r["exclusion_reasons@b"] or [])
         inc_a, inc_b = bool(r["incluida"]), bool(r["incluida@b"])
         one_sided = not (r["@existe"] and r["@existe@b"])
-        statement = docs.demonstracao(r["company_id"], r["reference_date"], r["reference_date@b"]) if docs else []
+        in_force = docs.demonstracao(r["company_id"], r["reference_date"], r["reference_date@b"]) if docs else []
+        statement = in_force if r["reference_date"] != r["reference_date@b"] else []  # com a mesma data, a célula tem de citar o documento (docs.nome)
         el_a, el_b = bool(r["formation_eligible"]), bool(r["formation_eligible@b"])
         if inc_a != inc_b:
             direction, deciding = ("retirada" if inc_a else "nova"), (rb if inc_a else ra)
@@ -411,7 +415,7 @@ def prove(cfg: dict, map_: dict, a: pl.DataFrame, b: pl.DataFrame, by_key: dict,
             deciding = {extra_reason} if extra_reason else set()
         allowed, extra_proofs, own_ok = set(ELIGIBILITY_REASONS), [], set()
         if own:  # variante dos motivos próprios do cenário (chave da trava): cada um só com a sua prova
-            own_ok = own_reasons_proven(own, r, deciding, extra_proofs, statement)
+            own_ok = own_reasons_proven(own, r, deciding, extra_proofs, in_force)
             allowed |= own_ok
         reasons_ok = (bool(deciding) or (one_sided and bool(statement))) and deciding <= allowed and (accept_eligibility_only or direction != "so_elegibilidade")
         changed = [] if one_sided else sorted(ra ^ rb)
@@ -510,8 +514,9 @@ def own_reasons_proven(own: dict, r: dict, deciding: set, proofs: list, statemen
       equivalência de escopo B3) vai junto como informação, sem provar nada (2ª revisão independente, item 5);
     - insufficient_prior_history: a contagem de formações elegíveis anteriores mudou e a mudança vem de elegibilidade provada só por motivos da lista, na
       companhia ou na antecessora, na mesma data ou antes (maturity_proof);
-    - motivo que é propriedade da demonstração (STATEMENT_REASONS), que só um dos lados tem, numa linha em que a demonstração em vigor passou a ser um documento novo
+    - motivo que é propriedade da demonstração (STATEMENT_REASONS; com a mesma data de referência, só SAME_DATE_REASONS), que só um dos lados tem, numa linha em que a demonstração em vigor passou a ser um documento novo
       (``statement``, de Provas.demonstracao): a troca de células de recalcular_marcas não se aplica, porque a linha inteira é de outra demonstração."""
+    of_statement = STATEMENT_REASONS if r["reference_date"] != r.get("reference_date@b") else SAME_DATE_REASONS
     moved = set(r["exclusion_reasons"] or []) ^ set(r["exclusion_reasons@b"] or [])
     co, fd, ref = r["company_id"], r["formation_date"], r["reference_date"] or r.get("reference_date@b")
     ok = set()
@@ -527,7 +532,7 @@ def own_reasons_proven(own: dict, r: dict, deciding: set, proofs: list, statemen
         elif code == "insufficient_prior_history" and (co, fd) in own["maturidade"]:
             ok.add(code)
             proofs.append(f"{code}:{own['maturidade'][(co, fd)]}")
-        if code not in ok and statement and own.get("demonstracao", True) and code in STATEMENT_REASONS and code in moved:
+        if code not in ok and statement and own.get("demonstracao", True) and code in of_statement and code in moved:
             ok.add(code)
             proofs.append(f"{code}:demonstracao:{'|'.join(statement)}")
     return ok
@@ -820,7 +825,7 @@ def complete_flip_proofs(cfg: dict, map_: dict, set_name: str, by_key: dict, nam
             hits = [h for h in by_key.get((r["company_id"], r["formation_date"]), [])
                     if h[0] in own or any(h[0].endswith(s) and h[0][: -len(s)] in own for s in COMPANIONS)]
             # 3ª revisão independente (item 1): só o nome de regra (índice 0); a causa do release não prova
-            statement = docs.demonstracao(r["company_id"], r["reference_date"], r["reference_date@b"]) if docs else []
+            statement = docs.demonstracao(r["company_id"], r["reference_date"], r["reference_date@b"]) if docs and r["reference_date"] != r["reference_date@b"] else []
             named = [h for h in hits if name_cell(r["company_id"], h[1], h[0], h[2], names)[0]
                      or (docs and h[3] == NEW_DOCS and (statement or docs.nome(r["company_id"], h[1], h[0], own, COMPANIONS, KNOWN_LATER)[0]))]
             used |= {h[0] for h in named}

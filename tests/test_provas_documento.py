@@ -104,7 +104,7 @@ def test_a_scenario_reason_that_is_a_property_of_the_statement_moves_with_it():
     from marketdata.cadeia_base.trava import own_reasons_proven
 
     own = {"flags": {"salto_ativo": ["salto_ativo"], "volume_baixo": ["volume_baixo"]}, "maturidade": {}, "marcas": {}, "escopo": {}}
-    row = {"company_id": CO, "formation_date": "2020-12-31", "reference_date": REF, "exclusion_reasons": ["stale_statement", "salto_ativo", "volume_baixo"],
+    row = {"company_id": CO, "formation_date": "2020-12-31", "reference_date": "2020-06-30", "reference_date@b": REF, "exclusion_reasons": ["stale_statement", "salto_ativo", "volume_baixo"],
            "exclusion_reasons@b": []}
     reasons, statement = set(row["exclusion_reasons"]), [f"documento_novo:{FIRST}"]
     proofs = []
@@ -112,6 +112,9 @@ def test_a_scenario_reason_that_is_a_property_of_the_statement_moves_with_it():
     assert sorted(proofs) == [f"{r}:demonstracao:documento_novo:{FIRST}" for r in ("salto_ativo", "stale_statement")]
     assert own_reasons_proven(own, row, reasons, [], []) == set() == own_reasons_proven(own | {"demonstracao": False}, row, reasons, [], statement)
     assert own_reasons_proven(own, row | {"exclusion_reasons@b": ["stale_statement"]}, {"stale_statement"}, [], statement) == set()  # os dois lados o têm
+    same = row | {"reference_date": REF, "exclusion_reasons": ["stale_statement", "salto_ativo", "entrega_atrasada"]}  # a mesma data, outra versão
+    own["flags"]["entrega_atrasada"] = ["entrega_atrasada"]
+    assert own_reasons_proven(own, same, set(same["exclusion_reasons"]), [], statement) == {"entrega_atrasada"}
 
 
 def test_a_known_revision_lit_only_by_a_new_document_is_proved_by_it(tmp_path, monkeypatch):
