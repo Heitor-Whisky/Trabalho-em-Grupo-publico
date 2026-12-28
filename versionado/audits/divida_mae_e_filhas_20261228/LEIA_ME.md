@@ -27,7 +27,7 @@ A busca passou por todas as companhias do painel, pelas DFP de 2010 a 2025 e pel
 | Auren (025640) | DFP 2022, 123748 | 2.02.01.01, 12/2022 | 10.017.897 | 3.986.020 |
 | Auren | o mesmo | 2.02.01.01, 12/2021 | 5.280.139 | 1.899.283 |
 
-- **CESP.** A mãe do consolidado esqueceu o arrendamento. A da individual o inclui.
+- **CESP.** A mãe do consolidado esqueceu o arrendamento. A da individual o inclui. No mesmo ITR, os totais 2, 2.01 e 2.02 do consolidado vêm em zero: o defeito é das somas do formulário, e não só do arrendamento.
 - **CPFL Transmissão.** A lista da errata não trazia este caso. O total do passivo circulante, 568.740, também só fecha com 16.126.
 - **Auren.** A linha de empréstimos repete a mãe, com 6.031.877 de debêntures ao lado. As duas contas abaixo dela somam 3.986.020, o valor que os ITR de 2023 e a DFP 2023 mostram na coluna de 12/2022.
 
@@ -59,6 +59,10 @@ Depois da tag `base-4.0`. A tag precisa do mesmo `regras_curadas.json` que gerou
 ## Limite
 
 Os arquivos anuais da CVM só trazem a última versão de cada documento. As versões substituídas não foram varridas.
+
+A busca só olhou as companhias do painel. A revisão independente a refez em todas e achou 17 colunas. Fora as oito daqui, as outras são de seis companhias que não estão no painel, entre elas a 025615, cuja demonstração individual da DFP 2021 também cumpre o critério.
+
+O critério também não vê a dívida posta na parcela errada quando as parcelas somam a mãe. É o caso das debêntures da Auren em 12/2021 e 06/2022, anotado nas [pendências](../../../docs/pesquisa/pendencias/contas_e_versoes.md).
 
 ## Refazer
 
