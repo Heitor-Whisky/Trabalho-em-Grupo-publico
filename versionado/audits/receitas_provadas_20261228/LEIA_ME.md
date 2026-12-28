@@ -68,9 +68,9 @@ Este erro não aparece na lista das 419. [receita_bruta_a_ler.csv](receita_bruta
 
 ## A prova
 
-[`provar.py`](provar.py) lê os 17 documentos nos arquivos anuais da CVM e passa todas as linhas deles (28.998, de todos os quadros) pelos controles do motor, com e sem o lote. Mudam as 65 linhas corrigidas, todas para o valor certo, e nenhuma outra. As contagens de `config/fase_f/rodada6.json` ficam as da rodada publicada em 26/12/2026.
+[`provar.py`](provar.py) lê os 17 documentos nos arquivos anuais da CVM e passa todas as linhas deles (34.962, de todos os quadros) pelos controles do motor, com e sem o lote. Mudam as 83 linhas corrigidas, todas para o valor certo, e nenhuma outra. As contagens de `config/fase_f/rodada6.json` ficam as da rodada publicada em 26/12/2026.
 
-Falta, antes de mesclar: o ensaio do motor nas sete companhias, que mede o efeito nos doze meses. Ele pede as tabelas liberadas da v17:
+O ensaio do motor nas sete companhias mede o efeito nos doze meses. Foi feito em 28/12/2026, antes das regras da PRIO de 2010 e 2011, e falta repetir nela. Ele pede as tabelas liberadas da v17:
 
 ```
 python scripts/provar_regras.py <saída> --companhias 014460 022187 011932 013765 020745 022020 025003 002577 --regras WINDOW_READ_REVENUE_20261228_
