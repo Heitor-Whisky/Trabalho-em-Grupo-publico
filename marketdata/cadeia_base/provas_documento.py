@@ -9,7 +9,7 @@ a frase única das regras também não prova (2ª e 3ª revisões independentes 
   dos quatro trimestres dela usa; mesma espécie e data de referência) entrou neste release (``versao1:<chave>``) ou teve a própria conta corrigida por regra deste
   release (``<regra>:<rule_id>``);
 - lacuna do começo da série: a lacuna passou de ``internal`` a ``leading`` (ou voltou) porque os valores anteriores da variável saíram (ou entraram), cada um com nome;
-- ``demonstracao``: a linha que só existe num lado, ou que trocou de demonstração, porque a demonstração em vigor na data é ela mesma um documento novo.
+- ``demonstracao``: a linha que só existe num lado, ou que trocou de demonstração (outra referência, ou outra versão da mesma), porque a demonstração em vigor na data é ela mesma um documento novo.
 
 O que não tem nome aqui continua sem prova.
 """
@@ -46,6 +46,11 @@ def quarters(ref: str) -> list:
     return out
 
 
+def withdrawn(receipt: dict) -> set:
+    """As versões de documento que o release tirou das entradas, com causa (versionado/live/versoes_fora.json)."""
+    return set((receipt.get("versoes_fora") or {}).get("versoes") or [])
+
+
 def account_rules(receipt: dict, folder: Path) -> list:
     """As regras de conta que entraram neste release: as de regras_curadas.json cujo rule_id começa por uma marca de uma regra do recibo. [(regra do release, regra)]"""
     marks = {}
@@ -71,7 +76,8 @@ class Provas:
         """``sides``: {"a"/"b": {"documentos", "linhagem", "painel"}} (caminhos); ``marks``: {(companhia, referência, variável): marcas} das fontes."""
         docs = {s: pl.read_parquet(p["documentos"], columns=["document_key"])["document_key"].to_list() for s, p in sides.items()}
         known = {s: set(v) for s, v in docs.items()}
-        self.novos, self.saidos = known["b"] - known["a"], known["a"] - known["b"]
+        # um documento que só falta não prova a própria falta: o retirado vale quando está na lista com causa do recibo (versoes_fora)
+        self.novos, self.saidos = known["b"] - known["a"], (known["a"] - known["b"]) & withdrawn(receipt)
         self.versao1 = {}
         for k in {*((receipt.get("versao1") or {}).get("versoes") or []), *self.novos}:
             company, kind, ref, version, _ = parts(k)
@@ -81,7 +87,7 @@ class Provas:
         for name, r in rules:
             m = r["match"]
             k = by_id.get((m["company_id"], str(m["document_id"])))
-            if k:
+            if k and m["end_date"] == parts(k)[2]:  # a janela que termina na data do documento; o comparativo do ano anterior é outra célula
                 self.regras.setdefault(parts(k)[:3], []).append((name, r["rule_id"], m["account_code"], m["consolidated"]))
         names = sorted(set(variables) | {v[: -len("_ttm")] + "_quarter" for v in variables if v.endswith("_ttm")})
         day = pl.col("reference_date").cast(pl.String).str.slice(0, 10)
@@ -183,10 +189,10 @@ class Provas:
 
     def demonstracao(self, company: str, ref_a, ref_b) -> list:
         """A demonstração em vigor mudou (ou só existe num lado) porque a do lado novo é um documento novo (ou a do antigo saiu do release)."""
-        if ref_a == ref_b:
-            return []
         a = self.demonstracoes.get(("a", company, ref_a)) if ref_a else None
         b = self.demonstracoes.get(("b", company, ref_b)) if ref_b else None
+        if a == b:
+            return []
         if b in self.novos:
             return [f"documento_novo:{b}"]
         return [f"documento_retirado:{a}"] if a in self.saidos else []

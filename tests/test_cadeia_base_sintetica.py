@@ -108,6 +108,8 @@ def test_a_first_version_the_old_round_lacked_proves_the_rows_it_brings(tmp_path
     docs = {r for text in rows["regras"] for r in text.split(",")}
     assert docs and all(d.startswith(f"documento_novo:{company}|") and d.split("|")[2] in refs and d.split("|")[3] == "1" for d in docs)
     assert lock["controle_negativo"]["documento_de_outra_companhia"] == {"linhas": rows.height, "ainda_provadas": [], "ok": True}
+    own = lock["controles_motivos_proprios"]  # os motivos próprios dos cenários, pela demonstração nova, com o controle do documento alheio
+    assert own["ok"] and sum(r["pela_demonstracao"] for r in own["por_cenario"]) > 0
     monkeypatch.setattr(trava, "document_proofs", lambda *a: None)
     with pytest.raises(SystemExit, match="difere da"):
         run([("trava", [])])

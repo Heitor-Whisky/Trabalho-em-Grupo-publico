@@ -298,6 +298,10 @@ def reason_features(cfg: dict) -> dict:
     return out
 
 
+# Motivos próprios de cenário que são propriedade da demonstração em vigor (a data, a versão, a entrega, as contas): quando ela passou a ser um documento novo, o
+# motivo muda com ela. As marcas de mercado (preco_abaixo_1, volume_baixo), a maturação e as janelas de retorno ficam fora.
+STATEMENT_REASONS = {"stale_statement", "outside_reference_period", "salto_ativo", "entrega_atrasada", "patrimonio_negativo", "receita_negativa",
+                     "primeira_versao_ausente", "revisao_conhecida_nao_usada", "ttm_rotas_divergentes", "ativo_anterior_individual"}
 COMPANIONS = ("__gap", "__gap_cause", "__route_class")  # as companheiras de uma variável que a prova aceita como dela (revisão independente, item 5)
 FOREIGN = "@coluna_alheia"  # controle negativo: a célula com causa vai para uma coluna que não é origem de nenhuma regressora
 
@@ -407,7 +411,7 @@ def prove(cfg: dict, map_: dict, a: pl.DataFrame, b: pl.DataFrame, by_key: dict,
             deciding = {extra_reason} if extra_reason else set()
         allowed, extra_proofs, own_ok = set(ELIGIBILITY_REASONS), [], set()
         if own:  # variante dos motivos próprios do cenário (chave da trava): cada um só com a sua prova
-            own_ok = own_reasons_proven(own, r, deciding, extra_proofs)
+            own_ok = own_reasons_proven(own, r, deciding, extra_proofs, statement)
             allowed |= own_ok
         reasons_ok = (bool(deciding) or (one_sided and bool(statement))) and deciding <= allowed and (accept_eligibility_only or direction != "so_elegibilidade")
         changed = [] if one_sided else sorted(ra ^ rb)
@@ -500,12 +504,15 @@ def own_context(cfg: dict, layers: dict, by_key: dict, names: tuple, maturity: d
     return {"flags": flags, **layers, "by_key": by_key, "names": names, "maturidade": maturity, "fontes": sources}
 
 
-def own_reasons_proven(own: dict, r: dict, deciding: set, proofs: list) -> set:
+def own_reasons_proven(own: dict, r: dict, deciding: set, proofs: list, statement: list = ()) -> set:
     """Os motivos próprios do cenário provados nesta linha:
     - marca de exclusão do cenário: só pelo recálculo da marca (recalcular_marcas.py) na própria linha e na própria marca; a mudança na camada de marcas (ou na
       equivalência de escopo B3) vai junto como informação, sem provar nada (2ª revisão independente, item 5);
     - insufficient_prior_history: a contagem de formações elegíveis anteriores mudou e a mudança vem de elegibilidade provada só por motivos da lista, na
-      companhia ou na antecessora, na mesma data ou antes (maturity_proof)."""
+      companhia ou na antecessora, na mesma data ou antes (maturity_proof);
+    - motivo que é propriedade da demonstração (STATEMENT_REASONS), que só um dos lados tem, numa linha em que a demonstração em vigor passou a ser um documento novo
+      (``statement``, de Provas.demonstracao): a troca de células de recalcular_marcas não se aplica, porque a linha inteira é de outra demonstração."""
+    moved = set(r["exclusion_reasons"] or []) ^ set(r["exclusion_reasons@b"] or [])
     co, fd, ref = r["company_id"], r["formation_date"], r["reference_date"] or r.get("reference_date@b")
     ok = set()
     for code in deciding - ELIGIBILITY_REASONS:
@@ -520,6 +527,9 @@ def own_reasons_proven(own: dict, r: dict, deciding: set, proofs: list) -> set:
         elif code == "insufficient_prior_history" and (co, fd) in own["maturidade"]:
             ok.add(code)
             proofs.append(f"{code}:{own['maturidade'][(co, fd)]}")
+        if code not in ok and statement and own.get("demonstracao", True) and code in STATEMENT_REASONS and code in moved:
+            ok.add(code)
+            proofs.append(f"{code}:demonstracao:{'|'.join(statement)}")
     return ok
 
 
@@ -847,7 +857,7 @@ def swapped_controls(scen_cfg: dict, map_: dict, frames: list, by_key: dict, nam
         if not applicable.height:
             out[kind] = (0, 0)
             continue
-        ctx = own_context(scen_cfg, {**layers, "recalculo": moved}, by_key, names, maturity)
+        ctx = own_context(scen_cfg, {**layers, "recalculo": moved}, by_key, names, maturity) | {"demonstracao": False}  # aqui só a prova por recálculo é posta à prova
         again = prove(scen_cfg, map_, *(f.join(applicable.select(KEY), on=KEY, how="semi") for f in frames), by_key, names, accept, own=ctx, docs=docs)
         out[kind] = (applicable.height, int(again["provada"].sum()))
     return out
@@ -960,7 +970,11 @@ def scenario_recount(cfg: dict, map_: dict, names: tuple, accept: bool, main_pro
                     bare["fontes"] = {}
                     neg = prove(scen_cfg, map_, frames[0], frames[1], by_key, names, accept, own=bare).join(used, on=KEY, how="semi")
                     swaps = swapped_controls(scen_cfg, map_, frames, by_key, names, accept, layers, maturity, proofs, docs)
-                    own_controls.append({"scenario": lab, "com_motivo_proprio": used.height, "provadas_sem_as_causas": int(neg["provada"].sum()),
+                    alien = docs.alheias() if docs else None  # a demonstração de outra companhia não prova o motivo desta
+                    by_statement = proofs.filter(pl.col("provada") & pl.col("provas_de_motivo_proprio").fill_null("").str.contains(":demonstracao:")).select(KEY)
+                    wrong = prove(scen_cfg, map_, frames[0], frames[1], by_key, names, accept, own=own, docs=alien).join(by_statement, on=KEY, how="semi")
+                    own_controls.append({"scenario": lab, "com_motivo_proprio": used.height, "pela_demonstracao": by_statement.height,
+                                         "provadas_com_documento_alheio": int(wrong["provada"].sum()), "provadas_sem_as_causas": int(neg["provada"].sum()),
                                          "marca_trocada_aplicaveis": swaps["marca"][0], "marca_trocada_ainda_provadas": swaps["marca"][1],
                                          "linha_trocada_aplicaveis": swaps["linha"][0], "linha_trocada_ainda_provadas": swaps["linha"][1],
                                          "maturacao": json.dumps(mat_info, ensure_ascii=False)})
@@ -1034,7 +1048,8 @@ def scenario_recount(cfg: dict, map_: dict, names: tuple, accept: bool, main_pro
                 write(used.with_columns(pl.lit(lab).alias("scenario")), f"cenario_motivo_proprio_{lab}.csv")
     schema = {"scenario": pl.String, "mudou": pl.String, "tipo": pl.String, "chamada_a": pl.Int64, "chamada_b": pl.Int64, "saem": pl.Int64, "entram": pl.Int64,
               "provadas": pl.Int64, "provada": pl.Boolean, "motivo": pl.String}
-    controls = pl.DataFrame(own_controls, schema={"scenario": pl.String, "com_motivo_proprio": pl.Int64, "provadas_sem_as_causas": pl.Int64,
+    controls = pl.DataFrame(own_controls, schema={"scenario": pl.String, "com_motivo_proprio": pl.Int64, "pela_demonstracao": pl.Int64,
+                                                  "provadas_com_documento_alheio": pl.Int64, "provadas_sem_as_causas": pl.Int64,
                                                   "marca_trocada_aplicaveis": pl.Int64, "marca_trocada_ainda_provadas": pl.Int64,
                                                   "linha_trocada_aplicaveis": pl.Int64, "linha_trocada_ainda_provadas": pl.Int64, "maturacao": pl.String})
     return pl.DataFrame(rows, schema=schema), exceptions, (complete if complete is not None else pl.DataFrame()), controls
@@ -1387,7 +1402,7 @@ def main(c, variante: str = None, motivos_proprios: bool = None, nome_pela_trilh
     res["gretl"] = gretl_check(cfg, removed, added, rows_ok=not (checks["linhas"].get("sem_causa") or 0) and bool(sample_rows["provada"].all()))
     res["origem"] = origin_proof(formation["sha256"]["painel_B"])
     res["controles_motivos_proprios"] = {"por_cenario": own_controls.rows(named=True),
-                                         "ok": bool(((own_controls["provadas_sem_as_causas"] == 0) & (own_controls["marca_trocada_ainda_provadas"] == 0)
+                                         "ok": bool(((own_controls["provadas_sem_as_causas"] == 0) & (own_controls["provadas_com_documento_alheio"] == 0) & (own_controls["marca_trocada_ainda_provadas"] == 0)
                                                      & (own_controls["linha_trocada_ainda_provadas"] == 0)).all()) if own_controls.height else True}
     res["evidencia"] = evidence_chain(own_mode)
     res["pasta_saida"] = OUT.name

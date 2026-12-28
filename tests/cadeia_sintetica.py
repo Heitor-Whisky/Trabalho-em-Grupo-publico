@@ -558,6 +558,8 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, cort
     if retornos:
         inputs |= window_alerts(inputs["returns"], raiz / "data/research/alertas")
     cfg = base_config(inputs, old_staging / "base/resultado")
+    if versao1:  # um motivo próprio de cenário que é da demonstração em vigor: a idade dela
+        cfg["sensitivity_scenarios"] = [*cfg["sensitivity_scenarios"], ["idade_maxima_120_dias", {"maximum_statement_age_days": 120}]]
     cfg["quality_gate"] = True  # como a base publicada: o portão relê as saídas e o registro das causas de estresse, e a vigia vê
     if retornos:
         cfg["window_alerts"] = {"neutral_values": ["concordante", "corrigido_para_b3", "saida_opa_dinheiro"]}
