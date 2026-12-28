@@ -30,17 +30,26 @@ Contagem no painel da Base 4.0 de 26/12/2026 (lucro dos controladores vazio, com
 - **Biomm, visão da época.** O 4T24 passa a −25.593 mil, e os doze meses, a −77.238 (12/2024), −71.891 (03/2025), −67.349 (06/2025) e −61.663 (09/2025).
 - **Springer, visão da época.** O 2T17 passa a −2.930 mil.
 
-São efeitos calculados sobre o painel, e não uma rodada do motor.
+São efeitos calculados sobre o painel. O ensaio do motor, abaixo, confirma os da Biomm e da Springer.
 
 ## A prova
 
 [`provar.py`](provar.py) passa pelos controles do motor todas as linhas dos documentos, com e sem o lote. Nos 41 documentos de 2026 (25.062 linhas), mudam as 83 linhas corrigidas, as 2 que ficam vazias com causa e 164 que dependiam das primeiras: 83 totais perdem o aviso de que as partes não somavam, sem mudar de valor, e 81 zeros dos minoritários voltam a valer. Nada mais muda.
 
-O 145888 e o 68239 são versões substituídas, e os arquivos anuais da CVM só trazem a última. Falta para eles o ensaio do motor no computador, antes de mesclar:
+O 145888 e o 68239 são versões substituídas, e os arquivos anuais da CVM só trazem a última. Para eles, o ensaio do motor (`scripts/provar_regras.py`) rodou na nuvem em 28/12/2026, com as tabelas da v17: a prova das regras foi aprovada, e mudam oito células, todas na visão da época, sem perder nenhuma. A 014460, de controle, não muda. Valores em R$ mil:
 
-```
-python scripts/provar_regras.py <saída> --companhias 019305 010960 002577 --regras WINDOW_READ_20261228_
-```
+| Companhia | Célula do lucro dos controladores | Antes | Depois |
+| --- | --- | --- | --- |
+| 019305 | 4T24 | vazia | −25.593 |
+| 019305 | doze meses de 12/2024 | vazia | −77.238 |
+| 019305 | doze meses de 03/2025 | vazia | −71.891 |
+| 019305 | doze meses de 06/2025 | vazia | −67.349 |
+| 019305 | doze meses de 09/2025 | vazia | −61.663 |
+| 010960 | 2T17 | −3.038 | −2.930 |
+| 010960 | doze meses de 06/2017 | −13.683 | −13.575 |
+| 010960 | doze meses de 09/2017 | −26.528 | −26.420 |
+
+O ensaio usa as configurações da v17. No painel da Base 4.0, os doze meses da Springer em 06/2017 já saem −13.575, pela rota do acumulado, e os de 09/2017 estão vazios.
 
 ## Quando entra
 
@@ -52,7 +61,7 @@ Depois da tag `base-4.0`. A tag precisa do mesmo `regras_curadas.json` que gerou
 - Duas janelas do ano anterior não cumprem o critério e seguem vazias. São da 013439 (162368): o lucro da individual é de 20.275 mil no trimestre e 50.545 nos nove meses, e o total do consolidado, de 20.195 e 50.375.
 - Em 94 janelas do próprio 3T26 as partes também vêm em zero, mas o motor já preenche o trimestre. Não precisam de regra.
 - A 023426 (162077) e a 003549 (162378) também cumprem o critério no 3T25, mas o defeito delas é outro. A 023426 escreve em milhares e declara unidades (51.278, contra 51.278.000 na visão da época). Na 003549 as colunas se contradizem.
-- Springer, 3T17, versão 1 (70161): a visão da época traz −11.872 mil de total e −11.751 dos controladores, os números que o catálogo já corrigiu na versão 2 (72804) para −11.585 e −11.464. Ler a versão 1 junto do ensaio no computador.
+- Springer, 3T17, versão 1 (70161): a visão da época traz −11.872 mil de total e −11.751 dos controladores, os números que o catálogo já corrigiu na versão 2 (72804) para −11.585 e −11.464. Falta ler a versão 1.
 
 ## A busca agora vê esta classe
 
