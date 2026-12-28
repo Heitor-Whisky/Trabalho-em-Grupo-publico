@@ -56,11 +56,14 @@ Depois da tag `base-4.0`. A tag precisa do mesmo `regras_curadas.json` que gerou
 
 ## A busca agora vê esta classe
 
-A busca de erros de conta (`marketdata/live/erros_de_conta.py`) pulava de propósito as partes em zero sem minoritários no balanço, porque o motor já as preenche. Isso vale para o período do próprio documento. Na coluna do ano anterior, o documento não traz o balanço daquela data, e o motor deixa a parte vazia.
+A busca de erros de conta (`marketdata/live/erros_de_conta.py`) pulava de propósito as partes em zero sem minoritários no balanço, porque o motor já as preenche. Isso só vale quando o documento traz o balanço do último dia da janela, com os minoritários em zero. O ITR não traz esse dia na coluna do ano anterior, e o motor deixa a parte vazia. A DFP traz, e ali não falta regra.
 
-O critério novo, `partes_em_zero`, propõe a regra na coluna do ano anterior. Quando o documento traz saldo de minoritários, em qualquer coluna, ele só pede leitura. Sem este lote no catálogo, a busca encontra as 83 janelas de partes em zero: 71 pelo critério novo, 2 da 005312 por outro critério e 10 para leitura.
+O critério novo, `partes_em_zero`, propõe a regra quando falta esse balanço. Pede só leitura em três casos: o documento traz minoritários no patrimônio, a mutação dá outro lucro total, ou o documento está em unidades e o lucro é menor que R$ 1 milhão, com risco de escala errada. Sem este lote no catálogo, a busca encontra as 83 janelas de partes em zero: 71 pelo critério novo, 2 da 005312 por outro critério e 10 para leitura.
 
-Com o lote, sobram 171 janelas de 2020 a 2026, de 60 companhias: 141 propostas e 30 para leitura ([lista](partes_em_zero_fora_do_lote.csv)). Em 26 delas, de 11 companhias, o painel da Base 4.0 tem o lucro dos controladores vazio no trimestre ou nos doze meses daquela data, em pelo menos uma das visões. As demais já estão preenchidas. Onze das 26 são da 003549, que tem problema de escala. Falta ler essas 26 antes de escrever regra: ficam para outro lote.
+Com o lote, sobram 20 janelas ([lista](partes_em_zero_fora_do_lote.csv)), sem regra escrita:
+
+- 3 propostas: 004693 (150638 e 153021) e 019100 (143278).
+- 17 para leitura: 13 da 003549 e 2 da 023426, pela escala, uma da 015458 (132696), em que a mutação traz 37.801 mil e a demonstração do resultado, 23.518, e uma da 027707 (147027), em que há minoritários.
 
 ## Refazer
 
