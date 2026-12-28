@@ -211,10 +211,8 @@ class ResearchIndicators(AdvancedIndicators):
         tolerance=Decimal(str(policy['tolerance_relative']))
         if not tolerance.is_finite() or not 0<=tolerance<Decimal('0.5'):raise ValueError('Invalid disclosed EBITDA judge tolerance')
         start=(date.fromisoformat(quarter_end(end,-4))+timedelta(days=1)).isoformat() if ttm else quarter_start(end)
-        disclosed=catalog.for_period(self.engine.observation['company_id'],getattr(self.engine,'consolidated',True),start,end,
-            self.engine.cutoff,self.engine.breaks,measure=policy.get('measure','ebitda_disclosed'),proofs=policy.get('accepted_proofs'),
-            latest_only=self._restated_view())
-        if disclosed is None:return None
+        disclosed=self._disclosed_for(catalog,start,end,ttm,policy.get('accepted_proofs'),policy.get('measure','ebitda_disclosed'))
+        if disclosed is None or LABEL_REASON in disclosed.reasons:return None  # a label without proof is no record for the judge
         blocked=unavailable('known_DVA_DFC_scope_divergence',[dda,dfc,rou])
         if disclosed.value is None:return 'none',unavailable('disclosed_EBITDA_judge_unusable',[blocked,disclosed])
         ebit=self.component('ebit',end,ttm)
@@ -511,11 +509,9 @@ class ResearchIndicators(AdvancedIndicators):
         if catalog is None:raise ValueError('Disclosed EBITDA last resort needs the catalog of disclosed EBITDA (configuration disclosed_ebitda_judge)')
         proofs=policy.get('accepted_proofs')
         if not proofs or not set(proofs)<=set(PROOFS):raise ValueError('Disclosed EBITDA last resort needs accepted_proofs among '+str(PROOFS))
-        observation=self.engine.observation
         for suffix,ttm in [('quarter',False),('ttm',True)]:
             start=(date.fromisoformat(quarter_end(end,-4))+timedelta(days=1)).isoformat() if ttm else quarter_start(end)
-            disclosed=catalog.for_period(observation['company_id'],getattr(self.engine,'consolidated',True),start,end,self.engine.cutoff,
-                self.engine.breaks,measure='ebitda_disclosed',proofs=proofs,latest_only=self._restated_view())
+            disclosed=self._disclosed_for(catalog,start,end,ttm,proofs)
             if disclosed is not None and self._restated_view():
                 # researcher, card of 13/12/2026: the most recent release, unless the statements read were filed after it
                 disclosed=older_than_statements(disclosed,self._filed([self.component(c,end,ttm) for c in ('ebit','dda_dva','dda_dfc_candidate')]))
@@ -542,6 +538,38 @@ class ResearchIndicators(AdvancedIndicators):
                 cell=calculated
             cell.calculation=dict(cell.calculation,ebitda_last_resort=record)
             out['ebitda_'+suffix]=cell
+
+    def _disclosed_for(self,catalog,start,end,ttm,proofs,measure='ebitda_disclosed'):
+        """The disclosed record of the window in the scope of the statements read (``DisclosedValues.for_period``), for the judge and the last resort.
+
+        Dictionary key ``disclosed_ebitda_individual_label`` (researcher, card of 28/12/2026, "Aceitar com prova na conta"): some companies
+        without subsidiaries call the figures of their only statements consolidated in the release. Where the observation reads the individual
+        because the known inventory has no consolidated statement, and there is no record with the individual scope, the record labelled
+        consolidated counts if the disclosed EBITDA minus the individual EBIT equals the individual D&A, of the DVA or of the DFC, within
+        ``tolerance_relative`` of that D&A. Without that proof the cell is empty with LABEL_REASON. Key absent or off: nothing changes."""
+        consolidated=getattr(self.engine,'consolidated',True)
+        read=lambda scope:catalog.for_period(self.engine.observation['company_id'],scope,start,end,self.engine.cutoff,self.engine.breaks,
+            measure=measure,proofs=proofs,latest_only=self._restated_view())
+        disclosed=read(consolidated)
+        policy=self.dictionary.get('disclosed_ebitda_individual_label') or {}
+        if disclosed is not None or not policy.get('enabled') or consolidated:return disclosed
+        tolerance=Decimal(str(policy['tolerance_relative']))
+        if not tolerance.is_finite() or not 0<=tolerance<=Decimal('0.05'):raise ValueError('Invalid disclosed EBITDA individual label tolerance')
+        scope=(getattr(self.engine,'scope_resolution',None) or {}).get('reason')
+        if scope not in NO_CONSOLIDATED:return None  # individual read by request or for series consistency: the company has a consolidated statement
+        disclosed=read(True)
+        if disclosed is None or disclosed.value is None:return disclosed
+        ebit=self.component('ebit',end,ttm)
+        sources={side:self.component(name,end,ttm) for side,name in (('DVA','dda_dva'),('DFC','dda_dfc_candidate'))}
+        implied=disclosed.value-ebit.value if ebit.value is not None else None
+        proven=[side for side,c in sources.items() if implied is not None and c.value is not None and c.value>0
+                and abs(implied-c.value)<=tolerance*c.value]
+        record={'policy_version':policy['version'],'source':policy.get('source'),'record_consolidated':True,'statements_consolidated':False,
+            'scope_reason':scope,'tolerance_relative':str(tolerance),'implied_dda':None if implied is None else str(implied),
+            'individual_dda':{side:None if c.value is None else str(c.value) for side,c in sources.items()},'proven_by':proven}
+        cell=disclosed if proven else unavailable(LABEL_REASON,[disclosed,ebit,*sources.values()])
+        cell.calculation=dict(cell.calculation,disclosed_ebitda_individual_label=record)
+        return cell
 
     def _restated_view(self):
         """The as-restated variant (KnowledgeQuarters.latest_known): no document pinned, the newest filing of each window wins."""
@@ -571,6 +599,9 @@ class ResearchIndicators(AdvancedIndicators):
         estimated_ratios(out)
 
 
+LABEL_REASON='disclosed_EBITDA_labelled_consolidated_not_proven_by_individual_DDA'
+# reasons of ScopePolicy.resolve under which the individual is read because there is no consolidated statement with content
+NO_CONSOLIDATED=('no_consolidated_in_known_inventory_individual_inherited','documented_consolidated_absence_individual_inherited')
 BAND_REASON='disclosed_EBITDA_implied_DDA_outside_source_band'
 DEFAULT_BAND=('0.5','2')
 
