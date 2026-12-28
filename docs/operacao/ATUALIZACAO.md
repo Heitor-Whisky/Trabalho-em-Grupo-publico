@@ -87,6 +87,12 @@ O painel ganha `ebitda_ttm__source` e `ebitda_estimated_ttm__source`. Onde a ori
 
 O `preparar` pede `--juiz-ebitda` também quando só esta chave está ligada. O código está em `research_indicators.py` e `estimated_ebitda.py`, dentro do fecho: a rodada é inteira. Sem a chave, o motor sai igual.
 
+**Valor chamado de "consolidado" em companhia que só publica o individual.** Há companhia sem controladas que, no release, chama de consolidados os números do seu único balanço. O motor compara o escopo e deixaria o valor de fora. A chave `disclosed_ebitda_individual_label` (pesquisador, 28/12/2026, "Aceitar com prova na conta") o aceita quando três coisas valem: a observação lê o individual porque o inventário não tem consolidado, não há registro com o escopo individual, e o divulgado menos o EBIT é igual, a 1%, à D&A da DVA ou da DFC do individual. Sem essa prova, o valor fica fora e `ebitda_disclosed_*` diz a causa. Vale para o juiz e para o último recurso, e a linhagem guarda a conta no registro `disclosed_ebitda_individual_label`. Está desligada: `versionado/live/dicionario_rodada6.json` é o dicionário da Base 4.0 e não muda. Ligue no dicionário da próxima rodada:
+
+```
+"disclosed_ebitda_individual_label": {"enabled": true, "version": "disclosed-ebitda-individual-label-20261228", "tolerance_relative": "0.01", "source": "Decisão do pesquisador, 28/12/2026 18:42 UTC, cartão \"Aceitar com prova na conta\""}
+```
+
 ### Primeira atualização com seleção nova (Bloco 7)
 
 A seleção de `versionado/research/round20` traz a sucessora da Brisanet (027693), e a última rodada já foi apagada. Por isso a primeira atualização real parte de uma base preparada com as entradas da v17 e roda inteira:
