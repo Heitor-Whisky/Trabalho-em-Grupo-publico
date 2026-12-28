@@ -82,7 +82,8 @@ def test_o_esperado_no_preparo_e_a_prova_b1_sem_as_versoes_fora():
     cfg = json.loads((ROOT / "config/fase_f/rodada6.json").read_text("utf8"))
     b1 = next(b for b in cfg["portao"]["bloqueios"] if b["id"] == "B1")
     ler = lambda p: json.loads((ROOT / p).read_text("utf8"))
-    por_doc = Counter(f"{r['match']['document_id']} v{r['match']['filing_version']}" for r in ler("versionado/live/regras_curadas.json")["rules"])
+    por_doc = Counter(f"{r['match']['document_id']} v{r['match']['filing_version']}" for r in ler("versionado/live/regras_curadas.json")["rules"]
+                      if r["review_date"] <= "2026-12-26")  # as regras lidas depois são da versão seguinte, e o roteiro é o da rodada publicada em 26/12/2026
     tiradas = {"{} v{}".format(*reversed(v["document_key"].split("|")[-2:])) for v in ler("versionado/live/versoes_fora.json")["versoes"]} & set(por_doc)
     prova, preparo = b1["esperado"], b1["esperado_no_preparo"]
     menos = sum(por_doc[d] for d in tiradas)
