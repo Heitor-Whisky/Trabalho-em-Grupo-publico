@@ -4,7 +4,8 @@ Uso: python medir_ganho.py --painel <painel.parquet> [<outro.parquet> ...] --doc
 
 --documentos  saída de extrair_cvm.py (auditoria da Base 4.0): a data em que cada DFP foi recebida
 
-Um valor entra se a célula está vazia, o escopo é o consolidado e a D&A implícita (divulgado menos EBIT) bate a 1% do valor com a DVA ou com a DFC,
+Um valor entra se a célula está vazia, o escopo é o da célula (o individual só onde a base lê o individual, porque a companhia não tem
+consolidado; a visão da época, primeiro painel, é que diz) e a D&A implícita (divulgado menos EBIT) bate a 1% do valor com a DVA ou com a DFC,
 ou fica entre metade da menor e o dobro da maior. Na visão da época, o documento também precisa ter sido entregue até a primeira DFP do
 exercício. Na reapresentada, o motor ainda descarta o divulgado mais velho que a reapresentação lida, o que aqui não se vê.
 """
@@ -30,17 +31,17 @@ def coleta():
                     divulgado=pl.col("cvm_valor_reais").cast(pl.Float64))
 
 
-def medir(c, painel, dfp):
+def medir(c, painel, dfp, regime):
     p = pl.read_parquet(painel, columns=K + ["ebit_ttm", "ebitda_ttm", *FONTES]).with_columns(dia("reference_date"))
-    x = c.join(p, on=K, how="left").join(dfp, on=K, how="left").with_columns(implicita=pl.col("divulgado") - pl.col("ebit_ttm"))
+    x = c.join(p, on=K, how="left").join(dfp, on=K, how="left").join(regime, on=K, how="left").with_columns(implicita=pl.col("divulgado") - pl.col("ebit_ttm"))
     menor, maior = pl.min_horizontal(FONTES), pl.max_horizontal(FONTES)
     par = pl.any_horizontal([((pl.col("implicita") - pl.col(f)).abs() <= 0.01 * pl.col("divulgado").abs()).fill_null(False) for f in FONTES])
     faixa = ((menor >= 0) & (pl.col("implicita") >= 0.5 * menor) & (pl.col("implicita") <= 2 * maior)).fill_null(False)
-    x = x.with_columns(resultado=pl.when(pl.col("escopo") != "consolidado").then(pl.lit("so_individual"))
+    x = x.with_columns(resultado=pl.when((pl.col("escopo") == "consolidado") != pl.col("source_consolidated")).then(pl.lit("escopo_diferente_da_base"))
                        .when(pl.col("ebit_ttm").is_null()).then(pl.lit("sem_ebit")).when(pl.col("ebitda_ttm").is_not_null()).then(pl.lit("ja_tem_ebitda"))
                        .when(par).then(pl.lit("entra_bate_a_1%")).when(faixa).then(pl.lit("entra_na_faixa")).otherwise(pl.lit("fora_da_faixa")),
                        ate_a_dfp=(pl.col("entrega") <= pl.col("dfp")).fill_null(False))
-    return x.with_columns(painel=pl.lit(Path(painel).stem))
+    return x.drop("source_consolidated").with_columns(painel=pl.lit(Path(painel).stem))
 
 
 def main():
@@ -50,7 +51,8 @@ def main():
     a.add_argument("--saida", required=True)
     a = a.parse_args()
     dfp = pl.read_parquet(a.documentos).select("company_id", reference_date=dia("DT_REFER"), r=dia("DT_RECEB")).group_by(K).agg(dfp=pl.col("r").min())
-    x = pl.concat([medir(coleta(), p, dfp) for p in a.painel]).sort("painel", *K)
+    regime = pl.read_parquet(a.painel[0], columns=K + ["source_consolidated"]).with_columns(dia("reference_date"))
+    x = pl.concat([medir(coleta(), p, dfp, regime) for p in a.painel]).sort("painel", *K)
     x.write_csv(a.saida)
     for linha in x.group_by("painel", "resultado", "ate_a_dfp").len().sort("painel", "resultado", "ate_a_dfp").iter_rows():
         print(*linha)
