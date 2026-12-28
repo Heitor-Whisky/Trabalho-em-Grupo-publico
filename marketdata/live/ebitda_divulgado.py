@@ -17,8 +17,8 @@ Este módulo monta esse catálogo a partir de uma coleta no contrato de FORMATO_
   --exercicio-nao-civil (um CSV com company_id), porque o rótulo do ano não diz que meses o valor cobre;
 - a data de conhecimento é a data de entrega do documento no RAD (documentos_candidatos.csv), nunca a da leitura: o juiz só usa o valor
   numa observação cujo corte é igual ou posterior a ela;
-- o escopo consolidado vale para o motor consolidado; individual_unico entra com consolidated = false e, por isso, não alcança o motor
-  consolidado (fica listado);
+- individual_unico entra com consolidated = false: vale só na célula em que a companhia não tem consolidado e o motor já lê o individual
+  (ScopePolicy; decisão do pesquisador de 28/12/2026, "Aceitar só sem controladas"). A linha fica listada, para conferência;
 - a prova da definição da CVM (cvm_fundamento: declarado, conciliacao ou rotulo_sem_qualificador) vai para o campo proof; o dicionário diz
   quais provas o juiz aceita (accepted_proofs);
 - cada linha cita o PDF pelo sha256 da coleta; o arquivo é procurado em --pdfs pelo sha256, e a linha sem arquivo sai com a causa;
@@ -162,7 +162,7 @@ def montar(coleta: Path, documentos: Path, pdfs: Optional[Path], revisado_em: st
             continue
         records.append(registro(linha, entrega, arquivo, revisado_em))
         if linha["escopo"] != "consolidado":
-            fora.append(chave | {"causa": "no_catalogo_so_motor_individual:" + linha["escopo"]})
+            fora.append(chave | {"causa": "no_catalogo_so_onde_nao_ha_consolidado:" + linha["escopo"]})
     ids = [r["id"] for r in records]
     if len(ids) != len(set(ids)):
         raise ValueError("dois registros com o mesmo id")
