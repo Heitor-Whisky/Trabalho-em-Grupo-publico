@@ -83,18 +83,23 @@ def parse_cotahist_vista(source: Path, target: Path) -> dict:
             "target_sha256": compute_file_sha256(target), "other_market_lines_of_wrong_length": odd}
 
 
+VISTA_COLUMNS = ["ticker", "date", "source_line", "close_per_unit", "quantity", "volume", "trades_count", "isin", "share_spec", "dist_number", "close_raw",
+                 "bdi_code"]
+
+
 def vista_quotes(paths: Iterable[Path], tickers: Iterable[str], bdi: Iterable[str], alert_bdi: Iterable[str] = (),
                  start: Optional[date] = None, end: Optional[date] = None) -> pl.DataFrame:
     """Bars of ``tickers`` in the vista files: market 010, BDI in ``bdi`` or ``alert_bdi`` (``bdi_alert`` true for the latter), one line
     per ticker and session (the first of the file), between ``start`` and ``end`` inclusive. Columns of the series recipes."""
     allowed, alert = sorted(set(bdi) | set(alert_bdi)), sorted(set(alert_bdi))
-    scan = pl.scan_parquet([str(p) for p in paths]).filter(
-        pl.col("ticker").is_in(sorted(set(tickers))) & (pl.col("market_type_code") == "010") & pl.col("bdi_code").cast(pl.String).is_in(allowed))
+    wanted = (pl.col("ticker").is_in(sorted(set(tickers))) & (pl.col("market_type_code") == "010") & pl.col("bdi_code").cast(pl.String).is_in(allowed))
     if start is not None:
-        scan = scan.filter(pl.col("date") >= start.isoformat())
+        wanted &= pl.col("date") >= start.isoformat()
     if end is not None:
-        scan = scan.filter(pl.col("date") <= end.isoformat())
-    q = scan.collect().sort("ticker", "date", "source_line").unique(["ticker", "date"], keep="first", maintain_order=True)
+        wanted &= pl.col("date") <= end.isoformat()
+    # só as colunas usadas, e um arquivo por vez: a safra inteira com todas as colunas passava de 4 GB
+    q = (pl.concat([pl.scan_parquet(str(p)).filter(wanted).select(VISTA_COLUMNS).collect() for p in paths])
+         .sort("ticker", "date", "source_line").unique(["ticker", "date"], keep="first", maintain_order=True))
     return q.select("ticker", pl.col("date").str.to_date(), pl.col("close_per_unit").alias("close"), pl.col("quantity").alias("volume"),
                     pl.col("volume").cast(pl.Float64).alias("financial_volume"), pl.col("trades_count").alias("trades"), "isin", "share_spec",
                     "dist_number", "close_raw", pl.col("bdi_code").cast(pl.String), pl.col("bdi_code").cast(pl.String).is_in(alert).alias("bdi_alert"))

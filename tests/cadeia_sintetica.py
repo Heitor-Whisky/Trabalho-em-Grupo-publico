@@ -531,6 +531,7 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, cort
     if retornos:
         inputs |= window_alerts(inputs["returns"], raiz / "data/research/alertas")
     cfg = base_config(inputs, old_staging / "base/resultado")
+    cfg["quality_gate"] = True  # como a base publicada: o portão relê as saídas e o registro das causas de estresse, e a vigia vê
     if retornos:
         cfg["window_alerts"] = {"neutral_values": ["concordante", "corrigido_para_b3", "saida_opa_dinheiro"]}
         cfg["quality_flags"]["dividend_test_state"] = True
