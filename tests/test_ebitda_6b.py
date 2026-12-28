@@ -18,11 +18,11 @@ def test_collections_join_into_one_catalog(tmp_path):
     m.main(tmp_path / "junta")
     catalogo, fora = ebitda_divulgado.montar(tmp_path / "junta/coleta.csv", tmp_path / "junta/documentos_candidatos.csv", None, "2026-12-26", verificar=False)
     causas = Counter(x["causa"] for x in fora)
-    assert len(catalogo["records"]) == 279  # 62 da 6a e 217 da 6b
+    assert len(catalogo["records"]) == 300  # 62 da 6a e 238 da 6b
     assert not causas["sem_data_de_entrega"], json.dumps(fora[:5])
 
 
 def test_what_was_read_leaves_the_list():
     lidas = lista.ja_lidas([D / "coleta_final/coleta.csv"])
-    assert lidas.height == 568
+    assert lidas.height == 614
     assert D / "coleta_final/coleta.csv" in list(ROOT.glob(lista.LEITURAS))
