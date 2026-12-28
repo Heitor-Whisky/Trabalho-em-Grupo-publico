@@ -90,8 +90,11 @@ def skipped_bars(frozen: pl.DataFrame, quotes: pl.DataFrame) -> pl.DataFrame:
         .filter((pl.col("source_ticker") == pl.col("_source_ticker")) & (pl.col("isin") == pl.col("_isin")))
         .select(*k, "source_ticker", "isin", pl.col("date").alias("_de"), pl.col("_date").alias("_ate")))
     others = quotes.with_columns(pl.col("ticker").alias("source_ticker")).join(frozen.select("source_ticker", "date").unique(), on=["source_ticker", "date"], how="anti")
-    return (others.join(spans, on=["source_ticker", "isin"], how="inner")
-            .filter((pl.col("date") > pl.col("_de")) & (pl.col("date") < pl.col("_ate"))).drop("_de", "_ate"))
+    # cada pregão só olha o intervalo que começa logo antes dele: os intervalos de um papel não se sobrepõem, e ligar todos passava de 4 GB
+    by = [*k, "source_ticker", "isin"]
+    owned = others.join(spans.select(by).unique(), on=["source_ticker", "isin"], how="inner").sort("date")
+    return (owned.join_asof(spans.sort("_de"), left_on="date", right_on="_de", by=by, strategy="backward", coalesce=False, check_sortedness=False)
+            .filter((pl.col("date") > pl.col("_de")) & (pl.col("date") < pl.col("_ate"))).drop("_de", "_ate").sort("provider_symbol", "date"))
 
 
 def later_bars(frozen: pl.DataFrame, quotes: pl.DataFrame, cut: date, end: date, renamed: dict) -> tuple:

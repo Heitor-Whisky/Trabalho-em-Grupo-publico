@@ -43,7 +43,8 @@ ETAPAS = {
     "controle-marcas": ["catalogo", "congelados", "cadeia_anterior", "rodada_anterior", "curadas", "linhagem_da_cadeia"],
     "camadas": ["catalogo", "congelados", "paineis", "recibos_dos_paineis", "regras", "rodada", "cadeia_anterior", "staging", "curadas", "linhagem_da_cadeia"],
     "configurar-base": ["catalogo", "congelados", "paineis", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "correcoes_novas"],
-    "recontar-cenarios": ["catalogo", "congelados", "paineis", "base_anterior", "staging", "insumos_da_base_anterior", "insumos_da_base_nova", "capturas"],
+    "recontar-cenarios": ["catalogo", "congelados", "paineis", "base_anterior", "staging", "insumos_da_base_anterior", "insumos_da_base_nova", "capturas",
+                          "causas_do_estresse"],
     "recalcular-marcas": ["catalogo", "congelados", "paineis", "recibos_dos_paineis", "regras", "rodada", "rodada_publicacao", "rodada_anterior", "base_anterior",
                           "cadeia_anterior", "staging", "capturas"],
     "trava": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
@@ -94,6 +95,12 @@ def _capturas(c) -> Path:
     return capture_folder(c)
 
 
+def _causas_do_estresse() -> tuple:
+    from marketdata.validation.research_gate import _causes_registry
+    path = _causes_registry(None)
+    return ([path] if path else [], [])
+
+
 def _capitalizacao_nova(c) -> list:
     from marketdata.cadeia_base.capitalizacao import DIFFERENCES, RULES, ligada
     files = list(ligada(c).values())
@@ -122,8 +129,9 @@ def grupos(c) -> dict:
         if not Path(path).exists():
             return []
         found = [c.path(p) for p in _paths(read_json(path).get("inputs", {}))]
-        # a preparação lê o dicionário do release ao lado dos documentos que a configuração cita (lado A da recontagem: data/live/rodada4)
-        return found + [p.with_name("dicionario.parquet") for p in found if p.name == "documentos.parquet"]
+        # a preparação lê o dicionário do release ao lado dos documentos que a configuração cita (lado A da recontagem: data/live/rodada4), e o portão de
+        # qualidade, o que está ao lado do painel (scale_panel)
+        return found + [p.with_name("dicionario.parquet") for p in found if p.name in ("documentos.parquet", "painel_fundamentos.parquet")]
     out = {
         "catalogo": ([c.CATALOG], []),
         "paineis": ([c.PANEL, c.OLD_PANEL, c.DOCUMENTS, c.LINEAGE, c.CHANGES, c.DICTIONARY], []),
@@ -146,6 +154,8 @@ def grupos(c) -> dict:
         "insumos_da_base_anterior": (cfg_inputs(c.OLD_BASE / "base_rodada.json"), []),
         "insumos_da_base_nova": (cfg_inputs(c.RUN_BASE / "base.json"), []),
         "capturas": ([], [_capturas(c)]),
+        # o portão de qualidade, no fim da preparação, lê o registro das causas dos controles de estresse
+        "causas_do_estresse": _causas_do_estresse(),
         "capitalizacao_nova": (_capitalizacao_nova(c), []),
         "mercado_estendido": (_mercado_estendido(c), []),
         "retornos_novos": (_retornos_novos(c), []),

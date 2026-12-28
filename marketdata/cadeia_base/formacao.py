@@ -14,8 +14,9 @@ célula com causa (painel/celulas_painel.csv: regra, documento_novo ou ruido). A
 nova ou retirada) numa companhia com documento novo: as regras não mudam a data de entrega dos documentos. Colunas: entra só a coluna nova do painel
 que celulas_painel aceitou, na forma da formação (a mesma ou v10d_<coluna>); nenhuma sai. Os outros arquivos (retornos, candidatos, calendário,
 seleção) têm de ser iguais byte a byte, salvo nas companhias com documento novo. As contagens de por_data.csv não têm companhia: têm de ser, dos dois
-lados, a recontagem do painel da própria formação. No manifest mudam só o painel, a saída, a identidade do código
-(registrada) e a forma dos caminhos. Saídas em formacao/: configuracao.json, comparacao.json e celulas_<A|B>.csv.
+lados, a recontagem do painel da própria formação, e o mesmo vale para os resumos do painel no manifest. Fora deles, no manifest mudam só o painel, a
+saída, a identidade do código (registrada) e a forma dos caminhos. Chave repetida numa tabela de demonstração reprova. Saídas em formacao/:
+configuracao.json, comparacao.json e celulas_<A|B>.csv.
 """
 import json
 import sys
@@ -102,16 +103,50 @@ def flat(value, prefix=""):
     return {prefix: value}
 
 
-def manifest_check(c, old: dict, new: dict, old_sha: str, new_sha: str) -> dict:
+def tally(frame: pl.DataFrame, column: str) -> list:
+    return frame.group_by(column).len().to_dicts()
+
+
+def recount_manifest(panel: pl.DataFrame) -> dict:
+    """{campo do manifest: contagem}: os resumos que ``formation_panel.execute`` tira do painel que ele grava, refeitos desse painel (só os que as colunas permitem)."""
+    has, selected = set(panel.columns).issuperset, pl.col("selection_status") == "selected"
+    filled = {f"market_signals.filled.{c}": int(panel[c].is_not_null().sum()) for c in ("mom_12_1", "beta_capm", "market_value", "ret_capm_3m", "ret_ff3_3m") if c in panel.columns}
+    return {"rows": panel.height, "companies": panel["company_id"].n_unique(),
+            "statements_serving_two_dates": panel.group_by("company_id", "reference_date").len().filter(pl.col("len") > 1).height,
+            "instrument_carried_rows": int(panel["instrument_carried_from"].is_not_null().sum()), "return_status": tally(panel, "return_status_3m"), **filled,
+            **({"selection_reason": tally(panel, "selection_reason"), "selected_share_class": tally(panel.filter(selected), "share_class")}
+               if has(["selection_reason", "selection_status", "share_class"]) else {}),
+            **({"selection_tier": tally(panel, "selection_tier")} if has(["selection_tier"]) else {}),
+            **({"selected_rows_by_price_source": tally(panel.filter(selected), "entry_price_source_3m"),
+                "observed_returns_by_price_source": tally(panel.filter(pl.col("return_status_3m") == "observed"), "entry_price_source_3m")}
+               if has(["selection_status", "entry_price_source_3m"]) else {}),
+            **({"benchmark_missing_windows": int((~panel["benchmark_available_3m"].fill_null(False)).sum())} if has(["benchmark_available_3m"]) else {}),
+            **({"alternative_differs_rows": int(panel["alt_differs"].sum()),
+                "alternative_share_class": tally(panel.filter(pl.col("alt_instrument_id").is_not_null()), "alt_share_class")}
+               if has(["alt_differs", "alt_instrument_id", "alt_share_class"]) else {}),
+            **({"market_signals.factor_status_3m": tally(panel.filter(pl.col("provider_symbol").is_not_null()), "factor_status_3m")} if has(["factor_status_3m", "provider_symbol"]) else {})}
+
+
+def _unordered(value):
+    """A contagem sem a ordem das linhas: o motor ordena algumas só pelo tamanho, e o empate sai em qualquer ordem."""
+    return sorted(json.dumps(v, sort_keys=True, ensure_ascii=False) for v in value) if isinstance(value, list) else value
+
+
+def manifest_check(c, old: dict, new: dict, old_sha: str, new_sha: str, panels: tuple) -> dict:
+    """O que mudou no manifest. Um resumo do painel (``recount_manifest``) pode mudar com ele, mas tem de ser, dos dois lados, a contagem do painel gravado."""
     a, b = flat({k: v for k, v in old.items() if k != "inputs"}), flat({k: v for k, v in new.items() if k != "inputs"})
     changed = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
     code = [k for k in changed if k.startswith("code")]
-    loose = [k for k in changed if k not in MANIFEST_CHANGES and k not in code]
+    counts = [recount_manifest(p) for p in panels]
+    wrong = sorted({k for side, count in zip((a, b), counts) for k, v in count.items() if k in side and _unordered(side[k]) != _unordered(v)})
+    recounted = [k for k in changed if all(k in side and k in count for side, count in zip((a, b), counts)) and k not in wrong]
+    loose = [k for k in changed if k not in MANIFEST_CHANGES and k not in code and k not in recounted]
     ia, ib = ({key(c, k): v for k, v in m["inputs"].items()} for m in (old, new))
     pa, pb = ([k for k in i if k.endswith("/painel_fundamentos.parquet")] for i in (ia, ib))
     inputs_ok = (len(pa) == 1 and len(pb) == 1 and ia[pa[0]] == old_sha and ib[pb[0]] == new_sha
                  and {k: v for k, v in ia.items() if k != pa[0]} == {k: v for k, v in ib.items() if k != pb[0]})
-    return {"campos_mudados": changed, "identidade_do_codigo_mudou": code, "fora_do_esperado": loose, "insumos_ok": inputs_ok, "ok": not loose and inputs_ok}
+    return {"campos_mudados": changed, "identidade_do_codigo_mudou": code, "resumos_recontados": recounted, "resumos_errados": wrong,
+            "fora_do_esperado": loose, "insumos_ok": inputs_ok, "ok": not loose and not wrong and inputs_ok}
 
 
 def classify(diff: pl.DataFrame, cells: pl.DataFrame, sources: dict, table: str) -> pl.DataFrame:
@@ -140,14 +175,11 @@ def compare(c, run: str, cells: pl.DataFrame, panel_columns: list, old_sha: str,
     frames = []
     for name in sorted(files_old & files_new):
         a, b = old_dir / name, new_dir / name
-        if sha(a) == sha(b):
+        same = sha(a) == sha(b)
+        if same:
             out["iguais"].append(name)
-            continue
-        if name == "manifest.json":
-            out["manifesto"] = manifest_check(c, read_json(a), read_json(b), old_sha, new_sha)
-            continue
-        fa, fb = read(a), read(b)
-        if name == COUNTS:
+        if name == COUNTS:  # também quando o arquivo é igual: a contagem pode ter ficado para trás do painel
+            fa, fb = read(a), read(b)
             # não tem companhia: vale se, dos dois lados, é a recontagem do painel da própria formação, que esta etapa confere célula a célula
             recounted = {side: f.sort("formation_date").equals(recount(folder, f)) for side, f, folder in (("antiga", fa, old_dir), ("nova", fb, new_dir))}
             ok = fa.columns == fb.columns and all(recounted.values())
@@ -155,6 +187,12 @@ def compare(c, run: str, cells: pl.DataFrame, panel_columns: list, old_sha: str,
             if not ok:
                 out["diferentes"].append(name)
             continue
+        if same:
+            continue
+        if name == "manifest.json":
+            out["manifesto"] = manifest_check(c, read_json(a), read_json(b), old_sha, new_sha, (read(old_dir / PANEL_TABLE), read(new_dir / PANEL_TABLE)))
+            continue
+        fa, fb = read(a), read(b)
         if name not in STATEMENT_TABLES:
             # outra tabela só pode mudar nas linhas de companhia com documento novo
             same_cols = fa.columns == fb.columns
@@ -165,6 +203,7 @@ def compare(c, run: str, cells: pl.DataFrame, panel_columns: list, old_sha: str,
                 out["diferentes"].append(name)
             continue
         key_ = STATEMENT_TABLES[name]
+        repeated = {side: int(f.select(key_).is_duplicated().sum()) for side, f in (("antiga", fa), ("nova", fb))}  # as junções abaixo não veem linha repetida
         added = [c for c in fb.columns if c not in fa.columns]
         gone = [c for c in fa.columns if c not in fb.columns]
         columns_ok = not gone and set(added) <= allowed_columns and [c for c in fb.columns if c in fa.columns] == fa.columns
@@ -200,9 +239,9 @@ def compare(c, run: str, cells: pl.DataFrame, panel_columns: list, old_sha: str,
         frames.append(tagged)
         out["por_tabela"][name] = {"colunas_novas": added, "colunas_retiradas": gone, "colunas_ok": columns_ok, "colunas_novas_celulas": new_cells,
                                    "linhas_so_na_antiga": only_old.height, "linhas_so_na_nova": only_new.height, "linhas_fora_de_documento_novo": loose_rows.height,
-                                   "celulas": tagged.height, "trocas_de_referencia": moved.height, "trocas_fora_de_documento_novo": moved_loose.height,
+                                   "celulas": tagged.height, "trocas_de_referencia": moved.height, "trocas_fora_de_documento_novo": moved_loose.height, "linhas_repetidas": repeated,
                                    "por_classe": dict(sorted(tagged.group_by("classe").len().iter_rows())) if tagged.height else {}}
-        out["por_tabela"][name]["ok"] = (columns_ok and not loose_rows.height and not moved_loose.height
+        out["por_tabela"][name]["ok"] = (columns_ok and not any(repeated.values()) and not loose_rows.height and not moved_loose.height
                                          and all(v["diferentes_do_painel"] == 0 for v in new_cells.values()))
     table = pl.concat(frames).sort("tabela", *KEY, "coluna") if frames else pl.DataFrame(schema=FORMATION_CELL)
     loose = table.filter(~pl.col("classe").is_in(list(ACCEPTED_FORMATION)))
