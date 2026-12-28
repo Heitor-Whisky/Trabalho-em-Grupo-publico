@@ -257,3 +257,17 @@ def test_as_leituras_do_repositorio_entram_no_aviso():
     lidas = nv.readings(ROOT)
     assert lidas and all(chave == nv.NOTE and data > "2010" for (chave, _), data in lidas.items())
     assert {n["company_id"] for n in nv.load(ROOT)[nv.NOTE]["notes"]} <= {c for _, c in lidas}
+
+
+@pytest.mark.parametrize("ordem, individual, saldo, regras, a_ler", [
+    ("PENÚLTIMO", 5000, None, 1, 0),  # a coluna do ano anterior: o documento não traz o balanço daquela data
+    ("ÚLTIMO", 5000, None, 0, 0),  # o período do próprio documento, sem minoritários: o motor já preenche
+    ("ÚLTIMO", 5000, 7, 0, 1),  # com minoritários no balanço, alguém lê
+    ("PENÚLTIMO", 5000, 7, 0, 1),
+    ("PENÚLTIMO", 4000, None, 0, 0),  # a individual não é o total: a divisão não se prova
+])
+def test_as_partes_em_zero_vao_para_os_controladores(ordem, individual, saldo, regras, a_ler):
+    linhas = _documento("1", "2024-08-01", MEIO, _dre(5000, 0, 0) | ({"BPP 2.03.09": saldo} if saldo else {}), {"DRE 3.11": individual})
+    achado = _busca([r | {"exercise_order": ordem} for r in linhas])
+    assert [(r["match"]["account_code"], float(r["corrected_value"])) for r in achado["regras"]] == [("3.11.01", 5e6)] * regras
+    assert [r["tipo"] for r in achado["a_ler"]] == ["partes_em_zero"] * a_ler

@@ -53,7 +53,14 @@ Depois da tag `base-4.0`. A tag precisa do mesmo `regras_curadas.json` que gerou
 - Em 94 janelas do próprio 3T26 as partes também vêm em zero, mas o motor já preenche o trimestre. Não precisam de regra.
 - A 023426 (162077) e a 003549 (162378) também cumprem o critério no 3T25, mas o defeito delas é outro. A 023426 escreve em milhares e declara unidades (51.278, contra 51.278.000 na visão da época). Na 003549 as colunas se contradizem.
 - Springer, 3T17, versão 1 (70161): a visão da época traz −11.872 mil de total e −11.751 dos controladores, os números que o catálogo já corrigiu na versão 2 (72804) para −11.585 e −11.464. Ler a versão 1 junto do ensaio no computador.
-- A busca de erros de conta (`marketdata/live/erros_de_conta.py`) não propõe esta classe na coluna do ano anterior, salvo na 005312. Falta ver a causa.
+
+## A busca agora vê esta classe
+
+A busca de erros de conta (`marketdata/live/erros_de_conta.py`) pulava de propósito as partes em zero sem minoritários no balanço, porque o motor já as preenche. Isso vale para o período do próprio documento. Na coluna do ano anterior, o documento não traz o balanço daquela data, e o motor deixa a parte vazia.
+
+O critério novo, `partes_em_zero`, propõe a regra na coluna do ano anterior. Quando o documento traz saldo de minoritários, em qualquer coluna, ele só pede leitura. Sem este lote no catálogo, a busca encontra as 83 janelas de partes em zero: 71 pelo critério novo, 2 da 005312 por outro critério e 10 para leitura.
+
+Com o lote, sobram 171 janelas de 2020 a 2026, de 60 companhias: 141 propostas e 30 para leitura ([lista](partes_em_zero_fora_do_lote.csv)). Em 26 delas, de 11 companhias, o painel da Base 4.0 tem o lucro dos controladores vazio no trimestre ou nos doze meses daquela data, em pelo menos uma das visões. As demais já estão preenchidas. Onze das 26 são da 003549, que tem problema de escala. Falta ler essas 26 antes de escrever regra: ficam para outro lote.
 
 ## Refazer
 
