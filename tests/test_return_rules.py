@@ -5,7 +5,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from marketdata.services.return_rules import RIGHTS_COLUMNS, b3_window_corrections, rights_corrections
+from marketdata.services.return_rules import RIGHTS_COLUMNS, RIGHTS_FACTOR, b3_window_corrections, rights_corrections, rights_quotes
 
 D = [date(2020, 1, d) for d in (2, 3, 6, 7)]
 
@@ -236,6 +236,46 @@ def test_a_subscription_right_is_added_at_its_last_close():
 def test_a_right_the_rule_does_not_prove_stops(change, message):
     with pytest.raises(ValueError, match=message):
         righted(**change)
+
+
+def many(rows, bars=None, yahoo=None):
+    bars = series("XXXX3.B3", [10.0, 12.0, 11.0, 11.0], cash=(0, 0, 1.0, 0), breaks=(None, None, "spinoff_or_subscription", None), segments=(0, 0, 1, 1)) if bars is None else bars
+    table = pl.DataFrame([{**RIGHT, "fator_cotacao": None, **row} for row in rows], schema={c: pl.String for c in (*RIGHTS_COLUMNS, RIGHTS_FACTOR)})
+    return rights_corrections(table, pl.DataFrame([window("A", yahoo)]).drop("correction_type"), bars)
+
+
+def test_every_right_of_the_window_is_added_at_its_price_per_right():
+    # RAIZ1, RAIZ14 and RAIZ16 (11/2026) are three rights of the same share, quoted by 100
+    lots = [dict(direito="XXXX1", novas_por_acao="1.5", preco_do_direito="100", fator_cotacao="100"), dict(direito="XXXX14", novas_por_acao="0.5", preco_do_direito="50", fator_cotacao="100")]
+    got = many(lots).row(0, named=True)
+    assert got["return"] == pytest.approx(0.2 + (1.5 * 1 + 0.5 * 0.5) / 10) and "XXXX14 a R$ 50 por 100" in got["evidence"] and got["evidence"].count("documento aviso") == 1
+    # the lowest price is of the quotation: R$ 0.01 by 100 is R$ 0.0001 a right, and 20 of them are worth 0.02 points of a share of 12
+    assert many([{**lots[0], "novas_por_acao": "20", "preco_do_direito": "0.01"}]).height == 1
+    with pytest.raises(ValueError, match="A regra não corrige"):  # the band is of all the rights together
+        many([{**r, "novas_por_acao": "7", "preco_do_direito": "0.01", "fator_cotacao": None} for r in lots])
+    held = many([{**r, "decisao": "suspender", "motivo": "sem preço"} for r in lots]).row(0, named=True)
+    assert held["correction_type"] == "suspend" and held["evidence"].endswith("; sem preço")
+    for wrong, message in ([lots[0], lots[0]], "repetido"), ([lots[0], {**lots[1], "decisao": "suspender"}], "mesmo tipo"), ([lots[0], {**lots[1], "dia_ex": str(D[3])}], "mesmo tipo"), (
+            [lots[0], {**lots[1], "preco_do_direito": None}], "sem relação, código, preço"), ([{**lots[0], "fator_cotacao": "0.5"}], "Fator de cotação"):
+        with pytest.raises(ValueError, match=message):
+            many(wrong)
+
+
+def test_the_ex_day_the_exchange_only_renumbered_counts_with_the_document():
+    plain = series("XXXX3.B3", [10.0, 12.0, 11.0, 11.0])
+    marked = lambda day: plain.with_columns((pl.col("date") == day).alias("distribution_changed"))
+    assert many([{}], marked(D[2]))["return"].item() == pytest.approx(11 / 10 - 1 + 12 / 10 * 0.5 * 2 / 12)
+    for bars in (plain, marked(D[1])):
+        with pytest.raises(ValueError, match="sem quebra de subscrição"):
+            many([{}], bars)
+
+
+def test_the_price_of_a_right_is_the_one_of_the_exchange_file():
+    quotes = pl.DataFrame({"ticker": ["XXXX1", "XXXX1"], "date": [str(D[2]), str(D[3])], "close_raw": [3.0, 2.0], "quote_factor": [1, 1]})
+    table = lambda **k: pl.DataFrame([{**RIGHT, **k}], schema={c: pl.String for c in (*RIGHTS_COLUMNS, *([RIGHTS_FACTOR] if RIGHTS_FACTOR in k else []))})
+    assert rights_quotes(table(), quotes).is_empty() and rights_quotes(table(decisao="suspender", preco_do_direito=None), quotes).is_empty()
+    for wrong in (dict(preco_do_direito="200"), dict(fator_cotacao="100"), dict(preco_em=str(D[2])), dict(direito="XXXX2")):
+        assert rights_quotes(table(**wrong), quotes).height == 1
 
 
 def test_shares_of_another_company_are_added_at_their_close_on_the_exit_day():

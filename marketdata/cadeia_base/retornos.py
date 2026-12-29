@@ -133,7 +133,7 @@ def load_bars(paths, installments: pl.DataFrame) -> pl.DataFrame:
         missing = sorted(set(need) - set(pl.read_parquet_schema(path)))
         if missing:
             raise SystemExit(f"série da B3 sem {missing}: {path}")
-        extra = [n for n in ("source_ticker",) if n in pl.read_parquet_schema(path)]
+        extra = [n for n in ("source_ticker", "distribution_changed") if n in pl.read_parquet_schema(path)]
         f = pl.read_parquet(path, columns=need + extra)
         if f.select(pl.struct("provider_symbol", "date").is_duplicated().any()).item():
             raise SystemExit(f"série da B3 com pregão repetido: {path}")

@@ -28,7 +28,11 @@ A etapa para, em vez de escolher sozinha, se:
 - a linha a corrigir deixou de cumprir a regra: diferença de até 1 ponto para o Yahoo, ou direito no preço mínimo (R$ 0,01) com um tique acima de 1 ponto;
 - a mesma janela está no [registro da saída da bolsa](../deslistagem/LEIA_ME.md), ou já tem correção com outro valor.
 
-Uma janela com dois direitos também para: hoje nenhuma das que mudam tem dois.
+Uma janela pode ter mais de um direito, com uma linha para cada: a etapa soma todos. As linhas têm de ter o mesmo tipo, decisão, dia ex e símbolo. Se um deles não tem preço, a janela toda é `suspender`, nunca uma soma pela metade.
+
+**Preço por lote.** `preco_do_direito` é o fechamento como a B3 publica. A coluna opcional `fator_cotacao` diz a quantos direitos ele se refere (vazia, 1). Os direitos da Raízen são cotados por 100: R$ 0,29 valem R$ 0,0029 por direito, e o preço mínimo de R$ 0,01 vale R$ 0,0001. `return_rules.rights_quotes` confere preço, dia e fator com a COTAHIST: rode a cada linha nova, porque sem o Yahoo nenhuma outra conta acusa um preço errado.
+
+**Dia ex sem a letra da B3.** Quando a B3 só muda o número de distribuição naquele dia, como na RAIZ55 em 09/11/2026, a linha com documento basta. Sem a letra e sem essa mudança, a etapa para.
 
 Dois casos de dezembro de 2026, iguais para todas as companhias:
 

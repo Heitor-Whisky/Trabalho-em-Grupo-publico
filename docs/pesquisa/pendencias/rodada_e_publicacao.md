@@ -59,4 +59,6 @@ a v17 acrescenta marca e cenário e corrige a documentação.
 
 ## Código novo depois do corte, com outro nome que o símbolo (29/12/2026)
 
-A Raízen passou de RAIZ4 a RAIZ55 em 03/11/2026 (PN que virou PNA, cotada por lote de 100). As séries canônicas seguem o código novo por `codigos_novos`. A montagem do mercado (`mercado_estendido`) não: preço do Yahoo e volume da RAIZ4 param em 30/10, e ela sai na fila como `sem_barra_nova`. Para a Base 4.0 basta, porque a última formação é a de 30/09/2026. Antes da formação de 31/12/2026, levar o código novo também ao volume, ou a companhia perde a liquidez.
+A Raízen passou de RAIZ4 a RAIZ55 em 03/11/2026 (PN que virou PNA, cotada por lote de 100). As séries canônicas seguem o código novo por `codigos_novos`. A montagem do mercado (`mercado_estendido`) não: preço do Yahoo e volume da RAIZ4 param em 30/10, e ela sai na fila como `sem_barra_nova`. Para a Base 4.0 basta, porque a última formação é a de 30/09/2026. Antes da formação de 31/12/2026, levar o código novo também ao volume, ou a companhia perde a liquidez. O dia ex dos direitos, 09/11/2026, também: a B3 não pôs a letra, a série não quebra nele, e os sinais leriam a queda do dia como retorno.
+
+Outro ponto da revisão do PR 277: papel do Yahoo sem retorno e sem direito fica vazio mesmo com a série da B3 completa, e não aparece em lista nenhuma. Na v17 não há caso. Listar no recibo da etapa dos retornos.
