@@ -19,7 +19,12 @@
   "net_income_total_ttm",
   "net_income_owners_ttm",
   "cfo_ttm",
-  "revenue_ttm"
+  "revenue_ttm",
+  "ebit_ttm_restated",
+  "net_income_total_ttm_restated",
+  "net_income_owners_ttm_restated",
+  "cfo_ttm_restated",
+  "revenue_ttm_restated"
  ],
  "marcas": [
   "bases_misturadas_20261229",
