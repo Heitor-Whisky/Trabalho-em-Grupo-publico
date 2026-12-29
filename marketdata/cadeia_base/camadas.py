@@ -90,7 +90,8 @@ def trail_marks(c, diff: pl.DataFrame, rules: list) -> pl.DataFrame:
     keys = diff.select(CELL).unique().drop_nulls()
     if not keys.height:
         return pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "_marcas": pl.List(pl.String)})
-    derived = pl.DataFrame([(n, s) for r in rules for n, spec in r.get("derivadas", {}).items() for s in spec["fontes"]], schema=["variable", "_fonte"], orient="row").unique()
+    derived = pl.DataFrame([(n, s) for r in rules for n, spec in r.get("derivadas", {}).items() for s in spec["fontes"]], schema={"variable": pl.String, "_fonte": pl.String},
+                           orient="row").unique()
     cells = pl.concat([keys, keys.join(derived, on="variable").select("company_id", "reference_date", pl.col("_fonte").alias("variable"))]).unique()
     out = []
     for start in range(0, cells["company_id"].n_unique(), BATCH):  # a trilha por lotes de companhias: calculation_json é grande

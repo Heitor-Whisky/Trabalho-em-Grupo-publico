@@ -47,7 +47,7 @@ ETAPAS = {
                           "causas_do_estresse"],
     "recalcular-marcas": ["catalogo", "congelados", "paineis", "recibos_dos_paineis", "regras", "rodada", "rodada_publicacao", "rodada_anterior", "base_anterior",
                           "cadeia_anterior", "staging", "capturas"],
-    "trava": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
+    "trava": ["catalogo", "congelados", "paineis", "recibos_dos_paineis", "regras", "rodada_publicacao", "rodada_anterior", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
     "configurar-capitalizacao": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior",
                                  "insumos_da_formacao_anterior", "capitalizacao_nova"],
     "conferir-formacao-capitalizacao": ["catalogo", "congelados", "staging", "insumos_da_formacao_anterior", "capitalizacao_nova"],
