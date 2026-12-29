@@ -75,7 +75,7 @@ A companhia preenche a conta-mãe da dívida (2.01.04 no curto prazo, 2.02.01 no
 - A regra só age quando todas as linhas abaixo da mãe estão em zero. Se uma está preenchida, ou se a dívida é zero, nada muda.
 - Se a companhia lança outra dívida em "Outras obrigações", a parcela continua vazia: o nome diz o tipo daquela conta, e não o da conta-mãe. São 19 linhas de 2 companhias que a regra 1 preencheria em parte.
 
-**Medição** ([so_o_total.csv](so_o_total.csv)): 2.868 linhas de 97 companhias, 1.380 de curto prazo e 1.488 de longo. Em 2.862, o painel traz as duas parcelas em zero. Nas outras seis, o painel lê outra versão do documento (014826) ou já está vazio (025550).
+**Medição** ([so_o_total.csv](so_o_total.csv)): 2.868 linhas de 97 companhias, 1.380 de curto prazo e 1.488 de longo. Em 2.862, o painel traz as duas parcelas em zero. Nas outras seis, o painel lê outra versão do documento (014826) ou já traz os empréstimos vazios por outro motivo (025550, 12/2021). Nesse caso a parcela vazia mantém a causa dela, e só a debênture em zero passa a vazia.
 
 **O que a regra não alcança:** o arrendamento dentro da dívida (`lease_inside`) segue em zero nesses balanços, porque o cartão tratava de empréstimos e debêntures. Também não alcança a debênture em zero quando a linha de empréstimos está preenchida com o total.
 

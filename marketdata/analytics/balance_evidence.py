@@ -146,14 +146,14 @@ def debt_from_children(engine, cell, code, policy):
 def debt_parts_not_reported(engine, debt, parts, code):
     """``parts`` ({"loans": cell, "debentures": cell} of one term), unavailable where the document of ``debt`` (account ``code``) fills the parent and leaves every line
     below it at zero: the zero is not the balance of a part, only a line left blank."""
-    if debt.value is None or debt.value <= 0 or any(cell.value != 0 for cell in parts.values()):
+    if debt.value is None or debt.value <= 0 or any(cell.value for cell in parts.values()):
         return parts
     lines = document_lines(engine, debt, ("BPP",), code) or {}
     if code not in lines or lines[code]["analytic_value"] <= 0 or any(r["analytic_value"] != 0 for c, r in lines.items() if c != code):
         return parts
     from marketdata.analytics.advanced_indicators import unavailable
 
-    return {part: unavailable(TOTAL_WITHOUT_PARTS, [cell, debt]) for part, cell in parts.items()}
+    return {part: cell if cell.value is None else unavailable(TOTAL_WITHOUT_PARTS, [cell, debt]) for part, cell in parts.items()}
 
 
 def _plain(name):

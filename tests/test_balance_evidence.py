@@ -369,6 +369,12 @@ def test_o_balanco_que_so_traz_o_total_deixa_as_parcelas_vazias_com_causa():
     assert read(100, 0, 0, 0, *cri, **others)[0] == (107, None, None, 0)  # a parte de fora tem nome, a da conta-mãe não
     assert read(0, 0, 0, 0, *cri, **others)[0] == (7, 7, 0, 0)
 
+    # uma parcela já vazia por outro motivo (025550, 12/2021) mantém a causa, e a outra não fica em zero
+    blank = [line("BPP", "2.01.04", 100, "emprestimos"), line("BPP", "2.01.04.02", 0, "d")]
+    off, on = stocks(blank), stocks(blank, debt_parts_not_reported=key)
+    assert off["loans_short"].value is None and off["debentures_short"].value == 0
+    assert on["loans_short"].reasons == off["loans_short"].reasons != {cause} and on["debentures_short"].reasons == {cause}
+
 
 def test_a_chave_do_risco_sacado_tem_a_marca_da_publicacao_e_nao_muda_outra_coluna():
     root = Path(__file__).resolve().parents[1]
