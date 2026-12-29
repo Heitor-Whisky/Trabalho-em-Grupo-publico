@@ -28,6 +28,34 @@ def test_yahoo_original_nulls_local_dates_and_inclusive_bounds():
     assert not OPTIONS["auto_adjust"] and not OPTIONS["repair"] and OPTIONS["keepna"]
 
 
+
+def _with_quote(c, stamp, **quote):
+    """O último negócio como mais uma barra, com o carimbo da cotação e abertura, máxima e mínima zeradas (Yahoo, 29/12/2026, antes da abertura)."""
+    c["timestamp"].append(stamp)
+    c["meta"]["regularMarketTime"] = stamp
+    for field, value in ({"open": 0.0, "high": 0.0, "low": 0.0, "close": c["indicators"]["quote"][0]["close"][-2], "volume": 0} | quote).items():
+        c["indicators"]["quote"][0][field].append(value)
+    return c
+
+
+def test_the_last_quote_sent_as_a_bar_is_not_a_session():
+    late = int(datetime(2023, 5, 5, 1, 31, tzinfo=timezone.utc).timestamp())  # 22h31 do dia 4 em São Paulo
+    args = "TEST.SA", date(2023, 5, 2), date(2023, 5, 4)
+    assert normalize_chart(_with_quote(chart(), late), *args)[0].equals(normalize_chart(chart(), *args)[0])
+    only = chart()
+    only["timestamp"], only["indicators"]["quote"][0] = [], {f: [] for f in ("open", "high", "low", "volume")} | {"close": [150.0, 150.0]}
+    _with_quote(only, late)
+    only["indicators"]["quote"][0]["close"] = [150.0]
+    assert normalize_chart(only, *args)[0].is_empty()  # EMAE3: o provedor apagou o histórico e deixou só a cotação
+
+
+@pytest.mark.parametrize("quote", [{"open": 10.0, "high": 11.0, "low": 9.0}, {"volume": 5}])
+def test_a_repeated_date_with_a_price_or_a_trade_is_still_refused(quote):
+    late = int(datetime(2023, 5, 5, 1, 31, tzinfo=timezone.utc).timestamp())
+    with pytest.raises(ValueError, match="duplicadas"):
+        normalize_chart(_with_quote(chart(), late, **quote), "TEST.SA", date(2023, 5, 2), date(2023, 5, 4))
+
+
 def test_yahoo_returned_adjusted_and_explicit_binding():
     c = chart()
     c["indicators"]["adjclose"] = [{"adjclose": [7.1, None, 7.2]}]

@@ -74,6 +74,14 @@ class _Capture:
     cache_get = get
 
 
+def _is_quote_not_session(row, market_time):
+    """The provider's last quote sent as one more bar: its stamp is the quote's (``regularMarketTime``), open, high and low are 0.0 and nothing traded.
+    Seen on 29/12/2026 at 08:45, before the opening, in 26 symbols without a trade: 25 also had the bar of the session, at 10:00 with the same close,
+    and the repeated date refused the answer; EMAE3, which the provider emptied, had only the quote. A traded session never has a price of zero."""
+    return (market_time is not None and row["timestamp_utc"] == market_time and all(row[f] == 0 for f in ("open", "high", "low"))
+            and not row["volume"])
+
+
 def normalize_chart(result, symbol, start, end, binding=None):
     meta = result.get("meta", {})
     tz_name = meta.get("exchangeTimezoneName")
@@ -102,6 +110,8 @@ def normalize_chart(result, symbol, start, end, binding=None):
             values = quotes.get(field) or []
             row[field] = values[i] if i < len(values) else None
         rows.append(row)
+    if rows and _is_quote_not_session(rows[-1], meta.get("regularMarketTime")):
+        rows.pop()
     # Preserve anomalous non-finite provider volume for diagnostics, not a cast-to-zero.
     import math
     volume_type = pl.Float64 if any(isinstance(r.get('volume'),float) and (not math.isfinite(r['volume']) or not r['volume'].is_integer()) for r in rows) else pl.Int64

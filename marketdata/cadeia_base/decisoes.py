@@ -20,6 +20,11 @@ Decisões que esta etapa sabe ligar, iguais para todas as companhias:
 - ``fca_situation`` (E9 de 13/12/2026): situação do emissor, situação do registro e nome do FCA vigente na formação (``quality_flags.fca_situation``),
   que o controle ``cadastro_na_data`` do quality-gate lê. Só marca: nenhuma linha sai.
 
+A dívida sem arrendamento é variável que a base da trava não lê, e a camada da linhagem (<staging>/camadas/metadados.parquet) só traz as variáveis dela. O preparo
+recusa valor do painel sem o mesmo valor na linhagem, então este passo grava a camada própria, <staging>/base_decisoes/metadados.parquet: as linhas da outra mais as
+da dívida nova, lidas da linhagem publicada da rodada (29/12/2026, ensaio da base). As marcas, as revisões conhecidas e a equivalência de escopo não a usam: a
+equivalência e as revisões só tratam de contas de resultado e de fluxo.
+
 Os textos do dicionário entram no mesmo passo (24/12/2026): a base herda os textos da anterior pela configuração, e uma regra nova os deixa velhos.
 ``textos_do_dicionario`` na configuração da cadeia é o JSON versionado dos textos (marketdata/live/dictionary_texts.py, bloco ``base``). Só o dicionário
 muda, e a conferência o compara entrada por entrada: texto que muda fora do arquivo e das decisões reprova.
@@ -46,6 +51,7 @@ COMPANY_COUNTS = ("company_rows_main", "company_rows_common")
 TEXTS = "textos_do_dicionario"
 TEXT_FIELDS = ("definition", "formula", "unit", "limitation")
 KEY = ["company_id", "formation_date"]
+LINEAGE_FILE = "metadados.parquet"
 TOLERANCE = 1e-9
 
 
@@ -126,6 +132,28 @@ def apply(cfg: dict, decisions: list) -> dict:
     return out
 
 
+def own_lineage(c, cfg: dict, new: dict) -> pl.DataFrame:
+    """A linhagem da base com as decisões: a que ``cfg`` lê, linha a linha, mais a das variáveis que só ``new`` lê, da linhagem publicada da rodada (``c.LINEAGE``).
+    None quando ``new`` não lê variável nova; variável nova que não é a da decisão para."""
+    from marketdata.live import base
+
+    added = sorted(set(base.lineage_variables(new)) - set(base.lineage_variables(cfg)))
+    if not added:
+        return None
+    if added != [DEBT_NEW]:
+        raise SystemExit(f"as decisões leem variável que não é a delas: {added}")
+    before = pl.read_parquet(real(cfg["inputs"]["lineage"]))
+    if before.filter(pl.col("variable") == DEBT_NEW).height:
+        raise SystemExit(f"a linhagem que a trava leu já traz {DEBT_NEW}: a decisão não entra de novo")
+    return pl.concat([before, base.lineage(c.LINEAGE, added).select(before.columns).cast(before.schema)]).sort(base.LINEAGE_KEY)
+
+
+def other_inputs_changed(before: dict, after: dict) -> list:
+    """Os insumos, fora a linhagem, que diferem entre as duas configurações."""
+    a, b = ({k: v for k, v in (cfg.get("inputs") or {}).items() if k != "lineage"} for cfg in (before, after))
+    return changed_keys(a, b)
+
+
 def changed_keys(before: dict, after: dict) -> list:
     return sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
 
@@ -164,16 +192,26 @@ def configurar(c):
         columns |= ({DEBT_NEW} if "debt_without_leases" in decisions else set()) | (set(FCA_COLUMNS) if "fca_situation" in decisions else set())
         new = with_texts(new, read_texts(texts_path), set(pl.read_parquet(before / "dicionario.parquet", columns=["variable"])["variable"]), columns)
     new["output"] = str((out_dir / "resultado").resolve())
+    rows = own_lineage(c, cfg, new)
+    layer = out_dir / LINEAGE_FILE
+    if rows is not None:
+        new["inputs"]["lineage"] = str(layer.resolve())
     changed = changed_keys(cfg, new)
-    allowed = {"features", "sensitivity_scenarios", "quality_flags", "output", "dictionary", "dictionary_overrides"}
-    if set(changed) - allowed or other_features_changed(cfg, new):
+    allowed = {"features", "sensitivity_scenarios", "quality_flags", "output", "dictionary", "dictionary_overrides"} | ({"inputs"} if rows is not None else set())
+    if set(changed) - allowed or other_features_changed(cfg, new) or other_inputs_changed(cfg, new):
         raise SystemExit(f"as decisões mudaram a configuração além das chaves e da variável delas: {changed}")
     out_dir.mkdir(parents=True)
+    lineage = None
+    if rows is not None:
+        rows.write_parquet(layer, compression="zstd")
+        before = cfg["inputs"]["lineage"]
+        lineage = {"antes": {"arquivo": str(before), "sha256": sha(real(before))}, "depois": {"arquivo": str(layer.resolve()), "sha256": sha(layer)},
+                   "acrescentada": DEBT_NEW, "linhas": rows.filter(pl.col("variable") == DEBT_NEW).height}
     target = out_dir / "base.json"
     target.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     summary = {"tudo_ok": True, "decisoes": decisions, "textos": str(texts_path) if texts_path else None,
                "textos_sha256": sha(texts_path) if texts_path else None, "origem": str(source), "origem_sha256": sha(source), "configuracao": str(target),
-               "configuracao_sha256": sha(target), "chaves_mudadas": changed,
+               "configuracao_sha256": sha(target), "chaves_mudadas": changed, "linhagem": lineage,
                "base_da_trava_sha256": sha(origin / "resultado" / "base_principal.parquet"), "identidade": identity(c, *modules(*IDENTITY))}
     write_json(c.O / "decisoes/configuracao.json", summary)
     print(json.dumps({"configuracao": str(target), "decisoes": decisions, "chaves_mudadas": changed}, ensure_ascii=False))
@@ -192,17 +230,17 @@ def is_debt(name: str) -> bool:
     return name == DEBT or name.startswith(DEBT + "_")
 
 
-def _admissible(frame: pl.DataFrame, exclude_mixed: bool) -> pl.Expr:
+def _admissible(frame: pl.DataFrame, exclude_mixed: bool, name: str = DEBT) -> pl.Expr:
     """A dívida usável na estimação (preparation/winsor.admissible): a coluna _admissible quando existe, senão finita, conhecida, consistente e, com
     exclude_mixed_scope_features, sem escopo misto."""
-    if DEBT + "_admissible" in frame.columns:
-        return pl.col(DEBT + "_admissible").fill_null(False)
-    ok = pl.col(DEBT).cast(pl.Float64).is_finite().fill_null(False)
+    if name + "_admissible" in frame.columns:
+        return pl.col(name + "_admissible").fill_null(False)
+    ok = pl.col(name).cast(pl.Float64).is_finite().fill_null(False)
     for suffix in ("_known_at_signal", "_components_consistent"):
-        if DEBT + suffix in frame.columns:
-            ok &= pl.col(DEBT + suffix).eq(True).fill_null(False)
-    if exclude_mixed and DEBT + "_mixed_scope" in frame.columns:
-        ok &= ~pl.col(DEBT + "_mixed_scope").eq(True).fill_null(False)
+        if name + suffix in frame.columns:
+            ok &= pl.col(name + suffix).eq(True).fill_null(False)
+    if exclude_mixed and name + "_mixed_scope" in frame.columns:
+        ok &= ~pl.col(name + "_mixed_scope").eq(True).fill_null(False)
     return ok
 
 
@@ -344,6 +382,66 @@ def debt_value_check(frame: pl.DataFrame, panel: pl.DataFrame = None) -> dict:
     return out
 
 
+def completed(A: dict, B: dict, turned: pl.DataFrame, cfg: dict) -> dict:
+    """Por conjunto de regressoras (``feature_sets``), as linhas da amostra principal que passam a ser completas ou deixam de ser, sem entrar nem sair: a prova é a
+    virada própria da dívida na mesma direção (deixou de ser admissível, ou passou a ser). ``companhias`` só tem as do conjunto comum (``minimum_observation_scenarios``)
+    com toda mudança provada: a contagem de linhas completas delas pode mudar. ``contagem_errada``: linhas de B em que a contagem gravada não é a recontada (as completas
+    do conjunto comum e as da principal). ``marca_errada``: linhas de B em que complete_<conjunto> não é a regra do motor."""
+    a, b = _keyed(A["base_principal"]), _keyed(B["base_principal"])
+    common = (cfg.get("minimum_observation_scenarios") or {}).get("common_set")
+    out = {"companhias": [], "conjuntos": {}, "contagem_errada": 0, "marca_errada": {}}
+    for name in cfg.get("feature_sets") or {}:
+        col = "complete_" + name
+        if col not in a.columns or col not in b.columns:
+            continue
+        # a marca de B é a regra do motor (preparation/frame.prepare_frame): toda regressora do conjunto admissível
+        names = cfg["feature_sets"][name]
+        if set(names) <= set(b.columns):
+            rule = pl.all_horizontal(*[_admissible(b, bool(cfg.get("exclude_mixed_scope_features")), n) for n in names])
+            wrong = b.filter(pl.col(col).cast(pl.Boolean).fill_null(False) != rule).height
+        else:
+            wrong = b.height
+        if wrong:
+            out["marca_errada"][name] = wrong
+        flag = lambda f: f.select(*KEY, pl.col(col).cast(pl.Boolean).fill_null(False).alias("_c"))
+        j = flag(a).join(flag(b), on=KEY, suffix="_b").filter(pl.col("_c") != pl.col("_c_b")).join(turned, on=KEY, how="left")
+        ok = pl.col("propria") & (pl.col("adm_a") == pl.col("_c")) & (pl.col("adm_b") == pl.col("_c_b"))
+        proven, unproven = j.filter(ok.fill_null(False)), j.filter(~ok.fill_null(False))
+        if j.height:
+            out["conjuntos"][name] = {"deixam": proven.filter("_c").height, "passam": proven.filter("_c_b").height, "sem_prova": unproven.select(KEY).head(20).rows()}
+        if name == common:
+            out["companhias"] = sorted(set(proven["company_id"]) - set(unproven["company_id"]))
+    counts = {COMPANY_COUNTS[0]: pl.len()} | ({COMPANY_COUNTS[1]: pl.col("complete_" + common).cast(pl.Boolean).fill_null(False).sum()} if common and "complete_" + common in b.columns else {})
+    wrong = [rows.over("company_id").cast(pl.Int64).ne_missing(pl.col(n).cast(pl.Int64)) for n, rows in counts.items() if n in b.columns]
+    out["contagem_errada"] = b.filter(pl.any_horizontal(*wrong)).height if wrong else 0
+    return out
+
+
+def recounted(A: dict, B: dict, cfg: dict, proof: dict) -> dict:
+    """{cenário: [contagem de A, contagem de B]} pelas linhas completas das duas amostras principais, para os cenários que as contam sem que a linha saia da principal:
+    ``minimo_k_obs``, ``minimo_k_obs_comum`` e o que exige um conjunto de regressoras inteiro (as ``features`` obrigatórias do remendo iguais a um dos ``feature_sets``; nele vale a diferença, porque
+    a chamada do cenário pode ter outras exclusões). Conjunto com linha sem prova não entra."""
+    a, b = A["base_principal"], B["base_principal"]
+    minimum, out = cfg.get("minimum_observation_scenarios") or {}, {}
+    sound = lambda name: "complete_" + name in a.columns and "complete_" + name in b.columns and not (proof["conjuntos"].get(name) or {}).get("sem_prova")
+    full = lambda f, name: pl.col("complete_" + name).cast(pl.Boolean).fill_null(False)
+    if all(COMPANY_COUNTS[0] in f.columns for f in (a, b)) and not proof["contagem_errada"]:
+        for k in minimum.get("thresholds") or []:
+            out[f"minimo_{k}_obs"] = [f.filter(pl.col(COMPANY_COUNTS[0]) >= k).height for f in (a, b)]
+    common = minimum.get("common_set")
+    if common and sound(common) and all(COMPANY_COUNTS[1] in f.columns for f in (a, b)) and not proof["contagem_errada"]:
+        for k in minimum.get("thresholds") or []:
+            out[f"minimo_{k}_obs_comum"] = [f.filter(full(f, common) & (pl.col(COMPANY_COUNTS[1]) >= k)).height for f in (a, b)]
+    for label, patch in cfg.get("sensitivity_scenarios") or []:
+        if set(patch) != {"features"}:
+            continue
+        names = {f["name"] for f in patch["features"] if f.get("required", True)}  # o preparo só exige essas (preparation/frame.py)
+        for name, wanted in (cfg.get("feature_sets") or {}).items():
+            if set(wanted) == names and sound(name):
+                out[label] = [f.filter(full(f, name)).height for f in (a, b)]
+    return out
+
+
 def columns_check(a: pl.DataFrame, b: pl.DataFrame, decisions: list, proof: dict) -> dict:
     """Colunas e linhas de uma tabela da base (base_principal ou observacoes_auditadas) contra a da trava. ``proof``: as linhas com elegibilidade provada,
     as com virada própria, as com a disponibilidade da dívida mudada e as companhias com virada que mudou a amostra."""
@@ -373,7 +471,8 @@ def columns_check(a: pl.DataFrame, b: pl.DataFrame, decisions: list, proof: dict
         elif n in MODEL:
             scope = by_rows["modelo"]
         elif n in COMPANY_COUNTS:
-            scope = rows.filter(pl.col("company_id").is_in(proof["companhias"]))
+            also = proof.get("companhias_completas", []) if n == COMPANY_COUNTS[1] else []
+            scope = rows.filter(pl.col("company_id").is_in([*proof["companhias"], *also]))
         else:
             bad[n] = rows.height
             continue
@@ -388,9 +487,10 @@ def columns_check(a: pl.DataFrame, b: pl.DataFrame, decisions: list, proof: dict
             "colunas_mudadas": diffs, "colunas_mudadas_fora_das_decisoes": bad}
 
 
-def compare(sides: dict, decisions: list, cfg: dict, panel: pl.DataFrame = None) -> dict:
+def compare(sides: dict, decisions: list, cfg: dict, panel: pl.DataFrame = None, lineage: dict = None) -> dict:
     """A base com as decisões contra a da trava. ``sides``: {"a"|"b": {"base_principal", "observacoes_auditadas", "limites" ({sufixo: frame}),
-    opcionais "base_gretl", "sensibilidade", "filtros_perdas", "manifest"}}; ``cfg`` a configuração com as decisões."""
+    opcionais "base_gretl", "sensibilidade", "filtros_perdas", "manifest"}}; ``cfg`` a configuração com as decisões; ``lineage``, a troca da linhagem que
+    configurar-decisoes registrou."""
     A, B = sides["a"], sides["b"]
     w = cfg.get("winsorization") or {}
     by = w.get("by")
@@ -399,11 +499,13 @@ def compare(sides: dict, decisions: list, cfg: dict, panel: pl.DataFrame = None)
     proven = elig.filter(pl.col("causa").is_not_null())
     companies = sorted(set(proven.filter(pl.col("sai") | pl.col("entra"))["company_id"].to_list()))
     recalculated = {v + suffix for suffix, t in B["limites"].items() for v in t["variable"].unique().to_list()}
-    proof = {"viradas": turned, "elegibilidade": elig, "companhias": companies, "winsor_recalculadas": recalculated}
+    full = completed(A, B, turned, cfg)
+    proof = {"viradas": turned, "elegibilidade": elig, "companhias": companies, "winsor_recalculadas": recalculated, "companhias_completas": full["companhias"]}
     out = {"viradas_proprias": turned.filter(pl.col("propria")).height,
            "elegibilidade": {"mudou": elig.height, "provada": proven.height, "por_causa": dict(proven.group_by("causa").len().iter_rows()),
                              "sem_prova": [list(r) for r in elig.filter(pl.col("causa").is_null()).select(*KEY, "motivos").head(20).rows()]},
-           "tabelas": {name: columns_check(A[name], B[name], decisions, proof) for name in ("base_principal", "observacoes_auditadas")}}
+           "tabelas": {name: columns_check(A[name], B[name], decisions, proof) for name in ("base_principal", "observacoes_auditadas")},
+           "completas": full}
     keyed = lambda f: _keyed(f) if by else f
     dates = set()
     if by:
@@ -415,9 +517,9 @@ def compare(sides: dict, decisions: list, cfg: dict, panel: pl.DataFrame = None)
                            "limites_mudados_sem_populacao": limits_changed(A["limites"], B["limites"], by, dates)}
     out["divida"] = debt_value_check(B["base_principal"], panel) if "debt_without_leases" in decisions else {"ok": True}
     out["gretl"] = gretl_check(A, B, out["tabelas"]["base_principal"], cfg)
-    out["sensibilidade"] = scenarios_check(A, B, out["tabelas"]["base_principal"])
-    out["manifest"] = manifest_check(A, B)
-    out["tudo_ok"] = (all(t["tudo_ok"] for t in out["tabelas"].values()) and not out["elegibilidade"]["sem_prova"]
+    out["sensibilidade"] = scenarios_check(A, B, out["tabelas"]["base_principal"], recounted(A, B, cfg, full))
+    out["manifest"] = manifest_check(A, B, lineage)
+    out["tudo_ok"] = (all(t["tudo_ok"] for t in out["tabelas"].values()) and not out["elegibilidade"]["sem_prova"] and not full["contagem_errada"] and not full["marca_errada"]
                       and not out["winsorizacao"]["fora_dos_limites"] and not out["winsorizacao"]["limites_mudados_sem_populacao"]
                       and out["divida"]["ok"] and out["gretl"]["ok"] and out["sensibilidade"]["ok"] and out["manifest"]["ok"])
     return out
@@ -482,15 +584,21 @@ def dictionary_check(a: pl.DataFrame, b: pl.DataFrame, texts, decisions: list) -
             "das_decisoes": {v: f for v, f in by_decision.items() if f}}
 
 
-def scenarios_check(A: dict, B: dict, main: dict) -> dict:
+def scenarios_check(A: dict, B: dict, main: dict, recount: dict = None) -> dict:
     """Revisão do PR 116, A4: o cenário principal com a altura da base principal; cada cenário muda de contagem no máximo pelas linhas que entraram ou
-    saíram com prova; nos filtros de perdas, os passos anteriores aos de regressora iguais."""
+    saíram com prova, ou, no cenário que conta linhas completas (``recount``, 29/12/2026), exatamente pela recontagem das linhas; nos filtros de perdas, os passos anteriores aos de regressora iguais."""
     out = {"ok": True}
     if "sensibilidade" in A and "sensibilidade" in B:
         sa, sb = (dict(zip(t["scenario"].cast(pl.String).to_list(), t["observations"].cast(pl.Int64).to_list())) for t in (A["sensibilidade"], B["sensibilidade"]))
         moved = main["linhas"]["sairam"] + main["linhas"]["entraram"]
-        over = {k: [sa.get(k), sb.get(k)] for k in set(sa) | set(sb) if sa.get(k) is None or sb.get(k) is None or abs(sa[k] - sb[k]) > moved}
-        out |= {"principal": [sb.get("main"), B["base_principal"].height], "fora": over}
+        over = {k: [sa.get(k), sb.get(k)] for k in set(sa) | set(sb) if sa.get(k) is None or sb.get(k) is None or abs(sa[k] - sb[k]) > moved
+                or (k.startswith("minimo_") and k in (recount or {}) and [sa[k], sb[k]] != recount[k])}
+        # o mínimo se reconta inteiro; no conjunto exigido vale a diferença
+        exact = lambda k: k in (recount or {}) and None not in over[k] and (
+            over[k] == recount[k] if k.startswith("minimo_") else over[k][1] - over[k][0] == recount[k][1] - recount[k][0])
+        proven = {k: over[k] for k in sorted(over) if exact(k)}
+        over = {k: v for k, v in over.items() if k not in proven}
+        out |= {"principal": [sb.get("main"), B["base_principal"].height], "fora": over, "pela_recontagem": proven}
         out["ok"] = sb.get("main") == B["base_principal"].height and not over
     if "filtros_perdas" in A and "filtros_perdas" in B:
         def before(t):
@@ -503,11 +611,17 @@ def scenarios_check(A: dict, B: dict, main: dict) -> dict:
     return out
 
 
-def manifest_check(A: dict, B: dict) -> dict:
-    """Revisão do PR 116, A4: o preparo das decisões roda fora da vigia; os insumos e o código que ele gravou no manifest são os da base da trava."""
+def manifest_check(A: dict, B: dict, lineage: dict = None) -> dict:
+    """Revisão do PR 116, A4: o preparo das decisões roda fora da vigia; os insumos e o código que ele gravou no manifest são os da base da trava. Com a camada
+    própria da linhagem (``lineage``), só ela troca: um arquivo por outro, cada um com o sha256 registrado em configurar-decisoes."""
     if "manifest" not in A or "manifest" not in B:
         return {"ok": False, "nota": "manifest ausente"}
-    ins = A["manifest"].get("inputs") == B["manifest"].get("inputs")
+    a, b = A["manifest"].get("inputs"), B["manifest"].get("inputs")
+    if lineage is None:
+        ins = a == b
+    else:
+        gone, new = (sorted({k: v for k, v in x.items() if y.get(k) != v}.values()) for x, y in ((a, b), (b, a)))
+        ins = gone == [lineage["antes"]["sha256"]] and new == [lineage["depois"]["sha256"]]
     code = A["manifest"].get("code_sha256") == B["manifest"].get("code_sha256")
     return {"ok": ins and code, "insumos_iguais": ins, "codigo_igual": code}
 
@@ -541,6 +655,11 @@ def conferir(c):
     trava_sha = config.get("base_da_trava_sha256")
     if trava_sha and sha(result_a / "base_principal.parquet") != trava_sha:  # revisão do PR 116, M2
         raise SystemExit("a base da trava mudou depois de configurar-decisoes: rode a trava e as decisões de novo")
+    lineage = config.get("linhagem")
+    cfg_a, cfg_b = read_json(current(c)[0] / "base.json"), read_json(target)
+    rows = own_lineage(c, cfg_a, cfg_b)
+    if (rows is None) != (lineage is None) or (rows is not None and not rows.equals(pl.read_parquet(folder(c) / LINEAGE_FILE))):
+        raise SystemExit("a linhagem da base com as decisões não é a da trava mais a da dívida nova: rode configurar-decisoes de novo")
     panel = None
     if "debt_without_leases" in decisions:  # revisão do PR 116, B3 da segunda conferência: sem o painel a dívida não é conferida, e a etapa para
         need = ["company_id", "reference_date", DEBT_NEW, "assets"]
@@ -556,7 +675,7 @@ def conferir(c):
     texts_path = texts_file(c)
     if (sha(texts_path) if texts_path else None) != config.get("textos_sha256"):
         raise SystemExit("os textos do dicionário mudaram depois de configurar-decisoes: rode de novo")
-    result = compare({"a": read_side(result_a), "b": read_side(result_b)}, decisions, read_json(target), panel)
+    result = compare({"a": read_side(result_a), "b": read_side(result_b)}, decisions, cfg_b, panel, lineage)
     result["dicionario"] = dictionary_check(*(pl.read_parquet(r / "dicionario.parquet") for r in (result_a, result_b)), read_texts(texts_path) if texts_path else None, decisions)
     result["tudo_ok"] = result["tudo_ok"] and result["dicionario"]["ok"]
     shas = {n: sha(p) for n, p in ((p.relative_to(result_b).as_posix(), p) for p in sorted(result_b.rglob("*")) if p.is_file())}

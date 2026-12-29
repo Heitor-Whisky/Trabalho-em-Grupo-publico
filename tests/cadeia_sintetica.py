@@ -27,7 +27,7 @@ COMPANIES = [f"BR_CVM_00010{i}" for i in range(1, 7)]
 TICKERS = {c: f"CO{i}3" for i, c in enumerate(COMPANIES, 1)}
 DELISTED = date(2022, 9, 15)
 LINEAGE_VARIABLES = ["assets", "assets_prior_year_at_current_cutoff", "assets_average", "net_income_total_ttm", "roa_ttm", "equity_total", "cash",
-                     "revenue_ytd_same_doc", "revenue_ytd_same_doc_prior_year", "revenue_ytd_yoy_same_doc"]
+                     "revenue_ytd_same_doc", "revenue_ytd_same_doc_prior_year", "revenue_ytd_yoy_same_doc", "financial_debt_identified", "gross_debt_without_leases"]
 OLD, OLD_BASE_LABEL, NEW, NEW_BASE_LABEL = "r1", "r1_base", "r2", "r2_base"
 ACCOUNTS = {"company_id": pl.String, "document_id": pl.String, "document_key": pl.String, "statement_type": pl.String, "consolidated": pl.Boolean, "account_code": pl.String,
             "start_date": pl.String, "end_date": pl.String, "exercise_order": pl.String, "scale": pl.String, "filing_date": pl.String, "analytic_value": pl.Float64}
@@ -81,7 +81,8 @@ def statements(seed: int = 7) -> tuple:
             row = dict(company_id=c, reference_date=str(ref), knowledge_date=f"{known}T00:00:00", filing_version=1, observation_document=doc, document_type=kind,
                        name=f"Companhia {n + 1}", first_version_missing_alert=False, scope_inherited=False, source_scope_label="consolidado", comparability_policy="pit",
                        assets=assets, assets_prior_year_at_current_cutoff=prior, assets_average=(assets + prior) / 2, net_income_total_ttm=ni,
-                       roa_ttm=ni / ((assets + prior) / 2), equity_total=assets * 0.4, cash=assets * 0.05, revenue_ttm=prior_rev * 12 / ref.month,
+                       roa_ttm=ni / ((assets + prior) / 2), equity_total=assets * 0.4, cash=assets * 0.05, financial_debt_identified=assets * 0.3,
+                       gross_debt_without_leases=assets * 0.25, revenue_ttm=prior_rev * 12 / ref.month,
                        revenue_ytd_same_doc=current_rev, revenue_ytd_same_doc_prior_year=prior_rev, revenue_ytd_yoy_same_doc=current_rev / prior_rev - 1,
                        net_income_total_ttm__gap="available", net_income_total_ttm__gap_cause=None,
                        market_value_date=str(ref), beta_months_predecessor=0, beta_months_previous_selection=0, selection_tier="main",
@@ -194,6 +195,7 @@ def base_config(inputs: dict, output: Path) -> dict:
 
 # --- a capitalização (montar(..., capitalizacao=True)): a formação lê o valor de mercado, e a base tem as variáveis dele ------------------------------
 
+DEBT_FEATURE = dict(source="financial_debt_identified", denominator="assets", name="debt_assets_pct", transform="ratio_percent", definition="dívida", formula="", unit="pp", limitation="")
 VALUE_FEATURES = [
     dict(source="market_value", name="ln_me", transform="log_positive", required=False, definition="ln valor de mercado", formula="", unit="log", limitation=""),
     dict(source="equity_total", denominator="market_value", name="bm", transform="ratio", required=False, definition="PL/valor", formula="", unit="razão", limitation=""),
@@ -484,7 +486,7 @@ def layers_of(formation_b: Path, trail: Path, lineage: Path, documents: Path, ac
 
 
 def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, corte: date = None, fca: bool = False, sinais: bool = False,
-           a_antiga: date = None, versao1: bool = False) -> Path:
+           a_antiga: date = None, versao1: bool = False, divida: bool = False) -> Path:
     """Monta o mundo em ``raiz`` e devolve a configuração da cadeia (config/cadeia_base/sintetica.json, caminhos relativos à raiz e o motor em raiz/motor).
     Com ``capitalizacao``, a formação lê o valor de mercado de uma tabela (data/research/cap_antiga); com ``retornos``, ela lê correções de
     retorno (data/research/ret_antigo); com ``corte``, o mercado da base anterior termina nele e data/research/mercado_novo traz a montagem; com ``fca``,
@@ -535,13 +537,14 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, cort
         formation_panel.execute(old_staging / f"formacao/{run}/formacao.json")
     formation_b = old_staging / "formacao/B/resultado/painel_formacao.parquet"
     fs = flag_sources(raiz / "data/research/marcas", formation_b)  # a âncora: a formação B da base anterior (nenhuma linha pendente de curadoria)
-    linhagem_cfg = write_json(raiz / "examples/linhagem_sintetica.json", {"features": FEATURES})
+    features = FEATURES + ([DEBT_FEATURE] if divida else [])
+    linhagem_cfg = write_json(raiz / "examples/linhagem_sintetica.json", {"features": features})
     sources = live_base.FlagSources(**{k: v for k, v in fs.items() if k != "live_capitalization"},
                                     live_capitalization=(*fs["live_capitalization"], raiz / "data/research/marcas/log_auditoria.csv", raiz / "data/research/marcas/log_marca.csv"),
                                     documents=live / OLD / "documentos.parquet")
     account_files = [Path(s["accounts"]) for s in json.loads((old_run / "configs/run_pit.json").read_text("utf8"))["stages"]]
     layers = layers_of(formation_b, old_run / "pit/reintegrado/analytical_long.parquet", live / OLD / "linhagem_pit.parquet", live / OLD / "documentos.parquet",
-                       account_files, sources, {"features": FEATURES})
+                       account_files, sources, {"features": features})
     layer_sha = write_layers(old_staging / "camadas", layers)
     # a base anterior pelo motor, sobre a formação B e as camadas, no staging; depois copiada como a etapa copiar copia (base.json vira base_rodada.json)
     old_base = live / "bases/viva_r1"
@@ -564,6 +567,8 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, cort
     if retornos:
         cfg["window_alerts"] = {"neutral_values": ["concordante", "corrigido_para_b3", "saida_opa_dinheiro"]}
         cfg["quality_flags"]["dividend_test_state"] = True
+    if divida:
+        cfg["features"] = cfg["features"] + [DEBT_FEATURE]
     if fca:  # a conferência das decisões lê a variável da dívida; aqui, do caixa
         cfg["features"] = cfg["features"] + [{**next(f for f in FEATURES if f["name"] == "cash_assets_pct"), "name": "debt_assets_pct"}]
     if sinais:

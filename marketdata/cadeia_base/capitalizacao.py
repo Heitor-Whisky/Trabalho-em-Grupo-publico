@@ -43,7 +43,7 @@ from pathlib import Path
 import polars as pl
 
 from marketdata.cadeia_base.comum import (CAPITALIZATION_MARKS, FORMATION_FILES, KEY, LAYER_OUTPUTS, PANEL_TABLE, absolute, approved, assert_writable, exact_differs,
-                                          guard_published, identity, key, lookup, modules, read_json, rel, sha, write_json)
+                                          guard_published, identity, key, lookup, modules, read_json, real, rel, sha, write_json)
 
 IDENTITY = ("comum", "config", "capitalizacao")
 VALUE = "market_value"
@@ -156,7 +156,7 @@ def _keyed(frame: pl.DataFrame) -> pl.DataFrame:
 
 def monthly(path, columns) -> pl.DataFrame:
     """As linhas mensais da tabela de capitalização, com os nomes que a formação lhes dá (market_signals.market_value)."""
-    source = pl.read_parquet(path, columns=["company_id", "ano_mes", "finalidade", *[VALUE_COLUMNS[n] for n in columns]])
+    source = pl.read_parquet(real(path), columns=["company_id", "ano_mes", "finalidade", *[VALUE_COLUMNS[n] for n in columns]])
     return (source.filter(pl.col("finalidade") == "mensal")
             .select("company_id", pl.col("ano_mes").cast(pl.String), *[(_day(VALUE_COLUMNS[n]) if n == "market_value_date" else pl.col(VALUE_COLUMNS[n])).alias(n)
                                                                     for n in columns]))
