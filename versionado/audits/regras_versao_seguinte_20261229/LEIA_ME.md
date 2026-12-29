@@ -59,10 +59,20 @@ Quando a companhia troca um critério no meio do ano, o ITR seguinte publica o a
 
 **Março e dezembro:** dezembro não tem caso, porque usa o ano publicado. Março tem um só aviso, de companhia com exercício fora do ano civil.
 
-**Leitura das 39 vazias:** em nenhuma a visão reapresentada repete a soma nem o acumulado, com tolerância de 0,1%. Não há documento que prove o número publicado, e a lista `exceptions` começa vazia. A 014826 em 09/2016 depende de um trimestre relido que a medição não reconstitui; o ensaio do motor decide.
+**Leitura das 39 vazias:** em nenhuma a visão reapresentada repete a soma nem o acumulado, com tolerância de 0,1%. Não há documento que prove o número publicado, e a lista `exceptions` começa vazia. A 014826 em 09/2016 depende de um trimestre relido que a medição não reconstitui; no ensaio do motor, a diferença é de 2,6%, e ela leva aviso.
 
 **Casos que abriram a pendência:** 020028 em 09/2016 (EBIT, 1,5%) e 008575 em 09/2017 (receita, 1,1%, e EBIT, 0,3%) ficam com aviso.
 
 **O que a regra não alcança:** a visão reapresentada não tem o acumulado do próprio documento, e os trimestres do ano anterior também podem estar em outro critério. As duas medições preliminares estão nas [pendências](../../../docs/pesquisa/pendencias/dre_acumulado_e_trimestres.md).
 
 Código: `marketdata/services/mixed_basis.py`, chave `mixed_basis_guard` dos contratos.
+
+## Ensaio do motor (29/12/2026)
+
+Rodou na nuvem, nas 145 companhias que as regras alcançam, com o motor e a reintegração inteiros. A montagem do painel e a safra de novembro (09/2026) ficaram fora, porque só existem no PC.
+
+- **Dívida total:** só muda na 002577 e na 003204, em 06/2022, nas duas visões. Nenhuma linha conta dívida em dobro.
+- **Parcelas:** na visão da época, 2.015 de 2.046 células iguais à medição; na reapresentada, 1.999. As outras são de 09/2026, de dezembros lidos do balanço republicado no ano seguinte, ou de 006173, 015253 e 020931, em que a medição contou a mais nas células conferidas.
+- **`roic_proxy`:** 2.959 preenchidas na visão da época e 3.011 na reapresentada, só nessas companhias; 5 se perdem na época, porque o EBIT ficou vazio.
+- **Bases misturadas:** 37 das 39 vazias, nenhuma a mais. A 013773 é de 09/2026, e a 014826 em 09/2016 leva aviso. São então 38 vazias esperadas na rodada inteira. Avisos novos: 014826, 003190 em 06/2014 (caixa operacional, 1,6%) e dois da 024783 em células já vazias. A visão reapresentada não muda, como previsto.
+- **Causa em `nopat_research`:** nas oito linhas que ficam vazias por causa do EBIT, a causa gravada é `accounting_basis_unproven_after_restatement`, a restrição do cálculo próprio do motor, e o `roic_proxy` a herda. O número fica vazio como deve; a causa mais específica está no EBIT da mesma linha.
