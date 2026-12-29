@@ -112,9 +112,9 @@ def test_renew_yahoo_repeats_the_formation_request_up_to_a_closed_session(tmp_pa
     with pytest.raises(ValueError, match="encerrado"):
         ms.renew_yahoo(tmp_path, date(2026, 11, 26), date(2026, 11, 26), config=config, source=FakeYahoo(research))
     fake = FakeYahoo(research)
-    out = ms.renew_yahoo(tmp_path, date(2026, 11, 26), date(2026, 11, 25), config=config, source=fake, accept_missing=True)
+    out = ms.renew_yahoo(tmp_path, date(2026, 11, 26), date(2026, 11, 25), config=config, source=fake, accept_missing=True, more=["NOVA55.SA"])
     assert out["pedidos_que_falharam"] == ["^BVSP"]
-    assert fake.request.identifiers == ["ABCD3.SA", "^BVSP"] and fake.request.bindings == {"ABCD3.SA": {"isin": "BR1"}}
+    assert fake.request.identifiers == ["ABCD3.SA", "NOVA55.SA", "^BVSP"] and fake.request.bindings == {"ABCD3.SA": {"isin": "BR1"}}
     assert str(fake.request.start) == "2010-01-01" and str(fake.request.end) == "2026-11-25"
     folder = tmp_path / "data/research/precos_yahoo_20261126"
     fontes = pl.read_csv(folder / "fontes.csv")
