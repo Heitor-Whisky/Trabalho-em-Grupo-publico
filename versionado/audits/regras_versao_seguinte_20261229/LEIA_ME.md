@@ -94,7 +94,7 @@ Código: chave `debt_parts_not_reported` do dicionário, em `marketdata/analytic
 
 ## Ensaio do motor (29/12/2026)
 
-Vale para as três primeiras regras, como estavam antes dos cartões das 16h. A quarta e os dois complementos ainda não foram ensaiados.
+Vale para as três primeiras regras, como estavam antes dos cartões das 16h. A quarta e os dois complementos estão no segundo ensaio, abaixo.
 
 Rodou na nuvem, nas 145 companhias que as regras alcançam, com o motor e a reintegração inteiros. A montagem do painel e a safra de novembro (09/2026) ficaram fora, porque só existem no PC.
 
@@ -103,3 +103,13 @@ Rodou na nuvem, nas 145 companhias que as regras alcançam, com o motor e a rein
 - **`roic_proxy`:** 2.959 preenchidas na visão da época e 3.011 na reapresentada, só nessas companhias; 5 se perdem na época, porque o EBIT ficou vazio.
 - **Bases misturadas:** 37 das 39 vazias, nenhuma a mais. A 013773 é de 09/2026, e a 014826 em 09/2016 leva aviso. São então 38 vazias esperadas na rodada inteira. Avisos novos: 014826, 003190 em 06/2014 (caixa operacional, 1,6%) e dois da 024783 em células já vazias. A visão reapresentada não muda, como previsto.
 - **Causa em `nopat_research`:** nas oito linhas que ficam vazias por causa do EBIT, a causa gravada é `accounting_basis_unproven_after_restatement`, a restrição do cálculo próprio do motor, e o `roic_proxy` a herda. O número fica vazio como deve; a causa mais específica está no EBIT da mesma linha.
+
+## Segundo ensaio do motor (29/12/2026)
+
+Regra 4 e os dois complementos, nas duas visões, com 205 companhias, contra a versão do primeiro ensaio. Dívida total, dívida com arrendamento, arrendamento fora da dívida, capital investido e retornos não mudam em nenhuma célula. Nenhuma célula se preenche e nenhuma troca de valor: só há células que ficam vazias.
+
+- **Época:** 14.767 células, todas nas três listas desta pasta. Não aparecem as 38 linhas sem data no painel da nuvem (37 de 09/2026) nem as exceções previstas da 014826 e da 025550. O arrendamento fica vazio em 999 das 1.001 datas; as outras duas são da 014826, com valor em outra versão do documento.
+- **Reapresentada:** 15.136 células.
+  - 63 linhas das listas seguem com valor, porque o documento seguinte abre as parcelas. Em 62 elas fecham com a dívida. Na 024171 em 12/2018 faltam R$ 304 milhões: são as letras das operações com cartão, que entram na dívida pela nota explicativa e, pela regra 1, ficam fora das parcelas.
+  - Em 23 datas, a época tem as parcelas e a reapresentada fica vazia, porque o documento seguinte só publica o total. Em 50 células havia ali um zero falso.
+  - Quando só um ITR posterior abre as parcelas, a visão reapresentada não o usa, e a célula fica vazia (60 células). Quando a abertura está na DFP seguinte, ela é usada.
