@@ -703,7 +703,7 @@ BR_CVM_014826,2025-12-31,curto+longo,0,4370000,zero
 BR_CVM_014826,2026-03-31,curto,0,4195000,zero
 BR_CVM_014826,2026-06-30,curto,0,4131000,zero
 BR_CVM_014826,2026-09-30,curto,0,4071000,zero
-BR_CVM_015423,2025-09-30,curto,4648,0,zero
+BR_CVM_015423,2025-09-30,curto,4648,0,vazio
 BR_CVM_015539,2020-03-31,curto+longo,0,96000,zero
 BR_CVM_015539,2020-06-30,curto+longo,0,94000,zero
 BR_CVM_015539,2020-09-30,curto+longo,0,92000,zero
@@ -931,10 +931,10 @@ BR_CVM_020036,2017-06-30,curto+longo,0,0,vazio
 BR_CVM_020036,2017-09-30,curto+longo,0,0,vazio
 BR_CVM_020036,2017-12-31,curto+longo,0,0,vazio
 BR_CVM_020036,2018-03-31,curto+longo,0,0,vazio
-BR_CVM_020036,2018-06-30,longo,70088,0,zero
-BR_CVM_020036,2018-09-30,longo,45729,0,zero
-BR_CVM_020036,2018-12-31,longo,78899,0,zero
-BR_CVM_020036,2019-03-31,longo,88276,0,zero
+BR_CVM_020036,2018-06-30,longo,70088,0,vazio
+BR_CVM_020036,2018-09-30,longo,45729,0,vazio
+BR_CVM_020036,2018-12-31,longo,78899,0,vazio
+BR_CVM_020036,2019-03-31,longo,88276,0,vazio
 BR_CVM_020168,2012-09-30,curto+longo,0,0,vazio
 BR_CVM_020168,2012-12-31,curto+longo,0,0,vazio
 BR_CVM_020168,2013-03-31,curto+longo,0,0,vazio
@@ -1346,7 +1346,7 @@ BR_CVM_024171,2018-03-31,curto+longo,0,0,vazio
 BR_CVM_024171,2018-06-30,curto+longo,0,0,vazio
 BR_CVM_024171,2018-09-30,curto+longo,0,0,vazio
 BR_CVM_024171,2018-12-31,curto+longo,0,0,vazio
-BR_CVM_024171,2019-06-30,longo,137000,0,zero
+BR_CVM_024171,2019-06-30,longo,137000,0,vazio
 BR_CVM_024252,2016-12-31,curto+longo,0,0,vazio
 BR_CVM_024252,2017-03-31,curto+longo,0,0,vazio
 BR_CVM_024317,2016-12-31,curto,0,0,vazio

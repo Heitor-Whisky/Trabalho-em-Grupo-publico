@@ -8,7 +8,7 @@
   quando o total do passivo do prazo (2.01 ou 2.02) só fecha com ela. As parcelas da dívida (empréstimos, debêntures, arrendamento) seguem a mesma leitura.
 - ``debt_parts_not_reported``: o balanço que traz só a conta-mãe da dívida, com empréstimos, debêntures e arrendamento em zero abaixo dela, não diz de que tipo
   é a dívida: ``loans`` e ``debentures`` do prazo ficam vazias, com causa (decisão do pesquisador, 29/12/2026). ``lease_inside`` do prazo também, e com ela a
-  dívida sem arrendamento, se nenhuma outra conta do passivo mostra arrendamento com valor. A dívida total não muda.
+  dívida sem arrendamento, se nenhuma conta do passivo fora da dívida mostra arrendamento com valor. A dívida total não muda.
 - ``debt_in_other_obligations``: ao saldo da conta-mãe da dívida somam-se as contas de "Outras obrigações" e "Outras provisões" do mesmo prazo cujo nome é de
   empréstimo, financiamento ou título de dívida (``words``, expressões regulares) e não de outra coisa (``exclude_words``: partes relacionadas, arrendamento, derivativo, tributo).
   A linha de nome errado, que o próprio documento desmente, sai por exceção: ``denied`` traz ``{company_id, start, end, code, source}``.
@@ -159,19 +159,21 @@ def debt_parts_not_reported(engine, debt, parts, code):
 
 def lease_not_reported(engine, dictionary, rules, cells, outside):
     """``lease_inside_short`` and ``lease_inside_long`` of ``cells``: the zero of a term that ``debt_parts_not_reported`` acted on is as blank as its parts, unless another
-    account of the liabilities shows a lease with a value: ``outside``, or a line that ``lease_pattern`` names, in the debt of the other term too."""
+    account of the liabilities shows a lease with a value: ``outside``, or a line that ``lease_pattern`` names outside the debt. A lease in the debt of
+    the other term proves the opposite: the company keeps its leases inside the debt, so the blank term may hold one."""
     from marketdata.analytics.advanced_indicators import unavailable
 
     out = {f"lease_inside_{term}": cells[f"lease_inside_{term}"] for term in ("short", "long")}
     pattern = dictionary.get(ONLY_TOTAL, {}).get("lease_pattern")
     if not enabled(dictionary, ONLY_TOTAL) or not pattern or (outside.value is not None and outside.value > 0):
         return out
+    debts = tuple(rules[f"debt_{term}"]["code"] for term in ("short", "long"))
     for term in ("short", "long"):
         name, debt = f"lease_inside_{term}", cells[f"debt_{term}"]
         if out[name].value != 0 or not any(TOTAL_WITHOUT_PARTS in cells[f"{part}_{term}"].reasons for part in ("loans", "debentures")):
             continue
         lines = document_lines(engine, debt, ("BPP",), "2") or {}
-        if not any(r["analytic_value"] > 0 and not c.startswith(rules[f"debt_{term}"]["code"]) and re.search(pattern, _plain(r["account_name"])) for c, r in lines.items()):
+        if not any(r["analytic_value"] > 0 and not c.startswith(debts) and re.search(pattern, _plain(r["account_name"])) for c, r in lines.items()):
             out[name] = unavailable(TOTAL_WITHOUT_PARTS, [out[name], debt])
     return out
 

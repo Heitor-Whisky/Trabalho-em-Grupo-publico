@@ -1,7 +1,7 @@
 {
  "id": "divida_so_no_total_20261229",
  "data": "2026-12-29",
- "descricao": "O balanço que preenche só a conta-mãe da dívida, com empréstimos, debêntures e arrendamento em zero abaixo dela, não diz de que tipo é a dívida: empréstimos e debêntures do prazo ficam vazios, com causa. O arrendamento dentro da dívida e a dívida sem arrendamento também, se nenhuma outra conta do passivo mostra arrendamento com valor. A dívida total não muda (chave debt_parts_not_reported do dicionário, marketdata/analytics/balance_evidence.py)",
+ "descricao": "O balanço que preenche só a conta-mãe da dívida, com empréstimos, debêntures e arrendamento em zero abaixo dela, não diz de que tipo é a dívida: empréstimos e debêntures do prazo ficam vazios, com causa. O arrendamento dentro da dívida e a dívida sem arrendamento também, se nenhuma conta do passivo fora da dívida mostra arrendamento com valor. A dívida total não muda (chave debt_parts_not_reported do dicionário, marketdata/analytics/balance_evidence.py)",
  "decisao": "pesquisador, 29/12/2026 16:14 UTC, cartão \"Escolher o que fazer quando o balanço traz só o total da dívida\", opção \"Vazio, com causa\"; 16:27 UTC, cartão do arrendamento em zero, opção \"Vazio, com causa\"",
  "documentos": [
   "versionado/audits/regras_versao_seguinte_20261229/LEIA_ME.md"

@@ -80,13 +80,13 @@ A companhia preenche a conta-mãe da dívida (2.01.04 no curto prazo, 2.02.01 no
 **Arrendamento em zero nos mesmos balanços: "Vazio, com causa"** (cartão de 29/12/2026, 16:27 UTC). A linha de arrendamento dentro da dívida está tão em branco quanto as outras duas.
 
 - O arrendamento daquele prazo fica vazio, com a mesma causa. Ficam vazios também `lease_inside`, `lease_total`, a dívida sem arrendamento (bruta e líquida) e as razões dela.
-- Se outra conta do passivo mostra arrendamento com valor, o zero fica. Vale a conta fora da dívida, com qualquer nome que cite arrendamento, e a linha de arrendamento do outro prazo.
+- Se outra conta do passivo mostra arrendamento com valor, o zero fica. Vale a conta fora da dívida, com qualquer nome que cite arrendamento. O arrendamento dentro da dívida do outro prazo não segura o zero: ele mostra que a companhia lança o arrendamento dentro da dívida, e o prazo em branco pode ter um. São 6 datas de 3 companhias (015423, 020036 e 024171).
 - O zero de `lease_outside` por hipótese (v10d) não é prova.
 - A dívida total e a dívida com arrendamento (`gross_debt_with_leases`, `net_debt`) não mudam.
 
-**Medição** ([arrendamento_em_zero.csv](arrendamento_em_zero.csv)): 995 datas de 81 companhias ficam vazias, 160 delas desde 2019 (26 companhias). Em 579, o zero fica. A revisão contou 1.007 datas: 14 delas têm conta de arrendamento com nome que o dicionário não lista (020354, 025070 e 026069), e aqui entram 2 em que o painel lê outra versão do documento (014826).
+**Medição** ([arrendamento_em_zero.csv](arrendamento_em_zero.csv)): 1.001 datas de 82 companhias ficam vazias, 163 delas desde 2019 (29 companhias). Em 573, o zero fica. O cartão falava em 1.007 datas, contadas pelo painel: 14 delas têm conta de arrendamento com nome que o dicionário não lista (020354, 025070 e 026069) e mantêm o zero; entram as 6 do outro prazo e 2 em que o painel lê outra versão do documento (014826).
 
-**Efeito na base:** a Base 4.0 mede a dívida sobre o ativo sem arrendamento, e essas datas perdem a medida. Na base principal da v17, a que está no repositório, elas são 539 de 11.768 linhas, de 44 companhias. A conta da base seguinte sai quando ela existir.
+**Efeito na base:** a Base 4.0 mede a dívida sobre o ativo sem arrendamento, e essas datas perdem a medida. Na base principal da v17, a que está no repositório, elas são 544 de 11.768 linhas, de 44 companhias. A conta da base seguinte sai quando ela existir.
 
 **O que a regra não alcança:** a debênture em zero quando a linha de empréstimos está preenchida com o total.
 

@@ -405,7 +405,7 @@ def test_o_arrendamento_em_zero_do_balanco_que_so_traz_o_total_fica_vazio_se_nen
     assert check(both + [line("BPP", "2.02.02.09", 30, "a")])["gross_debt_without_leases"].value == 150  # outra conta mostra o arrendamento
     check(both + [line("BPP", "2.02.02.02.07", 30, "Passivos de arrendamentos a pagar")])  # também com nome que o dicionário não lista
     check(term("2.01.04", 100, 0, 0, 0) + term("2.02.01", 50, 50, 0, 0), "lease_inside_short", *empty)  # só o curto prazo traz apenas o total
-    check(term("2.01.04", 100, 0, 0, 0) + term("2.02.01", 50, 20, 0, 30))  # a dívida de longo prazo mostra o arrendamento
+    check(term("2.01.04", 100, 0, 0, 0) + term("2.02.01", 50, 20, 0, 30), "lease_inside_short", *empty)  # o longo prazo mostra que o arrendamento fica dentro da dívida
     check(term("2.01.04", 100, 100, 0, 0) + term("2.02.01", 50, 20, 0, 30))
 
 
