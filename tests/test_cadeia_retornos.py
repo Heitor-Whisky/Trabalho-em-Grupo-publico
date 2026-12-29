@@ -343,6 +343,18 @@ def test_o_direito_de_subscricao_entra_pela_tabela_e_para_no_conflito(market):
     assert not retornos.build(again, on["tabela"], registry, bars, rights=table())["delta"].height
     with pytest.raises(SystemExit, match="já tem correção com outro valor"):
         retornos.build(again, on["tabela"], registry, bars, rights=table(preco_do_direito="3"))
+    # o provedor deixou de ter o papel: a janela entra pela B3, e a cadeia seguinte a reconhece
+    quarter = pl.col("formation_date") == date(2022, 3, 31)
+    gone = windows.with_columns(pl.when(~quarter).then(pl.col("return_yahoo_adj")).alias("return_yahoo_adj"))
+    alone = retornos.build(gone, corrections, registry, bars, rights=table())
+    assert "Yahoo sem retorno" in alone["delta"].filter(pl.col("company_id") == A)["evidence"].item()
+    after = gone.with_columns(pl.lit(None, pl.Float64).alias("return_original"),
+                              pl.when(quarter).then(pl.lit(alone["delta"].filter(pl.col("company_id") == A)["return"].item())).alias("return_yahoo_adj"))
+    assert not retornos.build(after, alone["tabela"], registry, bars, rights=table())["delta"].height
+    # a janela que ainda não fechou no último pregão espera, e não para a etapa
+    still = gone.with_columns(pl.when(~quarter).then(pl.col("exit")).alias("exit"))
+    held = retornos.build(still, corrections, registry, bars, rights=table())
+    assert held["abertas"]["company_id"].to_list() == [A] and held["delta"]["company_id"].to_list() == [GONE]
     with pytest.raises(SystemExit, match="no registro da saída da bolsa e na tabela dos direitos"):
         retornos.build(windows, corrections, registry, bars, rights=table(company_id=GONE, formation_date="2022-06-30"))
     with pytest.raises(SystemExit, match="direito de subscrição sem janela"):

@@ -51,7 +51,9 @@ def test_the_two_versioned_configurations_differ_only_in_the_market_they_read():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     old, new = (sc.validate(json.loads((root / f"config/fase_f/{n}.json").read_text("utf8"))) for n in ("series_canonicas", "series_canonicas_rodada6"))
-    assert {k for k in old if old[k] != new[k]} == {"cotahist", "eventos"} and new["eventos"][:-1] == old["eventos"]
+    assert {k for k in old if old[k] != new[k]} == {"cotahist", "eventos", "codigos_novos"} and new["eventos"][:-1] == old["eventos"]
+    # RAIZ4 trocou de código em novembro de 2026, depois do fim da safra da configuração antiga
+    assert set(new["codigos_novos"]) - set(old["codigos_novos"]) == {"RAIZ4.B3"} and new["codigos_novos"]["RAIZ4.B3"]["codigo"] == "RAIZ55"
     assert new["acrescentados"]["BRIT3.B3"] == {"tipo": "ON", "company_id": "BR_CVM_026085", "bdi": ["02"], "desde": "2021-07-29", "ate": "2024-12-04"}
 
 
@@ -83,6 +85,22 @@ def test_a_code_changed_before_the_cut_continues_only_from_the_documented_day():
     assert bars.is_empty() and stopped[0]["provider_symbol"] == "NOVA3.B3"
     with pytest.raises(SystemExit, match="não começa em"):
         sc.later_bars(old, new, DAYS[4], DAYS[4], {"NOVA3.B3": {**renamed["NOVA3.B3"], "desde": str(DAYS[4])}})
+
+
+def test_a_new_code_that_is_not_the_symbol_is_read_from_the_quotes():
+    # RAIZ4 passou a RAIZ55 e o símbolo da base continua RAIZ4: sem o código novo na leitura, a série pararia no antigo
+    renamed = {"AAAA3.B3": {"codigo": "AAAA55", "desde": str(DAYS[3]), "documento": "comunicado"}, "BBBB3.B3": {"codigo": "BBBB55", "desde": str(DAYS[3]), "documento": "outro"}}
+    assert sc.tickers_read(frozen(), renamed) == {"AAAA3", "AAAA55"}
+    new = quotes((13.0,)).with_columns(pl.lit("AAAA55").alias("ticker"), pl.Series("date", DAYS[4:]))
+    old = quotes((10.0, 11.0, 12.0, 12.5))
+    one = {"AAAA3.B3": {**renamed["AAAA3.B3"], "desde": str(DAYS[4])}}
+    bars, stopped = sc.later_bars(frozen(), pl.concat([old, new]), DAYS[2], DAYS[4], one)
+    # o pregão do código antigo entre o fim da série e a troca também entra
+    assert bars["date"].to_list() == DAYS[3:] and bars["source_ticker"].to_list() == ["AAAA3", "AAAA55"] and set(bars["provider_symbol"]) == {"AAAA3.B3"} and not stopped
+    with pytest.raises(SystemExit, match="negocia entre"):  # a série congelada devia ter esse pregão
+        sc.later_bars(frozen(), pl.concat([old, new]), DAYS[3], DAYS[4], one)
+    with pytest.raises(SystemExit, match="a partir de"):  # os dois códigos no mesmo dia
+        sc.later_bars(frozen(), pl.concat([quotes((10.0, 11.0, 12.0, 12.5, 13.0)), new]), DAYS[2], DAYS[4], one)
 
 
 def test_a_distribution_of_the_last_session_has_to_be_declared():
