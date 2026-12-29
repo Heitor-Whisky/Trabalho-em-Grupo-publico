@@ -167,7 +167,7 @@ def test_b3_and_yahoo_need_no_licence_and_cotahist_needs_the_folder(monkeypatch,
     monkeypatch.setattr(ms, "renew_yahoo", lambda **k: {"fonte": "yahoo"})
     monkeypatch.setattr(ms, "renew_cotahist", lambda *a, **k: pytest.fail("não pode coletar"))
     for fonte in ("b3", "yahoo"):
-        sources.run(SimpleNamespace(fonte=fonte, zips=None, fim=None, aceitar_faltas=False))
+        sources.run(SimpleNamespace(fonte=fonte, zips=None, fim=None, aceitar_faltas=False, mais=None))
         assert json.loads(capsys.readouterr().out) == {"fonte": fonte}
     with pytest.raises(SystemExit, match="--zips"):
-        sources.run(SimpleNamespace(fonte="cotahist", zips=None, fim=None, aceitar_faltas=False))
+        sources.run(SimpleNamespace(fonte="cotahist", zips=None, fim=None, aceitar_faltas=False, mais=None))
