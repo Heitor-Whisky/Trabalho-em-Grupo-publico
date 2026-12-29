@@ -22,7 +22,9 @@ Causas, na ordem em que a trava-mestra as tenta (a primeira que admite a célula
 - ruido (por último): limite 1e-8 relativo ou 1e-7 absoluto, só valor -> valor numérico.
 Linhas que mudam (decisão do pesquisador de 12/12/2026, "Aceitar com prova por linha"; ver prove): uma linha entra ou sai da main, ou muda de elegibilidade da formação
 ou de motivos, só com prova por linha: motivo de elegibilidade da própria base e, para cada regressora cujo teste mudou, célula do painel com causa forte entre as origens
-dela, na mesma companhia e data, com nome de regra (a causa do release sozinha não prova: 2ª e 3ª revisões independentes). Controles negativos (coluna alheia, motivo fora da lista, sem as células) sobre todas as provadas.
+dela, na mesma companhia e data, com nome de regra (a causa do release sozinha não prova: 2ª e 3ª revisões independentes) ou, quando a causa é documento novo, com o
+nome do documento ou da regra de conta que alcança a célula exata (provas_documento.py). A linha que só existe num lado, ou que trocou de demonstração, prova-se pela
+demonstração em vigor, se ela mesma é um documento novo. Controles negativos (coluna alheia, motivo fora da lista, sem as células) sobre todas as provadas.
 Efeitos indiretos, cada um com prova (<pasta da variante>/causas): limite de winsorização que muda (quantis recalculados iguais aos gravados, na população do limite:
 formation_eligible ou, para os retornos, a amostra principal; população diferente só em linhas com causa forte ou provadas); main e Gretl = A − retiradas provadas +
 novas provadas; cada cenário de sensibilidade recontado pelo motor (recontar_cenarios.py) com o mesmo conjunto exato; prior_eligible_formations recontada pela função do
@@ -41,7 +43,7 @@ from types import SimpleNamespace
 import pandas as pd
 import polars as pl
 
-from marketdata.cadeia_base import base as _base, comum, formacao as _formacao, mapa_colunas
+from marketdata.cadeia_base import base as _base, comum, formacao as _formacao, mapa_colunas, provas_documento
 from marketdata.cadeia_base.celulas_painel import IDENTITY as CELLS_IDENTITY
 from marketdata.cadeia_base.comum import (KEY, LAYER_INHERITED, LAYER_META, LAYER_NEW_DOCS, LAYER_ORDER, LAYER_RULE, NEW_DOCS, NOISE, PANEL_TABLE, PK,
                                           ADDED_CORRECTIONS, REMOVED_CORRECTIONS, RULE, module, modules, read_json, sha, strings, write_json)
@@ -50,7 +52,7 @@ from marketdata.services.preparation.common import return_steps
 from marketdata.services.preparation.winsor import admissible
 from marketdata.validation.delivery_lock import _differs, _text, run
 
-IDENTITY = ("comum", "config", "mapa_colunas", "trava")
+IDENTITY = ("comum", "config", "mapa_colunas", "provas_documento", "trava")
 VARIANTS = {"aceitar": True, "recusar": False}
 BASE_FILES = ("manifest.json", "config_used.json", "base_principal.parquet", "observacoes_auditadas.parquet")
 SUFFIXES = {"_winsor": "limites_winsorizacao.parquet", "_winsor_w25": "limites_winsorizacao_w25.parquet"}
@@ -296,6 +298,13 @@ def reason_features(cfg: dict) -> dict:
     return out
 
 
+# Motivos próprios de cenário que são propriedade da demonstração em vigor (a data, a versão, a entrega, as contas): quando ela passou a ser um documento novo, o
+# motivo muda com ela. As marcas de mercado (preco_abaixo_1, volume_baixo), a maturação e as janelas de retorno ficam fora.
+STATEMENT_REASONS = {"stale_statement", "outside_reference_period", "salto_ativo", "entrega_atrasada", "patrimonio_negativo", "receita_negativa",
+                     "primeira_versao_ausente", "revisao_conhecida_nao_usada", "ttm_rotas_divergentes", "ativo_anterior_individual"}
+# Com a mesma data de referência, e outra versão da demonstração, a idade e o período não mudam, e salto_ativo, revisao_conhecida_nao_usada e ttm_rotas_divergentes
+# têm o recálculo da marca (recalcular_marcas): pela demonstração, só o que ele não refaz.
+SAME_DATE_REASONS = {"entrega_atrasada", "primeira_versao_ausente", "patrimonio_negativo", "receita_negativa", "ativo_anterior_individual"}
 COMPANIONS = ("__gap", "__gap_cause", "__route_class")  # as companheiras de uma variável que a prova aceita como dela (revisão independente, item 5)
 FOREIGN = "@coluna_alheia"  # controle negativo: a célula com causa vai para uma coluna que não é origem de nenhuma regressora
 
@@ -354,7 +363,7 @@ def proof_cells(drop_cells: pl.DataFrame = None, foreign: bool = False) -> dict:
 
 
 def prove(cfg: dict, map_: dict, a: pl.DataFrame, b: pl.DataFrame, by_key: dict, names: tuple, accept_eligibility_only: bool = True,
-          extra_reason: str = None, own: dict = None) -> pl.DataFrame:
+          extra_reason: str = None, own: dict = None, docs=None) -> pl.DataFrame:
     """A prova por linha sobre duas auditorias (A e B) com a mesma configuração. Colunas: KEY, reference_date, formation_eligible, incluida, exclusion_reasons e os
     testes por regressora. Uma linha muda (inclusão, elegibilidade da formação ou motivos) e fica provada se:
     (a) os motivos que decidem a mudança são todos de elegibilidade da base, e há pelo menos um: com a linha incluída num lado, todos os motivos do lado em que ela está
@@ -362,7 +371,10 @@ def prove(cfg: dict, map_: dict, a: pl.DataFrame, b: pl.DataFrame, by_key: dict,
         lados, os motivos que entraram ou saíram;
     (b) para cada motivo que mudou, as regressoras cujo teste mudou de resultado, e cada uma com célula do painel com causa forte entre as suas próprias origens (a
         coluna ou uma companheira dela: __gap, __gap_cause, __route_class), na mesma companhia e data de formação, e com nome de regra (célula ou marca da fonte);
-        a causa do release sozinha não basta (2ª revisão independente, item 2).
+        a causa do release sozinha não basta (2ª revisão independente, item 2). A célula de classe documento_novo sem marca de regra tem nome quando ``docs``
+        (provas_documento.Provas) acha o documento, ou a regra de conta, que a alcança;
+    (c) ou a linha só existe num dos lados, ou trocou de demonstração, e a demonstração em vigor é um documento novo (``docs.demonstracao``). A linha de um lado só
+        não tem motivo do outro para comparar: quem a prova é a demonstração.
     ``accept_eligibility_only=False`` recusa a linha que muda só de elegibilidade da formação (chave da configuração da trava; decisão do pesquisador).
     ``extra_reason`` (controle negativo) põe um motivo a mais no lado excluído."""
     by_reason = reason_features(cfg)
@@ -370,6 +382,7 @@ def prove(cfg: dict, map_: dict, a: pl.DataFrame, b: pl.DataFrame, by_key: dict,
     tests = {(r, f): expr for r, fs in by_reason.items() for f, (expr, _) in fs.items()}
     a, b = (x.with_columns(*[e.alias(f"@t|{r}|{f}") for (r, f), e in tests.items() if all(c in x.columns for c in e.meta.root_names())]) for x in (a, b))
     sort_ = lambda c: pl.col(c).list.sort().list.join(",")
+    a, b = a.with_columns(pl.lit(True).alias("@existe")), b.with_columns(pl.lit(True).alias("@existe"))
     j = a.join(b, on=KEY, how="full", coalesce=True, suffix="@b").filter(
         pl.col("formation_eligible").ne_missing(pl.col("formation_eligible@b")) | pl.col("incluida").ne_missing(pl.col("incluida@b"))
         | sort_("exclusion_reasons").ne_missing(sort_("exclusion_reasons@b")))
@@ -377,6 +390,9 @@ def prove(cfg: dict, map_: dict, a: pl.DataFrame, b: pl.DataFrame, by_key: dict,
     for r in j.iter_rows(named=True):
         ra, rb = set(r["exclusion_reasons"] or []), set(r["exclusion_reasons@b"] or [])
         inc_a, inc_b = bool(r["incluida"]), bool(r["incluida@b"])
+        one_sided = not (r["@existe"] and r["@existe@b"])
+        in_force = docs.demonstracao(r["company_id"], r["reference_date"], r["reference_date@b"]) if docs else []
+        statement = in_force if r["reference_date"] != r["reference_date@b"] else []  # com a mesma data, a célula tem de citar o documento (docs.nome)
         el_a, el_b = bool(r["formation_eligible"]), bool(r["formation_eligible@b"])
         if inc_a != inc_b:
             direction, deciding = ("retirada" if inc_a else "nova"), (rb if inc_a else ra)
@@ -395,12 +411,14 @@ def prove(cfg: dict, map_: dict, a: pl.DataFrame, b: pl.DataFrame, by_key: dict,
                 deciding = deciding - {"insufficient_prior_history"}
             if extra_reason:
                 deciding = deciding | {extra_reason}
+        if one_sided:  # sem o outro lado não há motivo que mudou: decide a demonstração em vigor
+            deciding = {extra_reason} if extra_reason else set()
         allowed, extra_proofs, own_ok = set(ELIGIBILITY_REASONS), [], set()
         if own:  # variante dos motivos próprios do cenário (chave da trava): cada um só com a sua prova
-            own_ok = own_reasons_proven(own, r, deciding, extra_proofs)
+            own_ok = own_reasons_proven(own, r, deciding, extra_proofs, in_force)
             allowed |= own_ok
-        reasons_ok = bool(deciding) and deciding <= allowed and (accept_eligibility_only or direction != "so_elegibilidade")
-        changed = sorted(ra ^ rb)
+        reasons_ok = (bool(deciding) or (one_sided and bool(statement))) and deciding <= allowed and (accept_eligibility_only or direction != "so_elegibilidade")
+        changed = [] if one_sided else sorted(ra ^ rb)
         tied, used, rules, origins_, causes_, classes, loose = [], set(), set(), set(), set(), set(), []
         for reason in changed:
             if reason not in by_reason:
@@ -416,6 +434,8 @@ def prove(cfg: dict, map_: dict, a: pl.DataFrame, b: pl.DataFrame, by_key: dict,
                 for col, ref, rule, cls in hits:
                     n, where, cause = name_cell(r["company_id"], ref, col, rule, names)
                     # 2ª revisão independente (item 2): a causa do release é uma frase única com todas as regras e não nomeia a célula; só o nome da regra prova
+                    if not n and docs and cls == NEW_DOCS:
+                        n, where = (statement, "demonstracao") if statement else docs.nome(r["company_id"], ref, col, own_cols, COMPANIONS, KNOWN_LATER)
                     if n:
                         named.append((col, cls, n, where, cause))
                 tied.append(f"{reason}:{f}")
@@ -427,12 +447,14 @@ def prove(cfg: dict, map_: dict, a: pl.DataFrame, b: pl.DataFrame, by_key: dict,
                     causes_ |= {h[4] for h in named if h[4]}
                 else:
                     loose.append(f"{reason}:{f}")
+        if one_sided and statement:
+            used, rules, origins_, classes = {"observation_document"}, set(statement), {"demonstracao"}, {NEW_DOCS}
         own_needed = {c for c in deciding if c not in by_reason and c not in ELIGIBILITY_REASONS}
         records.append({"company_id": r["company_id"], "formation_date": r["formation_date"], "reference_date": r["reference_date"] or r.get("reference_date@b"),
                         "direcao": direction, "motivos_que_decidem": ",".join(sorted(deciding)), "motivos_que_mudaram": ",".join(changed),
                         "motivo_de_elegibilidade": reasons_ok, "regressoras_que_mudaram": ",".join(tied), "sem_celula": ",".join(loose),
                         # motivo que decide sem regressora (motivo próprio do cenário) só conta com a sua prova (own_reasons_proven)
-                        "celula_com_causa": (bool(tied) or bool(own_needed)) and not loose and own_needed <= own_ok, "celulas_que_decidem": ",".join(sorted(used)) or None,
+                        "celula_com_causa": (bool(tied) or bool(own_needed) or (one_sided and bool(statement))) and not loose and own_needed <= own_ok, "celulas_que_decidem": ",".join(sorted(used)) or None,
                         "regras": ",".join(sorted(rules)) or None, "origem_do_nome": ",".join(sorted(origins_)) or None,
                         "so_causa_do_release": " | ".join(sorted(causes_)) or None, "classes": ",".join(sorted(classes)) or None,
                         "provas_de_motivo_proprio": ";".join(extra_proofs) or None})
@@ -486,12 +508,16 @@ def own_context(cfg: dict, layers: dict, by_key: dict, names: tuple, maturity: d
     return {"flags": flags, **layers, "by_key": by_key, "names": names, "maturidade": maturity, "fontes": sources}
 
 
-def own_reasons_proven(own: dict, r: dict, deciding: set, proofs: list) -> set:
+def own_reasons_proven(own: dict, r: dict, deciding: set, proofs: list, statement: list = ()) -> set:
     """Os motivos próprios do cenário provados nesta linha:
     - marca de exclusão do cenário: só pelo recálculo da marca (recalcular_marcas.py) na própria linha e na própria marca; a mudança na camada de marcas (ou na
       equivalência de escopo B3) vai junto como informação, sem provar nada (2ª revisão independente, item 5);
     - insufficient_prior_history: a contagem de formações elegíveis anteriores mudou e a mudança vem de elegibilidade provada só por motivos da lista, na
-      companhia ou na antecessora, na mesma data ou antes (maturity_proof)."""
+      companhia ou na antecessora, na mesma data ou antes (maturity_proof);
+    - motivo que é propriedade da demonstração (STATEMENT_REASONS; com a mesma data de referência, só SAME_DATE_REASONS), que só um dos lados tem, numa linha em que a demonstração em vigor passou a ser um documento novo
+      (``statement``, de Provas.demonstracao): a troca de células de recalcular_marcas não se aplica, porque a linha inteira é de outra demonstração."""
+    of_statement = STATEMENT_REASONS if r["reference_date"] != r.get("reference_date@b") else SAME_DATE_REASONS
+    moved = set(r["exclusion_reasons"] or []) ^ set(r["exclusion_reasons@b"] or [])
     co, fd, ref = r["company_id"], r["formation_date"], r["reference_date"] or r.get("reference_date@b")
     ok = set()
     for code in deciding - ELIGIBILITY_REASONS:
@@ -506,6 +532,9 @@ def own_reasons_proven(own: dict, r: dict, deciding: set, proofs: list) -> set:
         elif code == "insufficient_prior_history" and (co, fd) in own["maturidade"]:
             ok.add(code)
             proofs.append(f"{code}:{own['maturidade'][(co, fd)]}")
+        if code not in ok and statement and own.get("demonstracao", True) and code in of_statement and code in moved:
+            ok.add(code)
+            proofs.append(f"{code}:demonstracao:{'|'.join(statement)}")
     return ok
 
 
@@ -531,7 +560,8 @@ def maturity_proof(cfg: dict, frames: list, first: pl.DataFrame) -> tuple:
         pools[side] = f.select(KEY).with_columns(pl.Series(pool.to_numpy()).alias(side))
     changed = counts["a"].join(counts["b"], on=KEY).filter(pl.col("a").ne_missing(pl.col("b")))
     # as mudanças que mexem na contagem são as do pool (antes da maturação), provadas na primeira passada só com motivos da lista
-    pool_changed = pools["a"].join(pools["b"], on=KEY).filter(pl.col("a") != pl.col("b")).select(KEY)
+    # a linha que só um lado tem está fora do pool do outro
+    pool_changed = pools["a"].join(pools["b"], on=KEY, how="full", coalesce=True).filter(pl.col("a").fill_null(False) != pl.col("b").fill_null(False)).select(KEY)
     # 2ª revisão (item 4): vale a mudança de pool provada por marca recalculada; a maturação nunca prova maturação (a primeira passada roda sem ela)
     pure = first.filter(pl.col("provada") & ~pl.col("provas_de_motivo_proprio").fill_null("").str.contains("insufficient_prior_history:")).join(
         pool_changed, on=KEY, how="semi")
@@ -562,21 +592,25 @@ def audit_frames(cfg: dict) -> tuple:
 
 
 def sample_proofs(cfg: dict, map_: dict, names: tuple, frames: tuple, drop_cells: pl.DataFrame = None, foreign: bool = False, extra_reason: str = None,
-                  accept_eligibility_only: bool = True) -> pl.DataFrame:
+                  accept_eligibility_only: bool = True, docs=None) -> pl.DataFrame:
     """A prova por linha da amostra principal (observacoes_auditadas de A e de B)."""
-    return prove(cfg, map_, *frames, proof_cells(drop_cells, foreign), names, accept_eligibility_only, extra_reason)
+    return prove(cfg, map_, *frames, proof_cells(drop_cells, foreign), names, accept_eligibility_only, extra_reason, docs=docs)
 
 
-def negative_controls(cfg: dict, map_: dict, names: tuple, frames: tuple, proven: pl.DataFrame, accept: bool) -> dict:
-    """Três controles sobre todas as linhas provadas: (i) as células da prova numa coluna alheia às regressoras; (ii) um motivo fora da lista de elegibilidade no lado
-    excluído; (iii) sem as células da prova. Em cada um, nenhuma linha provada pode continuar provada."""
+def negative_controls(cfg: dict, map_: dict, names: tuple, frames: tuple, proven: pl.DataFrame, accept: bool, docs=None) -> dict:
+    """Quatro controles sobre todas as linhas provadas: (i) as células da prova numa coluna alheia às regressoras, e os documentos novos em outra companhia; (ii) um
+    motivo fora da lista de elegibilidade no lado excluído; (iii) sem as células nem os documentos da prova; (iv) nas linhas que só o documento prova, com as células
+    no lugar e os documentos de outra companhia. Em cada um, nenhuma linha provada pode continuar provada."""
     keys = proven.filter(pl.col("provada")).select(KEY)
+    alien = docs.alheias() if docs else None
+    without = sample_proofs(cfg, map_, names, frames, accept_eligibility_only=accept).filter(pl.col("provada")).select(KEY)
+    by_document = keys.join(without, on=KEY, how="anti")
     out = {}
-    for name, kwargs in (("coluna_alheia", {"foreign": True}), ("motivo_fora_da_lista", {"extra_reason": "liquidity_below_threshold"}),
-                         ("sem_as_celulas", {"drop_cells": keys})):
-        again = sample_proofs(cfg, map_, names, frames, accept_eligibility_only=accept, **kwargs).join(keys, on=KEY)
+    for name, rows, kwargs in (("coluna_alheia", keys, {"foreign": True, "docs": alien}), ("motivo_fora_da_lista", keys, {"extra_reason": "liquidity_below_threshold", "docs": docs}),
+                               ("sem_as_celulas", keys, {"drop_cells": keys}), ("documento_de_outra_companhia", by_document, {"docs": alien})):
+        again = sample_proofs(cfg, map_, names, frames, accept_eligibility_only=accept, **kwargs).join(rows, on=KEY)
         still = again.filter(pl.col("provada"))
-        out[name] = {"linhas": again.height, "ainda_provadas": still.select(KEY).head(10).rows(), "ok": again.height == keys.height and still.height == 0}
+        out[name] = {"linhas": again.height, "ainda_provadas": still.select(KEY).head(10).rows(), "ok": again.height == rows.height and still.height == 0}
     out["ok"] = all(v["ok"] for v in out.values())
     return out
 
@@ -751,7 +785,15 @@ def canonical(c: dict) -> str:
     return json.dumps({k: v for k, v in c.items() if k not in ("inputs", "output")}, sort_keys=True, default=str, ensure_ascii=False)
 
 
-def complete_flip_proofs(cfg: dict, map_: dict, set_name: str, by_key: dict, names: tuple) -> pl.DataFrame:
+def document_proofs(cfg: dict, map_: dict, names: tuple) -> provas_documento.Provas:
+    """As provas pelo documento, com a linhagem das variáveis que decidem alguma regressora, denominador ou lacuna da base."""
+    gaps = list((cfg.get("internal_gap_policy") or {}).get("variables", []))
+    own = {o for f in cfg["features"] for c in [f["name"], f["source"]] for o in [c, *(map_.get(c) or [])]}
+    own |= {o for c in cfg.get("positive_denominators") or [] for o in [c, *(map_.get(c) or [])]} | set(gaps)
+    return provas_documento.carregar(_C, own, gaps, names[0])
+
+
+def complete_flip_proofs(cfg: dict, map_: dict, set_name: str, by_key: dict, names: tuple, docs=None) -> pl.DataFrame:
     """Linhas cuja marca complete_<conjunto> muda entre A e B (frame.py: toda regressora do conjunto finita, conhecida no sinal, consistente e, com
     exclude_mixed_scope_features, sem escopo misto), com a prova: as regressoras cujo teste mudou, cada uma com célula com causa forte e nome entre as suas origens."""
     feats = cfg["feature_sets"][set_name]
@@ -783,7 +825,9 @@ def complete_flip_proofs(cfg: dict, map_: dict, set_name: str, by_key: dict, nam
             hits = [h for h in by_key.get((r["company_id"], r["formation_date"]), [])
                     if h[0] in own or any(h[0].endswith(s) and h[0][: -len(s)] in own for s in COMPANIONS)]
             # 3ª revisão independente (item 1): só o nome de regra (índice 0); a causa do release não prova
-            named = [h for h in hits if name_cell(r["company_id"], h[1], h[0], h[2], names)[0]]
+            statement = docs.demonstracao(r["company_id"], r["reference_date"], r["reference_date@b"]) if docs and r["reference_date"] != r["reference_date@b"] else []
+            named = [h for h in hits if name_cell(r["company_id"], h[1], h[0], h[2], names)[0]
+                     or (docs and h[3] == NEW_DOCS and (statement or docs.nome(r["company_id"], h[1], h[0], own, COMPANIONS, KNOWN_LATER)[0]))]
             used |= {h[0] for h in named}
             if not named:
                 loose.append(f)
@@ -794,7 +838,7 @@ def complete_flip_proofs(cfg: dict, map_: dict, set_name: str, by_key: dict, nam
 
 
 def swapped_controls(scen_cfg: dict, map_: dict, frames: list, by_key: dict, names: tuple, accept: bool, layers: dict, maturity: dict,
-                     proofs: pl.DataFrame) -> dict:
+                     proofs: pl.DataFrame, docs=None) -> dict:
     """Controles negativos da prova por recálculo (2ª revisão independente, item 6): as provas de recalculo_marcas postas em outra marca da mesma linha (marca
     trocada, rodízio entre as colunas de marca do cenário) ou na formação seguinte da mesma companhia (linha trocada). Uma linha provada por recálculo não pode
     continuar provada, salvo quando a troca, por coincidência, lhe entrega a mesma marca que ela já tinha provada (essas não contam: não são aplicáveis)."""
@@ -818,13 +862,13 @@ def swapped_controls(scen_cfg: dict, map_: dict, frames: list, by_key: dict, nam
         if not applicable.height:
             out[kind] = (0, 0)
             continue
-        ctx = own_context(scen_cfg, {**layers, "recalculo": moved}, by_key, names, maturity)
-        again = prove(scen_cfg, map_, *(f.join(applicable.select(KEY), on=KEY, how="semi") for f in frames), by_key, names, accept, own=ctx)
+        ctx = own_context(scen_cfg, {**layers, "recalculo": moved}, by_key, names, maturity) | {"demonstracao": False}  # aqui só a prova por recálculo é posta à prova
+        again = prove(scen_cfg, map_, *(f.join(applicable.select(KEY), on=KEY, how="semi") for f in frames), by_key, names, accept, own=ctx, docs=docs)
         out[kind] = (applicable.height, int(again["provada"].sum()))
     return out
 
 
-def scenario_recount(cfg: dict, map_: dict, names: tuple, accept: bool, main_proofs: pl.DataFrame, own_mode: bool) -> tuple:
+def scenario_recount(cfg: dict, map_: dict, names: tuple, accept: bool, main_proofs: pl.DataFrame, own_mode: bool, docs=None) -> tuple:
     """Cada cenário de sensibilidade recontado pelo conjunto de linhas (revisão independente, item 4; coordenação, 12/12 13:36: os 13 sem conjunto também, nada por
     teto). recontar_cenarios.py rodou o prepare-estimation do motor nos dois lados, refez base_principal, observacoes_auditadas e sensibilidade byte a byte e guardou,
     de cada chamada a prepare_frame, a amostra e a auditoria. O conjunto de cada cenário:
@@ -877,7 +921,7 @@ def scenario_recount(cfg: dict, map_: dict, names: tuple, accept: bool, main_pro
     by_key = proof_cells()
     layers = own_layer_causes() if own_mode else None
     main_moved = main_proofs.filter(pl.col("direcao").is_in(["nova", "retirada"]))
-    complete = complete_flip_proofs(base_cfg, map_, common, by_key, names) if common else None
+    complete = complete_flip_proofs(base_cfg, map_, common, by_key, names, docs) if common else None
     rows, exceptions, own_controls = [], {}, []
     sa, sb = (sides[s]["sens"] for s in ("a", "b"))
     for r in sa.join(sb, on="scenario", suffix="@b").iter_rows(named=True):
@@ -915,10 +959,10 @@ def scenario_recount(cfg: dict, map_: dict, names: tuple, accept: bool, main_pro
                     subs = sides[s]["subs"][fallback[lab]]["substituted_rows"] if len(sides[s]["subs"]) == len(fallback) else None
                     extra_fields_ok &= used == r.get("rows_with_fallback" + side_r) and subs == r.get("substituted_rows" + side_r)
             if own_mode:  # primeira passada sem maturação; a maturação se prova pela recontagem e pelas mudanças de elegibilidade puras dessa passada
-                first = prove(scen_cfg, map_, frames[0], frames[1], by_key, names, accept, own=own_context(scen_cfg, layers, by_key, names, {}))
+                first = prove(scen_cfg, map_, frames[0], frames[1], by_key, names, accept, own=own_context(scen_cfg, layers, by_key, names, {}), docs=docs)
                 maturity, mat_info = maturity_proof(scen_cfg, frames, first)
                 own = own_context(scen_cfg, layers, by_key, names, maturity)
-                proofs = prove(scen_cfg, map_, frames[0], frames[1], by_key, names, accept, own=own)
+                proofs = prove(scen_cfg, map_, frames[0], frames[1], by_key, names, accept, own=own, docs=docs)
                 extra_fields_ok &= all(mat_info["recontagem_igual"].values())
                 uses_maturity = proofs.filter(pl.col("provada") & pl.col("provas_de_motivo_proprio").fill_null("").str.contains("insufficient_prior_history:")).height
                 mat_info["usa_maturacao"] = uses_maturity
@@ -930,13 +974,17 @@ def scenario_recount(cfg: dict, map_: dict, names: tuple, accept: bool, main_pro
                     bare = own_context(scen_cfg, {"marcas": {}, "escopo": {}, "recalculo": {}}, {}, (names[0], names[1], {}), {})
                     bare["fontes"] = {}
                     neg = prove(scen_cfg, map_, frames[0], frames[1], by_key, names, accept, own=bare).join(used, on=KEY, how="semi")
-                    swaps = swapped_controls(scen_cfg, map_, frames, by_key, names, accept, layers, maturity, proofs)
-                    own_controls.append({"scenario": lab, "com_motivo_proprio": used.height, "provadas_sem_as_causas": int(neg["provada"].sum()),
+                    swaps = swapped_controls(scen_cfg, map_, frames, by_key, names, accept, layers, maturity, proofs, docs)
+                    alien = docs.alheias() if docs else None  # a demonstração de outra companhia não prova o motivo desta
+                    by_statement = proofs.filter(pl.col("provada") & pl.col("provas_de_motivo_proprio").fill_null("").str.contains(":demonstracao:")).select(KEY)
+                    wrong = prove(scen_cfg, map_, frames[0], frames[1], by_key, names, accept, own=own, docs=alien).join(by_statement, on=KEY, how="semi")
+                    own_controls.append({"scenario": lab, "com_motivo_proprio": used.height, "pela_demonstracao": by_statement.height,
+                                         "provadas_com_documento_alheio": int(wrong["provada"].sum()), "provadas_sem_as_causas": int(neg["provada"].sum()),
                                          "marca_trocada_aplicaveis": swaps["marca"][0], "marca_trocada_ainda_provadas": swaps["marca"][1],
                                          "linha_trocada_aplicaveis": swaps["linha"][0], "linha_trocada_ainda_provadas": swaps["linha"][1],
                                          "maturacao": json.dumps(mat_info, ensure_ascii=False)})
             else:
-                proofs = prove(scen_cfg, map_, frames[0], frames[1], by_key, names, accept)
+                proofs = prove(scen_cfg, map_, frames[0], frames[1], by_key, names, accept, docs=docs)
             moved = proofs.filter(pl.col("direcao").is_in(["nova", "retirada"])).select(*KEY, "direcao", "provada")
         elif lab.startswith("minimo_") or lab in extra_labels:
             kind = "derivado_da_main"
@@ -1005,14 +1053,15 @@ def scenario_recount(cfg: dict, map_: dict, names: tuple, accept: bool, main_pro
                 write(used.with_columns(pl.lit(lab).alias("scenario")), f"cenario_motivo_proprio_{lab}.csv")
     schema = {"scenario": pl.String, "mudou": pl.String, "tipo": pl.String, "chamada_a": pl.Int64, "chamada_b": pl.Int64, "saem": pl.Int64, "entram": pl.Int64,
               "provadas": pl.Int64, "provada": pl.Boolean, "motivo": pl.String}
-    controls = pl.DataFrame(own_controls, schema={"scenario": pl.String, "com_motivo_proprio": pl.Int64, "provadas_sem_as_causas": pl.Int64,
+    controls = pl.DataFrame(own_controls, schema={"scenario": pl.String, "com_motivo_proprio": pl.Int64, "pela_demonstracao": pl.Int64,
+                                                  "provadas_com_documento_alheio": pl.Int64, "provadas_sem_as_causas": pl.Int64,
                                                   "marca_trocada_aplicaveis": pl.Int64, "marca_trocada_ainda_provadas": pl.Int64,
                                                   "linha_trocada_aplicaveis": pl.Int64, "linha_trocada_ainda_provadas": pl.Int64, "maturacao": pl.String})
     return pl.DataFrame(rows, schema=schema), exceptions, (complete if complete is not None else pl.DataFrame()), controls
 
 
 def lock_config(m, cfg: dict, map_: dict, causes_: list, rows: list, winsor_exceptions: list, scenario_exceptions: dict, removed: list, removed_dict: list,
-                added: list = (), added_dict: list = ()) -> dict:
+                added: list = (), added_dict: list = (), altered_dict: list = ()) -> dict:
     history = {"group": "company_id", "columns": {"company_rows_main": {"count": "rows"},
                                                   "company_rows_common": {"count": "rows", "where": "complete_" + cfg["minimum_observation_scenarios"]["common_set"]},
                                                   "prior_eligible_formations": {"count": "prior_dates", "table": "estado_empresa_data.parquet", "date": "formation_date",
@@ -1022,7 +1071,7 @@ def lock_config(m, cfg: dict, map_: dict, causes_: list, rows: list, winsor_exce
             "column_map": {k: v for k, v in map_.items() if k not in removed}, "causes": causes_, "row_causes": rows,
             "winsorization": {"suffixes": SUFFIXES, "date_column": "signal_date", "source_date_column": "formation_date", "max_relative_change": 0.10,
                               "exceptions": winsor_exceptions},
-            "history": history, "dictionary": {"file": "dicionario.parquet", "altered": [], "added": list(added_dict), "removed": removed_dict},
+            "history": history, "dictionary": {"file": "dicionario.parquet", "altered": list(altered_dict), "added": list(added_dict), "removed": removed_dict},
             "scenarios": {"file": "sensibilidade.parquet", "key": "scenario", "tolerance": m.SCENARIO_TOLERANCE, "exceptions": scenario_exceptions, "added": [],
                           "removed": []}}
 
@@ -1111,6 +1160,37 @@ def audited_rows(m, map_: dict, extras: dict, proven: pl.DataFrame, removed: lis
     return {"linhas_so_num_lado": only.height, "linhas_so_num_lado_sem_causa": loose_rows.height, "colunas_comparadas": len(columns), "celulas": cells.height,
             "por_causa": dict(sorted(cells.group_by(pl.col("causa").fill_null("sem_causa")).len().iter_rows())),
             "exemplos_sem_causa": loose.select(*KEY, "coluna", "valor_a", "valor_b").head(30).rows(), "esquema": schema, "ok": ok}
+
+
+def new_columns_copied(columns: list) -> dict:
+    """{coluna nova preenchida em observacoes_auditadas: os valores são, linha a linha, os da formação B}. A formação já teve a coluna aceita (comparar_formacao: coberta
+    por regra do recibo e igual ao painel); uma coluna que a formação não tem reprova."""
+    if not columns:
+        return {}
+    path = _C.FORMATION / "B/resultado/painel_formacao.parquet"
+    there = [c for c in columns if c in pl.read_parquet_schema(path)]
+    day_ = pl.col("formation_date").cast(pl.String).str.slice(0, 10)
+    a, b = (pl.read_parquet(p, columns=[*KEY, *there]).with_columns(day_) for p in (B / "observacoes_auditadas.parquet", path))
+    j = a.join(b, on=KEY, how="left", suffix="@formacao")
+    return {c: c in there and j.filter(pl.col(c).ne_missing(pl.col(c + "@formacao"))).height == 0 for c in columns}
+
+
+def program_texts(removed: list) -> list:
+    """As variáveis cujo texto no dicionário mudou e é, em B, o do programa (preparation.dictionary.NEW_DICTIONARY): a mudança é do texto, não do dado. Uma mudança que
+    não seja a do programa fica sem declaração, e a trava-mestra a reprova."""
+    from marketdata.services.preparation.dictionary import NEW_DICTIONARY
+
+    a, b = (pl.read_parquet(p / "dicionario.parquet") for p in (OLD_BASE, B))
+    fields = [c for c in ("definition", "unit", "limitation") if c in a.columns and c in b.columns]
+    others = [c for c in a.columns if c in b.columns and c not in ("variable", *fields)]
+    out = []
+    for r in a.join(b, on="variable", suffix="@b").iter_rows(named=True):
+        text = NEW_DICTIONARY.get(r["variable"])
+        if r["variable"] in removed or not text or all(r[c] == r[c + "@b"] for c in [*fields, *others]):
+            continue
+        if all(r[c] == r[c + "@b"] for c in others) and all(r[c + "@b"] == dict(zip(("definition", "unit", "limitation"), text))[c] for c in fields):
+            out.append(r["variable"])
+    return sorted(out)
 
 
 def gretl_check(cfg: dict, removed: list, added: list = (), rows_ok: bool = True) -> dict:
@@ -1232,10 +1312,11 @@ def main(c, variante: str = None, motivos_proprios: bool = None, nome_pela_trilh
     strong = strong_rows(extras, base)
     names = rule_names()
     frames = audit_frames(cfg)
-    sample_rows = sample_proofs(cfg, map_, names, frames, accept_eligibility_only=accept)
+    docs = document_proofs(cfg, map_, names)
+    sample_rows = sample_proofs(cfg, map_, names, frames, accept_eligibility_only=accept, docs=docs)
     sample_rows.write_csv(CAUSES / "linhas_amostra_provas.csv")
     exact = exact_moves(sample_rows)
-    negative = negative_controls(cfg, map_, names, frames, sample_rows, accept)
+    negative = negative_controls(cfg, map_, names, frames, sample_rows, accept, docs)
     proven_rows = sample_rows.filter(pl.col("provada")).select(KEY)
     # a população da winsorização é a das linhas elegíveis em A e em B: a causa forte vale nas linhas das duas bases, e a linha que mudou de elegibilidade com prova
     audited = pl.concat([m.day(pl.read_parquet(f / "observacoes_auditadas.parquet", columns=[*KEY, "reference_date"])) for f in (OLD_BASE, B)]).unique()
@@ -1246,7 +1327,7 @@ def main(c, variante: str = None, motivos_proprios: bool = None, nome_pela_trilh
         extras["por_demonstracao"].filter(pl.col("tipo") == "forte")["@origem"].to_list())
     main_scen, main_exceptions = scenario_proofs(cfg, map_, origins, pl.concat([strong, proven_rows]).unique(), sample_rows)
     main_scen = main_scen.filter(pl.col("scenario") == "main")
-    others, scenario_exceptions, complete, own_controls = scenario_recount(cfg, map_, names, accept, sample_rows, own_mode)
+    others, scenario_exceptions, complete, own_controls = scenario_recount(cfg, map_, names, accept, sample_rows, own_mode, docs)
     own_controls.write_csv(CAUSES / "controles_motivos_proprios.csv")
     if complete.height:
         complete.write_csv(CAUSES / "complete_comum_provas.csv")
@@ -1272,7 +1353,8 @@ def main(c, variante: str = None, motivos_proprios: bool = None, nome_pela_trilh
         limit_origins = sorted({o for v in winsor_vars for o in (map_.get(v) or [])})
         causes_.append({"name": "elegibilidade_formacao_provada", "max_relative_change": 0.0,
                         "source": {"kind": "keys", "key": KEY, "path": str(write(flips, "elegibilidade_formacao_provada.csv")), "columns": limit_origins}})
-    lock = lock_config(m, cfg, map_, causes_, rows, winsor_exceptions, scenario_exceptions, removed, removed_dict, added, added_dict)
+    altered_dict = program_texts(removed_dict)
+    lock = lock_config(m, cfg, map_, causes_, rows, winsor_exceptions, scenario_exceptions, removed, removed_dict, added, added_dict, altered_dict)
     path = OUT / "configuracao.json"
     write_json(path, lock)
     r = run(path)
@@ -1285,6 +1367,7 @@ def main(c, variante: str = None, motivos_proprios: bool = None, nome_pela_trilh
     res = {"tudo_ok": r["tudo_ok"], "checagens": {k: v["situacao"] for k, v in checks.items()},
            "colunas_retiradas_declaradas": {"base_principal": removed, "dicionario": removed_dict, "dicionario_sem_coluna": stale_dict},
            "colunas_novas_declaradas": {"base_principal": added, "dicionario": added_dict},
+           "textos_do_programa_no_dicionario": altered_dict,
            "linhas": {k: checks["linhas"].get(k) for k in ("novas", "retiradas", "sem_causa")}, "linhas_causas": row_info,
            "amostra_principal": sample | {"esperada": EXPECTED_SAMPLE, "a_igual_a_esperada": sample["a"] == EXPECTED_SAMPLE,
                                             "amostra_principal_mudou": sample["a"] != sample["b"]},
@@ -1319,11 +1402,12 @@ def main(c, variante: str = None, motivos_proprios: bool = None, nome_pela_trilh
                                "sem_nome_de_regra": sample_rows.filter(pl.col("provada") & pl.col("regras").is_null()).select(KEY).rows()}
     new_cols = [c for c in audit_added if c in pl.read_parquet_schema(B / "observacoes_auditadas.parquet")]
     filled = {c: int(pl.read_parquet(B / "observacoes_auditadas.parquet", columns=[c])[c].is_not_null().sum()) for c in new_cols}
-    res["coluna_nova_em_observacoes"] = {"preenchidas": filled, "ok": not any(filled.values())}
+    copied = new_columns_copied([c for c, n in filled.items() if n])
+    res["coluna_nova_em_observacoes"] = {"preenchidas": filled, "iguais_a_formacao": copied, "ok": all(copied.values())}
     res["gretl"] = gretl_check(cfg, removed, added, rows_ok=not (checks["linhas"].get("sem_causa") or 0) and bool(sample_rows["provada"].all()))
     res["origem"] = origin_proof(formation["sha256"]["painel_B"])
     res["controles_motivos_proprios"] = {"por_cenario": own_controls.rows(named=True),
-                                         "ok": bool(((own_controls["provadas_sem_as_causas"] == 0) & (own_controls["marca_trocada_ainda_provadas"] == 0)
+                                         "ok": bool(((own_controls["provadas_sem_as_causas"] == 0) & (own_controls["provadas_com_documento_alheio"] == 0) & (own_controls["marca_trocada_ainda_provadas"] == 0)
                                                      & (own_controls["linha_trocada_ainda_provadas"] == 0)).all()) if own_controls.height else True}
     res["evidencia"] = evidence_chain(own_mode)
     res["pasta_saida"] = OUT.name

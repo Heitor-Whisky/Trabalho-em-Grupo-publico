@@ -453,8 +453,11 @@ def test_code_identity_ignores_line_endings(tmp_path):
 
 REFERENCIA_R3 = ROOT / "versionado/audits/cadeia_base_20261212/referencia_r3"
 # só estas funções mudam na migração: os caminhos e chaves vêm da configuração (_bind, decided), a identidade é a dos módulos, e o Bloco 8 está aqui
-ADAPTADAS = {"trava": {"column_map", "evidence_chain", "lock_config", "main", "origin_proof", "own_layer_causes", "bloco8"},
-             "recalcular_marcas": {"main"}, "recontar_cenarios": {"main"}, "copiar_base": {"approved_lock", "main", "stale_evidence"}}
+ADAPTADAS = {"trava": {"column_map", "evidence_chain", "lock_config", "main", "origin_proof", "own_layer_causes", "bloco8",
+                       # 28/12/2026: a prova pelo documento (provas_documento.py), que a rodada5 não tinha
+                       "prove", "sample_proofs", "negative_controls", "complete_flip_proofs", "swapped_controls", "scenario_recount", "maturity_proof",
+                       "own_reasons_proven"},
+             "recalcular_marcas": {"main", "revisions", "Names"}, "recontar_cenarios": {"main"}, "copiar_base": {"approved_lock", "main", "stale_evidence"}}
 MODULOS = {"trava": "trava", "recalcular_marcas": "recalcular_marcas", "recontar_cenarios": "recontar_cenarios", "copiar_base": "copiar"}
 
 

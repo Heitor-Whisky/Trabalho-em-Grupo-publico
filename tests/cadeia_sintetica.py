@@ -450,6 +450,29 @@ def write_layers(folder: Path, layers: dict) -> dict:
     return {n: sha(folder / n) for n in LAYER_OUTPUTS}
 
 
+LATE = (COMPANIES[2], ("2021-06-30", "2021-09-30", "2021-12-31"))  # as demonstrações que a rodada anterior só tinha na versão 2, entregue depois
+
+
+def restated_later(frame: pl.DataFrame) -> pl.DataFrame:
+    """O painel, a trilha ou a lista de documentos como a rodada anterior os via: as demonstrações de LATE só na versão 2, entregue em 2023-05-02."""
+    company, refs = LATE
+    hit = (pl.col("company_id") == company) & pl.col("reference_date").is_in(refs)
+    out = []
+    for c, kind in frame.schema.items():
+        if c in ("observation_document", "document_key"):
+            new = pl.col(c).str.replace(r"\|1\|(\d+)$", "|2|9$1")
+        elif c == "component_documents":
+            new = pl.col(c).list.eval(pl.element().str.replace(r"\|1\|(\d+)$", "|2|9$1"))
+        elif c == "filing_version":
+            new = pl.lit(2, kind)
+        elif c in ("knowledge_date", "result_available_from", "filing_date"):
+            new = pl.lit("2023-05-02T00:00:00" if c == "knowledge_date" and "assets" in frame.columns else "2023-05-02")
+        else:
+            continue
+        out.append(pl.when(hit).then(new).otherwise(pl.col(c)).alias(c))
+    return frame.with_columns(out)
+
+
 def layers_of(formation_b: Path, trail: Path, lineage: Path, documents: Path, accounts: list, sources: live_base.FlagSources, cfg: dict) -> dict:
     """As camadas pelas funções da base viva, como a etapa camadas.main as faz."""
     lineage_rows = live_base.lineage(lineage, live_base.lineage_variables(cfg))
@@ -461,18 +484,22 @@ def layers_of(formation_b: Path, trail: Path, lineage: Path, documents: Path, ac
 
 
 def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, corte: date = None, fca: bool = False, sinais: bool = False,
-           a_antiga: date = None) -> Path:
+           a_antiga: date = None, versao1: bool = False) -> Path:
     """Monta o mundo em ``raiz`` e devolve a configuração da cadeia (config/cadeia_base/sintetica.json, caminhos relativos à raiz e o motor em raiz/motor).
     Com ``capitalizacao``, a formação lê o valor de mercado de uma tabela (data/research/cap_antiga); com ``retornos``, ela lê correções de
     retorno (data/research/ret_antigo); com ``corte``, o mercado da base anterior termina nele e data/research/mercado_novo traz a montagem; com ``fca``,
     a base anterior tem os FCAs de que a decisão fca_situation precisa; com ``sinais`` (e ``capitalizacao``), a formação corrige momento e betas por uma série da
     B3 sem proventos (data/research/serie_antiga), e a base tem as variáveis deles; com ``a_antiga``, a formação A da base anterior lê outro mercado, que para
-    nesse dia antes do corte (a cadeia que vem do Bloco 8), e só a B lê o que a montagem estende."""
+    nesse dia antes do corte (a cadeia que vem do Bloco 8), e só a B lê o que a montagem estende; com ``versao1``, a rodada nova acha a versão 1 de três
+    demonstrações que a anterior só conhecia pela reapresentação (LATE)."""
     raiz = Path(raiz)
     live, motor = raiz / "data/live", raiz / "motor"
     panel, trail, docs, accounts = statements()
     if capitalizacao:
         panel = panel.drop("market_value_date")  # vem da tabela de capitalização, pela formação
+    new_panel, new_trail, new_docs = panel, trail, docs
+    if versao1:
+        panel, trail, docs = (restated_later(f) for f in (panel, trail, docs))
     # a rodada anterior: o painel r1, a release da base anterior (r1_base, o mesmo painel) e a pasta da rodada no motor
     write_json(raiz / "versionado/live/versao_substituida.json", {"version": "versao_substituida_sintetica", "reread_in_force": True})  # a regra da leitura na versão em vigor
     release(live, OLD, "r0", panel, trail, docs)
@@ -531,6 +558,9 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, cort
     if retornos:
         inputs |= window_alerts(inputs["returns"], raiz / "data/research/alertas")
     cfg = base_config(inputs, old_staging / "base/resultado")
+    if versao1:  # um motivo próprio de cenário que é da demonstração em vigor: a idade dela
+        cfg["sensitivity_scenarios"] = [*cfg["sensitivity_scenarios"], ["idade_maxima_120_dias", {"maximum_statement_age_days": 120}]]
+    cfg["quality_gate"] = True  # como a base publicada: o portão relê as saídas e o registro das causas de estresse, e a vigia vê
     if retornos:
         cfg["window_alerts"] = {"neutral_values": ["concordante", "corrigido_para_b3", "saida_opa_dinheiro"]}
         cfg["quality_flags"]["dividend_test_state"] = True
@@ -556,9 +586,10 @@ def montar(raiz: Path, capitalizacao: bool = False, retornos: bool = False, cort
     write_json(old_chain / "camadas/relatorio.json", {"tudo_ok": True, "sha256": layer_sha})
     main = pl.read_parquet(old_base / "base_principal.parquet")
     # a rodada nova: os mesmos dados (salvo ``mudar``), a release r2 e a pasta da rodada
-    release(live, NEW, OLD_BASE_LABEL, panel, trail, docs)
-    pl.DataFrame(schema={"coluna": pl.String, "company_id": pl.String, "causa": pl.String}).write_parquet(live / NEW / f"mudancas_vs_{OLD_BASE_LABEL}.parquet")
-    run_folder(motor / f"vivo_{NEW}", trail, docs, accounts)
+    release(live, NEW, OLD_BASE_LABEL, new_panel, new_trail, new_docs)
+    pl.DataFrame([(c, LATE[0], f"{NEW}: documentos novos ou reapresentados da companhia") for c in panel.columns] if versao1 else [],
+                 schema={"coluna": pl.String, "company_id": pl.String, "causa": pl.String}, orient="row").write_parquet(live / NEW / f"mudancas_vs_{OLD_BASE_LABEL}.parquet")
+    run_folder(motor / f"vivo_{NEW}", new_trail, new_docs, accounts)
     write_json(live / "catalogo_live.json", {"latest": NEW, "releases": {OLD: {}, OLD_BASE_LABEL: {}, NEW: {"panel": f"data/live/{NEW}/painel_fundamentos.parquet"}}})
     rel = lambda p: Path(p).relative_to(raiz).as_posix()
     config = {"descricao": "mundo sintético da cadeia da base (tests/cadeia_sintetica.py)", "rotulo": NEW, "anterior": OLD_BASE_LABEL, "rotulo_base": NEW_BASE_LABEL,
