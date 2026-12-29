@@ -19,7 +19,7 @@
     "RAIZ4.B3": {
       "codigo": "RAIZ55",
       "desde": "2026-11-03",
-      "documento": "Ofício Circular 022/2026-VPE da B3: RAIZ4 (PN) passa a RAIZ55 (PNA) e o fator de cotação vai de 1 a 100"
+      "documento": "Ofício Circular 022/2026-VPE da B3, sha256 3a9c3274b7b3376f0035a9eaa76146e3bf3390cde520b0f0af38caff54ebe5c9: RAIZ4 (PN) passa a RAIZ55 (PNA) e o fator de cotação vai de 1 a 100"
     }
   },
   "deslistagem": "versionado/live/deslistagem/registro_deslistagem.csv",

@@ -299,10 +299,20 @@ def test_shares_of_another_company_are_added_at_their_close_on_the_exit_day():
         righted(bars=both)
 
 
+def test_raizen_has_the_three_rights_of_the_b3_letter():
+    table = pl.read_csv(ROOT / "versionado/live/direitos_subscricao/direitos_subscricao.csv", infer_schema_length=0).filter(pl.col("simbolo_b3") == "RAIZ4.B3")
+    # 153,58970572212% of new ON, the same of PNB and 649,30286755628% of units, each quoted per 100 rights (Ofício Circular 022/2026-VPE)
+    assert table.select("direito", "novas_por_acao", RIGHTS_FACTOR).rows() == [
+        ("RAIZ1", "1.5358970572212", "100"), ("RAIZ14", "1.5358970572212", "100"), ("RAIZ16", "6.4930286755628", "100")]
+    assert table["sha256"].n_unique() == 1 and table["dia_ex"].unique().to_list() == ["2026-11-09"]
+
+
 def test_the_versioned_table_is_the_reading_of_the_notices():
     read = lambda p: pl.read_csv(ROOT / p, infer_schema_length=0)
     key = ["company_id", "formation_date"]
-    whole = read("versionado/live/direitos_subscricao/direitos_subscricao.csv")
+    versioned = read("versionado/live/direitos_subscricao/direitos_subscricao.csv")
+    whole = versioned.filter(pl.col("formation_date") < "2025").select(RIGHTS_COLUMNS)  # the windows the v17 has; the ones after it have their own test
+    assert versioned.columns == [*RIGHTS_COLUMNS, RIGHTS_FACTOR] and versioned.filter(pl.col("formation_date") < "2025")[RIGHTS_FACTOR].is_null().all()
     table, shares = whole.filter(pl.col("tipo") == "direito"), whole.filter(pl.col("tipo") == "acao")
     measured = read("versionado/audits/avisos_ipe_20261224/direitos_janelas.csv").filter(pl.col("decisao").is_in(["corrigir", "suspender"])).sort(key)
     late = (pl.col("company_id") == "BR_CVM_025747") & (pl.col("formation_date") == "2024-09-30")

@@ -32,6 +32,8 @@ Uma janela pode ter mais de um direito, com uma linha para cada: a etapa soma to
 
 **Preço por lote.** `preco_do_direito` é o fechamento como a B3 publica. A coluna opcional `fator_cotacao` diz a quantos direitos ele se refere (vazia, 1). Os direitos da Raízen são cotados por 100: R$ 0,29 valem R$ 0,0029 por direito, e o preço mínimo de R$ 0,01 vale R$ 0,0001. `return_rules.rights_quotes` confere com a COTAHIST o preço, o fator e se aquele é mesmo o último fechamento até a saída da janela: rode a cada linha nova, porque sem o Yahoo nenhuma outra conta acusa um preço errado.
 
+Na Raízen (RAIZ4, 09/2026), quem tinha a ação em 06/11/2026 recebeu três direitos, um de cada: o ofício da B3 credita os três sobre a mesma posição. Os três fecharam pela última vez em 03/12/2026, a R$ 0,01 por 100. Juntos valem R$ 0,00096 por ação, 0,30 ponto sobre a entrada de R$ 0,32. O tique que a etapa compara com o limite é medido sobre a véspera do dia ex (R$ 0,28) e vale 0,34 ponto. No dia ex os três ainda valiam R$ 0,0197 por ação, 6,15 pontos: a regra do E10 usa o último fechamento até a saída, igual para todas as companhias, e não o do dia ex.
+
 **Dia ex sem a letra da B3.** Quando a B3 só muda o número de distribuição naquele dia, como na RAIZ55 em 09/11/2026, a linha com documento basta, desde que nenhum provento ou desdobramento do mesmo dia explique a mudança. Fora disso, a etapa para.
 
 Dois casos de dezembro de 2026, iguais para todas as companhias:
