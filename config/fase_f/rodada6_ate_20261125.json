@@ -1,5 +1,5 @@
 {
- "descricao": "Plano B da coleta de janeiro: sem licença da B3 ou do Yahoo até 05/01/2027, a Base 4.0 fecha com o mercado até 25/11/2026 (Heitor, 24/12/2026). O que está aqui troca o campo de mesmo nome de f4_base em rodada6.json; null tira o campo. Conferir com: python scripts/conferir_fase_f.py --variante config/fase_f/rodada6_ate_20261125.json",
+ "descricao": "Reserva da coleta de janeiro: se ela falhar, a Base 4.0 pode fechar com o mercado até 25/11/2026, por decisão do Heitor. O que está aqui troca o campo de mesmo nome de f4_base em rodada6.json; null tira o campo. Conferir com: python scripts/conferir_fase_f.py --variante config/fase_f/rodada6_ate_20261125.json",
  "f4_base": {
   "cadeia": "config/cadeia_base/rodada6_base_ate_20261125.json",
   "mercado": null,

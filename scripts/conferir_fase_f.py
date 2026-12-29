@@ -26,7 +26,7 @@ def main(argv=None) -> int:
     parser.add_argument("--sha256", action="store_true", help="grava o sha256 de cada insumo que é arquivo")
     parser.add_argument("--ano-safra", type=int, help="primeiro ano da safra de sete anos (padrão 2020, uma safra baixada em 2026)")
     parser.add_argument("--saida", help="arquivo JSON do relatório")
-    parser.add_argument("--variante", help="JSON que troca campos de f4_base (plano B sem licença: config/fase_f/rodada6_ate_20261125.json)")
+    parser.add_argument("--variante", help="JSON que troca campos de f4_base (reserva se a coleta de janeiro falhar: config/fase_f/rodada6_ate_20261125.json)")
     args = parser.parse_args(argv)
     relatorio = conferir_rodada.inicial(conferir_rodada.parametros(RODADA, "inicial"), args.pc, args.sha256, args.ano_safra, args.variante, args.saida)
     return int(conferir_rodada.PENDENTE in relatorio["resumo"].values())

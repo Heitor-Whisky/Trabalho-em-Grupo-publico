@@ -205,7 +205,7 @@ def test_lista_vazia_de_insumos_ou_de_regras_deixa_pendente(tmp_path, monkeypatc
 
 
 def test_o_plano_b_so_tira_o_mercado_novo_e_passa_na_mesma_conferencia():
-    """Sem licença da B3 e do Yahoo a base para em 25/11/2026: a cadeia do plano B é a da rodada6 sem o mercado estendido, com nomes próprios."""
+    """Sem a coleta de janeiro a base para em 25/11/2026: a cadeia da reserva é a da rodada6 sem o mercado estendido, com nomes próprios."""
     mod = _modulo()
     cfg = mod.configuracao(_par(), ROOT / "config/fase_f/rodada6_ate_20261125.json")
     assert mod.cadeia_base_opcoes(cfg)["estado"] == mod.OK and mod.mercado_da_rodada(cfg, no_pc=False)["estado"] == mod.OK
