@@ -20,6 +20,11 @@ Decisões que esta etapa sabe ligar, iguais para todas as companhias:
 - ``fca_situation`` (E9 de 13/12/2026): situação do emissor, situação do registro e nome do FCA vigente na formação (``quality_flags.fca_situation``),
   que o controle ``cadastro_na_data`` do quality-gate lê. Só marca: nenhuma linha sai.
 
+A dívida sem arrendamento é variável que a base da trava não lê, e a camada da linhagem (<staging>/camadas/metadados.parquet) só traz as variáveis dela. O preparo
+recusa valor do painel sem o mesmo valor na linhagem, então este passo grava a camada própria, <staging>/base_decisoes/metadados.parquet: as linhas da outra mais as
+da dívida nova, lidas da linhagem publicada da rodada (29/12/2026, ensaio da base). As marcas, as revisões conhecidas e a equivalência de escopo não a usam: a
+equivalência e as revisões só tratam de contas de resultado e de fluxo.
+
 Os textos do dicionário entram no mesmo passo (24/12/2026): a base herda os textos da anterior pela configuração, e uma regra nova os deixa velhos.
 ``textos_do_dicionario`` na configuração da cadeia é o JSON versionado dos textos (marketdata/live/dictionary_texts.py, bloco ``base``). Só o dicionário
 muda, e a conferência o compara entrada por entrada: texto que muda fora do arquivo e das decisões reprova.
@@ -46,6 +51,7 @@ COMPANY_COUNTS = ("company_rows_main", "company_rows_common")
 TEXTS = "textos_do_dicionario"
 TEXT_FIELDS = ("definition", "formula", "unit", "limitation")
 KEY = ["company_id", "formation_date"]
+LINEAGE_FILE = "metadados.parquet"
 TOLERANCE = 1e-9
 
 
@@ -126,6 +132,28 @@ def apply(cfg: dict, decisions: list) -> dict:
     return out
 
 
+def own_lineage(c, cfg: dict, new: dict) -> pl.DataFrame:
+    """A linhagem da base com as decisões: a que ``cfg`` lê, linha a linha, mais a das variáveis que só ``new`` lê, da linhagem publicada da rodada (``c.LINEAGE``).
+    None quando ``new`` não lê variável nova; variável nova que não é a da decisão para."""
+    from marketdata.live import base
+
+    added = sorted(set(base.lineage_variables(new)) - set(base.lineage_variables(cfg)))
+    if not added:
+        return None
+    if added != [DEBT_NEW]:
+        raise SystemExit(f"as decisões leem variável que não é a delas: {added}")
+    before = pl.read_parquet(real(cfg["inputs"]["lineage"]))
+    if before.filter(pl.col("variable") == DEBT_NEW).height:
+        raise SystemExit(f"a linhagem que a trava leu já traz {DEBT_NEW}: a decisão não entra de novo")
+    return pl.concat([before, base.lineage(c.LINEAGE, added).select(before.columns).cast(before.schema)]).sort(base.LINEAGE_KEY)
+
+
+def other_inputs_changed(before: dict, after: dict) -> list:
+    """Os insumos, fora a linhagem, que diferem entre as duas configurações."""
+    a, b = ({k: v for k, v in (cfg.get("inputs") or {}).items() if k != "lineage"} for cfg in (before, after))
+    return changed_keys(a, b)
+
+
 def changed_keys(before: dict, after: dict) -> list:
     return sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
 
@@ -164,16 +192,26 @@ def configurar(c):
         columns |= ({DEBT_NEW} if "debt_without_leases" in decisions else set()) | (set(FCA_COLUMNS) if "fca_situation" in decisions else set())
         new = with_texts(new, read_texts(texts_path), set(pl.read_parquet(before / "dicionario.parquet", columns=["variable"])["variable"]), columns)
     new["output"] = str((out_dir / "resultado").resolve())
+    rows = own_lineage(c, cfg, new)
+    layer = out_dir / LINEAGE_FILE
+    if rows is not None:
+        new["inputs"]["lineage"] = str(layer.resolve())
     changed = changed_keys(cfg, new)
-    allowed = {"features", "sensitivity_scenarios", "quality_flags", "output", "dictionary", "dictionary_overrides"}
-    if set(changed) - allowed or other_features_changed(cfg, new):
+    allowed = {"features", "sensitivity_scenarios", "quality_flags", "output", "dictionary", "dictionary_overrides"} | ({"inputs"} if rows is not None else set())
+    if set(changed) - allowed or other_features_changed(cfg, new) or other_inputs_changed(cfg, new):
         raise SystemExit(f"as decisões mudaram a configuração além das chaves e da variável delas: {changed}")
     out_dir.mkdir(parents=True)
+    lineage = None
+    if rows is not None:
+        rows.write_parquet(layer, compression="zstd")
+        before = cfg["inputs"]["lineage"]
+        lineage = {"antes": {"arquivo": str(before), "sha256": sha(real(before))}, "depois": {"arquivo": str(layer.resolve()), "sha256": sha(layer)},
+                   "acrescentada": DEBT_NEW, "linhas": rows.filter(pl.col("variable") == DEBT_NEW).height}
     target = out_dir / "base.json"
     target.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     summary = {"tudo_ok": True, "decisoes": decisions, "textos": str(texts_path) if texts_path else None,
                "textos_sha256": sha(texts_path) if texts_path else None, "origem": str(source), "origem_sha256": sha(source), "configuracao": str(target),
-               "configuracao_sha256": sha(target), "chaves_mudadas": changed,
+               "configuracao_sha256": sha(target), "chaves_mudadas": changed, "linhagem": lineage,
                "base_da_trava_sha256": sha(origin / "resultado" / "base_principal.parquet"), "identidade": identity(c, *modules(*IDENTITY))}
     write_json(c.O / "decisoes/configuracao.json", summary)
     print(json.dumps({"configuracao": str(target), "decisoes": decisions, "chaves_mudadas": changed}, ensure_ascii=False))
@@ -388,9 +426,10 @@ def columns_check(a: pl.DataFrame, b: pl.DataFrame, decisions: list, proof: dict
             "colunas_mudadas": diffs, "colunas_mudadas_fora_das_decisoes": bad}
 
 
-def compare(sides: dict, decisions: list, cfg: dict, panel: pl.DataFrame = None) -> dict:
+def compare(sides: dict, decisions: list, cfg: dict, panel: pl.DataFrame = None, lineage: dict = None) -> dict:
     """A base com as decisões contra a da trava. ``sides``: {"a"|"b": {"base_principal", "observacoes_auditadas", "limites" ({sufixo: frame}),
-    opcionais "base_gretl", "sensibilidade", "filtros_perdas", "manifest"}}; ``cfg`` a configuração com as decisões."""
+    opcionais "base_gretl", "sensibilidade", "filtros_perdas", "manifest"}}; ``cfg`` a configuração com as decisões; ``lineage``, a troca da linhagem que
+    configurar-decisoes registrou."""
     A, B = sides["a"], sides["b"]
     w = cfg.get("winsorization") or {}
     by = w.get("by")
@@ -416,7 +455,7 @@ def compare(sides: dict, decisions: list, cfg: dict, panel: pl.DataFrame = None)
     out["divida"] = debt_value_check(B["base_principal"], panel) if "debt_without_leases" in decisions else {"ok": True}
     out["gretl"] = gretl_check(A, B, out["tabelas"]["base_principal"], cfg)
     out["sensibilidade"] = scenarios_check(A, B, out["tabelas"]["base_principal"])
-    out["manifest"] = manifest_check(A, B)
+    out["manifest"] = manifest_check(A, B, lineage)
     out["tudo_ok"] = (all(t["tudo_ok"] for t in out["tabelas"].values()) and not out["elegibilidade"]["sem_prova"]
                       and not out["winsorizacao"]["fora_dos_limites"] and not out["winsorizacao"]["limites_mudados_sem_populacao"]
                       and out["divida"]["ok"] and out["gretl"]["ok"] and out["sensibilidade"]["ok"] and out["manifest"]["ok"])
@@ -503,11 +542,17 @@ def scenarios_check(A: dict, B: dict, main: dict) -> dict:
     return out
 
 
-def manifest_check(A: dict, B: dict) -> dict:
-    """Revisão do PR 116, A4: o preparo das decisões roda fora da vigia; os insumos e o código que ele gravou no manifest são os da base da trava."""
+def manifest_check(A: dict, B: dict, lineage: dict = None) -> dict:
+    """Revisão do PR 116, A4: o preparo das decisões roda fora da vigia; os insumos e o código que ele gravou no manifest são os da base da trava. Com a camada
+    própria da linhagem (``lineage``), só ela troca: um arquivo por outro, cada um com o sha256 registrado em configurar-decisoes."""
     if "manifest" not in A or "manifest" not in B:
         return {"ok": False, "nota": "manifest ausente"}
-    ins = A["manifest"].get("inputs") == B["manifest"].get("inputs")
+    a, b = A["manifest"].get("inputs"), B["manifest"].get("inputs")
+    if lineage is None:
+        ins = a == b
+    else:
+        gone, new = (sorted({k: v for k, v in x.items() if y.get(k) != v}.values()) for x, y in ((a, b), (b, a)))
+        ins = gone == [lineage["antes"]["sha256"]] and new == [lineage["depois"]["sha256"]]
     code = A["manifest"].get("code_sha256") == B["manifest"].get("code_sha256")
     return {"ok": ins and code, "insumos_iguais": ins, "codigo_igual": code}
 
@@ -541,6 +586,11 @@ def conferir(c):
     trava_sha = config.get("base_da_trava_sha256")
     if trava_sha and sha(result_a / "base_principal.parquet") != trava_sha:  # revisão do PR 116, M2
         raise SystemExit("a base da trava mudou depois de configurar-decisoes: rode a trava e as decisões de novo")
+    lineage = config.get("linhagem")
+    cfg_a, cfg_b = read_json(current(c)[0] / "base.json"), read_json(target)
+    rows = own_lineage(c, cfg_a, cfg_b)
+    if (rows is None) != (lineage is None) or (rows is not None and not rows.equals(pl.read_parquet(folder(c) / LINEAGE_FILE))):
+        raise SystemExit("a linhagem da base com as decisões não é a da trava mais a da dívida nova: rode configurar-decisoes de novo")
     panel = None
     if "debt_without_leases" in decisions:  # revisão do PR 116, B3 da segunda conferência: sem o painel a dívida não é conferida, e a etapa para
         need = ["company_id", "reference_date", DEBT_NEW, "assets"]
@@ -556,7 +606,7 @@ def conferir(c):
     texts_path = texts_file(c)
     if (sha(texts_path) if texts_path else None) != config.get("textos_sha256"):
         raise SystemExit("os textos do dicionário mudaram depois de configurar-decisoes: rode de novo")
-    result = compare({"a": read_side(result_a), "b": read_side(result_b)}, decisions, read_json(target), panel)
+    result = compare({"a": read_side(result_a), "b": read_side(result_b)}, decisions, cfg_b, panel, lineage)
     result["dicionario"] = dictionary_check(*(pl.read_parquet(r / "dicionario.parquet") for r in (result_a, result_b)), read_texts(texts_path) if texts_path else None, decisions)
     result["tudo_ok"] = result["tudo_ok"] and result["dicionario"]["ok"]
     shas = {n: sha(p) for n, p in ((p.relative_to(result_b).as_posix(), p) for p in sorted(result_b.rglob("*")) if p.is_file())}
