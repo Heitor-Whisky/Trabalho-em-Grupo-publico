@@ -83,6 +83,7 @@ REASON_CAUSE = {
     "accepted_quarters_mix_accounting_bases_within_fiscal_year": "basis_incompatible_overlap",
     "disclosed_EBITDA_judge_unusable": "indicator_scope_unresolved", "disclosed_EBITDA_judge_ambiguous": "indicator_scope_unresolved",
     "disclosed_EBITDA_implied_DDA_outside_source_band": "indicator_scope_unresolved",
+    "disclosed_EBITDA_labelled_consolidated_not_proven_by_individual_DDA": "indicator_scope_unresolved",
     "disclosed_EBITDA_older_than_statements_read_in_restated_view": "indicator_scope_unresolved",
     "disclosed_EBITDA_statement_dates_unknown_in_restated_view": "indicator_scope_unresolved",
     "external_disclosure_not_validated": "indicator_scope_unresolved", "external_disclosure_proof_not_accepted": "indicator_scope_unresolved",

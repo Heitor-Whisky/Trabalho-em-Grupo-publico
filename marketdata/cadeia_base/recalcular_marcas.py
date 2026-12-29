@@ -26,7 +26,8 @@ Para cada marca, a mesma forma de prova:
    fontes_mudadas não tem nome. Célula que decide sem nome: sem prova.
 
 Marcas: revisao_conhecida_nao_usada (marketdata.live.base.known_revisions; controle a mais: a linhagem de A com a tabela de documentos de B não muda a
-marca, senão a causa é a tabela de documentos), ttm_rotas_divergentes (base.ttm_conflicts), salto_ativo (quality_flags.flag_columns) e
+marca, senão a causa é a tabela de documentos; a marca que só se acende por documentos que o outro release não tinha, e que se apaga sem eles, é provada por esses
+documentos, citados: lit_by_new_documents), ttm_rotas_divergentes (base.ttm_conflicts), salto_ativo (quality_flags.flag_columns) e
 escopo_equivalente_b3 (frame.prepare_frame). Grava recalculo_marcas/provas.csv (uma linha por linha e marca que mudou) e recalculo_marcas/resumo.json
 (fidelidade, contagens, a identidade deste script e o sha256 das entradas). Só lê; nada no motor muda.
 
@@ -45,9 +46,10 @@ import pandas as pd
 import polars as pl
 
 from marketdata.cadeia_base.comum import approved_preflight, assert_writable, guard_published, read_json
+from marketdata.cadeia_base.provas_documento import withdrawn
 from marketdata.live import base, rules as rule_files
 from marketdata.live.update import LINEAGE_MARK_COLUMNS, _read_marks_source
-from marketdata.services import quality_flags as qf
+from marketdata.services import dre_route, quality_flags as qf
 from marketdata.services.preparation.common import lineage_dependencies
 from marketdata.services.preparation.frame import prepare_frame
 from marketdata.services.version_in_force import WARNING
@@ -132,7 +134,7 @@ class Names:
         # o caminho das derivadas do release (release.rule_check: attach_cells com as regras do recibo e fontes_mudadas com mudou_valor)
         self.rules = rule_files.load([Path(r["arquivo"]) for r in read_json(ROOT / RECEIPT)["regras"]], ROOT)
         self.moved = pl.read_parquet(PUBLICATION / "fontes_mudadas.parquet").filter("mudou_valor")
-        self.derived, self.doc_cache, self.inherit_controls = {}, {}, {}
+        self.derived, self.doc_cache, self.route_cache, self.inherit_controls = {}, {}, {}, {}
         d = pl.read_csv(LAYER_DIFF, infer_schema_length=0)
         self.scope = {}
         for co, ref, var, rule in d.filter((pl.col("camada") == "equivalencia_escopo_b3") & pl.col("regra").is_not_null()).select(
@@ -152,6 +154,32 @@ class Names:
             self.doc_cache[k] = {(r, v): (f, frozenset(d or [])) for r, v, f, d in t.iter_rows()}
         return self.doc_cache[k]
 
+    def single_route(self, co, ref, var) -> list:
+        """A conta da DRE que mudou de rota, com o mesmo valor, porque a rota única (services/dre_route.py) a prendia a outra conta que uma regra deste release
+        corrigiu: num dos lados a conta traz o aviso de que a rota única a mudou e está na rota da conta corrigida; no outro não traz; e a conta corrigida, com nome
+        de regra na célula exata, também mudou de rota entre os lados. Devolve 'rota_unica:<regra>@<conta corrigida>'."""
+        accounts = dre_route.DEFAULT["accounts"]
+        if var not in accounts:
+            return []
+        if co not in self.route_cache:
+            self.route_cache[co] = {s: {(r, v): (x, route, set(w or [])) for r, v, x, route, w in (
+                pl.scan_parquet(SIDES[s]["linhagem"]).filter((pl.col("company_id") == co) & pl.col("variable").is_in(accounts))
+                .select(day("reference_date").alias("reference_date"), "variable", "value", "calculation_route", "calculation_warnings").collect().iter_rows())}
+                for s in ("a", "b")}
+        sides = self.route_cache[co]
+        mine = {s: sides[s].get((ref, var)) for s in sides}
+        if not all(mine.values()) or mine["a"][0] is None or mine["a"][0] != mine["b"][0] or mine["a"][1] == mine["b"][1]:
+            return []
+        forced = [s for s in sides if dre_route.WARNING in mine[s][2]]
+        if len(forced) != 1:
+            return []
+        out = set()
+        for other in accounts:
+            cells = {s: sides[s].get((ref, other)) for s in sides}
+            if other != var and all(cells.values()) and cells["a"][1] != cells["b"][1] and cells[forced[0]][1] == mine[forced[0]][1]:
+                out |= {f"rota_unica:{r}@{other}" for r in self.marks.get((co, ref, other), ())}
+        return sorted(out)
+
     def inherited(self, co, ref, var, extra_doc: bool = False, unchanged_differs: bool = False, other_date: bool = False) -> list:
         """A herança decidida por Heitor (15:02 e 15:05 UTC): os operandos do índice vêm da fórmula na trilha (iguais nos dois lados); ao menos um tem nome de regra
         na célula exata (fontes_mudadas, mesmo com mudou_valor falso); todo operando sem nome cita os mesmos documentos em A e em B; e os documentos do índice são
@@ -166,7 +194,7 @@ class Names:
         ops = sorted(set(forms["b"].split("/")))
         if len(ops) != 2:
             return []
-        named = {o: sorted(self.marks.get((co, ref, o), ())) for o in ops}
+        named = {o: sorted(self.marks.get((co, ref, o), ())) or self.single_route(co, ref, o) for o in ops}
         changed, unchanged = [o for o in ops if named[o]], [o for o in ops if not named[o]]
         if not changed:
             return []
@@ -254,6 +282,23 @@ def verdict(res: dict, row: dict, lit: set, deciding: list, named: bool, ref_sam
 
 # --- revisao_conhecida_nao_usada ---------------------------------------------------------------------------------------------------------------
 
+def lit_by_new_documents(side: str, row: dict, full: dict, lineage: dict, only: dict) -> list:
+    """Os documentos que acendem a marca no lado aceso, se todos existem só no release desse lado e a marca se apaga sem eles: known_revisions refeita na linha com
+    esses documentos fora da linhagem e da tabela de documentos. Vazio quando algum documento que acende está nos dois releases, ou quando a marca continua acesa."""
+    at = (pl.col("company_id") == row["company_id"]) & (pl.col("formation_date") == row["formation_date"])
+    used = set(full[side].filter(at)["documento_usado"].to_list())
+    if not used or not used <= only[side]:
+        return []
+    ref = row["reference_date" if side == "a" else "reference_date@b"]
+    cells = lineage[side].filter((pl.col("company_id") == row["company_id"]) & (pl.col("reference_date") == ref)).with_columns(
+        pl.col("component_documents").list.set_difference(sorted(used)))
+    with tempfile.TemporaryDirectory() as tmp:
+        formation, documents = Path(tmp) / "f.parquet", Path(tmp) / "d.parquet"
+        pl.DataFrame({"company_id": [row["company_id"]], "formation_date": [row["formation_date"]], "reference_date": [ref]}).write_parquet(formation)
+        pl.read_parquet(SIDES[side]["documentos"]).filter((pl.col("company_id") == row["company_id"]) & ~pl.col("document_key").is_in(sorted(used))).write_parquet(documents)
+        return [] if base.known_revisions(formation, cells, documents).height else sorted(used)
+
+
 def revisions(cfg: dict, names_: Names, summary: dict) -> list:
     variables = base.lineage_variables(cfg)
     lin = {s: base.lineage(SIDES[s]["linhagem"], variables) for s in ("a", "b")}
@@ -285,6 +330,8 @@ def revisions(cfg: dict, names_: Names, summary: dict) -> list:
              "docs_b": run(rows_a, la, SIDES["b"]["documentos"])}
     hit = {k: {(co, fd): set(v) for co, fd, v in df.group_by(FK).agg("variable").iter_rows()} for k, df in r.items()}
     changed_set = {tuple(x) for x in changed.iter_rows()}
+    keys = {s: set(pl.read_parquet(SIDES[s]["documentos"], columns=["document_key"])["document_key"]) for s in ("a", "b")}
+    only = {"a": (keys["a"] - keys["b"]) & withdrawn(read_json(ROOT / RECEIPT)), "b": keys["b"] - keys["a"]}
     out = []
     for row in fl.iter_rows(named=True):
         co, fd, ref = row["company_id"], row["formation_date"], row["reference_date"]
@@ -298,7 +345,13 @@ def revisions(cfg: dict, names_: Names, summary: dict) -> list:
         ok, why = verdict(res, row, lit, deciding, named, ref == row["reference_date@b"],
                           (res["a_recalculada"] == row["a"] and res["b_recalculada"] == row["b"] and res["docs_b"] == row["a"],
                            "a tabela de documentos muda a marca" if res["docs_b"] != row["a"] else "o recálculo da linha não refaz a marca"))
-        out.append(proof_row(co, fd, "revisao_conhecida_nao_usada", [f"{v}.component_documents@{ref}" for v in deciding], rules, res, ok, why))
+        cells = [f"{v}.component_documents@{ref}" for v in deciding]
+        if not ok and row["a"] != row["b"]:  # o documento que acende a marca só existe neste release (ou só no anterior)
+            lighting = lit_by_new_documents("a" if row["a"] else "b", row, full, lin, only)
+            if lighting:
+                ok, rules, cells = True, [f"{'documento_retirado' if row['a'] else 'documento_novo'}:{k}" for k in lighting], [f"{v}.component_documents" for v in sorted(lit)]
+                res["sem_os_documentos"] = False
+        out.append(proof_row(co, fd, "revisao_conhecida_nao_usada", cells, rules, res, ok, why))
     return out
 
 

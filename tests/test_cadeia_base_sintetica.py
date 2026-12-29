@@ -24,17 +24,21 @@ STEPS = [("preflight", []), ("celulas-painel", []), ("configurar-formacao", []),
          ("recontar-cenarios", ["--lado", "b"]), ("recalcular-marcas", []), ("trava", []), ("copiar", [])]
 
 
-@pytest.fixture
-def world(tmp_path, monkeypatch):
+def prepare(tmp_path, monkeypatch, **options):
     """O mundo montado em tmp_path, com a raiz como pasta de trabalho, as variáveis de ambiente do CLAUDE.md e o checkout do código tido por limpo (no CI
     ele é; numa máquina com mudança local o preflight reprovaria, como deve)."""
     for k, v in {"MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1"}.items():
         monkeypatch.setenv(k, v)
     monkeypatch.setattr(comum, "local_changes", lambda c: [])
     monkeypatch.setattr(preflight, "local_changes", lambda c: [])
-    mundo.montar(tmp_path)
+    mundo.montar(tmp_path, **options)
     monkeypatch.chdir(tmp_path)
     return tmp_path
+
+
+@pytest.fixture
+def world(tmp_path, monkeypatch):
+    return prepare(tmp_path, monkeypatch)
 
 
 def run(steps, until: str = None) -> int:
@@ -87,6 +91,104 @@ def test_the_whole_chain_runs_on_a_small_world_and_copies_the_base(world):
     for step in (STEPS[2], STEPS[10], STEPS[13]):
         with pytest.raises(SystemExit, match="já foi copiada ou publicada"):
             run([step])
+
+
+def test_a_first_version_the_old_round_lacked_proves_the_rows_it_brings(tmp_path, monkeypatch):
+    """A rodada nova acha a versão 1 de três demonstrações: as linhas que entram na amostra são provadas pelo documento, citado, e sem ele a trava reprova."""
+    from marketdata.cadeia_base import trava
+
+    prepare(tmp_path, monkeypatch, versao1=True)
+    assert run(STEPS, until="trava") == 0
+    c = load(CONFIG)
+    lock = json.loads((c.O / "trava_aceitar_com_motivos_proprios.json").read_text("utf8"))
+    rows = pl.read_csv(c.O / "trava_aceitar_com_motivos_proprios/causas/linhas_amostra_provas.csv", infer_schema_length=0)
+    company, refs = mundo.LATE
+    assert lock["tudo_ok"] and rows.height and set(rows["company_id"]) == {company} and set(rows["provada"]) == {"true"}
+    assert lock["amostra_principal"]["b"]["linhas"] > lock["amostra_principal"]["a"]["linhas"]
+    docs = {r for text in rows["regras"] for r in text.split(",")}
+    assert docs and all(d.startswith(f"documento_novo:{company}|") and d.split("|")[2] in refs and d.split("|")[3] == "1" for d in docs)
+    assert lock["controle_negativo"]["documento_de_outra_companhia"] == {"linhas": rows.height, "ainda_provadas": [], "ok": True}
+    own = lock["controles_motivos_proprios"]  # os motivos próprios dos cenários, pela demonstração nova, com o controle do documento alheio
+    assert own["ok"] and sum(r["pela_demonstracao"] for r in own["por_cenario"]) > 0
+    monkeypatch.setattr(trava, "document_proofs", lambda *a: None)
+    with pytest.raises(SystemExit, match="difere da"):
+        run([("trava", [])])
+
+
+def test_the_counts_per_date_are_a_recount_of_the_formation_panel(world):
+    """por_data.csv não tem companhia: companhia que passa a ter linha numa data muda a contagem, e vale porque a contagem é a do painel."""
+    from marketdata.cadeia_base import formacao
+
+    assert run(STEPS, until="@formation") == 0  # para depois da formação A
+    folder = load(CONFIG).FORMATION / "A/resultado"
+    counts = formacao.read(folder / "por_data.csv")
+    assert set(counts.columns) <= {"formation_date", "companies", "returns_observed", "instrument_carried", *formation_panel.REASONS}
+    assert counts.equals(formacao.recount(folder, counts))
+    panel = pl.read_parquet(folder / "painel_formacao.parquet")
+    panel[1:].write_parquet(folder / "painel_formacao.parquet")
+    fewer = formacao.recount(folder, counts)
+    assert not counts.equals(fewer) and fewer["companies"].cast(int).sum() == panel.height - 1
+    odd = counts.with_columns(pl.lit("0").alias("coluna_desconhecida"))
+    assert not odd.equals(formacao.recount(folder, odd))
+
+
+@pytest.mark.parametrize("mexida, reprova", [("linha_nova", None), ("contagem_errada", "contagem"), ("contagem_parada", "contagem"), ("linha_repetida", "painel"),
+                                             ("resumo_errado", "manifesto"), ("outro_campo", "manifesto")])
+def test_the_comparison_accepts_new_rows_in_the_summaries_only_when_the_panel_has_them(tmp_path, mexida, reprova):
+    """Uma linha nova de companhia com documento novo muda as contagens de por_data.csv e do manifest: valem só se são as do painel gravado."""
+    from types import SimpleNamespace
+
+    from marketdata.cadeia_base import formacao
+
+    rows = [("1", "2020-03-31", "2019-12-31"), ("2", "2020-03-31", "2019-12-31"), ("2", "2020-06-30", "2020-03-31")]
+    kept = {"antiga": rows[:2], "nova": rows}
+    if mexida == "contagem_parada":
+        kept["antiga"] = rows
+    if mexida == "linha_repetida":
+        kept["nova"] = [*rows, rows[1]]
+    folders = {side: tmp_path / side / "A/resultado" for side in kept}
+    for side, lines in kept.items():
+        folders[side].mkdir(parents=True)
+        panel = pl.DataFrame(lines, schema=["company_id", "formation_date", "reference_date"], orient="row").with_columns(
+            pl.lit("observed").alias("return_status_3m"), pl.lit(None, pl.String).alias("instrument_carried_from"))
+        counts = panel.group_by("formation_date").agg(pl.len().alias("companies"), pl.len().alias("returns_observed"), pl.lit(0).alias("instrument_carried"))
+        summary = {"rows": panel.height, "return_status": [{"return_status_3m": "observed", "len": panel.height}], "calendar_days": 10, "config": {"output": side},
+                   "inputs": {f"{side}/painel_fundamentos.parquet": side}}
+        if side == "nova" and mexida == "contagem_errada":
+            counts = counts.with_columns(pl.col("companies") + 1)
+        if side == "nova" and mexida == "contagem_parada":
+            panel = panel[:2]
+            summary |= {"rows": 2, "return_status": [{"return_status_3m": "observed", "len": 2}]}
+        if side == "nova" and mexida == "resumo_errado":
+            summary["rows"] += 1
+        if side == "nova" and mexida == "outro_campo":
+            summary["calendar_days"] = 11
+        panel.write_parquet(folders[side] / "painel_formacao.parquet")
+        counts.sort("formation_date").write_csv(folders[side] / "por_data.csv")
+        (folders[side] / "manifest.json").write_text(json.dumps(summary), encoding="utf8")
+    c = SimpleNamespace(OLD_FORMATION=tmp_path / "antiga", FORMATION=tmp_path / "nova", PANEL=tmp_path / "p.parquet", ROOT=tmp_path, ENGINE=tmp_path / "motor")
+    cells = pl.DataFrame(schema={k: pl.String for k in ("company_id", "reference_date", "coluna", "antes", "depois", "classe", "regras")})
+    out, _ = formacao.compare(c, "A", cells, [], "antiga", "nova", ["2"], [])
+    assert out["ok"] is (reprova is None), out
+    assert out["por_tabela"]["por_data.csv"]["ok"] is (reprova != "contagem")
+    assert out["por_tabela"]["painel_formacao.parquet"]["ok"] is (reprova != "painel")
+    assert out["manifesto"]["ok"] is (reprova != "manifesto")
+    if reprova is None:
+        assert out["manifesto"]["resumos_recontados"] == ["return_status", "rows"] and not out["manifesto"]["fora_do_esperado"]
+
+
+def test_every_summary_the_v17_formation_took_from_its_panel_is_recounted():
+    from marketdata.cadeia_base import formacao
+
+    folder = Path(__file__).resolve().parents[1] / "versionado/audits/formacao_v17_20261030/resultado"
+    recorded = formacao.flat({k: v for k, v in json.loads((folder / "manifest.json").read_text("utf8")).items() if k != "inputs"})
+    counts = formacao.recount_manifest(formacao.read(folder / "painel_formacao.parquet"))
+    assert {"return_corrections_applied", "return_corrections_by_type", "beyond_panel_reference_horizon_dates", "rows"} <= set(counts) <= set(recorded)
+    assert {k: formacao._unordered(v) for k, v in counts.items()} == {k: formacao._unordered(recorded[k]) for k in counts}
+    # uma data além do horizonte sai igual à que o motor grava, em qualquer ordem
+    panel = pl.DataFrame({"company_id": ["1", "2"], "formation_date": ["2020-06-30", "2020-03-31"], "reference_date": ["a", "b"], "return_status_3m": ["x", "x"],
+                          "instrument_carried_from": [None, None], "beyond_panel_reference_horizon": [True, True]})
+    assert formacao._unordered(formacao.recount_manifest(panel)["beyond_panel_reference_horizon_dates"]) == formacao._unordered(["2020-03-31", "2020-06-30"])
 
 
 def test_a_panel_cell_without_a_cause_in_the_release_stops_the_chain(world):

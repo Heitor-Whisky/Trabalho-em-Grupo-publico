@@ -65,6 +65,7 @@ As decisões que valem na v17, por tema, com o motivo. "Pesquisador" indica deci
 | Decisão | Motivo | Origem |
 |---|---|---|
 | EBITDA aceita D&A da DVA quando bate com o DFC | DFC = DVA em 98,6% das células já aprovadas; marca por célula | Pesquisador, v10d |
+| EBITDA divulgado como "consolidado" vale em companhia que só publica o individual, se menos o EBIT for igual, a 1%, à D&A do individual | O rótulo é da companhia; a conta prova que o número é o do único balanço dela. Vale na próxima rodada ([prova](../../versionado/audits/ebitda_rotulo_individual_20261228/LEIA_ME.md)) | Pesquisador, 28/12/2026 |
 | Capex principal é imobilizado mais intangível; intangível zero, com hipótese rotulada, quando o grupo 6.02 não tem linha | Capex estendido (propriedade para investimento, ativo biológico, concessão) fica em coluna separada | Pesquisador, v10d |
 | Arrendamento separado, com dívida líquida sem arrendamento | Comparabilidade antes e depois do IFRS 16 | Pesquisador, v10d |
 | `assets_average` mantido | B10 da v15 | v15 |
