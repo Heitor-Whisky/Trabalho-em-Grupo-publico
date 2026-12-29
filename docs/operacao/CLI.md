@@ -281,6 +281,7 @@ Guarda uma safra datada do NEFIN ou do CDI, com sha256. Uma safra existente nunc
 | `--zips` | não |  | em cotahist, a pasta com os COTAHIST_A<ano>.ZIP baixados no navegador |
 | `--lista` | não |  | em rad, o CSV com o número sequencial de cada documento (coluna id_rad, doc_id, document_id, documento, sequencia ou sequence; ou só os números, sem cabeçalho) |
 | `--saida` | não |  | em rad, a pasta que recebe os pacotes e o registro.csv; a mesma pasta retoma de onde parou |
+| `--mais` | não |  | em yahoo, um símbolo além dos da formação v17, como o código novo de uma companhia (RAIZ55.SA); só fica guardado na safra. Pode repetir Pode repetir. |
 | `--aceitar-faltas` | não |  | em yahoo, publica a safra mesmo com pedidos que falharam ou sem o último pregão, com a lista no manifesto |
 
 ### `atualizar`

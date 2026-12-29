@@ -17,7 +17,7 @@ Horários de Brasília. Uma tarefa pesada por vez, com o ambiente do `CLAUDE.md`
 | Quando | Passo | Pronto quando |
 |---|---|---|
 | 05/01, 08h30 | `python -m marketdata fontes b3` | Em `cotahist`, o último pregão é 2027-01-04 e 2026 aparece em `anos_anteriores`; em `eventos`, sai a pasta `eventos_b3_20270105` |
-| 09h20 | `python -m marketdata fontes yahoo` | `pedidos_que_falharam` e `sem_o_ultimo_pregao` vazios no manifesto; perto de 359 símbolos observados |
+| 09h20 | `python -m marketdata fontes yahoo --mais RAIZ55.SA` | `pedidos_que_falharam` e `sem_o_ultimo_pregao` vazios no manifesto; perto de 359 símbolos observados |
 | 09h40 | `python -m marketdata fontes cdi` | O fim impresso é 2027-01-04 |
 | 09h50 | `python -m marketdata fontes nefin` | Diz que nada mudou, ou grava a pasta nova |
 | 10h00 | `python -m marketdata conferir --esperar --teto 4 scripts/montar_mercado_estendido.py config/mercado/rodada6.json C:/motor_execucoes/mercado_rodada6` | O fim é 2027-01-04. Ler `fila_mercado.csv` inteira e gravar `fila_lida.csv` com a coluna `leitura` |
@@ -37,8 +37,11 @@ Os coletores rodaram de verdade no PC, até o pregão de 28/12. Nenhum site recu
 - **O Yahoo manda a última cotação como se fosse um pregão.** Antes da abertura, 25 papéis sem negócio vieram com 28/12 duas vezes, e o coletor recusava a resposta inteira. A barra a mais tem abertura, máxima e mínima zeradas, volume zero e o carimbo da cotação; o leitor agora a descarta. Pedidos de novo às 10h20, com o pregão aberto, os 25 vieram sem ela. Data repetida com preço ou negócio continua recusada.
 - **O Yahoo apaga o histórico de quem sai da bolsa.** EMAE4 e SHOW3 já não existem lá, e a EMAE3 veio sem nenhum pregão. O passado delas está na safra de 26/11/2026.
 - **A B3 deixa de listar evento de quem saiu, e às vezes de quem ficou.** Sumiram 8 que estavam na coleta de 07/12: seis da EMAE, uma bonificação da SBSP3 e um resgate da AXIA. Todos estão na coleta de 26/11/2026, que as configurações da rodada6 leem junto com a de janeiro. **Nunca troque as coletas antigas pela nova: some.**
+- **A Raízen trocou de código em 03/11/2026:** RAIZ4 virou RAIZ55. `--mais RAIZ55.SA` guarda a série nova do Yahoo; a montagem ainda não a emenda.
 - **O OneDrive pode segurar a pasta no último passo.** O Yahoo terminou com "Acesso negado" ao trocar o nome da pasta `.parcial`, com tudo já gravado. O comando agora insiste por 5 minutos; se ainda falhar, rode de novo, que ele aproveita o que está salvo.
 - **Proventos de dezembro:** nenhum listado em 29/12, e 76 de novembro. Confirma que a B3 só lista depois que o mês fecha.
+
+**O que esperar nas filas de 05/01,** pela montagem de ensaio até 28/12: EMAE4 sem barra e sem captura (saiu da bolsa em 23/10/2026); grupamento refeito pelo Yahoo em ENJU3, TCSA3, RCSL3, RCSL4 e SEQL3; e quebra das séries da B3 nos direitos de subscrição de dezembro de SMFT3, JFEN3, ASAI3 e PGMN3. As 51 quebras por provento de dezembro ainda não listado devem sumir com os eventos de janeiro.
 
 ## Plano B por fonte
 
