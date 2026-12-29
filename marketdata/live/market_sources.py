@@ -197,9 +197,10 @@ def _partial(target: Path, resume: bool) -> Path:
     return partial
 
 
-def _promote(partial: Path, target: Path, attempts: int = 10, wait: float = 3.0, sleep=None) -> None:
+def _promote(partial: Path, target: Path, attempts: int = 60, wait: float = 5.0, sleep=None) -> None:
     """Renames the complete partial folder to the vintage. OneDrive holds a folder it is still syncing (a Yahoo vintage has hundreds of
-    capture folders) and the rename is refused for a few seconds: it is tried again."""
+    capture folders) and the rename is refused while it does: it is tried again for five minutes. Thirty seconds were not enough on 29/12/2026
+    (1,929 files). A Yahoo vintage left in .parcial is whole: the same command, run again, reuses the captures and only renames."""
     import time
 
     for attempt in range(attempts):

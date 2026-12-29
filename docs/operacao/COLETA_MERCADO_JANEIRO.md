@@ -34,9 +34,10 @@ Em 29/12/2026, no PC, `fontes b3` levou 39 minutos (1.149 pedidos, pico de 0,8 G
 
 Os coletores rodaram de verdade no PC, até o pregão de 28/12. Nenhum site recusou.
 
-- **O Yahoo manda a última cotação como se fosse um pregão.** Antes da abertura, 25 papéis sem negócio vieram com 28/12 duas vezes, e o coletor recusava a resposta inteira. A barra a mais tem abertura, máxima e mínima zeradas, volume zero e o carimbo da cotação; o leitor agora a descarta. Data repetida com preço ou negócio continua recusada.
+- **O Yahoo manda a última cotação como se fosse um pregão.** Antes da abertura, 25 papéis sem negócio vieram com 28/12 duas vezes, e o coletor recusava a resposta inteira. A barra a mais tem abertura, máxima e mínima zeradas, volume zero e o carimbo da cotação; o leitor agora a descarta. Pedidos de novo às 10h20, com o pregão aberto, os 25 vieram sem ela. Data repetida com preço ou negócio continua recusada.
 - **O Yahoo apaga o histórico de quem sai da bolsa.** EMAE4 e SHOW3 já não existem lá, e a EMAE3 veio sem nenhum pregão. O passado delas está na safra de 26/11/2026.
 - **A B3 deixa de listar evento de quem saiu, e às vezes de quem ficou.** Sumiram 8 que estavam na coleta de 07/12: seis da EMAE, uma bonificação da SBSP3 e um resgate da AXIA. Todos estão na coleta de 26/11/2026, que as configurações da rodada6 leem junto com a de janeiro. **Nunca troque as coletas antigas pela nova: some.**
+- **O OneDrive pode segurar a pasta no último passo.** O Yahoo terminou com "Acesso negado" ao trocar o nome da pasta `.parcial`, com tudo já gravado. O comando agora insiste por 5 minutos; se ainda falhar, rode de novo, que ele aproveita o que está salvo.
 - **Proventos de dezembro:** nenhum listado em 29/12, e 76 de novembro. Confirma que a B3 só lista depois que o mês fecha.
 
 ## Plano B por fonte
