@@ -22,7 +22,7 @@ O dia 05/01/2027 rodado na nuvem com respostas **simuladas**, para achar antes o
 | 7 | Um CDI atrasado virava safra e só seria recusado na cadeia | Para se terminar antes do último pregão |
 | 8 | A B3 lista os proventos só depois que o mês fecha, e nada avisava | Para se o mês anterior não estiver listado |
 
-Também entraram: o COTAHIST a partir de ZIPs baixados por uma pessoa (`fontes cotahist --zips`), a parada quando um ano vem cortado e a exigência de `--licenca` em `b3` e `yahoo`.
+Também entraram: o COTAHIST a partir de ZIPs baixados por uma pessoa (`fontes cotahist --zips`), a parada quando um ano vem cortado e a exigência de `--licenca` em `b3` e `yahoo`, retirada em 29/12/2026, quando o pesquisador liberou as duas fontes.
 
 ## Só a B3 autoriza: o que se perde
 

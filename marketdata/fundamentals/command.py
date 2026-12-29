@@ -123,7 +123,6 @@ def source_arguments(parser):
                         "b3: o COTAHIST do ano e os eventos B3 dos emissores das séries da formação v17; yahoo: o gráfico diário dos símbolos do Yahoo da formação v17")
     parser.add_argument("--fim", type=date.fromisoformat, help="em yahoo, o último pregão pedido (AAAA-MM-DD); padrão, o último pregão da safra mais recente do COTAHIST")
     parser.add_argument("--zips", type=Path, help="em cotahist, a pasta com os COTAHIST_A<ano>.ZIP baixados no navegador")
-    parser.add_argument("--licenca", help="em b3 e yahoo, o documento que autoriza a coleta automatizada; sem ele o comando para")
     parser.add_argument("--lista", type=Path, help="em rad, o CSV com o número sequencial de cada documento (coluna id_rad, doc_id, document_id, documento, sequencia ou sequence; ou só os números, sem cabeçalho)")
     parser.add_argument("--saida", type=Path, help="em rad, a pasta que recebe os pacotes e o registro.csv; a mesma pasta retoma de onde parou")
     parser.add_argument("--aceitar-faltas", action="store_true", help="em yahoo, publica a safra mesmo com pedidos que falharam ou sem o último pregão, com a lista no manifesto")
