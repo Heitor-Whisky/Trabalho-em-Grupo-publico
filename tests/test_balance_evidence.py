@@ -345,6 +345,31 @@ def test_a_divida_de_outras_obrigacoes_vai_para_a_parcela_que_o_nome_diz():
     assert {n for n in after if after[n].value != before[n].value} == {"debentures_short"} and key["version"] in str(after["debentures_short"].calculation)
 
 
+def test_o_balanco_que_so_traz_o_total_deixa_as_parcelas_vazias_com_causa():
+    root = Path(__file__).resolve().parents[1]
+    dictionary = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))
+    config = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))["f3_motor"]["chaves_do_dicionario_novo"]
+    key, cause = dictionary["debt_parts_not_reported"], balance_evidence.TOTAL_WITHOUT_PARTS
+    assert key["enabled"] and key == config["debt_parts_not_reported"]
+    assert json.loads((root / "versionado/live/regras_release/divida_so_no_total_20261229.json").read_text("utf8"))["marcas"] == [cause]
+    others = {"debt_in_other_obligations": {**OTHER, "words": dictionary["debt_in_other_obligations"]["words"]}, "debt_parts_by_name": dictionary["debt_parts_by_name"]}
+
+    def read(total, loans, debentures, lease, *extra, **kw):
+        lines = [line("BPP", f"2.01.04{s}", v, n) for s, v, n in (("", total, "emprestimos"), (".01", loans, "e"), (".02", debentures, "d"), (".03", lease, "arrendamento"))]
+        out = stocks(lines + list(extra), **{"debt_parts_not_reported": key, **kw})
+        return tuple(None if out[n].value is None else int(out[n].value) for n in ("debt_short", "loans_short", "debentures_short", "lease_inside_short")), out
+
+    values, out = read(100, 0, 0, 0)
+    assert values == (100, None, None, 0) and out["loans_short"].reasons == out["debentures_short"].reasons == {cause}
+    assert read(0, 0, 0, 0)[0] == (0, 0, 0, 0)  # sem dívida, o zero é zero
+    assert read(100, 100, 0, 0)[0] == (100, 100, 0, 0) and read(100, 0, 0, 100)[0] == (100, 0, 0, 100)  # o documento diz de que tipo é
+    assert read(100, 0, 0, 0, line("BPP", "2.01.04.01.01", 100, "moeda nacional"))[0] == (100, 0, 0, 0)  # há conta preenchida abaixo
+    assert read(100, 0, 0, 0, debt_parts_not_reported={**key, "enabled": False})[0] == (100, 0, 0, 0)
+    cri = (line("BPP", "2.01.05.02", 90), line("BPP", "2.01.05.02.04", 7, "Certificado de recebíveis imobiliários"))
+    assert read(100, 0, 0, 0, *cri, **others)[0] == (107, None, None, 0)  # a parte de fora tem nome, a da conta-mãe não
+    assert read(0, 0, 0, 0, *cri, **others)[0] == (7, 7, 0, 0)
+
+
 def test_a_chave_do_risco_sacado_tem_a_marca_da_publicacao_e_nao_muda_outra_coluna():
     root = Path(__file__).resolve().parents[1]
     folder = root / "versionado/audits/risco_sacado_20261223"

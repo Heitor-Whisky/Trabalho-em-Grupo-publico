@@ -1,4 +1,4 @@
-"""Seis leituras do balanço por prova do próprio documento, cada uma por uma chave do dicionário e desligada sem ela.
+"""Sete leituras do balanço por prova do próprio documento, cada uma por uma chave do dicionário e desligada sem ela.
 
 - ``cash_from_cash_flow``: o caixa 1.01.01 passa ao saldo final da DFC (6.05.02) quando este é maior e a diferença é a linha de aplicações 1.01.02 inteira ou
   até três subcontas dela: aplicações que a companhia somou ao caixa na DFC. A troca exige ainda a nota explicativa lida, que as chama de equivalentes de caixa
@@ -6,6 +6,8 @@
   período que a leitura cobre. Fora disso (operação à venda, conta garantida), ou com caixa restrito entre as linhas da prova, fica o do balanço.
 - ``debt_from_children``: a conta-mãe da dívida (2.01.04 ou 2.02.01) que vem zerada passa à soma das contas abaixo dela, descendo até a primeira preenchida,
   quando o total do passivo do prazo (2.01 ou 2.02) só fecha com ela. As parcelas da dívida (empréstimos, debêntures, arrendamento) seguem a mesma leitura.
+- ``debt_parts_not_reported``: o balanço que traz só a conta-mãe da dívida, com empréstimos, debêntures e arrendamento em zero abaixo dela, não diz de que tipo
+  é a dívida: ``loans`` e ``debentures`` do prazo ficam vazias, com causa (decisão do pesquisador, 29/12/2026). A dívida total não muda.
 - ``debt_in_other_obligations``: ao saldo da conta-mãe da dívida somam-se as contas de "Outras obrigações" e "Outras provisões" do mesmo prazo cujo nome é de
   empréstimo, financiamento ou título de dívida (``words``, expressões regulares) e não de outra coisa (``exclude_words``: partes relacionadas, arrendamento, derivativo, tributo).
   A linha de nome errado, que o próprio documento desmente, sai por exceção: ``denied`` traz ``{company_id, start, end, code, source}``.
@@ -30,8 +32,9 @@ from itertools import combinations
 
 CASH, DEBT, OTHER = "cash_from_cash_flow", "debt_from_children", "debt_in_other_obligations"
 NOTE, SUPPLIER = "debt_by_note", "supplier_finance"
-PARTS = "debt_parts_by_name"
+PARTS, ONLY_TOTAL = "debt_parts_by_name", "debt_parts_not_reported"
 MIXED_NAME, OTHER_DOCUMENT = "debt_line_names_loans_and_debentures", "debt_part_from_another_document"
+TOTAL_WITHOUT_PARTS = "debt_total_reported_without_parts"
 TERMS = {"2.01": "short", "2.02": "long"}
 CASH_FLOW, FINAL_BALANCE, INVESTMENTS = ("DFC_MD", "DFC_MI"), "6.05.02", "1.01.02"
 MAX_LINES, MAX_SUM = 24, 3
@@ -49,7 +52,7 @@ def enabled(dictionary, key):
 def projection(dictionary):
     """[(statements, prefix)] of the lines the enabled readings need, for the cache of candidate accounts."""
     out = [(CASH_FLOW, FINAL_BALANCE), (("BPA",), INVESTMENTS)] if enabled(dictionary, CASH) else []
-    return out + ([(("BPP",), "2.01"), (("BPP",), "2.02")] if any(enabled(dictionary, k) for k in (DEBT, OTHER, NOTE, SUPPLIER)) else [])
+    return out + ([(("BPP",), "2.01"), (("BPP",), "2.02")] if any(enabled(dictionary, k) for k in (DEBT, ONLY_TOTAL, OTHER, NOTE, SUPPLIER)) else [])
 
 
 def document_lines(engine, cell, statements, prefix):
@@ -138,6 +141,19 @@ def debt_from_children(engine, cell, code, policy):
     if value <= 0 or abs(accounts - total) > limit or abs(accounts - missing - total) <= limit:
         return cell
     return _with(cell, value, rows, DEBT, policy, children=[r["account_code"] for r in rows], section_total=str(total))
+
+
+def debt_parts_not_reported(engine, debt, parts, code):
+    """``parts`` ({"loans": cell, "debentures": cell} of one term), unavailable where the document of ``debt`` (account ``code``) fills the parent and leaves every line
+    below it at zero: the zero is not the balance of a part, only a line left blank."""
+    if debt.value is None or debt.value <= 0 or any(cell.value != 0 for cell in parts.values()):
+        return parts
+    lines = document_lines(engine, debt, ("BPP",), code) or {}
+    if code not in lines or lines[code]["analytic_value"] <= 0 or any(r["analytic_value"] != 0 for c, r in lines.items() if c != code):
+        return parts
+    from marketdata.analytics.advanced_indicators import unavailable
+
+    return {part: unavailable(TOTAL_WITHOUT_PARTS, [cell, debt]) for part, cell in parts.items()}
 
 
 def _plain(name):
@@ -272,6 +288,10 @@ def apply(engine, dictionary, rules, cells, end):
         for name in [f"{part}_{term}" for part in DEBT_PARTS for term in ("short", "long")]:
             if name in cells:
                 cells[name] = debt_from_children(engine, cells[name], rules[name]["code"], dictionary[DEBT])
+    if enabled(dictionary, ONLY_TOTAL):
+        for term in ("short", "long"):
+            parts = {part: cells[f"{part}_{term}"] for part in ("loans", "debentures")}
+            cells.update({f"{part}_{term}": cell for part, cell in debt_parts_not_reported(engine, cells[f"debt_{term}"], parts, rules[f"debt_{term}"]["code"]).items()})
     if enabled(dictionary, OTHER):
         for term in ("short", "long"):
             name = f"debt_{term}"

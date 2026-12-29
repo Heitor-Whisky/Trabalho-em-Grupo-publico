@@ -936,26 +936,26 @@ BR_CVM_022357,2026-09-30,curto,257919,257919,0,,0,,1,"2.01.05.02.05 Empréstimos
 BR_CVM_022357,2026-09-30,longo,6548531,6548531,0,,0,,1,"2.02.02.02.07 Empréstimos, financiamentos e debêntures"
 BR_CVM_023450,2015-06-30,curto,1237631,1237631,1094348,1237631,0,0,0,2.01.05.02.10 Antecipação de crédito imobiliário
 BR_CVM_023450,2015-06-30,longo,7048584,7048584,6871457,7048584,0,0,0,2.02.02.02.10 Antecipação de crédito imobiliário
-BR_CVM_023450,2015-12-31,curto,1532152,1532152,0,88089,0,0,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
-BR_CVM_023450,2015-12-31,longo,7338030,7338030,0,196917,0,0,0,2.02.02.02.08 Certificado recebíveis imobiliários-CRI
-BR_CVM_023450,2016-03-31,curto,2178393,2178393,0,58479,0,0,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
-BR_CVM_023450,2016-03-31,longo,6750435,6750435,0,207356,0,0,0,2.02.02.02.08 Certificado recebíveis imobiliários-CRI
-BR_CVM_023450,2016-06-30,curto,1121264,1121264,0,96255,0,0,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
-BR_CVM_023450,2016-06-30,longo,7290481,7290481,0,145910,0,0,0,2.02.02.02.08 Certificado recebíveis imobiliários-CRI
-BR_CVM_023450,2016-09-30,curto,1249936,1249936,0,101545,0,0,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
-BR_CVM_023450,2016-09-30,longo,7023153,7023153,0,119031,0,0,0,2.02.02.02.08 Certificado recebíveis imobiliários-CRI
-BR_CVM_023485,2015-06-30,curto,1237631,1237631,0,143283,0,0,0,2.01.05.02.08 Antecipação de créditos imobiliários
-BR_CVM_023485,2015-06-30,longo,7048584,7048584,0,177127,0,0,0,2.02.02.02.06 Antecipação de créditos imobiliários
-BR_CVM_023485,2015-12-31,curto,1532152,1532152,0,88089,0,0,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
-BR_CVM_023485,2015-12-31,longo,7338030,7338030,0,196917,0,0,0,2.02.02.02.07 Cartificado recebíveis imobiliários-CRI
-BR_CVM_023485,2016-03-31,curto,2178393,2178393,0,58479,0,0,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
-BR_CVM_023485,2016-03-31,longo,6750435,6750435,0,207356,0,0,0,2.02.02.02.07 Cartificado recebíveis imobiliários-CRI
-BR_CVM_023485,2016-06-30,curto,1121264,1121264,0,96255,0,0,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
-BR_CVM_023485,2016-06-30,longo,7290481,7290481,0,145910,0,0,0,2.02.02.02.07 Cartificado recebíveis imobiliários-CRI
-BR_CVM_023485,2016-09-30,curto,1249936,1249936,0,101545,0,0,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
-BR_CVM_023485,2016-09-30,longo,7023153,7023153,0,119031,0,0,0,2.02.02.02.07 Cartificado recebíveis imobiliários-CRI
+BR_CVM_023450,2015-12-31,curto,1532152,1532152,0,,0,,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
+BR_CVM_023450,2015-12-31,longo,7338030,7338030,0,,0,,0,2.02.02.02.08 Certificado recebíveis imobiliários-CRI
+BR_CVM_023450,2016-03-31,curto,2178393,2178393,0,,0,,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
+BR_CVM_023450,2016-03-31,longo,6750435,6750435,0,,0,,0,2.02.02.02.08 Certificado recebíveis imobiliários-CRI
+BR_CVM_023450,2016-06-30,curto,1121264,1121264,0,,0,,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
+BR_CVM_023450,2016-06-30,longo,7290481,7290481,0,,0,,0,2.02.02.02.08 Certificado recebíveis imobiliários-CRI
+BR_CVM_023450,2016-09-30,curto,1249936,1249936,0,,0,,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
+BR_CVM_023450,2016-09-30,longo,7023153,7023153,0,,0,,0,2.02.02.02.08 Certificado recebíveis imobiliários-CRI
+BR_CVM_023485,2015-06-30,curto,1237631,1237631,0,,0,,0,2.01.05.02.08 Antecipação de créditos imobiliários
+BR_CVM_023485,2015-06-30,longo,7048584,7048584,0,,0,,0,2.02.02.02.06 Antecipação de créditos imobiliários
+BR_CVM_023485,2015-12-31,curto,1532152,1532152,0,,0,,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
+BR_CVM_023485,2015-12-31,longo,7338030,7338030,0,,0,,0,2.02.02.02.07 Cartificado recebíveis imobiliários-CRI
+BR_CVM_023485,2016-03-31,curto,2178393,2178393,0,,0,,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
+BR_CVM_023485,2016-03-31,longo,6750435,6750435,0,,0,,0,2.02.02.02.07 Cartificado recebíveis imobiliários-CRI
+BR_CVM_023485,2016-06-30,curto,1121264,1121264,0,,0,,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
+BR_CVM_023485,2016-06-30,longo,7290481,7290481,0,,0,,0,2.02.02.02.07 Cartificado recebíveis imobiliários-CRI
+BR_CVM_023485,2016-09-30,curto,1249936,1249936,0,,0,,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
+BR_CVM_023485,2016-09-30,longo,7023153,7023153,0,,0,,0,2.02.02.02.07 Cartificado recebíveis imobiliários-CRI
 BR_CVM_023485,2016-12-31,curto,1573147,1573147,1467725,1573147,0,0,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
-BR_CVM_023485,2016-12-31,longo,7145773,7145773,0,90323,0,0,0,2.02.02.02.07 Cartificado recebíveis imobiliários-CRI
+BR_CVM_023485,2016-12-31,longo,7145773,7145773,0,,0,,0,2.02.02.02.07 Cartificado recebíveis imobiliários-CRI
 BR_CVM_023485,2017-03-31,curto,1694880,1694880,1586100,1694880,0,0,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI
 BR_CVM_023485,2017-03-31,longo,9351903,9351903,9289436,9351903,0,0,0,2.02.02.02.07 Cartificado recebíveis imobiliários-CRI
 BR_CVM_023485,2017-06-30,curto,1763022,1763022,1658246,1763022,0,0,0,2.01.05.02.08 Certificado recebíveis imobiliários-CRI

@@ -1,6 +1,6 @@
-# Três regras para a versão depois da Base 4.0 (29/12/2026)
+# Quatro regras para a versão depois da Base 4.0 (29/12/2026)
 
-O pesquisador escolheu as três em cartões de 29/12/2026 (11:02 UTC). Elas valem para todas as companhias e só entram depois da tag `base-4.0`, porque mudam valores do painel. A medição usa o painel publicado em 26/12/2026 (release rodada6) e os dados abertos da CVM, com a última versão de cada documento. Quem dá a contagem final é o ensaio do motor.
+O pesquisador escolheu as quatro em cartões de 29/12/2026 (três às 11:02 UTC, a do total da dívida às 16:14). Elas valem para todas as companhias e só entram depois da tag `base-4.0`, porque mudam valores do painel. A medição usa o painel publicado em 26/12/2026 (release rodada6) e os dados abertos da CVM, com a última versão de cada documento. Quem dá a contagem final é o ensaio do motor.
 
     python versionado/audits/regras_versao_seguinte_20261229/medir.py <painel_fundamentos.parquet> <painel_reapresentado.parquet> <pasta com os zips> --gravar
 
@@ -12,7 +12,7 @@ Algumas companhias lançam empréstimos em "Outras obrigações", fora da conta 
 - A conta que cita as duas coisas não diz quanto é de cada uma. As duas parcelas daquele prazo ficam vazias, com a causa `debt_line_names_loans_and_debentures`.
 - A dívida total não muda. O que entra na dívida só pela nota explicativa (`debt_by_note`) continua fora das parcelas.
 
-**Medição** ([parcelas.csv](parcelas.csv)): 1.023 linhas de 36 companhias. Em 901 (35 companhias) o nome é claro; a soma das duas parcelas não fechava com a dívida em nenhuma e passa a fechar em 707. Nas outras restam arrendamento, dívida lida na nota ou versão diferente do documento. Em 122 linhas de 3 companhias (021300, 022357 e 025895) a conta cita os dois. O cartão falava em 4 companhias.
+**Medição** ([parcelas.csv](parcelas.csv)): 1.023 linhas de 36 companhias. Em 901 (35 companhias) o nome é claro; a soma das duas parcelas não fechava com a dívida em nenhuma e passa a fechar em 707. Em 19 as parcelas ficam vazias pela regra 4. Nas outras restam arrendamento, dívida lida na nota ou versão diferente do documento. Em 122 linhas de 3 companhias (021300, 022357 e 025895) a conta cita os dois. O cartão falava em 4 companhias.
 
 **Azul (024112), "Instrumentos de dívida conversíveis":** vai para debêntures. O ITR 03/2024 traz ali o mesmo valor de 12/2023, 1.175.803 mil.
 
@@ -67,7 +67,23 @@ Quando a companhia troca um critério no meio do ano, o ITR seguinte publica o a
 
 Código: `marketdata/services/mixed_basis.py`, chave `mixed_basis_guard` dos contratos.
 
+## 4. Balanço que só traz o total da dívida: "Vazio, com causa"
+
+A companhia preenche a conta-mãe da dívida (2.01.04 no curto prazo, 2.02.01 no longo) e deixa em zero as três linhas abaixo dela: empréstimos, debêntures e arrendamento. O painel mostrava dívida no total e zero nas duas parcelas. O zero não é saldo, é linha não preenchida.
+
+- Empréstimos e debêntures daquele prazo ficam vazios, com a causa `debt_total_reported_without_parts`. A dívida total não muda.
+- A regra só age quando todas as linhas abaixo da mãe estão em zero. Se uma está preenchida, ou se a dívida é zero, nada muda.
+- Se a companhia lança outra dívida em "Outras obrigações", a parcela continua vazia: o nome diz o tipo daquela conta, e não o da conta-mãe. São 19 linhas de 2 companhias que a regra 1 preencheria em parte.
+
+**Medição** ([so_o_total.csv](so_o_total.csv)): 2.868 linhas de 97 companhias, 1.380 de curto prazo e 1.488 de longo. Em 2.862, o painel traz as duas parcelas em zero. Nas outras seis, o painel lê outra versão do documento (014826) ou já está vazio (025550).
+
+**O que a regra não alcança:** o arrendamento dentro da dívida (`lease_inside`) segue em zero nesses balanços, porque o cartão tratava de empréstimos e debêntures. Também não alcança a debênture em zero quando a linha de empréstimos está preenchida com o total.
+
+Código: chave `debt_parts_not_reported` do dicionário, em `marketdata/analytics/balance_evidence.py`.
+
 ## Ensaio do motor (29/12/2026)
+
+Vale para as três primeiras regras. A quarta ainda não foi ensaiada.
 
 Rodou na nuvem, nas 145 companhias que as regras alcançam, com o motor e a reintegração inteiros. A montagem do painel e a safra de novembro (09/2026) ficaram fora, porque só existem no PC.
 
