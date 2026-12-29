@@ -2,6 +2,7 @@
 preflight à cópia, com a tabela trocada depois da trava, e os controles que têm de reprovar."""
 import argparse
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -11,7 +12,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cadeia_sintetica as mundo  # noqa: E402
 
-from marketdata.cadeia_base import capitalizacao, cli, comum, decisoes, insumos, preflight  # noqa: E402
+from marketdata.cadeia_base import capitalizacao, cli, comum, copiar, decisoes, insumos, preflight  # noqa: E402
 from marketdata.cadeia_base.config import load  # noqa: E402
 from marketdata.services import estimation_preparation, formation_panel  # noqa: E402
 
@@ -29,7 +30,7 @@ def approved_world(tmp_path_factory):
     root = tmp_path_factory.mktemp("mundo")
     with pytest.MonkeyPatch.context() as m:
         _environment(m, root)
-        mundo.montar(root, capitalizacao=True)
+        mundo.montar(root, capitalizacao=True, divida=True)
         mundo.capitalization(root / CAP, CHANGE, BASE_LINE, root / OLD_CAP, LATE)
         raw = json.loads((root / CONFIG).read_text("utf8"))
         raw["capitalizacao_nova"] = {"tabela": "data/research/cap_nova/capitalizacao_documental.parquet", "log_marca": "data/research/cap_nova/log_marca.csv"}
@@ -156,6 +157,43 @@ def test_o_valor_lido_tem_de_ser_o_da_tabela_em_toda_linha(world):
     assert not out["ok"] and list(out["fora_da_tabela"]) == ["depois:market_value"]
     out, _ = capitalizacao.compare_values(old, new.with_columns(pl.col("assets") + 1), *tables)
     assert not out["ok"] and out["colunas_fora"] == ["assets"]
+
+
+def test_a_divida_sem_arrendamento_leva_a_propria_linhagem(world, monkeypatch):
+    """A base da trava não lê a dívida sem arrendamento, e a camada da linhagem não a traz: sem a camada própria o preparo recusava a base (ensaio de 29/12/2026).
+    Só a linhagem troca de arquivo, com as linhas da outra e as da dívida nova."""
+    run([step("conferir-capitalizacao")])
+    monkeypatch.setitem(world.raw, "decisoes_da_base", {"debt_without_leases": True})
+    folder = decisoes.folder(world)
+    try:
+        out = decisoes.configurar(world)
+        assert out["chaves_mudadas"] == ["features", "inputs", "output"] and out["linhagem"]["acrescentada"] == decisoes.DEBT_NEW
+        old, new = pl.read_parquet(world.LAYERS / "metadados.parquet"), pl.read_parquet(folder / "metadados.parquet")
+        assert decisoes.DEBT_NEW not in old["variable"] and new.filter(pl.col("variable") != decisoes.DEBT_NEW).equals(old)
+        estimation_preparation.execute(folder / "base.json")
+        summary = decisoes.conferir(world)
+        assert summary["tudo_ok"] and summary["conferencia"]["divida"]["linhas"] > 0 and summary["conferencia"]["manifest"]["insumos_iguais"]
+        # revisão do PR 275, A1: a cópia recusa a linhagem mexida depois da conferência
+        layer = folder / "metadados.parquet"
+        good = layer.read_bytes()
+        try:
+            monkeypatch.setattr(copiar, "vigia_limpa", lambda c, etapas: [])  # as etapas rodaram aqui fora da vigia
+            new.with_columns(pl.col("value") + 1).write_parquet(layer)
+            with pytest.raises(SystemExit, match=r"insumo mudado depois do preparo da base \(lineage\)"):
+                copiar.main(world)
+            assert not world.NEW_BASE.exists()
+        finally:
+            layer.write_bytes(good)
+        # sem o registro da troca, o insumo diferente reprova; linhagem mexida depois da configuração para
+        both = {"a": decisoes.read_side(capitalizacao.base_folder(world) / "resultado"), "b": decisoes.read_side(folder / "resultado")}
+        assert not decisoes.manifest_check(both["a"], both["b"])["ok"]
+        new.with_columns(pl.col("value") + 1).write_parquet(folder / "metadados.parquet")
+        with pytest.raises(SystemExit, match="não é a da trava mais a da dívida nova"):
+            decisoes.conferir(world)
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+        shutil.rmtree(world.O / "decisoes", ignore_errors=True)
+        (world.O / "capitalizacao/conferencia.json").unlink()  # o teste da cópia começa sem ela
 
 
 def test_a_copia_leva_a_base_com_a_capitalizacao_nova_e_so_com_a_conferencia(world, monkeypatch):

@@ -107,6 +107,10 @@ def main(c, so_conferir_trava: str = None):
         decided = _decisoes.approved_decisions(c)
         base_dir, source, recorded = _decisoes.folder(c), _decisoes.folder(c) / "resultado", decided["sha256"]
     used = read_json(base_dir / "base.json")["inputs"]
+    read = read_json(source / "manifest.json")["inputs"]
+    moved = [k for k in CARRIED if lookup(c, read, used[k]) != sha(used[k])]
+    if moved:  # revisão do PR 275, A1: a cópia leva o insumo que o preparo leu, e o recibo da conferência só cobre a saída dele
+        sys.exit(f"insumo mudado depois do preparo da base ({', '.join(moved)}): rode o preparo e a conferência de novo")
     beginning = start(c, source, recorded)
     partial = c.NEW_BASE.with_name(c.NEW_BASE.name + ".partial")
     assert_writable(c, c.NEW_BASE, partial)
