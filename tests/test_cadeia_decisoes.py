@@ -212,3 +212,33 @@ def test_coluna_winsor_sem_limites_gravados_nao_passa_calada():
     b = _side([8.0, 20.0], limits=(0.0, 40.0), extra={"x": [1.0, 2.0], "x_winsor_antigo": [50.0, 60.0]})
     out = decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], CONF)
     assert not out["tudo_ok"] and "x_winsor_antigo" in out["tabelas"]["base_principal"]["colunas_mudadas_fora_das_decisoes"]
+
+
+def test_linha_que_deixa_de_ser_completa_sem_sair_da_amostra():
+    """Ensaio da base de 29/12/2026 (Sansuy): sem a dívida nova, a linha fica na principal e sai só da amostra comum; a contagem da companhia e os cenários que
+    contam linhas completas mudam, e só são aceitos quando batem com a recontagem."""
+    cfg = CONF | {"feature_sets": {"ampliado": ["roa_pct", "debt_assets_pct"]}, "minimum_observation_scenarios": {"thresholds": [1], "common_set": "ampliado"},
+                  "sensitivity_scenarios": [["ampliado_obrigatorio", {"features": [{"name": "roa_pct"}, {"name": "debt_assets_pct"}]}], ["outro", {"minimum_presence": 1}]]}
+
+    def side(debt, new, full, count, required, outro=2):
+        out = _side(debt, new=new, extra={"complete_ampliado": full, "company_rows_common": count})
+        out["sensibilidade"] = pl.DataFrame({"scenario": ["main", "ampliado_obrigatorio", "minimo_1_obs_comum", "outro"],
+                                             "observations": [2, required, sum(f and n >= 1 for f, n in zip(full, count)), outro]})
+        return out
+
+    a = side([10.0, 20.0], False, [True, True], [1, 1], 2)
+    run = lambda b: decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], cfg)
+    out = run(side([10.0, None], True, [True, False], [1, 0], 1))
+    assert out["tudo_ok"], out
+    assert out["completas"]["companhias"] == ["B"] and out["completas"]["conjuntos"]["ampliado"]["deixam"] == 1
+    assert out["sensibilidade"]["pela_recontagem"] == {"ampliado_obrigatorio": [2, 1], "minimo_1_obs_comum": [2, 1]}
+    # contagem gravada errada, cenário que não bate com a recontagem e cenário que não conta linhas completas
+    assert run(side([10.0, None], True, [True, False], [1, 1], 1))["completas"]["contagem_errada"] == 1
+    assert run(side([10.0, None], True, [True, False], [1, 0], 0))["sensibilidade"]["fora"] == {"ampliado_obrigatorio": [2, 0]}
+    assert run(side([10.0, None], True, [True, False], [1, 0], 1, outro=1))["sensibilidade"]["fora"] == {"outro": [2, 1]}
+    minimum = side([10.0, None], True, [True, False], [1, 0], 1)
+    minimum["sensibilidade"] = minimum["sensibilidade"].with_columns(pl.Series("observations", [2, 1, 0, 2]))
+    assert run(minimum)["sensibilidade"]["fora"] == {"minimo_1_obs_comum": [2, 0]}
+    # a linha deixa de ser completa com a dívida ainda admissível: sem prova, nada disso é aceito
+    out = run(side([10.0, 20.0], True, [True, False], [1, 0], 1))
+    assert not out["tudo_ok"] and out["completas"]["companhias"] == [] and set(out["sensibilidade"]["fora"]) == {"ampliado_obrigatorio", "minimo_1_obs_comum"}

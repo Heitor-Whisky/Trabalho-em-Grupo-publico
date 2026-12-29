@@ -12,7 +12,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cadeia_sintetica as mundo  # noqa: E402
 
-from marketdata.cadeia_base import capitalizacao, cli, comum, decisoes, insumos, preflight  # noqa: E402
+from marketdata.cadeia_base import capitalizacao, cli, comum, copiar, decisoes, insumos, preflight  # noqa: E402
 from marketdata.cadeia_base.config import load  # noqa: E402
 from marketdata.services import estimation_preparation, formation_panel  # noqa: E402
 
@@ -173,6 +173,17 @@ def test_a_divida_sem_arrendamento_leva_a_propria_linhagem(world, monkeypatch):
         estimation_preparation.execute(folder / "base.json")
         summary = decisoes.conferir(world)
         assert summary["tudo_ok"] and summary["conferencia"]["divida"]["linhas"] > 0 and summary["conferencia"]["manifest"]["insumos_iguais"]
+        # revisão do PR 275, A1: a cópia recusa a linhagem mexida depois da conferência
+        layer = folder / "metadados.parquet"
+        good = layer.read_bytes()
+        try:
+            monkeypatch.setattr(copiar, "vigia_limpa", lambda c, etapas: [])  # as etapas rodaram aqui fora da vigia
+            new.with_columns(pl.col("value") + 1).write_parquet(layer)
+            with pytest.raises(SystemExit, match=r"insumo mudado depois do preparo da base \(lineage\)"):
+                copiar.main(world)
+            assert not world.NEW_BASE.exists()
+        finally:
+            layer.write_bytes(good)
         # sem o registro da troca, o insumo diferente reprova; linhagem mexida depois da configuração para
         both = {"a": decisoes.read_side(capitalizacao.base_folder(world) / "resultado"), "b": decisoes.read_side(folder / "resultado")}
         assert not decisoes.manifest_check(both["a"], both["b"])["ok"]
