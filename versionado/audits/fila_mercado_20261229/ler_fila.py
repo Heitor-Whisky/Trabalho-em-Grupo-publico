@@ -2,6 +2,9 @@
 
     python -I ler_fila.py --fila fila_mercado.csv --series series_b3.parquet --registro registro_deslistagem.csv --lidas lidas.csv --saida fila_lida.csv
 
+Só em ensaio, ``--nao-listado 2026-12`` escreve a causa nas quebras por provento do mês que a B3 ainda não listou. Na definitiva, não use: o mês já tem
+de estar na coleta, e a quebra que sobrar é lida uma a uma.
+
 O que a série não prova sai em branco e é listado: essas linhas são lidas por pessoa e escritas em ``lidas.csv`` (tipo, item, leitura). A cadeia para em linha
 vazia, então nada passa sem leitura. Lê os arquivos e só grava ``--saida``.
 """
@@ -17,6 +20,7 @@ def argumentos() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for nome in ("fila", "series", "registro", "lidas", "saida"):
         p.add_argument(f"--{nome}", type=Path, required=True)
+    p.add_argument("--nao-listado", metavar="AAAA-MM", default="")
     return p.parse_args()
 
 
@@ -53,7 +57,7 @@ def main() -> None:
     registro = pl.read_csv(a.registro, infer_schema_length=0)
     lidas = {(t, i): texto for t, i, texto in pl.read_csv(a.lidas, infer_schema_length=0).select("tipo", "item", "leitura").iter_rows()}
     textos = []
-    for tipo, item, data in fila.select("tipo", "item", pl.col("data").str.to_date()).iter_rows():
+    for tipo, item, data, achado in fila.select("tipo", "item", pl.col("data").str.to_date(), "achado").iter_rows():
         b3 = item.removesuffix(".SA").removesuffix(".B3") + ".B3"
         barras = series.filter(pl.col("provider_symbol") == b3)
         texto = lidas.get((tipo, b3), "")
@@ -62,6 +66,8 @@ def main() -> None:
                 texto = quebra(barras, data)
             elif tipo == "sem_barra_nova":
                 texto = parada(barras, data, registro.filter(pl.col("simbolo_b3") == b3)["formation_date"].to_list())
+        if not texto and a.nao_listado and f"{data:%Y-%m}" == a.nao_listado and achado.startswith("unrecorded_cash_event"):
+            texto = f"Ensaio: a B3 ainda não listou os proventos de {a.nao_listado}. O dia ex veio da letra do pregão, sem valor; a janela fica sem retorno da B3."
         textos.append(texto)
     saida = fila.with_columns(pl.Series("leitura", textos, dtype=pl.String))
     saida.write_csv(a.saida)
