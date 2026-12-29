@@ -3,13 +3,16 @@
     python scripts/documentar_base.py --nova <pasta da base> --anterior <pasta da base anterior> --saida <pasta>
         [--auditadas] [--atribuicao <pasta de atualizar atribuir>] [--capitalizacao <pasta da base inteira>] [--mercado <pasta do mercado estendido>]
         [--painel <painel_fundamentos.parquet>] [--rotulo-anterior rodada5] [--gravar]
+    python scripts/documentar_base.py --painel <painel_fundamentos.parquet> --saida <pasta> [--atribuicao <pasta>] [--gravar]
+
+A segunda forma é para o painel publicado antes da base: mede só o que depende dele, e os números da base ficam pendentes.
 
 No texto, cada número é uma marca: ``<!--n:nome-->pendente<!--/n-->``. O programa mede, troca o que está entre as marcas e deixa a marca, então
 pode rodar de novo. O que não tem insumo volta a ser ``pendente``: o texto depende só dos arquivos dados, nunca da passada anterior. Sem
-``--gravar``, os documentos preenchidos saem em ``<saida>/docs``; com ele, em ``docs/pesquisa/base_4_0``, e só se a base for mesmo a 4.0.
+``--gravar``, os documentos preenchidos saem em ``<saida>/docs``; com ele, em ``docs/pesquisa/base_4_0``, e só se a base e o painel forem mesmo da 4.0.
 
 Antes de medir, confere o sha256 de cada ``base_principal.parquet`` com o manifesto da base e refaz, da tabela, as contagens que o manifesto traz.
-Para na primeira diferença. A comparação linha a linha é a da auditoria independente (comparar_bases.py), para não haver duas contas.
+O painel passa pela mesma conferência, com o release.json da pasta dele. Para na primeira diferença. A comparação linha a linha é a da auditoria independente (comparar_bases.py), para não haver duas contas.
 
 Saída em ``--saida``: numeros.json (cada número com o valor, a fonte e, no pendente, o que faltou), resumo.md, valores_de_mercado.csv, a pasta
 ``comparacao`` e, sem ``--gravar``, ``docs``. Sai com 1 se algum número ficou pendente. Só lê as bases e a rodada.
@@ -40,7 +43,13 @@ LADOS = {"pit": "visão da época", "restated": "visão reapresentada"}
 # grupos de causa que a documentação cita, pelo começo do nome da causa em por_causa.csv
 CAUSAS = {"versao1": "versao1_rad", "zero": "zero_comparativo", "obra": "capex_obra_concessao", "ebitda": "juiz_ebitda_divulgado"}
 SEM_CAUSA = "sem_causa"
+DATE_ONLY = "so_data"  # marketdata.live.rules.DATE_ONLY
+COLUNAS_DO_PAINEL = ["company_id", "ebitda_ttm__source", "capex_ttm__concession_works", "supplier_finance_short", "supplier_finance_long", "net_income_owners_ttm__gap",
+                     "variables_known_later"]
 FORA_DA_LISTA = "não está em diferencas_vigente.csv"
+VERSAO, RESUMO = "4.0", "RESUMO_CONTRA_A_3_0.md"
+TIPOS = {"so_nova": "Célula que a anterior não tinha", "so_anterior": "Célula que só a anterior tinha", "NA_para_valor": "Vazia, passou a ter valor", "valor_para_NA": "Tinha valor, ficou vazia",
+         "valor_mudou": "Valor mudou", "so_status": "Valor igual, mudou só a situação"}
 
 
 class Erro(SystemExit):
@@ -159,12 +168,16 @@ def valores_de_mercado(celulas: pl.DataFrame, pasta: Path, saida: Path) -> list:
     return [list(l) for l in conta.iter_rows()]
 
 
-def da_atribuicao(pasta: Path, rotulo_anterior: str, n: Numeros) -> list:
-    """As células do painel por causa: [causa, células e companhias na visão da época, células e companhias na reapresentada]."""
+def da_atribuicao(pasta: Path, rotulo_anterior: str, n: Numeros, rodada: str | None = None) -> tuple[list, list]:
+    """As células do painel por causa ([causa, células e companhias na visão da época, células e companhias na reapresentada]) e por tipo de mudança."""
     recibo = json.loads((pasta / "recibo.json").read_text("utf8"))
     if recibo["anterior"] != rotulo_anterior:
         raise Erro(f"{pasta}: a comparação é contra {recibo['anterior']}, não {rotulo_anterior}")
-    novas = {json.loads((ROOT / r).read_text("utf8"))["id"] for r in json.loads(FASE_F.read_text("utf8"))["f3_motor"]["regras_release_novas"]}
+    if rodada and recibo["rodada"] != rodada:
+        raise Erro(f"{pasta}: a comparação é da {recibo['rodada']}, e o painel é da {rodada}")
+    # a regra que só move data não muda célula, e atribuir não a lista (atribuicao.carregar_regras)
+    regras = [json.loads((ROOT / r).read_text("utf8")) for r in json.loads(FASE_F.read_text("utf8"))["f3_motor"]["regras_release_novas"]]
+    novas = {r["id"] for r in regras if not r.get(DATE_ONLY)}
     if faltam := novas - set(recibo["regras_novas"]):
         raise Erro(f"{pasta}: a comparação não recebeu como novas as regras {sorted(faltam)}")
     t = pl.read_csv(pasta / "por_companhia.csv", schema_overrides={"celulas": pl.Int64})
@@ -173,21 +186,45 @@ def da_atribuicao(pasta: Path, rotulo_anterior: str, n: Numeros) -> list:
     fonte = "atualizar atribuir"
     conta = lambda f: (int(f["celulas"].sum()), f["company_id"].n_unique())
     for lado in LADOS:
-        n.poe(f"celulas_{lado}", conta(t.filter(pl.col("lado") == lado))[0], fonte)
+        total = conta(t.filter(pl.col("lado") == lado))[0]
+        if sum(recibo[lado]["por_tipo"].values()) != total:
+            raise Erro(f"{pasta}: os tipos de mudança não somam as {total} células de {LADOS[lado]}")
+        n.poe(f"celulas_{lado}", total, fonte)
+        n.poe(f"celulas_novas_{lado}", recibo[lado]["por_tipo"].get("so_nova", 0), fonte)
     n.poe("celulas_sem_causa", recibo["sem_causa"], fonte)
     for nome, comeco in CAUSAS.items():
         grupo = t.filter(pl.col("causa").str.starts_with(comeco))
         for lado in LADOS:
             n.poe(f"celulas_{nome}_{lado}", conta(grupo.filter(pl.col("lado") == lado))[0], fonte)
     causas = sorted({*t["causa"].to_list(), *novas}, key=lambda c: (c == SEM_CAUSA, -conta(t.filter(pl.col("causa") == c))[0], c))
-    return [[f"`{c}`", *[x for lado in LADOS for x in conta(t.filter((pl.col("causa") == c) & (pl.col("lado") == lado)))]] for c in causas]
+    tipos = [k for k in dict.fromkeys([*TIPOS, *(k for lado in LADOS for k in recibo[lado]["por_tipo"])]) if any(k in recibo[lado]["por_tipo"] for lado in LADOS)]
+    return ([[f"`{c}`", *[x for lado in LADOS for x in conta(t.filter((pl.col("causa") == c) & (pl.col("lado") == lado)))]] for c in causas],
+            [[TIPOS.get(k, k), *[recibo[lado]["por_tipo"].get(k, 0) for lado in LADOS]] for k in tipos])
 
 
-def do_painel(arquivo: Path, n: Numeros):
-    painel, fonte = pl.read_parquet(arquivo, columns=["ebitda_ttm__source", "capex_ttm__concession_works", "supplier_finance_short", "supplier_finance_long"]), "painel_fundamentos.parquet"
-    n.poe("ebitda_divulgado", int(painel["ebitda_ttm__source"].is_in(list(DIVULGADO)).sum()), fonte)
-    n.poe("capex_com_obra", int((painel["capex_ttm__concession_works"] == OBRA).sum()), fonte)
-    n.poe("risco_sacado", painel.filter(pl.any_horizontal(pl.col("supplier_finance_short", "supplier_finance_long").is_not_null())).height, fonte)
+def abrir_painel(arquivo: Path) -> tuple[pl.DataFrame, dict]:
+    """O painel da visão da época e o release.json da pasta dele, depois de conferir o sha256, as linhas e as companhias."""
+    release = json.loads((arquivo.parent / "release.json").read_text("utf8"))
+    if release["sha256"][arquivo.name] != hashlib.sha256(arquivo.read_bytes()).hexdigest():
+        raise Erro(f"{arquivo}: o sha256 não é o do release.json")
+    painel = pl.read_parquet(arquivo, columns=COLUNAS_DO_PAINEL)
+    if (contas := (painel.height, painel["company_id"].n_unique())) != (release["linhas"], release["companhias"]):
+        raise Erro(f"{arquivo}: a tabela tem {contas} linhas e companhias, e o release.json diz outra coisa")
+    return painel, release
+
+
+def do_painel(painel: pl.DataFrame, n: Numeros):
+    fonte = "painel_fundamentos.parquet"
+    conta = lambda nome, filtro: (n.poe(nome, (f := painel.filter(filtro)).height, fonte), n.poe(f"{nome}_companhias", f["company_id"].n_unique(), fonte))
+    n.poe("painel_linhas", painel.height, fonte)
+    n.poe("painel_companhias", painel["company_id"].n_unique(), fonte)
+    conta("ebitda_divulgado", pl.col("ebitda_ttm__source").is_in(list(DIVULGADO)))
+    conta("capex_com_obra", pl.col("capex_ttm__concession_works") == OBRA)
+    conta("risco_sacado", pl.any_horizontal(pl.col("supplier_finance_short", "supplier_finance_long").is_not_null()))
+    conta("controladores_vazios", pl.col("net_income_owners_ttm__gap") == "internal")
+    depois = painel.select("company_id", "variables_known_later").explode("variables_known_later").drop_nulls()
+    n.poe("conhecidas_depois", depois.height, fonte)
+    n.poe("conhecidas_depois_companhias", depois["company_id"].n_unique(), fonte)
 
 
 def preencher(texto: str, numeros: dict) -> tuple[str, set]:
@@ -200,10 +237,28 @@ def preencher(texto: str, numeros: dict) -> tuple[str, set]:
     return MARCA.sub(trocar, texto), usados
 
 
-def resumo(n: Numeros, antes: dict, nova: dict, c: dict, mercado: list | None, causas: list | None) -> str:
+CABECA = ["# O que mudou contra a base anterior", "Gerado por `scripts/documentar_base.py`. As regras estão em [REGRAS.md](REGRAS.md)."]
+
+
+def celulas_do_painel(atribuicao: tuple | None) -> list:
+    if atribuicao is None:
+        return ["## Células do painel, por regra", f"Por regra: {PENDENTE}, falta a pasta de `atualizar atribuir`."]
+    causas, tipos = atribuicao
+    return ["## Células do painel, por tipo de mudança", tabela(["Mudança", *[r.capitalize() for r in LADOS.values()]], tipos),
+            "## Células do painel, por regra", tabela(["Causa", *[f"{x}, {y}" for y in ("visão da época", "reapresentada") for x in ("Células", "Companhias")]], causas),
+            f"Cada célula conta uma vez, na primeira regra que a explica; a regra com zero não foi a primeira em nenhuma. A regra que cria uma coluna conta as células dela, também as vazias. `{SEM_CAUSA}` é a célula em que o programa não achou a marca de uma regra."]
+
+
+def resumo_do_painel(n: Numeros, atribuicao: tuple | None) -> str:
+    v = lambda nome: n[nome]["texto"]
+    return "\n\n".join([*CABECA, f"Só o painel: {v('painel_linhas')} linhas e {v('painel_companhias')} companhias. Amostra, retornos, valores da base, valor de mercado e marcas: {PENDENTE}, até a base sair.",
+                        *celulas_do_painel(atribuicao)]) + "\n"
+
+
+def resumo(n: Numeros, antes: dict, nova: dict, c: dict, mercado: list | None, atribuicao: tuple | None) -> str:
     v = lambda nome: n[nome]["texto"]
     partes = [
-        "# O que mudou contra a base anterior", "Gerado por `scripts/documentar_base.py`. As regras estão em [REGRAS.md](REGRAS.md).",
+        *CABECA,
         "## Amostra",
         tabela(["", "Antes", "Agora"], [["Linhas", antes["observations"], v("linhas")], ["Companhias", antes["companies"], v("companhias")],
                                        *[[f"Conjunto {r.lower()}", antes["complete_by_feature_set"].get(k, "não existia"), v(f"conjunto_{k}")] for k, r in CONJUNTOS.items()]]),
@@ -221,30 +276,49 @@ def resumo(n: Numeros, antes: dict, nova: dict, c: dict, mercado: list | None, c
                "## Valor de mercado", f"Mudaram {v('valores_de_mercado')} linhas, {v('valores_de_mercado_5')} delas em mais de 5%.",
                tabela(["Motivo", "Linhas", "Companhias"], mercado) if mercado else ("Nenhum valor mudou." if mercado is not None else f"Por motivo: {PENDENTE}, falta a pasta da capitalização."),
                "## Marcas", tabela(["Marca", "Antes", "Agora"], linhas) if (linhas := marcas(nova, antes)) else "Nenhuma contagem mudou.",
-               "## Células do painel, por regra",
-               tabela(["Causa", *[f"{x}, {y}" for y in ("visão da época", "reapresentada") for x in ("Células", "Companhias")]], causas) if causas is not None else f"Por regra: {PENDENTE}, falta a pasta de `atualizar atribuir`."]
+               *celulas_do_painel(atribuicao)]
     return "\n\n".join(partes) + "\n"
 
 
+DA_BASE = ["linhas", "companhias", *[f"conjunto_{c}" for c in CONJUNTOS], "janelas_yahoo", "janelas_b3", "janelas_documento", "janelas_sem_rotulo", "linhas_prova_posterior", "linhas_yahoo_sem_b3",
+           "ultima_saida", "cdi_ate", "fatores_ate", "linhas_sem_fator", "linhas_entraram", "linhas_entraram_novas", "linhas_sairam", "companhias_apareceram", "companhias_sumiram",
+           "valores_de_mercado", "valores_de_mercado_5"]
+DA_ATRIBUICAO = [*[f"celulas_{l}" for l in LADOS], *[f"celulas_novas_{l}" for l in LADOS], "celulas_sem_causa", *[f"celulas_{x}_{l}" for x in CAUSAS for l in LADOS]]
+DO_PAINEL = ["painel_linhas", "painel_companhias", *[f"{x}{y}" for x in ("ebitda_divulgado", "capex_com_obra", "risco_sacado", "controladores_vazios", "conhecidas_depois") for y in ("", "_companhias")]]
+
+
 def executar(a) -> int:
-    saida = Path(a.saida)
+    saida, n = Path(a.saida), Numeros()
+    if bool(a.nova) != bool(a.anterior) or not (a.nova or a.painel):
+        raise Erro("dê --nova e --anterior, ou só --painel")
+    if not a.nova and (a.capitalizacao or a.mercado or a.auditadas):
+        raise Erro("--capitalizacao, --mercado e --auditadas só com --nova e --anterior")
     saida.mkdir(parents=True, exist_ok=True)
-    base, nova = abrir_base(a.nova)
-    if a.gravar and (faltam := COLUNAS_DA_4_0 - set(base.columns)):
-        raise Erro(f"--gravar só com a Base 4.0: faltam as colunas {sorted(faltam)}")
-    _, antes = abrir_base(a.anterior)
-    n = Numeros()
-    da_base(base, nova, n)
-    c = comparar(a.nova, a.anterior, a.auditadas, saida)
-    da_comparacao(c, n)
+    release = None
+    if a.painel:
+        painel, release = abrir_painel(a.painel)
+        if a.gravar and release["versao"]["numero"] != VERSAO:
+            raise Erro(f"--gravar só com o painel da Base {VERSAO}: este é o da {release['versao']['numero']}")
+        do_painel(painel, n)
+    else:
+        n.falta(DO_PAINEL, "--painel")
+    atribuicao = da_atribuicao(a.atribuicao, a.rotulo_anterior, n, release and release["rodada"]) if a.atribuicao else None
+    if atribuicao is None:
+        n.falta(DA_ATRIBUICAO, "--atribuicao")
+    if a.nova:
+        base, nova = abrir_base(a.nova)
+        if a.gravar and (faltam := COLUNAS_DA_4_0 - set(base.columns)):
+            raise Erro(f"--gravar só com a Base 4.0: faltam as colunas {sorted(faltam)}")
+        _, antes = abrir_base(a.anterior)
+        da_base(base, nova, n)
+        c = comparar(a.nova, a.anterior, a.auditadas, saida)
+        da_comparacao(c, n)
+    else:
+        n.falta(DA_BASE, "--nova e --anterior")
     if a.mercado:
         n.poe("ultimo_pregao", data(json.loads((a.mercado / "manifest.json").read_text("utf8"))["fim"]), "manifest.json do mercado estendido")
     else:
         n.falta(["ultimo_pregao"], "--mercado")
-    causas = da_atribuicao(a.atribuicao, a.rotulo_anterior, n) if a.atribuicao else None
-    if causas is None:
-        n.falta([*[f"celulas_{l}" for l in LADOS], "celulas_sem_causa", *[f"celulas_{x}_{l}" for x in CAUSAS for l in LADOS]], "--atribuicao")
-    do_painel(a.painel, n) if a.painel else n.falta(["ebitda_divulgado", "capex_com_obra", "risco_sacado"], "--painel")
     mercado = valores_de_mercado(c["celulas"], a.capitalizacao, saida) if a.capitalizacao else None
     if mercado is None:
         n.falta(["valores_de_mercado_sem_motivo"], "--capitalizacao")
@@ -252,10 +326,10 @@ def executar(a) -> int:
         n.poe("valores_de_mercado_sem_motivo", sum(l[1] for l in mercado if l[0] == FORA_DA_LISTA), "diferencas_vigente.csv")
 
     textos, usados = {}, set()
-    for arquivo in sorted(DOCS.glob("*.md")):
+    for arquivo in sorted(p for p in DOCS.glob("*.md") if p.name != RESUMO):
         textos[arquivo.name], nomes = preencher(arquivo.read_text("utf8"), n)
         usados |= nomes
-    textos["RESUMO_CONTRA_A_3_0.md"] = resumo(n, antes, nova, c, mercado, causas)
+    textos[RESUMO] = resumo(n, antes, nova, c, mercado, atribuicao) if a.nova else resumo_do_painel(n, atribuicao)
     destino = DOCS if a.gravar else saida / "docs"
     destino.mkdir(parents=True, exist_ok=True)
     for nome, texto in textos.items():
@@ -270,13 +344,12 @@ def executar(a) -> int:
 
 def principal(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for nome in ("nova", "anterior", "saida"):
-        p.add_argument(f"--{nome}", type=Path, required=True)
-    for nome in ("atribuicao", "capitalizacao", "mercado", "painel"):
+    p.add_argument("--saida", type=Path, required=True)
+    for nome in ("nova", "anterior", "atribuicao", "capitalizacao", "mercado", "painel"):
         p.add_argument(f"--{nome}", type=Path)
     p.add_argument("--rotulo-anterior", default="rodada5")
     p.add_argument("--auditadas", action="store_true", help="a pasta da base nova tem observacoes_auditadas.parquet, com o motivo de cada linha que saiu")
-    p.add_argument("--gravar", action="store_true", help="grava em docs/pesquisa/base_4_0; recusado se a base não for a 4.0")
+    p.add_argument("--gravar", action="store_true", help="grava em docs/pesquisa/base_4_0; recusado se a base ou o painel não for da 4.0")
     return executar(p.parse_args(argv))
 
 

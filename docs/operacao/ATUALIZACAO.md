@@ -87,6 +87,12 @@ O painel ganha `ebitda_ttm__source` e `ebitda_estimated_ttm__source`. Onde a ori
 
 O `preparar` pede `--juiz-ebitda` também quando só esta chave está ligada. O código está em `research_indicators.py` e `estimated_ebitda.py`, dentro do fecho: a rodada é inteira. Sem a chave, o motor sai igual.
 
+**Valor chamado de "consolidado" em companhia que só publica o individual.** Há companhia sem controladas que, no release, chama de consolidados os números do seu único balanço. O motor compara o escopo e deixaria o valor de fora. A chave `disclosed_ebitda_individual_label` (pesquisador, 28/12/2026, "Aceitar com prova na conta") o aceita quando três coisas valem: a observação lê o individual porque o inventário não tem consolidado, não há registro com o escopo individual, e o divulgado menos o EBIT é igual, a 1%, à D&A da DVA ou da DFC do individual. Sem essa prova, o valor fica fora e `ebitda_disclosed_*` diz a causa. Vale para o juiz e para o último recurso, e a linhagem guarda a conta no registro `disclosed_ebitda_individual_label`. Está desligada: `versionado/live/dicionario_rodada6.json` é o dicionário da Base 4.0 e não muda. Ligue no dicionário da próxima rodada:
+
+```
+"disclosed_ebitda_individual_label": {"enabled": true, "version": "disclosed-ebitda-individual-label-20261228", "tolerance_relative": "0.01", "source": "Decisão do pesquisador, 28/12/2026 18:42 UTC, cartão \"Aceitar com prova na conta\""}
+```
+
 ### Primeira atualização com seleção nova (Bloco 7)
 
 A seleção de `versionado/research/round20` traz a sucessora da Brisanet (027693), e a última rodada já foi apagada. Por isso a primeira atualização real parte de uma base preparada com as entradas da v17 e roda inteira:
@@ -292,7 +298,7 @@ Uma regra que o pesquisador aprova ao ler a fila vai para `versionado/live/regra
   ```
 
   1. **Esperado:** quantas regras e documentos o preparo tem de aplicar, contados de `regras_curadas.json`, das datas de prova e das listas de documentos. Nenhum número está escrito no código.
-  2. **Prova:** o passo de controles do preparo completo, numa pasta própria (cerca de 11 minutos). Ela reprova se a contagem difere, se uma regra não entrou, se uma linha da v17 some, se uma regra da v17 sai da sua linha ou se muda linha de documento não esperado. Com `--recibo <prova.json>`, confere uma prova já feita: o recibo de um catálogo antigo reprova.
+  2. **Prova:** o passo de controles do preparo completo, numa pasta própria (cerca de 11 minutos). As linhas liberadas são lidas em lotes e o arquivo de controles é gravado em partes (`vintage.refreshed_file`): com os 2.597 documentos de 26/12/2026 de uma vez, a prova chegava a 11,8 GB na nuvem; em lotes, 2,8 GB. Ela reprova se a contagem difere, se uma regra não entrou, se uma linha da v17 some, se uma regra da v17 sai da sua linha ou se muda linha de documento não esperado. Com `--recibo <prova.json>`, confere uma prova já feita: o recibo de um catálogo antigo reprova.
   3. **Ensaio** (só com `--companhias`): o motor sem e com as regras do prefixo, nas duas visões. `ensaio/celulas.csv` traz cada célula que muda; o veredito é "a ler", porque só a leitura diz se o valor novo está certo. Uma companhia sem regra do conjunto serve de controle, e reprova se mudar. As configurações são as da v17: o dicionário e os contratos novos da rodada não entram.
 
   Sai com 0 (aprovada), 1 (reprovada) ou 2 (faltou insumo, com a lista). Fora do PC, a prova pede cópias dos controles e do catálogo da v17 e das 205 tabelas liberadas, em `data/`; o ensaio, também das contas candidatas e dos documentos que os catálogos do motor citam.

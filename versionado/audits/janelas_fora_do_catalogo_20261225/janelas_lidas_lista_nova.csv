@@ -1,0 +1,140 @@
+lista,company_id,documento,consolidado,inicio,fim,resultado,motivo
+alem_do_catalogo,BR_CVM_003549,107954,True,2020-04-01,2020-06-30,fica como publicado,O trimestre está em branco e a regra de escala da v17 já ocupa as linhas: fica zero até a próxima versão poder trocar essa regra.
+alem_do_catalogo,BR_CVM_003549,162378,True,2025-07-01,2025-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada.
+alem_do_catalogo,BR_CVM_003549,162378,True,2026-07-01,2026-09-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_010880,151292,True,2024-04-01,2024-06-30,já tratada,O catálogo já trata a janela; a busca só acrescentava uma conta.
+alem_do_catalogo,BR_CVM_010960,96316,False,2019-04-01,2019-06-30,fica como publicado,Outro documento confirma o trimestre publicado; o acumulado foi reapresentado.
+alem_do_catalogo,BR_CVM_010960,96316,False,2020-04-01,2020-06-30,fica como publicado,Outro documento confirma o trimestre publicado; o acumulado foi reapresentado.
+alem_do_catalogo,BR_CVM_023426,162077,True,2025-07-01,2025-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada.
+alem_do_catalogo,BR_CVM_023426,162077,True,2026-07-01,2026-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada.
+alem_do_catalogo,BR_CVM_002429,118824,True,2022-01-01,2022-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_002429,129380,True,2023-01-01,2023-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_002577,125770,True,2023-01-01,2023-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_004146,147809,True,2025-01-01,2025-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_004669,150689,True,2025-01-01,2025-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_008893,119979,True,2022-01-01,2022-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_013366,151075,True,2025-01-01,2025-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_016993,142507,True,2024-07-01,2024-09-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_017892,136719,True,2024-01-01,2024-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_017892,147530,True,2025-01-01,2025-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_018414,119790,True,2022-04-01,2022-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_019305,147816,True,2025-01-01,2025-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_019569,118752,True,2022-01-01,2022-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_019569,129242,True,2023-01-01,2023-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_019569,141187,True,2024-01-01,2024-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_019879,130101,True,2023-01-01,2023-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_020516,121420,True,2022-04-01,2022-09-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_020966,115409,True,2022-01-01,2022-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_021440,115018,True,2022-01-01,2022-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_021440,126557,True,2023-01-01,2023-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_021440,140805,True,2024-01-01,2024-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_021440,150954,True,2025-01-01,2025-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_022675,115389,True,2022-01-01,2022-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_022691,119641,True,2022-01-01,2022-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_022691,130453,True,2023-01-01,2023-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_023221,126722,True,2023-01-01,2023-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_023574,126325,True,2023-01-01,2023-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_023574,141200,True,2024-01-01,2024-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_024716,118802,True,2022-01-01,2022-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_024716,129729,True,2023-01-01,2023-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_024805,129773,True,2023-01-01,2023-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_024805,140624,True,2024-01-01,2024-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_025208,137187,True,2024-01-01,2024-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_025259,149336,True,2025-01-01,2025-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_025461,126322,True,2023-01-01,2023-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_025496,132124,True,2023-04-01,2023-09-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_025496,142991,True,2024-04-01,2024-09-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_025585,114289,True,2022-01-01,2022-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_025747,119693,True,2022-01-01,2022-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_025747,130110,True,2023-01-01,2023-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_025895,119656,True,2022-04-01,2022-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_026000,130023,True,2023-01-01,2023-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_026000,140784,True,2024-01-01,2024-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_026000,150888,True,2025-01-01,2025-06-30,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_026093,126696,True,2023-01-01,2023-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_027707,147027,True,2025-01-01,2025-03-31,já tratada,O motor já resolve: o balanço do próprio documento tem minoritários zero.
+alem_do_catalogo,BR_CVM_024805,147005,True,2024-01-01,2024-03-31,corrigida aqui,ver a prova em linhas.csv
+alem_do_catalogo,BR_CVM_010596,42996,True,2011-01-01,2011-03-31,fica como publicado,"A mutação está na escala errada; a parte dos minoritários, -75, é a do documento original (33214)."
+alem_do_catalogo,BR_CVM_010880,147818,True,2024-01-01,2024-03-31,já tratada,O catálogo já trata a janela; a busca só acrescentava uma conta.
+alem_do_catalogo,BR_CVM_019658,70099,True,2016-01-01,2016-09-30,fica como publicado,A demonstração do resultado está certa; os outros quadros saem na escala errada.
+a_ler,BR_CVM_022330,20507,False,2012-04-01,2012-06-30,fica como publicado,"O trimestre está certo. Quem erra é o 1T original (17581), com o sinal trocado, corrigido aqui."
+a_ler,BR_CVM_014524,31009,False,2012-04-01,2012-06-30,fica como publicado,"A diferença vem da reapresentação de 2012, que não refez o acumulado anterior."
+a_ler,BR_CVM_007811,97899,True,2018-07-01,2018-09-30,fica como publicado,A soma do quadro fecha com o publicado; a coincidência é a parte dos minoritários.
+a_ler,BR_CVM_004863,26856,True,2012-01-01,2012-03-31,já tratada,O catálogo já trata a janela; a busca só acrescentava uma conta.
+a_ler,BR_CVM_003204,10932,False,2010-04-01,2010-06-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença. São R$ 104 mil."
+a_ler,BR_CVM_003204,12743,False,2011-07-01,2011-09-30,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_006815,30149,True,2012-01-01,2012-03-31,já tratada,O catálogo já trata a janela; a busca só acrescentava uma conta.
+a_ler,BR_CVM_010596,50964,False,2013-04-01,2013-06-30,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_010596,50965,False,2013-07-01,2013-09-30,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_024929,90797,False,2019-07-01,2019-09-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_024929,98007,False,2019-07-01,2019-09-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_020648,32905,False,2013-07-01,2013-09-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_020648,69907,False,2017-07-01,2017-09-30,fica como publicado,O semestre foi reapresentado sem parte do imposto diferido; nada diz qual dos dois números vale.
+a_ler,BR_CVM_020648,79182,False,2017-07-01,2017-09-30,fica como publicado,O semestre foi reapresentado sem parte do imposto diferido; nada diz qual dos dois números vale.
+a_ler,BR_CVM_020907,20521,True,2011-04-01,2011-06-30,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_025518,99001,False,2019-07-01,2019-09-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_025518,99001,False,2020-07-01,2020-09-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_025518,109769,False,2020-07-01,2020-09-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_015423,11073,False,2011-04-01,2011-06-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_015423,20491,False,2011-04-01,2011-06-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_015784,89266,False,2018-07-01,2018-09-30,fica como publicado,Outro documento confirma o publicado: o acumulado anterior foi reapresentado.
+a_ler,BR_CVM_015784,110227,False,2021-07-01,2021-09-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_015784,121608,False,2021-07-01,2021-09-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_015784,140998,False,2024-04-01,2024-06-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_016705,142239,True,2024-01-01,2024-06-30,já tratada,A perda de R$ 200 mil com um algarismo a mais já foi corrigida no catálogo.
+a_ler,BR_CVM_016705,153389,False,2025-07-01,2025-09-30,fica como publicado,O acumulado anterior da individual está todo em zero e contraria o fluxo de caixa: a diferença não prova o trimestre.
+a_ler,BR_CVM_000701,35966,True,2013-01-01,2013-12-31,fica como publicado,Coincidência: a diferença é a parte dos minoritários.
+a_ler,BR_CVM_012696,121531,True,2022-01-01,2022-09-30,fica como publicado,Coincidência: a diferença é a parte dos minoritários.
+a_ler,BR_CVM_012696,131527,True,2022-01-01,2022-09-30,fica como publicado,Coincidência: a diferença é a parte dos minoritários.
+a_ler,BR_CVM_012696,160133,True,2026-04-01,2026-06-30,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_019658,70099,True,2017-01-01,2017-09-30,fica como publicado,A demonstração do resultado está certa; os outros quadros saem na escala errada.
+a_ler,BR_CVM_019658,107797,True,2021-01-01,2021-06-30,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_001686,12530,False,2011-07-01,2011-09-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_001686,22317,False,2011-07-01,2011-09-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_003549,47527,True,2015-01-01,2015-03-31,fica como publicado,Coincidência: a mutação e o valor adicionado confirmam o lucro publicado.
+a_ler,BR_CVM_003549,58188,True,2015-01-01,2015-03-31,fica como publicado,Coincidência: a mutação e o valor adicionado confirmam o lucro publicado.
+a_ler,BR_CVM_027650,140997,False,2024-04-01,2024-06-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença. São R$ 54 mil."
+a_ler,BR_CVM_009415,20862,False,2011-04-01,2011-06-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença. O 1T foi reapresentado."
+a_ler,BR_CVM_009415,23120,False,2011-07-01,2011-09-30,fica como publicado,O semestre original confirma o publicado.
+a_ler,BR_CVM_009415,20862,False,2012-04-01,2012-06-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença. O 1T foi reapresentado."
+a_ler,BR_CVM_009415,30604,False,2012-04-01,2012-06-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_011398,78793,False,2017-07-01,2017-09-30,fica como publicado,O semestre original (22.101) confirma o publicado.
+a_ler,BR_CVM_020346,76151,True,2014-07-01,2014-09-30,já tratada,O catálogo já trata a janela; a busca só acrescentava uma conta.
+a_ler,BR_CVM_004693,40334,False,2014-04-01,2014-06-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_004693,50037,False,2014-04-01,2014-06-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_022799,27390,True,2013-01-01,2013-03-31,fica como publicado,"A soma do quadro, a parte dos sócios e o valor adicionado confirmam o publicado."
+a_ler,BR_CVM_022799,37490,True,2013-01-01,2013-03-31,fica como publicado,"A soma do quadro, a parte dos sócios e o valor adicionado confirmam o publicado."
+a_ler,BR_CVM_026069,131862,False,2022-07-01,2022-09-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_012572,107334,True,2020-01-01,2020-06-30,fica como publicado,O fluxo de caixa traz o lucro da individual; o valor adicionado e a mutação confirmam o publicado.
+a_ler,BR_CVM_012572,162640,True,2025-07-01,2025-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada.
+a_ler,BR_CVM_022845,19708,True,2011-04-01,2012-03-31,fica como publicado,"O valor adicionado, a mutação e o ano seguinte confirmam o lucro publicado."
+a_ler,BR_CVM_005770,119831,True,2022-01-01,2022-06-30,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_005770,130050,True,2022-01-01,2022-06-30,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_005770,119831,True,2022-04-01,2022-06-30,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_005770,130050,True,2022-04-01,2022-06-30,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_005770,145413,True,2024-01-01,2024-12-31,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_005770,155362,True,2024-01-01,2024-12-31,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_005770,155362,True,2025-01-01,2025-12-31,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_020630,161557,True,2026-04-01,2026-06-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada.
+a_ler,BR_CVM_020630,162709,True,2026-07-01,2026-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada.
+a_ler,BR_CVM_011215,155210,False,2025-07-01,2025-09-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_011215,162645,False,2025-07-01,2025-09-30,espera a próxima atualização,O documento ainda não está nas tabelas da rodada.
+a_ler,BR_CVM_016861,11346,False,2011-04-01,2011-06-30,corrigida aqui,ver a prova em linhas.csv
+a_ler,BR_CVM_016616,121849,False,2021-07-01,2021-09-30,fica como publicado,O publicado é a reapresentação; o original (140.819) usa o semestre sem ela.
+a_ler,BR_CVM_019330,12603,True,2011-01-01,2011-09-30,fica como publicado,O fluxo de caixa traz a parte dos controladores; a mutação confirma o total publicado.
+a_ler,BR_CVM_019330,22241,True,2011-01-01,2011-09-30,fica como publicado,O fluxo de caixa traz a parte dos controladores; a mutação confirma o total publicado.
+a_ler,BR_CVM_004782,96604,False,2020-04-01,2020-06-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_004782,107982,False,2020-04-01,2020-06-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."
+a_ler,BR_CVM_020435,5495,True,2010-01-01,2010-12-31,já tratada,O catálogo já trata a janela; a busca só acrescentava uma conta.
+a_ler,BR_CVM_020435,15223,True,2011-01-01,2011-12-31,já tratada,O catálogo já trata a janela; a busca só acrescentava uma conta.
+a_ler,BR_CVM_001520,151335,True,2025-04-01,2025-06-30,fica como publicado,"O trimestre não fecha com o semestre (-8.514 contra -11.879), e nada diz qual conta erra. A parte dos sócios fica vazia no motor."
+a_ler,BR_CVM_001520,160849,True,2025-04-01,2025-06-30,fica como publicado,"O trimestre não fecha com o semestre (-8.514 contra -11.879), e nada diz qual conta erra. A parte dos sócios fica vazia no motor."
+a_ler,BR_CVM_020354,9555,True,2010-01-01,2010-12-31,fica como publicado,"A mutação e o documento do ano seguinte confirmam o publicado, -22.910."
+a_ler,BR_CVM_018139,31001,False,2012-04-01,2012-06-30,fica como publicado,"A diferença vem da reapresentação de 2012, que não refez o acumulado anterior."
+a_ler,BR_CVM_018139,94936,False,2020-04-01,2020-06-30,fica como publicado,Valores em milhões inteiros: a diferença é de arredondamento.
+a_ler,BR_CVM_018139,106560,False,2020-04-01,2020-06-30,fica como publicado,Valores em milhões inteiros: a diferença é de arredondamento.
+a_ler,BR_CVM_018139,97746,False,2020-07-01,2020-09-30,fica como publicado,Valores em milhões inteiros: a diferença é de arredondamento.
+a_ler,BR_CVM_018139,109173,False,2020-07-01,2020-09-30,fica como publicado,Valores em milhões inteiros: a diferença é de arredondamento.
+a_ler,BR_CVM_014362,31019,False,2012-04-01,2012-06-30,fica como publicado,"A diferença vem da reapresentação de 2012, que não refez o acumulado anterior."
+a_ler,BR_CVM_014362,94938,False,2020-04-01,2020-06-30,fica como publicado,Valores em milhões inteiros: a diferença é de arredondamento.
+a_ler,BR_CVM_012840,12655,False,2010-07-01,2010-09-30,fica como publicado,"O trimestre difere do acumulado menos o acumulado anterior, mas todos os documentos repetem o publicado e nada confirma a diferença."

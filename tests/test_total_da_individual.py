@@ -28,13 +28,24 @@ def catalogo(gerador):
 
 
 @pytest.fixture(scope="module")
-def novas(catalogo, gerador):
-    return [r for r in catalogo if r["rule_id"].startswith(gerador.PREFIXO)]
+def novas(gerador):
+    """As regras que a leitura gera sozinha. No catálogo, as da BHG deram lugar às de minoritarios_no_operacional_20261225, que provam o total."""
+    return gerador.regras(set())
 
 
-def test_as_regras_gravadas_sao_as_que_saem_das_linhas(gerador, catalogo, novas):
+def test_as_regras_gravadas_sao_as_que_saem_das_linhas(gerador, catalogo):
     outras = {r["match"].get("canonical_id") for r in catalogo if not r["rule_id"].startswith(gerador.PREFIXO)}
-    assert novas and gerador.regras(outras) == novas
+    assert gerador.regras(outras) == [r for r in catalogo if r["rule_id"].startswith(gerador.PREFIXO)]
+
+
+def test_cada_linha_continua_com_regra_no_catalogo(catalogo, novas):
+    """A linha que não tem mais a regra daqui é a que a leitura seguinte trata, com os mesmos controladores."""
+    por_linha = {r["match"].get("canonical_id"): r for r in catalogo}
+    for r in novas:
+        agora = por_linha.get(r["match"]["canonical_id"])
+        assert agora is not None, r["rule_id"]
+        if r["action"] == "correct" and r["match"]["account_code"] == "3.11.01":
+            assert abs(Decimal(agora["corrected_value"]) - Decimal(r["corrected_value"])) <= 2000
 
 
 def test_o_total_sai_vazio_e_os_controladores_disponiveis(catalogo, novas):
@@ -45,7 +56,7 @@ def test_o_total_sai_vazio_e_os_controladores_disponiveis(catalogo, novas):
                        "value_original_canonical": Decimal(r["analytic_value"]) / (1000 if r["scale"] == "MIL" else 1), "document_type": "ITR", "reference_date": r["end_date"],
                        "quality_status": "available"} for r in csv.DictReader(arquivo) if r["statement_type"] == "DRE" and r["analytic_value"]]
     ids = {r["canonical_id"] for r in linhas}
-    contas = AccountingControls({"rules": [r for r in catalogo if r["match"].get("canonical_id") in ids]}, politica).transform(pl.DataFrame(linhas, infer_schema_length=None))["accounts"]
+    contas = AccountingControls({"rules": novas + [r for r in catalogo if r["match"].get("canonical_id") in ids - {n["match"]["canonical_id"] for n in novas} and not r["rule_id"].startswith("NCI_IN_OPERATING")]}, politica).transform(pl.DataFrame(linhas, infer_schema_length=None))["accounts"]
     tratadas = {r["canonical_id"]: r for r in contas.to_dicts()}
     for r in novas:
         linha = tratadas[r["match"]["canonical_id"]]

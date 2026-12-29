@@ -76,7 +76,8 @@ def test_a_individual_mais_os_nao_controladores_prova_na_entrega(gerador, curada
     outras = {k: r for k, r in curadas.items() if not r["rule_id"].startswith(gerador.PREFIXO)}
     dados = gerador.ler("linhas.csv"), gerador.ler("anteriores.csv"), gerador.ler("confirmacoes.csv"), outras
     minoritarios = gerador.ler("minoritarios.csv")
-    assert {x[4] for x in gerador.corrigir(caso, *dados, frozenset(), minoritarios)} == {"2022-11-11"}
+    # O resultado operacional sai do acumulado que só o documento 132613 corrige: vale desde a entrega dele.
+    assert {(x[0]["account_code"] == "3.05", x[4]) for x in gerador.corrigir(caso, *dados, frozenset(), minoritarios)} == {(False, "2022-11-11"), (True, "2023-11-14")}
     assert {x[4] for x in gerador.corrigir(caso, *dados, {"120018"}, minoritarios)} == {"2023-11-14"}
     assert {x[4] for x in gerador.corrigir(caso, *dados)} == {"2023-11-14"}  # sem a mutação nem o balanço, a conta só repete a diferença
 
@@ -85,7 +86,8 @@ def test_a_unica_prova_posterior_da_a_data(gerador):
     adiadas = {(r["match"]["document_id"], r["evidence_available_date"]) for r in gerador.regras()
                if r["evidence_available_date"] > next(x["filing_date"] for x in gerador.ler("linhas.csv") if x["document_id"] == r["match"]["document_id"])}
     assert adiadas == {("130505", "2024-08-13"), ("121935", "2023-11-03"), ("20256", "2013-08-12"), ("68105", "2017-11-14"), ("17599", "2012-11-12"),
-                       ("81044", "2019-08-19"), ("86877", "2020-08-14"), ("96111", "2021-08-12"), ("150778", "2026-08-14")}
+                       ("81044", "2019-08-19"), ("86877", "2020-08-14"), ("96111", "2021-08-12"), ("150778", "2026-08-14"),
+                       ("121881", "2023-11-14"), ("132432", "2024-11-14")}  # nas duas últimas, só o resultado operacional: a prova que corrige o acumulado é posterior
 
 
 def test_sem_segunda_prova_o_trimestre_fica_vazio(gerador):

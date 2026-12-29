@@ -32,6 +32,7 @@ OVERRIDES = Path("versionado/live/quebras_excecoes.json")
 ACTIONS = ("keep_sum", "empty", "proven_value")
 VIEWS = ("pit", "reapresentado")  # an exception may hold in one view only (visoes): in the other the cell stays empty, since nothing proves it there
 # (Hapvida 2024, 30/11/2026: the values proven with the annual known at the date are not the restated view's, whose annual the DFP 2024 corrected)
+OTHER_VIEW = "vazia"  # outra_visao of an exception for one view: a person read the other view too, and the cell stays empty even where the engine has a value
 PROVEN = ("value", "documents", "accounts", "known_at")  # proven_value: the TTM in the engine's unit (R$), the document_id and accounts it used, the
 # filing date of the last of them (a cell whose cutoff is earlier stays empty: the value was not known then)
 COLUMNS = {"company_id": pl.String, "consolidated": pl.Boolean, "reference_date": pl.String, "document_id": pl.String, "direto": pl.Float64,
@@ -90,6 +91,8 @@ def overrides(root: Path) -> list:
         views = e.get("visoes", list(VIEWS))
         if not isinstance(views, list) or not views or set(views) - set(VIEWS):
             raise ValueError(f"{OVERRIDES}: {e['company_id']} {e['reference_date']}: visoes tem de ser uma lista não vazia de {VIEWS}")
+        if "outra_visao" in e and (e["outra_visao"] != OTHER_VIEW or sorted(views) == sorted(VIEWS)):
+            raise ValueError(f"{OVERRIDES}: {e['company_id']} {e['reference_date']}: outra_visao só aceita {OTHER_VIEW!r}, numa exceção de uma visão só")
         if not localizar(e["proof"], root).exists():  # the proof may be in versionado/ (13/12/2026), where the file still names data/
             raise ValueError(f"{OVERRIDES}: prova ausente: {e['proof']}")
         key = (e["company_id"], bool(e["consolidated"]), e["reference_date"][:10])
@@ -99,6 +102,10 @@ def overrides(root: Path) -> list:
         entry = {"company_id": key[0], "consolidated": key[1], "reference_date": key[2], "action": e["action"], "proof": e["proof"]}
         if sorted(views) != sorted(VIEWS):
             entry["visoes"] = sorted(views)
+        if "outra_visao" in e:
+            entry["outra_visao"] = e["outra_visao"]
+        if e["action"] == "empty":
+            entry["withdraw"] = True  # the person decided the cell: the value the engine has goes too (26/12/2026)
         if e["action"] == "proven_value":
             entry |= {"value": str(e["value"]), "documents": [str(d) for d in e["documents"]], "accounts": [str(a) for a in e["accounts"]],
                       "known_at": str(e["known_at"])[:10]}
@@ -107,11 +114,13 @@ def overrides(root: Path) -> list:
 
 
 def for_view(exceptions, view: str) -> list:
-    """The exceptions as one view reads them: one that holds in the other view only leaves the cell empty, with its proof."""
+    """The exceptions as one view reads them: one that holds in the other view only leaves the cell empty, with its proof; a
+    value the engine has there stands, unless the person read that view too (outra_visao)."""
     out = []
     for e in exceptions:
-        e = {k: v for k, v in e.items() if k != "visoes"} if view in e.get("visoes", VIEWS) else \
-            {"company_id": e["company_id"], "consolidated": e["consolidated"], "reference_date": e["reference_date"], "action": "empty", "proof": e["proof"]}
+        e = {k: v for k, v in e.items() if k not in ("visoes", "outra_visao")} if view in e.get("visoes", VIEWS) else \
+            {"company_id": e["company_id"], "consolidated": e["consolidated"], "reference_date": e["reference_date"], "action": "empty", "proof": e["proof"],
+             **({"withdraw": True} if e.get("outra_visao") else {})}
         out.append(e)
     return out
 

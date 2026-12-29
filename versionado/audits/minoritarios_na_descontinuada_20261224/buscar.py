@@ -2,8 +2,9 @@
 
     python versionado/audits/minoritarios_na_descontinuada_20261224/buscar.py --linhas "PASTA/accounting_released/*.parquet" --saida faltam.parquet
 
-Aplica ``gerar_regras.ler_janela`` às linhas liberadas e tira o que já está em linhas.csv ou já tem o lucro corrigido por outra regra curada. O documento entra
-quando alguma janela dele difere 1% ou mais do publicado, e então entram todas; os outros só são contados. Sai com 1 quando sobra janela sem leitura. ``--saida`` grava as linhas dos documentos que sobram, no formato de linhas.csv.
+Aplica ``gerar_regras.ler_janela`` às linhas liberadas e tira o que já está em linhas.csv ou já tem o lucro corrigido por outra regra curada. A companhia entra
+quando alguma janela dela difere 1% ou mais do publicado, e então entram todas, em todos os documentos: o trimestre, o acumulado e o ano se somam e se subtraem, e precisam estar na mesma base.
+As outras só são contadas. Sai com 1 quando sobra janela sem leitura. ``--saida`` grava as linhas dos documentos que sobram, no formato de linhas.csv.
 """
 import argparse
 import csv
@@ -69,11 +70,13 @@ def main(argv=None):
     linhas = liberadas(args.linhas)
     with (gerador.AQUI / "linhas.csv").open(encoding="utf8", newline="") as arquivo:
         lidas = {r["canonical_id"] for r in csv.DictReader(arquivo)}
-    lidas |= {r["match"].get("canonical_id") for r in json.loads(gerador.REGRAS.read_text(encoding="utf8"))["rules"]}
+    catalogo = json.loads(gerador.REGRAS.read_text(encoding="utf8"))["rules"]
+    lidas |= {r["match"].get("canonical_id") for r in catalogo}
+    corrigidas = {r["match"]["company_id"] for r in catalogo if r["rule_id"].startswith(gerador.PREFIXO)}
     todas = achadas(linhas)
-    grandes = {j["document_id"] for j in todas if abs(int(j["certo"]) - int(j["publicado"])) >= CORTE * abs(int(j["publicado"]))}
-    faltam = [j for j in todas if j["document_id"] in grandes and j["canonical_id"] not in lidas]
-    print(f"{len(todas)} janelas com o erro, {sum(j['document_id'] in grandes for j in todas)} delas em documentos com diferença de 1% ou mais; sem leitura: {len(faltam)}, em {len({j['document_id'] for j in faltam})} documentos")
+    corrigidas |= {j["company_id"] for j in todas if abs(int(j["certo"]) - int(j["publicado"])) >= CORTE * abs(int(j["publicado"]))}
+    faltam = [j for j in todas if j["company_id"] in corrigidas and j["canonical_id"] not in lidas]
+    print(f"{len(todas)} janelas com o erro, {sum(j['company_id'] in corrigidas for j in todas)} delas em companhias com alguma diferença de 1% ou mais; sem leitura: {len(faltam)}, em {len({j['document_id'] for j in faltam})} documentos")
     for j in faltam:
         print(" ", j["company_id"], j["document_id"], j["start_date"], "a", j["end_date"], j["publicado"], "contra", j["certo"], "|", j["provas"], "|", j["confirma"] or "sem confirmação")
     if args.saida:

@@ -79,3 +79,9 @@ A versão 1 do RAD (`versionado/live/versao1.json`) não tem arquivo: os documen
 ## Depreciação zerada no valor adicionado (25/12/2026)
 
 - `depreciacao_zerada_20261225.json`: as regras curadas `DVA_DEPRECIATION_ZEROED_` ([prova](../../audits/depreciacao_zerada_20261225/LEIA_ME.md)). Mesma forma da regra do trimestre isolado: os padrões são largos, e a marca na linhagem diz a célula.
+
+## Rodada corrigida da Base 4.0 (25/12/2026)
+
+- `rota_dre_acordo_20261225.json`: a chave `agreement` de `versionado/live/rota_dre.json` (cartão de 25/12/2026, "Preencher quando os dois batem"). A conta sem rota comum fica com o valor quando os dois cálculos de doze meses dão o mesmo número ([medição](../../audits/rota_dre_acordo_20261225/LEIA_ME.md)).
+- `leitura_de_pessoa_20261225.json`: as receitas de `versionado/live/quebras_excecoes.json` lidas por pessoa passam a valer sobre o conflito de rotas e a rota única. Muda o código, que não as respeitava, e entra a 009989 em 03/2014.
+- `minoritarios_no_operacional_20261225.json`, `total_contra_socios_20261225.json`, `depreciacao_sinal_e_omitida_20261225.json`, `lucro_da_individual_20261225.json` e `janelas_fora_do_catalogo_20261225.json`: uma por leitura do catálogo único (PR 242), com a decisão e a prova em cada arquivo. Os padrões são largos, e a marca na linhagem diz a célula. As marcas `V12-SCALE-` da última são de onze documentos em que o valor entra pela regra de escala do catálogo.

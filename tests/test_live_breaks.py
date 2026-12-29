@@ -142,6 +142,10 @@ def test_an_exception_for_one_view_leaves_the_other_empty():
     assert breaks.for_view([e], "reapresentado") == [{"company_id": "H", "consolidated": True, "reference_date": "2024-03-31", "action": "empty", "proof": "p.md"}]
     both = {k: v for k, v in e.items() if k != "visoes"}
     assert breaks.for_view([both], "reapresentado") == [both]
+    # 26/12/2026: outra_visao says a person read the other view too, and the value the engine has there goes
+    read = e | {"outra_visao": "vazia"}
+    assert breaks.for_view([read], "pit") == [both]
+    assert breaks.for_view([read], "reapresentado")[0]["withdraw"] is True
 
 
 def test_the_exceptions_need_an_action_and_an_existing_proof(tmp_path):
@@ -156,6 +160,8 @@ def test_the_exceptions_need_an_action_and_an_existing_proof(tmp_path):
     entry = {"company_id": "A", "consolidated": True, "reference_date": "2026-03-31", "action": "keep_sum", "motivo": "m", "proof": "prova.md"}
     path.write_text(json.dumps({"excecoes": [entry]}), encoding="utf8")
     assert breaks.overrides(tmp_path)[0]["action"] == "keep_sum"
+    path.write_text(json.dumps({"excecoes": [entry | {"action": "empty"}]}), encoding="utf8")
+    assert breaks.overrides(tmp_path)[0]["withdraw"] is True
     proven = entry | {"action": "proven_value", "value": 33412000, "documents": ["1"], "accounts": ["3.01"], "known_at": "2014-11-14"}
     path.write_text(json.dumps({"excecoes": [proven]}), encoding="utf8")
     assert breaks.overrides(tmp_path)[0] == proven_out(proven)
@@ -163,7 +169,7 @@ def test_the_exceptions_need_an_action_and_an_existing_proof(tmp_path):
     assert breaks.overrides(tmp_path)[0] == proven_out(proven) | {"visoes": ["pit"]}
     for change, message in [({"action": "x"}, "ação"), ({"proof": "falta.md"}, "prova ausente"), ({"action": "proven_value"}, "proven_value exige"),
                             ({"action": "proven_value", "value": "x", "documents": ["1"], "accounts": ["3.01"], "known_at": "2014-11-14"}, "não numérico"),
-                            ({"visoes": ["x"]}, "visoes"), ({"visoes": []}, "visoes")]:
+                            ({"outra_visao": "vazia"}, "outra_visao"), ({"visoes": ["pit"], "outra_visao": "x"}, "outra_visao"), ({"visoes": ["x"]}, "visoes"), ({"visoes": []}, "visoes")]:
         path.write_text(json.dumps({"excecoes": [entry | change]}), encoding="utf8")
         with pytest.raises(ValueError, match=message):
             breaks.overrides(tmp_path)

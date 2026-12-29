@@ -718,3 +718,16 @@ def test_a_date_or_a_reason_that_moved_alone_answers_for_its_own_cell_only(tmp_p
     new = panel.with_columns(pl.Series(column, ["b" if d == day else "a" for d in days]))
     changes = pl.DataFrame({"coluna": [column], "company_id": ["A"], "linhas": [1]}, schema_overrides={"linhas": pl.UInt32})
     assert rules.attach_columns(changes, loaded, panel, new, ["company_id", "reference_date"], cells=cells)["regra"].to_list() == [rule]
+
+
+def test_the_followers_of_the_agreement_rule_are_covered_through_their_leader():
+    # 010472 in 2016-06 (26/12/2026): total net income kept by the agreement carries the mark, and the owners' net income, already on that route, does not
+    rule = json.loads((Path(__file__).resolve().parents[1] / "versionado/live/regras_release/rota_dre_acordo_20261225.json").read_text("utf8"))
+    rows = [("C", "2016-06-30", "net_income_total_ttm", [rule["id"]]), ("C", "2016-06-30", "net_income_owners_ttm", []), ("C", "2016-06-30", "round7__ebit_ttm", []),
+            ("C", "2016-09-30", "net_income_owners_ttm", [rule["id"]]), ("D", "2016-06-30", "net_income_owners_ttm", [])]
+    cells = pl.DataFrame(rows, schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "_marcas": pl.List(pl.String)}, orient="row")
+    found = {r[:3]: r[3] for r in rules.attach_cells(cells, [rule], cells).select("company_id", "reference_date", "variable", "regra").iter_rows()}
+    assert found[("C", "2016-06-30", "net_income_owners_ttm")] == rule["id"]
+    assert found[("C", "2016-09-30", "net_income_owners_ttm")] == rule["id"]  # its own mark still counts
+    assert found[("C", "2016-06-30", "round7__ebit_ttm")] is None  # its leader did not change
+    assert found[("D", "2016-06-30", "net_income_owners_ttm")] is None

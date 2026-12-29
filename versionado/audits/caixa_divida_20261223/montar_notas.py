@@ -3,7 +3,9 @@
     python versionado/audits/caixa_divida_20261223/montar_notas.py [--gravar]
 
 Um período vai da primeira à última leitura que confirma, sem nenhuma que negue no meio. A nota de uma DFP vale para os trimestres do mesmo exercício; a de um
-ITR, só para a data dele. Cada ano do período que tenha linha trocada (caixa_linhas.csv) precisa de ao menos uma leitura que confirme. Data antes da primeira leitura ou depois da última fica sem período, e nela vale o caixa do balanço. Sem ``--gravar``, só mostra."""
+ITR, só para a data dele. Cada ano do período que tenha linha trocada (caixa_linhas.csv) precisa de ao menos uma leitura que confirme. Data antes da primeira leitura ou depois da última fica sem período, e nela vale o caixa do balanço. O período também se parte quando, entre
+duas leituras, há janela de um ano sem nenhuma leitura que confirme (janelas_da_regra.csv: a DFC soma as aplicações e ninguém leu a nota). Sem ``--gravar``, só mostra;
+com ``--sem-leitura``, lista as janelas a ler."""
 import csv
 import json
 import re
@@ -25,13 +27,40 @@ def readings():
         return sorted(csv.DictReader(f), key=lambda r: (r["company_id"], r["data"]))
 
 
-def periods(rows):
-    """[{company_id, start, end, source}] das leituras ``sim`` seguidas de cada companhia."""
+def windows():
+    """As janelas em que a chave trocaria o caixa se a nota estivesse lida, de todos os documentos (janelas_da_regra.csv, feito por montar_janelas.py)."""
+    with open(HERE / "janelas_da_regra.csv", encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def unread(rows, lines):
+    """{(company_id, data)} das janelas sem leitura própria: nem da data, nem da DFP do mesmo exercício."""
+    dates, years = {(r["company_id"], r["data"]) for r in rows}, {(r["company_id"], r["data"][:4]) for r in rows if r["tipo"] == "DFP"}
+    return {k for k in ((w["company_id"], w["data"]) for w in lines) if k not in dates and (k[0], k[1][:4]) not in years}
+
+
+def unread_years(rows, lines):
+    """{(company_id, data)} das janelas de um ano sem nenhuma leitura que confirme: são elas que partem o período."""
+    read = {(r["company_id"], r["data"][:4]) for r in rows if r["confirma"] == "sim"}
+    return {(w["company_id"], w["data"]) for w in lines if (w["company_id"], w["data"][:4]) not in read}
+
+
+def split_at_unread(run, gaps):
+    """As leituras seguidas de uma companhia, partidas onde há janela de ``gaps`` entre uma e a seguinte."""
+    parts = [[run[0]]]
+    for before, after in zip(run, run[1:]):
+        if any(c == after["company_id"] and before["data"] < d < after["data"] for c, d in gaps):
+            parts.append([])
+        parts[-1].append(after)
+    return parts
+
+
+def periods(rows, gaps=()):
+    """[{company_id, start, end, source}] das leituras ``sim`` seguidas de cada companhia, sem atravessar janela de ``gaps`` (``unread_years``)."""
     out = []
     for company, own in groupby(rows, key=lambda r: r["company_id"]):
         for confirmed, run in groupby([r for r in own if r["confirma"] != "ilegivel"], key=lambda r: r["confirma"] == "sim"):
-            if confirmed:
-                run = list(run)
+            for run in split_at_unread(list(run), gaps) if confirmed else ():
                 first, last = run[0], run[-1]
                 documents = list(dict.fromkeys(r["documento"] + " " + r["protocolo"] for r in (first, last)))
                 start = min(r["data"][:4] + "-01-01" if r["tipo"] == "DFP" else r["data"] for r in run)
@@ -60,7 +89,7 @@ def denied_inside(notes, rows):
 
 
 def policy():
-    return {"enabled": True, "version": VERSION, "source": SOURCE, "tolerance": TOLERANCE, "notes": periods(readings())}
+    return {"enabled": True, "version": VERSION, "source": SOURCE, "tolerance": TOLERANCE, "notes": periods(readings(), unread_years(readings(), windows()))}
 
 
 def write_config(value):
@@ -87,6 +116,11 @@ if __name__ == "__main__":
     denied = denied_inside(value["notes"], readings())
     if denied:
         raise SystemExit(f"leitura que nega dentro de um período confirmado: {denied}")
+    if "--sem-leitura" in sys.argv[1:]:
+        todo = unread(readings(), windows())
+        for w in windows():
+            if (w["company_id"], w["data"]) in todo:
+                print(",".join(w.values()))
     if "--gravar" in sys.argv[1:]:
         dictionary = json.loads(DICTIONARY.read_text("utf-8"))
         dictionary[KEY] = value

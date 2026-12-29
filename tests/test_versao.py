@@ -74,6 +74,19 @@ def test_the_panel_method_reads_the_shared_signature_without_the_cutoff_and_with
     assert versao.panel_method(tmp_path / "sem_rodada", tmp_path, code={})["assinatura_compartilhada"] is None
 
 
+def test_the_curated_rules_come_from_the_ledger_when_the_preparation_only_copied_it(tmp_path):
+    # rodada6 (26/12/2026): --versao1 copies the ledger of the run before and its preparo.json has no regras_curadas, so the version said "desconhecida"
+    from marketdata.live.vintage import APPLIED_RULES
+    from marketdata.utils.files import compute_file_sha256
+
+    (tmp_path / "insumos").mkdir()
+    (tmp_path / "preparo.json").write_text("{}", encoding="utf8")
+    assert versao.panel_method(tmp_path, tmp_path, code={})["regras_curadas"] is None
+    ledger = tmp_path / "insumos" / APPLIED_RULES
+    ledger.write_text('{"regras": []}', encoding="utf8")
+    assert versao.panel_method(tmp_path, tmp_path, code={})["regras_curadas"] == compute_file_sha256(ledger)
+
+
 def test_the_base_method_leaves_out_paths_and_reads_the_lineage_and_the_formations(tmp_path):
     for name, folder, end in (("a", "x", "2026-10-01"), ("b", "y", "2027-01-04")):
         (tmp_path / name).mkdir()

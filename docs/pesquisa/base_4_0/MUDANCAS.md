@@ -1,6 +1,6 @@
 # Base 4.0: o que muda em relação à v17 e à rodada5
 
-A v17 não muda. Os números abaixo foram **medidos na v17** (ou na base citada), antes da rodada: dizem o tamanho do problema que a regra corrige, e não quantas linhas da Base 4.0 mudaram. Essa conta sai do `atualizar atribuir`, que dá a causa de cada célula, e entra em `RESUMO_CONTRA_A_3_0.md` quando a base sair ([como](LEIA_ME.md#como-preencher)). A regra por trás de cada linha está em [REGRAS.md](REGRAS.md).
+A v17 não muda. Os números abaixo foram **medidos na v17** (ou na base citada), antes da rodada: dizem o tamanho do problema que a regra corrige, e não quantas linhas da Base 4.0 mudaram. Essa conta sai do `atualizar atribuir`, que dá a causa de cada célula. A do painel, publicado em 26/12/2026, está em [RESUMO_CONTRA_A_3_0.md](RESUMO_CONTRA_A_3_0.md); a da base entra lá quando ela sair ([como](LEIA_ME.md#como-preencher)). A regra por trás de cada linha está em [REGRAS.md](REGRAS.md).
 
 ## Da v17 (1.0) à rodada5 (3.0): já publicado
 
@@ -35,13 +35,15 @@ Tamanho da base principal: 11.768 linhas e 352 companhias na v17; 11.771 e 353 n
 | `debt_assets_pct` sem arrendamento ([detalhe](../pendencias/estresse_retornos_cadastro.md)) | 723 linhas da v17 mudam mais de 5 pontos |
 | Empréstimo que estava em "Outras obrigações" ([medição](../../../versionado/audits/divida_outras_obrigacoes_20261223/LEIA_ME.md)) | 485 linhas da v17, de 26 companhias |
 | Caixa pela DFC, com a nota ([medição](../../../versionado/audits/caixa_divida_20261223/LEIA_ME.md)) | 525 linhas da v17, de 45 companhias |
-| Risco sacado em coluna própria, no painel ([medição](../../../versionado/audits/risco_sacado_20261223/LEIA_ME.md)) | 1.110 linhas da v17, de 74 companhias |
+| Risco sacado em coluna própria, no painel ([medição](../../../versionado/audits/risco_sacado_20261223/LEIA_ME.md)) | 1.110 linhas da v17, de 74 companhias; no painel da 4.0, <!--n:risco_sacado-->1.348<!--/n-->, de <!--n:risco_sacado_companhias-->85<!--/n--> |
 | Comparativo copiado de outra data ([detalhe](../pendencias/contas_e_versoes.md)) | Errata da rodada5: 115 células da época e 386 reapresentadas |
 | Mesma linha contada mais de uma vez ([medição](../../../versionado/audits/linha_repetida_20261224/LEIA_ME.md)) | Na v17, 187 células da época e 3.661 reapresentadas |
-| Versão 1 do RAD | Células do painel, na época e na reapresentada: <!--n:celulas_versao1_pit-->pendente<!--/n--> e <!--n:celulas_versao1_restated-->pendente<!--/n--> |
-| Comparativo zerado que o próprio período desmente | Idem: <!--n:celulas_zero_pit-->pendente<!--/n--> e <!--n:celulas_zero_restated-->pendente<!--/n--> |
-| Obra de concessão no capex | Idem: <!--n:celulas_obra_pit-->pendente<!--/n--> e <!--n:celulas_obra_restated-->pendente<!--/n--> |
-| EBITDA divulgado | Idem: <!--n:celulas_ebitda_pit-->pendente<!--/n--> e <!--n:celulas_ebitda_restated-->pendente<!--/n--> |
+| Versão 1 do RAD | Células do painel, na época e na reapresentada: <!--n:celulas_versao1_pit-->454<!--/n--> e <!--n:celulas_versao1_restated-->158<!--/n--> |
+| Comparativo zerado que o próprio período desmente | Idem: <!--n:celulas_zero_pit-->201<!--/n--> e <!--n:celulas_zero_restated-->968<!--/n--> |
+| Obra de concessão no capex | Idem: <!--n:celulas_obra_pit-->1.580<!--/n--> e <!--n:celulas_obra_restated-->1.804<!--/n--> |
+| EBITDA divulgado, que também decide qual D&A vale | Idem: <!--n:celulas_ebitda_pit-->298<!--/n--> e <!--n:celulas_ebitda_restated-->233<!--/n--> |
+
+As correções de documento de 24 a 26/12/2026 (sinal trocado, divisão do lucro, minoritários, colunas de outro período, depreciação zerada e outras) estão, uma a uma, no [resumo](RESUMO_CONTRA_A_3_0.md) e em [REGRAS.md](REGRAS.md).
 
 Cada chave do motor foi provada sozinha na nuvem: só muda o que devia ([prova](../../../versionado/audits/chaves_balanco_nuvem_20261224/LEIA_ME.md)).
 

@@ -24,6 +24,7 @@ PAINEL = RAIZ / "versionado/exports/v17_20261030/painel_fundamentos.parquet"
 
 PROVADO = "provado"
 MEDIDO = "medido, a confirmar na rodada nova"
+CONFIRMADO = "confirmado na Base 4.0"
 VAZIO = "o certo é ficar sem valor"
 DEPENDE = "depende da rodada nova"
 
@@ -482,9 +483,11 @@ for fluxo in ["revenue", "ebit", "profit_before_tax", "income_tax", "net_income_
 
 # --- painel: Afluente, trimestre e nove meses trocados no ITR 09/2014 ----------------------------------------------
 # O ITR 09/2015 traz as duas janelas de 2014 no lugar certo. Os doze meses certos seguem o acumulado.
+# A receita do trimestre pede mais uma conta: o publicado (8.419) traz a perda na desativação de bens, que os nove meses
+# menos o semestre (24.882 - 19.128) não têm; vale a diferença, lida no documento em 25/12/2026.
 AFLUENTE = "BR_CVM_022179"
 F_AFL = ("docs/pesquisa/pendencias/v17_errata_e_antigos.md, item 0l; ITR 09/2014 (colunas trocadas) e ITR 09/2015 "
-         "(comparativo de 2014)")
+         "(comparativo de 2014); a receita do trimestre, em versionado/audits/janelas_fora_do_catalogo_20261225")
 CAUSA_AFL = "O ITR 09/2014 traz os nove meses na coluna do trimestre e o trimestre na coluna dos nove meses."
 
 
@@ -501,15 +504,16 @@ for fluxo in ["revenue", "ebit", "profit_before_tax", "income_tax", "net_income_
     nove_meses, ano = afluente(f"{fluxo}_quarter", "2014-09-30"), afluente(f"{fluxo}_ttm", "2014-12-31")
     trimestre = ano - afluente(f"{fluxo}_quarter", "2014-12-31")  # a v17 tirou do ano o trimestre, achando que eram os nove meses
     a_mais = nove_meses - trimestre
+    certo = nove_meses - afluente("revenue_ytd_same_doc", "2014-06-30") if fluxo == "revenue" else trimestre
     tem_ebitda = fluxo == "ebit"
     if fluxo in ("revenue", "ebit", "net_income_total"):
         if not (iguais(nove_meses, afluente(f"{fluxo}_ytd_same_doc_prior_year", "2015-09-30"))
                 and iguais(trimestre, afluente(f"{fluxo}_quarter_same_doc_prior_year", "2015-09-30"))):
             raise SystemExit(f"Afluente {fluxo}: o ITR 09/2015 não confirma a troca")
-        corrigir_afluente(f"{fluxo}_quarter_same_doc", "2014-09-30", trimestre)
+        corrigir_afluente(f"{fluxo}_quarter_same_doc", "2014-09-30", certo)
         corrigir_afluente(f"{fluxo}_ytd_same_doc", "2014-09-30", nove_meses)
     for nome in [f"{fluxo}_quarter"] + ["ebitda_quarter", "ebitda_estimated_quarter"] * tem_ebitda:
-        corrigir_afluente(nome, "2014-09-30", trimestre)
+        corrigir_afluente(nome, "2014-09-30", certo)
         corrigir_afluente(nome, "2014-12-31", ano - nove_meses)
     for nome in [f"{fluxo}_ttm"] + ["ebitda", "ebitda_ttm", "ebitda_estimated_ttm"] * tem_ebitda:
         for referencia, vezes in [("2014-09-30", 1), ("2015-03-31", 2), ("2015-06-30", 2), ("2015-09-30", 1)]:
@@ -591,7 +595,7 @@ ESCALA = "A DFP de 2010 ficou em milhares enquanto os ITRs de 2011 foram corrigi
 for chave, valores in {
     ("BR_CVM_018139", "2012-03-31", "revenue_ttm"): (1_200_395e3, PROVADO, "O 1T11 e o 2T11 entraram com a receita bruta, sem as deduções.", F_ERR),
     ("BR_CVM_006815", "2011-03-31", "revenue_ttm"): (76e3, PROVADO, ESCALA, A + "conhecido_depois_20261224/LEIA_ME.md"),
-    ("BR_CVM_006815", "2011-03-31", "net_income_total_ttm"): (103.0e6, PROVADO, ESCALA + " Valor certo arredondado na fonte.", A + "conhecido_depois_20261224/LEIA_ME.md"),
+    ("BR_CVM_006815", "2011-03-31", "net_income_total_ttm"): (103_030e3, PROVADO, ESCALA, A + "conhecido_depois_20261224/LEIA_ME.md"),
     ("BR_CVM_006815", "2011-06-30", "revenue_ttm"): (
         -38e3, PROVADO, ESCALA + " Fica negativa porque o acumulado de 2010 é maior que o ano, no próprio documento.", A + "conhecido_depois_20261224/LEIA_ME.md"),
     ("BR_CVM_006815", "2011-06-30", "net_income_total_ttm"): (np.nan, DEPENDE, ESCALA, F_ERR),
@@ -710,6 +714,112 @@ for r in leituras[leituras["conferencia"] == "balanco_mais_novo_ignorado"].itert
         "observacao": f"A v17 usa a demonstração de {linha['referencia']}, e já havia uma mais nova entregue.",
         "conferido_na_v17": "sim",
     })
+
+# --- painel da Base 4.0, publicado em 26/12/2026 ----------------------------------------------------------------
+# O painel publicado decide o que estava "a confirmar" e traz as células que as leituras de 24 e 25/12 acharam erradas.
+# O que um documento provou fica como está; a base didática da 4.0 só sai em janeiro, e as linhas só dela esperam.
+F4 = "painel da Base 4.0; extrato em versionado/audits/errata_v17_20261224/insumos/base_4_0_contra_v17.csv"
+base4 = pd.read_csv(AQUI / "insumos" / "base_4_0_contra_v17.csv", dtype={"prs": str}).fillna({"prs": ""})
+base4 = {(r.visao, r.company_id, r.reference_date, r.variavel): (numero(r.valor_base_4_0), r.prs.split()) for r in base4.itertuples()}
+CURADAS = "versionado/live/regras_curadas.json"
+# Prefixo da regra do catálogo: causa em português e as contas que ela alcança.
+FAMILIAS = {
+    "SIGN_FLIP_": ("Conta do resultado publicada com o sinal trocado.", "resultado"),
+    "DFC_CONTRADICTS_": ("A demonstração do resultado repete outro período, e o fluxo de caixa a desmente.", "resultado"),
+    "DVA_CONTRADICTS_": ("Lucro que a demonstração do valor adicionado do mesmo documento desmente.", "resultado"),
+    "STATEMENT_PROOF_": ("Conta que os outros quadros do mesmo documento desmentem.", "resultado"),
+    "WRONG_PERIOD_": ("Coluna do resultado com os números de outro período.", "resultado"),
+    "WINDOW_READ_": ("Janela lida no documento, com segunda prova.", "resultado"),
+    "BLANK_QUARTER_": ("Trimestre isolado todo em zero, que o acumulado desmente.", "resultado"),
+    "ISOLATED_QUARTER_": ("Trimestre isolado que não é a diferença entre os acumulados.", "resultado"),
+    "NCI_IN_DISCONTINUED_": ("Parte dos minoritários lançada nas operações descontinuadas: o lucro total saía sem ela.", "resultado"),
+    "NCI_IN_OPERATING_RESULT_": ("Parte dos minoritários lançada como despesa no resultado operacional.", "resultado"),
+    "TOTAL_NOT_OWNERS_SUM_": ("Lucro total que não é a soma das partes dos sócios.", "resultado"),
+    "TOTAL_IS_OWNERS_SHARE_": ("Lucro total que é só a parte dos controladores.", "resultado"),
+    "OWNERS_": ("Divisão do lucro entre controladores e minoritários que o documento ou o lucro da individual desmente.", "socios"),
+    "SPLIT_AFTER_INDIVIDUAL_PROVEN_": ("Divisão do lucro entre controladores e minoritários que o documento ou o lucro da "
+                                       "individual desmente.", "socios"),
+    "DVA_DEPRECIATION_": ("Depreciação da demonstração do valor adicionado zerada ou com o sinal trocado.", "depreciacao"),
+}
+CAUSA_PR = {
+    "219": "Conta do resultado publicada com o sinal trocado.",
+    "222": "Lucro total ou parte dos controladores lançado na linha errada.",
+    "226": "Divisão do lucro entre controladores e minoritários que o documento desmente.",
+    "231": "Conta do resultado que outro quadro ou o acumulado desmente.",
+    "239": "Depreciação da demonstração do valor adicionado zerada ou com o sinal trocado.",
+}
+regras_de: dict[str, list[tuple[str, str, str, str, bool]]] = {}
+for regra in json.loads((RAIZ / CURADAS).read_text(encoding="utf-8"))["rules"]:
+    achada = next(((t, g) for prefixo, (t, g) in FAMILIAS.items() if regra["rule_id"].startswith(prefixo)), None)
+    if achada:
+        m = regra["match"]
+        regras_de.setdefault(m["company_id"], []).append((*achada, m["end_date"], m["document_id"], bool(m["consolidated"])))
+
+
+def causa_no_catalogo(company_id: str, referencia: str, variavel: str, prs: list[str]) -> tuple[str, str]:
+    """Regras do catálogo que alcançam a célula: mesma companhia, conta compatível e período dentro da janela dela."""
+    grupos = {"resultado"}
+    if "owners" in variavel:
+        grupos.add("socios")
+    if "dda" in variavel or "ebitda" in variavel:
+        grupos.add("depreciacao")
+    meses = 24 if "prior_year" in variavel or "yoy" in variavel or variavel.startswith("ro") else 12
+    inicio = str((pd.Timestamp(referencia) - pd.DateOffset(months=meses)).date())
+    achadas = [r for r in regras_de.get(company_id, []) if r[1] in grupos and inicio < r[2] <= referencia]
+    achadas = [r for r in achadas if r[4]] or achadas  # a consolidada, quando existe, é a que o painel lê
+    if not achadas:
+        return " | ".join(dict.fromkeys(CAUSA_PR[p] for p in prs if p in CAUSA_PR)), "PRs " + ", ".join(prs)
+    documentos = sorted({r[3] for r in achadas}, key=lambda d: (len(d), d))
+    citados = ", ".join(documentos[:6]) + (f" e mais {len(documentos) - 6}" if len(documentos) > 6 else "")
+    return " | ".join(dict.fromkeys(r[0] for r in achadas)), f"{CURADAS} (documentos CVM {citados}); PRs " + ", ".join(prs)
+
+
+def em_reais(variavel: str) -> bool:
+    razao = ("roa", "roe", "roic", "margin", "turnover", "yoy", "_ebitda", "rate", "cfo_assets")
+    return not any(p in variavel for p in razao)
+
+
+listadas, mantidas = set(), []
+for item in linhas:
+    if item["onde"] == "base" or item["natureza"] == "data":
+        continue
+    visao = "restated" if item["onde"] == "painel, reapresentado" else "pit"
+    chave = (visao, item["company_id"], item["data_referencia"], item["variavel"])
+    listadas.add(chave)
+    if chave not in base4:
+        continue
+    novo, v17, antes = base4[chave][0], item["valor_v17"], item["valor_certo"]
+    if item["situacao"] == PROVADO or item["fonte"] == F_EXT:
+        if not iguais(novo, antes) and abs(novo - antes) > 1000:
+            item["observacao"] += " A Base 4.0 ainda traz o valor da v17." if iguais(novo, v17) else f" A Base 4.0 traz {novo:.10g}."
+        continue
+    if iguais(novo, v17):
+        if item["situacao"] != DEPENDE:
+            mantidas.append(item)
+        continue
+    if np.isnan(novo):
+        if item["situacao"] != VAZIO:
+            item["observacao"] += "" if np.isnan(antes) else f" A medição anterior dava {antes:.10g}; a Base 4.0 deixa sem valor."
+            item["valor_certo"], item["situacao"] = np.nan, VAZIO
+        continue
+    if item["situacao"] in (VAZIO, DEPENDE):
+        item["observacao"] += " A Base 4.0 dá o valor."
+    elif abs(novo - antes) > 0.01 * max(abs(antes), 1e-9):
+        item["observacao"] += f" A medição anterior dava {antes:.10g}."
+    item["valor_certo"], item["situacao"], item["fonte"] = novo, CONFIRMADO, item["fonte"] + "; " + F4
+fora("painel: a medição mudava a célula, mas a Base 4.0 mantém o valor da v17", len(mantidas))
+retiradas = {id(item) for item in mantidas}
+linhas = [item for item in linhas if id(item) not in retiradas]
+for item in linhas:
+    item["observacao"] = item["observacao"].strip()
+for (visao, company_id, referencia, variavel), (novo, prs) in base4.items():
+    if (visao, company_id, referencia, variavel) in listadas or not prs:
+        continue
+    causa, fonte = causa_no_catalogo(company_id, referencia, variavel, prs)
+    coluna = variavel if visao == "pit" else variavel + "_restated"
+    no_painel(company_id, referencia, variavel, numero(P.loc[(company_id, referencia), coluna]), novo,
+              situacao=situacao_de(novo, CONFIRMADO), natureza="erro", causa=causa, fonte=fonte + "; " + F4,
+              unidade="R$" if em_reais(variavel) else "", reapresentada=visao != "pit")
 
 lista = pd.DataFrame(linhas, columns=COLUNAS)
 chave = ["onde", "company_id", "data_formacao", "data_referencia", "variavel"]

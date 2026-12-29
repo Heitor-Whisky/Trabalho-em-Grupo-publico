@@ -35,10 +35,13 @@ def test_as_regras_gravadas_sao_as_que_saem_das_janelas_e_nenhuma_linha_tem_duas
 def test_toda_janela_provada_tem_as_duas_partes_certas_com_a_regra_desta_pasta_ou_com_a_de_outra(gerador, todas):
     """A janela que outra regra curada já grava tem de ficar com o mesmo valor; a que uma regra deixava vazia e a DMPL prova não pode sobrar."""
     regra = {r["match"].get("canonical_id"): r for r in todas}
+    totais = {tuple(r["match"].get(k) for k in ("document_id", "start_date", "end_date")): Decimal(r["corrected_value"]) for r in todas
+              if r["match"]["statement_type"] == "DRE" and r["match"]["account_code"] == "3.11" and r["match"].get("consolidated") and r["action"] == "correct"}
     for motivo, r, deles in gerador.classificar(gerador.ler()):
         if motivo not in gerador.PROVADAS:
             continue
-        for linha, publicado, certo in ((r["id_controladores"], r["controladores"], deles), (r["id_minoritarios"], r["minoritarios"], r["total"] - deles)):
+        total = totais.get((r["document_id"], r["start_date"], r["end_date"]), r["total"])  # a parte dos minoritários sai do total corrigido, quando outra regra o corrige
+        for linha, publicado, certo in ((r["id_controladores"], r["controladores"], deles), (r["id_minoritarios"], r["minoritarios"], total - deles)):
             gravado = Decimal(regra[linha]["corrected_value"]) if linha in regra else publicado
             assert abs(gravado - certo) <= gerador.FOLGA, (r["document_id"], r["start_date"], r["end_date"])
 

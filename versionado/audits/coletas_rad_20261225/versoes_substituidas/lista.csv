@@ -1,0 +1,56 @@
+id_rad,company_id,companhia,tipo_doc,data_referencia,versao,data_entrega,proxima_versao_em,motivo,ja_no_pc,prioridade
+59214,BR_CVM_004774,Lix da Cunha,ITR,2016-06-30,1,2016-08-15,2019-01-04,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+61053,BR_CVM_004774,Lix da Cunha,ITR,2016-09-30,1,2016-11-15,2016-11-20,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+61159,BR_CVM_004774,Lix da Cunha,ITR,2016-09-30,2,2016-11-20,2019-01-04,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,2
+64047,BR_CVM_004774,Lix da Cunha,DFP,2016-12-31,1,2017-03-31,2019-01-04,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+65739,BR_CVM_004774,Lix da Cunha,ITR,2017-03-31,1,2017-05-15,2019-01-04,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+68267,BR_CVM_004774,Lix da Cunha,ITR,2017-06-30,1,2017-08-15,2017-08-19,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+68341,BR_CVM_004774,Lix da Cunha,ITR,2017-06-30,2,2017-08-19,2019-01-04,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,2
+70146,BR_CVM_004774,Lix da Cunha,ITR,2017-09-30,1,2017-11-15,2019-01-04,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+73014,BR_CVM_004774,Lix da Cunha,DFP,2017-12-31,1,2018-03-29,2019-01-04,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+18540,BR_CVM_006700,Hotéis Othon,ITR,2012-03-31,1,2012-05-30,2012-06-11,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,sim,1
+25726,BR_CVM_006700,Hotéis Othon,DFP,2012-12-31,1,2013-03-28,2013-04-01,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+72746,BR_CVM_006700,Hotéis Othon,DFP,2017-12-31,1,2018-03-27,2018-03-28,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+137443,BR_CVM_006700,Hotéis Othon,ITR,2024-03-31,1,2024-05-15,2024-07-08,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+141023,BR_CVM_006700,Hotéis Othon,ITR,2024-06-30,1,2024-08-14,2024-11-11,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+151350,BR_CVM_006700,Hotéis Othon,ITR,2025-06-30,1,2025-08-14,2025-08-15,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+6161,BR_CVM_007595,Inepar,DFP,2010-12-31,1,2011-03-31,2011-04-19,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+6610,BR_CVM_007595,Inepar,DFP,2010-12-31,2,2011-04-19,2011-04-29,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+17720,BR_CVM_007595,Inepar,ITR,2012-03-31,1,2012-05-15,2012-05-18,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+20526,BR_CVM_007595,Inepar,ITR,2012-06-30,1,2012-08-14,2012-08-15,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+25694,BR_CVM_007595,Inepar,DFP,2012-12-31,1,2013-03-28,2013-04-09,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+30686,BR_CVM_007595,Inepar,ITR,2013-06-30,1,2013-08-14,2013-08-15,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+72161,BR_CVM_007595,Inepar,ITR,2017-06-30,1,2018-03-09,2018-03-12,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,sim,1
+90014,BR_CVM_007595,Inepar,ITR,2019-09-30,1,2019-12-10,2019-12-11,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,sim,1
+94572,BR_CVM_007595,Inepar,DFP,2019-12-31,1,2020-07-03,2020-07-15,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,sim,1
+5336,BR_CVM_008087,LOJAS AMERICANAS S.A.,DFP,2010-12-31,1,2011-03-18,2011-03-23,lucro sem os minoritários: ver a conta 3.04.05.04 nesta versão,não,1
+5480,BR_CVM_008087,LOJAS AMERICANAS S.A.,DFP,2010-12-31,2,2011-03-23,2011-06-21,lucro sem os minoritários: ver a conta 3.04.05.04 nesta versão,não,1
+8201,BR_CVM_008087,LOJAS AMERICANAS S.A.,ITR,2011-03-31,2,2011-05-17,2011-06-21,lucro sem os minoritários: ver a conta 3.04.05.04 nesta versão,sim,2
+5489,BR_CVM_009040,Nadir Figueiredo,DFP,2010-12-31,1,2011-03-23,2011-10-04,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+7857,BR_CVM_009040,Nadir Figueiredo,ITR,2011-03-31,1,2011-05-13,2011-05-20,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+34899,BR_CVM_020435,Tecnisa,DFP,2013-12-31,1,2014-02-26,2014-04-29,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+5435,BR_CVM_020478,PDG,DFP,2010-12-31,2,2011-03-22,2011-04-04,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+16039,BR_CVM_020478,PDG,DFP,2011-12-31,1,2012-04-05,2012-04-12,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,sim,1
+16163,BR_CVM_020478,PDG,DFP,2011-12-31,2,2012-04-12,2012-04-18,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,sim,1
+7717,BR_CVM_020907,BHG,ITR,2011-03-31,1,2011-05-12,2011-05-13,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+15047,BR_CVM_020907,BHG,DFP,2011-12-31,1,2012-03-15,2012-03-22,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+24544,BR_CVM_020907,BHG,DFP,2012-12-31,1,2013-02-28,2013-04-06,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+25972,BR_CVM_020907,BHG,DFP,2012-12-31,2,2013-04-06,2013-04-08,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+30508,BR_CVM_020907,BHG,ITR,2013-06-30,1,2013-08-13,2013-08-19,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+5147,BR_CVM_020931,Minerva,DFP,2010-12-31,2,2011-03-04,2011-03-21,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+5365,BR_CVM_020931,Minerva,DFP,2010-12-31,3,2011-03-21,2011-04-29,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+6769,BR_CVM_020931,Minerva,DFP,2010-12-31,4,2011-04-29,2011-05-11,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+7566,BR_CVM_020931,Minerva,DFP,2010-12-31,5,2011-05-11,2011-05-23,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+8449,BR_CVM_020931,Minerva,DFP,2010-12-31,6,2011-05-23,2011-05-26,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+8579,BR_CVM_020931,Minerva,DFP,2010-12-31,7,2011-05-26,2011-05-30,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+8800,BR_CVM_020931,Minerva,DFP,2010-12-31,8,2011-05-30,2011-07-12,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+14698,BR_CVM_020931,Minerva,DFP,2011-12-31,2,2012-03-05,2012-03-22,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+15230,BR_CVM_020931,Minerva,DFP,2011-12-31,3,2012-03-22,2012-11-22,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+22883,BR_CVM_020931,Minerva,DFP,2011-12-31,4,2012-11-22,2013-03-20,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+5402,BR_CVM_021350,Direcional,DFP,2010-12-31,1,2011-03-21,2011-04-05,parte dos minoritários numa conta 3.04.xx: ver a conta e o valor nesta versão,não,1
+142299,BR_CVM_027740,PRIO Forte,ITR,2024-03-31,1,2024-10-22,,dois totais de lucro no mesmo documento (263.751 e 273.234 ou 274.144): ler as demonstrações e a nota,não,2
+34246,BR_CVM_009989,Refinaria de Manguinhos,ITR,2013-06-30,1,2014-01-30,2017-03-01,receita bruta na conta 3.01: ler a receita líquida na nota,não,2
+41005,BR_CVM_009989,Refinaria de Manguinhos,ITR,2013-09-30,1,2014-08-22,2017-03-01,receita bruta na conta 3.01: ler a receita líquida na nota,não,2
+72566,BR_CVM_020060,Lupatech,DFP,2017-12-31,1,2018-03-22,,lucro e minoritários divergem entre os quadros: ler a nota,não,2
+81939,BR_CVM_020060,Lupatech,DFP,2018-12-31,2,2019-04-01,,lucro e minoritários divergem entre os quadros: ler a nota,não,2
+91689,BR_CVM_020060,Lupatech,DFP,2019-12-31,2,2020-03-20,,lucro e minoritários divergem entre os quadros: ler a nota,não,2

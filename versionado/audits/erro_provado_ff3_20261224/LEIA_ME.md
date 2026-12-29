@@ -25,6 +25,10 @@ As datas são conferidas pela leitura da lista (`capitalizacao.ler_contra_base`)
 - **GOL (019569), 07 e 08/2015: o erro é da FF3.** Os FRE 49208 e 50370 já contam 64.065.611 PN de um aumento aprovado em 14/07/2015 e homologado só em 04/09/2015. Na data valem 139.318.357 (achado da revisão independente). A rodada definitiva já lê certo, e as duas linhas esperam só a regra de estrutura.
 - **000094, 2018-11, e 017973, 2012-09.** A ata chegou à CVM no mês seguinte. Na data vale a quantidade de antes.
 
+## O que mudou da final4 para a pr248 (26/12/2026)
+
+Nada nesta lista. A pr248 (código ca9f1418) roda a FF3 do e02 em diante com a curadoria das homologações ([lista](../ff3_homologacao_m1_20261225/valores_esperados.csv)) e muda 26 das 64.715 linhas. Nenhuma está entre as 468. Três têm correção no registro do erro provado (019305 de 05/2017 e 021342 de 05 e 06/2013), e o valor novo da FF3 é o `depois` do registro: as duas fontes passam a concordar, e nenhuma divergência nova aparece.
+
 ## O que mudou da rodada e8307ebf para a final4
 
 Uma linha só, a GOL (019569) de 03/2015. A FF3 deixava a linha vazia, e agora lê a ata de 23/03/2015 (460478, entregue em 31/03), com 5.035.037.140 ON. A quantidade é a do documento, e falta a regra de estrutura, que vale desde 23/03/2015, como nos meses seguintes. O desfecho passa de registro para estrutura. As outras 467 linhas saem iguais, e nenhuma ficou sem leitura.

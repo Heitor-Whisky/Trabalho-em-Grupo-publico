@@ -16,7 +16,7 @@ FRASE = b"Arquivo nao disponivel."
 def pacote(texto="conteudo"):
     memoria = io.BytesIO()
     with zipfile.ZipFile(memoria, "w") as z:
-        z.writestr("FormularioDemonstracaoFinanceiraITR.xml", texto * 50)
+        z.writestr(zipfile.ZipInfo("FormularioDemonstracaoFinanceiraITR.xml"), texto * 50)  # data fixa: a do relógio muda os bytes
     return memoria.getvalue()
 
 
@@ -48,14 +48,15 @@ class Rad:
             return list(csv.DictReader(f))
 
 
-def test_baixa_grava_o_sha256_e_nao_pede_de_novo(tmp_path):
+def test_baixa_grava_o_sha256_e_nao_pede_de_novo(tmp_path, monkeypatch):
+    monkeypatch.setattr(rc.time, "monotonic", lambda: 1000.0)  # relógio parado: a espera é a pausa inteira, por mais lenta que seja a máquina
     rad = Rad(tmp_path)
     resumo = rad.rodar(11, 12)
     assert (resumo["ok"], resumo["pendentes"], resumo["parou"]) == (2, 0, None)
     for linha in rad.registro():
         corpo = (rad.saida / linha["arquivo"]).read_bytes()
         assert linha["situacao"] == "ok" and linha["sha256"] == hashlib.sha256(corpo).hexdigest() and int(linha["bytes"]) == len(corpo)
-    assert rad.esperas and all(1.5 < e <= rc.PAUSA for e in rad.esperas)  # a pausa entre os dois pedidos
+    assert rad.esperas == [rc.PAUSA]  # a pausa entre os dois pedidos
     assert rad.rodar(11, 12, 13)["ok"] == 3 and rad.pedidos == ["13"]
     assert not rad.trava.exists() and not list(rad.saida.glob("*.parcial"))
 

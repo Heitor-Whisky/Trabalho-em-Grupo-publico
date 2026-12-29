@@ -29,11 +29,24 @@ The rule, equal for every company, applied after the accepted quarters and befor
 - ``followers`` (``{follower: leader}``: net income of the owners follows total net income, and the round-7 copies of revenue and EBIT
   follow revenue and EBIT) are always on the leader's route; without a
   valid value on it, or when the leader is NA, they are NA with the cause ``dre_follower_without_value_on_leader_route``;
+- a cell a person left empty after reading its documents (or whose proven value is not known yet at the cutoff) stays empty and does not restrict:
+  the routes it would take are the ones the reading contradicted (003182 in 2013-09 and 2014-03, found on 25/12/2026);
+- with the optional key ``agreement`` ({version, tolerance_units, tolerance_relative}), two cells the rules above empty keep their number, marked
+  ``dre_single_route_kept_by_agreement``, because the routes give the same number and mixing them mixes nothing:
+  a follower without a valid value on the leader's route takes its own on another route where the leader's candidate equals the leader's
+  published value (only the route it is already on, or S, whose documents are its own); and, without a common route, an account whose
+  accumulated candidate equals every other valid one (at least one of R, Q or S) stays as published, the three profit lines only when they
+  close the identity together;
+- the optional ``owner_split`` of the agreement ({company: {corrected, undivided}}, the first 20 characters of the canonical ids of the owners'
+  lines) keeps out a follower whose route reads both a window with the corrected split of the profit and one where the published line gives the
+  owners the whole profit and the individual statement of the same document gives another number: the total agrees on both routes, the split
+  does not (review of PR 247, 021636 in 2013-09);
 - a value that came from none of the four routes (a value a person proved from the documents) is left as it is and does not restrict.
 
 Operating cash flow is not part of the rule. With this key the accepted-quarter pass does not run ``profit_identity_family``: the rule
 above contains it. Off when the accepted-quarter settings have no ``dre_single_route`` key, so earlier contracts give the same output.
 """
+from decimal import Decimal
 import json
 
 from marketdata.services import profit_identity
@@ -48,6 +61,9 @@ EXCEPTION = 'dre_single_route_exception_accumulated_route_by_rule'
 # the cell the later document gave to the sum of the accepted quarters (decision of 13/12/2026; review of PR 91, A1) stays on it, like the
 # accumulated route by rule: it does not restrict the other accounts, and its followers go with it to S
 EXCEPTION_SUM = 'dre_single_route_exception_quarter_sum_by_next_document'
+KEPT = 'dre_single_route_kept_by_agreement'
+ID = 20  # characters of the canonical id in owner_split, as in the rule ids
+PERSON_EMPTY = {'accepted_quarters_presentation_break_route_contradicted_by_documents', 'accepted_quarters_presentation_break_proof_filed_after_cutoff'}
 DEFAULT = {'accounts': ['revenue_ttm', 'ebit_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'net_income_total_ttm'],
            'companions': ['discontinued_profit_ttm'], 'followers': {'net_income_owners_ttm': 'net_income_total_ttm', 'round7__revenue_ttm': 'revenue_ttm', 'round7__ebit_ttm': 'ebit_ttm'},
            'identity': ['net_income_total_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'discontinued_profit_ttm'],
@@ -72,7 +88,38 @@ def validate(settings):
         raise ValueError(KEY + ': identity is net income, profit before tax, income tax (accounts) and discontinued operations')
     if float(out['tolerance_units']) < 0 or not 0 <= float(out['tolerance_relative']) < 1:
         raise ValueError(KEY + ': invalid tolerance')
+    agreement = out.get('agreement')
+    if agreement is not None:
+        if not isinstance(agreement, dict) or set(agreement) - {'owner_split'} != {'version', 'tolerance_units', 'tolerance_relative'} or not agreement['version']:
+            raise ValueError(KEY + ': agreement takes version, tolerance_units, tolerance_relative and, optionally, owner_split')
+        for windows in agreement.get('owner_split', {}).values():
+            if set(windows) != {'corrected', 'undivided'} or any(len(i) != ID for lines in windows.values() for i in lines):
+                raise ValueError(KEY + f': owner_split takes, by company, the {ID} first characters of the ids of the corrected and undivided lines')
+        if float(agreement['tolerance_units']) < 0 or not 0 <= float(agreement['tolerance_relative']) < 1:
+            raise ValueError(KEY + ': invalid tolerance of the agreement')
     return out
+
+
+def _agree(a, b, agreement):
+    """Whether two routes gave the same number, within the tolerance of the agreement."""
+    difference = abs(a - b)
+    return (difference <= Decimal(str(agreement['tolerance_units']))
+            or difference <= Decimal(str(agreement['tolerance_relative'])) * max(abs(a), abs(b)))
+
+
+def _own_routes_agree(row, route, options, agreement):
+    """Whether the accumulated candidate and every other valid candidate of the account equal its published value."""
+    if route is None or 'A' not in options or len(options) < 2:
+        return False
+    published = profit_identity._decimal(row)
+    return published is not None and all(_agree(value, published, agreement) for value, _ in options.values())
+
+
+def _keep(row, info):
+    row['calculation_warnings'] = sorted(set(row.get('calculation_warnings') or []) | {KEPT})
+    calculation = profit_identity._calculation(row)
+    calculation[KEY] = info
+    row['calculation_json'] = json.dumps(calculation, ensure_ascii=False)
 
 
 def _candidates(row, end):
@@ -118,6 +165,42 @@ def _accepted_metadata(row, calculation):
     row['pending_checks'] = sorted(set(row.get('pending_checks') or []) | {'new_documentary_review_of_cross_vintage_continuity'})
 
 
+def _kept_accounts(rows, current, options, fixed, with_value, settings):
+    """The accounts that stay as published without a common route: their own routes give the same number (key ``agreement``)."""
+    agreement = settings.get('agreement')
+    if not agreement:
+        return set()
+    kept = {n for n in with_value if _own_routes_agree(rows[n], current[n], options[n], agreement)}
+    ni, pbt, tax, disc = settings['identity']
+    if {ni, pbt, tax} <= kept | fixed and all(rows[n].get('value') is not None for n in (ni, pbt, tax)):
+        # an empty companion counts as zero, one that is about to be emptied does not: the identity needs its value
+        terms = [profit_identity._decimal(rows[n]) for n in (ni, pbt, tax, disc)]
+        if not profit_identity.closes(terms, settings):
+            kept -= {ni, pbt, tax, disc}
+    return kept
+
+
+def _mixes_split(company, origins, agreement):
+    """Whether a route of the owners' profit reads a window with the corrected split and one with the whole profit given to the owners."""
+    windows = agreement.get('owner_split', {}).get(company)
+    read = {i[:ID] for i in origins}
+    return bool(windows) and bool(read & set(windows['corrected'])) and bool(read & set(windows['undivided']))
+
+
+def _agreeing_route(company, row, leader, end, leader_options, settings):
+    """The first route, in the order of the rule, with a valid value of the follower where the leader's candidate equals its published value."""
+    published = profit_identity._decimal(leader)
+    if published is None:
+        return None
+    own, now = _candidates(row, end), profit_identity.current_route(row, end)
+    for route in settings['routes']:
+        if route not in own or route not in leader_options or (route != 'S' and (route != now or row.get('value') is None)):
+            continue
+        if _agree(leader_options[route][0], published, settings['agreement']) and not _mixes_split(company, own[route][1], settings['agreement']):
+            return route
+    return None
+
+
 def apply(company, end, group, settings, contract_version):
     """The rule on one observation's rows (``group``: variable -> row, changed in place); returns the change records."""
     settings = validate(settings)
@@ -132,6 +215,7 @@ def apply(company, end, group, settings, contract_version):
     options = {n: _candidates(r, end) for n, r in rows.items()}
     # a value from none of the four routes (a value a person proved) stays and does not restrict
     fixed = {n for n, r in rows.items() if r.get('value') is not None and current[n] is None}
+    fixed |= {n for n, r in rows.items() if r.get('value') is None and PERSON_EMPTY & set(r.get('reasons') or [])}
     # a value the presentation-break rule or the conflict rule put on the accumulated route stays there, marked, and does not restrict either
     by_rule = {n for n, r in rows.items() if r.get('value') is not None and r.get('formula') in profit_identity.ACCUMULATED_FORMULAS}
     for name in sorted(by_rule):
@@ -185,8 +269,13 @@ def apply(company, end, group, settings, contract_version):
     if chosen is None:
         if binding and with_value:
             info['decision'] = 'no_common_route_na'
+            kept = _kept_accounts(rows, current, options, fixed, with_value, settings)
             for name in with_value:
                 if name in empty:
+                    continue
+                if name in kept:
+                    leader_route[name] = current[name]
+                    _keep(rows[name], {**info, 'decision': 'no_common_route_own_routes_agree', 'route': current[name]})
                     continue
                 previous = rows[name].get('value')
                 _empty(rows[name], CAUSE_NO_ROUTE, info)
@@ -210,6 +299,16 @@ def apply(company, end, group, settings, contract_version):
             continue
         own = _candidates(row, end).get(route) if route is not None else None
         previous = row.get('value')
+        if own is None and route is not None and settings.get('agreement'):
+            other = _agreeing_route(company, row, rows[leader], end, options[leader], settings)
+            if other is not None:
+                note = {**info, 'follower': 'other_route_where_the_leader_has_the_same_value', 'follower_route': other}
+                if profit_identity.current_route(row, end) != other or previous is None:
+                    value, origins = _candidates(row, end)[other]
+                    _switch(row, value, origins, other, None, note)
+                _keep(row, note)
+                record(row, previous)
+                continue
         if own is not None:
             _switch(row, own[0], own[1], route, (chosen[1] if chosen and leader not in by_rule | by_sum else None) or (rows[leader] if route != 'S' else None), info)
         elif previous is not None:

@@ -26,7 +26,7 @@ def test_real_collection_gives_the_62_unadjusted_values():
     assert sum(r["consolidated"] for r in records) == 60
     causas = [f["causa"].split(":")[0] for f in fora]
     assert causas.count("falta_na_coleta") == 43 and causas.count("sem_ebitda_sem_ajuste") == 28
-    assert causas.count("no_catalogo_so_motor_individual") == 2
+    assert causas.count("no_catalogo_so_onde_nao_ha_consolidado") == 2
     assert len({r["id"] for r in records}) == 62
     assert all(r["filing_date"] == r["available_date"] <= "2026-12-06" for r in records)
     assert all(r["period_start"][:4] == r["period_end"][:4] and r["period_end"].endswith("-12-31") for r in records)

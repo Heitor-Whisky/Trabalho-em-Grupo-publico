@@ -13,10 +13,13 @@ import pytest
 from marketdata.analytics.advanced_indicators import unavailable
 from marketdata.analytics.comparability_policy import selected_evidence
 from marketdata.analytics.disclosed_values import DisclosedValues
-from marketdata.analytics.knowledge_quarters import Cell
+from marketdata.analytics.knowledge_quarters import Cell, KnowledgeQuarters
 from marketdata.analytics.research_indicators import ResearchIndicators
+from marketdata.analytics.scope_policy import ScopePolicy
 from marketdata.analytics.semantic_accounts import SemanticKnowledgeQuarters
 from tests.test_disclosed_ebitda_judge import calculator, record, values
+from tests.test_knowledge_quarters import row
+from tests.test_scope_policy import SETTINGS, inventory
 
 POLICY = {'enabled': True, 'version': 'teste', 'accepted_proofs': ['declarado', 'conciliacao', 'rotulo_sem_qualificador']}
 
@@ -316,3 +319,94 @@ def test_a_reintegracao_com_os_quatro_trimestres_mantem_a_origem_e_o_divulgado(e
     assert (cell['value'], lineage['ebitda_last_resort']['source']) == esperado
     if source == 'divulgado':  # a célula passou mesmo pela comparação com os quatro trimestres
         assert lineage['accepted_quarters_candidate']['decision'] == 'existing_valid_route_preserved'
+
+
+def test_individual_value_enters_only_where_the_company_has_no_consolidated(tmp_path):
+    # decisão de 28/12/2026 ("Aceitar só sem controladas"): vale o regime que a política de escopo dá à célula
+    alone = row('2023-03-31', '2023-01-01', 10, '2023-05-01', consolidated=False)
+    group = row('2023-03-31', '2023-01-01', 10, '2023-05-01')
+    individual, consolidated = record(tmp_path, consolidated=False), record(tmp_path)
+    for rows, accepted, refused in (([alone], individual, consolidated), ([alone, group], consolidated, individual)):
+        documents = inventory(rows)
+        regime = KnowledgeQuarters(rows, documents, documents[0], scope_policy=ScopePolicy(SETTINGS)).consolidated
+        for entry, value in ((accepted, 105), (refused, None)):
+            a = calculator(values(), [entry])
+            a.engine.consolidated = regime
+            out = {f'{n}_{s}': unavailable('absent') for n in ('ebitda', 'ebitda_disclosed', 'dda_income') for s in ('quarter', 'ttm')}
+            a._disclosed_ebitda_last_resort(out, '2023-03-31', POLICY)
+            assert out['ebitda_quarter'].value == value
+
+
+LABEL = {'enabled': True, 'version': 'teste', 'tolerance_relative': '0.01', 'source': 'cartão de 28/12/2026'}
+LABEL_REASON = 'disclosed_EBITDA_labelled_consolidated_not_proven_by_individual_DDA'
+
+
+def individual(vals, records, label=LABEL, reason='no_consolidated_in_known_inventory_individual_inherited', **kw):
+    """Uma observação que lê o balanço individual, com as duas chaves do divulgado e a do rótulo."""
+    a = calculator(vals, records, **kw)
+    a.engine.consolidated, a.engine.scope_resolution = False, {'reason': reason}
+    a.dictionary['disclosed_ebitda_individual_label'] = label
+    return a
+
+
+def last_resort(a):
+    full = {f'{n}_{s}': unavailable('absent') for n in ('ebitda', 'ebitda_disclosed', 'dda_income') for s in ('quarter', 'ttm')}
+    a._disclosed_ebitda_last_resort(full, '2023-03-31', POLICY)
+    return full
+
+
+def test_a_consolidated_label_enters_with_the_proof_of_the_individual_dda(tmp_path):
+    # pesquisador, cartão de 28/12/2026, "Aceitar com prova na conta". EBIT 100, DVA 5, DFC 7
+    for value, side in (('105', 'DVA'), ('107', 'DFC')):
+        out = last_resort(individual(values(), [record(tmp_path, value)]))
+        assert out['ebitda_quarter'].value == out['ebitda_disclosed_quarter'].value == Decimal(value)
+        proof = out['ebitda_quarter'].calculation['disclosed_ebitda_individual_label']
+        assert proof['proven_by'] == [side] and proof['record_consolidated'] and not proof['statements_consolidated']
+        judged = individual(values(), [record(tmp_path, value)]).result_dda('2023-03-31', False)
+        assert judged.value == Decimal(value) - 100 and judged.calculation['disclosed_ebitda_judge']['selected'] == side
+
+
+def test_a_consolidated_label_without_proof_stays_out_with_the_cause(tmp_path):
+    # 105,06 cabe em 1% do EBITDA e na faixa do último recurso, mas não em 1% da D&A: a prova é sobre a D&A
+    for vals, value in ((values(), '105.06'), (values(), '106'), (values(ebit=None), '105'), (values(dda_dva=0, dda_dfc_candidate=None), '100')):
+        out = last_resort(individual(vals, [record(tmp_path, value)]))
+        assert out['ebitda_quarter'].value is None and out['ebitda_quarter'].calculation['ebitda_last_resort']['source'] is None
+        assert out['ebitda_disclosed_quarter'].value is None and LABEL_REASON in out['ebitda_disclosed_quarter'].reasons
+    # para o juiz é como se não houvesse registro: a causa antiga fica
+    judged = individual(values(), [record(tmp_path, '106')]).result_dda('2023-03-31', False)
+    assert judged.value is None and 'disclosed_EBITDA_judge_unusable' not in judged.reasons and LABEL_REASON not in judged.reasons
+    from marketdata.services.gap_diagnostics import REASON_CAUSE
+    assert REASON_CAUSE[LABEL_REASON] == 'indicator_scope_unresolved'
+
+
+def test_the_label_rule_is_off_without_the_key_and_only_reads_companies_without_consolidated(tmp_path):
+    rec = [record(tmp_path, '105')]
+    fora = [individual(values(), rec, label=None), individual(values(), rec, label=LABEL | {'enabled': False}),
+            individual(values(), rec, reason='explicit_scope_preserved'),
+            individual(values(), rec, reason='individual_for_series_consistency_immaterial_consolidated_difference')]
+    for a in fora:
+        out = last_resort(a)
+        assert out['ebitda_quarter'].value is None and out['ebitda_disclosed_quarter'].reasons == {'absent'}
+    # o caminho inverso não existe: a observação consolidada não lê registro individual
+    a = calculator(values(), [record(tmp_path, '105', consolidated=False)])
+    a.dictionary['disclosed_ebitda_individual_label'] = LABEL
+    assert last_resort(a)['ebitda_quarter'].value is None
+    # o registro do próprio individual vem antes e não precisa da prova
+    out = last_resort(individual(values(), [record(tmp_path, '105'), record(tmp_path, '106', id='ind', consolidated=False)]))
+    assert out['ebitda_quarter'].value == 106 and 'disclosed_ebitda_individual_label' not in out['ebitda_quarter'].calculation
+    with pytest.raises(ValueError, match='label tolerance'):
+        last_resort(individual(values(), rec, label=LABEL | {'tolerance_relative': '0.5'}))
+
+
+def test_the_label_rule_keeps_the_guards_of_the_disclosed_value(tmp_path):
+    late = last_resort(individual(values(), [record(tmp_path, '105', available='2023-06-01')]))
+    assert late['ebitda_quarter'].value is None and late['ebitda_disclosed_quarter'].reasons == {'absent'}
+    broken = last_resort(individual(values(), [record(tmp_path, '105')], breaks=['2023-02-15']))
+    assert 'external_accounting_break_crossed' in broken['ebitda_disclosed_quarter'].reasons
+    # na visão reapresentada, o divulgado mais velho que a reapresentação lida continua fora, mesmo com a prova na conta
+    from tests.test_disclosed_ebitda_judge import restated
+    for filed, value in (('2023-04-15', 105), ('2023-05-10', None)):
+        a = restated(values(), [record(tmp_path, '105', available='2023-04-20')], filed)
+        a.engine.consolidated, a.engine.scope_resolution = False, {'reason': 'documented_consolidated_absence_individual_inherited'}
+        a.dictionary['disclosed_ebitda_individual_label'] = LABEL
+        assert last_resort(a)['ebitda_quarter'].value == value
