@@ -16,7 +16,7 @@ A configuração (JSON) traz exatamente:
   registro da deslistagem que nenhuma série tem (a ação recebida, ou a que saiu e só aparece na linhagem da sucessora). Sem ``company_id`` o emissor é o do
   ISIN: a companhia não é da base;
 - ``codigos_novos``: {símbolo: {"codigo": o código novo, "desde": o primeiro pregão dele, "documento": a troca}}, os papéis cujo código mudou antes do fim
-  das séries de referência, que pararam no antigo;
+  das séries de referência, que pararam no antigo, ou mudou depois para um código que não é o do símbolo (RAIZ4, RAIZ55);
 - ``deslistagem``: o registro; a montagem para se um símbolo dele não está em série nenhuma, ou se a B3 registra um provento da ação que saiu com data com
   no último pregão, ou depois, que a linha não declara em ``provento_final``: ele nunca fica ex num pregão, e a série não o tem.
 
@@ -67,6 +67,12 @@ def validate(cfg: dict) -> dict:
         if not isinstance(spec, dict) or set(spec) != RENAMED or not all(isinstance(v, str) and v for v in spec.values()):
             raise SystemExit(f"codigos_novos.{symbol}: pede exatamente {sorted(RENAMED)}")
     return cfg
+
+
+def tickers_read(frozen: pl.DataFrame, renamed: dict) -> set:
+    """Os códigos que a COTAHIST tem de dar para a série: os da linhagem, o do próprio símbolo e o novo de ``renamed``, que pode não ser o do símbolo."""
+    symbols = set(frozen["provider_symbol"])
+    return set(frozen["source_ticker"]) | {s.split(".")[0] for s in symbols} | {spec["codigo"] for s, spec in renamed.items() if s in symbols}
 
 
 def rebuilt_bars(frozen: pl.DataFrame, quotes: pl.DataFrame, name: str) -> pl.DataFrame:
@@ -226,8 +232,7 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
         raise SystemExit(f"a safra termina em {end}, antes do fim das séries, {cut}")
     parts, disagree, skipped = [], [], []
     for name, spec, f in loaded:
-        tickers = set(f["source_ticker"]) | {s.split(".")[0] for s in f["provider_symbol"].unique()}
-        quotes = market.vista_quotes(vista, tickers, BDI[spec["bdi"]], spec["alerta"], end=end)
+        quotes = market.vista_quotes(vista, tickers_read(f, cfg["codigos_novos"]), BDI[spec["bdi"]], spec["alerta"], end=end)
         old = rebuilt_bars(f, quotes, name)
         new, stopped = later_bars(f, quotes, cut, end, cfg["codigos_novos"])
         between = skipped_bars(f, quotes).select(old.columns)
