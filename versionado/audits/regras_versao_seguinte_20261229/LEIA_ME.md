@@ -8,11 +8,15 @@ O pesquisador escolheu as três em cartões de 29/12/2026 (11:02 UTC). Elas vale
 
 Algumas companhias lançam empréstimos em "Outras obrigações", fora da conta de empréstimos do balanço. A Base 4.0 já soma esses valores na dívida total, mas não nas colunas de empréstimos e de debêntures.
 
-- A conta somada que cita debêntures vai para `debentures_short` ou `debentures_long`. As outras (empréstimo, cédula de crédito, certificado de recebíveis, nota promissória, bônus) vão para `loans_short` ou `loans_long`, como no plano de contas da CVM, que só separa as debêntures.
+- A conta somada que cita debêntures, ou instrumento de dívida conversível, vai para `debentures_short` ou `debentures_long`. As outras (empréstimo, cédula de crédito, certificado de recebíveis, nota promissória, bônus) vão para `loans_short` ou `loans_long`, como no plano de contas da CVM, que só separa as debêntures.
 - A conta que cita as duas coisas não diz quanto é de cada uma. As duas parcelas daquele prazo ficam vazias, com a causa `debt_line_names_loans_and_debentures`.
 - A dívida total não muda. O que entra na dívida só pela nota explicativa (`debt_by_note`) continua fora das parcelas.
 
 **Medição** ([parcelas.csv](parcelas.csv)): 1.023 linhas de 36 companhias. Em 901 (35 companhias) o nome é claro; a soma das duas parcelas não fechava com a dívida em nenhuma e passa a fechar em 707. Nas outras restam arrendamento, dívida lida na nota ou versão diferente do documento. Em 122 linhas de 3 companhias (021300, 022357 e 025895) a conta cita os dois. O cartão falava em 4 companhias.
+
+**Azul (024112), "Instrumentos de dívida conversíveis":** vai para debêntures. O ITR 03/2024 traz ali o mesmo valor de 12/2023, 1.175.803 mil.
+
+**Falta decidir:** "Encargos de dívidas" e "Títulos de dívida", até 177 linhas de 7 companhias. O nome não diz de qual dívida é, e hoje contam em empréstimos. A pergunta está com o pesquisador, num cartão de 29/12/2026.
 
 **Prova da errata:** Pomifrutas (019658), empréstimos de 62.105 mil em 03/2018 e de 45.739 mil em 09/2018, os valores da nota explicativa.
 
@@ -46,7 +50,12 @@ Quando a companhia troca um critério no meio do ano, o ITR seguinte publica o a
 | Caixa operacional | 0 | 0 |
 | Receita | não se aplica | 42 |
 
-**Por que não são as 230 células e as cerca de 80 vazias do cartão.** Aquela contagem tinha três falsos positivos, que a medição nova separa: companhias com exercício que não acaba em dezembro; erros de escala na coluna da CVM, que o motor já corrige; e trimestres que o motor já relê na versão corrigida do documento. Esse último caso tira da lista todo o caixa operacional (por exemplo 022691 e 016306) e o EBIT e o lucro da 022187 em 09/2020.
+**Por que não são as cerca de 80 vazias do cartão.** Refeita sem descontos, aquela conta dá 78 células (37 de EBIT, 12 de lucro e 29 de caixa), mais 2 de receita. Saem 39:
+
+- **23 de caixa operacional**, de sete companhias com exercício que não acaba em dezembro. A conta somava trimestres de dois exercícios.
+- **16 com trimestre que o motor já relê na versão corrigida do documento** (5 de EBIT, 5 de lucro e 6 de caixa). Com a releitura, a soma fecha com o acumulado; só a 020788, em 09/2013, fica com 3% no EBIT e leva o aviso.
+
+**Receita:** a 021334 fica com 23% de diferença em 06/2012 e 18% em 09/2012, só com aviso. A regra das quebras não a alcança, porque a visão reapresentada repete a soma.
 
 **Março e dezembro:** dezembro não tem caso, porque usa o ano publicado. Março tem um só aviso, de companhia com exercício fora do ano civil.
 

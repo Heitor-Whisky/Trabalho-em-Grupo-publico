@@ -21787,7 +21787,8 @@
   "version": "divida_parcelas_pelo_nome_20261229",
   "source": "Decisão do pesquisador, 29/12/2026 11:02 UTC, cartão \"Repartir pelo nome da conta\": a dívida que a companhia lançou em \"Outras obrigações\" (debt_in_other_obligations) entra também na parcela que o nome da conta diz, debêntures ou empréstimos e financiamentos; a conta que cita os dois deixa as duas parcelas do prazo vazias, com causa; medição em versionado/audits/regras_versao_seguinte_20261229",
   "debentures": [
-   "debentur"
+   "debentur",
+   "divida conversiv"
   ],
   "loans": [
    "emprest",
@@ -21805,8 +21806,7 @@
    "\\bbonds?\\b",
    "bonus perpetu",
    "titulos de divida",
-   "instrumentos de divida",
-   "divida conversiv",
+   "instrumentos de divida(?! conversiv)",
    "saques? cambia",
    "(antecipac|anteciapac)(ao|oes) de creditos? i?mobiliarios?"
   ]

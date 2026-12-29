@@ -1,6 +1,6 @@
 # Dívida em que a conta-mãe e as contas abaixo dela se desmentem
 
-Leitura de 28/12/2026, para a versão seguinte à Base 4.0: 7 regras, em 3 documentos de 3 companhias. Em 29/12/2026 entraram mais 546, de 45 companhias ([debêntures dentro da linha de empréstimos](#debêntures-dentro-da-linha-de-empréstimos-29122026)). A Base 4.0 publicada não muda.
+Leitura de 28/12/2026, para a versão seguinte à Base 4.0: 7 regras, em 3 documentos de 3 companhias. Em 29/12/2026 entraram mais 538, de 44 companhias ([debêntures dentro da linha de empréstimos](#debêntures-dentro-da-linha-de-empréstimos-29122026)). A Base 4.0 publicada não muda.
 
 A 025640 é a Auren Participações, antiga AES Brasil. A Auren Energia é outra companhia (026620).
 
@@ -63,9 +63,10 @@ Os casos da Auren no longo prazo:
 
 Na nota 16, os empréstimos de 06/2022 são 770.701 em moeda nacional e 1.328.375 em moeda estrangeira (página 50 do documento, consolidado, não circulante).
 
-**Todas as companhias do painel.** [`buscar_debentures.py`](buscar_debentures.py) procurou o mesmo defeito no consolidado, na última versão de cada documento, e achou 206 colunas de 45 companhias ([lista](debentures_dentro_dos_emprestimos.csv)). As tabelas do motor, que têm também as versões anteriores, dão 271 colunas em 156 documentos, e cada uma recebe duas regras: 542. Em 63 colunas, de 23 companhias, a data é a do próprio documento; nas outras, é a do ano anterior.
+**Todas as companhias do painel.** [`buscar_debentures.py`](buscar_debentures.py) procurou o mesmo defeito no consolidado, na última versão de cada documento, e achou 206 colunas de 45 companhias ([lista](debentures_dentro_dos_emprestimos.csv)). As tabelas do motor, que têm também as versões anteriores, dão 271 colunas em 156 documentos. Fora as 4 da Azul (abaixo), ficam 267 colunas em 154 documentos, com duas regras cada: 534. Em 61 delas, de 22 companhias, a data é a do próprio documento; nas outras, é a do ano anterior.
 
 - Quando mais de um documento separa a mesma data, vale o entregue primeiro. Só a 025950 tem provas diferentes entre si, por R$ 1 mil de arredondamento.
+- Fica fora a Azul (024112), em 12/2022, nos documentos 123879 e 126628. O ITR 06/2023 separa só as debêntures conversíveis, e a nota 18 das demonstrações de 2022 traz mais 747.170 mil de debêntures simples dentro dos empréstimos (revisão independente de 29/12/2026). Falta ler a divisão por prazo na nota.
 - Fica fora a 022691, no circulante de 12/2022: a separação soma R$ 1 mil a menos que a linha.
 
 **O que continua em aberto**

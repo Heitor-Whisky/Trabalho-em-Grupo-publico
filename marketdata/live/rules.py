@@ -35,6 +35,7 @@ core_internal_gap_variables, for example) follow it (summary_changes).
   even without a date (the per-cause count).
 - ``so_data`` (optional, true, with ``marcas``): the rule moves only when a value is known, so it covers a cell only when nothing
   but its date changed, and never another date of the series.
+- ``so_epoca`` (optional, true): the rule only acts on the point-in-time view, so no pattern of ``colunas`` nor derived column reads only restated columns.
 
 Every change outside the companies with a new input must match a rule, or the release stops listing every one that did not; the receipt counts, per rule, the rewritten cells, the changed
 columns and the gaps it explains. The same rule must cover every company: a rule file names no company.
@@ -54,7 +55,7 @@ from marketdata.services.profit_identity import ROUTE_NAMES
 from marketdata.utils.paths import localizar
 
 GAP_FAILURES = ("available_value_lost", "became_internal_without_reclassification", "internal_count_increased_for_cause")  # what a rule may do to the gaps of a variable it covers
-MARKS, CAUSES, DATE_ONLY = "marcas", "causas", "so_data"
+MARKS, CAUSES, DATE_ONLY, EPOCH_ONLY = "marcas", "causas", "so_data", "so_epoca"
 FIELDS = ("id", "data", "descricao", "decisao", "documentos", "variaveis", "colunas")
 COMPANION = ("gap", "gap_cause", "gap_operand", "route_class")
 HYPOTHESIS_COMPANION = ("dda_scope", "source", "intangible", "extended_items", "outside", "concession_works")  # what the delivery says of the variable's own cell (panel_release)
@@ -100,6 +101,11 @@ def load(paths, root: Path) -> list:
             raise RuleError(f"{path}: causas só valem numa regra com marcas")
         if DATE_ONLY in rule and (rule[DATE_ONLY] is not True or MARKS not in rule):
             raise RuleError(f"{path}: {DATE_ONLY} só aceita true, numa regra com marcas")
+        if EPOCH_ONLY in rule:
+            restated = [c for c in rule["colunas"] if c.endswith("_restated")]
+            restated += [c for c, v in rule.get("colunas_derivadas", {}).items() if all(f.endswith("_restated") for f in v["fontes"])]
+            if rule[EPOCH_ONLY] is not True or restated:
+                raise RuleError(f"{path}: {EPOCH_ONLY} só aceita true, sem coluna da visão reapresentada: {restated}")
         absent = [d for d in rule["documentos"] if not localizar(Path(root) / d, root).exists()]
         if absent:
             raise RuleError(f"{path}: documentos ausentes do projeto: {absent}")

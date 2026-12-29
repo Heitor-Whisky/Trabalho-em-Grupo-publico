@@ -88,4 +88,4 @@ A versão 1 do RAD (`versionado/live/versao1.json`) não tem arquivo: os documen
 
 ## Três regras para a versão depois da Base 4.0 (29/12/2026)
 
-- `divida_parcelas_pelo_nome_20261229.json`, `razoes_da_linha_20261229.json` e `bases_misturadas_20261229.json`: três cartões de 29/12/2026, com o mecanismo e a medição em [regras_versao_seguinte](../../audits/regras_versao_seguinte_20261229/LEIA_ME.md). A do `roic_proxy` não tem marca: cobre a coluna inteira pelo nome.
+- `divida_parcelas_pelo_nome_20261229.json`, `razoes_da_linha_20261229.json` e `bases_misturadas_20261229.json`: três cartões de 29/12/2026, com o mecanismo e a medição em [regras_versao_seguinte](../../audits/regras_versao_seguinte_20261229/LEIA_ME.md). A das bases misturadas tem `so_epoca`: só age na visão da época e não cita a reapresentada. A do `roic_proxy` não tem marca: cobre a coluna inteira pelo nome.

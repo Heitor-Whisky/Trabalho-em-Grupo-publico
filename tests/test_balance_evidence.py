@@ -322,7 +322,7 @@ def test_a_divida_de_outras_obrigacoes_vai_para_a_parcela_que_o_nome_diz():
     dictionary = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))
     config = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))["f3_motor"]["chaves_do_dicionario_novo"]
     key, words = dictionary["debt_parts_by_name"], dictionary["debt_in_other_obligations"]["words"]
-    assert key["enabled"] and key == config["debt_parts_by_name"] and sorted(key["loans"] + key["debentures"]) == sorted(words)  # toda linha somada tem parcela
+    assert key["enabled"] and key == config["debt_parts_by_name"] and sorted(w.replace("(?! conversiv)", "") for w in key["loans"] + key["debentures"]) == sorted(words)  # toda linha somada tem parcela
     rule = json.loads((root / "versionado/live/regras_release/divida_parcelas_pelo_nome_20261229.json").read_text("utf8"))
     assert {key["version"], balance_evidence.MIXED_NAME, balance_evidence.OTHER_DOCUMENT} == set(rule["marcas"])
     own = [line("BPP", "2.01.04", 100, "emprestimos"), line("BPP", "2.01.04.01", 60, "e"), line("BPP", "2.01.04.02", 40, "d"), line("BPP", "2.01.05.02", 90)]
@@ -334,6 +334,8 @@ def test_a_divida_de_outras_obrigacoes_vai_para_a_parcela_que_o_nome_diz():
 
     assert read(("Empréstimos e Financiamentos - RJ", 7))[0] == (107, 67, 40)
     assert read(("Debêntures conversíveis", 7))[0] == (107, 60, 47)
+    assert read(("Instrumentos de dívida conversíveis", 7))[0] == (107, 60, 47)  # Azul: o ITR 03/2024 a traz em debêntures
+    assert read(("Instrumentos de dívida", 7))[0] == (107, 67, 40)
     assert read(("Notas promissórias", 7), ("Debêntures a pagar", 5))[0] == (112, 67, 45)
     values, out = read(("Empréstimos, financiamentos e debêntures", 7))
     assert values == (107, None, None) and out["loans_short"].reasons == {balance_evidence.MIXED_NAME}
