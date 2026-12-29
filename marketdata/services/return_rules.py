@@ -191,6 +191,8 @@ def _held(a, right, asset, exit_day, key):
         ex = a.filter(pl.col("date") == right["ex"])
         # B3 may leave out the letter of the ex day and only change the distribution number (RAIZ55 on 09/11/2026): with the document, that marks it too
         unmarked = ex.height and right.get("renumbered") and ex["break_reason"][0] is None and "distribution_changed" in a.columns and ex["distribution_changed"][0]
+        # a dividend or a split recorded on the day explains the new number by itself: it proves no right
+        unmarked = unmarked and not (ex["cash_per_share"][0] or 0) > 0 and ("share_ratio" not in a.columns or (ex["share_ratio"][0] or 1.0) == 1.0)
         if not ex.height or right["ex"] <= start["date"] or right["seen"] > exit_day or not (unmarked or ex["break_reason"][0] in right.get("breaks", (RIGHT_BREAK,))):
             raise ValueError(f"Direito do {asset} sem quebra de subscrição ou de cisão na data ex {right['ex']}, ou com preço de depois da saída: {key}")
         before, after = a.filter(pl.col("date") < right["ex"]), a.filter(pl.col("date") >= right["ex"])
@@ -251,6 +253,7 @@ def rights_corrections(rights, windows, bars):
     r = rights.with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10).str.to_date())
     if RIGHTS_FACTOR not in r.columns:
         r = r.with_columns(pl.lit(None, pl.String).alias(RIGHTS_FACTOR))
+    r = r.with_columns(pl.col("direito").cast(pl.String).str.strip_chars())
     if r.select(KEY + ["direito"]).is_duplicated().any():
         raise ValueError("Direito de subscrição repetido para a mesma companhia e data")
     out = []
@@ -321,15 +324,22 @@ def _righted(rows, bars):
                         f"série B3 {text['simbolo_b3']}; Yahoo {'sem retorno' if apart is None else format(x['return_yahoo_adj'], '.6f')}; {doc}"}
 
 
-def rights_quotes(rights, quotes):
-    """The rows of ``rights`` whose price is not the last close of the right in ``quotes`` (the B3 spot file: ticker, date, close_raw, quote_factor) on
-    ``preco_em``, with its quotation factor: (company_id, formation_date, direito, preco_do_direito, fator_cotacao, close_raw, quote_factor). Empty when all agree."""
-    r = rights.filter(pl.col("decisao") == "corrigir").with_columns(pl.col("preco_do_direito").cast(pl.Float64).alias("_price"), pl.col("preco_em").cast(pl.String).str.to_date().alias("_day"))
+def rights_quotes(rights, windows, quotes):
+    """The rows of ``rights`` that do not hold the last close of the right up to the window exit: the price, the day (``preco_em``) and the quotation factor
+    are compared with ``quotes`` (the B3 spot file: ticker, date, close_raw, quote_factor), and no session of the right may come after that day and up to the
+    exit of its window (``windows``: KEY, exit). Returns the rows with what the file has; empty when all agree."""
+    day = lambda c: pl.col(c).cast(pl.String).str.slice(0, 10).str.to_date()
+    r = rights.filter((pl.col("decisao") == "corrigir") & (pl.col("tipo") == "direito")).with_columns(
+        day("formation_date").alias("formation_date"), pl.col("direito").str.strip_chars(), pl.col("preco_do_direito").cast(pl.Float64).alias("_price"), day("preco_em").alias("_day"))
     r = r.with_columns((pl.col(RIGHTS_FACTOR).replace("", None).cast(pl.Float64) if RIGHTS_FACTOR in r.columns else pl.lit(None, pl.Float64)).fill_null(1.0).alias("_factor"))
-    q = quotes.select(pl.col("ticker").alias("direito"), pl.col("date").cast(pl.String).str.slice(0, 10).str.to_date().alias("_day"), "close_raw", "quote_factor")
-    j = r.join(q, on=["direito", "_day"], how="left")
-    bad = ((pl.col("close_raw") - pl.col("_price")).abs() < 1e-9) & (pl.col("quote_factor") == pl.col("_factor"))
-    return j.filter(~bad.fill_null(False)).select(*KEY, "direito", "preco_do_direito", pl.col("_factor").alias(RIGHTS_FACTOR), "close_raw", "quote_factor")
+    r = r.join(windows.select("company_id", day("formation_date").alias("formation_date"), "exit").unique(), on=KEY, how="left")
+    q = quotes.select(pl.col("ticker").alias("direito"), day("date").alias("_seen"), "close_raw", "quote_factor")
+    last = (r.select(*KEY, "direito", "exit").join(q, on="direito", how="inner").filter(pl.col("_seen") <= pl.col("exit")).sort("_seen")
+            .group_by(*KEY, "direito").agg(pl.col("_seen", "close_raw", "quote_factor").last()))
+    j = r.join(last, on=[*KEY, "direito"], how="left")
+    good = (pl.col("_seen") == pl.col("_day")) & ((pl.col("close_raw") - pl.col("_price")).abs() < 1e-9) & (pl.col("quote_factor") == pl.col("_factor"))
+    return j.filter(~good.fill_null(False)).select(*KEY, "direito", "preco_do_direito", "preco_em", pl.col("_factor").alias(RIGHTS_FACTOR), "exit",
+                                                   pl.col("_seen").alias("ultimo_pregao"), "close_raw", "quote_factor").sort(*KEY, "direito")
 
 
 def _load(registry):

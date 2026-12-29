@@ -255,7 +255,7 @@ def test_every_right_of_the_window_is_added_at_its_price_per_right():
         many([{**r, "novas_por_acao": "7", "preco_do_direito": "0.01", "fator_cotacao": None} for r in lots])
     held = many([{**r, "decisao": "suspender", "motivo": "sem preço"} for r in lots]).row(0, named=True)
     assert held["correction_type"] == "suspend" and held["evidence"].endswith("; sem preço")
-    for wrong, message in ([lots[0], lots[0]], "repetido"), ([lots[0], {**lots[1], "decisao": "suspender"}], "mesmo tipo"), ([lots[0], {**lots[1], "dia_ex": str(D[3])}], "mesmo tipo"), (
+    for wrong, message in ([lots[0], lots[0]], "repetido"), ([lots[0], {**lots[1], "direito": "XXXX1 "}], "repetido"), ([lots[0], {**lots[1], "decisao": "suspender"}], "mesmo tipo"), ([lots[0], {**lots[1], "dia_ex": str(D[3])}], "mesmo tipo"), (
             [lots[0], {**lots[1], "preco_do_direito": None}], "sem relação, código, preço"), ([{**lots[0], "fator_cotacao": "0.5"}], "Fator de cotação"):
         with pytest.raises(ValueError, match=message):
             many(wrong)
@@ -265,17 +265,22 @@ def test_the_ex_day_the_exchange_only_renumbered_counts_with_the_document():
     plain = series("XXXX3.B3", [10.0, 12.0, 11.0, 11.0])
     marked = lambda day: plain.with_columns((pl.col("date") == day).alias("distribution_changed"))
     assert many([{}], marked(D[2]))["return"].item() == pytest.approx(11 / 10 - 1 + 12 / 10 * 0.5 * 2 / 12)
-    for bars in (plain, marked(D[1])):
+    # a dividend or a split of the day explains the new number: it proves no right
+    paid = lambda column, value: marked(D[2]).with_columns(pl.when(pl.col("date") == D[2]).then(pl.lit(value)).otherwise(pl.lit(1.0 if column == "share_ratio" else 0.0)).alias(column))
+    for bars in (plain, marked(D[1]), paid("cash_per_share", 1.0), paid("share_ratio", 2.0)):
         with pytest.raises(ValueError, match="sem quebra de subscrição"):
             many([{}], bars)
 
 
-def test_the_price_of_a_right_is_the_one_of_the_exchange_file():
-    quotes = pl.DataFrame({"ticker": ["XXXX1", "XXXX1"], "date": [str(D[2]), str(D[3])], "close_raw": [3.0, 2.0], "quote_factor": [1, 1]})
+def test_the_price_of_a_right_is_its_last_close_up_to_the_exit():
+    quotes = pl.DataFrame({"ticker": ["XXXX1"] * 3, "date": [str(D[2]), str(D[3]), "2030-01-02"], "close_raw": [3.0, 2.0, 9.0], "quote_factor": [1, 1, 1]})
+    windows = pl.DataFrame([window("A", None)])
     table = lambda **k: pl.DataFrame([{**RIGHT, **k}], schema={c: pl.String for c in (*RIGHTS_COLUMNS, *([RIGHTS_FACTOR] if RIGHTS_FACTOR in k else []))})
-    assert rights_quotes(table(), quotes).is_empty() and rights_quotes(table(decisao="suspender", preco_do_direito=None), quotes).is_empty()
-    for wrong in (dict(preco_do_direito="200"), dict(fator_cotacao="100"), dict(preco_em=str(D[2])), dict(direito="XXXX2")):
-        assert rights_quotes(table(**wrong), quotes).height == 1
+    check = lambda **k: rights_quotes(table(**k), windows, quotes)
+    assert check().is_empty() and check(decisao="suspender", preco_do_direito=None).is_empty()
+    # the close of an earlier day agrees with the file, and is not the last one
+    for wrong in (dict(preco_do_direito="200"), dict(fator_cotacao="100"), dict(preco_em=str(D[2]), preco_do_direito="3"), dict(direito="XXXX2"), dict(formation_date="2018-12-31")):
+        assert check(**wrong).height == 1
 
 
 def test_shares_of_another_company_are_added_at_their_close_on_the_exit_day():
