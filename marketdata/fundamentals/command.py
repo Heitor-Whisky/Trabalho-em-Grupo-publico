@@ -125,6 +125,7 @@ def source_arguments(parser):
     parser.add_argument("--zips", type=Path, help="em cotahist, a pasta com os COTAHIST_A<ano>.ZIP baixados no navegador")
     parser.add_argument("--lista", type=Path, help="em rad, o CSV com o número sequencial de cada documento (coluna id_rad, doc_id, document_id, documento, sequencia ou sequence; ou só os números, sem cabeçalho)")
     parser.add_argument("--saida", type=Path, help="em rad, a pasta que recebe os pacotes e o registro.csv; a mesma pasta retoma de onde parou")
+    parser.add_argument("--mais", action="append", metavar="SIMBOLO", help="em yahoo, um símbolo além dos da formação v17, como o código novo de uma companhia (RAIZ55.SA); só fica guardado na safra. Pode repetir")
     parser.add_argument("--aceitar-faltas", action="store_true", help="em yahoo, publica a safra mesmo com pedidos que falharam ou sem o último pregão, com a lista no manifesto")
 
 

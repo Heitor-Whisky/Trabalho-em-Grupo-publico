@@ -120,7 +120,7 @@ def run(args) -> None:
     if args.fonte in ("b3", "yahoo"):
         from marketdata.live import market_sources
 
-        out = market_sources.renew_b3() if args.fonte == "b3" else market_sources.renew_yahoo(end=args.fim, accept_missing=args.aceitar_faltas)
+        out = market_sources.renew_b3() if args.fonte == "b3" else market_sources.renew_yahoo(end=args.fim, accept_missing=args.aceitar_faltas, more=args.mais or ())
         print(json.dumps(out, ensure_ascii=False, indent=1, default=str))
         return
     print(json.dumps(renew_nefin() if args.fonte == "nefin" else renew_cdi(), ensure_ascii=False, indent=1))
