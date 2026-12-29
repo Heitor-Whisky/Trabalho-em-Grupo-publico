@@ -17,18 +17,27 @@ Horários de Brasília. Uma tarefa pesada por vez, com o ambiente do `CLAUDE.md`
 | Quando | Passo | Pronto quando |
 |---|---|---|
 | 05/01, 08h30 | `python -m marketdata fontes b3` | Em `cotahist`, o último pregão é 2027-01-04 e 2026 aparece em `anos_anteriores`; em `eventos`, sai a pasta `eventos_b3_20270105` |
-| 09h15 | `python -m marketdata fontes yahoo` | `pedidos_que_falharam` e `sem_o_ultimo_pregao` vazios no manifesto; perto de 359 símbolos observados |
-| 09h45 | `python -m marketdata fontes cdi` | O fim impresso é 2027-01-04 |
+| 09h20 | `python -m marketdata fontes yahoo` | `pedidos_que_falharam` e `sem_o_ultimo_pregao` vazios no manifesto; perto de 359 símbolos observados |
+| 09h40 | `python -m marketdata fontes cdi` | O fim impresso é 2027-01-04 |
 | 09h50 | `python -m marketdata fontes nefin` | Diz que nada mudou, ou grava a pasta nova |
 | 10h00 | `python -m marketdata conferir --esperar --teto 4 scripts/montar_mercado_estendido.py config/mercado/rodada6.json C:/motor_execucoes/mercado_rodada6` | O fim é 2027-01-04. Ler `fila_mercado.csv` inteira e gravar `fila_lida.csv` com a coluna `leitura` |
 | Em seguida | `python -m marketdata conferir --esperar --teto 4 scripts/montar_series_canonicas.py config/fase_f/series_canonicas_rodada6.json C:/motor_execucoes/series_b3_rodada6` | O fim é 2027-01-04. Em `quebras.csv`, ler cada `unrecorded_cash_event` depois de 25/11/2026 |
 | Depois da fila lida | `python scripts/conferir_fase_f.py --pc`, depois o `preflight` da cadeia | Nenhum item `pendente` |
 
-Em 26/11/2026 o Yahoo levou 6 minutos, e os eventos da B3 fizeram 1.049 pedidos, com 0,6 segundo entre eles. Os intervalos da tabela têm folga. Na nuvem, a montagem e as séries levaram cerca de 10 segundos cada.
+Em 29/12/2026, no PC, `fontes b3` levou 39 minutos (1.149 pedidos, pico de 0,8 GB de memória) e o Yahoo, 6 minutos (0,5 GB). Reserve 10 GB livres no disco C:, porque o cache do Google Drive cresce durante a cópia. Na nuvem, a montagem e as séries levaram cerca de 10 segundos cada.
 
 **Nunca na noite de 04/01.** O comando do Yahoo recusa o dia do próprio pregão, porque a barra ainda pode mudar.
 
 **Nunca em dezembro.** A B3 só lista um provento depois que o mês fecha. Na coleta de 26/11/2026 estavam registrados os 21 dias ex de outubro e só 1 dos 35 de novembro; na de 02/10/2026, setembro já estava lá. São duas coletas, então é um padrão observado, não uma regra publicada pela B3.
+
+## O que a coleta de 29/12/2026 ensinou
+
+Os coletores rodaram de verdade no PC, até o pregão de 28/12. Nenhum site recusou.
+
+- **O Yahoo manda a última cotação como se fosse um pregão.** Antes da abertura, 25 papéis sem negócio vieram com 28/12 duas vezes, e o coletor recusava a resposta inteira. A barra a mais tem abertura, máxima e mínima zeradas, volume zero e o carimbo da cotação; o leitor agora a descarta. Data repetida com preço ou negócio continua recusada.
+- **O Yahoo apaga o histórico de quem sai da bolsa.** EMAE4 e SHOW3 já não existem lá, e a EMAE3 veio sem nenhum pregão. O passado delas está na safra de 26/11/2026.
+- **A B3 deixa de listar evento de quem saiu, e às vezes de quem ficou.** Sumiram 8 que estavam na coleta de 07/12: seis da EMAE, uma bonificação da SBSP3 e um resgate da AXIA. Todos estão na coleta de 26/11/2026, que as configurações da rodada6 leem junto com a de janeiro. **Nunca troque as coletas antigas pela nova: some.**
+- **Proventos de dezembro:** nenhum listado em 29/12, e 76 de novembro. Confirma que a B3 só lista depois que o mês fecha.
 
 ## Plano B por fonte
 
@@ -37,7 +46,7 @@ Em 26/11/2026 o Yahoo levou 6 minutos, e os eventos da B3 fizeram 1.049 pedidos,
 | COTAHIST | Sem o pregão de 04/01, espere e baixe de novo. A montagem não fecha a janela sem ele | ZIP cortado ou de outro ano: o comando diz qual e não grava nada. Rode de novo. Download recusado: uma pessoa baixa no navegador `COTAHIST_A2026.ZIP` e `COTAHIST_A2027.ZIP`, e eles entram por `fontes cotahist --zips <pasta>`; o `fontes b3` seguinte aproveita essa safra |
 | Eventos da B3 | Se dezembro ainda não estiver listado, o comando para e guarda a resposta em `eventos_b3_20270105.sem_o_mes_1`. Rode mais tarde, do zero | Queda no meio: rode de novo, ele retoma. Bloqueio: pare e avise o pesquisador |
 | Yahoo | Símbolo sem a barra de 04/01: rode de novo, e ele pede só esses | Falhas que persistem: `--aceitar-faltas` publica com a lista no manifesto, e cada falta vai à leitura. Bloqueio geral: pare e avise o pesquisador |
-| CDI | A taxa de 04/01 pode não ter saído. Em 26/11/2026, às 15h05, a série só chegava a 25/11. O comando para e guarda o que veio: tente ao meio-dia e no fim da tarde | O Banco Central é fonte aberta: espere e repita. A cadeia não aceita CDI que termine antes do último pregão |
+| CDI | A taxa de 04/01 pode não ter saído. Em 26/11/2026, às 15h05, a série só chegava a 25/11; em 29/12/2026, de manhã, só a 24/12, sem a de 28/12. O comando para e guarda o que veio: tente ao meio-dia e no fim da tarde | O Banco Central é fonte aberta: espere e repita. A cadeia não aceita CDI que termine antes do último pregão |
 | NEFIN | Esperado: parava em 08/09/2026, e a cadeia já declara isso em `fatores_ate` | Site fora do ar: siga com o arquivo guardado |
 
 **Se a coleta passar para outro dia,** as pastas mudam de nome. Troque a data nas três configurações (`config/mercado/rodada6.json`, `config/fase_f/series_canonicas_rodada6.json` e `config/cadeia_base/rodada6_base.json`) e em `f4_base` de `config/fase_f/rodada6.json`, sempre antes do `preflight`: a configuração da cadeia entra na identidade de cada recibo.
