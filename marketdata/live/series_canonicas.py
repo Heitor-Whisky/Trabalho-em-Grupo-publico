@@ -105,7 +105,7 @@ def skipped_bars(frozen: pl.DataFrame, quotes: pl.DataFrame) -> pl.DataFrame:
 
 def later_bars(frozen: pl.DataFrame, quotes: pl.DataFrame, cut: date, end: date, renamed: dict) -> tuple:
     """(barras depois do fim da série, papéis cujo código novo negociou antes do corte sem estar em ``renamed``): a regra de linhagem de
-    ``market.extend_b3_series``; o papel de ``renamed`` segue pelo código novo desde o primeiro pregão dele, que tem de ser o do documento."""
+    ``market.extend_b3_series``; o papel de ``renamed`` segue pelo código antigo até a véspera do primeiro pregão do novo, que tem de ser o do documento, e dali em diante pelo novo."""
     live = market.live_symbols(frozen, cut)
     last = live.select("provider_symbol", "company_id", "share_type", pl.col("source_ticker").alias("ticker"), pl.col("date").alias("_last"))
     is_renamed = pl.col("provider_symbol").is_in(list(renamed))
@@ -115,10 +115,12 @@ def later_bars(frozen: pl.DataFrame, quotes: pl.DataFrame, cut: date, end: date,
         spec = renamed[row["provider_symbol"]]
         since = date.fromisoformat(spec["desde"])
         own = quotes.filter((pl.col("ticker") == spec["codigo"]) & (pl.col("date") > row["_last"]) & (pl.col("date") <= end))
-        between = quotes.filter((pl.col("ticker") == row["ticker"]) & (pl.col("date") > row["_last"]))
-        if own.is_empty() or own["date"].min() != since or between.height:
-            raise SystemExit(f"codigos_novos.{row['provider_symbol']}: {spec['codigo']} não começa em {since}, ou {row['ticker']} ainda negocia depois de {row['_last']}")
-        parts.append(own.with_columns(*[pl.lit(row[c]).alias(c) for c in ("provider_symbol", "company_id", "share_type", "_last")]).select(new.columns))
+        before = quotes.filter((pl.col("ticker") == row["ticker"]) & (pl.col("date") > row["_last"]) & (pl.col("date") <= end))
+        # o código antigo segue até a troca só depois do fim da série: antes dele, a série congelada teria essas barras
+        if own.is_empty() or own["date"].min() != since or before.filter((pl.col("date") <= cut) | (pl.col("date") >= since)).height:
+            raise SystemExit(f"codigos_novos.{row['provider_symbol']}: {spec['codigo']} não começa em {since}, ou {row['ticker']} negocia entre {row['_last']} e {cut} ou "
+                             f"a partir de {since}")
+        parts.append(pl.concat([before, own]).with_columns(*[pl.lit(row[c]).alias(c) for c in ("provider_symbol", "company_id", "share_type", "_last")]).select(new.columns))
     new = pl.concat(parts)
     return new.with_columns(pl.col("ticker").alias("source_ticker")), disagree
 

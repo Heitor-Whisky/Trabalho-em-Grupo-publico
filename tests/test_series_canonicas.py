@@ -91,9 +91,16 @@ def test_a_new_code_that_is_not_the_symbol_is_read_from_the_quotes():
     # RAIZ4 passou a RAIZ55 e o símbolo da base continua RAIZ4: sem o código novo na leitura, a série pararia no antigo
     renamed = {"AAAA3.B3": {"codigo": "AAAA55", "desde": str(DAYS[3]), "documento": "comunicado"}, "BBBB3.B3": {"codigo": "BBBB55", "desde": str(DAYS[3]), "documento": "outro"}}
     assert sc.tickers_read(frozen(), renamed) == {"AAAA3", "AAAA55"}
-    new = quotes((12.0, 13.0)).with_columns(pl.lit("AAAA55").alias("ticker"), pl.Series("date", DAYS[3:]))
-    bars, stopped = sc.later_bars(frozen(), pl.concat([quotes(), new]), DAYS[2], DAYS[4], {"AAAA3.B3": renamed["AAAA3.B3"]})
-    assert bars["date"].to_list() == DAYS[3:] and set(bars["source_ticker"]) == {"AAAA55"} and set(bars["provider_symbol"]) == {"AAAA3.B3"} and not stopped
+    new = quotes((13.0,)).with_columns(pl.lit("AAAA55").alias("ticker"), pl.Series("date", DAYS[4:]))
+    old = quotes((10.0, 11.0, 12.0, 12.5))
+    one = {"AAAA3.B3": {**renamed["AAAA3.B3"], "desde": str(DAYS[4])}}
+    bars, stopped = sc.later_bars(frozen(), pl.concat([old, new]), DAYS[2], DAYS[4], one)
+    # o pregão do código antigo entre o fim da série e a troca também entra
+    assert bars["date"].to_list() == DAYS[3:] and bars["source_ticker"].to_list() == ["AAAA3", "AAAA55"] and set(bars["provider_symbol"]) == {"AAAA3.B3"} and not stopped
+    with pytest.raises(SystemExit, match="negocia entre"):  # a série congelada devia ter esse pregão
+        sc.later_bars(frozen(), pl.concat([old, new]), DAYS[3], DAYS[4], one)
+    with pytest.raises(SystemExit, match="a partir de"):  # os dois códigos no mesmo dia
+        sc.later_bars(frozen(), pl.concat([quotes((10.0, 11.0, 12.0, 12.5, 13.0)), new]), DAYS[2], DAYS[4], one)
 
 
 def test_a_distribution_of_the_last_session_has_to_be_declared():
