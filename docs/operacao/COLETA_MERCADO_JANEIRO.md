@@ -20,8 +20,9 @@ Horários de Brasília. Uma tarefa pesada por vez, com o ambiente do `CLAUDE.md`
 | 09h20 | `python -m marketdata fontes yahoo --mais RAIZ55.SA` | `pedidos_que_falharam` e `sem_o_ultimo_pregao` vazios no manifesto; perto de 359 símbolos observados |
 | 09h40 | `python -m marketdata fontes cdi` | O fim impresso é 2027-01-04 |
 | 09h50 | `python -m marketdata fontes nefin` | Diz que nada mudou, ou grava a pasta nova |
-| 10h00 | `python -m marketdata conferir --esperar --teto 4 scripts/montar_mercado_estendido.py config/mercado/rodada6.json C:/motor_execucoes/mercado_rodada6` | O fim é 2027-01-04. Ler `fila_mercado.csv` inteira e gravar `fila_lida.csv` com a coluna `leitura` |
+| 10h00 | `python -m marketdata conferir --esperar --teto 4 scripts/montar_mercado_estendido.py config/mercado/rodada6.json C:/motor_execucoes/mercado_rodada6` | O fim é 2027-01-04. A `fila_mercado.csv` é lida depois das séries, no passo seguinte |
 | Em seguida | `python -m marketdata conferir --esperar --teto 4 scripts/montar_series_canonicas.py config/fase_f/series_canonicas_rodada6.json C:/motor_execucoes/series_b3_rodada6` | O fim é 2027-01-04. Em `quebras.csv`, ler cada `unrecorded_cash_event` depois de 25/11/2026 |
+| Depois das duas montagens | [`ler_fila.py`](../../versionado/audits/fila_mercado_20261229/LEIA_ME.md), que grava `C:/motor_execucoes/mercado_rodada6/fila_lida.csv` | Nenhuma linha em branco. O que ele não prova pela série é lido por pessoa e escrito em `lidas.csv` |
 | Depois da fila lida | `python scripts/conferir_fase_f.py --pc`, depois o `preflight` da cadeia | Nenhum item `pendente` |
 
 Em 29/12/2026, no PC, `fontes b3` levou 39 minutos (1.149 pedidos, pico de 0,8 GB de memória) e o Yahoo, 6 minutos (0,5 GB). Reserve 10 GB livres no disco C:, porque o cache do Google Drive cresce durante a cópia. Na nuvem, a montagem e as séries levaram cerca de 10 segundos cada.
@@ -37,7 +38,7 @@ Os coletores rodaram de verdade no PC, até o pregão de 28/12. Nenhum site recu
 - **O Yahoo manda a última cotação como se fosse um pregão.** Antes da abertura, 25 papéis sem negócio vieram com 28/12 duas vezes, e o coletor recusava a resposta inteira. A barra a mais tem abertura, máxima e mínima zeradas, volume zero e o carimbo da cotação; o leitor agora a descarta. Pedidos de novo às 10h20, com o pregão aberto, os 25 vieram sem ela. Data repetida com preço ou negócio continua recusada.
 - **O Yahoo apaga o histórico de quem sai da bolsa.** EMAE4 e SHOW3 já não existem lá, e a EMAE3 veio sem nenhum pregão. O passado delas está na safra de 26/11/2026.
 - **A B3 deixa de listar evento de quem saiu, e às vezes de quem ficou.** Sumiram 8 que estavam na coleta de 07/12: seis da EMAE, uma bonificação da SBSP3 e um resgate da AXIA. Todos estão na coleta de 26/11/2026, que as configurações da rodada6 leem junto com a de janeiro. **Nunca troque as coletas antigas pela nova: some.**
-- **A Raízen trocou de código em 03/11/2026:** RAIZ4 virou RAIZ55. `--mais RAIZ55.SA` guarda a série nova do Yahoo; a montagem ainda não a emenda.
+- **A Raízen trocou de código em 03/11/2026:** RAIZ4 virou RAIZ55. `--mais RAIZ55.SA` guarda a série nova do Yahoo. As séries canônicas da B3 já seguem com o código novo; o arquivo do Yahoo para em 30/10/2026.
 - **O OneDrive pode segurar a pasta no último passo.** O Yahoo terminou com "Acesso negado" ao trocar o nome da pasta `.parcial`, com tudo já gravado. O comando agora insiste por 5 minutos; se ainda falhar, rode de novo, que ele aproveita o que está salvo.
 - **Proventos de dezembro:** nenhum listado em 29/12, e 76 de novembro. Confirma que a B3 só lista depois que o mês fecha.
 
