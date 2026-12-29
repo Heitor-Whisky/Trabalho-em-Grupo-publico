@@ -79,6 +79,8 @@ REASON_CAUSE = {
     # the same guard, first quarter the next ITR contradicts (09/12/2026, card K)
     "accumulated_route_reads_row_of_first_quarter_contradicted_by_next_itr": "route_disagreement",
     "quarter_sum_reads_row_of_first_quarter_contradicted_by_next_itr": "route_disagreement",
+    # mixed basis guard (29/12/2026): the sum adds quarters of two accounting bases of the same fiscal year
+    "accepted_quarters_mix_accounting_bases_within_fiscal_year": "basis_incompatible_overlap",
     "disclosed_EBITDA_judge_unusable": "indicator_scope_unresolved", "disclosed_EBITDA_judge_ambiguous": "indicator_scope_unresolved",
     "disclosed_EBITDA_implied_DDA_outside_source_band": "indicator_scope_unresolved",
     "disclosed_EBITDA_older_than_statements_read_in_restated_view": "indicator_scope_unresolved",

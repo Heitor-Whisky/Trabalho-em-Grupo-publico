@@ -285,6 +285,7 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
     if revenue_breaks:
         receipt["quebras_receita"] = _vintage_breaks(run, inputs)
     receipt["zero_comparativo"] = _contradicted_zero(run)
+    receipt["razoes_da_linha"] = _row_ratios(run)
     receipt |= {"rotulo": label, "a_partir": after, "safra": str(folder), "corte_reapresentado": downloaded, "trava_regras_curadas": curated_rules_guard(run),
                 "codigo_vivo": _live_code(), "regras_vivas": _live_rules(run.root)}
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
@@ -471,6 +472,8 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     if disclosed_judge is not None:
         receipt["juiz_ebitda"] = _disclosed_judge(run, inputs, Path(disclosed_judge))
     receipt["zero_comparativo"] = _contradicted_zero(run)
+    if not v17_contracts:  # the replay against v17 keeps the preserved ratios
+        receipt["razoes_da_linha"] = _row_ratios(run)
     receipt["regras_de_contrato"] = ({"ligadas": registered} if revenue_breaks else
                                      {"ligadas": [], "desligadas": registered,
                                       "motivo": "contratos da v17 (--contratos-v17)" if v17_contracts else "sem --quebras-receita e sem regra de contrato registrada"})
@@ -557,6 +560,30 @@ def _contradicted_zero(run: Run) -> Optional[dict]:
     if not changed:
         raise ValueError("nenhuma configuração de estágio para a regra do zero do comparativo")
     return {"versao": rule["version"], "prefixo": rule["prefix"], "prefixos_trocados": zero_comparativo.replaced_prefixes(rule), "configuracoes": changed}
+
+
+ROW_RATIOS = Path("versionado/live/razoes_da_linha.json")
+
+
+def _row_ratios(run: Run) -> Optional[dict]:
+    """The ratios of versionado/live/razoes_da_linha.json (decision of 29/12/2026, card "Calcular sempre") leave the list of variables that the configuration of the
+    current stage preserves from an earlier stage (preserve_variables), in both views: the engine's own ratio, from the numbers of the row, stands. A vintage copies
+    the configurations of the earlier run, which may already be without them. None when the file does not exist."""
+    path = run.root / ROW_RATIOS
+    if not path.exists():
+        return None
+    rule = json.loads(path.read_text("utf8"))
+    if not rule.get("version") or not rule.get("computed"):
+        raise ValueError(f"{ROW_RATIOS}: faltam version e computed")
+    receipt = {"versao": rule["version"], "configuracoes": {}}
+    for view in VARIANTS.values():
+        target = run.configs / f"current_config_v17{view}.json"
+        config = json.loads(target.read_text("utf8"))
+        kept = [v for v in config.get("preserve_variables") or [] if v not in rule["computed"]]
+        receipt["configuracoes"][target.name] = {"preservadas": kept, "retiradas": sorted(set(config.get("preserve_variables") or []) - set(kept))}
+        config["preserve_variables"] = kept
+        target.write_text(json.dumps(config, ensure_ascii=False, indent=1), encoding="utf8")
+    return receipt
 
 
 def _restated_name(name: str) -> str:
@@ -683,8 +710,23 @@ def _dre_route_settings(root: Path) -> Optional[dict]:
     return settings
 
 
+MIXED_BASIS = Path("versionado/live/bases_misturadas.json")
+
+
+def _mixed_basis_settings(root: Path) -> Optional[dict]:
+    """The rule of the sums that add quarters of two accounting bases of one fiscal year (versionado/live/bases_misturadas.json, decision of 29/12/2026;
+    marketdata/services/mixed_basis.py), for the accepted-quarter key mixed_basis_guard of both contracts. None when the file does not exist."""
+    from marketdata.services import mixed_basis
+    path = root / MIXED_BASIS
+    if not path.exists():
+        return None
+    settings = json.loads(path.read_text("utf8"))
+    mixed_basis.validate(settings)
+    return settings
+
+
 VEHICLE = Path("versionado/live/veiculo.json")
-CONTRACT_RULES = (VEHICLE, PROFIT_IDENTITY, ROUTE_CONFLICT, DRE_ROUTE, SUPERSEDED, ACCUMULATED, NEXT_DOCUMENT)  # written to the contracts by _revenue_breaks, with the revenue breaks
+CONTRACT_RULES = (VEHICLE, PROFIT_IDENTITY, ROUTE_CONFLICT, DRE_ROUTE, SUPERSEDED, ACCUMULATED, NEXT_DOCUMENT, MIXED_BASIS)  # written to the contracts by _revenue_breaks, with the revenue breaks
 
 
 def _vehicle_settings(root: Path) -> Optional[dict]:
@@ -870,6 +912,9 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
             dre = _dre_route_settings(run.root)
             if dre is not None:
                 contract["accepted_quarters"]["dre_single_route"] = dre
+            mixed = _mixed_basis_settings(run.root)
+            if mixed is not None:
+                contract["accepted_quarters"]["mixed_basis_guard"] = mixed
             if superseded_guard is not None:
                 contract["accepted_quarters"]["superseded_version_guard"] = superseded_guard
             if accumulated_guard is not None:
@@ -882,6 +927,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                                                  "veiculo": (contract.get("vehicle_prior_year_stock") or {}).get("version"),
                                                  "identidade_lucro": (identity or {}).get("version"),
                                                  "conflito_rotas": (conflict or {}).get("version"), "rota_dre": (dre or {}).get("version"),
+                                                 "bases_misturadas": (mixed or {}).get("version"),
                                                  "versao_substituida": (superseded_guard or {}).get("version"),
                                                  "acumulado_contraditado": (accumulated_guard or {}).get("version"),
                                                  "conflito_rotas_desempate": (following or {}).get("version"), "sha256": compute_file_sha256(target)}

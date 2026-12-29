@@ -1,0 +1,7 @@
+{
+ "version": "razoes_da_linha_20261229",
+ "decisao": "Pesquisador, 29/12/2026 11:02 UTC, cartão \"Calcular sempre\": o roic_proxy é sempre nopat_proxy dividido por invested_capital_average da própria linha. Até a Base 4.0, a configuração da etapa atual o trocava pelo valor preservado de uma etapa antiga (preserve_variables), que não segue as leituras novas da dívida e do caixa e ficava vazio na maioria das linhas. O roic segue preservado.",
+ "computed": [
+  "roic_proxy"
+ ]
+}

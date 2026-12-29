@@ -1,4 +1,4 @@
-"""Cinco leituras do balanço por prova do próprio documento, cada uma por uma chave do dicionário e desligada sem ela.
+"""Seis leituras do balanço por prova do próprio documento, cada uma por uma chave do dicionário e desligada sem ela.
 
 - ``cash_from_cash_flow``: o caixa 1.01.01 passa ao saldo final da DFC (6.05.02) quando este é maior e a diferença é a linha de aplicações 1.01.02 inteira ou
   até três subcontas dela: aplicações que a companhia somou ao caixa na DFC. A troca exige ainda a nota explicativa lida, que as chama de equivalentes de caixa
@@ -9,6 +9,9 @@
 - ``debt_in_other_obligations``: ao saldo da conta-mãe da dívida somam-se as contas de "Outras obrigações" e "Outras provisões" do mesmo prazo cujo nome é de
   empréstimo, financiamento ou título de dívida (``words``, expressões regulares) e não de outra coisa (``exclude_words``: partes relacionadas, arrendamento, derivativo, tributo).
   A linha de nome errado, que o próprio documento desmente, sai por exceção: ``denied`` traz ``{company_id, start, end, code, source}``.
+- ``debt_parts_by_name``: a linha que ``debt_in_other_obligations`` somou à dívida entra também na parcela que o nome dela diz: ``debentures`` (expressões
+  regulares) nas debêntures, ``loans`` nos empréstimos e financiamentos. A linha que cita os dois não diz quanto é de cada um: as duas parcelas do prazo ficam vazias,
+  com causa (decisão do pesquisador, 29/12/2026). O que entra pela nota (``debt_by_note``) não vai para parcela nenhuma.
 - ``debt_by_note``: soma também a conta de "Outras obrigações" cujo nome não diz que é dívida, mas a nota explicativa lida diz: recebível vendido com o risco
   retido, cota de fundo que a companhia consolida, captação a juros do banco do grupo (decisões do pesquisador, 23/12/2026). Procura também nas provisões e no
   passivo ligado a ativo à venda, onde fica parte da carteira cedida. ``notes`` traz
@@ -27,6 +30,8 @@ from itertools import combinations
 
 CASH, DEBT, OTHER = "cash_from_cash_flow", "debt_from_children", "debt_in_other_obligations"
 NOTE, SUPPLIER = "debt_by_note", "supplier_finance"
+PARTS = "debt_parts_by_name"
+MIXED_NAME, OTHER_DOCUMENT = "debt_line_names_loans_and_debentures", "debt_part_from_another_document"
 TERMS = {"2.01": "short", "2.02": "long"}
 CASH_FLOW, FINAL_BALANCE, INVESTMENTS = ("DFC_MD", "DFC_MI"), "6.05.02", "1.01.02"
 MAX_LINES, MAX_SUM = 24, 3
@@ -192,6 +197,37 @@ def debt_in_other_obligations(engine, cell, code, policy):
     return _add_other_obligations(engine, cell, code, policy, OTHER, counts)
 
 
+def debt_parts_by_name(engine, before, after, parts, code, policy):
+    """``parts`` ({"loans": cell, "debentures": cell} of one term) with the lines that ``debt_in_other_obligations`` added to the debt (``before`` to ``after``), each in
+    the part its name says. A line that names both leaves both parts unavailable: the document does not say how much is of each."""
+    from marketdata.analytics.advanced_indicators import unavailable
+
+    added = after.origins - before.origins
+    if not added:
+        return parts
+    rows = [r for r in document_lines(engine, after, ("BPP",), code[:4]).values() if r["canonical_id"] in added]
+    named = {part: [r for r in rows if any(re.search(w, _plain(r["account_name"])) for w in policy[part])] for part in parts}
+    unknown = [r for r in rows if sum(r in lines for lines in named.values()) != 1]
+    if unknown:
+        return {part: unavailable(MIXED_NAME, [cell]) if cell.value is not None else cell for part, cell in parts.items()}
+    out = {}
+    for part, cell in parts.items():
+        lines = named[part]
+        if cell.value is None or not lines:
+            out[part] = cell
+        elif document_lines(engine, _joined(cell, lines), ("BPP",), code[:4]) is None:
+            out[part] = unavailable(OTHER_DOCUMENT, [cell])
+        else:
+            out[part] = _with(cell, cell.value + sum(r["analytic_value"] for r in lines), lines, PARTS, policy, lines=[f"{r['account_code']} {r['account_name']}" for r in lines])
+    return out
+
+
+def _joined(cell, rows):
+    from marketdata.analytics.knowledge_quarters import Cell
+
+    return Cell(cell.value, set(), cell.origins | {r["canonical_id"] for r in rows})
+
+
 def debt_by_note(engine, cell, code, policy):
     """The debt of one term plus the other obligations that a note read says are debt: the whole line, or the amount that the note separates in it."""
     company, term = engine.observation["company_id"], TERMS[code[:4]]
@@ -237,8 +273,13 @@ def apply(engine, dictionary, rules, cells, end):
             if name in cells:
                 cells[name] = debt_from_children(engine, cells[name], rules[name]["code"], dictionary[DEBT])
     if enabled(dictionary, OTHER):
-        for name in ("debt_short", "debt_long"):
-            cells[name] = debt_in_other_obligations(engine, cells[name], rules[name]["code"], dictionary[OTHER])
+        for term in ("short", "long"):
+            name = f"debt_{term}"
+            before, code = cells[name], rules[name]["code"]
+            cells[name] = debt_in_other_obligations(engine, before, code, dictionary[OTHER])
+            if enabled(dictionary, PARTS):
+                parts = {part: cells[f"{part}_{term}"] for part in ("loans", "debentures")}
+                cells.update({f"{part}_{term}": cell for part, cell in debt_parts_by_name(engine, before, cells[name], parts, code, dictionary[PARTS]).items()})
     if enabled(dictionary, NOTE):
         for name in ("debt_short", "debt_long"):
             cells[name] = debt_by_note(engine, cells[name], rules[name]["code"], dictionary[NOTE])

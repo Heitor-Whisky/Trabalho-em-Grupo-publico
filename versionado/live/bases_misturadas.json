@@ -1,0 +1,25 @@
+{
+ "version": "bases_misturadas_20261229",
+ "decisao": "Pesquisador, 29/12/2026 11:02 UTC, cartão \"Vazio acima de 5%, marca abaixo\": quando a companhia troca um critério no meio do ano, a soma dos quatro trimestres aceitos junta trimestres das duas bases, e o próprio ITR denuncia, porque o acumulado que ele publica difere da soma dos trimestres do exercício. A diferença se mede contra os doze meses. Acima de 5%, EBIT, lucro líquido e caixa operacional de doze meses ficam vazios, com causa, salvo a célula que o documento prova (exceptions); de 0,1% a 5%, o número fica, com aviso. A receita só leva o aviso: a regra das quebras de 29/11/2026 a decide. Mesma regra para todas as companhias (marketdata/services/mixed_basis.py; medição e leitura em versionado/audits/regras_versao_seguinte_20261229).",
+ "limit": 0.05,
+ "mark_from": 0.001,
+ "tolerance_units": 10000,
+ "variables": [
+  "revenue_ttm",
+  "ebit_ttm",
+  "net_income_total_ttm",
+  "cfo_ttm"
+ ],
+ "empty": [
+  "ebit_ttm",
+  "net_income_total_ttm",
+  "cfo_ttm"
+ ],
+ "followers": {
+  "net_income_owners_ttm": "net_income_total_ttm",
+  "round7__revenue_ttm": "revenue_ttm",
+  "round7__ebit_ttm": "ebit_ttm",
+  "round7__cfo_ttm": "cfo_ttm"
+ },
+ "exceptions": []
+}

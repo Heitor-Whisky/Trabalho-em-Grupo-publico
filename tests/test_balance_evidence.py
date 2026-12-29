@@ -317,6 +317,32 @@ def test_a_chave_das_outras_obrigacoes_sai_dos_nomes_e_das_excecoes_e_tem_a_marc
     assert {"debt_long", "gross_debt_reported", "net_debt", "invested_capital"} <= marked <= set(rule["variaveis"])
 
 
+def test_a_divida_de_outras_obrigacoes_vai_para_a_parcela_que_o_nome_diz():
+    root = Path(__file__).resolve().parents[1]
+    dictionary = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))
+    config = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))["f3_motor"]["chaves_do_dicionario_novo"]
+    key, words = dictionary["debt_parts_by_name"], dictionary["debt_in_other_obligations"]["words"]
+    assert key["enabled"] and key == config["debt_parts_by_name"] and sorted(key["loans"] + key["debentures"]) == sorted(words)  # toda linha somada tem parcela
+    rule = json.loads((root / "versionado/live/regras_release/divida_parcelas_pelo_nome_20261229.json").read_text("utf8"))
+    assert {key["version"], balance_evidence.MIXED_NAME, balance_evidence.OTHER_DOCUMENT} == set(rule["marcas"])
+    own = [line("BPP", "2.01.04", 100, "emprestimos"), line("BPP", "2.01.04.01", 60, "e"), line("BPP", "2.01.04.02", 40, "d"), line("BPP", "2.01.05.02", 90)]
+    policies = {"debt_in_other_obligations": {**OTHER, "words": words}, "debt_parts_by_name": key}
+
+    def read(*named, **kw):
+        out = stocks(own + [line("BPP", f"2.01.05.02.0{i}", v, name) for i, (name, v) in enumerate(named, 4)], **{**policies, **kw})
+        return tuple(None if out[n].value is None else int(out[n].value) for n in ("debt_short", "loans_short", "debentures_short")), out
+
+    assert read(("Empréstimos e Financiamentos - RJ", 7))[0] == (107, 67, 40)
+    assert read(("Debêntures conversíveis", 7))[0] == (107, 60, 47)
+    assert read(("Notas promissórias", 7), ("Debêntures a pagar", 5))[0] == (112, 67, 45)
+    values, out = read(("Empréstimos, financiamentos e debêntures", 7))
+    assert values == (107, None, None) and out["loans_short"].reasons == {balance_evidence.MIXED_NAME}
+    assert read(("Adiantamentos", 7))[0] == (100, 60, 40)
+    assert read(("Debêntures a pagar", 7), debt_parts_by_name={**key, "enabled": False})[0] == (107, 60, 40)
+    before, after = read(("Debêntures a pagar", 7), debt_parts_by_name={**key, "enabled": False})[1], read(("Debêntures a pagar", 7))[1]
+    assert {n for n in after if after[n].value != before[n].value} == {"debentures_short"} and key["version"] in str(after["debentures_short"].calculation)
+
+
 def test_a_chave_do_risco_sacado_tem_a_marca_da_publicacao_e_nao_muda_outra_coluna():
     root = Path(__file__).resolve().parents[1]
     folder = root / "versionado/audits/risco_sacado_20261223"

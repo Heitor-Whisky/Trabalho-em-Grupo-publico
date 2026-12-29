@@ -601,6 +601,9 @@ def validate_accepted_settings(settings):
     if settings.get('dre_single_route'):
         from marketdata.services import dre_route
         dre_route.validate(settings['dre_single_route'])
+    if settings.get('mixed_basis_guard'):
+        from marketdata.services import mixed_basis
+        mixed_basis.validate(settings['mixed_basis_guard'])
     return rules
 
 
@@ -971,4 +974,8 @@ def accept_key(company, end, group, part, settings):
         # A3 of the stress battery of 08/12/2026: the four profit TTMs on one route (marketdata/services/profit_identity.py)
         from marketdata.services import profit_identity
         changes += profit_identity.apply(company, end, group, settings['profit_identity_family'], settings['version'])
+    if settings.get('mixed_basis_guard'):
+        # researcher's decision of 29/12/2026: the sum that adds quarters of two accounting bases of the same fiscal year (marketdata/services/mixed_basis.py)
+        from marketdata.services import mixed_basis
+        changes += mixed_basis.apply(company, end, group, settings['mixed_basis_guard'], settings['version'])
     return changes
