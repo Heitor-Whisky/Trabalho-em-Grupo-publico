@@ -218,7 +218,7 @@ def test_linha_que_deixa_de_ser_completa_sem_sair_da_amostra():
     """Ensaio da base de 29/12/2026 (Sansuy): sem a dívida nova, a linha fica na principal e sai só da amostra comum; a contagem da companhia e os cenários que
     contam linhas completas mudam, e só são aceitos quando batem com a recontagem."""
     cfg = CONF | {"feature_sets": {"ampliado": ["roa_pct", "debt_assets_pct"]}, "minimum_observation_scenarios": {"thresholds": [1], "common_set": "ampliado"},
-                  "sensitivity_scenarios": [["ampliado_obrigatorio", {"features": [{"name": "roa_pct"}, {"name": "debt_assets_pct"}]}], ["outro", {"minimum_presence": 1}]]}
+                  "sensitivity_scenarios": [["ampliado_obrigatorio", {"features": [{"name": "roa_pct"}, {"name": "debt_assets_pct"}, {"name": "ln_me", "required": False}]}], ["outro", {"minimum_presence": 1}]]}
 
     def side(debt, new, full, count, required, outro=2):
         out = _side(debt, new=new, extra={"complete_ampliado": full, "company_rows_common": count})
@@ -242,3 +242,32 @@ def test_linha_que_deixa_de_ser_completa_sem_sair_da_amostra():
     # a linha deixa de ser completa com a dívida ainda admissível: sem prova, nada disso é aceito
     out = run(side([10.0, 20.0], True, [True, False], [1, 0], 1))
     assert not out["tudo_ok"] and out["completas"]["companhias"] == [] and set(out["sensibilidade"]["fora"]) == {"ampliado_obrigatorio", "minimo_1_obs_comum"}
+
+
+def test_marca_de_linha_completa_e_minimo_que_nao_acompanham():
+    """Revisão do PR 275, A2, A3 e M2: complete_<conjunto> é refeita pela regra do motor, e os mínimos valem só pela recontagem, também quando alguma linha sai com prova."""
+    cfg = CONF | {"feature_sets": {"basico": ["roa_pct"], "ampliado": ["roa_pct", "debt_assets_pct"]},
+                  "minimum_observation_scenarios": {"thresholds": [2, 1], "common_set": "ampliado"}}
+    names = ["main", "minimo_1_obs", "minimo_2_obs", "minimo_1_obs_comum", "minimo_2_obs_comum"]
+
+    def side(debt, new, full, observed, basic=(True,) * 3, included=(True,) * 3, reasons=(None,) * 3):
+        out = _side(debt, assets=(100.0,) * 3, included=included, reasons=reasons, new=new, companies=("A", "B", "C"),
+                    extra={"complete_basico": list(basic), "complete_ampliado": list(full), "company_rows_common": [int(x) for x in full], "company_rows_main": [1] * 3})
+        out["sensibilidade"] = pl.DataFrame({"scenario": names, "observations": observed})
+        return out
+
+    a = side([10.0, 20.0, 30.0], False, [True] * 3, [3, 3, 0, 3, 0])
+    run = lambda b: decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], cfg)
+    assert run(side([10.0, None, 30.0], True, [True, False, True], [3, 3, 0, 2, 0]))["tudo_ok"]
+    # o conjunto sem a dívida deixa de ser completo na linha que perdeu a dívida
+    out = run(side([10.0, None, 30.0], True, [True, False, True], [3, 3, 0, 2, 0], basic=(True, False, True)))
+    assert not out["tudo_ok"] and out["completas"]["marca_errada"] == {"basico": 1}
+    # a dívida some e a linha segue marcada como completa
+    out = run(side([10.0, None, 30.0], True, [True] * 3, [3, 3, 0, 3, 0]))
+    assert not out["tudo_ok"] and out["completas"]["marca_errada"] == {"ampliado": 1}
+    # uma linha sai com prova: os mínimos têm de acompanhar
+    leaves = dict(included=(True, True, False), reasons=(None, None, ("missing_or_invalid_feature",)))
+    assert run(side([10.0, 20.0, None], True, [True, True, False], [2, 2, 0, 2, 0], **leaves))["tudo_ok"]
+    for observed, wrong in (([2, 2, 0, 3, 0], {"minimo_1_obs_comum": [3, 3]}), ([2, 3, 0, 2, 0], {"minimo_1_obs": [3, 3]})):
+        out = run(side([10.0, 20.0, None], True, [True, True, False], observed, **leaves))
+        assert not out["tudo_ok"] and out["sensibilidade"]["fora"] == wrong

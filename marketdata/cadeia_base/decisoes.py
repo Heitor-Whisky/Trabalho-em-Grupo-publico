@@ -230,17 +230,17 @@ def is_debt(name: str) -> bool:
     return name == DEBT or name.startswith(DEBT + "_")
 
 
-def _admissible(frame: pl.DataFrame, exclude_mixed: bool) -> pl.Expr:
+def _admissible(frame: pl.DataFrame, exclude_mixed: bool, name: str = DEBT) -> pl.Expr:
     """A dívida usável na estimação (preparation/winsor.admissible): a coluna _admissible quando existe, senão finita, conhecida, consistente e, com
     exclude_mixed_scope_features, sem escopo misto."""
-    if DEBT + "_admissible" in frame.columns:
-        return pl.col(DEBT + "_admissible").fill_null(False)
-    ok = pl.col(DEBT).cast(pl.Float64).is_finite().fill_null(False)
+    if name + "_admissible" in frame.columns:
+        return pl.col(name + "_admissible").fill_null(False)
+    ok = pl.col(name).cast(pl.Float64).is_finite().fill_null(False)
     for suffix in ("_known_at_signal", "_components_consistent"):
-        if DEBT + suffix in frame.columns:
-            ok &= pl.col(DEBT + suffix).eq(True).fill_null(False)
-    if exclude_mixed and DEBT + "_mixed_scope" in frame.columns:
-        ok &= ~pl.col(DEBT + "_mixed_scope").eq(True).fill_null(False)
+        if name + suffix in frame.columns:
+            ok &= pl.col(name + suffix).eq(True).fill_null(False)
+    if exclude_mixed and name + "_mixed_scope" in frame.columns:
+        ok &= ~pl.col(name + "_mixed_scope").eq(True).fill_null(False)
     return ok
 
 
@@ -385,14 +385,24 @@ def debt_value_check(frame: pl.DataFrame, panel: pl.DataFrame = None) -> dict:
 def completed(A: dict, B: dict, turned: pl.DataFrame, cfg: dict) -> dict:
     """Por conjunto de regressoras (``feature_sets``), as linhas da amostra principal que passam a ser completas ou deixam de ser, sem entrar nem sair: a prova é a
     virada própria da dívida na mesma direção (deixou de ser admissível, ou passou a ser). ``companhias`` só tem as do conjunto comum (``minimum_observation_scenarios``)
-    com toda mudança provada: a contagem de linhas completas delas pode mudar. ``contagem_errada``: linhas de B em que a contagem gravada não é a recontada."""
+    com toda mudança provada: a contagem de linhas completas delas pode mudar. ``contagem_errada``: linhas de B em que a contagem gravada não é a recontada (as completas
+    do conjunto comum e as da principal). ``marca_errada``: linhas de B em que complete_<conjunto> não é a regra do motor."""
     a, b = _keyed(A["base_principal"]), _keyed(B["base_principal"])
     common = (cfg.get("minimum_observation_scenarios") or {}).get("common_set")
-    out = {"companhias": [], "conjuntos": {}, "contagem_errada": 0}
+    out = {"companhias": [], "conjuntos": {}, "contagem_errada": 0, "marca_errada": {}}
     for name in cfg.get("feature_sets") or {}:
         col = "complete_" + name
         if col not in a.columns or col not in b.columns:
             continue
+        # a marca de B é a regra do motor (preparation/frame.prepare_frame): toda regressora do conjunto admissível
+        names = cfg["feature_sets"][name]
+        if set(names) <= set(b.columns):
+            rule = pl.all_horizontal(*[_admissible(b, bool(cfg.get("exclude_mixed_scope_features")), n) for n in names])
+            wrong = b.filter(pl.col(col).cast(pl.Boolean).fill_null(False) != rule).height
+        else:
+            wrong = b.height
+        if wrong:
+            out["marca_errada"][name] = wrong
         flag = lambda f: f.select(*KEY, pl.col(col).cast(pl.Boolean).fill_null(False).alias("_c"))
         j = flag(a).join(flag(b), on=KEY, suffix="_b").filter(pl.col("_c") != pl.col("_c_b")).join(turned, on=KEY, how="left")
         ok = pl.col("propria") & (pl.col("adm_a") == pl.col("_c")) & (pl.col("adm_b") == pl.col("_c_b"))
@@ -401,20 +411,23 @@ def completed(A: dict, B: dict, turned: pl.DataFrame, cfg: dict) -> dict:
             out["conjuntos"][name] = {"deixam": proven.filter("_c").height, "passam": proven.filter("_c_b").height, "sem_prova": unproven.select(KEY).head(20).rows()}
         if name == common:
             out["companhias"] = sorted(set(proven["company_id"]) - set(unproven["company_id"]))
-    if common and {"complete_" + common, COMPANY_COUNTS[1]} <= set(b.columns):
-        rows = pl.col("complete_" + common).cast(pl.Boolean).fill_null(False).sum().over("company_id")
-        out["contagem_errada"] = b.filter(rows.cast(pl.Int64).ne_missing(pl.col(COMPANY_COUNTS[1]).cast(pl.Int64))).height
+    counts = {COMPANY_COUNTS[0]: pl.len()} | ({COMPANY_COUNTS[1]: pl.col("complete_" + common).cast(pl.Boolean).fill_null(False).sum()} if common and "complete_" + common in b.columns else {})
+    wrong = [rows.over("company_id").cast(pl.Int64).ne_missing(pl.col(n).cast(pl.Int64)) for n, rows in counts.items() if n in b.columns]
+    out["contagem_errada"] = b.filter(pl.any_horizontal(*wrong)).height if wrong else 0
     return out
 
 
 def recounted(A: dict, B: dict, cfg: dict, proof: dict) -> dict:
     """{cenário: [contagem de A, contagem de B]} pelas linhas completas das duas amostras principais, para os cenários que as contam sem que a linha saia da principal:
-    ``minimo_k_obs_comum`` e o que exige um conjunto de regressoras inteiro (``features`` do remendo iguais a um dos ``feature_sets``; nele vale a diferença, porque
+    ``minimo_k_obs``, ``minimo_k_obs_comum`` e o que exige um conjunto de regressoras inteiro (as ``features`` obrigatórias do remendo iguais a um dos ``feature_sets``; nele vale a diferença, porque
     a chamada do cenário pode ter outras exclusões). Conjunto com linha sem prova não entra."""
     a, b = A["base_principal"], B["base_principal"]
     minimum, out = cfg.get("minimum_observation_scenarios") or {}, {}
     sound = lambda name: "complete_" + name in a.columns and "complete_" + name in b.columns and not (proof["conjuntos"].get(name) or {}).get("sem_prova")
     full = lambda f, name: pl.col("complete_" + name).cast(pl.Boolean).fill_null(False)
+    if all(COMPANY_COUNTS[0] in f.columns for f in (a, b)) and not proof["contagem_errada"]:
+        for k in minimum.get("thresholds") or []:
+            out[f"minimo_{k}_obs"] = [f.filter(pl.col(COMPANY_COUNTS[0]) >= k).height for f in (a, b)]
     common = minimum.get("common_set")
     if common and sound(common) and all(COMPANY_COUNTS[1] in f.columns for f in (a, b)) and not proof["contagem_errada"]:
         for k in minimum.get("thresholds") or []:
@@ -422,7 +435,7 @@ def recounted(A: dict, B: dict, cfg: dict, proof: dict) -> dict:
     for label, patch in cfg.get("sensitivity_scenarios") or []:
         if set(patch) != {"features"}:
             continue
-        names = {f["name"] for f in patch["features"]}
+        names = {f["name"] for f in patch["features"] if f.get("required", True)}  # o preparo só exige essas (preparation/frame.py)
         for name, wanted in (cfg.get("feature_sets") or {}).items():
             if set(wanted) == names and sound(name):
                 out[label] = [f.filter(full(f, name)).height for f in (a, b)]
@@ -506,7 +519,7 @@ def compare(sides: dict, decisions: list, cfg: dict, panel: pl.DataFrame = None,
     out["gretl"] = gretl_check(A, B, out["tabelas"]["base_principal"], cfg)
     out["sensibilidade"] = scenarios_check(A, B, out["tabelas"]["base_principal"], recounted(A, B, cfg, full))
     out["manifest"] = manifest_check(A, B, lineage)
-    out["tudo_ok"] = (all(t["tudo_ok"] for t in out["tabelas"].values()) and not out["elegibilidade"]["sem_prova"] and not full["contagem_errada"]
+    out["tudo_ok"] = (all(t["tudo_ok"] for t in out["tabelas"].values()) and not out["elegibilidade"]["sem_prova"] and not full["contagem_errada"] and not full["marca_errada"]
                       and not out["winsorizacao"]["fora_dos_limites"] and not out["winsorizacao"]["limites_mudados_sem_populacao"]
                       and out["divida"]["ok"] and out["gretl"]["ok"] and out["sensibilidade"]["ok"] and out["manifest"]["ok"])
     return out
@@ -578,7 +591,8 @@ def scenarios_check(A: dict, B: dict, main: dict, recount: dict = None) -> dict:
     if "sensibilidade" in A and "sensibilidade" in B:
         sa, sb = (dict(zip(t["scenario"].cast(pl.String).to_list(), t["observations"].cast(pl.Int64).to_list())) for t in (A["sensibilidade"], B["sensibilidade"]))
         moved = main["linhas"]["sairam"] + main["linhas"]["entraram"]
-        over = {k: [sa.get(k), sb.get(k)] for k in set(sa) | set(sb) if sa.get(k) is None or sb.get(k) is None or abs(sa[k] - sb[k]) > moved}
+        over = {k: [sa.get(k), sb.get(k)] for k in set(sa) | set(sb) if sa.get(k) is None or sb.get(k) is None or abs(sa[k] - sb[k]) > moved
+                or (k.startswith("minimo_") and k in (recount or {}) and [sa[k], sb[k]] != recount[k])}
         # o mínimo se reconta inteiro; no conjunto exigido vale a diferença
         exact = lambda k: k in (recount or {}) and None not in over[k] and (
             over[k] == recount[k] if k.startswith("minimo_") else over[k][1] - over[k][0] == recount[k][1] - recount[k][0])
