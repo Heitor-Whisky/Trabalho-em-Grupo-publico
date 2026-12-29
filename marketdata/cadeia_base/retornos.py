@@ -46,7 +46,7 @@ import polars as pl
 
 from marketdata.cadeia_base import capitalizacao, mercado
 from marketdata.cadeia_base.comum import (CARRIED_MARKS, FORMATION_FILES, KEY, LAYER_OUTPUTS, PANEL_TABLE, absolute, approved, assert_writable, exact_differs, guard_published,
-                                          identity, key, lookup, modules, read_json, rel, sha, write_json)
+                                          identity, key, lookup, modules, read_json, real, rel, sha, write_json)
 
 IDENTITY = ("comum", "config", "capitalizacao", "mercado", "retornos")
 BASE_IDENTITY = (*IDENTITY, "decisoes", "mapa_colunas")
@@ -432,7 +432,7 @@ def configurar(c) -> dict:
             raise SystemExit(f"a formação {run} não lê correções de retorno, ou elas não são mais as que ela leu: {old}")
         if run == "B" and lookup(c, base_inputs, result / PANEL_TABLE) != sha(result / PANEL_TABLE):
             raise SystemExit("a formação B não é a que a base aprovada leu")
-        tables[run] = build(pl.read_parquet(result / FORMATION_FILES["returns"]), load_return_corrections(old), registry, bars, partial=run == "A", rights=rights)
+        tables[run] = build(pl.read_parquet(result / FORMATION_FILES["returns"]), load_return_corrections(real(old)), registry, bars, partial=run == "A", rights=rights)
         new = json.loads(json.dumps(cfg))
         new["inputs"]["return_corrections"] = absolute(c, out / "formacao" / run / CORRECTIONS_FILE)
         new["output"] = absolute(c, out / "formacao" / run / "resultado")
@@ -613,7 +613,7 @@ def _compare_run(c, run: str) -> tuple:
            "arquivos_diferentes": sorted(n for n in names[0] & names[1] if n not in DERIVED_FILES and sha(old / n) != sha(new / n))}
     delta = pl.read_parquet(target / "correcoes_novas.parquet")
     path = before["inputs"].get("liquidity_successions")
-    links = linked_companies(before, pl.read_csv(path, infer_schema_length=0) if path else None)
+    links = linked_companies(before, pl.read_csv(real(path), infer_schema_length=0) if path else None)
     panel = pl.read_parquet(new / PANEL_TABLE)
     signals = before.get("market_signals") or {}
     out["painel"], cells = compare_formation(pl.read_parquet(old / PANEL_TABLE), panel, delta, links, int(signals.get("beta_max_months", 60)),
@@ -675,7 +675,7 @@ def conferir_formacao(c) -> dict:
     cfg = read_json(source["base"] / "base.json")
     labels, relabeled, counts = {}, None, {}
     if "window_alerts" in cfg["inputs"]:
-        path = Path(cfg["inputs"]["window_alerts"])
+        path = real(cfg["inputs"]["window_alerts"])
         returns = pl.read_parquet(formation / "resultado" / FORMATION_FILES["returns"])
         table, added, redone_cells = complete_alerts(pl.read_csv(path) if path.suffix.lower() == ".csv" else pl.read_parquet(path), returns,
                                                      pl.read_parquet(formation / CORRECTIONS_FILE), ligada(c)["series_b3"])
@@ -688,7 +688,7 @@ def conferir_formacao(c) -> dict:
                   "marcas_refeitas": dict(sorted(redone_cells.group_by("coluna").len().iter_rows()))}
         labels["window_alerts"] = (out / "alertas/alertas_janela.parquet", table)
         if "v9_window_alerts" in cfg["inputs"]:
-            labels["v9_window_alerts"] = (out / "alertas/janelas_testadas_provento_alertas.parquet", untested(pl.read_parquet(cfg["inputs"]["v9_window_alerts"]), relabeled))
+            labels["v9_window_alerts"] = (out / "alertas/janelas_testadas_provento_alertas.parquet", untested(pl.read_parquet(real(cfg["inputs"]["v9_window_alerts"])), relabeled))
     if relabeled is not None:
         relabeled.sort(KEY).write_csv(c.O / "retornos/rotulos_novos.csv")
     changed = [runs["B"][1], remarked.with_columns(pl.lit(MARK).alias("coluna"))]

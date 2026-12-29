@@ -45,6 +45,16 @@ def test_versioned_configuration_covers_the_registry():
     assert all((root / cfg[k]).exists() for k in ("parcelas", "documentados"))
 
 
+def test_the_two_versioned_configurations_differ_only_in_the_market_they_read():
+    """A Brisanet Participações (026085) negociou como BRIT3 e só aparece na linhagem da sucessora; a formação a lê pelo símbolo próprio."""
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    old, new = (sc.validate(json.loads((root / f"config/fase_f/{n}.json").read_text("utf8"))) for n in ("series_canonicas", "series_canonicas_rodada6"))
+    assert {k for k in old if old[k] != new[k]} == {"cotahist", "eventos"} and new["eventos"][:-1] == old["eventos"]
+    assert new["acrescentados"]["BRIT3.B3"] == {"tipo": "ON", "company_id": "BR_CVM_026085", "bdi": ["02"], "desde": "2021-07-29", "ate": "2024-12-04"}
+
+
 def test_a_frozen_bar_that_the_quotes_do_not_repeat_stops():
     assert sc.rebuilt_bars(frozen(), quotes(), "s").height == 3
     for other in (quotes((10.0, 11.0, 12.5)), quotes((10.0, 11.0))):

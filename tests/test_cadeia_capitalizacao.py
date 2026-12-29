@@ -147,7 +147,7 @@ def test_o_valor_lido_tem_de_ser_o_da_tabela_em_toda_linha(world):
     paths = [f / "B/resultado/painel_formacao.parquet" for f in (world.FORMATION, capitalizacao.folder(world) / "formacao")]
     old, new = (pl.read_parquet(p) for p in paths)
     values = ["market_value", "market_value_date"]
-    tables = [capitalizacao.monthly(f"data/research/{n}/capitalizacao_documental.parquet", values) for n in ("cap_antiga", "cap_nova")]
+    tables = [capitalizacao.monthly(world.ROOT / f"data/research/{n}/capitalizacao_documental.parquet", values) for n in ("cap_antiga", "cap_nova")]
     out, changed = capitalizacao.compare_values(old, new, *tables)
     assert out["ok"] and changed.height == 4
     wrong = new.with_columns(pl.when((pl.col("company_id") == A) & pl.col("market_value").is_not_null()).then(pl.col("market_value") * 2).otherwise(pl.col("market_value"))
