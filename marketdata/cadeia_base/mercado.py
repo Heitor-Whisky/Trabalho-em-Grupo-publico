@@ -38,7 +38,7 @@ import polars as pl
 
 from marketdata.cadeia_base import capitalizacao
 from marketdata.cadeia_base.comum import (FORMATION_FILES, KEY, LAYER_OUTPUTS, PANEL_TABLE, absolute, approved, assert_writable, guard_published, identity, key,
-                                          lookup, modules, read_json, rel, sha, write_json)
+                                          lookup, modules, read_json, real, rel, sha, write_json)
 
 IDENTITY = ("comum", "config", "capitalizacao", "mercado", "retornos")
 BASE_IDENTITY = (*IDENTITY, "decisoes", "mapa_colunas")
@@ -136,7 +136,7 @@ def _read(path: Path) -> pl.DataFrame:
 
 def begins_with(new: Path, old: Path) -> bool:
     """O arquivo novo começa pelo antigo inteiro, sem uma célula mudada."""
-    a, b = _read(Path(old)), _read(Path(new))
+    a, b = _read(real(old)), _read(real(new))
     return a.columns == b.columns and b.height >= a.height and b.head(a.height).equals(a)
 
 
@@ -262,9 +262,9 @@ def bars_of(cfg: dict, calendar: pl.DataFrame) -> pl.DataFrame:
     from marketdata.services.formation_panel import SUPPLEMENTARY
 
     columns = ["provider_symbol", "date", "adjusted_close"]
-    frames = [pl.read_parquet(cfg["inputs"]["prices"], columns=columns)]
+    frames = [pl.read_parquet(real(cfg["inputs"]["prices"]), columns=columns)]
     if "supplementary_prices" in cfg["inputs"]:
-        frames.append(fill_calendar(pl.read_parquet(cfg["inputs"]["supplementary_prices"], columns=SUPPLEMENTARY), calendar, outside="drop").select(columns))
+        frames.append(fill_calendar(pl.read_parquet(real(cfg["inputs"]["supplementary_prices"]), columns=SUPPLEMENTARY), calendar, outside="drop").select(columns))
     return pl.concat(frames, how="vertical_relaxed").with_columns(pl.col("date").cast(pl.String).str.slice(0, 10))
 
 
