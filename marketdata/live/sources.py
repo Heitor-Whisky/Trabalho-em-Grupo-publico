@@ -4,8 +4,8 @@
     python -m marketdata fontes cdi
     python -m marketdata fontes cvm
     python -m marketdata fontes cotahist --zips <folder>   (marketdata/live/market_sources.py)
-    python -m marketdata fontes b3 --licenca <document>
-    python -m marketdata fontes yahoo --licenca <document>
+    python -m marketdata fontes b3
+    python -m marketdata fontes yahoo
 
 The CDI of a day comes out after it: while the last rate is older than the last session of the newest COTAHIST vintage, the collection stays in
 <name>.parcial and stops, and the next run asks only for the open year again.
@@ -93,8 +93,6 @@ def renew_cdi(root: Optional[Path] = None, today: Optional[date] = None, start_y
 
 
 YEARS_BACK = 6
-LICENCE = ("a B3 e o Yahoo proíbem a coleta automatizada sem permissão (lido em 24/12/2026: página de cotações históricas da B3 e seção 2(d) dos termos do Yahoo). "
-           "Com a licença, diga qual é em --licenca <documento>. O COTAHIST baixado no navegador entra por: fontes cotahist --zips <pasta>")
 
 
 def cvm_years(today: date) -> list:
@@ -122,11 +120,7 @@ def run(args) -> None:
     if args.fonte in ("b3", "yahoo"):
         from marketdata.live import market_sources
 
-        if not (args.licenca or "").strip():
-            raise SystemExit(LICENCE)
-        out = market_sources.renew_b3() if args.fonte == "b3" else market_sources.renew_yahoo(end=args.fim, accept_missing=args.aceitar_faltas)
-        folder = Path((out["eventos"] if args.fonte == "b3" else out)["safra"])
-        (folder / "licenca.json").write_text(json.dumps({"fonte": args.fonte, "licenca": args.licenca.strip()}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+        out = market_sources.renew_b3() if args.fonte == "b3" else market_sources.renew_yahoo(end=args.fim, accept_missing=args.aceitar_faltas, more=args.mais or ())
         print(json.dumps(out, ensure_ascii=False, indent=1, default=str))
         return
     print(json.dumps(renew_nefin() if args.fonte == "nefin" else renew_cdi(), ensure_ascii=False, indent=1))

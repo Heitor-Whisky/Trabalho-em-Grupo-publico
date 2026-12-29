@@ -3,9 +3,11 @@
 A formação e a base da rodada anterior gravaram caminhos absolutos em data/research/... e data/audits/...; desde a C2 o rastreado está em
 versionado/ e, desde a C1, o lido de pasta datada em versionado/insumos/. A prova do C1 no PC parou na etapa configurar-formacao porque a
 existência e o sha256 eram conferidos no caminho gravado, sem localizar."""
-import json
+import re
+from datetime import date
 from pathlib import Path
 
+import polars as pl
 import pytest
 
 from marketdata.cadeia_base import comum
@@ -51,3 +53,59 @@ def test_motores_resolvem_o_insumo_por_localizar():
 
     assert "localizar((config_path.parent / p).resolve())" in inspect.getsource(formation_panel)
     assert "localizar((config_path.parent/p).resolve())" in inspect.getsource(estimation_preparation.execute)
+
+
+def _mudou_de_pasta(raiz, nome, tabela):
+    """Grava a tabela em versionado/ e devolve o caminho em data/ que a configuração anterior a 13/12/2026 cita, que não existe mais."""
+    onde = raiz / "versionado/research/antiga" / nome
+    onde.parent.mkdir(parents=True, exist_ok=True)
+    tabela.write_csv(onde) if onde.suffix == ".csv" else tabela.write_parquet(onde)
+    citado = raiz / "data/research/antiga" / nome
+    assert not citado.exists()
+    return citado.as_posix()
+
+
+def test_capitalizacao_le_a_tabela_gravada_onde_ela_esta(raiz):
+    """O quarto ensaio da base 4.0 (29/12/2026) parou em conferir-formacao-capitalizacao, que abria o caminho gravado sem localizar."""
+    from marketdata.cadeia_base import capitalizacao
+
+    tabela = pl.DataFrame({"company_id": ["1", "1"], "ano_mes": ["2020-01", "2020-01"], "finalidade": ["mensal", "outra"], "me_documental": [10.0, 20.0]})
+    citado = _mudou_de_pasta(raiz, "cap.parquet", tabela)
+    assert capitalizacao.monthly(citado, ["market_value"]).rows() == [("1", "2020-01", 10.0)]
+
+
+@pytest.mark.parametrize("nome", ["precos.parquet", "fatores.csv"])
+def test_mercado_compara_com_o_arquivo_gravado_onde_ele_esta(raiz, nome):
+    from marketdata.cadeia_base import mercado
+
+    antes = pl.DataFrame({"date": ["2026-01-02"], "v": ["1"]})
+    depois = raiz / f"data/research/nova/{nome}"
+    depois.parent.mkdir(parents=True)
+    novo = pl.concat([antes, pl.DataFrame({"date": ["2026-01-05"], "v": ["2"]})])
+    novo.write_csv(depois) if depois.suffix == ".csv" else novo.write_parquet(depois)
+    citado = _mudou_de_pasta(raiz, nome, antes)
+    assert mercado.begins_with(depois, citado)
+    assert not mercado.begins_with(citado, depois)
+
+
+def test_mercado_le_os_precos_gravados_onde_eles_estao(raiz):
+    from marketdata.cadeia_base import mercado
+
+    dia = date(2026, 1, 2)
+    precos = pl.DataFrame({"provider_symbol": ["AAA3.SA"], "date": [dia], "adjusted_close": [1.0]})
+    series = pl.DataFrame({"provider_symbol": ["BBB3.B3"], "date": [dia], "close": [2.0], "adjusted_close": [2.0], "volume": [1.0], "price_source": ["b3"],
+                           "adjustment_segment": ["1"]})
+    cfg = {"inputs": {"prices": _mudou_de_pasta(raiz, "precos.parquet", precos), "supplementary_prices": _mudou_de_pasta(raiz, "series.parquet", series)}}
+    assert mercado.bars_of(cfg, pl.DataFrame({"date": [dia]})).sort("provider_symbol").rows() == [("AAA3.SA", "2026-01-02", 1.0), ("BBB3.B3", "2026-01-02", 2.0)]
+
+
+@pytest.mark.parametrize("modulo", ["capitalizacao", "mercado", "retornos", "sinais", "decisoes"])
+def test_nenhuma_etapa_abre_insumo_gravado_sem_localizar(modulo):
+    """Quem abre um insumo que a configuração anterior cita passa por real() ou c.path(): os rótulos de alerta, as sucessões e as correções de retorno
+    entram pelo meio das etapas, sem função própria."""
+    import importlib
+    import inspect
+
+    fonte = inspect.getsource(importlib.import_module(f"marketdata.cadeia_base.{modulo}"))
+    assert re.findall(r"""(?:read_(?:csv|parquet)|load_return_corrections|Path)\((?:cfg|before|after)\["inputs"\]""", fonte) == []
+    assert "load_return_corrections(old)" not in fonte and "pl.read_csv(path, infer_schema_length=0) if path" not in fonte

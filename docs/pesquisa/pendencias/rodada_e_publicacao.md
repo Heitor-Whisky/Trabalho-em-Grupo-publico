@@ -44,6 +44,8 @@ a v17 acrescenta marca e cenário e corrige a documentação.
 - **Procedência da saída no Yahoo depois da extensão (revisão do PR 156, B3).** O passo `mercado_estendido` não troca o insumo `sources`. Na janela que fechou, `exit_snapshot` e `exit_chart_sha256` dos símbolos do Yahoo apontam a captura anterior, que não contém o pregão da saída: valem só até o corte. A captura certa está em `fontes_extensao.csv`, na pasta da montagem. Levá-la às colunas de saída pede mudança no motor da formação.
 - **Feito em 23/12/2026: a versão da base olha os passos próprios.** `versao.base_method` soma o método de `capitalizacao_nova`, `mercado_estendido`, `retornos_novos` e, desde 24/12/2026, `sinais_b3`, que a cópia grava em `partida.json`; o passo que a cadeia não liga herda o da anterior. O código é o que o manifest da tabela, o da montagem e o `codigo_da_rodada.json` da FF3 gravaram quando cada um foi feito; sem ele, o método é desconhecido e o X sobe. Rótulos, pastas da trava e as datas até onde o mercado vai não contam. Tabela, safra, registro e prova de linha são dado e ficam fora.
 - **Feito em 23/12/2026: a partida da base 4.1 tem teste** (`tests/test_cadeia_duas_bases.py`). Ele achou paradas que também atingiriam a rodada6_base: o recibo da trava da rodada5_base tem outro nome (`trava_anterior`), e a procedência das 116 janelas já corrigidas pela B3 é o próprio arquivo de correções, que muda a cada base.
+- **A linhagem da base 4.1 (29/12/2026).** `configurar-decisoes` grava a camada da linhagem da 4.0 com a dívida sem arrendamento (`base_decisoes/metadados.parquet`), que a cópia leva para a base. A cadeia da 4.1 compara as camadas dela, que já leem essa dívida e deixam de ler a dívida identificada, com as da cadeia da 4.0 no staging (`base_sinais/camadas`, sem a variável nova). A etapa `camadas` vai acusar essas linhas como novas ou retiradas sem causa. Antes da 4.1, ela tem de comparar com a linhagem que a base publicada levou.
+- **O Gretl na conferência das decisões (revisão do PR 275, M1).** A coluna que a decisão pode mudar é aceita na exportação com qualquer valor. Falta comparar a exportação com a própria base principal, coluna por coluna.
 
 ## Depois que a Base 4.0 fechar: a publicação chama as conferências do pacote (25/12/2026)
 
@@ -54,3 +56,9 @@ a v17 acrescenta marca e cenário e corrige a documentação.
 3. Release só de painel tem de estar em `releases_sem_base` da configuração. Hoje a publicação aceita qualquer um e não diz que os múltiplos ficaram sem conferir.
 4. `conferencias_instrumento` sai de `config/insumos.json`. Os scripts de 31/10 ficam, como registro da v17.
 5. Antes da troca, rodar no PC os dois caminhos sobre a v17 e a `rodada6_base` e comparar os relatórios: só `sem_conferencia` pode diferir. O código do fecho muda, e a versão seguinte sobe o X.
+
+## Código novo depois do corte, com outro nome que o símbolo (29/12/2026)
+
+A Raízen passou de RAIZ4 a RAIZ55 em 03/11/2026 (PN que virou PNA, cotada por lote de 100). As séries canônicas seguem o código novo por `codigos_novos`. A montagem do mercado (`mercado_estendido`) não: preço do Yahoo e volume da RAIZ4 param em 30/10, e ela sai na fila como `sem_barra_nova`. Para a Base 4.0 basta, porque a última formação é a de 30/09/2026. Antes da formação de 31/12/2026, levar o código novo também ao volume, ou a companhia perde a liquidez. O dia ex dos direitos, 09/11/2026, também: a B3 não pôs a letra, a série não quebra nele, e os sinais leriam a queda do dia como retorno.
+
+Outro ponto da revisão do PR 277: papel do Yahoo sem retorno e sem direito fica vazio mesmo com a série da B3 completa, e não aparece em lista nenhuma. Na v17 não há caso. Listar no recibo da etapa dos retornos.

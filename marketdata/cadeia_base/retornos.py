@@ -46,7 +46,7 @@ import polars as pl
 
 from marketdata.cadeia_base import capitalizacao, mercado
 from marketdata.cadeia_base.comum import (CARRIED_MARKS, FORMATION_FILES, KEY, LAYER_OUTPUTS, PANEL_TABLE, absolute, approved, assert_writable, exact_differs, guard_published,
-                                          identity, key, lookup, modules, read_json, rel, sha, write_json)
+                                          identity, key, lookup, modules, read_json, real, rel, sha, write_json)
 
 IDENTITY = ("comum", "config", "capitalizacao", "mercado", "retornos")
 BASE_IDENTITY = (*IDENTITY, "decisoes", "mapa_colunas")
@@ -133,7 +133,7 @@ def load_bars(paths, installments: pl.DataFrame) -> pl.DataFrame:
         missing = sorted(set(need) - set(pl.read_parquet_schema(path)))
         if missing:
             raise SystemExit(f"série da B3 sem {missing}: {path}")
-        extra = [n for n in ("source_ticker",) if n in pl.read_parquet_schema(path)]
+        extra = [n for n in ("source_ticker", "distribution_changed") if n in pl.read_parquet_schema(path)]
         f = pl.read_parquet(path, columns=need + extra)
         if f.select(pl.struct("provider_symbol", "date").is_duplicated().any()).item():
             raise SystemExit(f"série da B3 com pregão repetido: {path}")
@@ -202,6 +202,7 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
           rights: pl.DataFrame = None) -> dict:
     """{"tabela": as correções novas inteiras, "delta": as acrescentadas ou trocadas, "yahoo": as que ficam no Yahoo sem série da B3, "sem_janela": as do
     registro sem janela (só com ``partial``), "sem_papel": as do registro cuja janela existe mas não tem papel escolhido na formação (não há retorno a corrigir),
+    "abertas": as do registro e dos direitos cuja janela ainda não fechou no último pregão,
     "substituidas": as suspensões que o registro troca, com o motivo antigo, "refeitas": as que já
     estavam na B3 e passam à fórmula decidida do dia-ex, "sem_comparacao" e "formula_antiga": as janelas que as regras não alcançam}. ``rights``: a tabela dos direitos de subscrição, ou None. ``windows``: retornos_formacao da formação de que o passo parte."""
     from marketdata.services.return_rules import KEPT_COLUMNS, b3_window_corrections, b3_window_states, delisting_corrections, rights_corrections
@@ -209,6 +210,11 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
     w = windows.filter(pl.col("horizon_months") == 3) if "horizon_months" in windows.columns else windows
     day = lambda f: f.with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10).str.to_date())
     w, previous, registry = day(w), day(previous), day(registry)
+    # a janela ainda aberta no último pregão não tem retorno a corrigir: a linha espera a extensão do mercado que a fecha
+    pending = w.filter(pl.col("entry").is_not_null() & pl.col("exit").is_null()).select(KEY).unique()
+    waiting = pl.concat([t.with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10).str.to_date()).join(pending, on=KEY, how="semi").select(KEY)
+                         for t in (registry, rights) if t is not None]).sort(KEY)
+    registry = registry.join(waiting, on=KEY, how="anti")
     lost = registry.join(w.filter(pl.col("entry").is_not_null()).select(KEY), on=KEY, how="anti")
     if lost.height and not partial:
         raise SystemExit(f"saída do registro sem janela na formação: {lost.select(KEY).head(5).rows()}")
@@ -231,13 +237,19 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
     both = rights.join(registry.select(KEY), on=KEY, how="semi")
     if both.height:
         raise SystemExit(f"a mesma janela no registro da saída da bolsa e na tabela dos direitos de subscrição: {both.select(KEY).rows()}")
+    rights = rights.join(waiting, on=KEY, how="anti")
     away = rights.join(w.filter(pl.col("entry").is_not_null()).select(KEY), on=KEY, how="anti")
     if away.height and not partial:
         raise SystemExit(f"direito de subscrição sem janela na formação: {away.select(KEY).head(5).rows()}")
     rights = rights.join(away.select(KEY), on=KEY, how="anti")
     if rights.height:
         # a janela já corrigida mostra o retorno da correção, e a regra se mede contra o do provedor
-        provider = w.with_columns(pl.coalesce("return_original", "return_yahoo_adj").alias("return_yahoo_adj")) if "return_original" in w.columns else w
+        # (sem original, a janela já corrigida é a que o provedor não tinha)
+        provider = w
+        if "return_original" in w.columns:
+            corrected = w.join(previous.select(KEY).unique().with_columns(pl.lit(True).alias("_c")), on=KEY, how="left")
+            provider = corrected.with_columns(pl.when(pl.col("_c").fill_null(False)).then(pl.col("return_original")).otherwise(
+                pl.coalesce("return_original", "return_yahoo_adj")).alias("return_yahoo_adj")).drop("_c")
         righted = rights_corrections(rights, provider, bars)
         righted = righted.join(applied(righted, previous), on=KEY, how="anti")
         if (clash := previous.join(righted.select(KEY), on=KEY, how="semi")).height:
@@ -263,7 +275,7 @@ def build(windows: pl.DataFrame, previous: pl.DataFrame, registry: pl.DataFrame,
         raise SystemExit("as correções de retorno anteriores não têm provider_symbol")
     delta = pl.concat([exits, moved, again], how="diagonal_relaxed").sort(KEY)
     stays = previous.join(delta.select(KEY), on=KEY, how="anti")
-    return {"tabela": pl.concat([stays, delta], how="diagonal_relaxed").sort(KEY), "delta": delta, "yahoo": kept, "sem_janela": lost, "sem_papel": idle, "substituidas": replaced,
+    return {"tabela": pl.concat([stays, delta], how="diagonal_relaxed").sort(KEY), "delta": delta, "yahoo": kept, "sem_janela": lost, "sem_papel": idle, "abertas": waiting, "substituidas": replaced,
             "refeitas": again, "sem_comparacao": unmatched.select(*listed, "causa").sort(KEY), "formula_antiga": old_formula.select(*listed, "grupo", "causa").sort(KEY)}
 
 
@@ -432,7 +444,7 @@ def configurar(c) -> dict:
             raise SystemExit(f"a formação {run} não lê correções de retorno, ou elas não são mais as que ela leu: {old}")
         if run == "B" and lookup(c, base_inputs, result / PANEL_TABLE) != sha(result / PANEL_TABLE):
             raise SystemExit("a formação B não é a que a base aprovada leu")
-        tables[run] = build(pl.read_parquet(result / FORMATION_FILES["returns"]), load_return_corrections(old), registry, bars, partial=run == "A", rights=rights)
+        tables[run] = build(pl.read_parquet(result / FORMATION_FILES["returns"]), load_return_corrections(real(old)), registry, bars, partial=run == "A", rights=rights)
         new = json.loads(json.dumps(cfg))
         new["inputs"]["return_corrections"] = absolute(c, out / "formacao" / run / CORRECTIONS_FILE)
         new["output"] = absolute(c, out / "formacao" / run / "resultado")
@@ -441,7 +453,8 @@ def configurar(c) -> dict:
         summary[run] = {"origem": rel(c, path), "origem_sha256": sha(path), "painel_sha256": sha(result / PANEL_TABLE), "correcoes_antes": rel(c, old),
                         "correcoes_antes_sha256": sha(old), "novas_por_tipo": kinds(tables[run]["delta"], "correction_type"),
                         "ficam_no_yahoo": kinds(tables[run]["yahoo"], "situacao_b3"), "registro_sem_janela": [list(map(str, r)) for r in tables[run]["sem_janela"].select(KEY).rows()],
-                        "registro_sem_papel": [list(map(str, r)) for r in tables[run]["sem_papel"].select(KEY).rows()]}
+                        "registro_sem_papel": [list(map(str, r)) for r in tables[run]["sem_papel"].select(KEY).rows()],
+                        "janelas_abertas": [list(map(str, r)) for r in tables[run]["abertas"].select(KEY).rows()]}
         for name in DECLARED_FIELDS:
             path = c.O / f"retornos/janelas_{name}_{run}.csv"
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -464,7 +477,7 @@ def configurar(c) -> dict:
     result = {"tudo_ok": True, **summary, "retornos": digests, "base_de_origem_sha256": sha(source["base"] / "resultado/base_principal.parquet"),
               "identidade": identity(c, *modules(*IDENTITY))}
     write_json(c.O / "retornos/configuracao.json", result)
-    print(json.dumps({r: {k: summary[r][k] for k in ("novas_por_tipo", "ficam_no_yahoo", "refeitas_na_formula_decidida", "registro_sem_janela", "registro_sem_papel", *DECLARED_FIELDS)} for r in configs}, ensure_ascii=False))
+    print(json.dumps({r: {k: summary[r][k] for k in ("novas_por_tipo", "ficam_no_yahoo", "refeitas_na_formula_decidida", "registro_sem_janela", "registro_sem_papel", "janelas_abertas", *DECLARED_FIELDS)} for r in configs}, ensure_ascii=False))
     return result
 
 
@@ -613,7 +626,7 @@ def _compare_run(c, run: str) -> tuple:
            "arquivos_diferentes": sorted(n for n in names[0] & names[1] if n not in DERIVED_FILES and sha(old / n) != sha(new / n))}
     delta = pl.read_parquet(target / "correcoes_novas.parquet")
     path = before["inputs"].get("liquidity_successions")
-    links = linked_companies(before, pl.read_csv(path, infer_schema_length=0) if path else None)
+    links = linked_companies(before, pl.read_csv(real(path), infer_schema_length=0) if path else None)
     panel = pl.read_parquet(new / PANEL_TABLE)
     signals = before.get("market_signals") or {}
     out["painel"], cells = compare_formation(pl.read_parquet(old / PANEL_TABLE), panel, delta, links, int(signals.get("beta_max_months", 60)),
@@ -675,7 +688,7 @@ def conferir_formacao(c) -> dict:
     cfg = read_json(source["base"] / "base.json")
     labels, relabeled, counts = {}, None, {}
     if "window_alerts" in cfg["inputs"]:
-        path = Path(cfg["inputs"]["window_alerts"])
+        path = real(cfg["inputs"]["window_alerts"])
         returns = pl.read_parquet(formation / "resultado" / FORMATION_FILES["returns"])
         table, added, redone_cells = complete_alerts(pl.read_csv(path) if path.suffix.lower() == ".csv" else pl.read_parquet(path), returns,
                                                      pl.read_parquet(formation / CORRECTIONS_FILE), ligada(c)["series_b3"])
@@ -688,7 +701,7 @@ def conferir_formacao(c) -> dict:
                   "marcas_refeitas": dict(sorted(redone_cells.group_by("coluna").len().iter_rows()))}
         labels["window_alerts"] = (out / "alertas/alertas_janela.parquet", table)
         if "v9_window_alerts" in cfg["inputs"]:
-            labels["v9_window_alerts"] = (out / "alertas/janelas_testadas_provento_alertas.parquet", untested(pl.read_parquet(cfg["inputs"]["v9_window_alerts"]), relabeled))
+            labels["v9_window_alerts"] = (out / "alertas/janelas_testadas_provento_alertas.parquet", untested(pl.read_parquet(real(cfg["inputs"]["v9_window_alerts"])), relabeled))
     if relabeled is not None:
         relabeled.sort(KEY).write_csv(c.O / "retornos/rotulos_novos.csv")
     changed = [runs["B"][1], remarked.with_columns(pl.lit(MARK).alias("coluna"))]

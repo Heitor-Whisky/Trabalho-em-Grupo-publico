@@ -279,9 +279,9 @@ Guarda uma safra datada do NEFIN ou do CDI, com sha256. Uma safra existente nunc
 | `<fonte>` | sim |  | rad: os documentos de uma lista, do RAD da CVM (--lista e --saida); cotahist: a safra do COTAHIST a partir dos ZIPs baixados no navegador (--zips); cvm: os ZIPs de DFP e ITR deste ano e dos seis anteriores, o cadastro e o FCA, numa safra datada em data/raw/safras; b3: o COTAHIST do ano e os eventos B3 dos emissores das séries da formação v17; yahoo: o gráfico diário dos símbolos do Yahoo da formação v17 Opções: `nefin`, `cdi`, `cvm`, `cotahist`, `b3`, `yahoo`, `rad`. |
 | `--fim` | não |  | em yahoo, o último pregão pedido (AAAA-MM-DD); padrão, o último pregão da safra mais recente do COTAHIST |
 | `--zips` | não |  | em cotahist, a pasta com os COTAHIST_A<ano>.ZIP baixados no navegador |
-| `--licenca` | não |  | em b3 e yahoo, o documento que autoriza a coleta automatizada; sem ele o comando para |
 | `--lista` | não |  | em rad, o CSV com o número sequencial de cada documento (coluna id_rad, doc_id, document_id, documento, sequencia ou sequence; ou só os números, sem cabeçalho) |
 | `--saida` | não |  | em rad, a pasta que recebe os pacotes e o registro.csv; a mesma pasta retoma de onde parou |
+| `--mais` | não |  | em yahoo, um símbolo além dos da formação v17, como o código novo de uma companhia (RAIZ55.SA); só fica guardado na safra. Pode repetir Pode repetir. |
 | `--aceitar-faltas` | não |  | em yahoo, publica a safra mesmo com pedidos que falharam ou sem o último pregão, com a lista no manifesto |
 
 ### `atualizar`

@@ -1,4 +1,4 @@
-"""A coleta de mercado de janeiro: ZIPs baixados à mão, retomada no mesmo dia, licença e o que ainda não saiu nas fontes (ensaio de 24/12/2026)."""
+"""A coleta de mercado de janeiro: ZIPs baixados à mão, retomada no mesmo dia e o que ainda não saiu nas fontes (ensaio de 24/12/2026)."""
 import json
 import shutil
 from datetime import date
@@ -162,15 +162,12 @@ def test_a_closed_year_that_answers_404_still_stops(tmp_path):
         collect_series(tmp_path, 12, 2020, date(2020, 12, 31), transport=httpx.MockTransport(lambda request: httpx.Response(404)))
 
 
-@pytest.mark.parametrize("fonte,licenca,message", [("b3", None, "licen"), ("yahoo", "  ", "licen"), ("cotahist", None, "--zips")])
-def test_no_automated_collection_without_a_licence(monkeypatch, fonte, licenca, message):
-    for name in ("renew_b3", "renew_yahoo", "renew_cotahist"):
-        monkeypatch.setattr(ms, name, lambda *a, **k: pytest.fail("não pode coletar"))
-    with pytest.raises(SystemExit, match=message):
-        sources.run(SimpleNamespace(fonte=fonte, licenca=licenca, zips=None, fim=None, aceitar_faltas=False))
-
-
-def test_the_licence_is_kept_with_the_vintage(monkeypatch, tmp_path):
-    monkeypatch.setattr(ms, "renew_yahoo", lambda **k: {"safra": str(tmp_path)})
-    sources.run(SimpleNamespace(fonte="yahoo", licenca="resposta do provedor de 04/01/2027", zips=None, fim=None, aceitar_faltas=False))
-    assert json.loads((tmp_path / "licenca.json").read_text("utf8"))["licenca"].startswith("resposta")
+def test_b3_and_yahoo_need_no_licence_and_cotahist_needs_the_folder(monkeypatch, capsys):
+    monkeypatch.setattr(ms, "renew_b3", lambda **k: {"fonte": "b3"})
+    monkeypatch.setattr(ms, "renew_yahoo", lambda **k: {"fonte": "yahoo"})
+    monkeypatch.setattr(ms, "renew_cotahist", lambda *a, **k: pytest.fail("não pode coletar"))
+    for fonte in ("b3", "yahoo"):
+        sources.run(SimpleNamespace(fonte=fonte, zips=None, fim=None, aceitar_faltas=False, mais=None))
+        assert json.loads(capsys.readouterr().out) == {"fonte": fonte}
+    with pytest.raises(SystemExit, match="--zips"):
+        sources.run(SimpleNamespace(fonte="cotahist", zips=None, fim=None, aceitar_faltas=False, mais=None))

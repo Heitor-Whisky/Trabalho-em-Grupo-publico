@@ -5,7 +5,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from marketdata.services.return_rules import RIGHTS_COLUMNS, b3_window_corrections, rights_corrections
+from marketdata.services.return_rules import RIGHTS_COLUMNS, RIGHTS_FACTOR, b3_window_corrections, rights_corrections, rights_quotes
 
 D = [date(2020, 1, d) for d in (2, 3, 6, 7)]
 
@@ -219,12 +219,15 @@ def test_a_subscription_right_is_added_at_its_last_close():
     assert got["correction_type"] == "documental" and str(D[2]) in got["evidence"]
     # at the lowest price the right still counts when one tick of it is worth little; above it, a wide band does not stop (VIVR3 03/2020 in E10)
     assert righted(preco_do_direito="0.01")["return"] == pytest.approx(0.2005) and righted(novas_por_acao="20")["return"] == pytest.approx(0.2 + 4)
+    # the provider dropped the symbol: there is nothing to differ from, and the B3 series with its document gives the window (RAIZ4 09/2026)
+    alone = righted(yahoo=None)
+    assert alone["return"] == pytest.approx(0.30) and "Yahoo sem retorno" in alone["evidence"]
     held = righted(decisao="suspender", motivo="sem preço", preco_do_direito=None, direito=None, preco_em=None)
     assert held["correction_type"] == "suspend" and held["return"] is None and held["evidence"].endswith("sem preço")
 
 
 @pytest.mark.parametrize("change, message", [
-    ({"yahoo": 0.295}, "A regra não corrige"), ({"preco_do_direito": "0.01", "novas_por_acao": "20"}, "A regra não corrige"),
+    ({"yahoo": 0.295}, "A regra não corrige"), ({"yahoo": None, "preco_do_direito": "0.01", "novas_por_acao": "20"}, "A regra não corrige"), ({"preco_do_direito": "0.01", "novas_por_acao": "20"}, "A regra não corrige"),
     ({"dia_ex": str(D[1])}, "sem quebra de subscrição"), ({"dia_ex": "2020-02-03", "preco_em": "2020-02-04"}, "fora da janela"), ({"preco_em": "2020-02-03"}, "preço de depois da saída"),
     ({"sha256": "a"}, "sem tipo, decisão, dia ex, documento"), ({"tipo": "bonus"}, "sem tipo, decisão, dia ex, documento"), ({"decisao": "manter"}, "sem tipo, decisão, dia ex, documento"), ({"direito": None}, "sem relação, código, preço"),
     ({"simbolo_b3": "YYYY3.B3"}, "outro símbolo"), ({"formation_date": "2018-12-31"}, "sem janela"), ({"decisao": "suspender"}, "sem motivo"),
@@ -233,6 +236,51 @@ def test_a_subscription_right_is_added_at_its_last_close():
 def test_a_right_the_rule_does_not_prove_stops(change, message):
     with pytest.raises(ValueError, match=message):
         righted(**change)
+
+
+def many(rows, bars=None, yahoo=None):
+    bars = series("XXXX3.B3", [10.0, 12.0, 11.0, 11.0], cash=(0, 0, 1.0, 0), breaks=(None, None, "spinoff_or_subscription", None), segments=(0, 0, 1, 1)) if bars is None else bars
+    table = pl.DataFrame([{**RIGHT, "fator_cotacao": None, **row} for row in rows], schema={c: pl.String for c in (*RIGHTS_COLUMNS, RIGHTS_FACTOR)})
+    return rights_corrections(table, pl.DataFrame([window("A", yahoo)]).drop("correction_type"), bars)
+
+
+def test_every_right_of_the_window_is_added_at_its_price_per_right():
+    # RAIZ1, RAIZ14 and RAIZ16 (11/2026) are three rights of the same share, quoted by 100
+    lots = [dict(direito="XXXX1", novas_por_acao="1.5", preco_do_direito="100", fator_cotacao="100"), dict(direito="XXXX14", novas_por_acao="0.5", preco_do_direito="50", fator_cotacao="100")]
+    got = many(lots).row(0, named=True)
+    assert got["return"] == pytest.approx(0.2 + (1.5 * 1 + 0.5 * 0.5) / 10) and "XXXX14 a R$ 50 por 100" in got["evidence"] and got["evidence"].count("documento aviso") == 1
+    # the lowest price is of the quotation: R$ 0.01 by 100 is R$ 0.0001 a right, and 20 of them are worth 0.02 points of a share of 12
+    assert many([{**lots[0], "novas_por_acao": "20", "preco_do_direito": "0.01"}]).height == 1
+    with pytest.raises(ValueError, match="A regra não corrige"):  # the band is of all the rights together
+        many([{**r, "novas_por_acao": "7", "preco_do_direito": "0.01", "fator_cotacao": None} for r in lots])
+    held = many([{**r, "decisao": "suspender", "motivo": "sem preço"} for r in lots]).row(0, named=True)
+    assert held["correction_type"] == "suspend" and held["evidence"].endswith("; sem preço")
+    for wrong, message in ([lots[0], lots[0]], "repetido"), ([lots[0], {**lots[1], "direito": "XXXX1 "}], "repetido"), ([lots[0], {**lots[1], "decisao": "suspender"}], "mesmo tipo"), ([lots[0], {**lots[1], "dia_ex": str(D[3])}], "mesmo tipo"), (
+            [lots[0], {**lots[1], "preco_do_direito": None}], "sem relação, código, preço"), ([{**lots[0], "fator_cotacao": "0.5"}], "Fator de cotação"):
+        with pytest.raises(ValueError, match=message):
+            many(wrong)
+
+
+def test_the_ex_day_the_exchange_only_renumbered_counts_with_the_document():
+    plain = series("XXXX3.B3", [10.0, 12.0, 11.0, 11.0])
+    marked = lambda day: plain.with_columns((pl.col("date") == day).alias("distribution_changed"))
+    assert many([{}], marked(D[2]))["return"].item() == pytest.approx(11 / 10 - 1 + 12 / 10 * 0.5 * 2 / 12)
+    # a dividend or a split of the day explains the new number: it proves no right
+    paid = lambda column, value: marked(D[2]).with_columns(pl.when(pl.col("date") == D[2]).then(pl.lit(value)).otherwise(pl.lit(1.0 if column == "share_ratio" else 0.0)).alias(column))
+    for bars in (plain, marked(D[1]), paid("cash_per_share", 1.0), paid("share_ratio", 2.0)):
+        with pytest.raises(ValueError, match="sem quebra de subscrição"):
+            many([{}], bars)
+
+
+def test_the_price_of_a_right_is_its_last_close_up_to_the_exit():
+    quotes = pl.DataFrame({"ticker": ["XXXX1"] * 3, "date": [str(D[2]), str(D[3]), "2030-01-02"], "close_raw": [3.0, 2.0, 9.0], "quote_factor": [1, 1, 1]})
+    windows = pl.DataFrame([window("A", None)])
+    table = lambda **k: pl.DataFrame([{**RIGHT, **k}], schema={c: pl.String for c in (*RIGHTS_COLUMNS, *([RIGHTS_FACTOR] if RIGHTS_FACTOR in k else []))})
+    check = lambda **k: rights_quotes(table(**k), windows, quotes)
+    assert check().is_empty() and check(decisao="suspender", preco_do_direito=None).is_empty()
+    # the close of an earlier day agrees with the file, and is not the last one
+    for wrong in (dict(preco_do_direito="200"), dict(fator_cotacao="100"), dict(preco_em=str(D[2]), preco_do_direito="3"), dict(direito="XXXX2"), dict(formation_date="2018-12-31")):
+        assert check(**wrong).height == 1
 
 
 def test_shares_of_another_company_are_added_at_their_close_on_the_exit_day():
@@ -251,10 +299,20 @@ def test_shares_of_another_company_are_added_at_their_close_on_the_exit_day():
         righted(bars=both)
 
 
+def test_raizen_has_the_three_rights_of_the_b3_letter():
+    table = pl.read_csv(ROOT / "versionado/live/direitos_subscricao/direitos_subscricao.csv", infer_schema_length=0).filter(pl.col("simbolo_b3") == "RAIZ4.B3")
+    # 153,58970572212% of new ON, the same of PNB and 649,30286755628% of units, each quoted per 100 rights (Ofício Circular 022/2026-VPE)
+    assert table.select("direito", "novas_por_acao", RIGHTS_FACTOR).rows() == [
+        ("RAIZ1", "1.5358970572212", "100"), ("RAIZ14", "1.5358970572212", "100"), ("RAIZ16", "6.4930286755628", "100")]
+    assert table["sha256"].n_unique() == 1 and table["dia_ex"].unique().to_list() == ["2026-11-09"]
+
+
 def test_the_versioned_table_is_the_reading_of_the_notices():
     read = lambda p: pl.read_csv(ROOT / p, infer_schema_length=0)
     key = ["company_id", "formation_date"]
-    whole = read("versionado/live/direitos_subscricao/direitos_subscricao.csv")
+    versioned = read("versionado/live/direitos_subscricao/direitos_subscricao.csv")
+    whole = versioned.filter(pl.col("formation_date") < "2025").select(RIGHTS_COLUMNS)  # the windows the v17 has; the ones after it have their own test
+    assert versioned.columns == [*RIGHTS_COLUMNS, RIGHTS_FACTOR] and versioned.filter(pl.col("formation_date") < "2025")[RIGHTS_FACTOR].is_null().all()
     table, shares = whole.filter(pl.col("tipo") == "direito"), whole.filter(pl.col("tipo") == "acao")
     measured = read("versionado/audits/avisos_ipe_20261224/direitos_janelas.csv").filter(pl.col("decisao").is_in(["corrigir", "suspender"])).sort(key)
     late = (pl.col("company_id") == "BR_CVM_025747") & (pl.col("formation_date") == "2024-09-30")

@@ -16,7 +16,7 @@ A configuração (JSON) traz exatamente:
   registro da deslistagem que nenhuma série tem (a ação recebida, ou a que saiu e só aparece na linhagem da sucessora). Sem ``company_id`` o emissor é o do
   ISIN: a companhia não é da base;
 - ``codigos_novos``: {símbolo: {"codigo": o código novo, "desde": o primeiro pregão dele, "documento": a troca}}, os papéis cujo código mudou antes do fim
-  das séries de referência, que pararam no antigo;
+  das séries de referência, que pararam no antigo, ou mudou depois para um código que não é o do símbolo (RAIZ4, RAIZ55);
 - ``deslistagem``: o registro; a montagem para se um símbolo dele não está em série nenhuma, ou se a B3 registra um provento da ação que saiu com data com
   no último pregão, ou depois, que a linha não declara em ``provento_final``: ele nunca fica ex num pregão, e a série não o tem.
 
@@ -69,6 +69,12 @@ def validate(cfg: dict) -> dict:
     return cfg
 
 
+def tickers_read(frozen: pl.DataFrame, renamed: dict) -> set:
+    """Os códigos que a COTAHIST tem de dar para a série: os da linhagem, o do próprio símbolo e o novo de ``renamed``, que pode não ser o do símbolo."""
+    symbols = set(frozen["provider_symbol"])
+    return set(frozen["source_ticker"]) | {s.split(".")[0] for s in symbols} | {spec["codigo"] for s, spec in renamed.items() if s in symbols}
+
+
 def rebuilt_bars(frozen: pl.DataFrame, quotes: pl.DataFrame, name: str) -> pl.DataFrame:
     """As barras da série congelada lidas de novo na COTAHIST (com a especificação do papel, que a série não guarda); para se uma não é a mesma."""
     bars = frozen.select(LINEAGE).join(quotes.rename({"ticker": "source_ticker"}), on=["source_ticker", "date"], how="left")
@@ -99,7 +105,7 @@ def skipped_bars(frozen: pl.DataFrame, quotes: pl.DataFrame) -> pl.DataFrame:
 
 def later_bars(frozen: pl.DataFrame, quotes: pl.DataFrame, cut: date, end: date, renamed: dict) -> tuple:
     """(barras depois do fim da série, papéis cujo código novo negociou antes do corte sem estar em ``renamed``): a regra de linhagem de
-    ``market.extend_b3_series``; o papel de ``renamed`` segue pelo código novo desde o primeiro pregão dele, que tem de ser o do documento."""
+    ``market.extend_b3_series``; o papel de ``renamed`` segue pelo código antigo até a véspera do primeiro pregão do novo, que tem de ser o do documento, e dali em diante pelo novo."""
     live = market.live_symbols(frozen, cut)
     last = live.select("provider_symbol", "company_id", "share_type", pl.col("source_ticker").alias("ticker"), pl.col("date").alias("_last"))
     is_renamed = pl.col("provider_symbol").is_in(list(renamed))
@@ -109,10 +115,12 @@ def later_bars(frozen: pl.DataFrame, quotes: pl.DataFrame, cut: date, end: date,
         spec = renamed[row["provider_symbol"]]
         since = date.fromisoformat(spec["desde"])
         own = quotes.filter((pl.col("ticker") == spec["codigo"]) & (pl.col("date") > row["_last"]) & (pl.col("date") <= end))
-        between = quotes.filter((pl.col("ticker") == row["ticker"]) & (pl.col("date") > row["_last"]))
-        if own.is_empty() or own["date"].min() != since or between.height:
-            raise SystemExit(f"codigos_novos.{row['provider_symbol']}: {spec['codigo']} não começa em {since}, ou {row['ticker']} ainda negocia depois de {row['_last']}")
-        parts.append(own.with_columns(*[pl.lit(row[c]).alias(c) for c in ("provider_symbol", "company_id", "share_type", "_last")]).select(new.columns))
+        before = quotes.filter((pl.col("ticker") == row["ticker"]) & (pl.col("date") > row["_last"]) & (pl.col("date") <= end))
+        # o código antigo segue até a troca só depois do fim da série: antes dele, a série congelada teria essas barras
+        if own.is_empty() or own["date"].min() != since or before.filter((pl.col("date") <= cut) | (pl.col("date") >= since)).height:
+            raise SystemExit(f"codigos_novos.{row['provider_symbol']}: {spec['codigo']} não começa em {since}, ou {row['ticker']} negocia entre {row['_last']} e {cut} ou "
+                             f"a partir de {since}")
+        parts.append(pl.concat([before, own]).with_columns(*[pl.lit(row[c]).alias(c) for c in ("provider_symbol", "company_id", "share_type", "_last")]).select(new.columns))
     new = pl.concat(parts)
     return new.with_columns(pl.col("ticker").alias("source_ticker")), disagree
 
@@ -226,8 +234,7 @@ def build(cfg: dict, root: Path, out: Path) -> dict:
         raise SystemExit(f"a safra termina em {end}, antes do fim das séries, {cut}")
     parts, disagree, skipped = [], [], []
     for name, spec, f in loaded:
-        tickers = set(f["source_ticker"]) | {s.split(".")[0] for s in f["provider_symbol"].unique()}
-        quotes = market.vista_quotes(vista, tickers, BDI[spec["bdi"]], spec["alerta"], end=end)
+        quotes = market.vista_quotes(vista, tickers_read(f, cfg["codigos_novos"]), BDI[spec["bdi"]], spec["alerta"], end=end)
         old = rebuilt_bars(f, quotes, name)
         new, stopped = later_bars(f, quotes, cut, end, cfg["codigos_novos"])
         between = skipped_bars(f, quotes).select(old.columns)

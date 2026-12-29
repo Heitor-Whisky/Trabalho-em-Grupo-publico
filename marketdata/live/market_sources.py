@@ -1,11 +1,11 @@
 """Dated vintages of the market sources, for the splice of marketdata/live/market.py:
 
     python -m marketdata fontes cotahist --zips <folder>             (the ZIPs a person downloaded in the browser: no request is made)
-    python -m marketdata fontes b3 --licenca <document>
-    python -m marketdata fontes yahoo --licenca <document> [--fim AAAA-MM-DD] [--aceitar-faltas]
+    python -m marketdata fontes b3
+    python -m marketdata fontes yahoo [--fim AAAA-MM-DD] [--aceitar-faltas]
 
-b3 and yahoo are automated collections, which the pages of both forbid without a licence (read on 24/12/2026: the B3 page of historical quotes; section
-2(d) of the Yahoo terms). The researcher decided on 24/12/2026 to ask for one: the command names the document that grants it, and the manifest keeps it.
+b3 and yahoo read public data without a licence, by decision of the researcher (29/12/2026). A site that blocks or refuses is not worked around: the
+collection stops, and docs/operacao/COLETA_MERCADO_JANEIRO.md says what to do.
 
 b3: the COTAHIST of the year (data/research/cotahist_b3_<date>: the ZIP, its spot-market parquet in the format of
 cotahist_vista_v11_20261004 and a manifest) and the B3 events of every issuer code of the reference series of the formation, plus every
@@ -197,9 +197,10 @@ def _partial(target: Path, resume: bool) -> Path:
     return partial
 
 
-def _promote(partial: Path, target: Path, attempts: int = 10, wait: float = 3.0, sleep=None) -> None:
+def _promote(partial: Path, target: Path, attempts: int = 60, wait: float = 5.0, sleep=None) -> None:
     """Renames the complete partial folder to the vintage. OneDrive holds a folder it is still syncing (a Yahoo vintage has hundreds of
-    capture folders) and the rename is refused for a few seconds: it is tried again."""
+    capture folders) and the rename is refused while it does: it is tried again for five minutes. Thirty seconds were not enough on 29/12/2026
+    (1,929 files). A Yahoo vintage left in .parcial is whole: the same command, run again, reuses the captures and only renames."""
     import time
 
     for attempt in range(attempts):
@@ -385,8 +386,9 @@ def renew_b3(root: Optional[Path] = None, today: Optional[date] = None, **client
     return {"cotahist": cotahist, "eventos": renew_events(root, today, **client_args)}
 
 
-def yahoo_request(root: Path, sources_csv: Path, end: date):
-    """The request of the formation's Yahoo collection (its observed symbols, start and ISIN bindings, from each capture's query) up to ``end``."""
+def yahoo_request(root: Path, sources_csv: Path, end: date, more=()):
+    """The request of the formation's Yahoo collection (its observed symbols, start and ISIN bindings, from each capture's query) up to ``end``, plus
+    ``more`` symbols (a new trading code, asked without an ISIN: it is only stored, and the splice reports it as without history)."""
     from marketdata.services.extraction_service import ExtractionRequest
 
     sources = pl.read_csv(sources_csv, infer_schema_length=0).filter(pl.col("status") == "observed")
@@ -395,7 +397,7 @@ def yahoo_request(root: Path, sources_csv: Path, end: date):
     starts = {q["start"] for q in queries.values()}
     if len(starts) != 1:
         raise ValueError(f"capturas com inícios diferentes: {sorted(starts)}")
-    return ExtractionRequest(source="yahoo", start=date.fromisoformat(starts.pop()), end=end, identifiers=sorted(queries),
+    return ExtractionRequest(source="yahoo", start=date.fromisoformat(starts.pop()), end=end, identifiers=sorted({*queries, *more}),
                              bindings={s: q["binding"] for s, q in queries.items() if q["binding"]})
 
 
@@ -417,7 +419,7 @@ def _traded_on(root: Path, day: date) -> Optional[set]:
 
 
 def renew_yahoo(root: Optional[Path] = None, today: Optional[date] = None, end: Optional[date] = None, config: Path = FORMATION, source=None,
-                accept_missing: bool = False) -> dict:
+                accept_missing: bool = False, more=()) -> dict:
     """The daily charts of the formation's Yahoo symbols, in data/research/precos_yahoo_<today>. A request that failed (a status outside
     ``FINAL_STATUSES``) or a missing last session (``without_last_session``) leaves the vintage in <name>.parcial and stops; running again asks for those
     symbols only. ``accept_missing`` publishes it with the list in the manifest."""
@@ -427,7 +429,7 @@ def renew_yahoo(root: Optional[Path] = None, today: Optional[date] = None, end: 
     if end >= today:
         raise ValueError(f"o fim ({end}) tem de ser um pregão encerrado, antes de {today}")
     target = root / RESEARCH / f"precos_yahoo_{today:%Y%m%d}"
-    request = yahoo_request(root, localizar(formation_inputs(root, config)["sources"], root), end)
+    request = yahoo_request(root, localizar(formation_inputs(root, config)["sources"], root), end, more)
     partial = _partial(target, resume=True)
     if source is None:
         from marketdata.sources.yahoo import YahooSource
@@ -460,7 +462,7 @@ def renew_yahoo(root: Optional[Path] = None, today: Optional[date] = None, end: 
     fontes.write_csv(partial / "fontes.csv")
     tables["coverage"].select(pl.all().cast(pl.String)).write_csv(partial / "cobertura.csv")
     manifest = {"baixado_em": today.isoformat(), "configuracao": Path(config).as_posix(), "inicio": str(request.start), "fim": str(end),
-                "simbolos": len(request.identifiers), "por_situacao": fontes.group_by("status").len().sort("status").to_dicts(),
+                "simbolos": len(request.identifiers), "simbolos_a_mais": sorted(more), "por_situacao": fontes.group_by("status").len().sort("status").to_dicts(),
                 "linhas": prices.height, "pedidos_que_falharam": failed, "sem_o_ultimo_pregao": short, "ultimo_pregao_conferido_na_cotahist": traded is not None,
                 "sha256": {n: compute_file_sha256(partial / n) for n in ("precos.parquet", "fontes.csv", "cobertura.csv")}}
     _write_json(partial / "manifest.json", manifest)
