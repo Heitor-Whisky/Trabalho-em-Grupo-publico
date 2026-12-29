@@ -28,7 +28,9 @@ def main(pasta):
     regras = [r for r in ler("versionado/live/regras_curadas.json")["rules"] if r["match"].get("document_id") in documentos]
     antes, depois = ({r["canonical_id"]: r for r in AccountingControls({"rules": lista}, politica).transform(linhas)["accounts"].to_dicts()}
                      for lista in ([r for r in regras if not r["rule_id"].startswith(PREFIXO)], regras))
-    mudou = {k for k in depois if antes[k] != depois[k]}
+    # a regra provada por documento posterior acrescenta uma data ao histórico das outras linhas do documento, com os mesmos valores
+    sem_historico = lambda r: {c: v for c, v in r.items() if c != "treatment_timeline"}
+    mudou = {k for k in depois if sem_historico(antes[k]) != sem_historico(depois[k])}
     if mudou != set(lidas):
         raise SystemExit(f"mudaram {len(mudou)} linhas, e o lote tem {len(lidas)}: {[(depois[k]['document_id'], depois[k]['account_code']) for k in mudou ^ set(lidas) if k in depois]}")
     for k in sorted(mudou, key=lambda k: (depois[k]["document_id"], depois[k]["end_date"], depois[k]["account_code"])):

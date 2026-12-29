@@ -52,7 +52,15 @@ def test_o_valor_provado_passa_pelos_controles_do_motor(gerador, linhas):
 @pytest.mark.parametrize("criterio, valor, mudancas", [
     ("MAE", 100569000, [{"mae_individual": "98763000"}, {"arrendamento": "0"}, {"publicado": "1000"}]),  # a individual não confirma; as parcelas já somam a mãe; a linha lida não é a mãe
     ("FILHA", 3986020000, [{"debentures": "0"}, {"netas": "0"}, {"netas": "3986021000"}, {"publicado": "1000"}]),  # nada ao lado; sem contas abaixo; não fecham com a mãe
+    ("NOTA", 2099076000, [{"debentures_prova": "0"}, {"emprestimos_prova": "2099077000"}, {"debentures": "1000"}, {"publicado": "0"}]),  # a nota não separa; não soma a linha; já há debêntures; linha trocada
+    ("DOCUMENTO", 33000, [{"arrendamento": "1000"}, {"emprestimos_prova": "0"}]),  # as parcelas não dão a mãe; o outro documento também não separa
 ])
 def test_o_criterio_nao_vale_sem_a_prova(gerador, linhas, criterio, valor, mudancas):
     r = next(x for x in linhas if x["criterio"] == criterio)
     assert gerador.certo(r) == valor and [gerador.certo(r | m) for m in mudancas] == [None] * len(mudancas)
+
+
+def test_a_regra_provada_por_outro_documento_vale_desde_a_entrega_dele(gerador, linhas):
+    datas = {r["document_id"]: (r["filing_date"], gerador.regra(r)["evidence_available_date"]) for r in linhas if r["criterio"] == "DOCUMENTO"}
+    assert datas["112292"] == ("2022-03-08", "2022-05-05")  # o ITR 03/2022 é posterior à DFP 2021
+    assert datas["155032"] == ("2026-03-03", "2026-03-03")  # a DFP 2024 já existia

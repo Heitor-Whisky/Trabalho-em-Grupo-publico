@@ -203,7 +203,7 @@
    "versionado/live/regras_release/trimestre_isolado_20261225.json",
    "versionado/live/regras_release/total_da_individual_20261225.json",
    "versionado/live/regras_release/divisao_do_lucro_complemento_20261225.json",
-   "versionado/live/regras_release/depreciacao_zerada_20261225.json", "versionado/live/regras_release/rota_dre_acordo_20261225.json", "versionado/live/regras_release/leitura_de_pessoa_20261225.json", "versionado/live/regras_release/minoritarios_no_operacional_20261225.json", "versionado/live/regras_release/total_contra_socios_20261225.json", "versionado/live/regras_release/depreciacao_sinal_e_omitida_20261225.json", "versionado/live/regras_release/lucro_da_individual_20261225.json", "versionado/live/regras_release/janelas_fora_do_catalogo_20261225.json"
+   "versionado/live/regras_release/depreciacao_zerada_20261225.json", "versionado/live/regras_release/rota_dre_acordo_20261225.json", "versionado/live/regras_release/leitura_de_pessoa_20261225.json", "versionado/live/regras_release/minoritarios_no_operacional_20261225.json", "versionado/live/regras_release/total_contra_socios_20261225.json", "versionado/live/regras_release/depreciacao_sinal_e_omitida_20261225.json", "versionado/live/regras_release/lucro_da_individual_20261225.json", "versionado/live/regras_release/janelas_fora_do_catalogo_20261225.json", "versionado/live/regras_release/divida_parcelas_pelo_nome_20261229.json", "versionado/live/regras_release/razoes_da_linha_20261229.json", "versionado/live/regras_release/bases_misturadas_20261229.json"
   ],
   "regras_release_faltando": [],
   "regras_sem_release": {"versao1.json": "a versão 1 entra como documento novo (chave de documento que a rodada5 não tem): a publicação a aceita pela companhia, como uma safra"}
