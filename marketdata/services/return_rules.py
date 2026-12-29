@@ -234,6 +234,8 @@ def rights_corrections(rights, windows, bars):
     ``tipo`` ``acao``: the shareholder received shares of another company (a spin-off, or a distribution in kind), the E02 rule of the corrections
     v17 inherited: the same return, plus shares received per share × their close on the exit day, which must be the one
     of their own B3 series. The lowest price limit is of the rights only.
+    A closed window without a provider return (the provider dropped the symbol: RAIZ4, which became RAIZ55 in November 2026) has nothing to differ from:
+    the 1 point difference does not apply, and every other condition does.
     - ``suspender``: NA with the cause (``motivo``): the right closed at the lowest price and one tick of it is worth more than 1 point (whatever the provider
       did, and whether or not the series breaks on the ex day), or it has no price and the provider applied a theoretical factor.
     ``windows``: KEY, provider_symbol, entry, exit, return_yahoo_adj; ``bars``: as in ``delisting_corrections``."""
@@ -247,8 +249,8 @@ def rights_corrections(rights, windows, bars):
     for x in r.join(windows.select(KEY + ["provider_symbol", "entry", "exit", "return_yahoo_adj"]), on=KEY, how="left").sort(KEY).iter_rows(named=True):
         key = (x["company_id"], x["formation_date"])
         text = {c: str(x[c] or "").strip() for c in RIGHTS_COLUMNS}
-        if x["entry"] is None or x["return_yahoo_adj"] is None:
-            raise ValueError(f"Direito de subscrição sem janela com retorno na formação: {key}")
+        if x["entry"] is None or x["exit"] is None:
+            raise ValueError(f"Direito de subscrição sem janela fechada na formação: {key}")
         if text["decisao"] not in RIGHTS_DECISIONS or text["tipo"] not in RIGHTS_KINDS or not text["dia_ex"] or not text["documento"] or len(text["sha256"]) != 64:
             raise ValueError(f"Direito de subscrição sem tipo, decisão, dia ex, documento ou sha256: {key}")
         if text["simbolo_b3"].removesuffix(".B3") != x["provider_symbol"].rsplit(".", 1)[0]:
@@ -278,13 +280,14 @@ def rights_corrections(rights, windows, bars):
                 raise ValueError(f"Ação recebida sem o fechamento da própria série na saída da janela: {key}")
         value = _held(a, {"ratio": ratio, "price": price, "ex": ex, "seen": seen, "breaks": SHARE_BREAKS if shares else (RIGHT_BREAK,)}, f"papel {text['simbolo_b3']}", x["exit"], key)
         total, eve = value / first["close"] - 1, a.filter(pl.col("date") < ex)["close"][-1]
-        if (not shares and price <= RIGHTS_TICK and ratio * RIGHTS_TICK / eve > RIGHTS_BAND) or abs(total - x["return_yahoo_adj"]) <= RIGHTS_DIFFERENCE:
+        apart = None if x["return_yahoo_adj"] is None else total - x["return_yahoo_adj"]
+        if (not shares and price <= RIGHTS_TICK and ratio * RIGHTS_TICK / eve > RIGHTS_BAND) or (apart is not None and abs(apart) <= RIGHTS_DIFFERENCE):
             raise ValueError(f"A regra não corrige esta janela (direito no preço mínimo com banda acima de 1 ponto, ou diferença de até 1 ponto): {key}, "
-                             f"diferença de {100 * (total - x['return_yahoo_adj']):.4f} ponto e um tique de {100 * ratio * RIGHTS_TICK / eve:.4f}")
+                             f"diferença de {'sem retorno do provedor' if apart is None else f'{100 * apart:.4f} ponto'} e um tique de {100 * ratio * RIGHTS_TICK / eve:.4f}")
         out.append({**base, "correction_type": "documental", "entry_adjusted": first["close"], "exit_adjusted": value, "entry_volume": first["volume"],
                     "exit_volume": last["volume"], "return": total,
                     "evidence": f"{rule}: {'ação recebida' if shares else 'direito'} ex em {ex}, {ratio:g} ação {'recebida' if shares else 'nova'} por ação, {text['direito']} a R$ {price:g} em {text['preco_em']}; "
-                                f"série B3 {text['simbolo_b3']}; Yahoo {x['return_yahoo_adj']:.6f}; {doc}"})
+                                f"série B3 {text['simbolo_b3']}; Yahoo {'sem retorno' if apart is None else format(x['return_yahoo_adj'], '.6f')}; {doc}"})
     return pl.DataFrame(out, schema=TYPED_SCHEMA).sort(KEY)
 
 

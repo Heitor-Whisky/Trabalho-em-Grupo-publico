@@ -219,12 +219,15 @@ def test_a_subscription_right_is_added_at_its_last_close():
     assert got["correction_type"] == "documental" and str(D[2]) in got["evidence"]
     # at the lowest price the right still counts when one tick of it is worth little; above it, a wide band does not stop (VIVR3 03/2020 in E10)
     assert righted(preco_do_direito="0.01")["return"] == pytest.approx(0.2005) and righted(novas_por_acao="20")["return"] == pytest.approx(0.2 + 4)
+    # the provider dropped the symbol: there is nothing to differ from, and the B3 series with its document gives the window (RAIZ4 09/2026)
+    alone = righted(yahoo=None)
+    assert alone["return"] == pytest.approx(0.30) and "Yahoo sem retorno" in alone["evidence"]
     held = righted(decisao="suspender", motivo="sem preço", preco_do_direito=None, direito=None, preco_em=None)
     assert held["correction_type"] == "suspend" and held["return"] is None and held["evidence"].endswith("sem preço")
 
 
 @pytest.mark.parametrize("change, message", [
-    ({"yahoo": 0.295}, "A regra não corrige"), ({"preco_do_direito": "0.01", "novas_por_acao": "20"}, "A regra não corrige"),
+    ({"yahoo": 0.295}, "A regra não corrige"), ({"yahoo": None, "preco_do_direito": "0.01", "novas_por_acao": "20"}, "A regra não corrige"), ({"preco_do_direito": "0.01", "novas_por_acao": "20"}, "A regra não corrige"),
     ({"dia_ex": str(D[1])}, "sem quebra de subscrição"), ({"dia_ex": "2020-02-03", "preco_em": "2020-02-04"}, "fora da janela"), ({"preco_em": "2020-02-03"}, "preço de depois da saída"),
     ({"sha256": "a"}, "sem tipo, decisão, dia ex, documento"), ({"tipo": "bonus"}, "sem tipo, decisão, dia ex, documento"), ({"decisao": "manter"}, "sem tipo, decisão, dia ex, documento"), ({"direito": None}, "sem relação, código, preço"),
     ({"simbolo_b3": "YYYY3.B3"}, "outro símbolo"), ({"formation_date": "2018-12-31"}, "sem janela"), ({"decisao": "suspender"}, "sem motivo"),

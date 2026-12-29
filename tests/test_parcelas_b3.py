@@ -11,6 +11,8 @@ from marketdata.services.b3_total_return import REPEAT_KEY, REPEAT_UNREAD, cash_
 TABELA = Path("versionado/live/parcelas_b3/parcelas_iguais.csv")
 PASTA = Path("versionado/audits/parcelas_b3_20261223")
 ROOT = Path(".")
+# provento com na coleta de dezembro de 2026, que só o PC tem: a B3 lista o mês depois que ele fecha, e as coletas versionadas param antes
+DEPOIS = (pl.col("company_id") == "BR_CVM_016632") & (pl.col("lastDatePriorEx") == "13/11/2026")
 
 
 def classificar():
@@ -28,6 +30,10 @@ def test_a_tabela_cobre_as_repeticoes_das_coletas_com_prova_coerente():
     assert t.filter((pl.col("prova") != "pendente") & (pl.col("evidencia").fill_null("") == "")).is_empty()
     outra = t.filter(pl.col("prova") == "outra_classe")
     assert outra.filter(pl.col("evidencia").str.split(":").list.first() == pl.col("typeStock")).is_empty()  # a prova vem de outra classe, não de outro registro da mesma
+    novas = t.filter(DEPOIS)
+    assert novas.height == 2 and set(novas["prova"]) == {"documento"}
+    assert (novas["conta"] * novas["valueCash"].str.replace(",", ".").cast(pl.Float64) - novas["total_data"].cast(pl.Float64)).abs().max() < 1e-9
+    t = t.filter(~DEPOIS)
     g = classificar().grupos().filter(pl.col("n") > 1).select(REPEAT_KEY + [pl.col("n").cast(pl.Int64)])
     assert g.height == t.height and g.join(t, on=REPEAT_KEY + ["n"], nulls_equal=True).height == t.height
     lidos = pl.read_csv(PASTA / "documentos.csv", infer_schema=False).with_columns(pl.col("conta").cast(pl.Int64))
@@ -35,7 +41,7 @@ def test_a_tabela_cobre_as_repeticoes_das_coletas_com_prova_coerente():
 
 
 def test_o_total_da_data_soma_todos_os_proventos_com_a_contagem_da_tabela():
-    t = pl.read_csv(TABELA, infer_schema=False)
+    t = pl.read_csv(TABELA, infer_schema=False).filter(~DEPOIS)
     again = classificar().totais(t.drop("total_data"))
     assert again["total_data"].null_count() == 0 and (again["total_data"] - t["total_data"].cast(pl.Float64)).abs().max() < 1e-9
     total = t.filter((pl.col("company_id") == "BR_CVM_020362") & (pl.col("typeStock") == "ON") & (pl.col("lastDatePriorEx") == "30/04/2021"))["total_data"].cast(pl.Float64)

@@ -30,6 +30,11 @@ A etapa para, em vez de escolher sozinha, se:
 
 Uma janela com dois direitos também para: hoje nenhuma das que mudam tem dois.
 
+Dois casos de dezembro de 2026, iguais para todas as companhias:
+
+- **O Yahoo não tem retorno, porque deixou de ter o papel** (a RAIZ4, que virou RAIZ55 em 03/11/2026). Não há diferença a medir, e a exigência de 1 ponto não vale. Todas as outras valem: documento, volume na B3 nas duas pontas, nenhuma outra quebra e o limite do preço mínimo.
+- **A janela ainda não fechou no último pregão.** A linha espera, vai à lista `janelas_abertas` do recibo e não para a etapa. Vale também para o registro da saída da bolsa.
+
 ## Direito que não dá para medir
 
 Um direito que fecha a R$ 0,01 pode valer quase nada ou quase R$ 0,02: a bolsa não mostra preço menor. Quando cada ação recebe muitos direitos, ou a ação vale centavos, esse erro passa de 1 ponto do retorno, e a janela fica sem retorno. É o que a v17 fez nas 35 janelas assim da tabela do E10, também nas 22 em que o Yahoo não ajustou: a coluna `decisao` de lá ainda diz `manter`, mas a verificação seguinte as suspendeu (`correcoes_retorno_v17.parquet`). Nesta tabela são quatro: a PDGR3 03/2015 e as três abaixo, que a v17 deixou com o retorno do Yahoo.
