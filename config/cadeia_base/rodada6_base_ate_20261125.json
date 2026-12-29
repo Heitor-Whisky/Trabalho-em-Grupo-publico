@@ -1,5 +1,5 @@
 {
- "descricao": "Plano B da Base 4.0 (release rodada6_base), sem licença da B3 ou do Yahoo até 05/01/2027 (Heitor, 24/12/2026: 'Pedir licença; sem ela, parar em 25/11'): igual a rodada6_base.json, sem o mercado estendido. O mercado fica o de 25/11/2026, e a janela da formação de 30/09/2026 fica sem retorno. Este arquivo entra na identidade de cada recibo: a escolha entre os dois é feita antes do preflight. O roteiro está em docs/operacao/COLETA_MERCADO_JANEIRO.md.",
+ "descricao": "Reserva da Base 4.0 (release rodada6_base), para o caso de a coleta de 05/01/2027 falhar: igual a rodada6_base.json, sem o mercado estendido. O mercado fica o de 25/11/2026, e a janela da formação de 30/09/2026 fica sem retorno. Este arquivo entra na identidade de cada recibo: a escolha entre os dois é feita antes do preflight. O roteiro está em docs/operacao/COLETA_MERCADO_JANEIRO.md.",
  "rotulo": "rodada6",
  "anterior": "rodada5",
  "rotulo_base": "rodada6_base",

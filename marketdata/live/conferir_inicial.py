@@ -221,7 +221,7 @@ def configuracao(par: dict, variante=None) -> dict:
 
 
 def mercado_parado(series: dict, cadeia: dict, declaracao: dict) -> dict:
-    """O plano B sem licença: a cadeia não estende o mercado, e as séries da B3 são as da coleta em que a base anterior parou."""
+    """A reserva, sem a coleta de janeiro: a cadeia não estende o mercado, e as séries da B3 são as da coleta em que a base anterior parou."""
     from marketdata.cadeia_base.retornos import DECLARED_FIELDS, SYMBOLS
 
     retornos, dia = cadeia["retornos_novos"], lambda p: p.rstrip("/").rsplit("_", 1)[-1]

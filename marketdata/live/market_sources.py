@@ -1,11 +1,11 @@
 """Dated vintages of the market sources, for the splice of marketdata/live/market.py:
 
     python -m marketdata fontes cotahist --zips <folder>             (the ZIPs a person downloaded in the browser: no request is made)
-    python -m marketdata fontes b3 --licenca <document>
-    python -m marketdata fontes yahoo --licenca <document> [--fim AAAA-MM-DD] [--aceitar-faltas]
+    python -m marketdata fontes b3
+    python -m marketdata fontes yahoo [--fim AAAA-MM-DD] [--aceitar-faltas]
 
-b3 and yahoo are automated collections, which the pages of both forbid without a licence (read on 24/12/2026: the B3 page of historical quotes; section
-2(d) of the Yahoo terms). The researcher decided on 24/12/2026 to ask for one: the command names the document that grants it, and the manifest keeps it.
+b3 and yahoo read public data without a licence, by decision of the researcher (29/12/2026). A site that blocks or refuses is not worked around: the
+collection stops, and docs/operacao/COLETA_MERCADO_JANEIRO.md says what to do.
 
 b3: the COTAHIST of the year (data/research/cotahist_b3_<date>: the ZIP, its spot-market parquet in the format of
 cotahist_vista_v11_20261004 and a manifest) and the B3 events of every issuer code of the reference series of the formation, plus every
