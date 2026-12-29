@@ -21785,15 +21785,21 @@
  "debt_parts_not_reported": {
   "enabled": true,
   "version": "divida_so_no_total_20261229",
-  "source": "Decisão do pesquisador, 29/12/2026 16:14 UTC, cartão \"Escolher o que fazer quando o balanço traz só o total da dívida\", opção \"Vazio, com causa\": empréstimos e debêntures do prazo ficam vazios quando o balanço preenche só a conta-mãe; a dívida total não muda; medição em versionado/audits/regras_versao_seguinte_20261229"
+  "source": "Decisão do pesquisador, 29/12/2026 16:14 UTC, cartão \"Escolher o que fazer quando o balanço traz só o total da dívida\", opção \"Vazio, com causa\": empréstimos e debêntures do prazo ficam vazios quando o balanço preenche só a conta-mãe; a dívida total não muda; o arrendamento dentro da dívida também fica vazio, e com ele a dívida sem arrendamento, se nenhuma outra conta do passivo mostra arrendamento com valor (29/12/2026 16:27 UTC, cartão do arrendamento, opção \"Vazio, com causa\"); medição em versionado/audits/regras_versao_seguinte_20261229",
+  "lease_pattern": "arrendament|leasing|direito de uso"
  },
  "debt_parts_by_name": {
   "enabled": true,
   "version": "divida_parcelas_pelo_nome_20261229",
-  "source": "Decisão do pesquisador, 29/12/2026 11:02 UTC, cartão \"Repartir pelo nome da conta\": a dívida que a companhia lançou em \"Outras obrigações\" (debt_in_other_obligations) entra também na parcela que o nome da conta diz, debêntures ou empréstimos e financiamentos; a conta que cita os dois deixa as duas parcelas do prazo vazias, com causa; medição em versionado/audits/regras_versao_seguinte_20261229",
+  "source": "Decisão do pesquisador, 29/12/2026 11:02 UTC, cartão \"Repartir pelo nome da conta\": a dívida que a companhia lançou em \"Outras obrigações\" (debt_in_other_obligations) entra também na parcela que o nome da conta diz, debêntures ou empréstimos e financiamentos; a conta que cita os dois deixa as duas parcelas do prazo vazias, com causa; a conta cujo nome não diz de qual dívida é (unnamed), também (29/12/2026 16:27 UTC, cartão \"Onde contar os juros lançados como 'Encargos de dívidas'\", opção \"Parcelas vazias, com causa\"); medição em versionado/audits/regras_versao_seguinte_20261229",
   "debentures": [
    "debentur",
    "divida conversiv"
+  ],
+  "unnamed": [
+   "encargos? (de|da|das|e|sobre) divida",
+   "titulos de divida",
+   "instrumentos de divida(?! conversiv)"
   ],
   "loans": [
    "emprest",
@@ -21805,13 +21811,11 @@
    "\\bcra\\b",
    "certificados? (de |dos )?recebive",
    "credito (imobiliario|bancario)",
-   "encargos? (de|da|das|e|sobre) (divida|emprest|financ)",
+   "encargos? (de|da|das|e|sobre) (emprest|financ)",
    "\\bcci",
    "\\bccb",
    "\\bbonds?\\b",
    "bonus perpetu",
-   "titulos de divida",
-   "instrumentos de divida(?! conversiv)",
    "saques? cambia",
    "(antecipac|anteciapac)(ao|oes) de creditos? i?mobiliarios?"
   ]

@@ -1,6 +1,6 @@
 # Quatro regras para a versão depois da Base 4.0 (29/12/2026)
 
-O pesquisador escolheu as quatro em cartões de 29/12/2026 (três às 11:02 UTC, a do total da dívida às 16:14). Elas valem para todas as companhias e só entram depois da tag `base-4.0`, porque mudam valores do painel. A medição usa o painel publicado em 26/12/2026 (release rodada6) e os dados abertos da CVM, com a última versão de cada documento. Quem dá a contagem final é o ensaio do motor.
+O pesquisador escolheu as quatro em cartões de 29/12/2026 (três às 11:02 UTC, a do total da dívida às 16:14), e dois complementos às 16:27. Elas valem para todas as companhias e só entram depois da tag `base-4.0`, porque mudam valores do painel. A medição usa o painel publicado em 26/12/2026 (release rodada6) e os dados abertos da CVM, com a última versão de cada documento. Quem dá a contagem final é o ensaio do motor.
 
     python versionado/audits/regras_versao_seguinte_20261229/medir.py <painel_fundamentos.parquet> <painel_reapresentado.parquet> <pasta com os zips> --gravar
 
@@ -12,11 +12,11 @@ Algumas companhias lançam empréstimos em "Outras obrigações", fora da conta 
 - A conta que cita as duas coisas não diz quanto é de cada uma. As duas parcelas daquele prazo ficam vazias, com a causa `debt_line_names_loans_and_debentures`.
 - A dívida total não muda. O que entra na dívida só pela nota explicativa (`debt_by_note`) continua fora das parcelas.
 
-**Medição** ([parcelas.csv](parcelas.csv)): 1.023 linhas de 36 companhias. Em 901 (35 companhias) o nome é claro; a soma das duas parcelas não fechava com a dívida em nenhuma e passa a fechar em 707. Em 19 as parcelas ficam vazias pela regra 4. Nas outras restam arrendamento, dívida lida na nota ou versão diferente do documento. Em 122 linhas de 3 companhias (021300, 022357 e 025895) a conta cita os dois. O cartão falava em 4 companhias.
+**Medição** ([parcelas.csv](parcelas.csv)): 1.023 linhas de 36 companhias. Em 704 (27 companhias) o nome é claro; a soma das duas parcelas não fechava com a dívida em nenhuma e passa a fechar em 538. Em 178 linhas de 8 companhias o nome não diz de qual dívida é, e as parcelas ficam vazias; em 163 delas o painel traz debêntures no mesmo prazo. Em 19 as parcelas ficam vazias pela regra 4. Nas outras restam arrendamento, dívida lida na nota ou versão diferente do documento. Em 122 linhas de 3 companhias (021300, 022357 e 025895) a conta cita os dois. O cartão falava em 4 companhias.
 
 **Azul (024112), "Instrumentos de dívida conversíveis":** vai para debêntures. O ITR 03/2024 traz ali o mesmo valor de 12/2023, 1.175.803 mil.
 
-**Falta decidir:** "Encargos de dívidas" e "Títulos de dívida", até 177 linhas de 7 companhias. O nome não diz de qual dívida é, e hoje contam em empréstimos. A pergunta está com o pesquisador, num cartão de 29/12/2026.
+**"Encargos de dívidas" e "Títulos de dívida": "Parcelas vazias, com causa"** (cartão de 29/12/2026, 16:27 UTC). O nome não diz de qual dívida é. Empréstimos e debêntures daquele prazo ficam vazios, com a causa `debt_line_does_not_say_which_debt`. "Encargos de empréstimos" e "encargos de financiamentos" dizem o tipo e contam em empréstimos. "Instrumentos de dívida", sem a palavra "conversíveis", segue a mesma regra e hoje não tem caso.
 
 **Prova da errata:** Pomifrutas (019658), empréstimos de 62.105 mil em 03/2018 e de 45.739 mil em 09/2018, os valores da nota explicativa.
 
@@ -77,13 +77,24 @@ A companhia preenche a conta-mãe da dívida (2.01.04 no curto prazo, 2.02.01 no
 
 **Medição** ([so_o_total.csv](so_o_total.csv)): 2.868 linhas de 97 companhias, 1.380 de curto prazo e 1.488 de longo. Em 2.862, o painel traz as duas parcelas em zero. Nas outras seis, o painel lê outra versão do documento (014826) ou já traz os empréstimos vazios por outro motivo (025550, 12/2021). Nesse caso a parcela vazia mantém a causa dela, e só a debênture em zero passa a vazia.
 
-**O que a regra não alcança:** o arrendamento dentro da dívida (`lease_inside`) segue em zero nesses balanços, porque o cartão tratava de empréstimos e debêntures. Também não alcança a debênture em zero quando a linha de empréstimos está preenchida com o total.
+**Arrendamento em zero nos mesmos balanços: "Vazio, com causa"** (cartão de 29/12/2026, 16:27 UTC). A linha de arrendamento dentro da dívida está tão em branco quanto as outras duas.
+
+- O arrendamento daquele prazo fica vazio, com a mesma causa. Ficam vazios também `lease_inside`, `lease_total`, a dívida sem arrendamento (bruta e líquida) e as razões dela.
+- Se outra conta do passivo mostra arrendamento com valor, o zero fica. Vale a conta fora da dívida, com qualquer nome que cite arrendamento, e a linha de arrendamento do outro prazo.
+- O zero de `lease_outside` por hipótese (v10d) não é prova.
+- A dívida total e a dívida com arrendamento (`gross_debt_with_leases`, `net_debt`) não mudam.
+
+**Medição** ([arrendamento_em_zero.csv](arrendamento_em_zero.csv)): 995 datas de 81 companhias ficam vazias, 160 delas desde 2019 (26 companhias). Em 579, o zero fica. A revisão contou 1.007 datas: 14 delas têm conta de arrendamento com nome que o dicionário não lista (020354, 025070 e 026069), e aqui entram 2 em que o painel lê outra versão do documento (014826).
+
+**Efeito na base:** a Base 4.0 mede a dívida sobre o ativo sem arrendamento, e essas datas perdem a medida. Na base principal da v17, a que está no repositório, elas são 539 de 11.768 linhas, de 44 companhias. A conta da base seguinte sai quando ela existir.
+
+**O que a regra não alcança:** a debênture em zero quando a linha de empréstimos está preenchida com o total.
 
 Código: chave `debt_parts_not_reported` do dicionário, em `marketdata/analytics/balance_evidence.py`.
 
 ## Ensaio do motor (29/12/2026)
 
-Vale para as três primeiras regras. A quarta ainda não foi ensaiada.
+Vale para as três primeiras regras, como estavam antes dos cartões das 16h. A quarta e os dois complementos ainda não foram ensaiados.
 
 Rodou na nuvem, nas 145 companhias que as regras alcançam, com o motor e a reintegração inteiros. A montagem do painel e a safra de novembro (09/2026) ficaram fora, porque só existem no PC.
 

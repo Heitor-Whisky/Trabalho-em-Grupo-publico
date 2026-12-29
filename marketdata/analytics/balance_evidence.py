@@ -7,7 +7,8 @@
 - ``debt_from_children``: a conta-mãe da dívida (2.01.04 ou 2.02.01) que vem zerada passa à soma das contas abaixo dela, descendo até a primeira preenchida,
   quando o total do passivo do prazo (2.01 ou 2.02) só fecha com ela. As parcelas da dívida (empréstimos, debêntures, arrendamento) seguem a mesma leitura.
 - ``debt_parts_not_reported``: o balanço que traz só a conta-mãe da dívida, com empréstimos, debêntures e arrendamento em zero abaixo dela, não diz de que tipo
-  é a dívida: ``loans`` e ``debentures`` do prazo ficam vazias, com causa (decisão do pesquisador, 29/12/2026). A dívida total não muda.
+  é a dívida: ``loans`` e ``debentures`` do prazo ficam vazias, com causa (decisão do pesquisador, 29/12/2026). ``lease_inside`` do prazo também, e com ela a
+  dívida sem arrendamento, se nenhuma outra conta do passivo mostra arrendamento com valor. A dívida total não muda.
 - ``debt_in_other_obligations``: ao saldo da conta-mãe da dívida somam-se as contas de "Outras obrigações" e "Outras provisões" do mesmo prazo cujo nome é de
   empréstimo, financiamento ou título de dívida (``words``, expressões regulares) e não de outra coisa (``exclude_words``: partes relacionadas, arrendamento, derivativo, tributo).
   A linha de nome errado, que o próprio documento desmente, sai por exceção: ``denied`` traz ``{company_id, start, end, code, source}``.
@@ -34,7 +35,7 @@ CASH, DEBT, OTHER = "cash_from_cash_flow", "debt_from_children", "debt_in_other_
 NOTE, SUPPLIER = "debt_by_note", "supplier_finance"
 PARTS, ONLY_TOTAL = "debt_parts_by_name", "debt_parts_not_reported"
 MIXED_NAME, OTHER_DOCUMENT = "debt_line_names_loans_and_debentures", "debt_part_from_another_document"
-TOTAL_WITHOUT_PARTS = "debt_total_reported_without_parts"
+TOTAL_WITHOUT_PARTS, UNNAMED = "debt_total_reported_without_parts", "debt_line_does_not_say_which_debt"
 TERMS = {"2.01": "short", "2.02": "long"}
 CASH_FLOW, FINAL_BALANCE, INVESTMENTS = ("DFC_MD", "DFC_MI"), "6.05.02", "1.01.02"
 MAX_LINES, MAX_SUM = 24, 3
@@ -156,6 +157,25 @@ def debt_parts_not_reported(engine, debt, parts, code):
     return {part: cell if cell.value is None else unavailable(TOTAL_WITHOUT_PARTS, [cell, debt]) for part, cell in parts.items()}
 
 
+def lease_not_reported(engine, dictionary, rules, cells, outside):
+    """``lease_inside_short`` and ``lease_inside_long`` of ``cells``: the zero of a term that ``debt_parts_not_reported`` acted on is as blank as its parts, unless another
+    account of the liabilities shows a lease with a value: ``outside``, or a line that ``lease_pattern`` names, in the debt of the other term too."""
+    from marketdata.analytics.advanced_indicators import unavailable
+
+    out = {f"lease_inside_{term}": cells[f"lease_inside_{term}"] for term in ("short", "long")}
+    pattern = dictionary.get(ONLY_TOTAL, {}).get("lease_pattern")
+    if not enabled(dictionary, ONLY_TOTAL) or not pattern or (outside.value is not None and outside.value > 0):
+        return out
+    for term in ("short", "long"):
+        name, debt = f"lease_inside_{term}", cells[f"debt_{term}"]
+        if out[name].value != 0 or not any(TOTAL_WITHOUT_PARTS in cells[f"{part}_{term}"].reasons for part in ("loans", "debentures")):
+            continue
+        lines = document_lines(engine, debt, ("BPP",), "2") or {}
+        if not any(r["analytic_value"] > 0 and not c.startswith(rules[f"debt_{term}"]["code"]) and re.search(pattern, _plain(r["account_name"])) for c, r in lines.items()):
+            out[name] = unavailable(TOTAL_WITHOUT_PARTS, [out[name], debt])
+    return out
+
+
 def _plain(name):
     return "".join(c for c in unicodedata.normalize("NFKD", name or "") if not unicodedata.combining(c)).casefold()
 
@@ -215,17 +235,18 @@ def debt_in_other_obligations(engine, cell, code, policy):
 
 def debt_parts_by_name(engine, before, after, parts, code, policy):
     """``parts`` ({"loans": cell, "debentures": cell} of one term) with the lines that ``debt_in_other_obligations`` added to the debt (``before`` to ``after``), each in
-    the part its name says. A line that names both leaves both parts unavailable: the document does not say how much is of each."""
+    the part its name says. A line that names both, or none (``unnamed``: "encargos de dívidas"), leaves both parts unavailable: the document does not say how much is of each."""
     from marketdata.analytics.advanced_indicators import unavailable
 
     added = after.origins - before.origins
     if not added:
         return parts
     rows = [r for r in document_lines(engine, after, ("BPP",), code[:4]).values() if r["canonical_id"] in added]
-    named = {part: [r for r in rows if any(re.search(w, _plain(r["account_name"])) for w in policy[part])] for part in parts}
-    unknown = [r for r in rows if sum(r in lines for lines in named.values()) != 1]
-    if unknown:
-        return {part: unavailable(MIXED_NAME, [cell]) if cell.value is not None else cell for part, cell in parts.items()}
+    says = lambda r, part: any(re.search(w, _plain(r["account_name"])) for w in policy.get(part) or [])
+    named = {part: [r for r in rows if says(r, part)] for part in parts}
+    unnamed = any(says(r, "unnamed") or not any(r in lines for lines in named.values()) for r in rows)
+    if unnamed or any(all(r in lines for lines in named.values()) for r in rows):
+        return {part: unavailable(UNNAMED if unnamed else MIXED_NAME, [cell]) if cell.value is not None else cell for part, cell in parts.items()}
     out = {}
     for part, cell in parts.items():
         lines = named[part]

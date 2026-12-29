@@ -1,4 +1,4 @@
-"""Mede, no painel publicado (release rodada6), o que mudam as três regras de 29/12/2026: as parcelas da dívida pelo nome, o roic_proxy da linha e as bases misturadas.
+"""Mede, no painel publicado (release rodada6), o que mudam as regras de 29/12/2026: as parcelas da dívida pelo nome, o roic_proxy da linha, as bases misturadas e o total da dívida sem parcelas.
 
     python versionado/audits/regras_versao_seguinte_20261229/medir.py <painel_fundamentos.parquet> <painel_reapresentado.parquet> <pasta com os zips da CVM> [--gravar]
 
@@ -55,20 +55,22 @@ def parts(panel, lines, dictionary):
     for r in lines.filter(pl.col("conta").str.starts_with("2.0")).iter_rows(named=True):
         if wanted.get((r["company_id"], r["data"])) == r["consolidado"]:
             balance[(r["company_id"], r["data"])].setdefault(r["conta"], (r["nome"], r["valor"]))
-    out, only_total = [], []
-    for r in panel.select("company_id", "reference_date", *names).iter_rows(named=True):
+    out, only_total, leases = [], [], []
+    for r in panel.select("company_id", "reference_date", "lease_inside", "lease_outside", *names).iter_rows(named=True):
         own = balance.get((r["company_id"], r["reference_date"]))
         if not own:
             continue
         rows = [dict(canonical_id=c, document_key="d", end_date=r["reference_date"], statement_type="BPP", account_code=c, account_name=n, analytic_value=Decimal(str(v)))
                 for c, (n, v) in own.items() if v is not None]
         engine, by_code = SimpleNamespace(rows=rows, observation={"company_id": r["company_id"]}), {x["account_code"]: x for x in rows}
+        cells, codes = {}, {"debt_short": {"code": "2.01.04"}, "debt_long": {"code": "2.02.01"}}
         for term, code in (("short", "2.01.04"), ("long", "2.02.01")):
             def cell(c):
                 found = Cell(by_code[c]["analytic_value"], set(), {c}) if c in by_code else Cell(None, {"ausente"})
                 return be.debt_from_children(engine, found, c, dictionary[be.DEBT])
             debt = cell(code)
             whole = be.debt_parts_not_reported(engine, debt, {"loans": cell(code + ".01"), "debentures": cell(code + ".02")}, code)
+            cells.update({f"debt_{term}": debt, f"loans_{term}": whole["loans"], f"debentures_{term}": whole["debentures"], f"lease_inside_{term}": cell(code + ".03")})
             if be.TOTAL_WITHOUT_PARTS in whole["loans"].reasons:
                 only_total.append({"company_id": r["company_id"], "reference_date": r["reference_date"], "prazo": {"short": "curto", "long": "longo"}[term],
                                    "divida_mil": round(float(debt.value) / 1000), "divida_painel_mil": None if r["debt_" + term] is None else round(r["debt_" + term] / 1000),
@@ -82,8 +84,16 @@ def parts(panel, lines, dictionary):
                         "divida_painel_mil": thousand(r["debt_" + term]), "divida_medida_mil": thousand(after.value),
                         "emprestimos_painel_mil": thousand(r["loans_" + term]), "emprestimos_novo_mil": thousand(new["loans"].value),
                         "debentures_painel_mil": thousand(r["debentures_" + term]), "debentures_novo_mil": thousand(new["debentures"].value),
-                        "vazio_por_citar_os_dois": int(be.MIXED_NAME in new["loans"].reasons | new["debentures"].reasons), "contas": " | ".join(after.calculation["lines"])})
-    return out, only_total
+                        "vazio_por_citar_os_dois": int(be.MIXED_NAME in new["loans"].reasons | new["debentures"].reasons), "vazio_por_nome_sem_tipo": int(be.UNNAMED in new["loans"].reasons | new["debentures"].reasons), "contas": " | ".join(after.calculation["lines"])})
+        acted = [t for t in ("short", "long") if be.TOTAL_WITHOUT_PARTS in cells[f"loans_{t}"].reasons]
+        if acted:
+            outside = Cell(None if r["lease_outside"] is None else Decimal(str(r["lease_outside"])), set())
+            new = be.lease_not_reported(engine, dictionary, codes, cells, outside)
+            blank = [t for t in acted if be.TOTAL_WITHOUT_PARTS in new[f"lease_inside_{t}"].reasons]
+            leases.append({"company_id": r["company_id"], "reference_date": r["reference_date"], "prazo": "+".join({"short": "curto", "long": "longo"}[t] for t in acted),
+                           "arrendamento_dentro_painel_mil": None if r["lease_inside"] is None else round(r["lease_inside"] / 1000),
+                           "arrendamento_fora_painel_mil": None if r["lease_outside"] is None else round(r["lease_outside"] / 1000), "resultado": "vazio" if blank else "zero"})
+    return out, only_total, leases
 
 
 def ratio(frame, label):
@@ -164,14 +174,20 @@ def main(pit, restated, folder, write):
     panel, latest = (pl.read_parquet(p).with_columns(day) for p in (pit, restated))
     dictionary = json.loads((ROOT / "versionado/live/dicionario_rodada6.json").read_text("utf8"))
     rule = json.loads((ROOT / "versionado/live/bases_misturadas.json").read_text("utf8"))
-    (split, only_total), cells, ratios = parts(panel, lines, dictionary), mixed(panel, latest, lines, rule), [ratio(panel, "epoca"), ratio(latest, "reapresentada")]
+    (split, only_total, leases), cells, ratios = parts(panel, lines, dictionary), mixed(panel, latest, lines, rule), [ratio(panel, "epoca"), ratio(latest, "reapresentada")]
     count = lambda rows: (len(rows), len({r["company_id"] for r in rows}))
-    blank = [r for r in split if r["emprestimos_novo_mil"] == "" and not r["vazio_por_citar_os_dois"]]
-    named = [r for r in split if not r["vazio_por_citar_os_dois"] and r not in blank]
-    print("parcelas (linhas, companhias):", count(split), "| com o nome claro", count(named), "| cita os dois", count([r for r in split if r["vazio_por_citar_os_dois"]]))
+    unnamed, both = ([r for r in split if r[k]] for k in ("vazio_por_nome_sem_tipo", "vazio_por_citar_os_dois"))
+    blank = [r for r in split if r["emprestimos_novo_mil"] == "" and r not in unnamed and r not in both]
+    named = [r for r in split if r not in unnamed and r not in both and r not in blank]
+    print("parcelas (linhas, companhias):", count(split), "| com o nome claro", count(named), "| cita os dois", count(both), "| o nome não diz de qual dívida é", count(unnamed), sorted({r["company_id"][-6:] for r in unnamed}))
     print("  com parcela vazia porque o balanço só traz o total:", count(blank))
     print("só o total da dívida:", count(only_total), {t: count([r for r in only_total if r["prazo"] == t]) for t in ("curto", "longo")},
           "| as duas parcelas em zero no painel:", count([r for r in only_total if r["emprestimos_painel_mil"] == 0]))
+    gone = [r for r in leases if r["resultado"] == "vazio"]
+    print("arrendamento em zero onde só há o total (datas, companhias): vazio", count(gone), "| desde 2019", count([r for r in gone if r["reference_date"] >= "2019"]), "| o zero fica", count([r for r in leases if r["resultado"] == "zero"]))
+    base = pl.read_parquet(ROOT / "versionado/exports/mestrado_didatico_v17_20261030/base_principal.parquet").with_columns(day)
+    lost = base.join(pl.DataFrame(gone).select("company_id", "reference_date"), on=["company_id", "reference_date"])
+    print("  linhas da base principal da v17 nessas datas:", lost.height, "de", base.height, "| companhias", lost["company_id"].n_unique())
     closes = lambda r, v: abs(r["divida_painel_mil"] - r["emprestimos_" + v] - r["debentures_" + v]) <= 2
     print("  com o nome claro, a soma das duas parcelas fecha com a dívida do painel: antes", sum(closes(r, "painel_mil") for r in named), "depois", sum(closes(r, "novo_mil") for r in named))
     print("roic_proxy:", ratios)
@@ -181,6 +197,7 @@ def main(pit, restated, folder, write):
     if write:
         save("parcelas.csv", split)
         save("so_o_total.csv", only_total)
+        save("arrendamento_em_zero.csv", leases)
         save("bases_misturadas.csv", cells)
 
 
