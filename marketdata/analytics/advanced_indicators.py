@@ -438,6 +438,11 @@ class AdvancedIndicators:
                 zero.calculation['latest_document_lines']={'version':self.dictionary['latest_document_lines']['version'],'superseded_codes':sorted(outside.calculation.get('codes',[]))}
                 outside=zero
         out['lease_outside']=outside
+        inside=balance_evidence.lease_not_reported(self.engine,self.dictionary,self.rules,out,outside)
+        if any(inside[n] is not out[n] for n in inside):
+            out.update(inside)
+            out['lease_inside']=arithmetic([out['lease_inside_short'],out['lease_inside_long']],[1,1],'lease_in_financial_debt_parents')
+            out['gross_debt_without_leases']=arithmetic([out['gross_debt_reported'],out['lease_inside']],[1,-1],'reported_debt_minus_identified_embedded_leases')
         out['lease_total']=arithmetic([out['lease_inside'],outside],[1,1],'inside_plus_outside_leases')
         out['gross_debt_with_leases']=arithmetic([out['gross_debt_reported'],outside],[1,1],'reported_parents_plus_external_leases_only')
         out['eligible_cash']=out['cash']

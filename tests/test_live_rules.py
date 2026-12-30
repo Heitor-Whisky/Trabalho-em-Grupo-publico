@@ -683,9 +683,18 @@ def test_a_marked_rule_of_the_sixth_run_that_names_a_variable_names_its_restated
     names = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))
     names = next(v for v in _walk(names, "regras_release_novas"))
     for rule in rules.load(names, root):
-        if rules.marked(rule):
+        if rules.marked(rule) and not rule.get("so_epoca"):  # a que só age na época não cita a reapresentada (rules.load confere)
             both = {**dict.fromkeys(rule["colunas"]), **rule.get("colunas_derivadas", {})}
             assert not [v for v in RESTATED_VARS if v in both and not any(fnmatchcase(v + "_restated", p) for p in both)], rule["id"]
+
+
+def test_a_rule_of_the_point_in_time_view_only_names_no_restated_column(tmp_path):
+    fields = {"id": "x", "marcas": ["m"], "so_epoca": True}
+    ok = {"y": {"fontes": ["ebit_ttm", "ebit_ttm_restated"]}}
+    assert rules.load([_rule(tmp_path, "x.json", **fields, colunas_derivadas=ok)], tmp_path)
+    for wrong in ({"colunas": ["ebit_ttm_restated"]}, {"colunas_derivadas": {"y": {"fontes": ["ebit_ttm_restated"]}}}, {"so_epoca": False}):
+        with pytest.raises(rules.RuleError, match="so_epoca"):
+            rules.load([_rule(tmp_path, "x.json", **{**fields, **wrong})], tmp_path)
 
 
 def _walk(node, name):

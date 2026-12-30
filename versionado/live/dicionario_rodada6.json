@@ -1,5 +1,5 @@
 {
- "version": "round10-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1-v10d-catalog-v2-ebitda-dfc-20261129-contas-20261130-juiz-ebitda-20261223-divida-filhas-20261223-caixa-dfc-20261223-divida-outras-20261223-risco-sacado-20261223-linha-documento-20261224-divida-pela-nota-20261224",
+ "version": "round10-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1-v10d-catalog-v2-ebitda-dfc-20261129-contas-20261130-juiz-ebitda-20261223-divida-filhas-20261223-caixa-dfc-20261223-divida-outras-20261223-risco-sacado-20261223-linha-documento-20261224-divida-pela-nota-20261224-divida-parcelas-20261229",
  "accounts": [],
  "ratios": [],
  "components": {
@@ -21780,6 +21780,44 @@
     "code": "2.01.05.02.07",
     "source": "excecoes.csv: RAD 160518 v1, derivativo (swap do empréstimo)"
    }
+  ]
+ },
+ "debt_parts_not_reported": {
+  "enabled": true,
+  "version": "divida_so_no_total_20261229",
+  "source": "Decisão do pesquisador, 29/12/2026 16:14 UTC, cartão \"Escolher o que fazer quando o balanço traz só o total da dívida\", opção \"Vazio, com causa\": empréstimos e debêntures do prazo ficam vazios quando o balanço preenche só a conta-mãe; a dívida total não muda; o arrendamento dentro da dívida também fica vazio, e com ele a dívida sem arrendamento, se nenhuma conta do passivo fora da dívida mostra arrendamento com valor (29/12/2026 16:27 UTC, cartão do arrendamento, opção \"Vazio, com causa\"); medição em versionado/audits/regras_versao_seguinte_20261229",
+  "lease_pattern": "arrendament|leasing|direito de uso"
+ },
+ "debt_parts_by_name": {
+  "enabled": true,
+  "version": "divida_parcelas_pelo_nome_20261229",
+  "source": "Decisão do pesquisador, 29/12/2026 11:02 UTC, cartão \"Repartir pelo nome da conta\": a dívida que a companhia lançou em \"Outras obrigações\" (debt_in_other_obligations) entra também na parcela que o nome da conta diz, debêntures ou empréstimos e financiamentos; a conta que cita os dois deixa as duas parcelas do prazo vazias, com causa; a conta cujo nome não diz de qual dívida é (unnamed), também (29/12/2026 16:27 UTC, cartão \"Onde contar os juros lançados como 'Encargos de dívidas'\", opção \"Parcelas vazias, com causa\"); medição em versionado/audits/regras_versao_seguinte_20261229",
+  "debentures": [
+   "debentur",
+   "divida conversiv"
+  ],
+  "unnamed": [
+   "encargos? (de|da|das|e|sobre) divida",
+   "titulos de divida",
+   "instrumentos de divida(?! conversiv)"
+  ],
+  "loans": [
+   "emprest",
+   "financiament",
+   "promissoria",
+   "nota comercia",
+   "notas comercia",
+   "\\bcri\\b",
+   "\\bcra\\b",
+   "certificados? (de |dos )?recebive",
+   "credito (imobiliario|bancario)",
+   "encargos? (de|da|das|e|sobre) (emprest|financ)",
+   "\\bcci",
+   "\\bccb",
+   "\\bbonds?\\b",
+   "bonus perpetu",
+   "saques? cambia",
+   "(antecipac|anteciapac)(ao|oes) de creditos? i?mobiliarios?"
   ]
  },
  "supplier_finance": {

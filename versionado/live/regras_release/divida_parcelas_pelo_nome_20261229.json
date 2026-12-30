@@ -1,0 +1,31 @@
+{
+ "id": "divida_parcelas_pelo_nome_20261229",
+ "data": "2026-12-29",
+ "descricao": "A conta de \"Outras obrigações\" somada à dívida entra também na parcela que o nome dela diz (empréstimos ou debêntures); a que cita os dois, ou não diz de qual dívida é, deixa as duas parcelas do prazo vazias, com causa. A dívida total não muda (chave debt_parts_by_name do dicionário, marketdata/analytics/balance_evidence.py)",
+ "decisao": "pesquisador, 29/12/2026 11:02 UTC, cartão \"Repartir pelo nome da conta\"; 16:27 UTC, cartão dos \"Encargos de dívidas\", opção \"Parcelas vazias, com causa\"",
+ "documentos": [
+  "versionado/audits/regras_versao_seguinte_20261229/LEIA_ME.md"
+ ],
+ "variaveis": [
+  "loans_short",
+  "loans_long",
+  "debentures_short",
+  "debentures_long"
+ ],
+ "colunas": [
+  "loans_short",
+  "loans_long",
+  "debentures_short",
+  "debentures_long",
+  "loans_short_restated",
+  "loans_long_restated",
+  "debentures_short_restated",
+  "debentures_long_restated"
+ ],
+ "marcas": [
+  "divida_parcelas_pelo_nome_20261229",
+  "debt_line_names_loans_and_debentures",
+  "debt_line_does_not_say_which_debt",
+  "debt_part_from_another_document"
+ ]
+}

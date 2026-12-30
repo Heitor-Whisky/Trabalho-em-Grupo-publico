@@ -85,3 +85,8 @@ A versão 1 do RAD (`versionado/live/versao1.json`) não tem arquivo: os documen
 - `rota_dre_acordo_20261225.json`: a chave `agreement` de `versionado/live/rota_dre.json` (cartão de 25/12/2026, "Preencher quando os dois batem"). A conta sem rota comum fica com o valor quando os dois cálculos de doze meses dão o mesmo número ([medição](../../audits/rota_dre_acordo_20261225/LEIA_ME.md)).
 - `leitura_de_pessoa_20261225.json`: as receitas de `versionado/live/quebras_excecoes.json` lidas por pessoa passam a valer sobre o conflito de rotas e a rota única. Muda o código, que não as respeitava, e entra a 009989 em 03/2014.
 - `minoritarios_no_operacional_20261225.json`, `total_contra_socios_20261225.json`, `depreciacao_sinal_e_omitida_20261225.json`, `lucro_da_individual_20261225.json` e `janelas_fora_do_catalogo_20261225.json`: uma por leitura do catálogo único (PR 242), com a decisão e a prova em cada arquivo. Os padrões são largos, e a marca na linhagem diz a célula. As marcas `V12-SCALE-` da última são de onze documentos em que o valor entra pela regra de escala do catálogo.
+
+## Três regras para a versão depois da Base 4.0 (29/12/2026)
+
+- `divida_parcelas_pelo_nome_20261229.json`, `razoes_da_linha_20261229.json` e `bases_misturadas_20261229.json`: três cartões de 29/12/2026, com o mecanismo e a medição em [regras_versao_seguinte](../../audits/regras_versao_seguinte_20261229/LEIA_ME.md). A das bases misturadas tem `so_epoca`: só age na visão da época e não cita a reapresentada. A do `roic_proxy` não tem marca: cobre a coluna inteira pelo nome.
+- `divida_so_no_total_20261229.json`: dois cartões de 29/12/2026, "Vazio, com causa", o das parcelas da dívida e o do arrendamento. A marca é a própria causa, `debt_total_reported_without_parts`.

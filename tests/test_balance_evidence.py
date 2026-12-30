@@ -317,6 +317,98 @@ def test_a_chave_das_outras_obrigacoes_sai_dos_nomes_e_das_excecoes_e_tem_a_marc
     assert {"debt_long", "gross_debt_reported", "net_debt", "invested_capital"} <= marked <= set(rule["variaveis"])
 
 
+def test_a_divida_de_outras_obrigacoes_vai_para_a_parcela_que_o_nome_diz():
+    root = Path(__file__).resolve().parents[1]
+    dictionary = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))
+    config = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))["f3_motor"]["chaves_do_dicionario_novo"]
+    key, words = dictionary["debt_parts_by_name"], dictionary["debt_in_other_obligations"]["words"]
+    assert key["enabled"] and key == config["debt_parts_by_name"]
+    plain = {w.replace("(?! conversiv)", "") for w in key["loans"] + key["debentures"] + key["unnamed"]}
+    split = {"encargos? (de|da|das|e|sobre) (emprest|financ)", "encargos? (de|da|das|e|sobre) divida"}  # o padrão dos encargos, aberto pelo que o nome diz
+    assert plain - split == {w for w in words if "encargos" not in w} and split <= plain  # toda linha somada tem destino
+    rule = json.loads((root / "versionado/live/regras_release/divida_parcelas_pelo_nome_20261229.json").read_text("utf8"))
+    assert {key["version"], balance_evidence.MIXED_NAME, balance_evidence.UNNAMED, balance_evidence.OTHER_DOCUMENT} == set(rule["marcas"])
+    own = [line("BPP", "2.01.04", 100, "emprestimos"), line("BPP", "2.01.04.01", 60, "e"), line("BPP", "2.01.04.02", 40, "d"), line("BPP", "2.01.05.02", 90)]
+    policies = {"debt_in_other_obligations": {**OTHER, "words": words}, "debt_parts_by_name": key}
+
+    def read(*named, **kw):
+        out = stocks(own + [line("BPP", f"2.01.05.02.0{i}", v, name) for i, (name, v) in enumerate(named, 4)], **{**policies, **kw})
+        return tuple(None if out[n].value is None else int(out[n].value) for n in ("debt_short", "loans_short", "debentures_short")), out
+
+    assert read(("Empréstimos e Financiamentos - RJ", 7))[0] == (107, 67, 40)
+    assert read(("Debêntures conversíveis", 7))[0] == (107, 60, 47)
+    assert read(("Instrumentos de dívida conversíveis", 7))[0] == (107, 60, 47)  # Azul: o ITR 03/2024 a traz em debêntures
+    for name in ("Encargos de dívidas", "Encargos de Dívida - moeda nacional", "Encargos e dívidas", "Encargo das dívidas", "Títulos de dívida", "Instrumentos de dívida"):
+        values, out = read((name, 7), ("Debêntures a pagar", 5))  # o nome não diz de qual dívida é
+        assert values == (112, None, None) and out["loans_short"].reasons == out["debentures_short"].reasons == {balance_evidence.UNNAMED}
+    for name in ("Encargos sobre empréstimos", "Encargos de financiamentos"):
+        assert read((name, 7))[0] == (107, 67, 40)
+    assert read(("Notas promissórias", 7), ("Debêntures a pagar", 5))[0] == (112, 67, 45)
+    values, out = read(("Empréstimos, financiamentos e debêntures", 7))
+    assert values == (107, None, None) and out["loans_short"].reasons == {balance_evidence.MIXED_NAME}
+    assert read(("Adiantamentos", 7))[0] == (100, 60, 40)
+    assert read(("Debêntures a pagar", 7), debt_parts_by_name={**key, "enabled": False})[0] == (107, 60, 40)
+    before, after = read(("Debêntures a pagar", 7), debt_parts_by_name={**key, "enabled": False})[1], read(("Debêntures a pagar", 7))[1]
+    assert {n for n in after if after[n].value != before[n].value} == {"debentures_short"} and key["version"] in str(after["debentures_short"].calculation)
+
+
+def test_o_balanco_que_so_traz_o_total_deixa_as_parcelas_vazias_com_causa():
+    root = Path(__file__).resolve().parents[1]
+    dictionary = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))
+    config = json.loads((root / "config/fase_f/rodada6.json").read_text("utf8"))["f3_motor"]["chaves_do_dicionario_novo"]
+    key, cause = dictionary["debt_parts_not_reported"], balance_evidence.TOTAL_WITHOUT_PARTS
+    assert key["enabled"] and key == config["debt_parts_not_reported"]
+    assert json.loads((root / "versionado/live/regras_release/divida_so_no_total_20261229.json").read_text("utf8"))["marcas"] == [cause]
+    others = {"debt_in_other_obligations": {**OTHER, "words": dictionary["debt_in_other_obligations"]["words"]}, "debt_parts_by_name": dictionary["debt_parts_by_name"]}
+
+    def read(total, loans, debentures, lease, *extra, **kw):
+        lines = [line("BPP", f"2.01.04{s}", v, n) for s, v, n in (("", total, "emprestimos"), (".01", loans, "e"), (".02", debentures, "d"), (".03", lease, "arrendamento"))]
+        out = stocks(lines + list(extra), **{"debt_parts_not_reported": key, **kw})
+        return tuple(None if out[n].value is None else int(out[n].value) for n in ("debt_short", "loans_short", "debentures_short", "lease_inside_short")), out
+
+    values, out = read(100, 0, 0, 0)
+    assert values == (100, None, None, None) and out["loans_short"].reasons == out["debentures_short"].reasons == {cause}
+    assert read(0, 0, 0, 0)[0] == (0, 0, 0, 0)  # sem dívida, o zero é zero
+    assert read(100, 100, 0, 0)[0] == (100, 100, 0, 0) and read(100, 0, 0, 100)[0] == (100, 0, 0, 100)  # o documento diz de que tipo é
+    assert read(100, 0, 0, 0, line("BPP", "2.01.04.01.01", 100, "moeda nacional"))[0] == (100, 0, 0, 0)  # há conta preenchida abaixo
+    assert read(100, 0, 0, 0, debt_parts_not_reported={**key, "enabled": False})[0] == (100, 0, 0, 0)
+    cri = (line("BPP", "2.01.05.02", 90), line("BPP", "2.01.05.02.04", 7, "Certificado de recebíveis imobiliários"))
+    assert read(100, 0, 0, 0, *cri, **others)[0] == (107, None, None, None)  # a parte de fora tem nome, a da conta-mãe não
+    assert read(0, 0, 0, 0, *cri, **others)[0] == (7, 7, 0, 0)
+
+    # uma parcela já vazia por outro motivo (025550, 12/2021) mantém a causa, e a outra não fica em zero
+    blank = [line("BPP", "2.01.04", 100, "emprestimos"), line("BPP", "2.01.04.02", 0, "d")]
+    off, on = stocks(blank), stocks(blank, debt_parts_not_reported=key)
+    assert off["loans_short"].value is None and off["debentures_short"].value == 0
+    assert on["loans_short"].reasons == off["loans_short"].reasons != {cause} and on["debentures_short"].reasons == {cause}
+
+
+def test_o_arrendamento_em_zero_do_balanco_que_so_traz_o_total_fica_vazio_se_nenhuma_conta_o_mostra():
+    root, cause = Path(__file__).resolve().parents[1], balance_evidence.TOTAL_WITHOUT_PARTS
+    dictionary = json.loads((root / "versionado/live/dicionario_rodada6.json").read_text("utf8"))
+    policies = {k: dictionary[k] for k in ("debt_parts_not_reported", "lease_outside_absence")}
+    off = {**policies, "debt_parts_not_reported": {**policies["debt_parts_not_reported"], "enabled": False}}
+    term = lambda code, total, *parts: [line("BPP", code, total, "emprestimos")] + [line("BPP", f"{code}.0{i}", v, n) for i, (v, n) in enumerate(zip(parts, ("e", "d", "arrendamento")), 1)]
+    both = term("2.01.04", 100, 0, 0, 0) + term("2.02.01", 50, 0, 0, 0)
+    empty = ("lease_inside", "gross_debt_without_leases", "net_debt_without_leases", "lease_total")
+
+    def check(lines, *vazias):
+        before, out = stocks(lines, **off), stocks(lines, **policies)
+        changed = {n for n in before if before[n].value != out[n].value}
+        assert not changed & {"debt_short", "debt_long", "gross_debt_reported", "gross_debt_with_leases", "net_debt_with_leases", "lease_outside", "cash"}
+        assert {n for n in changed if n in empty or n.startswith("lease")} == set(vazias) and all(cause in out[n].reasons and out[n].value is None for n in changed)
+        return out
+
+    out = check(both, "lease_inside_short", "lease_inside_long", *empty)  # nenhuma conta de arrendamento no passivo
+    assert out["lease_outside"].value == 0 and out["gross_debt_with_leases"].value == 150  # o zero por hipótese não é prova
+    check(both + [line("BPP", "2.02.02.09", 0, "a")], "lease_inside_short", "lease_inside_long", *empty)  # conta sem valor também não
+    assert check(both + [line("BPP", "2.02.02.09", 30, "a")])["gross_debt_without_leases"].value == 150  # outra conta mostra o arrendamento
+    check(both + [line("BPP", "2.02.02.02.07", 30, "Passivos de arrendamentos a pagar")])  # também com nome que o dicionário não lista
+    check(term("2.01.04", 100, 0, 0, 0) + term("2.02.01", 50, 50, 0, 0), "lease_inside_short", *empty)  # só o curto prazo traz apenas o total
+    check(term("2.01.04", 100, 0, 0, 0) + term("2.02.01", 50, 20, 0, 30), "lease_inside_short", *empty)  # o longo prazo mostra que o arrendamento fica dentro da dívida
+    check(term("2.01.04", 100, 100, 0, 0) + term("2.02.01", 50, 20, 0, 30))
+
+
 def test_a_chave_do_risco_sacado_tem_a_marca_da_publicacao_e_nao_muda_outra_coluna():
     root = Path(__file__).resolve().parents[1]
     folder = root / "versionado/audits/risco_sacado_20261223"

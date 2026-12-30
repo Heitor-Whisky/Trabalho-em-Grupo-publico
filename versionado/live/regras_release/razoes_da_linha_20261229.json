@@ -1,0 +1,17 @@
+{
+ "id": "razoes_da_linha_20261229",
+ "data": "2026-12-29",
+ "descricao": "O roic_proxy passa a ser sempre nopat_proxy dividido por invested_capital_average da própria linha, no lugar do valor preservado de uma etapa antiga",
+ "decisao": "pesquisador, 29/12/2026 11:02 UTC, cartão \"Calcular sempre\"",
+ "documentos": [
+  "versionado/live/razoes_da_linha.json",
+  "versionado/audits/regras_versao_seguinte_20261229/LEIA_ME.md"
+ ],
+ "variaveis": [
+  "roic_proxy"
+ ],
+ "colunas": [
+  "roic_proxy",
+  "roic_proxy_restated"
+ ]
+}

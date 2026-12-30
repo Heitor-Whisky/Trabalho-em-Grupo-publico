@@ -57,7 +57,7 @@ RULE_FILES = ("versionado/live/veiculo.json", "versionado/live/identidade_lucro.
               "versionado/live/versao_substituida.json", "versionado/live/acumulado_contraditado.json", "versionado/live/conflito_rotas_desempate.json",
               "versionado/live/capex_obra_concessao.json",
               "versionado/live/regras_curadas.json", "versionado/live/datas_de_prova.json", "versionado/live/versao1.json", "versionado/live/zero_comparativo.json",
-              "versionado/live/comparativo_copiado.json")
+              "versionado/live/comparativo_copiado.json", "versionado/live/bases_misturadas.json", "versionado/live/razoes_da_linha.json")
 PATH_LIKE = re.compile(r"(^([A-Za-z]:)?[/\\])|\\|\.(parquet|csv|json|txt|zip|xlsx|inp|log)$", re.IGNORECASE)
 # na configuração da cadeia, o que é método; o resto (rótulos, pastas, contagens esperadas) muda a cada rodada sem mudar o cálculo
 CHAIN_METHOD_KEYS = ("correcoes_v17", "colunas_retiradas_da_formacao", "configuracao_da_linhagem")
