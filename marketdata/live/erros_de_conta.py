@@ -52,6 +52,7 @@ TIPOS = {
     "divisao_confirmada": ("OWNERS_CONFIRMED_BY_DOCUMENT_", "owners_profit_confirmed_by_same_document", "documentary_attribution_review", "divisao_do_lucro_complemento_20261225"),
     "divisao_repetida": ("OWNERS_CONFIRMED_BY_DOCUMENT_", "owners_profit_confirmed_by_other_document_same_window", "documentary_attribution_review", "divisao_do_lucro_complemento_20261225"),
     "divisao_em_outro_documento": ("OWNERS_PROVEN_BY_OTHER_DOCUMENT_", "owners_profit_proven_by_other_document", "documentary_attribution_review", "divisao_do_lucro_complemento_20261225"),
+    "partes_em_zero": ("OWNERS_BLANK_AS_ZERO_", "owners_profit_confirmed_by_individual_statement", "documentary_attribution_review", "janelas_fora_do_catalogo_20261225"),
     "controladores_com_o_total": ("OWNERS_REPEAT_TOTAL_", "owners_share_repeats_total", "documentary_statement_review", "controladores_com_o_total_20261224"),
     "depreciacao_zerada": ("DVA_DEPRECIATION_ZEROED_", "depreciation_zero_contradicted_by_retentions_total", "documentary_statement_review", "depreciacao_zerada_20261225"),
 }
@@ -821,6 +822,28 @@ def divisao_em_outro_documento(cia: Companhia, j: Janela, con: bool):
         return
 
 
+def partes_em_zero(cia: Companhia, j: Janela, con: bool):
+    """O lucro total tem valor, as duas partes vêm em zero, e o lucro da individual é o total: tudo é dos controladores. Se o balanço do documento traz a parte dos minoritários em zero
+    no último dia da janela, o motor já preenche. O ITR não traz esse dia na coluna do ano anterior; a DFP traz. Com minoritários no balanço, com a mutação dizendo outro total, ou
+    com lucro pequeno num documento em unidades (a escala pode estar errada), alguém lê."""
+    linhas = {c: j.linha("DRE", c) for c in ("3.11", *SOCIOS)}
+    if not con or None in linhas.values() or any(linhas[c]["regra"] or linhas[c]["valor"] != 0 for c in SOCIOS):
+        return
+    da_individual, saldo = j.linha("DRE", "3.11", "", False), cia.minoritarios_no_patrimonio(j)
+    total, individual = linhas["3.11"]["valor"], j.dre("3.11", False)
+    if not total or not perto(individual, total, EXATA if abs(total) >= 1e6 else 1.0) or cia.balanco.get((j.documento, j.versao, True, "2.03.09"), {}).get(j.fim) == 0:
+        return
+    texto = f"lucro de {mil(total)}, com zero em 3.11.01 e em 3.11.02. O lucro da demonstração individual, que é a parte dos controladores, é de {mil(individual)}: tudo é dos controladores"
+    mutacao, motivos = j.valor("DMPL", "5.05.01", TODOS), []
+    if saldo:
+        motivos.append(f"o documento traz minoritários no patrimônio (até {mil(saldo)}): conferir se a parte deles no lucro é mesmo zero")
+    if mutacao and not perto(mutacao, total, SOMA):
+        motivos.append(f"a mutação do patrimônio traz lucro de {mil(mutacao)}: conferir o total")
+    if linhas["3.11"]["scale"] == "UNIDADE" and abs(total) < 1e6:
+        motivos.append("o documento está em unidades e o lucro é pequeno: conferir a escala")
+    yield Achado("partes_em_zero", j, [(linhas["3.11.01"], total)], texto, j.entregue, "; ".join(motivos), apoio=(linhas["3.11"], da_individual))
+
+
 def _divisao_certa(o: Janela) -> bool:
     """A janela dá aos controladores o lucro da individual, e aos minoritários, o resto."""
     total, individual = o.dre("3.11"), o.dre("3.11", False)
@@ -905,7 +928,7 @@ def depreciacao_zerada(cia: Companhia, j: Janela, con: bool):
 
 
 # a ordem importa: primeiro o que muda o total do acumulado, depois o trimestre que se tira dele, depois quem fica com o lucro
-PASSOS = ((sinal_trocado,), (minoritarios_na_descontinuada,), (total_da_individual,), (lucro, receita, caixa), (trimestre_em_branco,), (subtracao_errada,), (trimestre_isolado,), (divisao,), (divisao_repetida,), (divisao_em_outro_documento,),
+PASSOS = ((sinal_trocado,), (minoritarios_na_descontinuada,), (total_da_individual,), (lucro, receita, caixa), (trimestre_em_branco,), (subtracao_errada,), (trimestre_isolado,), (divisao,), (divisao_repetida,), (divisao_em_outro_documento,), (partes_em_zero,),
           (depreciacao_zerada,))
 
 
