@@ -23,7 +23,8 @@ Horários de Brasília. Uma tarefa pesada por vez, com o ambiente do `CLAUDE.md`
 | 10h00 | `python -m marketdata conferir --esperar --teto 4 scripts/montar_mercado_estendido.py config/mercado/rodada6.json C:/motor_execucoes/mercado_rodada6` | O fim é 2027-01-04. A `fila_mercado.csv` é lida depois das séries, no passo seguinte |
 | Em seguida | `python -m marketdata conferir --esperar --teto 4 scripts/montar_series_canonicas.py config/fase_f/series_canonicas_rodada6.json C:/motor_execucoes/series_b3_rodada6` | O fim é 2027-01-04. Em `quebras.csv`, ler cada `unrecorded_cash_event` depois de 25/11/2026 |
 | Depois das duas montagens | [`ler_fila.py`](../../versionado/audits/fila_mercado_20261229/LEIA_ME.md), que grava `C:/motor_execucoes/mercado_rodada6/fila_lida.csv` | Nenhuma linha em branco. O que ele não prova pela série é lido por pessoa e escrito em `lidas.csv` |
-| Depois da fila lida | `python scripts/conferir_fase_f.py --pc`, depois o `preflight` da cadeia | Nenhum item `pendente` |
+| Depois da fila lida | [`montar_direitos.py`](../../versionado/audits/fila_mercado_20261229/LEIA_ME.md): decide as linhas de SMFT3, JFEN3, ASAI3 e PGMN3 com o preço de 04/01 | `linhas.csv` copiada para `direitos_subscricao.csv` e mesclada antes do `preflight`. Se ele parar por provento, a coleta da B3 não traz dezembro inteiro |
+| Depois dos direitos | `python scripts/conferir_fase_f.py --pc`, depois o `preflight` da cadeia | Nenhum item `pendente` |
 
 Em 29/12/2026, no PC, `fontes b3` levou 39 minutos (1.149 pedidos, pico de 0,8 GB de memória) e o Yahoo, 6 minutos (0,5 GB). Reserve 10 GB livres no disco C:, porque o cache do Google Drive cresce durante a cópia. Na nuvem, a montagem e as séries levaram cerca de 10 segundos cada.
 
